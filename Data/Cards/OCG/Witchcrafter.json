@@ -285,6 +285,7 @@
     },
     {
       "id": 21522601,
+      "alternateArt": [21522602, 21522603],
       "name": "Witchcrafter Madame Verre",
       "type": "Effect Monster",
       "tags": ["Witchcrafter"],
@@ -359,6 +360,7 @@
     },
     {
       "id": 9603252,
+      "alternateArt": [9603253],
       "name": "Witchcrafter Vice-Madame",
       "type": "Fusion Monster",
       "tags": ["Witchcrafter"],
@@ -525,7 +527,7 @@
       "name": "Witchcrafter Confusion Confession",
       "type": "Spell Card",
       "race": "Normal",
-      "tags": ["Witchcrafter"],
+      "tags": ["Witchcrafter", "FusionSpell"],
       "abilities": [
         {
           "id": "fuse",

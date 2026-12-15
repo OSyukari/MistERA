@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using MistEra.Duels;
@@ -8,11 +9,356 @@ using UnityEngine;
 
 public static class DuelDeckChecks
 {
+    internal static IEnumerable<CardsDB.CardInfo> DistinctMain(DeckCatalog catalog, CardsDB.CardInfo first)
+    {
+        var names = new HashSet<string> { first.name };
+        var identities = new HashSet<int> { first.alias > 0 ? first.alias : first.id };
+        yield return first;
+        foreach (var card in catalog.AllCards)
+            if (DuelDecks.Deckable(card) && card.recipe == null && card.tags?.Contains("E.R.A") != true &&
+                names.Add(card.name) && identities.Add(card.alias > 0 ? card.alias : card.id))
+                yield return card;
+    }
+
+    static void CheckCardSearch(DeckCatalog catalog)
+    {
+        var search = typeof(scr_panel_Cellphone).GetMethod("SearchableCards",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        Assert.IsNotNull(search);
+        int[] Results(Func<CardsDB.CardInfo, bool> matches)
+        {
+            var cards = (IEnumerable<CardsDB.CardInfo>)search.Invoke(null, new object[] { catalog, matches });
+            var ids = cards.Select(c => c.id).ToArray();
+            CollectionAssert.AllItemsAreUnique(ids);
+            return ids;
+        }
+
+        var fields = catalog.Fields;
+        var albaz = catalog.AllCards.Single(c => c.id == 68468459);
+        CollectionAssert.AreEquivalent(new[] { 68468460, 68468461 }, albaz.alternateArt);
+        Assert.IsFalse(catalog.AllCards.Any(c => albaz.alternateArt.Contains(c.id)));
+        var prints = catalog.AllCards.SelectMany(c => c.alternateArt ?? Array.Empty<int>()).ToList();
+        CollectionAssert.AllItemsAreUnique(prints);
+        CollectionAssert.DoesNotContain(prints, 27204312, "The adjacent token is a separate definition.");
+        CollectionAssert.DoesNotContain(prints, 73819701, "Always treated as a name is not a print alias.");
+        foreach (var card in catalog.AllCards)
+        {
+            var children = fields.ChildCards(card.id);
+            var parents = fields.ParentCards(card.id);
+            if (!DuelDecks.Deckable(card))
+                Assert.IsNotEmpty(parents, "Missing direct navigation for card " + card.id);
+            CollectionAssert.AllItemsAreUnique(children);
+            CollectionAssert.AllItemsAreUnique(parents);
+            foreach (int id in children) CollectionAssert.Contains(fields.ParentCards(id), card.id);
+            foreach (int id in parents) CollectionAssert.Contains(fields.ChildCards(id), card.id);
+        }
+        // A search hit on a child that cannot enter a deck resolves to every direct parent.
+        var vineParents = new[] { 59705, 79771, 99700, 99703 };
+        CollectionAssert.AreEquivalent(vineParents, fields.ParentCards(199700));
+        CollectionAssert.AreEquivalent(vineParents, Results(c => c.id == 199700));
+        CollectionAssert.AreEquivalent(new[] { 27204312 }, fields.ChildCards(27204311));
+        CollectionAssert.AreEquivalent(new[] { 27204311 }, Results(c => c.id == 27204312));
+
+        // Multiple matching children and a direct match must never duplicate a parent.
+        var generators = new[] { 59539, 99665, 99666 };
+        foreach (int id in Enumerable.Range(79840, 9))
+            CollectionAssert.AreEquivalent(generators, fields.ParentCards(id));
+        CollectionAssert.AreEquivalent(generators, Results(c => c.id == 59539 || c.id >= 79840 && c.id <= 79848));
+
+        // Being generated does not, by itself, prevent a card from appearing in a deck.
+        CollectionAssert.AreEquivalent(new[] { 79760, 79761, 99760 }, fields.ParentCards(39760));
+        CollectionAssert.AreEquivalent(new[] { 39760, 39761 }, fields.ChildCards(99760));
+        CollectionAssert.AreEquivalent(new[] { 39760 }, Results(c => c.id == 39760));
+        CollectionAssert.DoesNotContain(fields.ChildCards(44362883), 68468459, "A named reference is not a generated card");
+        CollectionAssert.AreEquivalent(catalog.AllCards.Where(DuelDecks.Deckable).Select(c => c.id), Results(_ => true));
+        Assert.IsEmpty(Results(_ => false));
+    }
+
+    static void CheckProbability(DeckCatalog catalog)
+    {
+        var first = catalog.AllCards.First(c => DuelDecks.Deckable(c) && c.recipe == null);
+        var cards = DistinctMain(catalog, first).Take(14).ToArray();
+        var extra = catalog.AllCards.First(c => DuelDecks.Deckable(c) && c.recipe != null);
+        var deck = new DuelDecks.Draft { Ruleset = DuelDecks.Ruleset.NoRules };
+        Assert.IsNull(JObject.Parse(deck.Json())["probability"]);
+        Assert.AreEqual(5, deck.HandSize);
+        for (int i = 0; i < 40; i++) Assert.IsTrue(deck.Add(cards[i / 3]));
+        Assert.IsTrue(deck.Add(extra));
+        var starter = new DeckProbability.Category { Name = "Starter", CardIds = { cards[0].id } };
+        deck.Categories.Add(starter);
+        var saved = new DeckProbability.Snapshot(deck);
+        Assert.IsTrue(deck.Remove(cards[0].id));
+        Assert.Contains(cards[0].id, starter.CardIds);
+        Assert.AreEqual(1d - 435897d / 658008d, saved.Calculate().Joint, 1e-12);
+        Assert.AreEqual(1d - 34d * 33 / (39 * 38), new DeckProbability.Snapshot(deck).Calculate().Joint, 1e-12);
+        Assert.Throws<OperationCanceledException>(() => saved.Calculate(new System.Threading.CancellationToken(true)));
+        Assert.IsTrue(deck.Remove(cards[0].id));
+        Assert.IsTrue(deck.Remove(cards[0].id));
+        Assert.IsEmpty(starter.CardIds);
+        Assert.AreEqual(0, new DeckProbability.Snapshot(deck).Calculate().Joint);
+
+        // Exhaust every physical hand and every legal assignment, independently of the
+        // grouped probability solver. Copies of A may satisfy different categories.
+        deck = new DuelDecks.Draft { Ruleset = DuelDecks.Ruleset.NoRules };
+        int[] physical = { 0, 0, 1, 2, 3, 4 };
+        foreach (int index in physical) Assert.IsTrue(deck.Add(cards[index]));
+        Assert.IsEmpty(new DeckProbability.Snapshot(deck).Calculate().Rates);
+        deck.HandSize = 2;
+        for (int i = 0; i < 2; i++)
+            deck.Categories.Add(new DeckProbability.Category { CardIds = { cards[0].id } });
+        Assert.AreEqual(1d / 15, new DeckProbability.Snapshot(deck).Calculate().Joint, 1e-12);
+        deck.Categories.Clear();
+        deck.Categories.Add(new DeckProbability.Category
+            { Name = "Starter", Max = 1, CardIds = { cards[0].id, cards[1].id } });
+        deck.Categories.Add(new DeckProbability.Category
+            { Name = "Other", Max = 2, CardIds = { cards[0].id, cards[2].id } });
+        deck.Categories.Add(new DeckProbability.Category
+            { Name = "Avoid", Min = 0, Max = 0, CardIds = { cards[3].id } });
+        for (int size = 0; size <= physical.Length + 1; size++)
+        {
+            deck.HandSize = size;
+            var result = new DeckProbability.Snapshot(deck).Calculate();
+            int total = 0, successes = 0;
+            var individual = new int[deck.Categories.Count];
+            for (int mask = 0; mask < (1 << physical.Length); mask++)
+            {
+                var hand = physical.Where((_, i) => (mask & (1 << i)) != 0).Select(i => cards[i].id).ToArray();
+                if (hand.Length != Math.Min(size, physical.Length)) continue;
+                total++;
+                var assigned = new int[deck.Categories.Count];
+                for (int i = 0; i < individual.Length; i++)
+                {
+                    var category = deck.Categories[i];
+                    int count = hand.Count(category.CardIds.Contains);
+                    if (count >= category.Min && count <= category.Max) individual[i]++;
+                }
+                if (Assign(0)) successes++;
+                bool Assign(int position)
+                {
+                    if (position == hand.Length)
+                        return assigned.Select((n, i) => n >= deck.Categories[i].Min).All(ok => ok);
+                    bool matched = false;
+                    for (int i = 0; i < assigned.Length; i++)
+                    {
+                        var category = deck.Categories[i];
+                        if (!category.CardIds.Contains(hand[position])) continue;
+                        matched = true;
+                        if (assigned[i] >= category.Max) continue;
+                        assigned[i]++;
+                        if (Assign(position + 1)) return true;
+                        assigned[i]--;
+                    }
+                    return !matched && Assign(position + 1);
+                }
+            }
+            Assert.AreEqual((double)successes / total, result.Joint, 1e-12, "Draw " + size);
+            for (int i = 0; i < individual.Length; i++)
+                Assert.AreEqual((double)individual[i] / total, result.Rates[i], 1e-12, "Category " + i);
+        }
+        deck.Categories[1].Max = int.MaxValue;
+        string json = deck.Json();
+        var loaded = catalog.Preview(json);
+        Assert.AreEqual(physical.Length + 1, loaded.HandSize);
+        Assert.AreEqual("Other", loaded.Categories[1].Name);
+        Assert.AreEqual(int.MaxValue, loaded.Categories[1].Max);
+        Assert.AreEqual(0, loaded.Categories[2].Max);
+        Assert.AreEqual(json, loaded.Json());
+        Assert.AreEqual(json, new DuelDecks.Draft(catalog.FromJson(json), json).Json());
+    }
+
+    static void CheckCardBanlists()
+    {
+        var master = Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(
+            @"{""Cards"":{""modules"":{""Limits"":{""data"":[
+                {""id"":101,""type"":""Effect Monster"",""name"":""Original"",
+                 ""banlist_info"":{""ban_ocg"":""Limited"",""ban_tcg"":""Semi-Limited"",""Test"":""Forbidden""}},
+                {""id"":102,""type"":""Effect Monster"",""name"":""Alternate"",""alias"":101},
+                {""id"":103,""type"":""Effect Monster"",""name"":""Original""}
+            ]}}}}", UtilityEX.SerializerSettings);
+        master.Cards.RegisterAllID(new List<string>());
+        var catalog = master.Cards.Catalog;
+        var original = catalog.AllCards.Single(c => c.id == 101);
+        var alternate = catalog.AllCards.Single(c => c.id == 102);
+        var sameName = catalog.AllCards.Single(c => c.id == 103);
+        var deck = new DuelDecks.Draft { Banlist = "Test" };
+        Assert.IsFalse(deck.Add(alternate));
+        Assert.IsFalse(deck.AddSide(sameName));
+        deck.Banlist = "ocg";
+        Assert.IsTrue(deck.AddSide(alternate));
+        Assert.AreEqual(1, deck.TotalCopies(sameName));
+        Assert.IsFalse(deck.Add(original));
+        deck.Banlist = "TCG";
+        Assert.IsTrue(deck.Add(original));
+        Assert.AreEqual(2, deck.TotalCopies(alternate));
+        Assert.IsFalse(deck.AddSide(alternate));
+        Assert.DoesNotThrow(() => catalog.FromJson(deck.Json()));
+        deck.Banlist = "OCG";
+        Assert.IsTrue(catalog.Preview(deck.Json()).ExceedsCopyLimit());
+        Assert.Throws<Newtonsoft.Json.JsonSerializationException>(() => catalog.FromJson(deck.Json()));
+        deck.Banlist = DuelDecks.DefaultBanlist;
+        Assert.IsTrue(deck.Add(alternate));
+        Assert.IsFalse(deck.Add(original));
+    }
+
+    static void CheckDraftLimits(DeckCatalog catalog, CardsDB.CardInfo sample)
+    {
+        var draft = new DuelDecks.Draft();
+        var token = catalog.AllCards.First(c => c.type == "Token");
+        Assert.IsFalse(draft.Add(token));
+        Assert.IsFalse(draft.AddSide(token));
+        Assert.IsFalse(draft.Add(catalog.AllCards.Single(c => c.id == 79840)));
+        Assert.AreEqual(DuelDecks.DeckIssue.Main, draft.Issue);
+        for (int i = 0; i < 3; i++) Assert.IsTrue(draft.Add(sample));
+
+        var names = new HashSet<string> { sample.name };
+        var identities = new HashSet<int> { sample.alias > 0 ? sample.alias : sample.id };
+        var unique = catalog.AllCards.Where(c => DuelDecks.Deckable(c) && names.Add(c.name) &&
+            identities.Add(c.alias > 0 ? c.alias : c.id)).ToArray();
+        var main = unique.Where(c => c.recipe == null).Take(74).ToArray();
+        var extra = unique.Where(c => c.recipe != null).Take(16).ToArray();
+        foreach (var card in main.Take(57).Concat(extra.Take(15))) Assert.IsTrue(draft.Add(card));
+        Assert.AreEqual(60, draft.Main);
+        Assert.AreEqual(15, draft.Extra);
+        Assert.IsTrue(draft.Legal);
+        Assert.AreEqual(draft.Json(), new DuelDecks.Draft(catalog.FromJson(draft.Json())).Json());
+        Assert.IsTrue(draft.Add(main[57]));
+        Assert.AreEqual(DuelDecks.DeckIssue.Main, catalog.Preview(draft.Json()).Issue);
+        Assert.IsTrue(draft.Remove(main[57].id));
+        Assert.IsTrue(draft.Add(extra[15]));
+        Assert.AreEqual(DuelDecks.DeckIssue.Extra, catalog.Preview(draft.Json()).Issue);
+        Assert.IsTrue(draft.Remove(extra[15].id));
+
+        foreach (var rule in new[] { DuelDecks.Ruleset.MasterRule, DuelDecks.Ruleset.NoRules })
+        {
+            draft.Ruleset = rule;
+            var before = draft.Json();
+            foreach (var card in new[] { sample, new CardsDB.CardInfo { id = 1234, name = sample.name },
+                         new CardsDB.CardInfo { id = 2345, alias = sample.alias > 0 ? sample.alias : sample.id, name = "alternate" } })
+            {
+                Assert.IsFalse(draft.CanAdd(card));
+                Assert.IsFalse(draft.Add(card));
+                Assert.IsFalse(draft.AddSide(card));
+                Assert.IsFalse(draft.RemoveSide(card.id));
+            }
+            Assert.AreEqual(before, draft.Json());
+            Assert.IsTrue(draft.Move(sample, true));
+            Assert.IsFalse(draft.Add(sample));
+            Assert.IsFalse(draft.AddSide(sample));
+            Assert.IsTrue(draft.Move(sample, false));
+            Assert.AreEqual(before, draft.Json());
+            Assert.IsTrue(draft.AddSide(extra[0]));
+            Assert.IsTrue(draft.Add(extra[0]));
+            Assert.IsFalse(draft.AddSide(extra[0]));
+            Assert.IsFalse(draft.Add(extra[0]));
+            Assert.IsTrue(draft.RemoveSide(extra[0].id));
+            Assert.IsTrue(draft.Remove(extra[0].id));
+            Assert.AreEqual(before, draft.Json());
+        }
+        draft.Ruleset = DuelDecks.Ruleset.MasterRule;
+        Assert.IsFalse(draft.Move(sample, false));
+        Assert.IsTrue(draft.Move(sample, true));
+        Assert.IsTrue(draft.Move(extra[0], true));
+        Assert.AreEqual(2, draft.Count(sample.id));
+        Assert.AreEqual(1, draft.SideCount(sample.id));
+        Assert.AreEqual(0, draft.Count(extra[0].id));
+        Assert.IsFalse(draft.ToggleSignature(extra[0].id));
+        Assert.IsTrue(draft.Legal);
+        var json = draft.Json();
+        var active = catalog.FromJson(json);
+        Assert.AreEqual(2, active.GetDefinition(sample.id).copies);
+        Assert.AreEqual(0, active.GetDefinition(extra[0].id).copies);
+        Assert.AreEqual(json, new DuelDecks.Draft(active, json).Json());
+        draft = catalog.Preview(json);
+        Assert.AreEqual(json, draft.Json());
+        var side = draft.GetSideBreakdown();
+        Assert.AreEqual(1, side.Main);
+        Assert.AreEqual(1, side.Monsters);
+        Assert.AreEqual(1, side.Extra);
+        Assert.AreEqual(1, side.Fusion + side.Synchro + side.Xyz + side.Link + side.OtherExtra);
+        Assert.IsTrue(draft.Move(sample, false));
+        Assert.IsTrue(draft.Move(extra[0], false));
+        Assert.AreEqual(default(DuelDecks.Breakdown), draft.GetSideBreakdown());
+        Assert.AreEqual(60, draft.Main);
+        Assert.AreEqual(15, draft.Extra);
+        Assert.IsNull(JObject.Parse(draft.Json())["side"]);
+        foreach (var card in main.Skip(57).Take(15)) Assert.IsTrue(draft.AddSide(card));
+        Assert.AreEqual(15, draft.Side);
+        Assert.IsTrue(draft.Legal);
+        Assert.IsTrue(draft.AddSide(main[72]));
+        Assert.AreEqual(DuelDecks.DeckIssue.Side, catalog.Preview(draft.Json()).Issue);
+        draft.Ruleset = DuelDecks.Ruleset.NoRules;
+        Assert.IsFalse(draft.Add(sample));
+        Assert.IsTrue(draft.Add(main[73]));
+        Assert.IsTrue(draft.Add(extra[15]));
+        Assert.IsTrue(catalog.Preview(draft.Json()).Legal);
+        draft.Ruleset = DuelDecks.Ruleset.MasterRule;
+        var analysis = typeof(DeckCatalog).GetMethod("FromDraftJson",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        Assert.IsNotNull(analysis);
+        var legacy = JObject.Parse(draft.Json());
+        legacy["main"].Single(c => (int)c["id"] == sample.id)["copies"] = 4;
+        var opening = (CardsDB)analysis.Invoke(catalog, new object[] { legacy.ToString() });
+        Assert.AreEqual(4, opening.GetDefinition(sample.id).copies);
+        Assert.AreEqual(0, opening.GetDefinition(main[72].id).copies);
+        Assert.AreEqual(0, sample.copies, "Deck edits must never mutate shared definitions.");
+        var empty = new DuelDecks.Draft { Ruleset = DuelDecks.Ruleset.NoRules };
+        Assert.IsTrue(empty.AddSide(sample));
+        Assert.AreEqual(DuelDecks.DeckIssue.Empty, catalog.Preview(empty.Json()).Issue);
+    }
+
+    static void CheckPickerErrors(DeckCatalog catalog, string playable)
+    {
+        // An unreadable default must not claim the key needed by the first readable deck.
+        string PathFor(string folder, string file) => Path.Combine(DuelCatalog.PresetRoot, folder, file);
+        var invalid = PathFor("Default", "Replay.json");
+        var denied = PathFor("Custom", "Denied.json");
+        var brokenYdk = PathFor("Default", "Unknown.ydk");
+        var paths = new[] { PathFor("Z", "Replay.json"), denied, brokenYdk, PathFor("A", "Replay.json"), invalid };
+        string Read(string path)
+        {
+            if (path == invalid) return "{";
+            if (path == denied) throw new UnauthorizedAccessException("Access denied");
+            if (path == brokenYdk) return "#main\ninvalid";
+            return playable;
+        }
+        var readEntries = typeof(DuelDecks).GetMethod("ReadEntries",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        Assert.IsNotNull(readEntries);
+        List<DuelDecks.Entry> Load(bool picker, string first = null, string second = null) =>
+            (List<DuelDecks.Entry>)readEntries.Invoke(null,
+                new object[] { catalog, paths, (Func<string, string>)Read, first, second, picker, null });
+        var rows = Load(true);
+        CollectionAssert.AreEqual(new[] { "Unreadable/Default/Replay.json", "Unreadable/Default/Unknown.ydk",
+            "Default/Replay", "Unreadable/Custom/Denied.json", "Preset/Z/Replay.json" }, rows.Select(row => row.key));
+        var errors = rows.Where(row => row.loadError != null).ToArray();
+        CollectionAssert.AreEqual(new[] { "Replay.json", "Unknown.ydk", "Denied.json" }, errors.Select(row => row.name));
+        Assert.IsTrue(errors.All(row => !row.legal && row.json == null && row.loadError.Length > 0));
+        Assert.AreEqual("Denied.json", errors.Single(row => row.custom).name);
+        var keys = new[] { "Default/Replay", "Preset/Z/Replay.json" };
+        CollectionAssert.AreEqual(keys, rows.Where(row => row.legal).Select(row => row.key));
+        CollectionAssert.AreEqual(keys, Load(false).Select(row => row.key));
+        var selected = Load(false, keys[0], keys[1]);
+        CollectionAssert.AreEqual(keys, selected.Select(row => row.key));
+        foreach (var row in selected)
+            Assert.AreEqual(row.main + row.extra, catalog.FromJson(row.json).data.Sum(card => card.copies));
+    }
+
     // The aggregate editor suite is read-only. Never mutate player presets here.
     public static void Run()
     {
         var catalog = DuelCatalog.Current;
+        CheckCardSearch(catalog);
+        CheckProbability(catalog);
+        EndboardChecks.Run(catalog);
         var library = DuelDecks.List();
+        CheckPickerErrors(catalog, library.Single(entry => entry.key == "Default/EraGoblin").json);
+        foreach (var entry in library)
+        {
+            var counts = entry.sideDetails;
+            Assert.AreEqual(entry.side, counts.Main + counts.Extra, entry.key);
+            Assert.AreEqual(counts.Main, counts.Monsters + counts.Spells + counts.Traps, entry.key);
+            Assert.AreEqual(counts.Extra, counts.Fusion + counts.Synchro + counts.Xyz + counts.Link + counts.OtherExtra, entry.key);
+        }
         var bundled = DeckCatalog.PresetFiles(DuelCatalog.PresetRoot).ToArray();
         CollectionAssert.IsSubsetOf(new[] { "EraGoblin.json", "SkyStriker.ydk", "EvilTwin.json" },
             bundled.Select(path => Path.GetFileName(path)).ToArray());
@@ -39,23 +385,15 @@ public static class DuelDeckChecks
         Assert.IsFalse(partial.legal);
         var ydk = library.Single(e => e.key == "Default/SkyStriker");
         Assert.AreEqual(ydk.json, new DuelDecks.Draft(catalog.FromJson(ydk.json)).Json());
-        var draft = new DuelDecks.Draft();
-        Assert.IsFalse(draft.Add(catalog.AllCards.First(c => c.type == "Token")));
-        Assert.IsFalse(draft.Add(catalog.AllCards.Single(c => c.id == 79840)));
         var sample = catalog.AllCards.Single(c => c.id == 39650);
-        for (int i = 0; i < 3; i++) Assert.IsTrue(draft.Add(sample));
-        Assert.IsFalse(draft.Add(sample));
-        Assert.IsFalse(draft.Add(new CardsDB.CardInfo { id = 1234, name = sample.name }));
-        Assert.IsFalse(draft.Add(new CardsDB.CardInfo { id = 2345, alias = sample.id, name = "alternate" }));
-        Assert.IsFalse(draft.Remove(1234));
-        Assert.AreEqual(3, draft.Count(sample.id));
-        Assert.AreEqual(0, sample.copies, "Deck edits must never mutate shared definitions.");
-        foreach (var card in catalog.AllCards)
-            for (int i = 0; i < 3; i++) draft.Add(card);
-        Assert.AreEqual(60, draft.Main);
-        Assert.AreEqual(15, draft.Extra);
-        Assert.IsTrue(draft.Legal);
-        Assert.AreEqual(draft.Json(), new DuelDecks.Draft(catalog.FromJson(draft.Json())).Json());
+        CheckDraftLimits(catalog, sample);
+        CheckCardBanlists();
+        var albaz = catalog.AllCards.Single(c => c.id == 68468459);
+        var variant = catalog.AllCards.First(c => c.alias == albaz.id);
+        var mixed = new DuelDecks.Draft();
+        Assert.IsTrue(mixed.Add(albaz) && mixed.AddSide(variant) && mixed.Add(variant));
+        Assert.AreEqual(3, mixed.TotalCopies(albaz));
+        Assert.IsFalse(mixed.CanAdd(variant));
         foreach (string name in new[] { "", "..", "A.", @"A\B", "../Default", "NUL.json", "COM2", "a:b", "<tag>" })
             Assert.IsFalse(DuelDecks.ValidName(name), name);
         Assert.IsTrue(DuelDecks.ValidName("练习 1"));
@@ -69,12 +407,22 @@ public static class DuelDeckChecks
             Ruleset = DuelDecks.Ruleset.NoRules,
             Banlist = "Era-2026"
         };
-        for (int i = 0; i < 4; i++) Assert.IsTrue(meta.Add(sample));
+        for (int i = 0; i < 3; i++) Assert.IsTrue(meta.Add(sample));
+        Assert.IsFalse(meta.Add(sample));
+        Assert.AreEqual(DuelDecks.DeckIssue.EraMain, meta.Issue);
+        var filler = DistinctMain(catalog, sample).Skip(1).Take(40).ToArray();
+        foreach (var card in filler.Take(26)) Assert.IsTrue(meta.Add(card));
+        Assert.AreEqual(29, meta.Main);
+        Assert.AreEqual(DuelDecks.DeckIssue.EraMain, catalog.Preview(meta.Json()).Issue);
+        Assert.IsTrue(meta.Add(filler[26]));
+        Assert.AreEqual(30, meta.Main);
+        Assert.IsTrue(catalog.Preview(meta.Json()).Legal);
+        foreach (var card in filler.Skip(27).Take(10)) Assert.IsTrue(meta.Add(card));
         Assert.IsTrue(meta.Legal);
         Assert.IsTrue(meta.ToggleSignature(sample.id));
         Assert.IsTrue(meta.IsSignature(sample.id));
         Assert.IsFalse(meta.ToggleSignature(99999999));
-        var otherCards = catalog.AllCards.Where(c => DuelDecks.Deckable(c) && c.id != sample.id).Take(3).ToArray();
+        var otherCards = filler.Skip(37).ToArray();
         foreach (var c in otherCards) Assert.IsTrue(meta.Add(c));
         Assert.IsTrue(meta.ToggleSignature(otherCards[0].id));
         Assert.IsTrue(meta.ToggleSignature(otherCards[1].id));
@@ -86,11 +434,51 @@ public static class DuelDeckChecks
         Assert.AreEqual(DuelDecks.Ruleset.NoRules, reloaded.Ruleset);
         Assert.AreEqual("Era-2026", reloaded.Banlist);
         CollectionAssert.AreEqual(meta.Signatures, reloaded.Signatures);
-        Assert.AreEqual(4, reloaded.Count(sample.id));
+        Assert.AreEqual(3, reloaded.Count(sample.id));
+        var oldDeck = JObject.Parse(metaJson);
+        oldDeck["main"].Single(c => (int)c["id"] == sample.id)["copies"] = 4;
+        var editable = catalog.Preview(oldDeck.ToString());
+        Assert.AreEqual(4, editable.Count(sample.id));
+        Assert.AreEqual(DuelDecks.DeckIssue.Copies, editable.Issue);
+        editable.Ruleset = DuelDecks.Ruleset.MasterRule;
+        Assert.AreEqual(DuelDecks.DeckIssue.Copies, editable.Issue);
+        Assert.IsTrue(editable.Remove(sample.id));
+        Assert.IsTrue(editable.Legal);
+        editable.Ruleset = DuelDecks.Ruleset.NoRules;
+        Assert.AreEqual(metaJson, editable.Json());
         reloaded.Ruleset = DuelDecks.Ruleset.MasterRule;
-        Assert.IsFalse(reloaded.Legal, "4 copies must be illegal under MasterRule");
+        Assert.IsTrue(reloaded.Legal);
         Assert.IsTrue(reloaded.Remove(otherCards[0].id));
         Assert.IsFalse(reloaded.IsSignature(otherCards[0].id), "Removing last copy clears signature");
+        int right = otherCards[1].id;
+        CollectionAssert.AreEqual(new[] { sample.id, 0, right }, reloaded.Signatures);
+        Assert.AreEqual(2, reloaded.SignatureCount);
+        Assert.IsFalse(reloaded.IsSignature(0));
+        Assert.IsFalse(reloaded.ToggleSignature(0, 1));
+        Assert.IsFalse(reloaded.ToggleSignature(otherCards[0].id, 0));
+        Assert.IsFalse(reloaded.ToggleSignature(sample.id, -1));
+        Assert.IsFalse(reloaded.ToggleSignature(sample.id, 3));
+        CollectionAssert.AreEqual(new[] { sample.id, 0, right }, reloaded.Signatures);
+        Assert.IsTrue(reloaded.ToggleSignature(sample.id, 0));
+        reloaded.Ruleset = DuelDecks.Ruleset.NoRules;
+        string rightOnly = reloaded.Json();
+        CollectionAssert.AreEqual(new[] { 0, 0, right }, JObject.Parse(rightOnly)["signatures"].Values<int>());
+        var positioned = new DuelDecks.Draft(catalog.FromJson(rightOnly), rightOnly);
+        CollectionAssert.AreEqual(new[] { 0, 0, right }, positioned.Signatures);
+        Assert.AreEqual(1, positioned.SignatureCount);
+        Assert.IsTrue(positioned.ToggleSignature(otherCards[2].id));
+        CollectionAssert.AreEqual(new[] { otherCards[2].id, 0, right }, positioned.Signatures);
+        Assert.IsTrue(positioned.ToggleSignature(right, 1));
+        CollectionAssert.AreEqual(new[] { otherCards[2].id, right }, positioned.Signatures);
+        Assert.IsTrue(positioned.ToggleSignature(sample.id, 1));
+        Assert.IsFalse(positioned.IsSignature(right));
+        Assert.IsTrue(positioned.ToggleSignature(sample.id, 0));
+        CollectionAssert.AreEqual(new[] { sample.id }, positioned.Signatures);
+        Assert.IsTrue(positioned.Remove(sample.id));
+        Assert.IsTrue(positioned.IsSignature(sample.id), "Remaining copies retain the signature");
+        Assert.IsTrue(positioned.ToggleSignature(sample.id));
+        Assert.AreEqual(0, positioned.SignatureCount);
+        Assert.IsNull(JObject.Parse(positioned.Json())["signatures"]);
         var bd = reloaded.GetBreakdown();
         Assert.AreEqual(reloaded.Main, bd.Monsters + bd.Spells + bd.Traps);
         Assert.AreEqual(reloaded.Extra, bd.Fusion + bd.Synchro + bd.Xyz + bd.Link + bd.OtherExtra);
@@ -99,5 +487,19 @@ public static class DuelDeckChecks
             "Dictionary_UI", "dictionary_DuelBuilder.json")))["Dictionary"]["Entries"];
         CollectionAssert.AreEquivalent(((JObject)labels["en-us"]).Properties().Select(p => p.Name),
             ((JObject)labels["zh-cn"]).Properties().Select(p => p.Name));
+        foreach (string language in new[] { "en-us", "zh-cn" })
+        {
+            Assert.AreEqual("ERAOCG", (string)labels[language]["deck_builder_ruleset_NoRules"]);
+            StringAssert.Contains("30", (string)labels[language]["deck_builder_issue_EraMain"]);
+            void CheckSymbol(string key, string symbol, string color)
+            {
+                var text = (string)labels[language]["deck_builder_gender_" + key];
+                StringAssert.Contains(color, text);
+                Assert.AreEqual(symbol, System.Text.RegularExpressions.Regex.Replace(text, "<[^>]+>", ""));
+            }
+            CheckSymbol("Female", "♀", "#FFCCFF");
+            CheckSymbol("Male", "♂", "#66BFFF");
+            CheckSymbol("Futanari", "♀♂", "#C070C0");
+        }
     }
 }

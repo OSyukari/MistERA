@@ -78,6 +78,7 @@
     },
     {
       "id": 35269904,
+      "alternateArt": [35269905],
       "name": "Triple Tactics Thrust",
       "type": "Spell Card",
       "race": "Normal",
@@ -506,12 +507,15 @@
                   "Graveyard"
                 ],
                 "filter": {
+                  "cardId": 68468459,
+                  "hasLevel": true,
+                  "maxLevel": 4
+                },
+                "alternativeFilter": {
+                  "referencesCard": 68468459,
                   "monster": true,
-                  "maxLevel": 4,
-                  "anyTag": [
-                    "Fallen of Albaz",
-                    "Mentions Albaz"
-                  ]
+                  "hasLevel": true,
+                  "maxLevel": 4
                 }
               },
               "ifSuccess": true,

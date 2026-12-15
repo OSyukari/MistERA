@@ -405,6 +405,9 @@ globalThis.Live = (() => {
     openingDialog.replaceChildren(element("div","Evil Twin mirror","eyebrow"),element("h2","New duel"),
       fields,element("p","Both players start with five cards. The first player skips the opening draw."),issue);
     const actions = element("div",null,"opening-actions");
+    if (!game) actions.append(button("Calculator", () => {
+      if (!starting) { cancel(); byId("openingMode").click(); }
+    }));
     actions.append(button("Cancel",() => { if (!starting) cancel(); }),button("Start duel",() => start(),"opening-start"));
     openingDialog.append(actions);
     if (game?.save.opening) {
@@ -957,9 +960,14 @@ globalThis.Live = (() => {
     const show = async () => {
       if (dragging || boardPick) return;
       const image = detail = artwork(c);
-      preview.replaceChildren(detail, element("h2", c.name), element("p", details(c, all), "meta"));
+      preview.replaceChildren(detail, element("h2", c.name));
+      if (all) preview.append(element("p", details(c, all), "meta"));
       preview.dataset.left = String(node.getBoundingClientRect().left > innerWidth / 2);
       preview.hidden = false;
+      if (!all) {
+        preview.append(element("small", "ID " + c.id), element("p", c.text));
+        return;
+      }
       const info = (await cardCatalog())?.get(c.id);
       if (info && preview.firstElementChild === image) {
         const stats = [info.type];
@@ -1078,9 +1086,11 @@ globalThis.Live = (() => {
       select({card:c, choices, debug:debug ? selection.debug : null, title:"Choose a move"});
     };
   }
-  return {card, pile, zone};
+  return {card, pile, zone, hover, hidePreview:() => preview.hidden = true};
 })();
 
 // Wait until the preset loader has finished touching the shared board.
-globalThis.boardReady.then(() => byId("quickDuel").onclick());
+globalThis.boardReady.then(() => {
+  if (globalThis.location?.hash !== "#calculator") byId("quickDuel").onclick();
+});
 

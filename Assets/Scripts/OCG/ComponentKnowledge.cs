@@ -4,6 +4,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -23,7 +24,7 @@ namespace MistEra.Duels
         {
             // Store only observed steps and zone changes. Recompute roles and all lookup
             // tables against the receiving deck, which can have different search targets.
-            private sealed class Module
+            internal sealed class Module
             {
                 public int version;
                 public string name;
@@ -31,7 +32,7 @@ namespace MistEra.Duels
                 public List<Route> parts = new List<Route>();
             }
 
-            private sealed class Route
+            internal sealed class Route
             {
                 public string[] steps;
                 public int[][] consumed, products;
@@ -44,11 +45,18 @@ namespace MistEra.Duels
                 return Convert.ToBase64String(hash.ComputeHash(Encoding.UTF8.GetBytes(text)));
             }
 
-            private Dictionary<int, string> Definitions()
+            private Dictionary<int, string> Definitions(bool activeOnly)
             {
                 // The catalog serializer preserves effect type discriminators and excludes
                 // prepared candidate lists. Never modify the shared definitions to hash them.
-                using var input = new StringReader(graph.catalog.ToJson());
+                var db = graph.catalog;
+                if (activeOnly)
+                {
+                    // The shared catalog can contain hundreds of unrelated definitions.
+                    db = new CardsDB { data = new List<CardsDB.CardInfo>(graph.Count) };
+                    foreach (var piece in graph.Pieces) db.data.Add(piece.card);
+                }
+                using var input = new StringReader(db.ToJson());
                 using var reader = new JsonTextReader(input) { DateParseHandling = DateParseHandling.None };
                 var hashes = new Dictionary<int, string>();
                 foreach (JObject card in JObject.Load(reader)["data"])
@@ -125,7 +133,7 @@ namespace MistEra.Duels
 
             // An edge to a different module is valid only when its exact destination
             // survived validation. Input order and the set of loaded modules are arbitrary.
-            private static string Address(string key, SortedSet<int> ids, Dictionary<int, string> hashes)
+            internal static string Address(string key, SortedSet<int> ids, Dictionary<int, string> hashes)
             {
                 var signature = new StringBuilder(key);
                 foreach (int id in ids) signature.Append('|').Append(hashes[id]);
@@ -135,53 +143,80 @@ namespace MistEra.Duels
             public Dictionary<string, string> ExportModules(Func<int, string> module)
             {
                 if (module == null) throw new ArgumentNullException(nameof(module));
-                var hashes = Definitions();
+                var result = new Dictionary<string, string>();
+                var serializer = JsonSerializer.Create();
+                foreach (var group in BuildModules(module, CancellationToken.None).Values)
+                    result.Add(group.name, JObject.FromObject(group, serializer).ToString(Formatting.None));
+                return result;
+            }
+
+            // The player cache stores one module per exact component address. Multiple
+            // revisions of the same card can then coexist without mixing their hashes.
+            internal Dictionary<string, Module> BuildModules(Func<int, string> module, CancellationToken token)
+            {
+                var hashes = Definitions(module == null);
                 var groups = new Dictionary<string, Module>();
                 var routes = new Dictionary<Component, Route>();
                 var addresses = new Dictionary<Component, string>();
                 foreach (var pair in parts)
                 {
+                    token.ThrowIfCancellationRequested();
                     var part = pair.Value;
                     var ids = new SortedSet<int>();
                     if (!ReadSteps(part.steps, ids, new List<(PlayKind, int, int)>(), out _))
+                    {
+                        // Some live moves (for example changing position) have no portable signature.
+                        if (module == null) continue;
                         throw new InvalidOperationException("Invalid component signature.");
+                    }
                     var route = new Route { steps = part.steps, consumed = Pack(part.consumed, ids),
                         products = Pack(part.products, ids) };
                     if (!ids.IsSubsetOf(hashes.Keys)) continue;
-                    string name = module(part.sourceId);
+                    string address = Address(pair.Key, ids, hashes);
+                    string name = module == null ? address : module(part.sourceId);
                     if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Missing module name.", nameof(module));
                     if (!groups.TryGetValue(name, out var group))
                         groups.Add(name, group = new Module { version = 1, name = name });
                     foreach (int id in ids) group.definitions[id] = hashes[id];
                     group.parts.Add(route);
                     routes.Add(part, route);
-                    addresses.Add(part, Address(pair.Key, ids, hashes));
+                    addresses.Add(part, address);
                 }
                 foreach (var pair in routes)
                     foreach (var successor in pair.Key.next)
                         if (addresses.TryGetValue(successor, out var address)) pair.Value.next.Add(address);
-                var result = new Dictionary<string, string>();
-                var serializer = JsonSerializer.Create();
-                foreach (var group in groups.Values)
-                    result.Add(group.name, JObject.FromObject(group, serializer).ToString(Formatting.None));
-                return result;
+                return groups;
             }
 
             internal void LoadModules(IEnumerable<string> jsons)
             {
-                var hashes = Definitions();
-                var accepted = new Dictionary<string, Component>();
-                var links = new List<(Component from, List<string> next)>();
                 var serializer = JsonSerializer.Create(new JsonSerializerSettings
                 {
                     TypeNameHandling = TypeNameHandling.None, MetadataPropertyHandling = MetadataPropertyHandling.Ignore,
                     CheckAdditionalContent = true, MaxDepth = 16
                 });
-                foreach (string json in jsons)
+                IEnumerable<Module> Read()
                 {
-                    using var reader = new JsonTextReader(new StringReader(json));
-                    var group = serializer.Deserialize<Module>(reader);
+                    foreach (string json in jsons)
+                    {
+                        using var reader = new JsonTextReader(new StringReader(json));
+                        yield return serializer.Deserialize<Module>(reader);
+                    }
+                }
+                BindModules(Read(), false, CancellationToken.None);
+            }
+
+            internal void BindModules(IEnumerable<Module> modules, bool byAddress, CancellationToken token)
+            {
+                portablePatterns = byAddress;
+                var hashes = Definitions(byAddress);
+                var accepted = new Dictionary<string, Component>();
+                var links = new List<(Component from, List<string> next)>();
+                foreach (var group in modules)
+                {
+                    token.ThrowIfCancellationRequested();
                     if (group == null || group.version != 1 || group.definitions == null || group.parts == null) continue;
+                    if (byAddress && !Compatible(group.definitions.Keys, hashes, group.definitions)) continue;
                     foreach (var route in group.parts)
                     {
                         var ids = new SortedSet<int>();
@@ -191,10 +226,12 @@ namespace MistEra.Duels
                         var products = Unpack(route.products, ids);
                         if (consumed == null || products == null || !Compatible(ids, hashes, group.definitions)) continue;
                         string key = string.Join("|", route.steps);
+                        string address = Address(key, ids, hashes);
+                        if (byAddress && group.name != address) continue;
                         var part = Register(key, new Component { sourceId = moves[0].id, roles = roles,
                             steps = route.steps, consumed = consumed, products = products });
                         actions.UnionWith(moves);
-                        accepted[Address(key, ids, hashes)] = part;
+                        accepted[address] = part;
                         if (route.next != null) links.Add((part, route.next));
                     }
                 }
@@ -204,7 +241,7 @@ namespace MistEra.Duels
                             link.from.next.Add(target);
             }
 
-            private static bool Compatible(SortedSet<int> ids, Dictionary<int, string> current,
+            private static bool Compatible(IEnumerable<int> ids, Dictionary<int, string> current,
                 Dictionary<int, string> stored)
             {
                 foreach (int id in ids)

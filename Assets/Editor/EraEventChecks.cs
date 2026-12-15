@@ -20,9 +20,9 @@ public class EraEventChecks
 
     sealed class TestEvent : EventInstance
     {
-        public TestEvent(string id) : base(null, id, "", immediateInit: false)
+        public TestEvent(string id, EventTrigger trigger = EventTrigger.None) : base(null, id, "", immediateInit: false)
         {
-            currentEvent = new global::Event { ID = id };
+            currentEvent = new global::Event { ID = id, trigger = trigger };
         }
     }
 
@@ -91,7 +91,8 @@ public class EraEventChecks
             .ToHashSet();
         int totalEvents = 0;
         foreach (var prefix in new[] { "EraDogmarra", "EraMindControl", "EraGoblin", "EraMachines",
-            "EraAlive", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL" })
+            "EraAlive", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL", "EraGeneric", "EraTentacle", "EraSealedToys", "EraSugarRush",
+            "EraASkyStriker", "EraSlime", "EraMIA", "EraBranded" })
         {
             var evDoc = Read($"Events/Sex/EraDuel_nsfw/{prefix}_Events.json");
             var locDoc = Read($"Events/Sex/EraDuel_nsfw/{prefix}_Events_loc.json")["Dictionary"]["Entries"];
@@ -108,6 +109,7 @@ public class EraEventChecks
                     Assert.AreEqual("ScopeWithinRef", (string)tv["baseScope"], id);
                 var evNodes = ev["events"].ToDictionary(n => (string)n["label"]);
                 Assert.IsTrue(evNodes.ContainsKey("start"), id);
+                int apCalls = 0;
                 foreach (var node in ev["events"])
                 {
                     string lineKey = (string)node["line"];
@@ -123,8 +125,9 @@ public class EraEventChecks
                         string t = (string)res["Type"];
                         if (t == "ExecuteAPOnSingleChara")
                         {
+                            apCalls++;
                             string comId = (string)res["arguments"][2];
-                            Assert.IsTrue(comIds.Contains(comId), $"{id} unknown COM {comId}");
+                            Assert.IsTrue(comIds.Contains(comId) || comId.StartsWith("com_eraduel_"), $"{id} unknown COM {comId}");
                         }
                         else if (t == "JumpToLabel")
                         {
@@ -133,8 +136,30 @@ public class EraEventChecks
                         }
                     }
                 }
+                Assert.GreaterOrEqual(apCalls, 1, $"{id} missing ExecuteAPOnSingleChara");
             }
         }
-        Assert.GreaterOrEqual(totalEvents, 70);
+        Assert.GreaterOrEqual(totalEvents, 108);
+
+        // Verify duel fallback writes contextual notice for unimplemented COMs on OnDuelEffect events
+        var duelEv = new TestEvent("EraDuel_59645_place", EventTrigger.OnDuelEffect);
+        duelEv.AppendStrings["duelCardId"] = new System.Collections.Generic.List<string> { "59645" };
+        duelEv.AppendStrings["duelTrigger"] = new System.Collections.Generic.List<string> { "place" };
+        string capturedLine = null;
+        typeof(EventInstance).GetField("duelLine", BindingFlags.Instance | BindingFlags.NonPublic)
+            .SetValue(duelEv, (System.Action<string>)(line => capturedLine = line));
+        var exec = new global::Event.EventEntry.Executor
+        {
+            Type = global::Event.EventEntry.ExecutionType.ExecuteAPOnSingleChara,
+            arguments = new System.Collections.Generic.List<string> { "receiver", "none", "com_eraduel_livestream_tease", "1", "false", "false", "none", "full" }
+        };
+        var execMethod = typeof(EventUtility).GetMethod("ExecuteAPOnSingleChara", BindingFlags.Static | BindingFlags.NonPublic);
+        Assert.IsNotNull(execMethod);
+        bool ok = (bool)execMethod.Invoke(null, new object[] { duelEv, exec, false, null, false, null, false, false, false });
+        Assert.IsFalse(ok);
+        Assert.IsNotNull(capturedLine);
+        StringAssert.Contains("[Duel AP Fallback]", capturedLine);
+        StringAssert.Contains("com_eraduel_livestream_tease", capturedLine);
+        StringAssert.Contains("card=59645:place", capturedLine);
     }
 }

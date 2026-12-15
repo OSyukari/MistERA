@@ -7,6 +7,7 @@
     <DefineConstants>$(DefineConstants);DUEL_DIAGNOSTICS</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="Calculator/PlayerCalculator.csproj" Aliases="player" />
     <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildToolsPath)/Newtonsoft.Json.dll" />
     <Compile Include="Program.cs;KnowledgeStore.cs" />
     <Compile Include="BoardHost.cs;LineReport.cs;Scenarios.cs;Diagnostics.cs;BoardChecks.cs" />
@@ -19,13 +20,16 @@
     <Compile Include="$(Rules)/DuelDamage.cs" Link="Rules/DuelDamage.cs" />
     <Compile Include="$(Rules)/DuelEra*.cs" Link="Rules/%(Filename)%(Extension)" />
     <Compile Include="$(Rules)/DuelBranded.cs" Link="Rules/DuelBranded.cs" />
+    <Compile Include="$(Rules)/Duel*Support.cs" Link="Rules/%(Filename)%(Extension)" />
     <Compile Include="$(Rules)/DuelWitchcrafter.cs" Link="Rules/DuelWitchcrafter.cs" />
     <Compile Include="$(Rules)/DuelDracotail.cs" Link="Rules/DuelDracotail.cs" />
     <Compile Include="$(Rules)/DuelForest.cs" Link="Rules/DuelForest.cs" />
     <Compile Include="$(Rules)/DeckCatalog.cs;$(Rules)/ComponentKnowledge.cs" Link="Rules/%(Filename)%(Extension)" />
+    <Compile Include="$(Rules)/DuelDecks.cs;$(Rules)/DeckProbability.cs" Link="Rules/%(Filename)%(Extension)" />
     <Compile Include="$(Rules)/DuelStriker.cs;$(Rules)/DuelElfnote.cs;$(Rules)/DuelTactics.cs;$(Rules)/DuelSynchro.cs" Link="Rules/%(Filename)%(Extension)" />
     <Compile Include="$(Rules)/cards.cs;$(Rules)/CardDefinitions.cs;$(Rules)/FieldRegistry.cs;
                       $(Rules)/ComboAssembly.cs;$(Rules)/ComboBoard.cs;$(Rules)/ComboDiscovery.cs;
+                      $(Rules)/ComboTraining.cs;$(Rules)/ComboPlanning.cs;$(Rules)/EraBoardEvaluation.cs;
                       $(Rules)/DeckAnalysis.cs;$(Rules)/DeckAnalysisSearch.cs;
                       $(Rules)/DuelAbility.cs;$(Rules)/DuelChain.cs;$(Rules)/DuelEquipment.cs;
                       $(Rules)/DuelMaterials.cs;$(Rules)/DuelProcedures.cs;$(Rules)/DuelState.cs;

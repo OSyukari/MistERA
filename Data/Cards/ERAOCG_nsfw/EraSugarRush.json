@@ -1,0 +1,604 @@
+{
+  "Cards": {
+    "modules": {
+      "EraSugarRush": {
+        "order": 330,
+        "data": [
+          {
+            "id": 59680,
+            "name": "Sugar Rush☆Pastry Chef",
+            "type": "Synchro Monster",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 4,
+            "atk": 1200,
+            "def": 1800,
+            "eraGender": "Female",
+            "desc": "1 Tuner + 1+ non-Tuner monsters. If Special Summoned: Add 1 'Sugar Rush' or 'Trip Treat' card from Deck to hand.",
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 4,
+              "tunerCount": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": true
+                },
+                {
+                  "min": 1,
+                  "max": 3,
+                  "tuner": false
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "anyTag": [
+                          "SugarRush",
+                          "TripTreat"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59681,
+            "name": "Sugar Rush☆Ace Bartender",
+            "type": "XYZ Monster",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "race": "Fiend",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 1500,
+            "def": 1500,
+            "eraGender": "Male",
+            "generatedCards": [
+              179680
+            ],
+            "desc": "2 Level 4 monsters. Quick Effect: Detach 2 materials and target 1 face-up opponent's monster; negate its effects.",
+            "recipe": {
+              "kind": "Xyz",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "minLevel": 4,
+                      "maxLevel": 4
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "bartenderLock",
+                "eraEvent": "bartender",
+                "from": "Monster",
+                "timing": "Fast",
+                "detach": 2,
+                "cost": {
+                  "zone": "Attached",
+                  "attachedToSelf": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence",
+                    "duration": "UntilLeaves"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59682,
+            "name": "Sugar Rush☆Pharmacist",
+            "type": "Fusion Monster",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1800,
+            "def": 1200,
+            "eraGender": "Female",
+            "desc": "2 'Happy Friend' monsters. If Special Summoned: Mill 3 cards. When a 'Sugar Rush' Spell/Trap activates: Draw 2, then discard 2.",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "cardId": 179680
+                    },
+                    {
+                      "tag": "SugarRush",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "cycleDraw",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Draw",
+                    "count": 2
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Discard",
+                    "choice": {
+                      "zone": "Hand"
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Discard",
+                    "choice": {
+                      "zone": "Hand"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 179680,
+            "name": "Happy Friend",
+            "type": "Token",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "desc": "Generated by 'Sugar Rush' cards."
+          },
+          {
+            "id": 79680,
+            "name": "Sugar Rush★Chocolate",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "generatedCards": [
+              179680
+            ],
+            "desc": "Opponent gains 500 LP, and you can add 1 'Trip Treat' card from your Deck to your hand.",
+            "abilities": [
+              {
+                "id": "sugarChoco",
+                "eraEvent": "sugar_drug",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 500,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "optional": true,
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "TripTreat"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79681,
+            "name": "Sugar Rush★Castella",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "generatedCards": [
+              179680
+            ],
+            "desc": "Target 1 face-up opponent's monster: Opponent gains 500 LP and target's effects are negated this turn.",
+            "abilities": [
+              {
+                "id": "sugarCastella",
+                "eraEvent": "sugar_drug",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 500,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence",
+                    "duration": "Turn"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79682,
+            "name": "Sugar Rush★Butter Cookie",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "desc": "Discard 1 'Sugar Rush' card: Opponent gains 500 LP and you draw 2 cards.",
+            "abilities": [
+              {
+                "id": "sugarCookie",
+                "eraEvent": "sugar_drug",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "cost": {
+                  "zone": "Hand",
+                  "filter": {
+                    "tag": "SugarRush"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 500,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79684,
+            "name": "Trip Treat Truck!",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "TripTreat",
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "desc": "Field Spell. Allows activating 'Sugar Rush' Quick-Play Spells/Traps from hand. Return 2 'Sugar Rush' cards from GY to Deck: Draw 1.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              },
+              {
+                "id": "truckCycle",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "CopyTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "SugarRush"
+                  }
+                },
+                "minimum": 2,
+                "payTo": "Deck",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Draw",
+                    "count": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79685,
+            "name": "Trip Treat Paradise",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "TripTreat",
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "desc": "Opponent gains 2000 LP and triggers the Trip Treat Paradise euphoria event.",
+            "abilities": [
+              {
+                "id": "paradise",
+                "eraEvent": "paradise",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 2000,
+                    "opponent": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79686,
+            "name": "Treat Pusher",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "TripTreat",
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "desc": "Add 1 'Sugar Rush' Quick-Play Spell or Normal Trap from your Deck to your hand.",
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "SugarRush",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99680,
+            "name": "Sugar Rush★Craft Cola",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "desc": "Can be activated from hand. Opponent gains 500 LP, and you can Special Summon 1 'Sugar Rush' monster from your Extra Deck.",
+            "abilities": [
+              {
+                "id": "sugarCola",
+                "eraEvent": "sugar_drug",
+                "from": "BackRow",
+                "alternateFrom": "Hand",
+                "dispose": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 500,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "optional": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "SugarRush",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99681,
+            "name": "Sugar Rush★Lemonade",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "desc": "Can be activated from hand. Target 1 Spell/Trap opponent controls: Opponent gains 500 LP and destroy that target.",
+            "abilities": [
+              {
+                "id": "sugarLemonade",
+                "eraEvent": "sugar_drug",
+                "from": "BackRow",
+                "alternateFrom": "Hand",
+                "dispose": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "BackRow",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 500,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99682,
+            "name": "Sugar Rush★Ice Cream",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "SugarRush",
+              "E.R.A"
+            ],
+            "archetype": "SugarRush",
+            "desc": "Can be activated from hand. Opponent gains 500 LP, and you can Special Summon 1 'Sugar Rush' monster from your Extra Deck.",
+            "abilities": [
+              {
+                "id": "sugarIceCream",
+                "eraEvent": "sugar_drug",
+                "from": "BackRow",
+                "alternateFrom": "Hand",
+                "dispose": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 500,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "optional": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "SugarRush",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

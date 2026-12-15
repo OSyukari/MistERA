@@ -23,13 +23,14 @@ namespace MistEra.Duels
             string dedicated = Dedicated(identity);
             if (dedicated != null) return dedicated;
             // Do not turn a genderless monster into an eligible target for a gendered effect.
-            if (card == null || (card.eraGender != "Male" && card.eraGender != "Female")) return null;
+            if (card == null || (card.eraGender != "Male" && card.eraGender != "Female" && card.eraGender != "Futanari")) return null;
+            string suffix = card.eraGender == "Male" ? "Male" : "Female";
             switch (card.race)
             {
-                case "Machine": return "era_duel_android_" + card.eraGender;
-                case "Dragon": return "era_duel_dragon_" + card.eraGender;
-                case "Spellcaster": return "era_duel_magician_" + card.eraGender;
-                default: return "era_duel_human_" + card.eraGender;
+                case "Machine": return "era_duel_android_" + suffix;
+                case "Dragon": return "era_duel_dragon_" + suffix;
+                case "Spellcaster": return "era_duel_magician_" + suffix;
+                default: return "era_duel_human_" + suffix;
             }
         }
 
@@ -46,6 +47,17 @@ namespace MistEra.Duels
                 if (result == null || actor.RefID < result.RefID) result = actor;
             }
             return result;
+        }
+
+        internal static string TemporaryName(int identity, CardsDB.CardInfo card)
+        {
+            string id = Dedicated(identity);
+            if (id != null && LocalizeDictionary.Instance?.Index != null)
+            {
+                var template = scr_System_Serializer.current?.MasterList?.Character_Bases?.GetByID(id);
+                if (template != null) return template.FullName;
+            }
+            return DuelNames.Card(card);
         }
 
         public static Character_Trainable CreateTemporary(int identity, CardsDB.CardInfo card)

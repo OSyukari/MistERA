@@ -325,8 +325,7 @@ namespace MistEra.Duels
 
         private bool CanReviveAfterReturn(int player, int source, int target)
         {
-            var c = cards[target];
-            return (c.card.recipe == null || c.proper) && CanSpecial(player, c.card, c.zone) &&
+            return EligibleSpecialSummon(player, target) &&
                 (MonsterPosition(source) < 5 || Placement(player, false, false) >= 0);
         }
 

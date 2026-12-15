@@ -1,0 +1,26 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "ed_39760_living_part_0": "被加工成MIA能量源件的活体肉块在除外区微微抽搐，源源不断地输出着耻辱的生物电力！",
+        "ed_59760_living_part_0": "MIA捕食者张开冰冷的金属颚爪狠狠撕扯$receiver.firstname$的卡组，将猎物拖入除外区拆解加工！",
+        "ed_59761_living_part_0": "MIA外星生物伸出金属触须扫荡$receiver.firstname$的墓地，将败退的怪兽强行吸走改造为生体零件！",
+        "ed_59762_living_part_0": "MIA终结者的处决红光锁定全场，将$receiver.firstname$的反击彻底抹杀并送入解体流水线！",
+        "ed_79760_torture_process_0": "亿万纳米机械虫顺着皮肤钻入$receiver.firstname$体内疯狂改造神经，将除外区的雌性彻底加工成无意识的活体电池！",
+        "ed_79761_torture_process_0": "金属入侵强袭部队踏平防线，将$receiver.firstname$墓地中的猎物强行铐上冰冷传送带拖往拷问车间！",
+        "ed_99760_torture_process_0": "MIA统治者要塞降下冰冷机械抓手，将$receiver.firstname$一把抓进要塞熔炉改造成凄惨的MIA受害者！",
+        "ed_99761_living_part_0": "MIA自杀炸弹轰然引爆！刺眼的电磁风暴席卷$receiver.firstname$的场地，将防线炸入除外深渊！"
+      },
+      "en-us": {
+        "ed_39760_living_part_0": "Processed into an MIA Power Cell in the Banished zone, the living component twitches as it drains bio-power!",
+        "ed_59760_living_part_0": "MIA Predator tears into $receiver.firstname$'s Deck with cold steel jaws, dragging prey off for processing!",
+        "ed_59761_living_part_0": "MIA Alien sweeps metal tendrils through $receiver.firstname$'s GY, harvesting fallen monsters as living parts!",
+        "ed_59762_living_part_0": "MIA Terminator's crimson targeting laser locks on, annihilating $receiver.firstname$'s activation!",
+        "ed_79760_torture_process_0": "Swarms of MIA Nanocells burrow beneath $receiver.firstname$'s skin, converting banished females into living batteries!",
+        "ed_79761_torture_process_0": "Metal Invasion Assault forces storm the field, chaining $receiver.firstname$'s GY cards onto the processing belt!",
+        "ed_99760_torture_process_0": "MIA Overlord Fortress lowers its steel claw, snatching $receiver.firstname$ inside to convert her into an MIA Victim!",
+        "ed_99761_living_part_0": "MIA Suicide Bomb detonates! A blinding EMP blast rips across $receiver.firstname$'s board, banishing her defenses!"
+      }
+    }
+  }
+}

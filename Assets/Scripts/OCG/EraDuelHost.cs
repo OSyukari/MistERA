@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+#if !DUEL_BRIDGE
 using UnityEngine;
+#endif
 using Move = MistEra.Duels.EraDuelSave.Move;
 using Kind = MistEra.Duels.EraDuelSave.Kind;
 
@@ -12,10 +14,11 @@ namespace MistEra.Duels
         internal int BoardActorId(int slot) => (cards[slot].eraOriginal ?? cards[slot].card).id;
         internal int BoardPileOrder(int slot) => cards[slot].movedAt;
 
-        // Only the canvas preview and a journaled column choice install this
-        // hook. Rule forks, automatic moves and previous saves keep defaults.
+        // Preview, projection and journaled placement share the same legal columns.
         internal sealed class BoardLocation
         {
+            internal int cardId;
+            internal int slot;
             internal int seat;
             internal bool backRow;
             internal int[] options;
@@ -28,6 +31,7 @@ namespace MistEra.Duels
             internal int[] requested;
             internal int viewer;
             internal bool humanReturnsOnly;
+            internal bool calculator;
             internal int Index => requested?.Length ?? 0;
             internal BoardLocation Next => steps.Count > Index ? steps[Index] : null;
         }
@@ -40,7 +44,7 @@ namespace MistEra.Duels
             var c = cards[slot];
             if (pick.humanReturnsOnly && c.player != 0) return;
             bool back = c.zone == CardZone.BackRow;
-            if (back ? c.up && c.card.race == "Field" :
+            if (back ? IsFieldSpell(slot) :
                 c.zone != CardZone.Monster || reason != MoveReason.Summon && reason != MoveReason.Normal &&
                 reason != MoveReason.Move) return;
 
@@ -49,12 +53,13 @@ namespace MistEra.Duels
             bool extra = from == CardZone.ExtraDeck && (c.procedure || byEffectFromExtra);
             bool shared = extra && !c.procedure && c.card.tags?.Contains("DeployableAce") == true;
             bool link = c.card.linkRating > 0 || c.card.id == Vidolium;
-            int[] leaving = back ? null : new[] { slot };
+            bool shifting = !back && from == CardZone.Monster;
+            int[] leaving = back || shifting ? null : new[] { slot };
             var legal = new List<int>(7);
             for (int col = shared ? 5 : 0; col < (back ? 5 : 7); col++)
             {
                 if (back ? ColumnFree(c.player, col, slot) && (c.card.id != Vidolium || col == 0 || col == 4)
-                    : Placement(c.player, extra, link, leaving, col) == col)
+                    : Placement(c.player, extra, !shifting && link, leaving, col) == col)
                     legal.Add(col);
             }
             if (legal.Count == 0) return;
@@ -66,7 +71,10 @@ namespace MistEra.Duels
             int step = pick.steps.Count;
             pick.steps.Add(new BoardLocation {
                 seat = c.player, backRow = back, options = legal.ToArray(), group = group,
-                name = VisibleId(pick.viewer, slot) == 0 ? null : DuelNames.Card(c.card)
+                cardId = c.card.id, slot = slot,
+#if !DUEL_BRIDGE
+                name = pick.calculator || VisibleId(pick.viewer, slot) == 0 ? null : DuelNames.Card(c.card)
+#endif
             });
             if (step < pick.Index)
             {
@@ -90,14 +98,16 @@ namespace MistEra.Duels
     // Only this live session consumes character events. Rule forks have no campaign callbacks.
     public sealed partial class EraDuelHost
     {
+#if !DUEL_BRIDGE
         public static bool Available => scr_System_CentralControl.current != null &&
             !scr_System_CentralControl.current.isSafeMode && DuelCatalog.Current != null;
         public static CardsDB LoadDeck(string module)
         {
             if (module != "EraGoblin" && module != "EraDogmarra" && module != "EraMachines")
                 throw new ArgumentException(nameof(module));
-            return DuelCatalog.Current.FromJson(
-                File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, module + ".json")));
+            var path = DeckCatalog.FindPreset(DuelCatalog.PresetRoot, module + ".json")
+                ?? throw new FileNotFoundException("Missing duel preset " + module, module + ".json");
+            return DuelCatalog.Current.FromJson(File.ReadAllText(path));
         }
 
         public EraDuelSave Save { get; }
@@ -110,6 +120,26 @@ namespace MistEra.Duels
         bool pumping;
         public bool Busy { get; private set; }
         public bool Finished => state.Finished;
+        public bool DarkDuel => state.DarkDuel;
+        public bool CanContinueDarkDuel => state.CanContinueDarkDuel;
+        public void ContinueDarkDuel()
+        {
+            if (!state.CanContinueDarkDuel) return;
+            state.ContinueDarkDuel();
+            Save.darkDuelContinued = true;
+            journal?.AppendLine("Dark duel continued");
+            FlushDiagnostics();
+            Changed?.Invoke();
+        }
+        public void EndDarkDuel()
+        {
+            if (!state.DarkDuelContinued) return;
+            state.EndDarkDuel();
+            Save.darkDuelContinued = false;
+            journal?.AppendLine("Dark duel ended");
+            FlushDiagnostics();
+            Changed?.Invoke();
+        }
         public event Action Changed;
         internal int Viewer => Save.practice ? 0 : state.PendingChoice ? state.ChoosingPlayer : inspectingSeat ?? state.ActivePlayer;
         internal int Life(int seat) => state.Life(seat);
@@ -178,11 +208,13 @@ namespace MistEra.Duels
             // Choosing an unknown top card never opens a deck or portrait.
             foreach (var offer in offers)
             {
+                if (offer.fusionPool != null)
+                    foreach (int material in offer.fusionPool.options) RevealDeckCost(material);
                 if (offer.kind == Kind.Accept && offer.slot >= 0 &&
                     state.ChoiceId(viewer, offer.slot) != 0)
                     Reveal(offer.slot);
                 if (offer.kind == Kind.Activate && offer.materials == null) RevealDeckCost(offer.cost);
-                if (offer.materials != null && (offer.kind == Kind.Activate || offer.kind == Kind.Accept ||
+                if (offer.materials != null && (offer.kind == Kind.Activate || offer.kind == Kind.Accept || offer.kind == Kind.Attack ||
                     offer.kind == Kind.Summon || offer.kind == Kind.SummonDefense))
                     foreach (int slot in offer.materials)
                     {
@@ -198,7 +230,7 @@ namespace MistEra.Duels
 
             void RevealDeckCost(int slot)
             {
-                if (slot >= 0 && result[slot].zone == CardZone.Deck && result[slot].seat == viewer &&
+                if (slot >= 0 && (result[slot].zone == CardZone.Deck || result[slot].zone == CardZone.ExtraDeck) && result[slot].seat == viewer &&
                     result[slot].card == null) Reveal(slot);
             }
 
@@ -249,27 +281,63 @@ namespace MistEra.Duels
               state.ChainCount > 0 ? $" · {Word("Chain")} {state.ChainCount}" : "");
 
         public EraDuelHost(CardsDB first, CardsDB second, EraDuelRoster roster,
-            string firstModule, string secondModule, bool practice = false, bool reflect = true, int firstSeat = 0)
+            string firstModule, string secondModule, bool practice = false, bool reflect = true, int firstSeat = 0,
+            string firstMetadata = null, string secondMetadata = null,
+            DuelDecks.Ruleset ruleset = DuelDecks.Ruleset.MasterRule, string banlist = DuelDecks.DefaultBanlist)
             : this(first, second, new EraDuelSave {
                 format = EraDuelSave.CurrentFormat, firstModule = firstModule, secondModule = secondModule,
-                firstDeck = Snapshot(first), secondDeck = Snapshot(second), practice = practice, reflectExperience = reflect,
+                firstDeck = Snapshot(first, firstMetadata), secondDeck = Snapshot(second, secondMetadata),
+                practice = practice, reflectExperience = reflect,
+                ruleset = ruleset, banlist = DuelDecks.NormalizeBanlist(banlist),
                 firstSeat = firstSeat,
                 roster = roster, seed = unchecked((uint)Environment.TickCount), moves = new List<Move>()
             }, false) { }
 
-        static string Snapshot(CardsDB db)
+        static string Snapshot(CardsDB db, string metadata)
         {
             var main = new List<object>();
             var extra = new List<object>();
             foreach (var card in db.data)
                 if (card.copies > 0)
                     (card.recipe == null ? main : extra).Add(new { card.id, card.copies });
+            if (!string.IsNullOrEmpty(metadata))
+            {
+                var snapshot = Newtonsoft.Json.Linq.JObject.FromObject(new { main, extra });
+                var goals = DuelDecks.ReadGoals(metadata);
+                if (goals.Count > 0) snapshot["goals"] = DuelDecks.WriteGoals(goals);
+                var ruleset = Newtonsoft.Json.Linq.JObject.Parse(metadata)["ruleset"];
+                if (ruleset != null) snapshot["ruleset"] = ruleset;
+                return snapshot.ToString(Newtonsoft.Json.Formatting.None);
+            }
             return Newtonsoft.Json.JsonConvert.SerializeObject(new { main, extra });
         }
+
+        // Match snapshots stay independent of subsequent deck edits, including after restore.
+        readonly List<DuelDecks.Goal>[] seatGoals = new List<DuelDecks.Goal>[2];
+        internal List<DuelDecks.Goal> ViewerGoals => GoalsFor(Viewer);
+
+        internal int ViewerDeckCopies(int id)
+        {
+            // Old presets can reference a removed definition. GetDefinition would throw for it.
+            foreach (var card in plannerDecks[Viewer].data)
+                if (card.id == id) return card.copies;
+            return 0;
+        }
+
+        List<DuelDecks.Goal> GoalsFor(int seat)
+        {
+            if (seatGoals[seat] != null) return seatGoals[seat];
+            string json = seat == 0 ? Save.firstDeck : Save.secondDeck;
+            return seatGoals[seat] = json == null ? new List<DuelDecks.Goal>() : DuelDecks.ReadGoals(json);
+        }
+
+        readonly CardsDB[] plannerDecks;
 
         EraDuelHost(CardsDB first, CardsDB second, EraDuelSave save, bool restore)
         {
             Save = save;
+            plannerDecks = new[] { first, second };
+            practiceDeck = save.practice ? second : null;
             roster.Configure(first.data);
             state = new DuelState(first);
             state.AddDeck(first, 0, save.seed, 5);
@@ -278,11 +346,28 @@ namespace MistEra.Duels
             bool rebuildLog = save.log == null || save.log.Count == 0;
             save.log ??= new List<DuelLogEntry>();
             if (rebuildLog) LogStage();
+            bool firstValid = roster.IsValidDuelist(0);
+            bool secondValid = roster.IsValidDuelist(1);
+            int firstDuelistCard = roster.ResolveDuelist(0) is Character_Trainable d0 && roster.TryGetDuelistCard(d0.RefID, out int c0) ? c0 : 0;
+            int secondDuelistCard = roster.ResolveDuelist(1) is Character_Trainable d1 && roster.TryGetDuelistCard(d1.RefID, out int c1) ? c1 : 0;
+            bool HasEraCards(CardsDB db)
+            {
+                if (db?.data == null) return false;
+                for (int i = 0; i < db.data.Count; i++)
+                {
+                    var card = db.data[i];
+                    if (card.copies <= 0) continue;
+                    if (DuelDecks.IsEraCard(card)) return true;
+                }
+                return false;
+            }
             if (restore)
             {
                 save.CheckDecks(state);
                 // Campaign actors already include these actions. Rebuild only the rule state.
                 state.BindEra(save.genders, null, save.firstGender, save.secondGender);
+                state.BindEraExtended(save.genderStrings, firstValid, secondValid, save.darkDuel, firstDuelistCard, secondDuelistCard);
+                if (save.darkDuelContinued && state.CanContinueDarkDuel) state.ContinueDarkDuel();
                 var legal = new List<Move>();
                 foreach (var move in save.moves)
                 {
@@ -304,16 +389,21 @@ namespace MistEra.Duels
             }
             else
             {
-                string Gender(Character_Trainable c) => c == null ? null : c.isFemale ? "Female" : "Male";
                 save.initialCards = new int[state.Count];
                 for (int i = 0; i < state.Count; i++) save.initialCards[i] = state.EraCard(i).id;
                 save.genders = roster.SnapshotGenders();
-                save.firstGender = Gender(roster.ResolveDuelist(0));
-                save.secondGender = Gender(roster.ResolveDuelist(1));
+                save.genderStrings = roster.SnapshotGenderStrings();
+                save.firstGender = EraDuelRoster.ExactGender(roster.ResolveDuelist(0));
+                save.secondGender = EraDuelRoster.ExactGender(roster.ResolveDuelist(1));
+                // A BOT has no actor for duelist effects, but its deck still sets the rules.
+                save.darkDuel = HasEraCards(first) || HasEraCards(second);
             }
             state.BindEra(save.genders, (actor, target, command) => pending.Enqueue((actor,target,command)),
                 save.firstGender, save.secondGender);
+            state.BindEraExtended(save.genderStrings, firstValid, secondValid, save.darkDuel, firstDuelistCard, secondDuelistCard);
             state.BindEraTriggers(trigger => pendingTriggers.Enqueue(trigger));
+            state.BindDuelistResolvers(ResolveOrRegisterDuelistCard, ComputeSpiritSellerDraw);
+            if (save.darkDuelContinued && state.CanContinueDarkDuel) state.ContinueDarkDuel();
         }
 
         static bool IsSaveError(Exception ex) =>
@@ -331,7 +421,7 @@ namespace MistEra.Duels
             try
             {
                 var catalog = DuelCatalog.Current ?? throw new InvalidDataException("Missing card catalog.");
-                CardsDB Read(string json,string legacy) => json == null ? LoadDeck(legacy) : catalog.FromJson(json);
+                CardsDB Read(string json,string legacy) => json == null ? LoadDeck(legacy) : catalog.FromMatchSnapshot(json);
                 return new EraDuelHost(Read(saved.firstDeck,saved.firstModule), Read(saved.secondDeck,saved.secondModule), saved, true);
             }
             catch (Exception ex) when (IsSaveError(ex))
@@ -350,7 +440,7 @@ namespace MistEra.Duels
                 case Kind.Normal: case Kind.Summon: case Kind.SummonDefense:
                 case Kind.Set: case Kind.Accept: case Kind.Decline: case Kind.Phase: case Kind.NextTurn: return true;
                 case Kind.Resolve:
-                    return !Save.practice || state.BoardLink(state.ChainCount - 1).player == 0;
+                    return state.ChainCount > 0;
                 case Kind.Activate:
                     var ability = state.EraCard(move.slot).abilities[move.abilityIndex];
                     return !ability.toCenter && (ability.inherent || ability.play);
@@ -363,6 +453,10 @@ namespace MistEra.Duels
         DuelState.BoardPlacement Placements(Move move)
         {
             if (Busy || Finished || move.boardRevision != revision || !CanChoosePlacement(move)) return null;
+            // NPC placements are journaled and checked on replay, but the
+            // human should never be prompted to place an NPC's own summon.
+            if (move.kind == Kind.Resolve && Save.practice &&
+                state.BoardLink(state.ChainCount - 1).player != 0) return null;
             if (preview != null && previewMove.Equals(move)) return preview;
             var fork = state.Fork();
             var pick = NewPlacement(move, Viewer);
@@ -423,6 +517,7 @@ namespace MistEra.Duels
                 throw new InvalidDataException("No duel placement for saved column.");
         }
 
+#endif
         static void Play(DuelState state, Move move, int viewer, DuelState.BoardPlacement pick)
         {
             state.arrival = pick;
@@ -465,13 +560,17 @@ namespace MistEra.Duels
                 case Kind.Protect: Require(state.ChooseDestructionReplacement(state.Controller(s), s, move.target)); break;
                 case Kind.Position: Require(state.EraCanChangePosition(s)); state.EraChangePosition(s); break;
                 case Kind.Set: Require(state.TrySet(active, s)); break;
-                case Kind.Attack: Require(state.DeclareAttack(s, move.target)); break;
+                case Kind.Attack:
+                    Require((move.materials == null || move.materials.Length == 1) &&
+                        state.DeclareAttack(s, move.target, move.materials?[0] ?? -1));
+                    break;
                 case Kind.Phase: state.BeginPhase((Phase)move.target); break;
                 case Kind.NextTurn: state.EraNextTurn(); break;
                 default: throw new InvalidDataException("Unknown duel command.");
             }
         }
 
+#if !DUEL_BRIDGE
         string Concealed(int slot)
         {
             int column = state.Column(slot);
@@ -481,7 +580,7 @@ namespace MistEra.Duels
         Character_Trainable Actor(int id)
         {
             var actor = id < 0 ? roster.ResolveDuelist(-id-1) : roster.Resolve(id);
-            if (Save.practice && !Save.reflectExperience &&
+            if (!Save.reflectExperience &&
                 (actor == null || !actor.isTemporaryActor || !roster.Owns(actor.RefID))) return null;
             return actor;
         }
@@ -660,7 +759,7 @@ namespace MistEra.Duels
                     state.CollectSummons(p, groups);
                     foreach (var g in groups)
                         if (slots.Contains(g.slot)) Offer(Name(g.slot) + Group(g.materials),
-                            new Move(Kind.Accept, g.slot, materials:g.materials));
+                            new Move(Kind.Accept, g));
                 }
                 else if (!state.PendingOpening && state.PendingSearchChoice)
                 {
@@ -720,10 +819,10 @@ namespace MistEra.Duels
             foreach (var g in summons)
             {
                 Offer(Word("Summon") + " " + Name(g.slot) + Group(g.materials),
-                    new Move(g.normal ? Kind.Normal : Kind.Summon, g.slot, materials:g.materials));
+                    new Move(g.normal ? Kind.Normal : Kind.Summon, g));
                 if (!g.normal && state.EraCard(g.slot).linkRating==0)
                     Offer(Word("Summon DEF") + " " + Name(g.slot) + Group(g.materials),
-                        new Move(Kind.SummonDefense, g.slot, materials:g.materials));
+                        new Move(Kind.SummonDefense, g));
             }
             for (int i = 0; i < state.Count; i++)
             {
@@ -749,12 +848,19 @@ namespace MistEra.Duels
                     state.EraCard(s).type.EndsWith(" Card", StringComparison.Ordinal) && state.Fork().TrySet(active,s))
                     Offer(Word("Set") + " " + Name(s), new Move(Kind.Set, s));
                 if (state.CurrentPhase != Phase.Battle || state.Zone(s) != CardZone.Monster) continue;
+                var payments = state.AttackPayments(s);
                 for (int j = -1; j < state.Count; j++)
                 {
                     int t = j;
                     if (t >= 0 && (state.Zone(t) != CardZone.Monster || state.Controller(t) == active)) continue;
-                    if (state.Fork().DeclareAttack(s,t))
-                        Offer(Name(s) + " → " + (t == -1 ? Word("Direct attack") : Name(t)), new Move(Kind.Attack, s, t));
+                    for (int k = 0; k < (payments?.Count ?? 1); k++)
+                    {
+                        int payment = payments?[k] ?? -1;
+                        if (!state.Fork().DeclareAttack(s, t, payment)) continue;
+                        Offer(Name(s) + (payment < 0 ? "" : " − " + Name(payment)) +
+                            " → " + (t < 0 ? Word("Direct attack") : Name(t)),
+                            new Move(Kind.Attack, s, t, payment < 0 ? null : new[] { payment }));
+                    }
                 }
             }
             void PhaseOption(Phase phase) => Offer(Word("Proceed") + " · " + Word(phase == Phase.Main && state.CurrentPhase == Phase.Battle ? "Main 2" : phase.ToString()), new Move(Kind.Phase, target:(int)phase));
@@ -772,5 +878,43 @@ namespace MistEra.Duels
             }
             return rows;
         }
+
+        int ResolveOrRegisterDuelistCard(int seat, int fallbackCardId)
+        {
+            var actor = roster.ResolveDuelist(seat);
+            if (actor == null) return 0;
+            if (roster.TryGetDuelistCard(actor.RefID, out int existing)) return existing;
+            if (fallbackCardId > 0) roster.RegisterDuelistCard(actor.RefID, fallbackCardId);
+            return fallbackCardId;
+        }
+
+        int ComputeSpiritSellerDraw(int actorId)
+        {
+            var target = Actor(actorId);
+            var user = roster.ResolveDuelist(0);
+            if (target == null || user == null || target == user) return 1;
+            int permissions = 0;
+            var defs = scr_System_Serializer.current?.MasterList?.PermissionDefinitions?.list;
+            if (defs != null)
+            {
+                foreach (var def in defs)
+                {
+                    if (def == null || string.IsNullOrEmpty(def.ID)) continue;
+                    var pq = PermissionService.Query(target, user, def.ID);
+                    if (string.IsNullOrEmpty(pq.Error) && pq.Sources != PermissionEffectiveSource.None) permissions++;
+                }
+            }
+            int obedience = 0;
+            var rel = target.Relationships?.PeekRelationshipWith(user);
+            if (rel != null)
+            {
+                obedience = (int)(rel.Trust / 50f) + (int)(rel.Fear / 50f);
+                var attitude = target.GetCurrentAttitude();
+                if (attitude != null)
+                    obedience += Math.Max(0, attitude.GetObedienceMod(rel));
+            }
+            return Math.Max(0, (permissions + Math.Max(0, obedience)) / 3);
+        }
+#endif
     }
 }

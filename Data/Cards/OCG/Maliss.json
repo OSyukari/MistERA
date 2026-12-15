@@ -79,6 +79,7 @@
           },
           {
             "id": 69272449,
+            "alternateArt": [69272450],
             "name": "Maliss <P> White Rabbit",
             "type": "Effect Monster",
             "tags": [
@@ -319,6 +320,7 @@
           },
           {
             "id": 68337209,
+            "alternateArt": [68337210],
             "name": "Maliss in Underground",
             "type": "Spell Card",
             "race": "Field",

@@ -1,14 +1,464 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 using MistEra.Duels;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class CardDefinitionTests
 {
+    // Pure catalog and rules checks. No deck library, saved presets or planner cache.
+    [Test]
+    public void OcgTextAndEffects()
+    {
+        var catalog = DeckCatalog.Load(Path.Combine(Application.dataPath, "..", "Data", "Cards"));
+        var db = catalog.FromJson(@"{""main"":[],""extra"":[]}");
+        DuelNameChecks.Run();
+        DogmaSupportChecks.Run(db);
+        DuelTriChecks.Run(db);
+        ToonProtectionChecks.Run(db);
+        ToonCombatChecks.Run(db);
+        CheckToonEffects(db);
+    }
+
+    private static void CheckToonEffects(CardsDB db)
+    {
+        var duel = new DuelState(db);
+        int world = duel.Add(15259703, 0, CardZone.BackRow);
+        int dragon = duel.Add(53183600, 0, CardZone.Hand);
+        int a = duel.Add(64116319, 0, CardZone.Monster);
+        int b = duel.Add(65458948, 0, CardZone.Monster);
+        Assert.IsFalse(duel.TryActivate(0, dragon, 0, a));
+        Assert.IsFalse(duel.TryActivate(0, dragon, 0, costs: new[] { a, a }));
+        Assert.IsTrue(duel.TryActivate(0, dragon, 0, costs: new[] { a, b }));
+        Assert.AreEqual(CardZone.Graveyard, duel.Zone(b));
+        Assert.AreEqual(CardZone.Monster, duel.Zone(dragon));
+
+        duel = new DuelState(db);
+        int soldier = duel.Add(28711704, 0, CardZone.Hand);
+        a = duel.Add(64116319, 0, CardZone.Hand);
+        b = duel.Add(65458948, 0, CardZone.Monster);
+        Assert.IsFalse(duel.TryActivate(0, soldier, 0, soldier));
+        Assert.IsFalse(duel.TryActivate(0, soldier, 0, a));
+        var offers = new List<Activation>();
+        duel.CollectActivations(0, offers);
+        Assert.IsTrue(duel.TryActivate(0, offers.Single(o => o.source == soldier)));
+        Assert.AreEqual(CardZone.Graveyard, duel.Zone(a));
+        Assert.AreEqual(CardZone.Graveyard, duel.Zone(b));
+
+        duel = new DuelState(db);
+        duel.Add(15259703, 0, CardZone.BackRow);
+        int page = duel.Add(27699122, 0, CardZone.Hand);
+        a = duel.Add(65458948, 0, CardZone.Deck);
+        b = duel.Add(64116319, 0, CardZone.Deck);
+        int duplicate = duel.Add(64116319, 0, CardZone.Deck);
+        Assert.IsFalse(duel.TryActivate(0, page, 0));
+        int third = duel.Add(28711704, 0, CardZone.Deck);
+        Assert.IsTrue(duel.TryActivate(0, page, 0));
+        Assert.IsFalse(duel.ResolveTop(a));
+        Assert.IsFalse(duel.ResolveTop(b));
+        Assert.Zero(duel.ChoiceId(0, duplicate));
+        Assert.IsTrue(duel.ResolveTop(third));
+        Assert.AreEqual(1, new[] { a, b, third }.Count(s => duel.Zone(s) == CardZone.Monster));
+        Assert.AreEqual(CardZone.Deck, duel.Zone(duplicate));
+
+        duel = new DuelState(db);
+        int kingdom = duel.Add(43175858, 0, CardZone.Hand);
+        a = duel.Add(65458948, 0, CardZone.Deck);
+        b = duel.Add(64116319, 0, CardZone.Deck);
+        Assert.IsFalse(duel.TryActivate(0, kingdom, 0));
+        third = duel.Add(28711704, 0, CardZone.Deck);
+        page = duel.Add(27699122, 0, CardZone.Hand);
+        Assert.IsTrue(duel.TryActivate(0, kingdom, 0));
+        Assert.IsFalse(duel.TryActivate(0, page, 0), "Kingdom's name is unchanged until resolution");
+        Assert.IsTrue(duel.ResolveTop());
+        foreach (int slot in new[] { a, b, third })
+        {
+            Assert.AreEqual(CardZone.Banished, duel.Zone(slot));
+            Assert.Zero(duel.VisibleId(1, slot));
+        }
+
+        duel = new DuelState(db);
+        int trap = duel.Add(5832914, 1, CardZone.BackRow, false);
+        duel.Add(64116319, 1, CardZone.Monster);
+        int old = duel.Add(64116319, 0, CardZone.Monster);
+        int fresh = duel.Add(79875176, 0, CardZone.Hand);
+        Assert.IsTrue(duel.TryNormalSummon(0, fresh));
+        Assert.IsFalse(duel.TryActivate(1, trap, 0, target: old));
+        Assert.IsTrue(duel.TryActivate(1, trap, 0) && duel.ResolveTop());
+        Assert.AreEqual(CardZone.Deck, duel.Zone(fresh));
+        Assert.AreEqual(CardZone.Monster, duel.Zone(old));
+
+        duel = new DuelState(db);
+        duel.Add(15259703, 0, CardZone.BackRow);
+        duel.Add(65458948, 0, CardZone.Monster);
+        int terror = duel.Add(53094821, 0, CardZone.BackRow, false);
+        int justSet = duel.Add(53094821, 0, CardZone.Hand);
+        Assert.IsTrue(duel.TrySet(0, justSet));
+        int search = duel.Add(89997728, 0, CardZone.Hand);
+        duel.Add(64116319, 0, CardZone.Deck);
+        Assert.IsTrue(duel.TryActivate(0, search, 0));
+        Assert.IsFalse(duel.TryActivate(0, justSet, 0));
+        Assert.IsTrue(duel.TryActivate(0, terror, 0) && duel.ResolveTop());
+        Assert.IsTrue(duel.TopActivationNegated);
+
+        duel = new DuelState(db);
+        duel.Add(15259703, 0, CardZone.BackRow);
+        int lady = duel.Add(64116319, 0, CardZone.Hand);
+        int back = duel.Add(15259703, 1, CardZone.BackRow);
+        Assert.IsTrue(duel.TryActivate(0, lady, 0) && duel.ResolveTop());
+        Assert.AreEqual(CardZone.BackRow, duel.Zone(back));
+
+        duel = new DuelState(db);
+        duel.Add(15259703, 0, CardZone.BackRow);
+        duel.Add(64116319, 1, CardZone.Monster);
+        int cyber = duel.Add(83629030, 0, CardZone.Hand);
+        Assert.IsTrue(duel.TryActivate(0, cyber, 0));
+        Assert.AreEqual(CardZone.Monster, duel.Zone(cyber));
+
+        duel = new DuelState(db);
+        int magician = duel.Add(21296502, 0, CardZone.Monster);
+        a = duel.Add(64116319, 0, CardZone.Hand);
+        b = duel.Add(65458948, 0, CardZone.Hand);
+        third = duel.Add(28711704, 0, CardZone.Deck);
+        duel.Add(15259703, 0, CardZone.Deck);
+        Assert.IsTrue(duel.TryActivate(0, magician, 0, a) && duel.ResolveTop(third));
+        Assert.IsFalse(duel.TryActivate(0, magician, 1, b), "Both modes share one use");
+
+        duel = new DuelState(db);
+        int bookmark = duel.Add(91500017, 0, CardZone.Hand);
+        duel.Add(89997728, 0, CardZone.Deck);
+        Assert.IsFalse(duel.TryActivate(0, bookmark, 0));
+        int comic = duel.Add(33453260, 0, CardZone.Deck);
+        Assert.IsTrue(duel.TryActivate(0, bookmark, 0) && duel.ResolveTop(comic));
+        Assert.AreEqual(CardZone.Hand, duel.Zone(comic));
+    }
+
+    private sealed class DeckCompositionInput : BaseInput
+    {
+        public override string compositionString => "ju";
+    }
+
+    private static DuelCanvasControls CreateCopyScreen(Transform parent)
+    {
+        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/Scenes/GameLoop/Duel/Canvas_DeckBuilder.prefab");
+        var controls = Object.Instantiate(prefab, parent, false).GetComponent<DuelCanvasControls>();
+        controls.gameObject.SetActive(false);
+        controls.Initialize();
+        controls.PrepareBuilderLayout();
+        controls.gameObject.SetActive(true);
+        Assert.AreEqual("NameMenu", controls.CopyName.transform.parent.name);
+        Assert.AreSame(controls.CopyName, controls.CopyName.GetComponent<scr_inputFieldLink>().self_inputfield);
+        Assert.Zero(controls.CopyName.onValueChanged.GetPersistentEventCount());
+        Assert.AreEqual("", controls.CopyName.text);
+        Assert.IsFalse(controls.transform.Find("NamePane").gameObject.activeSelf);
+        return controls;
+    }
+
+    [Test]
+    public void DeckEditorCopyLimitsAndControls()
+    {
+        DeckLearningChecks.Run();
+        CalculatorFoldTests.RouteDetailsFoldTogetherAndResetOnReuse();
+        DuelDeckChecks.Run();
+        EraSaveChecks.CheckArtwork();
+        EraSaveChecks.CheckBuilderPages();
+    }
+
+    [Test]
+    public void DeckCopyOverlay()
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var host = new GameObject("Deck copy overlay", typeof(Canvas));
+        var previousControl = scr_System_CentralControl.current;
+        var previousLanguage = LocalizeDictionary.Instance;
+        var language = typeof(LocalizeDictionary).GetProperty("Instance");
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.NonPublic | BindingFlags.Static);
+        var previousCache = cache.GetValue(null);
+        try
+        {
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            var dictionary = host.AddComponent<LocalizeDictionary>();
+            dictionary.Index = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(Path.Combine(
+                Application.dataPath, "..", "Data", "Dictionary_UI", "dictionary_DuelBuilder.json"))).Dictionary;
+            dictionary.Index.cachedLang = "zh-cn";
+            language.SetValue(null, dictionary);
+            cache.SetValue(null, new Dictionary<string, string>());
+            var controls = CreateCopyScreen(host.transform);
+            var phone = host.AddComponent<scr_panel_Cellphone>();
+            phone.background_solid = new List<UnityEngine.UI.Image>();
+            phone.background_transparent = new List<UnityEngine.UI.Image>();
+            var type = typeof(scr_panel_Cellphone);
+            void Set(string key, object value) => type.GetField(key, flags).SetValue(phone, value);
+            object Call(string key) => type.GetMethod(key, flags).Invoke(phone, null);
+            Call("Awake");
+            var zones = (Dictionary<string, Transform>)type.GetField("cardZones", flags).GetValue(phone);
+            controls.IndexZones(zones);
+            var draft = new DuelDecks.Draft { Name = "Original" };
+            Set("draft", draft);
+            Set("canvasControls", controls);
+            Set("liveBuilder", true);
+            var authored = controls.GetComponentsInChildren<scr_SelectableText>(true);
+            Set("builderPage", System.Enum.Parse(type.GetField("builderPage", flags).FieldType, "Hand"));
+            Call("SelectBuilderPage");
+            zones["ComboCalculator"].gameObject.SetActive(true);
+            var draw = type.GetMethod("DrawCalculation", flags);
+            var action = controls["CalcAction"];
+            void Draw(object results = null)
+            {
+                draw.Invoke(phone, new object[] { results, "opening" });
+                Assert.IsTrue(action.gameObject.activeInHierarchy);
+                Assert.AreEqual(2, zones["CalcHeader"].childCount);
+                Assert.AreSame(action.transform, zones["CalcHeader"].GetChild(1));
+            }
+            Draw();
+            var validator = action.Validator;
+            Assert.AreEqual(ButtonValidator_States.Invalid, validator.State);
+            var run = action.Text.text;
+            Set("calculatorReady", true);
+            var sample = (List<CardsDB.CardInfo>)type.GetField("sampleHand", flags).GetValue(phone);
+            sample.Add(new CardsDB.CardInfo());
+            Draw();
+            Assert.AreEqual(ButtonValidator_States.Valid, validator.State);
+            Assert.AreEqual(run, action.Text.text);
+            using (var pending = new CancellationTokenSource())
+            {
+                Set("calculating", pending);
+                Draw();
+                Assert.AreSame(validator, action.Validator);
+                StringAssert.Contains("0%", action.Text.text);
+                Assert.AreEqual(ButtonValidator_States.Invalid, controls["CalcTurn"].Validator.State);
+                Set("calculating", null);
+            }
+            Draw(System.Activator.CreateInstance(draw.GetParameters()[0].ParameterType));
+            Assert.AreNotEqual(run, action.Text.text);
+            StringAssert.DoesNotContain("0%", action.Text.text);
+            Assert.AreEqual(ButtonValidator_States.Valid, controls["CalcTurn"].Validator.State);
+            sample.Clear();
+            Draw();
+            Assert.AreSame(validator, action.Validator);
+            Assert.AreEqual(ButtonValidator_States.Invalid, validator.State);
+            CollectionAssert.AreEquivalent(authored, controls.GetComponentsInChildren<scr_SelectableText>(true));
+            Call("ClearCalculator");
+            zones["ComboCalculator"].gameObject.SetActive(false);
+            zones["HandCalculatorPane"].gameObject.SetActive(true);
+            var category = new DeckProbability.Category();
+            scr_SelectableText pooledCategory = null;
+            for (int pass = 0; pass < 2; pass++)
+            {
+                Call("DrawCategoryList");
+                Assert.IsTrue(controls["AddCategory"].gameObject.activeInHierarchy);
+                Assert.IsFalse(controls["RemoveCategory"].gameObject.activeSelf);
+                Assert.IsTrue(controls.Part("CategoriesTitle").activeInHierarchy);
+                if (pooledCategory != null) Assert.IsFalse(pooledCategory.gameObject.activeSelf);
+                else CollectionAssert.AreEquivalent(authored, controls.GetComponentsInChildren<scr_SelectableText>(true));
+                draft.Categories.Add(category);
+                Set("selectedCategory", category);
+                Call("DrawCategoryList");
+                Assert.IsTrue(controls["RemoveCategory"].gameObject.activeInHierarchy);
+                Assert.IsNotEmpty(controls["RemoveCategory"].GetCustomTooltip());
+                var row = controls.GetComponentsInChildren<scr_SelectableText>(true).Except(authored).Single();
+                Assert.AreSame(zones["CategoriesList"], row.transform.parent);
+                Assert.IsTrue(row.gameObject.activeInHierarchy);
+                if (pass == 0) pooledCategory = row;
+                else Assert.AreSame(pooledCategory, row);
+                draft.Categories.Clear();
+                Set("selectedCategory", null);
+            }
+            Call("DrawCategoryList");
+            Set("builderPage", System.Enum.Parse(type.GetField("builderPage", flags).FieldType, "Deck"));
+            controls.CopyName.onValueChanged.AddListener(value => Set("builderInput", value));
+            var pane = zones["NamePane"].gameObject;
+            var dialog = (RectTransform)zones["NameDialog"];
+            Assert.IsTrue(pane.GetComponent<UnityEngine.UI.Image>().raycastTarget);
+            Assert.AreEqual(Vector2.zero, ((RectTransform)pane.transform).anchorMin);
+            Assert.AreEqual(Vector2.one, ((RectTransform)pane.transform).anchorMax);
+            Assert.AreEqual(Vector2.zero, dialog.anchoredPosition);
+            Assert.AreEqual(Vector2.one * 0.5f, dialog.anchorMin);
+            Assert.AreEqual(dialog.anchorMin, dialog.anchorMax);
+            void Click(string id)
+            {
+                var button = controls[id];
+                Assert.IsTrue(button.gameObject.activeInHierarchy, id);
+                Assert.IsNotEmpty(button.GetCustomTooltip(), id);
+                button.OnPointerClick(new PointerEventData(null) { pointerId = -1 });
+            }
+            foreach (bool info in new[] { false, true })
+            {
+                Set("showingDeckInfo", info);
+                Call("SelectBuilderPage");
+                Call("OpenCopyName");
+                Assert.IsTrue(pane.activeInHierarchy);
+                Assert.AreEqual(pane.transform.parent.childCount - 1, pane.transform.GetSiblingIndex());
+                Assert.IsTrue(zones["EditorPage"].gameObject.activeInHierarchy);
+                Assert.AreEqual(info, zones["InfoPane"].gameObject.activeInHierarchy);
+                Assert.IsTrue(zones["NameHeaderTitle"].gameObject.activeInHierarchy);
+                Assert.AreEqual("Original的副本", controls.CopyName.text);
+                UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(dialog);
+                Bounds BoundsOf(Transform child) => RectTransformUtility.CalculateRelativeRectTransformBounds(dialog, child);
+                var input = BoundsOf(controls.CopyName.transform);
+                var confirm = BoundsOf(controls["ConfirmName"].transform);
+                var close = BoundsOf(controls["CloseName"].transform);
+                Assert.Greater(input.size.x, confirm.size.x);
+                Assert.Greater(confirm.size.x, 0);
+                Assert.Greater(input.size.y, 0);
+                Assert.Less(input.max.x, confirm.min.x);
+                Assert.AreEqual(input.center.y, confirm.center.y, 0.1f);
+                Assert.Greater(close.center.x, confirm.center.x);
+                Assert.Greater(close.min.y, input.max.y);
+                controls.CopyName.text = "  ";
+                Click("ConfirmName");
+                Assert.IsTrue(pane.activeSelf);
+                Assert.AreEqual("  ", controls.CopyName.text);
+                Assert.AreEqual(LocalizeDictionary.QueryThenParse("deck_builder_invalid"),
+                    zones["NameNotice"].GetComponent<scr_HoverableText>().replaceText);
+                if (info) Assert.AreEqual(true, Call("GoBackInBuilder"));
+                else Click("CloseName");
+                Assert.IsFalse(pane.activeSelf);
+                Assert.AreEqual(info, zones["InfoPane"].gameObject.activeInHierarchy);
+                Assert.AreEqual("Original", draft.Name);
+            }
+            if (Application.isBatchMode && Application.companyName == "MistEraAutomation" &&
+                Application.productName == "Phase2") CheckCopyPersistence("New");
+        }
+        finally
+        {
+            cache.SetValue(null, previousCache);
+            language.SetValue(null, previousLanguage);
+            scr_System_CentralControl.current = previousControl;
+            Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
+    public void DeckCopyNameComposition()
+    {
+        Assert.IsNull(EventSystem.current);
+        var canvas = new GameObject("Deck composition test", typeof(Canvas));
+        var events = canvas.AddComponent<EventSystem>();
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        bool manual = EventSystem.current == null;
+        try
+        {
+            if (manual) typeof(EventSystem).GetMethod("OnEnable", flags).Invoke(events, null);
+            var module = canvas.AddComponent<StandaloneInputModule>();
+            module.inputOverride = canvas.AddComponent<DeckCompositionInput>();
+            typeof(EventSystem).GetField("m_CurrentInputModule", flags).SetValue(events, module);
+            Assert.AreEqual("ju", EventSystem.current.currentInputModule.input.compositionString);
+            var controls = CreateCopyScreen(canvas.transform);
+            var field = controls.CopyName;
+            const string name = "淫教导的副本";
+            controls.SetCopyName(name);
+            controls.transform.Find("NamePane").gameObject.SetActive(true);
+            field.textComponent.ForceMeshUpdate();
+            Assert.IsFalse(field.isFocused);
+            Assert.AreEqual(name, field.text);
+            var party = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/Scenes/Assets_Loose/InputButton.prefab"), canvas.transform, false)
+                .GetComponent<scr_inputFieldLink>().self_inputfield;
+            party.DeactivateInputField();
+            party.text = name;
+            party.textComponent.ForceMeshUpdate();
+            Debug.Log("Party prefab displays " + party.textComponent.GetParsedText() +
+                " / copy field displays " + field.textComponent.GetParsedText());
+            Assert.AreEqual(name, field.textComponent.GetParsedText().TrimEnd('\u200B'));
+            field.OnSelect(new BaseEventData(events));
+            Assert.IsFalse(field.readOnly);
+            Assert.AreEqual(name, field.text);
+        }
+        finally
+        {
+            // The EditMode module never entered PlayMode or acquired a selection.
+            typeof(EventSystem).GetField("m_CurrentInputModule", flags).SetValue(events, null);
+            if (manual) typeof(EventSystem).GetMethod("OnDisable", flags).Invoke(events, null);
+            Object.DestroyImmediate(canvas);
+        }
+    }
+
+    [Test]
+    public void DeckCopyNameBackspace()
+    {
+        var canvas = new GameObject("Deck name test", typeof(Canvas));
+        try
+        {
+            var controls = CreateCopyScreen(canvas.transform);
+            var compact = controls.Part("SearchBarInput").GetComponent<scr_inputFieldLink>();
+            Assert.AreSame(compact.gameObject, compact.self_inputfield.gameObject);
+            var field = controls.CopyName;
+            var panel = controls.transform.Find("NamePane");
+            string changed = null;
+            field.onValueChanged.AddListener(value => changed = value);
+            var backspace = new UnityEngine.Event { type = EventType.KeyDown, keyCode = KeyCode.Backspace };
+            void Prefill(string name)
+            {
+                controls.SetCopyName(name);
+                panel.gameObject.SetActive(true);
+                Assert.AreEqual(name, changed);
+                field.textComponent.ForceMeshUpdate();
+                field.stringPosition = name.Length;
+            }
+
+            Prefill("淫教导的副本");
+            field.ProcessEvent(backspace);
+            Assert.AreEqual("淫教导的副", field.text);
+            panel.gameObject.SetActive(false);
+            Prefill("牌🃏 copy");
+            foreach (string expected in new[] { "牌🃏 cop", "牌🃏 co", "牌🃏 c", "牌🃏 ", "牌🃏", "牌", "", "" })
+            {
+                field.ProcessEvent(backspace);
+                Assert.AreEqual(expected, field.text);
+                Assert.AreEqual(expected, changed);
+            }
+            foreach (char c in "New")
+                field.ProcessEvent(new UnityEngine.Event { type = EventType.KeyDown, character = c });
+            Assert.AreEqual("New", changed);
+            if (Application.isBatchMode && Application.companyName == "MistEraAutomation" &&
+                Application.productName == "Phase2")
+                CheckCopyPersistence(changed);
+
+            Prefill("ABC");
+            controls.SetCopyName("AB");
+            // Simulate a valid string position while the rendered caret is one step ahead.
+            field.selectionStringAnchorPosition = field.selectionStringFocusPosition = 2;
+            Assert.AreEqual(3, field.caretPosition);
+            field.ProcessEvent(backspace);
+            Assert.AreEqual("A", field.text);
+        }
+        finally { Object.DestroyImmediate(canvas); }
+    }
+
+    private static void CheckCopyPersistence(string name)
+    {
+        string project = System.Environment.GetEnvironmentVariable("MISTERA_PROJECT");
+        Assert.AreEqual(Path.GetFullPath(Path.Combine(project, "Presets", "Decks")),
+            Path.GetFullPath(DuelCatalog.PresetRoot));
+        string stem = name + System.Guid.NewGuid().ToString("N");
+        string ReadDeck(string file) => File.ReadAllText(Path.Combine(DuelCatalog.PresetRoot, "Custom", file + ".json"));
+        var draft = new DuelDecks.Draft { Name = "Original" };
+        var original = DuelDecks.Save(stem, draft);
+        try
+        {
+            string before = ReadDeck(stem);
+            draft.Name = name;
+            string file = DuelDecks.DeriveFileName(stem, new[] { original });
+            var copy = DuelDecks.Save(file, draft);
+            try
+            {
+                Assert.AreEqual(name, (string)JObject.Parse(ReadDeck(file))["name"]);
+                Assert.AreEqual(before, ReadDeck(stem));
+            }
+            finally { DuelDecks.Delete(copy); }
+        }
+        finally { DuelDecks.Delete(original); }
+    }
+
     private static string Read(string file) =>
         File.ReadAllText(Path.Combine(Application.dataPath, "Scripts", file));
 
@@ -111,8 +561,478 @@ public class CardDefinitionTests
     }
 
     [Test]
+    public void DuelLabOpeningParity()
+    {
+        var catalog = DuelCatalog.Current;
+        var deck = catalog.FromJson(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EvilTwin.json")));
+        const BindingFlags methods = BindingFlags.Static | BindingFlags.NonPublic;
+        typeof(DuelState).GetMethod("CheckCalculatorCapacity", methods).Invoke(null, new object[] { deck });
+        typeof(EraDuelHost).GetNestedType("OpponentTurnPlanner", BindingFlags.NonPublic)
+            .GetMethod("CheckAvailable", methods).Invoke(null, new object[] { deck });
+        EndboardChecks.CheckDuelLabOpening(DuelCatalog.Current);
+    }
+
+    [UnityEngine.TestTools.UnityTest, NUnit.Framework.Timeout(1500000)]
+    public System.Collections.IEnumerator ComboGpuParity()
+    {
+        const BindingFlags flags = BindingFlags.Static | BindingFlags.NonPublic;
+        CheckComboStorage();
+        var catalog = DuelCatalog.Current;
+        // The training cache is keyed by catalog. Use an independent instance
+        // for each solver, then reuse it for the second opening.
+        var acceleratedCatalog = DuelCatalog.Current;
+        var parallelCatalog = DuelCatalog.Current;
+        Assert.AreNotSame(catalog, acceleratedCatalog);
+        var draft = catalog.Preview(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EvilTwin.json")));
+        var hand = new[] { 36326160 };
+        var cpu = typeof(EraDuelHost).GetMethod("CalculateOpeningAsync", flags);
+        var accelerated = typeof(EraDuelHost).GetMethod("CalculateOpeningWithProgressAsync", flags);
+        var batches = typeof(EraDuelHost).Assembly.GetType("MistEra.Duels.ComboAcceleration", true)
+            .GetField("CompletedBatches", flags);
+        int Completed() => (int)batches.GetValue(null);
+        var forceCpu = batches.DeclaringType.GetField("ForceCpu", flags);
+        double WaitMs() => (long)batches.DeclaringType.GetField("ReadbackTicks", flags).GetValue(null)
+            * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        var main = Thread.CurrentThread.ManagedThreadId;
+        bool wrongThread = false;
+        var progress = new List<int>();
+        void Report(int percent)
+        {
+            if (Thread.CurrentThread.ManagedThreadId != main) wrongThread = true;
+            progress.Add(percent);
+        }
+        Task Start(CancellationToken token, System.Action<int> report) =>
+            (Task)accelerated.Invoke(null, new object[] { acceleratedCatalog, draft, hand, null, token, report });
+
+        int start = Completed();
+        Debug.Log($"Combo device {SystemInfo.graphicsDeviceName} compute={SystemInfo.supportsComputeShaders} readback={SystemInfo.supportsAsyncGPUReadback}");
+        foreach (string phase in new[] { "cold", "warm" })
+        {
+            int before = Completed();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var task = (Task)cpu.Invoke(null, new object[] { catalog, draft, hand, null, CancellationToken.None });
+            while (!task.IsCompleted) yield return null;
+            task.GetAwaiter().GetResult();
+            Debug.Log($"Combo CPU {phase} {clock.ElapsedMilliseconds} ms");
+            Assert.AreEqual(before, Completed(), "The CPU reference unexpectedly used the GPU.");
+            var expected = ComboRoutes(task);
+            LogOpeningDigest(phase, expected);
+
+            clock.Restart();
+            forceCpu.SetValue(null, true);
+            try
+            {
+                task = (Task)accelerated.Invoke(null, new object[] { parallelCatalog, draft, hand, null,
+                    CancellationToken.None, (System.Action<int>)Report });
+            }
+            finally { forceCpu.SetValue(null, false); }
+            while (!task.IsCompleted) yield return null;
+            task.GetAwaiter().GetResult();
+            Debug.Log($"Combo parallel CPU {phase} {clock.ElapsedMilliseconds} ms");
+            CollectionAssert.AreEqual(expected, ComboRoutes(task), phase + " CPU fallback");
+            Assert.AreEqual(before, Completed());
+            double wait = WaitMs();
+            progress.Clear();
+            clock.Restart();
+            var profile = typeof(EraDuelHost).Assembly.GetType("MistEra.Duels.ComboProfile", true);
+            var reset = profile.GetMethod("Reset", flags);
+            reset.Invoke(null, new object[] { true });
+            try
+            {
+                task = Start(CancellationToken.None, Report);
+                while (!task.IsCompleted) yield return null;
+                task.GetAwaiter().GetResult();
+                Debug.Log(profile.GetMethod("Summary", flags).Invoke(null, null));
+            }
+            finally { reset.Invoke(null, new object[] { false }); }
+            Debug.Log($"Combo accelerated {phase} {clock.ElapsedMilliseconds} ms batches={Completed() - before} GPU wait={WaitMs() - wait:F1} ms progress={string.Join(",", progress)}");
+            CollectionAssert.AreEqual(expected, ComboRoutes(task), phase);
+            Assert.IsFalse(wrongThread);
+            Assert.IsTrue(progress.Any(p => p > 0 && p < 100), "No intermediate progress");
+            Assert.IsTrue(progress.All(p => p >= 0 && p <= 100));
+            CollectionAssert.IsOrdered(progress);
+            Assert.AreEqual(100, progress.Last());
+        }
+        if (SystemInfo.supportsComputeShaders && SystemInfo.supportsAsyncGPUReadback)
+            Assert.Greater(Completed(), start, "The accelerated solver used only the CPU.");
+
+        progress.Clear();
+        using var stop = new CancellationTokenSource();
+        var interrupted = Start(stop.Token, percent =>
+        {
+            Report(percent);
+            if (percent > 0 && percent < 100) stop.Cancel();
+        });
+        while (!interrupted.IsCompleted) yield return null;
+        if (interrupted.IsFaulted) interrupted.GetAwaiter().GetResult();
+        Assert.IsTrue(interrupted.IsCanceled);
+        Assert.IsFalse(wrongThread);
+        CollectionAssert.DoesNotContain(progress, 100);
+
+        // Both the live calculator and a placement-constrained goal must return
+        // the original journal without changing the duel being inspected.
+        var deck = catalog.FromYdk("#main\n36326160\n36326160\n36326160\n73810864\n73810864");
+        var other = catalog.FromYdk("#main\n38814750\n38814750\n38814750\n49036338\n49036338");
+        var host = new EraDuelHost(deck, other, new EraDuelRoster(), "Fixture", "Fixture", false, false, 0);
+        var save = JsonConvert.SerializeObject(host.Save);
+        var goal = DuelDecks.ReadGoals(@"{""goals"":[{""name"":""Columns"",""maxSummons"":2,
+            ""requirements"":[{""cardId"":36326160,""zone"":""Monster"",""column"":4},
+                              {""cardId"":73810864,""zone"":""Monster"",""column"":0}]}]}").Single();
+        const BindingFlags live = BindingFlags.Instance | BindingFlags.NonPublic;
+        foreach (var target in new DuelDecks.Goal[] { null, goal })
+        {
+            var reference = (Task)typeof(EraDuelHost).GetMethod("CalculateGoalAsync", live)
+                .Invoke(host, new object[] { CancellationToken.None, target });
+            while (!reference.IsCompleted) yield return null;
+            reference.GetAwaiter().GetResult();
+            progress.Clear();
+            var actual = (Task)typeof(EraDuelHost).GetMethod("CalculateGoalWithProgressAsync", live)
+                .Invoke(host, new object[] { CancellationToken.None, target, (System.Action<int>)Report });
+            while (!actual.IsCompleted) yield return null;
+            actual.GetAwaiter().GetResult();
+            CollectionAssert.AreEqual(ComboRoutes(reference), ComboRoutes(actual));
+            CollectionAssert.IsOrdered(progress);
+            Assert.AreEqual(100, progress.Last());
+            Assert.IsFalse(wrongThread);
+            Assert.AreEqual(save, JsonConvert.SerializeObject(host.Save));
+
+            progress.Clear();
+            var phased = (Task)typeof(EraDuelHost).GetMethod("CalculatePhasedGoalAsync", live)
+                .Invoke(host, new object[] { CancellationToken.None, target, (System.Action<int>)Report, "disruption" });
+            while (!phased.IsCompleted) yield return null;
+            phased.GetAwaiter().GetResult();
+            var liveHints = (System.Collections.IList)phased.GetType().GetProperty("Result").GetValue(phased);
+            Assert.IsNotEmpty(liveHints);
+            foreach (object hint in liveHints)
+            {
+                Assert.AreSame(host, HintField(hint, "host"));
+                Assert.AreEqual(host.Save.moves.Count, HintField(hint, "revision"));
+                Assert.IsNotEmpty(CheckPhasedJournal(hint, 1, 0));
+                Assert.IsNotEmpty((System.Collections.IList)HintField(hint, "steps"));
+            }
+            Assert.AreEqual(100, progress.Last());
+            Assert.IsFalse(wrongThread);
+            Assert.AreEqual(save, JsonConvert.SerializeObject(host.Save));
+        }
+
+        // Exercise the player path independently from the fixed-guide parity test.
+        var directory = Path.Combine(Application.persistentDataPath, "ComboChecks", System.Guid.NewGuid().ToString("N"));
+        var setting = typeof(EraDuelHost).GetField("TestKnowledgeDirectory", flags);
+        var filename = Path.Combine(directory, "ComboKnowledge.v1.json");
+        setting.SetValue(null, directory);
+        try
+        {
+            foreach (var phase in new[] { "empty", "reloaded", "swap" })
+            {
+                var fresh = DuelCatalog.Current;
+                var input = JObject.Parse(draft.Json());
+                if (phase == "swap")
+                {
+                    // Replace a singleton with a second copy of another card.
+                    var singles = ((JArray)input["main"]).OfType<JObject>().Where(c =>
+                        (int)c["id"] != hand[0] && (int)c["copies"] == 1).ToArray();
+                    singles[0].Remove();
+                    singles[1]["copies"] = 2;
+                }
+                var current = fresh.Preview(input.ToString());
+                var graph = new DeckAnalysis(fresh.FromJson(current.Json()));
+                int before = LoadKnowledge(directory, graph).Count;
+                if (phase == "empty") Assert.Zero(before);
+                else Assert.Greater(before, 0);
+                progress.Clear();
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                var task = (Task)accelerated.Invoke(null, new object[] { fresh, current, hand, null,
+                    CancellationToken.None, (System.Action<int>)Report });
+                while (!task.IsCompleted) yield return null;
+                task.GetAwaiter().GetResult();
+                timer.Stop();
+                var routes = ComboRoutes(task);
+                LogOpeningDigest(phase, routes);
+                int count = routes.Length;
+                Assert.IsTrue(File.Exists(filename));
+                int after = LoadKnowledge(directory, graph).Count;
+                Assert.GreaterOrEqual(after, System.Math.Max(1, before));
+                CollectionAssert.IsOrdered(progress);
+                Assert.AreEqual(100, progress.Last());
+                Assert.IsFalse(wrongThread);
+                Debug.Log($"Combo player {phase} {timer.ElapsedMilliseconds} ms components={before}->{after} routes={count}");
+            }
+            var previous = File.ReadAllText(filename);
+            using var cancel = new CancellationTokenSource();
+            var cancelled = Start(cancel.Token, percent => { if (percent > 0 && percent < 100) cancel.Cancel(); });
+            while (!cancelled.IsCompleted) yield return null;
+            Assert.IsTrue(cancelled.IsCanceled);
+            Assert.AreEqual(previous, File.ReadAllText(filename));
+            var liveTask = (Task)typeof(EraDuelHost).GetMethod("CalculateGoalWithProgressAsync", live)
+                .Invoke(host, new object[] { CancellationToken.None, goal, (System.Action<int>)Report });
+            while (!liveTask.IsCompleted) yield return null;
+            liveTask.GetAwaiter().GetResult();
+            Assert.IsNotEmpty(ComboRoutes(liveTask));
+            Assert.AreEqual(save, JsonConvert.SerializeObject(host.Save));
+            setting.SetValue(null, Path.Combine(directory, "AnyCard"));
+            var extraDeck = catalog.Preview(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "Branded.json")));
+            Assert.IsTrue(extraDeck.Add(catalog.AllCards.Single(c => c.id == 70368879)));
+            foreach (var phase in new[] { "placeholder", "draw", "tract" })
+            {
+                var opening = phase == "tract" ? new[] { 98567237, 0 } :
+                    new[] { 44362883, phase == "draw" ? 70368879 : 0 };
+                var check = (Task)accelerated.Invoke(null, new object[] { catalog, phase == "tract" ? draft : extraDeck,
+                    opening, null, CancellationToken.None, (System.Action<int>)Report });
+                while (!check.IsCompleted) yield return null;
+                check.GetAwaiter().GetResult();
+                LogOpeningDigest(phase, ComboRoutes(check));
+            }
+            foreach (var frame in CheckPhasedCombos()) yield return frame;
+        }
+        finally { setting.SetValue(null, null); }
+    }
+
+    private static IEnumerable<object> CheckPhasedCombos()
+    {
+        const BindingFlags methods = BindingFlags.Static | BindingFlags.NonPublic;
+        var ranking = typeof(EraDuelHost).Assembly.GetType("MistEra.Duels.BoardRanking", true);
+        var catalog = DuelCatalog.Current;
+        var draft = catalog.Preview(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EvilTwin.json")));
+        var deck = catalog.FromJson(draft.Json());
+        ranking.GetMethod("Check", methods).Invoke(null, new object[] { deck });
+
+        // Use the same cache-free opening and ordered move digest as Duel Lab.
+        var opening = typeof(EraDuelHost).GetMethod("CalculatePhasedOpeningAsync", methods);
+        foreach (var preset in new[] { "disruption", "damage" })
+        {
+            int turn = preset == "damage" ? 2 : 1;
+            var task = (Task)opening.Invoke(null, new object[] { catalog, draft, new[] { 36326160, 0 },
+                null, CancellationToken.None, null, draft.Name, null, false, preset, turn });
+            while (!task.IsCompleted) yield return null;
+            task.GetAwaiter().GetResult();
+            var routes = ComboRoutes(task);
+            var hints = (System.Collections.IList)task.GetType().GetProperty("Result").GetValue(task);
+            bool attacked = false;
+            foreach (object hint in hints)
+            {
+                var moves = CheckPhasedJournal(hint, turn, 0);
+                attacked |= moves.Any(m => m.kind == EraDuelSave.Kind.Attack);
+            }
+            Assert.AreEqual(turn == 2, attacked, "Unexpected battle availability for turn " + turn);
+            LogOpeningDigest($"phased-{preset}-T{turn}", routes);
+        }
+
+        // A real opposing monster rules out the direct attack assumed on an
+        // empty opening board. The hidden hand must not affect either planner.
+        var sample = typeof(DuelState).GetMethod("CalculatorSample", BindingFlags.Instance | BindingFlags.NonPublic);
+        var search = typeof(EraDuelHost).GetMethod("SearchPhased", methods);
+        var npc = typeof(EraDuelHost).GetMethod("PlanTurn", methods);
+        var previous = new Dictionary<int, string>();
+        foreach (int life in new[] { 8000, 800 })
+        foreach (int hidden in new[] { 14558128, 70368879 })
+        {
+            var live = new DuelState(deck, life);
+            live.BeginPhase(Phase.Main, true);
+            int attacker = live.Add(60764609, 1, CardZone.Monster);
+            int defender = live.Add(36326160, 0, CardZone.Monster);
+            int hand = live.Add(hidden, 0, CardZone.Hand);
+            int battleDamage = live.VisibleAttack(1, attacker).Value - live.VisibleAttack(1, defender).Value;
+            // Ki-sikil gains its controller 500 LP when the attack is declared.
+            Assert.AreEqual(1300, battleDamage);
+            DuelState Masked()
+            {
+                var copy = (DuelState)sample.Invoke(live, null);
+                Assert.Zero(copy.VisibleId(0, hand), "Hidden opponent card retained its identity.");
+                return copy;
+            }
+            var battle = Masked();
+            battle.BeginPhase(Phase.Battle);
+            var hints = (System.Collections.IList)search.Invoke(null,
+                new object[] { battle, deck, null, "damage", CancellationToken.None });
+            Assert.IsNotEmpty(hints);
+            var bot = npc.Invoke(null, new object[] { Masked(), deck, new List<DuelDecks.Goal>() });
+            Assert.NotNull(bot);
+            var commands = new List<List<EraDuelSave.Move>>();
+            foreach (var hint in new[] { hints[0], bot })
+            {
+                var moves = CheckPhasedJournal(hint, 2, 1);
+                commands.Add(moves);
+                if (hint == bot && life == 8000)
+                {
+                    // Both lines provide zero disruption. Attacking allows
+                    // the script to trade Engravers and land two direct hits.
+                    var defense = moves.Single();
+                    Assert.AreEqual(EraDuelSave.Kind.Position, defense.kind);
+                    Assert.AreEqual(attacker, defense.slot);
+                    int Taken(object line)
+                    {
+                        var forecast = HintField(HintField(line, "lab"), "opponentTurn");
+                        return (int)forecast.GetType().GetProperty("damageTaken").GetValue(forecast);
+                    }
+                    Assert.AreEqual(0, Taken(bot));
+                    Assert.AreEqual(1000, Taken(hints[0]));
+                    continue;
+                }
+                var attack = moves.Single(m => m.kind == EraDuelSave.Kind.Attack);
+                Assert.AreEqual(attacker, attack.slot);
+                Assert.AreEqual(defender, attack.target);
+                var replay = live.Fork();
+                if (hint == hints[0]) replay.BeginPhase(Phase.Battle);
+                foreach (var move in moves)
+                {
+                    switch (move.kind)
+                    {
+                        case EraDuelSave.Kind.Phase: replay.BeginPhase((Phase)move.target); break;
+                        case EraDuelSave.Kind.Attack: Assert.IsTrue(replay.DeclareAttack(move.slot, move.target)); break;
+                        case EraDuelSave.Kind.Damage: Assert.IsTrue(replay.AdvanceDamageStep()); break;
+                        default: Assert.Fail("Unexpected command on the two-monster board: " + move.kind); break;
+                    }
+                }
+                if (life == 8000) Assert.AreEqual(CardZone.Graveyard, replay.Zone(defender));
+                Assert.AreEqual(life == 800, replay.Finished);
+                Assert.AreEqual(800, live.Life(0) - replay.Life(0));
+                Assert.AreEqual(battleDamage, HintField(hint, "damage"));
+            }
+            var journal = JsonConvert.SerializeObject(commands);
+            if (previous.TryGetValue(life, out var prior)) Assert.AreEqual(prior, journal, "A hidden card changed the chosen line.");
+            previous[life] = journal;
+            Assert.AreEqual(3, battle.Count);
+            Assert.AreEqual(CardZone.Monster, battle.Zone(defender));
+            Assert.AreEqual(life, battle.Life(0));
+            Assert.AreEqual(Phase.Main, live.CurrentPhase);
+            Assert.AreEqual(hidden, live.VisibleId(0, hand));
+            Assert.AreEqual(CardZone.Monster, live.Zone(defender));
+        }
+    }
+
+    private static object HintField(object value, string name) =>
+        value.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(value);
+
+    private static List<EraDuelSave.Move> CheckPhasedJournal(object hint, int turn, int player)
+    {
+        var lab = HintField(hint, "lab");
+        Assert.NotNull(lab);
+        var forecast = HintField(lab, "opponentTurn");
+        Assert.NotNull(forecast);
+        foreach (string flag in new[] { "phased", "replayed", "completed" })
+            Assert.IsTrue((bool)forecast.GetType().GetProperty(flag).GetValue(forecast), flag);
+        var moves = (List<EraDuelSave.Move>)HintField(hint, "moves");
+        var states = (List<DuelState>)HintField(hint, "beforeMoves");
+        Assert.AreEqual(moves.Count, states.Count);
+        Assert.IsTrue(states.All(s => s.Turn == turn && s.ActivePlayer == player && s.Count == states[0].Count));
+        Assert.IsFalse(moves.Any(m => m.kind == EraDuelSave.Kind.NextTurn),
+            "A forecast command leaked into the playable journal.");
+        return moves;
+    }
+
+    private static DeckAnalysis.ComponentLibrary LoadKnowledge(string directory, DeckAnalysis graph) =>
+        (DeckAnalysis.ComponentLibrary)typeof(EraDuelHost).Assembly.GetType("MistEra.Duels.ComboKnowledge", true)
+            .GetMethod("Load", BindingFlags.Static | BindingFlags.NonPublic)
+            .Invoke(null, new object[] { directory, graph, CancellationToken.None });
+
+    private static void CheckComboStorage()
+    {
+        const string json = @"{""data"":[
+            {""id"":1,""name"":""A"",""type"":""Normal Monster"",""level"":4,""atk"":1200,""copies"":1},
+            {""id"":2,""name"":""B"",""type"":""Normal Monster"",""level"":4,""atk"":1300,""copies"":1}
+        ]}";
+        var db = CardsDB.LoadJson(json);
+        var root = new DuelState(db);
+        int a = root.Add(1, 0, CardZone.Hand), b = root.Add(2, 0, CardZone.Hand);
+        var child = root.Fork();
+        var sibling = root.Fork();
+        Assert.IsTrue(child.TryNormalSummon(0, a));
+        var nested = child.Fork();
+        nested.Add(2, 0, CardZone.Graveyard);
+        Assert.IsTrue(root.TryNormalSummon(0, b));
+        Assert.AreEqual(2, child.Count);
+        Assert.AreEqual(3, nested.Count);
+        Assert.AreEqual(CardZone.Hand, child.Zone(b));
+        Assert.AreEqual(CardZone.Monster, nested.Zone(a));
+        Assert.AreEqual(CardZone.Hand, sibling.Zone(a));
+        Assert.AreEqual(CardZone.Hand, sibling.Zone(b));
+        Assert.AreEqual(CardZone.Hand, root.Zone(a));
+
+        // Grouped costs and targets can reference cards without moving them.
+        // Their definition IDs must be present even when zone deltas are empty.
+        var activation = (Activation)System.Activator.CreateInstance(typeof(Activation),
+            BindingFlags.NonPublic | BindingFlags.Instance, null,
+            new object[] { a, 0, -1, -1, 0, -1, new[] { a }, new[] { b } }, null);
+        var move = new DeckAnalysis.ComboPlay { kind = DeckAnalysis.PlayKind.Activate,
+            source = a, cardId = 1, activation = activation };
+        var pattern = typeof(DeckAnalysis.ComponentLibrary).GetMethod("Pattern", BindingFlags.NonPublic | BindingFlags.Static);
+        StringAssert.EndsWith("+0+1+0+2", (string)pattern.Invoke(null, new object[] { sibling, move, true }));
+
+        var graph = new DeckAnalysis(db);
+        var directory = Path.Combine(Application.persistentDataPath, "ComboChecks", System.Guid.NewGuid().ToString("N"));
+        var store = typeof(EraDuelHost).Assembly.GetType("MistEra.Duels.ComboKnowledge", true)
+            .GetMethod("Store", BindingFlags.Static | BindingFlags.NonPublic);
+        foreach (int id in new[] { 1, 2 })
+        {
+            var learned = graph.CompileComponents(graph.Discover(new[] { id }, null, null, depth: 1));
+            Assert.AreEqual(1, learned.Count);
+            store.Invoke(null, new object[] { directory, learned, CancellationToken.None });
+        }
+        var copy = CardsDB.LoadJson(json);
+        copy.GetDefinition(1).copies++;
+        Assert.AreEqual(2, LoadKnowledge(directory, new DeckAnalysis(copy)).Count);
+        var changed = CardsDB.LoadJson(json.Replace("1200", "1250"));
+        var retained = LoadKnowledge(directory, new DeckAnalysis(changed));
+        Assert.AreEqual(2, retained.Components.Single().sourceId);
+        copy.GetDefinition(2).copies = 0;
+        Assert.AreEqual(1, LoadKnowledge(directory, new DeckAnalysis(copy)).Components.Single().sourceId);
+
+        var file = Path.Combine(directory, "ComboKnowledge.v1.json");
+        var damaged = JArray.Parse(File.ReadAllText(file));
+        damaged[0]["parts"][0]["products"] = JArray.Parse("[[-1,-1]]");
+        File.WriteAllText(file, damaged.ToString());
+        Assert.AreEqual(1, LoadKnowledge(directory, graph).Count);
+        var repair = graph.CompileComponents(graph.Discover(new[] { 1 }, null, null, depth: 1));
+        store.Invoke(null, new object[] { directory, repair, CancellationToken.None });
+        Assert.AreEqual(2, LoadKnowledge(directory, graph).Count);
+        File.WriteAllText(file, "[{");
+        Assert.Zero(LoadKnowledge(directory, graph).Count);
+        store.Invoke(null, new object[] { directory, repair, CancellationToken.None });
+        Assert.AreEqual(1, LoadKnowledge(directory, graph).Count);
+    }
+
+    private static void LogOpeningDigest(string phase, string[] routes)
+    {
+        using var sha = System.Security.Cryptography.SHA256.Create();
+        var bytes = System.Text.Encoding.UTF8.GetBytes(string.Join("\n", routes));
+        Debug.Log("Opening parity " + phase + " " + System.BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", ""));
+    }
+
+    private static string[] ComboRoutes(Task task)
+    {
+        var hints = (System.Collections.IList)task.GetType().GetProperty("Result").GetValue(task);
+        Assert.IsNotEmpty(hints);
+        return hints.Cast<object>().Select(hint =>
+        {
+            object ReadField(string name) => hint.GetType()
+                .GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(hint);
+            return JsonConvert.SerializeObject(new
+            {
+                moves = ReadField("moves"),
+                field = ((IEnumerable<CardsDB.CardInfo>)ReadField("field")).Select(card => card.id),
+                hand = ReadField("hand"), summons = ReadField("summons"), disruptions = ReadField("disruptions"),
+                actions = ReadField("actions"), damage = ReadField("damage"), power = ReadField("power"),
+                grave = ReadField("grave"), monsters = ReadField("monsters"), layout = ReadField("layout")
+            });
+        }).ToArray();
+    }
+
+    [Test]
     public void CardCatalogRoundTripAndTargetSelection()
     {
+        var tournament = DuelCatalog.Current;
+        var ocg = tournament.FromYdk(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "SkyStriker.ydk")));
+        DuelEquipmentChecks.FieldZone(ocg);
+        BrandedSupportChecks.Run(ocg);
+        DogmaSupportChecks.Run(ocg);
+        AlbazSupportChecks.Run(ocg);
+        BrandedEffectChecks.Run(ocg);
+        ToonProtectionChecks.Run(ocg);
+        DuelTriChecks.Run(ocg);
+        CheckToonEffects(ocg);
+        DuelNameChecks.Run();
+        DuelDeckChecks.Run();
+        EraSaveChecks.CheckArtwork();
         CardFieldRegistryAndCustomEffects();
         CardFieldCatalogRelationships();
         DuelResponseChecks.Run();
@@ -123,8 +1043,6 @@ public class CardDefinitionTests
         ElfnoteChecks.Run();
         ArchetypeDeckChecks.Run();
         EraCatalogChecks.Run();
-        DuelNameChecks.Run();
-        DuelDeckChecks.Run();
         EraPracticeChecks.Run();
         EraRosterChecks.Run();
         EraActorChecks.Run();
@@ -136,18 +1054,16 @@ public class CardDefinitionTests
         eraEvents.UnboundInteractionDoesNotStartOrSignalCompletion();
         eraEvents.RemotePairIsScopedToActiveDuelRequest();
         eraEvents.EventHasOneValidatedRequestAndBothOutcomePaths();
-        var tournament = DuelCatalog.Current;
-        var ocg = tournament.FromYdk(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "SkyStriker.ydk")));
         OCGDeckChecks.Run(tournament, ocg);
         OCGSpellChecks.Run(ocg);
         OCGTacticsChecks.Run(ocg);
         SkyStrikerChecks.Run(ocg);
         DamageStepChecks.Run(ocg);
+        ToonCombatChecks.Run(ocg);
         WitchcrafterEffectChecks.Run(ocg);
         DracotailEffectChecks.Run(ocg);
         MalissEffectChecks.Run(ocg);
         ForestEffectChecks.Run(ocg);
-        BrandedEffectChecks.Run(ocg);
         var live = CardsDB.LoadJson(Read("LiveTwin.json"));
         DuelEquipmentChecks.Run(live);
         DuelWatchChecks.Run(live);

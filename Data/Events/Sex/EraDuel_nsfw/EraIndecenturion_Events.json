@@ -87,7 +87,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59791_獣騎士プリメラビット.ERB | CALL EROTIC_MOVE(\"騎乗位\",NO_TO_CHARANUM(2130),-1,数値保存) ; CALL EROTIC_MOVE(\"自発自慰\",NO_TO_CHARANUM(2130),-1,200) ; CALL EROTIC_MOVE(\"自発陰部嗅ぎ\",NO_TO_CHARANUM(2130),-1,200) ; CALL EROTIC_MOVE(\"晒しもの\",NO_TO_CHARANUM(2130),-1,200)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -219,7 +220,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59794_獣騎士アトリィザード.ERB | CALL EROTIC_MOVE(\"自発自慰\",NO_TO_CHARANUM(2132),-1,200) ; CALL EROTIC_MOVE(\"淫紋の疼き\",NO_TO_CHARANUM(2132),-1,300) ; CALL EROTIC_MOVE(\"自発陰部嗅ぎ\",NO_TO_CHARANUM(2132),-1,200) ; CALL EROTIC_MOVE(\"晒しもの\",NO_TO_CHARANUM(2132),-1,200)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -342,7 +344,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79693_隷属のエンブレーマ.ERB | CALL EROTIC_MOVE(\"淫紋の疼き\",調教対象,-1,300)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -465,7 +468,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "99693_隷騎士誘惑.ERB | (narration / card effect only, no EROTIC_MOVE)"
                   },
                   {
                     "Type": "JumpToLabel",

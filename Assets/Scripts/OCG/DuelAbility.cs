@@ -9,20 +9,24 @@ namespace MistEra.Duels
     public enum Phase { Any, Draw, Standby, Main, Battle, End }
     public enum DuelEvent { None, Moved, Summoned, Destroyed, Discarded, Banished, SentToGrave, PhaseStart, Battled,
         Special, Added, Attack, BattleDamage, LeftExtraDeck,
-        DamageStepStart, BeforeCalculation, Calculation, AfterCalculation, DamageStepEnd, Flipped, MonstersSentTogether }
+        DamageStepStart, BeforeCalculation, Calculation, AfterCalculation, DamageStepEnd, Flipped, MonstersSentTogether,
+        EffectActivated }
     public enum Limit { None, CopyTurn, NameTurn, NameChain, CopyChain }
     public enum Use { Source, Target, EventCard, Choose, SecondTarget, All }
-    public enum Duration { Turn, WhileSource, UntilLeaves }
+    public enum Duration { Turn, WhileSource, UntilLeaves, ThroughNextTurn }
     public enum Change { Attack, Defense, ProtectDestruction, PreventTarget, Silence, PreventBanish, Level }
     public enum MoveReason { Move, Destroy, Discard, Tribute, Summon, Set, Banish, Normal }
     public enum ResponseKind { Any, DeckAccess, SpecialSummon, Monster, FieldDestruction }
     public enum AuraKind { None, AttackBonus, CenterBaseAttack, SwapStats, ProtectEffectDestroy, BattleDestroyBanish,
-        Piercing, DoublePiercing, ZeroBattleDamage, PreventOpponentTarget }
+        Piercing, DoublePiercing, ZeroBattleDamage, PreventOpponentTarget,
+        BattleProtection, PreventExtraTarget, ImmuneOpponentExtraEffects, BanishOpponentMaterials, NegateZeroStatEffect,
+        ActivationLifeCost }
 
     [Serializable]
     public sealed class CardAura
     {
         public AuraKind kind;
+        public bool requireProcedure;
         public CardZone sourceZone = CardZone.Monster;
         public Side targetSide = Side.Mine;
         public CardFilter targetFilter;
@@ -42,10 +46,18 @@ namespace MistEra.Duels
         public CardFilter filter;
         public bool faceUp, excludeSelf;
         public bool faceUpOnField, center, differentCostAttribute, withSynchro;
+        public bool canBanish;
+        public bool sameRaceAsFirst, firstChoiceOnly;
+        public int? attackOrDefense;
+        public string exceptType;
+        public CardFilter alternativeFilter;
+        public CardZone alternativeZone;
         public int? currentLevelLimit, minCurrentLevel;
         public bool mainMonster, differentFromGrave;
         public bool trapDestination;
+        public bool summonedFromExtra, extraMonster, includeRitual;
         public int? maxAttack;
+        public int? minAttack;
         public List<CardZone> also;
         public bool self, equipped, attachedToSelf, special, faceDownOr, revivable, silenceable;
         public bool Includes(CardZone z) => z == zone || (also != null && also.Contains(z));
@@ -58,8 +70,22 @@ namespace MistEra.Duels
                  filter.minLevel < 0 || filter.maxLevel < 0 || filter.minLevel > filter.maxLevel)))
                 throw new JsonSerializationException("Invalid card query.");
             var ids = new List<int>();
+            // Include every name the card can have in the queried zones. The
+            // live check also accounts for hidden cards and effect negation.
+            bool dynamicZone = Includes(CardZone.Monster) || Includes(CardZone.BackRow) || Includes(CardZone.Graveyard);
+            bool Candidate(CardFilter match, CardsDB.CardInfo card)
+            {
+                if (match == null) return false;
+                var rules = card.supportRules;
+                if (rules?.fixedName > 0) return match.Matches(card, false, currentName: rules.fixedName);
+                if (rules?.fieldGraveName > 0)
+                    return match.Matches(card, false, inactiveTags: rules.nameTags) ||
+                        dynamicZone && match.Matches(card, false, currentName: rules.fieldGraveName);
+                return match.Matches(card);
+            }
             foreach (var card in data)
-                if (faceDownOr || filter == null || filter.Matches(card)) ids.Add(card.id);
+                if (card.type != exceptType && (faceDownOr || filter == null || Candidate(filter, card) ||
+                    Candidate(alternativeFilter, card))) ids.Add(card.id);
             CandidateIds = ids.AsReadOnly();
         }
     }
@@ -77,6 +103,13 @@ namespace MistEra.Duels
         public bool eventSelf, ownTurn, dispose, counter;
         public bool summonedThisTurn, battleParticipant, lostAce, lostExtra, battleDestroyed;
         public bool exceptDamageStep;
+        public bool eventMonsterEffect;
+        public CardQuery fastRequires;
+        public CardZone eventFrom;
+        public bool eventExtraMonster, eventSpellSummon, eventSingleSummon, eventFaceUp, eventOpponentEffect;
+        public bool eventByEffect, fromHandOrField, destroyedBattleOpponent;
+        public bool equippedDestroyed, differentTargetLevels, sameExtraType;
+        public bool battleAgainstSpecial, eventCardOnly;
         public bool recyclePairs, needsFreeExtra;
         public int? maxSpells;
         public bool opponentTurn, opponentResponse, emptyField, wasSet, onFieldBefore, alreadyPresent;
@@ -103,6 +136,13 @@ namespace MistEra.Duels
         public int payLife;
         public int banishDeckCost;
         public bool opponentMainMonster, opponentMonster, sentThisTurn, revealHandCost;
+        public bool opponentControlsMoreMonsters;
+        public bool fusionSentThisTurn, soleTargetOrPriorEffect;
+        public int paidForName;
+        public string respondsToTargetTag;
+        public string eventExceptType;
+        public bool targetEventCard, oncePerNameChain;
+        public MaterialKind extraKindThisTurn;
         public int destroyedBy;
         public bool payHalf;
         public List<DuelAction> steps;
@@ -110,10 +150,14 @@ namespace MistEra.Duels
         internal void Prepare(List<CardsDB.CardInfo> data, Dictionary<int, CardsDB.CardInfo> index)
         {
             if (from == CardZone.None || steps == null || steps.Count == 0 || minimum < 1 ||
+                targetEventCard && (target == null || on == DuelEvent.None) ||
+                paidForName != 0 && !index.ContainsKey(paidForName) ||
+                respondsToTargetTag != null && timing != Timing.Response ||
                 detach < 0 || detach > 3 || detach != 0 && (cost?.attachedToSelf != true ||
                     cost.zone != CardZone.Attached || payTo != CardZone.Graveyard) ||
                 toCenter && !inherent || synchroMaterial && (!eventSelf || on != DuelEvent.SentToGrave) ||
-                fusionMaterial && (!eventSelf || on != DuelEvent.SentToGrave) ||
+                fusionMaterial && (!eventSelf || on != DuelEvent.SentToGrave && on != DuelEvent.Moved) ||
+                destroyedBattleOpponent && (on != DuelEvent.Destroyed || !battleDestroyed) ||
                 selfTribute && selfBanish ||
                 payLife < 0 || (payHalf && payLife != 0) ||
                 banishDeckCost < 0 || banishDeckCost > 0 &&
@@ -132,6 +176,7 @@ namespace MistEra.Duels
                 (pairedSummon && steps.Count != 2) || (play && from != CardZone.Hand && from != CardZone.BackRow))
                 throw new JsonSerializationException("Invalid ability " + id);
             requires?.Prepare(data, index);
+            fastRequires?.Prepare(data, index);
             requiresAlso?.Prepare(data, index);
             absent?.Prepare(data, index);
             secondTarget?.Prepare(data, index);
@@ -141,6 +186,7 @@ namespace MistEra.Duels
             {
                 if (action == null) throw new JsonSerializationException("Null action in " + id);
                 action.Validate(this, data, index);
+                action.requiresField?.Prepare(data, index);
             }
         }
     }
@@ -149,6 +195,8 @@ namespace MistEra.Duels
     public abstract class DuelAction
     {
         public bool optional, ifSuccess;
+        public CardZone activatedFrom;
+        public CardQuery requiresField;
         public int? minGraveSpells, maxGraveSpells;
         internal abstract void Validate(DuelAbility ability, List<CardsDB.CardInfo> data,
             Dictionary<int, CardsDB.CardInfo> index);
@@ -179,8 +227,10 @@ namespace MistEra.Duels
         public CardZone to;
         public MoveReason reason;
         public bool takeControl, noDirectAttack, shuffle, temporaryPair;
+        public bool banishInstead;
         public bool trapPlacement, summonAsSynchro, fromExtra;
         public bool revealToOpponent, banishOnLeave, faceDown;
+        public bool requireArrival;
         internal static bool Valid(CardZone from, CardZone to, MoveReason reason)
         {
             if (to == CardZone.None || to == CardZone.Attached) return false;
@@ -202,7 +252,8 @@ namespace MistEra.Duels
             Dictionary<int, CardsDB.CardInfo> index)
         {
             base.Validate(ability, data, index);
-            if (temporaryPair && (reason != MoveReason.Summon || use != Use.Choose || choice.side != Side.Mine ||
+            if (banishInstead && (use != Use.Target || reason != MoveReason.Summon || !optional) ||
+                temporaryPair && (reason != MoveReason.Summon || use != Use.Choose || choice.side != Side.Mine ||
                 ability.timing != Timing.Response || ability.from != CardZone.Hand) ||
                 revealToOpponent && to != CardZone.Hand ||
                 trapPlacement && (use != Use.Target || to != CardZone.BackRow) ||
@@ -230,6 +281,11 @@ namespace MistEra.Duels
     public sealed class FusionAction : CardAction
     {
         public bool recycleGrave, synchro, banishMaterials, shield, useDeck, recycleFieldBanished, includeSource;
+        public string requiredMaterialRace;
+        public bool banishBothFields, handAndFieldOnly, noDirectAttack;
+        public bool includeOwnFaceDown;
+        public int banishGraveWithName;
+        public int maxMaterials;
         internal override void Validate(DuelAbility ability, List<CardsDB.CardInfo> data,
             Dictionary<int, CardsDB.CardInfo> index)
         {
@@ -237,7 +293,8 @@ namespace MistEra.Duels
             int modes = (recycleGrave ? 1 : 0) + (synchro ? 1 : 0) + (banishMaterials ? 1 : 0) +
                 (useDeck ? 1 : 0) + (recycleFieldBanished ? 1 : 0);
             if (use != Use.Choose || choice.zone != CardZone.ExtraDeck || choice.side != Side.Mine || modes > 1 ||
-                shield && !synchro)
+                shield && !synchro || (banishBothFields || handAndFieldOnly || banishGraveWithName != 0) && !banishMaterials ||
+                banishGraveWithName != 0 && !index.ContainsKey(banishGraveWithName))
                 throw new JsonSerializationException("Fusion requires an Extra Deck choice.");
         }
         internal override bool Run(DuelState state, int player, int slot, int source)
@@ -249,6 +306,7 @@ namespace MistEra.Duels
     {
         public Change change;
         public int amount;
+        public int amountPerLevel;
         public Duration duration;
         internal override bool Run(DuelState state, int player, int slot, int source)
             => use == Use.All ? state.ModifyAllMatching(choice, player, source, this) : state.Modify(slot, source, this);
@@ -273,14 +331,16 @@ namespace MistEra.Duels
     public sealed class LifeAction : DuelAction
     {
         public int amount;
+        public bool useHigherOriginalStat;
         public bool opponent;
         internal override void Validate(DuelAbility ability, List<CardsDB.CardInfo> data,
             Dictionary<int, CardsDB.CardInfo> index)
         {
-            if (amount == 0) throw new JsonSerializationException("Missing life change.");
+            if (amount == 0 || useHigherOriginalStat && !ability.destroyedBattleOpponent)
+                throw new JsonSerializationException("Invalid life change.");
         }
         internal override bool Run(DuelState state, int player, int slot, int source)
-            => state.Adjust(opponent ? 1 - player : player, amount);
+            => state.Adjust(opponent ? 1 - player : player, amount * (useHigherOriginalStat ? state.BattleOpponentStat() : 1));
     }
 
     [Serializable]

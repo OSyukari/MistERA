@@ -83,6 +83,22 @@ public static class DeckCatalogChecks
         Assert.AreEqual(expected, catalog.FromJson(reordered.ToString()).ToJson());
         var imported = catalog.FromYdk(ydk.ToString());
         Assert.AreEqual(expected, imported.ToJson(), "Physical YDK copies fold back into stable slots");
+        Assert.AreEqual(new DuelDecks.Draft(imported).Json(), catalog.PreviewYdk(ydk.ToString()).Json());
+        reordered["name"] = " Preview ";
+        reordered["description"] = " Preview description ";
+        reordered["banlist"] = "Example";
+        reordered["signatures"] = new JArray(Ki, Lil);
+        string previewText = reordered.ToString();
+        var preview = catalog.Preview(previewText);
+        var full = new DuelDecks.Draft(original, previewText);
+        Assert.AreEqual(full.Json(), preview.Json());
+        Assert.AreEqual(full.GetBreakdown(), preview.GetBreakdown());
+        Assert.AreEqual(full.Legal, preview.Legal);
+        Assert.IsTrue(preview.Remove(Ki));
+        Assert.AreEqual(2, preview.Count(Ki));
+        Assert.AreEqual(3, catalog.Preview(previewText).Count(Ki));
+        Assert.AreEqual(3, original.GetDefinition(Ki).copies);
+        Assert.IsTrue(catalog.AllCards.All(c => c.copies == 0));
 
         JObject Entry(JObject deck, string zone, int id) =>
             deck[zone].Children<JObject>().Single(c => (int)c["id"] == id);
@@ -103,10 +119,57 @@ public static class DeckCatalogChecks
         foreach (string invalid in new[] {
             $"#main\n{Token}", $"#main\n{Requiem}", $"#main\n#extra\n{Ki}",
             $"#main\n{Ki}\n{Ki}\n{Ki}\n{Ki}", $"#main\n{Ki}\n#extra\n{Ki}"
-        }) Assert.Throws<JsonSerializationException>(() => catalog.FromYdk(invalid), invalid);
-        foreach (var count in new JToken[] { 0, 4, 1.5, "1" })
+        })
+        {
+            Assert.Throws<JsonSerializationException>(() => catalog.FromYdk(invalid), invalid);
+            Assert.Throws<JsonSerializationException>(() => catalog.PreviewYdk(invalid), invalid);
+        }
+        foreach (var count in new JToken[] { 0, 1.5, "1" })
         {
             Entry(changed, "main", Ki)["copies"] = count;
+            Assert.Throws<JsonSerializationException>(() => catalog.FromJson(changed.ToString()));
+            Assert.Throws<JsonSerializationException>(() => catalog.Preview(changed.ToString()));
+        }
+        Entry(changed, "main", Ki)["copies"] = 4;
+        Assert.Throws<JsonSerializationException>(() => catalog.FromJson(changed.ToString()));
+        var overLimit = catalog.Preview(changed.ToString());
+        Assert.AreEqual(4, overLimit.Count(Ki));
+        Assert.AreEqual(DuelDecks.DeckIssue.Copies, overLimit.Issue);
+        Assert.AreEqual(overLimit.Json(), catalog.Preview(overLimit.Json()).Json());
+        var restoreSnapshot = typeof(DeckCatalog).GetMethod("FromMatchSnapshot",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        Assert.IsNotNull(restoreSnapshot);
+        CardsDB Restore() => (CardsDB)restoreSnapshot.Invoke(catalog, new object[] { changed.ToString() });
+        Assert.IsInstanceOf<JsonSerializationException>(
+            Assert.Throws<System.Reflection.TargetInvocationException>(() => Restore()).InnerException);
+        changed["ruleset"] = "NoRules";
+        Assert.AreEqual(4, Restore().GetDefinition(Ki).copies);
+        Assert.AreEqual(4, catalog.Preview(changed.ToString()).Count(Ki));
+        Assert.AreEqual(DuelDecks.DeckIssue.Copies, catalog.Preview(changed.ToString()).Issue);
+        Assert.Throws<JsonSerializationException>(() => catalog.FromJson(changed.ToString()));
+        Entry(changed, "main", Ki)["copies"] = 3;
+        changed["side"] = new JArray(new JObject { ["id"] = Ki, ["copies"] = 1 });
+        foreach (string ruleset in new[] { "MasterRule", "NoRules" })
+        {
+            changed["ruleset"] = ruleset;
+            var split = catalog.Preview(changed.ToString());
+            Assert.AreEqual(3, split.Count(Ki));
+            Assert.AreEqual(1, split.SideCount(Ki));
+            Assert.AreEqual(DuelDecks.DeckIssue.Copies, split.Issue);
+            Assert.Throws<JsonSerializationException>(() => catalog.FromJson(changed.ToString()));
+            Assert.IsTrue(split.RemoveSide(Ki));
+            Assert.IsTrue(split.Legal);
+            Assert.AreEqual(3, catalog.FromJson(split.Json()).GetDefinition(Ki).copies);
+        }
+        foreach (var invalid in new JToken[] { "invalid", new JArray(1),
+                     new JArray(new JObject { ["id"] = Token, ["copies"] = 1 }),
+                     new JArray(new JObject { ["id"] = Ki, ["copies"] = 0 }),
+                     new JArray(new JObject { ["id"] = 99999998, ["copies"] = 1 }),
+                     new JArray(new JObject { ["id"] = Ki, ["copies"] = 1 },
+                         new JObject { ["id"] = Ki, ["copies"] = 2 }) })
+        {
+            changed["side"] = invalid;
+            Assert.Throws<JsonSerializationException>(() => catalog.Preview(changed.ToString()));
             Assert.Throws<JsonSerializationException>(() => catalog.FromJson(changed.ToString()));
         }
 

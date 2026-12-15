@@ -187,6 +187,7 @@
             "type": "Spell Card",
             "race": "Normal",
             "tags": [
+              "FusionSpell",
               "Shaddoll"
             ],
             "archetype": "Shaddoll",
@@ -250,6 +251,7 @@
           },
           {
             "id": 94977269,
+            "alternateArt": [94977270],
             "name": "El Shaddoll Winda",
             "type": "Fusion Monster",
             "tags": [
@@ -326,6 +328,7 @@
           },
           {
             "id": 20366274,
+            "alternateArt": [20366275, 20366276],
             "name": "El Shaddoll Construct",
             "type": "Fusion Monster",
             "tags": [

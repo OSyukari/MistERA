@@ -1,7 +1,7 @@
 #requires -Version 7.5
 param(
     [Parameter(Mandatory,Position=0)][ValidatePattern('^[0-9a-f]{32}$')][string]$RunId,
-    [Parameter(Mandatory,Position=1)][ValidateSet('state','snapshot','transcript','hover','click','capture','load','browsercopy','validation','world','actions','character','screenshot','menu','stop','burst','statsetup','encountersetup','encounter','npcfixtures')][string]$Operation,
+    [Parameter(Mandatory,Position=1)][ValidateSet('state','snapshot','transcript','hover','click','rightclick','drag','capture','load','browsercopy','validation','world','actions','character','screenshot','menu','stop','burst','statsetup','encountersetup','encounter','npcfixtures')][string]$Operation,
     [Parameter(Position=2)][string]$Argument = '',
     [switch]$Raw
 )

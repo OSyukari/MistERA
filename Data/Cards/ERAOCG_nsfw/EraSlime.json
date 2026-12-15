@@ -1,0 +1,989 @@
+{
+  "Cards": {
+    "modules": {
+      "EraSlime": {
+        "order": 340,
+        "data": [
+          {
+            "id": 39750,
+            "name": "Slime Breeding Egg",
+            "type": "Effect Monster",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "race": "Pyro",
+            "attribute": "WATER",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "desc": "Main Phase: Special Summon 1 Level 4 or lower 'Slime' monster from Deck (except itself), then send 2 cards from hand to GY. From GY, while a 'Seedbed' is on field: Add this card to hand.",
+            "abilities": [
+              {
+                "id": "hatch",
+                "eraEvent": "slime_birth",
+                "from": "Monster",
+                "alternateFrom": "Hand",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Slime",
+                        "monster": true,
+                        "maxLevel": 4,
+                        "exceptId": 39750
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Hand"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Seedbed"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Hand"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39751,
+            "name": "Slime Breeding Core",
+            "type": "Effect Monster",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "race": "Pyro",
+            "attribute": "WATER",
+            "level": 2,
+            "atk": 500,
+            "def": 500,
+            "desc": "Main Phase (from hand or field): Fusion Summon 1 'Slime' Fusion Monster using monsters from hand/field. If sent to GY as Fusion Material: Place 1 Female monster from either GY face-up in your S&T Zone as 'Seedbed'.",
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Hand",
+                "alternateFrom": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Slime"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "seedbedPlace",
+                "eraEvent": "slime_bind",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "fusionMaterial": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "BackRow"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39752,
+            "name": "Breeding Split Slime",
+            "type": "Effect Monster",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "race": "Pyro",
+            "attribute": "WATER",
+            "level": 3,
+            "atk": 800,
+            "def": 800,
+            "desc": "Main Phase: Special Summon 1 Level 4 or lower 'Slime' monster from Deck or GY, then take 800 damage.",
+            "abilities": [
+              {
+                "id": "split",
+                "eraEvent": "slime_bind",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "Slime",
+                        "monster": true,
+                        "maxLevel": 4
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": -800
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39753,
+            "name": "Breeding Tentacle Slime",
+            "type": "Effect Monster",
+            "tags": [
+              "Slime",
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "race": "Pyro",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 1600,
+            "def": 1600,
+            "desc": "If Summoned: Add 1 'Tentacle' or 'Slime' Spell/Trap from Deck or GY to hand. Start of opponent's Battle Phase, while a 'Seedbed' is on field: Special Summon this card from GY.",
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "anyTag": [
+                          "Tentacle",
+                          "Slime"
+                        ],
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "eraEvent": "slime_bind",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "Battle",
+                "opponentTurn": true,
+                "requires": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Seedbed"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39754,
+            "name": "Breeding Parasite Slime",
+            "type": "Effect Monster",
+            "tags": [
+              "Slime",
+              "Parasite",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "race": "Pyro",
+            "attribute": "WATER",
+            "level": 5,
+            "atk": 500,
+            "def": 300,
+            "desc": "Discard this card: Special Summon 1 monster from your S&T Zone. Return from GY to Deck: Add 1 other 'Slime' or 'Parasite' monster from Deck to hand.",
+            "abilities": [
+              {
+                "id": "summonSt",
+                "eraEvent": "slime_bind",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "target": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "gySearch",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "self": true
+                },
+                "payTo": "Deck",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "anyTag": [
+                          "Slime",
+                          "Parasite"
+                        ],
+                        "monster": true,
+                        "exceptId": 39754
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59750,
+            "name": "Lewd Slime Girl",
+            "type": "Fusion Monster",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "race": "Pyro",
+            "attribute": "WATER",
+            "level": 5,
+            "atk": 2000,
+            "def": 1600,
+            "eraGender": "Female",
+            "desc": "1 'Slime' monster + 1 monster. Quick Effect: Send 1 'Seedbed' or S&T monster to GY; Fusion Summon 1 'Slime' Fusion Monster.",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Slime",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "quickFuse",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "cost": {
+                  "zone": "BackRow",
+                  "also": [
+                    "Monster"
+                  ],
+                  "filter": {
+                    "anyTag": [
+                      "Seedbed",
+                      "Slime"
+                    ]
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Slime"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59751,
+            "name": "Lewd Slime Princess",
+            "type": "Fusion Monster",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "race": "Pyro",
+            "attribute": "WATER",
+            "level": 7,
+            "atk": 2400,
+            "def": 2000,
+            "eraGender": "Female",
+            "desc": "1 'Slime' monster + 1 Level 5+ monster. Main Phase: Send 1 opponent's card to GY, then place 1 opponent's Female monster in your S&T Zone as 'Seedbed'.",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Slime",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "monster": true,
+                      "minLevel": 5
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "sendAndBind",
+                "eraEvent": "slime_bind",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59752,
+            "name": "Lewd Slime Queen",
+            "type": "Fusion Monster",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "race": "Pyro",
+            "attribute": "WATER",
+            "level": 9,
+            "atk": 2800,
+            "def": 2400,
+            "eraGender": "Female",
+            "desc": "1 Level 5+ 'Slime' monster + 2 monsters. Response: Send 1 'Seedbed' or S&T card to GY; negate opponent's activation. Main Phase: Place 1 Female monster from opponent's hand/Deck in your S&T Zone. Protects your 'Slime' monsters from effect destruction.",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Slime",
+                      "monster": true,
+                      "minLevel": 5
+                    }
+                  ]
+                },
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "opponentResponse": true,
+                "cost": {
+                  "zone": "BackRow",
+                  "also": [
+                    "Monster"
+                  ],
+                  "filter": {
+                    "tag": "Seedbed"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Negate",
+                    "activation": true,
+                    "destroy": true
+                  }
+                ]
+              },
+              {
+                "id": "abductDeck",
+                "eraEvent": "slime_bind",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Deck"
+                      ],
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "ProtectEffectDestroy",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetFilter": {
+                  "tag": "Slime",
+                  "monster": true
+                }
+              }
+            ]
+          },
+          {
+            "id": 59753,
+            "name": "Lewd Slime Goddess",
+            "type": "Fusion Monster",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "race": "Pyro",
+            "attribute": "WATER",
+            "level": 11,
+            "atk": 3200,
+            "def": 2800,
+            "eraGender": "Female",
+            "desc": "1 Level 7+ 'Slime' monster + 3 monsters. If Fusion Summoned: Place up to 2 opponent's field/GY Female monsters in your S&T Zone as 'Seedbed'. Grants your 'Slime' monsters +600 ATK and piercing.",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 4,
+              "max": 4,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Slime",
+                      "monster": true,
+                      "minLevel": 7
+                    }
+                  ]
+                },
+                {
+                  "min": 3,
+                  "max": 3,
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "massBind",
+                "eraEvent": "slime_goddess",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "amount": 600,
+                "targetFilter": {
+                  "tag": "Slime",
+                  "monster": true
+                }
+              },
+              {
+                "kind": "Piercing",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetFilter": {
+                  "tag": "Slime",
+                  "monster": true
+                }
+              }
+            ]
+          },
+          {
+            "id": 79750,
+            "name": "Slime Breeding Seedbed",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Slime",
+              "Seedbed",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "desc": "When activated: Add 1 'Slime' monster from Deck to hand. Main Phase OPT: Place 1 Female monster from either GY in your S&T Zone and draw 1.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Slime",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "harvest",
+                "eraEvent": "slime_bind",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "BackRow"
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79751,
+            "name": "Slime Fusion Rebirth",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "desc": "Quick-Play: Fusion Summon 1 'Slime' Fusion Monster by shuffling materials from field/GY into Deck. From GY: Shuffle this card into Deck to return 1 GY 'Slime' Fusion and summon another from Extra Deck.",
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Slime"
+                      }
+                    },
+                    "recycleGrave": true
+                  }
+                ]
+              },
+              {
+                "id": "rebirth",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "self": true
+                },
+                "payTo": "Deck",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "ExtraDeck",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Slime",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Slime",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99750,
+            "name": "Slime Breeding Spring",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "desc": "Return 3 GY 'Slime' cards to Deck: Send 1 opponent's card to GY and place 1 GY Female monster in your S&T Zone. End Phase: Gain 1000 LP.",
+            "abilities": [
+              {
+                "id": "springClean",
+                "eraEvent": "slime_bind",
+                "from": "BackRow",
+                "continuous": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "Slime"
+                  }
+                },
+                "minimum": 3,
+                "payTo": "Deck",
+                "payAs": "Move",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "springHeal",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 1000
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99751,
+            "name": "Slime Pitfall",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "Slime",
+            "desc": "When opponent Summons a monster (can be activated from hand): Place it in your S&T Zone (or destroy it), then you can Special Summon 1 'Slime' monster from Deck.",
+            "abilities": [
+              {
+                "id": "trapHole",
+                "eraEvent": "slime_bind",
+                "from": "BackRow",
+                "alternateFrom": "Hand",
+                "dispose": true,
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSide": "Opponent",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Slime",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

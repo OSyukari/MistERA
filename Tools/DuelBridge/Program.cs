@@ -68,6 +68,11 @@ internal sealed partial class Program
         Console.OutputEncoding = new UTF8Encoding(false);
         try
         {
+            if (args.Length > 0 && args[0] == "calculator-check")
+            {
+                CheckCalculator(args.Length > 1 ? args[1] : null);
+                return 0;
+            }
             if (args.Length > 0 && args[0] is "match" or "matches" or "verify-match")
                 return MatchMain(args);
             if (args.Length > 0 && args[0] is "board" or "report" or "check")
@@ -92,6 +97,7 @@ internal sealed partial class Program
         }
         catch (Exception ex)
         {
+            if (args.Length > 0 && args[0] == "calculator-check") Console.Error.WriteLine(ex);
             Console.WriteLine(JsonSerializer.Serialize(new { ready = false, error = ex.Message }));
             return 1;
         }

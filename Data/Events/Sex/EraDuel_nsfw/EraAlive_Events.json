@@ -58,6 +58,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_livestream_tease",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_livestream_tease",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59645_AliVe♡Twin キスキル.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -119,6 +182,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_livestream_tease",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_livestream_tease",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59645_AliVe♡Twin キスキル.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -180,6 +306,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_livestream_tease",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_livestream_tease",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59646_AliVe♡Twin リィラ.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -241,6 +430,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_livestream_tease",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_livestream_tease",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59646_AliVe♡Twin リィラ.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -302,6 +554,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_livestream_tease",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_livestream_tease",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59647_AliVe♡Twins キスキル・リィラ.ERB | CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,400)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -363,6 +678,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_livestream_tease",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_livestream_tease",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79695_AliVe♡Twin チャンネル.ERB | CALL EROTIC_MOVE(\"催眠自発自慰\",NO_TO_CHARANUM(2077),-1,100) ; CALL EROTIC_MOVE(\"催眠自発自慰\",NO_TO_CHARANUM(2078),-1,100) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,100)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -424,6 +802,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_livestream_tease",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_livestream_tease",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79696_Live♥Do プライス.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -514,7 +955,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -557,7 +999,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -680,7 +1123,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -783,6 +1227,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_livestream_expose",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_livestream_expose",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "99696_Live♥Do デス★トロイ.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -864,7 +1371,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "99697_Live♥Do テンプテーション.ERB | CALL EROTIC_MOVE(\"晒しもの\",調教対象,-1,100)"
                   },
                   {
                     "Type": "JumpToLabel",

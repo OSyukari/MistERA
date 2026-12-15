@@ -13,8 +13,16 @@ namespace MistEra.Duels
         internal bool BoardDown(int i) => !cards[i].up && Zone(i) is CardZone.Monster or CardZone.BackRow;
         internal bool BoardPending(int i) => returning.Exists(r => r.slot == i && StillHere(i, r.revision));
         internal string BoardName(int id) => id == 0 ? "Unknown" : catalog.GetDefinition(id).name;
+        private bool SameSlots(DuelState other)
+        {
+            if (cards.Count != other.cards.Count) return false;
+            for (int i = 0; i < cards.Count; i++)
+                if (!EqualityComparer<Copy>.Default.Equals(cards[i], other.cards[i])) return false;
+            return true;
+        }
+
         internal bool MatchesCheckpoint(DuelState other) =>
-            cards.SequenceEqual(other.cards) && deck.SequenceEqual(other.deck) &&
+            SameSlots(other) && deck.SequenceEqual(other.deck) &&
             life.SequenceEqual(other.life) && columns.SequenceEqual(other.columns) &&
             equipment.SequenceEqual(other.equipment) && returning.SequenceEqual(other.returning) &&
             events.SequenceEqual(other.events) && modifiers.SequenceEqual(other.modifiers) &&
@@ -107,44 +115,12 @@ internal sealed partial class Program
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DeckAnalysis, ComponentLibrary> training = new();
     private static ComponentLibrary Train(Scenario scenario)
     {
-        var graph = scenario.Graph;
-        // Match the bridge's component training inputs. Neither search sees target predicates.
-        int primary = graph.Pieces.Where(p => p.card.recipe == null)
-            .OrderByDescending(p => p.card.level is > 0 and <= 4 && p.abilities.Any(a =>
-                a.definition.on == DuelEvent.Summoned && (a.roles & PieceRole.Summon) != 0))
-            .ThenByDescending(p => (p.roles & PieceRole.Search) != 0).First().card.id;
-        var library = graph.CompileComponents(graph.Discover(new[] { primary }, Setup, Extend));
-        if (scenario.OpeningHand.Length > 0 && (!scenario.OpeningHand.Contains(primary) || library.Count == 0))
-            library.Merge(graph.CompileComponents(graph.Discover(scenario.OpeningHand, Setup, Extend, width:36, budget:12000)));
-        return library;
+        return new ComboTraining(scenario.Graph).Train(scenario.OpeningHand);
     }
 
-    // A fixed, public test position on an isolated opponent-turn fork. The
-    // tribute leaves two targets and a chainable summon for the defense probe.
-    private static void LiveSetup(DuelState s)
-    {
-        int free = 5;
-        for (int i = 0; i < s.Count; i++)
-            if (s.Controller(i) == 1 && s.Zone(i) == CardZone.Monster && s.MonsterPosition(i) < 5) free--;
-        if (free <= 0) return;
-        if (free == 5) s.Add(36326160,1,CardZone.Monster);
-        if (free >= 4) s.Add(73810864,1,CardZone.Monster);
-        s.Add(60764609,1,CardZone.Deck);
-        s.Add(2463794,1,CardZone.Monster);
-    }
+    private static void LiveSetup(DuelState s) => EraBoardEvaluation.Setup(s);
 
-    private static bool LiveExtend(DuelState s)
-    {
-        if (s.Count == 0 || s.VisibleId(0,s.Count-1) != 2463794 || s.Controller(s.Count-1) != 1) return false;
-        // After a successful negate, supply another independent summon window
-        // on the probe fork only. Keep all paid costs and used effect limits.
-        if (s.Zone(s.Count-1) == CardZone.Graveyard)
-        {
-            if (!s.LivePlacements(1,s.Count-1,CardZone.Monster).Any()) return false;
-            s.Add(2463794,1,CardZone.Monster);
-        }
-        return s.Zone(s.Count-1) == CardZone.Monster && s.TryActivate(1,s.Count-1,0,s.Count-1);
-    }
+    private static bool LiveExtend(DuelState s) => EraBoardEvaluation.Extend(s);
 
     // Try spending the original material directly instead of first making
     // a monster that is itself consumed. Every later action must still replay.

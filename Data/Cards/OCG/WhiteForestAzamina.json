@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 25592142,
+            "alternateArt": [25592143],
             "name": "Astellar of the White Forest",
             "type": "Effect Monster",
             "tags": [
@@ -413,6 +414,7 @@
           },
           {
             "id": 72270339,
+            "alternateArt": [72270340, 72270341],
             "name": "Diabellstar the Black Witch",
             "type": "Effect Monster",
             "tags": [

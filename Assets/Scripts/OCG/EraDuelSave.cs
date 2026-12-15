@@ -9,19 +9,25 @@ namespace MistEra.Duels
     [Serializable]
     public sealed class EraDuelSave
     {
+#if !DUEL_BRIDGE
         public const int CurrentFormat = 1;
         public int format;
         public string firstModule, secondModule;
         public string firstDeck, secondDeck;
         public bool practice, reflectExperience;
+        public DuelDecks.Ruleset ruleset;
+        public string banlist = DuelDecks.DefaultBanlist;
         public int firstSeat;
         public List<DuelLogEntry> log = new List<DuelLogEntry>();
         public EraDuelRoster roster;
         public uint seed;
         public int[] initialCards;
         public Dictionary<int, bool> genders;
+        public Dictionary<int, string> genderStrings;
         public string firstGender, secondGender;
+        public bool darkDuel, darkDuelContinued;
         public List<Move> moves;
+#endif
 
         // Append only. Bump the format if the meaning of an existing move changes.
         public enum Kind
@@ -45,6 +51,7 @@ namespace MistEra.Duels
             public bool setSearch;
             [NonSerialized] internal int boardRevision;
             [NonSerialized] internal int boardCardId;
+            [NonSerialized] internal FusionPool fusionPool;
 
             // Compare the command before applying its placements. Group choices
             // preserve click order, which can differ from enumeration order.
@@ -54,6 +61,7 @@ namespace MistEra.Duels
                     secondTarget != offer.secondTarget || cost != offer.cost || abilityIndex != offer.abilityIndex ||
                     ability != offer.ability || setSearch != offer.setSearch || choosePartners != offer.choosePartners ||
                     !Same(targets, offer.targets) || column.HasValue && columns != null) return false;
+                if (offer.fusionPool != null) return offer.fusionPool.Fits(materials);
                 if (kind != Kind.Accept || slot >= 0 || materials == null) return Same(materials, offer.materials);
                 if (offer.materials?.Length != materials.Length) return false;
                 foreach (int member in offer.materials)
@@ -73,6 +81,11 @@ namespace MistEra.Duels
                 this.materials = materials;
             }
 
+            public Move(Kind kind, SummonOffer summon) : this(kind, summon.slot, materials: summon.materials)
+            {
+                fusionPool = summon.pool;
+            }
+
             internal Move(Activation offer, string abilityId)
                 : this(Kind.Activate, offer.source, offer.target, offer.costs)
             {
@@ -84,6 +97,7 @@ namespace MistEra.Duels
             }
         }
 
+#if !DUEL_BRIDGE
         internal void CheckDecks(DuelState state)
         {
             if (initialCards == null || initialCards.Length != state.Count)
@@ -92,5 +106,6 @@ namespace MistEra.Duels
                 if (initialCards[i] != state.EraCard(i).id)
                     throw new InvalidDataException("Duel deck contents changed.");
         }
+#endif
     }
 }

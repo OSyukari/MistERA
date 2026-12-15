@@ -8,6 +8,35 @@ public static class DuelEquipmentChecks
         Sequence = 49867899, Requiem = 2463794, Imperm = 10045474, Knight = 29301450,
         Engraver = 60764609;
 
+    public static void FieldZone(CardsDB db)
+    {
+        const int frontier = 56787189, desert = 60884672;
+        var state = new DuelState(db);
+        int theirs = state.Add(desert, 1, CardZone.BackRow);
+        int first = state.Add(frontier, 0, CardZone.Hand);
+        int next = state.Add(desert, 0, CardZone.Hand);
+        int spare = state.Add(Imperm, 0, CardZone.Hand);
+        for (int column = 0; column < 5; column++)
+            Assert.AreEqual(column, state.Column(state.Add(Imperm, 0, CardZone.BackRow, false)));
+        Assert.IsFalse(state.TrySet(0, spare));
+        Assert.IsTrue(state.TrySet(0, first));
+        Assert.AreEqual(DuelState.FieldColumn, state.Column(first));
+        Assert.AreEqual(0, state.VisibleId(1, first));
+        Assert.IsFalse(state.PlaceColumn(first, 0));
+        var replaceSet = state.Fork();
+        Assert.IsTrue(replaceSet.TrySet(0, next));
+        Assert.AreEqual(CardZone.Graveyard, replaceSet.Zone(first));
+        Assert.AreEqual(DuelState.FieldColumn, replaceSet.Column(next));
+        Assert.IsTrue(state.TryActivate(0, first, 0) && state.ResolveTop());
+        Assert.AreEqual(frontier, state.VisibleId(1, first));
+        Assert.IsTrue(state.TryActivate(0, next, 0));
+        Assert.AreEqual(CardZone.Graveyard, state.Zone(first));
+        Assert.AreEqual(DuelState.FieldColumn, state.Column(next));
+        Assert.IsTrue(state.ResolveTop());
+        Assert.AreEqual(CardZone.BackRow, state.Zone(theirs));
+        Assert.IsFalse(state.TrySet(0, spare));
+    }
+
     public static void Run(CardsDB db)
     {
         ReviveAndEquip(db);

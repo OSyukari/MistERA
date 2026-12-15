@@ -9,6 +9,14 @@ namespace MistEra.Duels
 
         private static string DeckValue(string value) => Label("deck_value_" + value, value);
 
+        public static string TypeWithGender(CardsDB.CardInfo card)
+        {
+            string type = Type(card);
+            if (string.IsNullOrEmpty(card?.eraGender)) return type;
+            string symbol = Label("deck_builder_gender_" + card.eraGender, string.Empty);
+            return string.IsNullOrEmpty(symbol) ? type : symbol + " " + type;
+        }
+
         public static string Type(CardsDB.CardInfo card)
         {
             if (string.IsNullOrEmpty(card?.type)) return string.Empty;
@@ -45,11 +53,5 @@ namespace MistEra.Duels
         public static string Defense(int value) => Label("duel_face_defense", "DEF") + Number(value);
         public static string Link(int rating) => Label("duel_face_link", "LINK-") + Number(rating);
 
-        public static string Stars(int count, bool rank, bool compact)
-        {
-            if (count <= 0) return string.Empty;
-            string star = Label(rank ? "duel_face_rank" : "duel_face_level", "★");
-            return compact ? star + "×" + Number(count) : new string(star[0], count);
-        }
     }
 }

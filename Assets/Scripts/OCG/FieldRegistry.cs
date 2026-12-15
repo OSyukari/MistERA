@@ -29,6 +29,9 @@ namespace MistEra.Duels
     public sealed class FieldRegistry
     {
         private readonly Dictionary<int, FieldLinks> links = new Dictionary<int, FieldLinks>();
+        private readonly Dictionary<int, List<int>> generated = new Dictionary<int, List<int>>();
+        private readonly Dictionary<int, Card> definitions;
+        private CardNavigation navigation;
         private readonly Dictionary<string, Card> identities = new Dictionary<string, Card>();
         private readonly HashSet<string> visible = new HashSet<string>(StringComparer.Ordinal);
         private readonly List<string> diagnostics = new List<string>();
@@ -37,6 +40,7 @@ namespace MistEra.Duels
 
         internal FieldRegistry(Dictionary<int, Card> index)
         {
+            definitions = index;
             var hidden = new HashSet<string>(StringComparer.Ordinal);
             var members = new HashSet<string>(StringComparer.Ordinal);
             var archetypes = new HashSet<string>(StringComparer.Ordinal);
@@ -45,6 +49,8 @@ namespace MistEra.Duels
                 var entry = new FieldLinks();
                 card.fieldLinks = entry;
                 links.Add(card.id, entry);
+                if (card.generatedCards != null && card.generatedCards.Count > 0)
+                    generated[card.id] = new List<int>(card.generatedCards);
                 Collect(card, entry, hidden, archetypes);
                 visible.UnionWith(entry.positive);
                 visible.UnionWith(entry.negative);
@@ -109,6 +115,11 @@ namespace MistEra.Duels
                 // "Except this card" does not introduce a searchable name.
                 if (f.exceptId.HasValue && f.exceptId.Value != card.id) Named(f.exceptId.Value, true);
             }
+            void Query(CardQuery query, bool exclude = false)
+            {
+                Filter(query?.filter, exclude);
+                Filter(query?.alternativeFilter, exclude);
+            }
             void Filters(List<CardFilter> filters)
             {
                 if (filters != null) foreach (var filter in filters) Filter(filter);
@@ -118,6 +129,8 @@ namespace MistEra.Duels
             Tags(card.hiddenTags, hidden);
             Tags(card.references?.tags, entry.positive);
             Tags(card.references?.exclusions, entry.negative);
+            if (card.generatedCards != null)
+                foreach (int genId in card.generatedCards) Named(genId);
             if (card.references?.cards != null) foreach (int id in card.references.cards) Named(id);
             Filter(card.passive?.requires);
             Use(card.recipe?.partnerTag);
@@ -141,16 +154,18 @@ namespace MistEra.Duels
                 Use(ability.priorTag);
                 if (ability.destroyedBy != 0) Named(ability.destroyedBy);
                 Filter(ability.eventFilter);
-                Filter(ability.absent?.filter, true);
-                Filter(ability.requires?.filter);
-                Filter(ability.requiresAlso?.filter);
-                Filter(ability.cost?.filter);
-                Filter(ability.target?.filter);
-                Filter(ability.secondTarget?.filter);
+                Query(ability.absent, true);
+                Query(ability.requires);
+                Query(ability.requiresAlso);
+                Query(ability.fastRequires);
+                Query(ability.cost);
+                Query(ability.target);
+                Query(ability.secondTarget);
                 if (ability.steps == null) continue;
                 foreach (var step in ability.steps)
                 {
-                    if (step is CardAction action) Filter(action.choice?.filter);
+                    if (step is CardAction action) Query(action.choice);
+                    Query(step.requiresField);
                     if (step is RuleAction rule) Filter(rule.allow);
                     if (step is WatchAction watch) Filters(watch.filters);
                     if (step is TributeTokenAction tribute) Named(tribute.token);
@@ -182,6 +197,81 @@ namespace MistEra.Duels
         public IEnumerable<string> Members(int id) => Visible(id, FieldMode.Member);
         public IEnumerable<string> References(int id) => Visible(id, FieldMode.Reference);
         public IEnumerable<string> Exclusions(int id) => Visible(id, FieldMode.Exclusion);
+        public IReadOnlyList<int> GeneratedCards(int id) => generated.TryGetValue(id, out var list) ? list : Array.Empty<int>();
+
+        // Only the card viewer needs these direct links. Keep them out of field searches
+        // and avoid building a second index when loading a deck for a duel.
+        private CardNavigation Navigation => navigation ??= new CardNavigation(this);
+        public IReadOnlyList<int> ChildCards(int id) =>
+            Navigation.children.TryGetValue(id, out var list) ? list : Array.Empty<int>();
+        public IReadOnlyList<int> ParentCards(int id) =>
+            Navigation.parents.TryGetValue(id, out var list) ? list : Array.Empty<int>();
+
+        private sealed class CardNavigation
+        {
+            internal readonly Dictionary<int, List<int>> children = new Dictionary<int, List<int>>();
+            internal readonly Dictionary<int, List<int>> parents = new Dictionary<int, List<int>>();
+
+            internal CardNavigation(FieldRegistry fields)
+            {
+                void Link(int parent, int child)
+                {
+                    if (parent == child || !fields.definitions.ContainsKey(parent) ||
+                        !fields.definitions.ContainsKey(child)) return;
+                    if (!children.TryGetValue(parent, out var targets)) children[parent] = targets = new List<int>();
+                    if (targets.Contains(child)) return;
+                    targets.Add(child);
+                    if (!parents.TryGetValue(child, out var sources)) parents[child] = sources = new List<int>();
+                    sources.Add(parent);
+                }
+
+                foreach (var card in fields.definitions.Values)
+                {
+                    if (fields.generated.TryGetValue(card.id, out var ids))
+                        foreach (int id in ids) Link(card.id, id);
+                    if (card.abilities == null) continue;
+                    foreach (var ability in card.abilities)
+                    {
+                        if (ability?.steps == null || DuelState.IsGenniCopy(card.id, ability)) continue;
+                        foreach (var step in ability.steps)
+                            switch (step)
+                            {
+                                case TributeTokenAction tribute:
+                                    Link(card.id, tribute.token);
+                                    break;
+                                case DogmarraAction { kind: DogmarraKind.Tokens }:
+                                    Link(card.id, card.id == 59773 ? 159773 : 179776);
+                                    break;
+                                case MachineAction { effect: MachineEffect.Guard }:
+                                    Link(card.id, 139907);
+                                    break;
+                                case MachineAction { effect: MachineEffect.Cross }:
+                                    Link(card.id, 139911); // Transformed identity, not a separate summon.
+                                    break;
+                                case MachineAction { effect: MachineEffect.Generate }:
+                                    for (int id = 79840; id <= 79848; id++) Link(card.id, id);
+                                    break;
+                            }
+                    }
+                }
+
+                // ERAOCG_nsfw/ADAPTATIONS.md records these catalog origins. Their
+                // adapted effects resolve directly without spawning the original tokens.
+                Link(59647, 159647);
+                Link(78901, 666);
+                Link(59793, 159793);
+                Link(79530, 179530);
+            }
+        }
+
+        public IEnumerable<int> LinkedCardIds(int id)
+        {
+            if (generated.TryGetValue(id, out var gen))
+                for (int i = 0; i < gen.Count; i++) yield return gen[i];
+            if (links.TryGetValue(id, out var entry))
+                foreach (int cid in entry.cards)
+                    if (gen == null || !gen.Contains(cid)) yield return cid;
+        }
 
         public bool Matches(int id, string key, FieldMode mode)
         {

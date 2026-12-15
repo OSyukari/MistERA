@@ -125,7 +125,7 @@ namespace MistEra.Duels
                 bool waited, bool justWaited)
             {
                 var offers = new List<Activation>();
-                state.CollectActivations(player, offers);
+                state.CollectOffers(player, offers, slot, slot + 1);
                 for (int pass = preferOpposingField ? 0 : 1; pass <= 1; pass++)
                 foreach (var offer in offers)
                 {

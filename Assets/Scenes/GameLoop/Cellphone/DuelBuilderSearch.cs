@@ -19,8 +19,10 @@ public partial class scr_panel_Cellphone
     {
         if (builderSearchInput == null)
         {
-            var prefab = scr_UpdateHandler.current.logsPanel.prefab_inputField.inputField;
-            builderSearchInput = Instantiate(prefab, Zone("SearchBar"), false);
+            var link = FixedPart<scr_inputFieldLink>("SearchBarInput");
+            link.gameObject.SetActive(true);
+            builderSearchInput = link.self_inputfield;
+            BindSearchClick(builderSearchInput.gameObject);
             builderSearchInput.SetTextWithoutNotify(builderSearch);
             builderSearchInput.onValueChanged.AddListener(QueueBuilderSearch);
         }
@@ -75,6 +77,18 @@ public partial class scr_panel_Cellphone
         builderSearchLanguage = null;
     }
 
+    // Resolve child matches before applying restrictions to the cards the player can add.
+    private static IEnumerable<Card> SearchableCards(DeckCatalog catalog, Func<Card, bool> matchesText)
+    {
+        var parents = new HashSet<int>();
+        foreach (var card in catalog.AllCards)
+            if (!DuelDecks.Deckable(card) && matchesText(card))
+                parents.UnionWith(catalog.Fields.ParentCards(card.id));
+        foreach (var card in catalog.AllCards)
+            if (DuelDecks.Deckable(card) && (parents.Contains(card.id) || matchesText(card)))
+                yield return card;
+    }
+
     private bool MatchesBuilderText(Card card)
     {
         if (string.IsNullOrEmpty(builderSearch)) return true;
@@ -85,9 +99,8 @@ public partial class scr_panel_Cellphone
         return false;
     }
 
-    // Index only the same visible fields as the sidebar. Named-card links use
-    // internal #IDs, which must resolve to names before entering the index.
-    private static Dictionary<int, string[]> BuildBuilderSearchTerms(DeckCatalog catalog)
+    // Both searches resolve named-card links to localized names rather than internal #IDs.
+    private static Dictionary<string, (string localized, string english)> BuilderSearchNames(DeckCatalog catalog)
     {
         var english = LocalizeDictionary.Instance?.Index?.Entries;
         string English(string key, string fallback)
@@ -103,11 +116,22 @@ public partial class scr_panel_Cellphone
         {
             string id = card.id.ToString(CultureInfo.InvariantCulture);
             names["#" + id] = (DuelNames.Card(card), English("duel_card_" + id, card.name));
+            string alt = DuelNames.AlternateName(card);
+            string altEn = English("duel_card_alt_" + id, string.Empty);
+            if (!string.IsNullOrEmpty(alt) || !string.IsNullOrEmpty(altEn))
+                names["#alt:" + id] = (alt, altEn);
         }
         foreach (string key in fields.Keys)
             if (!key.StartsWith("#", StringComparison.Ordinal))
                 names[key] = (fields.Label(key), English("deck_value_" + key, key));
 
+        return names;
+    }
+
+    private static Dictionary<int, string[]> BuildBuilderSearchTerms(DeckCatalog catalog)
+    {
+        var names = BuilderSearchNames(catalog);
+        var fields = catalog.Fields;
         var result = new Dictionary<int, string[]>(catalog.AllCards.Count);
         var terms = new List<string>();
         void Add(string key)
@@ -119,7 +143,9 @@ public partial class scr_panel_Cellphone
         foreach (var card in catalog.AllCards)
         {
             terms.Clear();
-            Add("#" + card.id.ToString(CultureInfo.InvariantCulture));
+            string idKey = card.id.ToString(CultureInfo.InvariantCulture);
+            Add("#" + idKey);
+            Add("#alt:" + idKey);
             foreach (string key in fields.Members(card.id)) Add(key);
             foreach (string key in fields.References(card.id)) Add(key);
             foreach (string key in fields.Exclusions(card.id)) Add(key);

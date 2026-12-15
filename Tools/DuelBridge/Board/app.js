@@ -54,7 +54,7 @@ function artwork(c) {
   const image = element("img", null, "art");
   image.alt = "";
   image.onerror = () => image.hidden = true;
-  image.src = "/art/" + c.id + ".jpg";
+  image.src = c.art || "/art/" + c.id + ".jpg";
   return image;
 }
 

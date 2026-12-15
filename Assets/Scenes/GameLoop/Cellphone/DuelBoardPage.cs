@@ -147,10 +147,8 @@ public partial class scr_panel_Cellphone
         void Execute(int index)
         {
             if (!Current()) return;
-            var move = moves[index];
-            if (move.kind == Kind.Accept && move.slot < 0 && move.materials?.Length > 1 &&
-                selection != null && selection.Selected.Count == move.materials.Length)
-                move.materials = selection.Selected.ToArray();
+            var move = selection != null && selection.Matches.Contains(index)
+                ? selection.SelectedMove(index) : moves[index];
             var columns = host.BoardPlacements(move);
             if (columns.Length == 0)
             {
@@ -405,13 +403,11 @@ public partial class scr_panel_Cellphone
         // EMZs are shared, so neither row is reflected or re-numbered for P2.
         int FindSlot(int seat, CardZone zone, int column)
         {
-            bool fieldPlaced = false;
             for (int i = 0; i < cards.Length; i++)
             {
                 var item = cards[i];
                 if (item.zone != zone || seat >= 0 && item.seat != seat) continue;
-                bool field = !fieldPlaced && zone == CardZone.BackRow && !item.set && item.card?.race == "Field";
-                fieldPlaced |= field;
+                bool field = zone == CardZone.BackRow && item.column == DuelState.FieldColumn;
                 if ((field ? -1 : item.column) == column) return i;
             }
             return -1;
@@ -495,23 +491,26 @@ public partial class scr_panel_Cellphone
                 if (!pair.Key.StartsWith("Choices", System.StringComparison.Ordinal)) pair.Value.Trim();
             ClearBoardRows("Phase");
             string phase = BoardLabel("Turn") + " " + host.BoardTurn + "\n" + phaseCodes[host.CurrentStage];
+            scr_SelectableText phaseButton = null;
             void OpenPhase()
             {
-                AnchorAt(Zone("Phase"));
+                AnchorAt(phaseButton.transform);
                 Show(BoardWindow.Phases);
             }
-            Row("Phase", phase, !picking && !placing && phases.Any(v => v != 0) ? OpenPhase : (Callback)null,
+            phaseButton = FixedButton("Phase", "OpenPhase", phase,
+                !picking && !placing && phases.Any(v => v != 0) ? OpenPhase : (Callback)null,
                 BoardLabel(phaseNames[host.CurrentStage]));
         }
         void ConfirmControls(string zone)
         {
             Row(zone, PickCount());
-            if (CanConfirm()) Row(zone, Caption("ok"), Confirm);
-            if (zone == "PickButtons" && fieldPick)
-                Row(zone, Caption("field"), () => Show(BoardWindow.None));
-            if (zone == "Header" && listPick)
-                Row(zone, Caption("options"), () => Show(BoardWindow.Choices));
-            Row(zone, Caption("back"), Reset);
+            bool picker = zone == "PickButtons";
+            if (CanConfirm()) FixedButton(zone, picker ? "PickConfirm" : "HeaderConfirm", Caption("ok"), Confirm);
+            if (picker && fieldPick)
+                FixedButton(zone, "PickField", Caption("field"), () => Show(BoardWindow.None));
+            if (!picker && listPick)
+                FixedButton(zone, "HeaderOptions", Caption("options"), () => Show(BoardWindow.Choices));
+            FixedButton(zone, picker ? "PickBack" : "HeaderBack", Caption("back"), Reset);
         }
         var links = host.ChainLinks().ToList();
         if (!popupOnly)
@@ -530,13 +529,13 @@ public partial class scr_panel_Cellphone
                 }
                 if (plan.steps.Count > 1)
                     Row("Header", string.Format(Caption("choose"), plan.Index, plan.steps.Count));
-                if (next == null) Row("Header", Caption("ok"), FinishPlacement);
+                if (next == null) FixedButton("Header", "HeaderConfirm", Caption("ok"), FinishPlacement);
                 if (plan.Index > 0)
-                    Row("Header", Caption("undo"), () => {
+                    FixedButton("Header", "UndoPlacement", Caption("undo"), () => {
                         placingMove.columns = placingMove.columns.Take(plan.Index - 1).ToArray();
                         DrawBoard();
                     });
-                Row("Header", Caption("back"), Reset);
+                FixedButton("Header", "HeaderBack", Caption("back"), Reset);
             }
             else if (picking)
             {
@@ -549,16 +548,17 @@ public partial class scr_panel_Cellphone
             {
                 Row("Header", prompt ?? host.Status);
                 if (groupIndex >= 0)
-                    Row("Header", prompt == null ? BoardLabel("Resolve") : Caption("pending"), () => StartAction(groupIndex));
+                    FixedButton("Header", "Resolve", prompt == null ? BoardLabel("Resolve") : Caption("pending"),
+                        () => StartAction(groupIndex));
                 if (links.Count != 0)
-                    Row("Header", Caption("chain") + " ×" + links.Count, () => Show(BoardWindow.Chain));
+                    FixedButton("Header", "Chain", Caption("chain") + " ×" + links.Count, () => Show(BoardWindow.Chain));
                 foreach (int index in priority)
                 {
                     var option = options[index];
                     Row("Header", option.label, () => Execute(index), option.tooltip);
                 }
                 if (sources.Count > 0 && !phases.Any(v => v != 0))
-                    Row("Header", Caption("response"), () => Show(BoardWindow.Responses));
+                    FixedButton("Header", "Response", Caption("response"), () => Show(BoardWindow.Responses));
             }
 
         }
@@ -596,15 +596,15 @@ public partial class scr_panel_Cellphone
                 int index = value - 1;
                 Row("Commands", options[index].label, () => Execute(index), options[index].tooltip);
             }
-            Row("Commands", Caption("back"), Reset);
+            FixedButton("Commands", "CommandBack", Caption("back"), Reset);
             PositionCommands(canvas);
             return;
         }
         if (boardWindow == BoardWindow.Exit)
         {
             Row("CommandTitle", DuelText("leave"));
-            Row("Commands", DuelText("resume"), Reset);
-            Row("Commands", DuelText("confirm"), EndDuel, DuelText("leave_hint"));
+            FixedButton("Commands", "Resume", DuelText("resume"), Reset);
+            FixedButton("Commands", "ConfirmLeave", DuelText("confirm"), EndDuel, DuelText("leave_hint"));
             PositionCommands(canvas, true);
             return;
         }
@@ -622,15 +622,16 @@ public partial class scr_panel_Cellphone
                 foreach (int i in DuelBoardSelection.Groups(moves, boardFocus))
                     Row("Commands", CommandName(host, moves[i]), () => StartAction(i), options[i].tooltip);
                 if (focus.card != null)
-                    Row("Commands", Caption("inspect"), () =>
+                    FixedButton("Commands", "Inspect", Caption("inspect"), () =>
                     {
                         Zone("CardInfo").gameObject.SetActive(true);
                         Preview(focus.card, host.BoardActor(focus), focus.name);
                     });
-                if (Linked(boardFocus).Any()) Row("Commands", Caption("stack"), () => Show(BoardWindow.Linked));
+                if (Linked(boardFocus).Any())
+                    FixedButton("Commands", "Stack", Caption("stack"), () => Show(BoardWindow.Linked));
                 if (focus.counters > 0) Row("Commands", BoardLabel("Counters") + " ×" + focus.counters);
             }
-            Row("Commands", Caption("back"), Reset);
+            FixedButton("Commands", "CommandBack", Caption("back"), Reset);
             PositionCommands(canvas);
             return;
         }
@@ -705,7 +706,7 @@ public partial class scr_panel_Cellphone
             if (hidden > 0) Row("PickTitle", BoardLabel("Hidden") + " ×" + hidden);
         }
         EndSections();
-        Row("PickButtons", Caption("close"), Reset);
+        FixedButton("PickButtons", "PickClose", Caption("close"), Reset);
     }
 
     private void PositionCommands(RectTransform canvas, bool centered = false)

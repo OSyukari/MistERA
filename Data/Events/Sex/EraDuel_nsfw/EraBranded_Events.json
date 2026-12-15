@@ -1,0 +1,313 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39630_equip",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39630"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "equip"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["doer"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelSource"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "eb_39630_equip_0",
+            "UISpec": { "portraitRefKey": "doer" },
+            "nextEntryLabel": "oral"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "oral",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": ["doer", "receiver", "com_sex_oral_P", "1", "false", "false", "none", "full"],
+                    "_comment_eraocg": "39630_赫の聖徒隷エクレシア.ERB | CALL EROTIC_MOVE(\"フェラチオ\",1880,1885,100)"
+                  },
+                  { "Type": "JumpToLabel", "arguments": ["", "paizuri"] }
+                ]
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "paizuri"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "paizuri",
+            "options": [
+              {
+                "option": "execute com_sex_breast_P",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": ["doer", "receiver", "com_sex_breast_P", "1", "false", "false", "none", "full"],
+                    "_comment_eraocg": "39630_赫の聖徒隷エクレシア.ERB | CALL EROTIC_MOVE(\"パイズリ\",1880,1885,100)"
+                  },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59740_revive",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "59740"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "revive"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["doer"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelSource"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelTargets"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "eb_59740_revive_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": ["doer", "receiver", "com_sex_finger_caress_B", "1", "false", "false", "none", "full"],
+                    "_comment_eraocg": "59740_緋劇竜ルベリオン.ERB | CALL EROTIC_MOVE(\"全身愛撫\",saintess,1885,100)"
+                  },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39633_place",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39633"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "place"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelSource"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["doer"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelFieldMales"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "eb_39633_place_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary_force",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": ["doer", "receiver", "com_sex_P_missionary_force", "1", "false", "false", "none", "full"],
+                    "_comment_eraocg": "39633_烙印の隷獣フェリジット.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",1890,,100)"
+                  },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39634_seed",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "39634"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "seed"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelSource"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": ["doer"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelFieldMales"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "eb_39634_seed_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary_force",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": ["doer", "receiver", "com_sex_P_missionary_force", "1", "false", "false", "none", "full"],
+                    "_comment_eraocg": "39634_烙印の隷獣キット.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",1891,,100)"
+                  },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+            ],
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "Cards": {
+    "modules": {
+      "EraBranded": {
+        "order": 167,
+        "data": [
+          {
+            "id": 39630,
+            "references": { "cards": [68468459, 62962630, 45005708] },
+            "name": "赫の聖徒隷エクレシア",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "archetype": "デスピア",
+            "tags": [
+              "エクレシア",
+              "Ecclesia",
+              "烙印の聖女",
+              "デスピア",
+              "Despia",
+              "E.R.A"
+            ],
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "tuner": true,
+            "eraGender": "Female",
+            "eraLinks": [1880],
+            "desc": "This card is a \"Despia\" card. You can only use each of the (1), (2), and (3) effects of this card's name once per turn.\n(1) During your Main Phase, if this card is in your hand or GY: You can banish 1 \"Fallen of Albaz\" from your Deck or either GY face-down, and if you do, Special Summon this card.\n(2) If this card is Normal or Special Summoned: You can Special Summon 1 \"Aluber the Jester of Despia\" or \"The Bystial Aluber\" from your Deck, and equip this card to it. If the equipped monster would be destroyed by battle or card effect, destroy this card instead. Also, you cannot Special Summon from the Extra Deck for the rest of this turn, except Fusion Monsters.\n(3) During the Main Phase, while this card is in your Spell & Trap Zone (Quick Effect): You can Fusion Summon 1 Level 8 or higher Fusion Monster from your Extra Deck, using monsters from your Deck, Extra Deck, or field as Fusion Material; the 1st Fusion Material must be the monster equipped with this card.",
+            "abilities": [
+              {
+                "id": "eraseAlbaz",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "EraseAlbaz",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Either",
+                      "also": ["Graveyard"],
+                      "filter": {
+                        "tag": "Fallen of Albaz"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "summonAluber",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "SummonAluber",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Aluber"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "equipFusion",
+                "from": "BackRow",
+                "timing": "Fast",
+                "phase": "Main",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "minLevel": 8
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59740,
+            "references": { "cards": [62962630, 45005708] },
+            "name": "緋劇竜ルベリオン",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "archetype": "ビーステッド",
+            "tags": [
+              "ビーステッド",
+              "Bystial",
+              "アルベル",
+              "Aluber",
+              "E.R.A"
+            ],
+            "attribute": "LIGHT",
+            "atk": 3500,
+            "def": 3000,
+            "level": 10,
+            "eraGender": "Male",
+            "eraLinks": [1885],
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 5,
+              "roles": [
+                {
+                  "anyOf": [
+                    { "cardId": 62962630 },
+                    { "cardId": 45005708 }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 4,
+                  "anyOf": [
+                    {
+                      "race": "Spellcaster",
+                      "attribute": "LIGHT",
+                      "eraGender": "Female"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "\"Aluber the Jester of Despia\" or \"The Bystial Aluber\" + 1 to 4 LIGHT Spellcaster Female monsters\nThis card is always treated as a \"Bystial\" card. You can only use the (3) effect of this card's name once per turn.\n(1) You can only control 1 \"Lubellion the Crimson Drama Dragon\". While in the Monster Zone, this card cannot be used as Fusion, Synchro, Xyz, or Link Material, and your opponent cannot target it with card effects.\n(2) During your opponent's turn (Quick Effect): You can return 1 LIGHT Spellcaster Female monster from your GY or banishment to the Deck/Extra Deck, and negate the effects of 1 face-up monster your opponent controls, also banish that monster during the End Phase.\n(3) During your Main Phase, if this card is in your GY: You can send 1 LIGHT Spellcaster Female monster each from your hand, Deck, and Extra Deck to the GY; Fusion Summon this card from your GY.",
+            "abilities": [
+              {
+                "id": "dramaNegate",
+                "from": "Monster",
+                "timing": "Fast",
+                "opponentTurn": true,
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "DramaReturn",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "also": ["Banished"],
+                      "filter": {
+                        "race": "Spellcaster",
+                        "attribute": "LIGHT",
+                        "eraGender": "Female"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "EraBranded",
+                    "kind": "DramaSilence",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent"
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "dramaRevive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "DramaSendHand",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "attribute": "LIGHT",
+                        "eraGender": "Female"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "EraBranded",
+                    "kind": "DramaSendDeck",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "attribute": "LIGHT",
+                        "eraGender": "Female"
+                      }
+                    },
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "EraBranded",
+                    "kind": "DramaSendExtra",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "attribute": "LIGHT",
+                        "eraGender": "Female"
+                      }
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79778,
+            "references": { "cards": [68468459] },
+            "generatedCards": [68468459],
+            "name": "緋劇の烙印",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "烙印",
+            "tags": [
+              "烙印",
+              "Branded",
+              "E.R.A"
+            ],
+            "desc": "You can only use each of the (1) and (2) effects of this card's name once per turn.\n(1) Generate 1 \"Fallen of Albaz\" from outside the Deck into your opponent's GY, and add 1 Level 4 LIGHT Spellcaster Female monster from your Deck to your hand.\n(2) During either End Phase, if this card is in your GY: You can banish 1 LIGHT Spellcaster Female monster from your GY; add this card to your hand.",
+            "abilities": [
+              {
+                "id": "crimsonBrand",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "dispose": true,
+                "play": true,
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Deck",
+                  "filter": {
+                    "race": "Spellcaster",
+                    "attribute": "LIGHT",
+                    "eraGender": "Female",
+                    "minLevel": 4,
+                    "maxLevel": 4
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "GenerateAlbaz"
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "attribute": "LIGHT",
+                        "eraGender": "Female",
+                        "minLevel": 4,
+                        "maxLevel": 4
+                      }
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "recycleBrand",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "race": "Spellcaster",
+                    "attribute": "LIGHT",
+                    "eraGender": "Female"
+                  }
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39633,
+            "name": "烙印の隷獣フェリジット",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "archetype": "烙印",
+            "tags": [
+              "烙印",
+              "Branded",
+              "ビーステッド",
+              "Bystial",
+              "鉄獣",
+              "Tri-Brigade",
+              "Tri-Brigade Ferrijit",
+              "E.R.A"
+            ],
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 4,
+            "tuner": true,
+            "eraGender": "Female",
+            "eraLinks": [1890],
+            "desc": "This card's name is always treated as \"Tri-Brigade Ferrijit the Barren Blossom\". You can only use each of the (1) and (2) effects of this card's name once per turn.\n(1) During your Main Phase, if this card is in your hand or Monster Zone: You can place this card face-up in your Spell & Trap Zone as a \"Seed Sack\" Continuous Spell, then place 1 Seed Counter on it for each Male monster on the field.\n(2) While this card is in your Spell & Trap Zone as a \"Seed Sack\" (Quick Effect): You can Special Summon 1 Level 6 or higher \"Bystial\" monster from your hand or Deck, then remove 1 Seed Counter from this card (if it has none, destroy this card instead).\n(3) Once per turn, during either End Phase, while this card is in your Spell & Trap Zone as a \"Seed Sack\": Place 1 Seed Counter on this card for each Male monster on the field, then if this card has 2 or more Seed Counters, send 1 \"Tri-Brigade Kitt\" from your Deck to the GY.",
+            "abilities": [
+              {
+                "id": "placeSeed",
+                "from": "Hand",
+                "alternateFrom": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "PlaceSeedSack"
+                  }
+                ]
+              },
+              {
+                "id": "birthBystial",
+                "from": "BackRow",
+                "timing": "Fast",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "BirthBystial",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": ["Deck"],
+                      "filter": {
+                        "tag": "Bystial",
+                        "monster": true,
+                        "minLevel": 6
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39634,
+            "name": "烙印の隷獣キット",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "archetype": "烙印",
+            "tags": [
+              "烙印",
+              "Branded",
+              "ビーステッド",
+              "Bystial",
+              "鉄獣",
+              "Tri-Brigade",
+              "Tri-Brigade Kitt",
+              "E.R.A"
+            ],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 2,
+            "tuner": true,
+            "eraGender": "Female",
+            "eraLinks": [1891],
+            "desc": "This card's name is always treated as \"Tri-Brigade Kitt\". You can only use each of the (1), (2), and (3) effects of this card's name once per turn.\n(1) During your Main Phase: You can Tribute this card from your hand or Monster Zone; Special Summon 1 Level 3 or higher \"Bystial\" monster from your Deck or GY.\n(2) While this card is in your Spell & Trap Zone as a \"Seed Sack\" (Quick Effect): You can Special Summon 1 Level 4 or higher \"Bystial\" monster from your hand or Deck, then remove 1 Seed Counter from this card (if it has none, destroy this card instead).\n(3) If this card is sent to the GY: You can place 1 \"Tri-Brigade Kitt\" and up to 1 \"Tri-Brigade Ferrijit the Barren Blossom\" from your GY face-up in your Spell & Trap Zone as \"Seed Sack\" Continuous Spells, then place 1 Seed Counter on each for each Male monster on the field.",
+            "abilities": [
+              {
+                "id": "tributeForBystial",
+                "from": "Hand",
+                "alternateFrom": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "also": ["Monster"],
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": ["Graveyard"],
+                      "filter": {
+                        "tag": "Bystial",
+                        "monster": true,
+                        "minLevel": 3
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "birthBystial",
+                "from": "BackRow",
+                "timing": "Fast",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "BirthBystial",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": ["Deck"],
+                      "filter": {
+                        "tag": "Bystial",
+                        "monster": true,
+                        "minLevel": 4
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "seedFromGrave",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "SeedKitt",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Tri-Brigade Kitt"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "EraBranded",
+                    "kind": "SeedFerrijit",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Tri-Brigade Ferrijit"
+                      }
+                    },
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79779,
+            "references": { "cards": [62962630, 45005708] },
+            "name": "烙印の餐道",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "烙印",
+            "tags": [
+              "烙印",
+              "Branded",
+              "E.R.A"
+            ],
+            "desc": "You can only use the (1) effect of this card's name once per turn.\n(1) When this card resolves: Add 1 Female \"Bystial\" monster from your Deck to your hand, then if you control \"Aluber the Jester of Despia\" or \"The Bystial Aluber\", you can also send 1 Female \"Bystial\" monster with a different name from your Deck to the GY.\n(2) Once per turn, during your Main Phase: You can place 1 Seed Counter on every \"Seed Sack\" in either player's Spell & Trap Zone.\n(3) Dragon monsters you control gain 200 ATK for each Seed Counter on \"Seed Sack\" cards in your Spell & Trap Zone.",
+            "abilities": [
+              {
+                "id": "broodway",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "BroodSearch",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Bystial",
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "EraBranded",
+                    "kind": "BroodMill",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Bystial",
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    },
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "feedSeedSacks",
+                "from": "BackRow",
+                "continuous": true,
+                "requireFaceUp": true,
+                "limit": "CopyTurn",
+                "steps": [
+                  {
+                    "$type": "EraBranded",
+                    "kind": "FeedSeedSacks"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

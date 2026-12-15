@@ -85,6 +85,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_exhibition_flash",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_exhibition_flash",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79840_MCたくし上げ.ERB | CALL EROTIC_MOVE(\"催眠パンツ晒し\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -193,7 +256,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79841_MCハメ乞演舞.ERB | CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -323,6 +387,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_masturbate_c",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_masturbate_c",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79842_MC自慰の宣誓.ERB | CALL EROTIC_MOVE(\"催眠自慰\",調教対象,-1,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,MASTER,催眠強度*自慰回数) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100*(自慰回数 + 1))"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -411,6 +538,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_masturbate_b",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_masturbate_b",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79843_MC乳弄り.ERB | CALL EROTIC_MOVE(\"催眠Ｂ自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -499,6 +689,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_exhibition_flash",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_exhibition_flash",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79844_MC豆弄り.ERB | CALL EROTIC_MOVE(\"催眠Ｃ自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -587,6 +840,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_masturbate_v",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_masturbate_v",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79845_MC膣弄り.ERB | CALL EROTIC_MOVE(\"催眠Ｖ自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -675,6 +991,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_exhibition_flash",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_exhibition_flash",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79846_MC菊弄り.ERB | CALL EROTIC_MOVE(\"催眠Ａ自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -783,7 +1162,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79847_MC精飲休憩.ERB | CALL EROTIC_MOVE(\"催眠精飲\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発フェラ\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -933,7 +1313,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79848_MCチン嗅ぎ.ERB | CALL EROTIC_MOVE(\"催眠陰部嗅ぎ\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発フェラ\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
                   },
                   {
                     "Type": "JumpToLabel",

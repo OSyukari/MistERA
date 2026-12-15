@@ -74,28 +74,38 @@ namespace MistEra.Duels
                 !CanSpecial(link.player, card, ExtraDeck)) return false;
             var group = new List<Card>(recipe.max);
             var slots = new List<int>(recipe.max);
-            bool Search(int start)
+            int prev = firstMaterialSource;
+            firstMaterialSource = link.source;
+            try
             {
-                if (group.Count >= recipe.min && DogmarraRequired(link.source, slots) &&
-                    recipe.Matches(group, this, slots) && Placement(link.player, true, false, slots) >= 0) return true;
-                if (group.Count == recipe.max) return false;
-                for (int i = start; i < Count; i++)
+                bool Search(int start)
                 {
-                    if (!DogmarraMaterial(i, link.source, recipe)) continue;
-                    slots.Add(i);
-                    group.Add(cards[i].card);
-                    if (Search(i + 1)) return true;
-                    slots.RemoveAt(slots.Count - 1);
-                    group.RemoveAt(group.Count - 1);
+                    if (group.Count >= recipe.min && DogmarraRequired(link.source, slots) &&
+                        recipe.Matches(group, this, slots) && Placement(link.player, true, false, slots) >= 0) return true;
+                    if (group.Count == recipe.max) return false;
+                    for (int i = start; i < Count; i++)
+                    {
+                        if (!DogmarraMaterial(i, link.source, recipe)) continue;
+                        slots.Add(i);
+                        group.Add(cards[i].card);
+                        if (Search(i + 1)) return true;
+                        slots.RemoveAt(slots.Count - 1);
+                        group.RemoveAt(group.Count - 1);
+                    }
+                    return false;
                 }
-                return false;
+                return Search(0);
             }
-            return Search(0);
+            finally
+            {
+                firstMaterialSource = prev;
+            }
         }
 
         private bool DogmarraMaterial(int slot, int source, MaterialRecipe recipe) =>
             Has(slot) && Zone(slot) == Monster && cards[slot].up && !Crowned(slot) &&
-            !cards[slot].eraNoMaterial && cards[slot].card.id != 38811586 &&
+            !cards[slot].eraNoMaterial &&
+            cards[slot].card.id != CrimsonLubellion &&
             !ImmuneToActivation(slot, source) && recipe.Accepts(cards[slot].card, Level(slot));
 
         private bool DogmarraFusion(out int source)

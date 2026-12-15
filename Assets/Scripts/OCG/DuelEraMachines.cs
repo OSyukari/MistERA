@@ -318,15 +318,17 @@ namespace MistEra.Duels
                 Controller(slot) == Controller(castle) && cards[castle].eraCounters > 0 && ActiveEquipment(castle);
 
         private bool DestructionChoice(int slot, int candidate) =>
+            ToonReplacement(slot, candidate) || SubstituteSource(slot, candidate) >= 0 ||
             CastleProtects(slot, candidate) || chain.Count != 0 && OpeningProtects(slot, candidate);
 
         private bool PauseForCastleBattle(int slot)
         {
-            if (!BattleParticipant(slot) || (openingDecided & 1 << Controller(slot)) != 0 ||
-                !EraMachine(slot) || cards[slot].machine.onceShield ||
-                MachineDefends(slot) && cards[slot].machine.shieldTurn != Turn) return false;
+            if (!BattleParticipant(slot) || (openingDecided & 1 << Controller(slot)) != 0) return false;
+            bool canUseCastle = EraMachine(slot) && !cards[slot].machine.onceShield &&
+                (!MachineDefends(slot) || cards[slot].machine.shieldTurn == Turn);
             for (int i = 0; i < Count; i++)
-                if (CastleProtects(slot, i))
+                if (canUseCastle && CastleProtects(slot, i) || SubstituteSource(slot, i) >= 0 ||
+                    ToonReplacement(slot, i))
                 {
                     openingVictim = slot;
                     PendingChoice = true;
@@ -407,9 +409,12 @@ namespace MistEra.Duels
             {
                 var c = cards[i];
                 if (c.player != ActivePlayer || c.zone != Z.Monster || c.machine.forcedTurn != Turn) continue;
-                if (Fork().DeclareAttack(i)) return true;
+                var payments = AttackPayments(i);
+                if (payments?.Count == 0) continue;
+                int payment = payments?[0] ?? -1;
+                if (Fork().DeclareAttack(i, -1, payment)) return true;
                 for (int j = 0; j < Count; j++)
-                    if (Controller(j) != ActivePlayer && Zone(j) == Z.Monster && Fork().DeclareAttack(i, j)) return true;
+                    if (Controller(j) != ActivePlayer && Zone(j) == Z.Monster && Fork().DeclareAttack(i, j, payment)) return true;
             }
             return false;
         }

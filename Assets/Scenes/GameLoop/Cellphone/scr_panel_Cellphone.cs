@@ -49,6 +49,11 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
     /// <summary>Single button prefab for each contact row (assign parent canvas prefab_text_linkbutton).</summary>
     public scr_SelectableText prefab_ContactButton;
 
+    [Header("Duel canvases")]
+    [SerializeField] private RectTransform deckBuilderCanvas;
+    [SerializeField] private RectTransform duelCanvas;
+    [SerializeField] private RectTransform practiceDuelCanvas;
+
     [Header("App Icons (Optional)")]
     public Sprite icon_Contacts;
     public Sprite icon_DeckEdit;
@@ -141,11 +146,13 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         if (!homeBuilt) BuildHomeApps();
         for (int i = 0; i < homeTiles.Count; i++) homeTiles[i]?.Refresh();
         if (currentScreen == PhoneScreen.Contacts) RebuildContacts();
+        // Duel rows validate before SetText. Do not parse the finished labels again.
+        if (DuelScreen) ValidateAll();
         if (DuelScreen || currentScreen == PhoneScreen.Builder) RenderCardPage();
         else CloseCardPage();
 
         ApplyScreenState();
-        ValidateAll();
+        if (!DuelScreen) ValidateAll();
     }
 
     public void OpenScreen(PhoneScreen next)
@@ -424,7 +431,7 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         {
             clickable.OnClickButton();
         }
-        if (liveBoard && validator is DuelButton) return;
+        if (DuelScreen && validator is DuelButton) return;
         ValidateAll();
     }
 

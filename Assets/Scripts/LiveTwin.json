@@ -865,6 +865,7 @@
     },
     {
       "id": 97651498,
+      "alternateArt": [97651499],
       "copies": 1,
       "name": "Fabled Lurrie",
       "type": "Effect Monster",
@@ -931,6 +932,7 @@
     },
     {
       "id": 10045474,
+      "alternateArt": [10045475],
       "copies": 3,
       "name": "Infinite Impermanence",
       "type": "Trap Card",
@@ -1136,6 +1138,7 @@
     },
     {
       "id": 23434538,
+      "alternateArt": [23434539],
       "copies": 2,
       "name": "Maxx \"C\"",
       "type": "Effect Monster",
@@ -1205,6 +1208,7 @@
     },
     {
       "id": 27204311,
+      "alternateArt": [27204313, 27204314],
       "copies": 1,
       "name": "Nibiru, the Primal Being",
       "type": "Effect Monster",
@@ -2116,6 +2120,7 @@
     },
     {
       "id": 24269961,
+      "alternateArt": [24269962],
       "copies": 1,
       "name": "Unchained Soul Lord of Yama",
       "type": "Link Monster",
@@ -2318,6 +2323,7 @@
     },
     {
       "id": 29301450,
+      "alternateArt": [29301451],
       "copies": 1,
       "name": "S:P Little Knight",
       "type": "Link Monster",
@@ -2399,6 +2405,7 @@
     },
     {
       "id": 4731783,
+      "alternateArt": [4731784],
       "copies": 1,
       "name": "A Bao A Qu, the Lightless Shadow",
       "type": "Link Monster",

@@ -90,6 +90,8 @@ namespace MistEra.Duels
             watches.AddRange(other.watches);
             watchedUses.AddRange(other.watchedUses);
             attackers.AddRange(other.attackers);
+            if (other.attackPairs != null) attackPairs = new List<(int,int,int,int)>(other.attackPairs);
+            disabledZones = other.disabledZones;
             other.summoned.CopyTo(summoned, 0);
             other.delayedDraws.CopyTo(delayedDraws, 0);
             other.batches.CopyTo(batches, 0);
@@ -145,7 +147,10 @@ namespace MistEra.Duels
         }
 
         // Simultaneous summons count once for a draw watcher but once per monster for summon thresholds.
-        private void BeginSummonGroup() => batchDepth++;
+        private void BeginSummonGroup()
+        {
+            if (batchDepth++ == 0) summonGroupStamp = stamp + 1;
+        }
         private bool CanSummonPair(int player, int source)
         {
             if (Zone(source) != CardZone.Hand || !SpecialCandidate(player, source)) return false;
@@ -265,6 +270,8 @@ namespace MistEra.Duels
                 watches.Clear();
                 watchedUses.Clear();
                 attackers.Clear();
+                attackPairs?.Clear();
+                disabledZones = 0;
                 summoned[0] = summoned[1] = 0;
                 trimmingComplete = false;
             }
@@ -356,31 +363,44 @@ namespace MistEra.Duels
             return Move(slot, CardZone.Monster, MoveReason.Summon, 1 - player);
         }
 
+        // Attack payments share the journal's ordered material slots. Older
+        // attacks have no materials and retain the original free declaration.
+        internal List<int> AttackPayments(int attacker)
+        {
+            if (!RequiresAttackCost(attacker)) return null;
+            var payments = new List<int>();
+            CollectAttackCosts(attacker, payments);
+            return payments;
+        }
+
         // Declaration opens the ordinary attack response window before the Damage Step.
-        public bool DeclareAttack(int attacker, int defender = -1)
+        public bool DeclareAttack(int attacker, int defender = -1, int extraCost = -1)
         {
             if (CurrentPhase != Phase.Battle || Finished || chain.Count != 0 || attackLive ||
                 !Has(attacker) || Zone(attacker) != CardZone.Monster || !cards[attacker].up ||
+                cards[attacker].centralAttackTurn == Turn && (!Has(defender) || cards[defender].defending) ||
                 Crowned(attacker) || cards[attacker].defending && !MachineDefends(attacker) ||
                 cards[attacker].tbLock == Turn || !MachineTargetAllowed(defender) ||
                 UndergroundBlocks(1 - ActivePlayer, defender) ||
                 Controller(attacker) != ActivePlayer ||
-                attackers.Contains((attacker, cards[attacker].revision)) &&
+                cards[attacker].preventAttackTurn == Turn || defender == -1 && cards[attacker].preventDirectTurn == Turn ||
+                attackers.Contains((attacker, cards[attacker].revision)) && !ExtraMonsterAttack(attacker, defender) &&
                     (cards[attacker].extraBattleAttackTurn != Turn && !MachineExtraAttack(attacker) || defender == -1) ||
                 cards[attacker].attackBlockedRevision == cards[attacker].revision + 1) return false;
             int other = 1 - ActivePlayer;
             if (!GoblinRedirect(defender) || Has(defender) && GoblinGuarded(defender)) return false;
             if ((patronAttackOnly & (1 << ActivePlayer)) != 0 && !PowerPatron(attacker)) return false;
+            if (!ToonAttackAllowed(attacker, defender, out bool toonDirect, out int cost)) return false;
             if (defender == -1)
             {
                 if (!CanAttackDirectly(ActivePlayer) || CenterMonster(other) >= 0 && CenterEffect(other, Rhapsodia)) return false;
-                if (!(Goblin(attacker) && ActiveId(ActivePlayer,79651,CardZone.BackRow)) &&
+                if (!toonDirect && !(Goblin(attacker) && ActiveId(ActivePlayer,79651,CardZone.BackRow)) &&
                     (cards[attacker].card.id != 8491308 || HasChange(attacker, Change.Silence)))
                     foreach (var c in cards) if (c.player == other && c.zone == CardZone.Monster) return false;
             }
             else if (!Has(defender) || Controller(defender) != other || Zone(defender) != CardZone.Monster ||
                 MonsterPosition(defender) != 2 && CenterMonster(other) >= 0 && CenterEffect(other, Rhapsodia)) return false;
-            int cost = 0, gain = 0;
+            int gain = 0;
             for (int i = 0; i < Count; i++)
             {
                 var c = cards[i];
@@ -390,6 +410,9 @@ namespace MistEra.Duels
                 gain += c.card.passive.attackGain;
             }
             if (cost > Life(ActivePlayer)) return false;
+            if (RequiresAttackCost(attacker) ? !LegalAttackCost(attacker, extraCost) : extraCost != -1) return false;
+            events.Clear();
+            if (extraCost >= 0 && !Move(extraCost, CardZone.Graveyard, MoveReason.Move)) return false;
             if (cards[attacker].extraBattleAttackTurn == Turn &&
                 (cards[attacker].machine.forcedTurn != Turn || attackers.Contains((attacker, cards[attacker].revision))))
             {
@@ -405,11 +428,12 @@ namespace MistEra.Duels
             attackRevision = cards[attacker].revision;
             defendRevision = defender < 0 ? -1 : cards[defender].revision;
             attackers.Add((attacker, attackRevision));
+            if (cards[attacker].card.supportRules?.attackAll == true)
+                (attackPairs ??= new List<(int,int,int,int)>()).Add((attacker, attackRevision, defender, defendRevision));
             MachineAttacked(attacker);
             attackLive = true;
             if (Goblin(attacker) && (ActiveId(ActivePlayer,59650) || ActiveId(other,59650)))
                 Adjust(other,-Attack(attacker));
-            events.Clear();
             events.Add(new Occurrence { slot = attacker, player = ActivePlayer, kind = DuelEvent.Attack,
                 stamp = ++stamp, revision = attackRevision });
             return true;

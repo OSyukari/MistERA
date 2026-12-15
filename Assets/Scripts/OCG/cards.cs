@@ -99,6 +99,8 @@ public partial class CardsDB : I_SerializationCallbackReceiver
         public int[] eraLinks;
         public string ygoprodeck_url;
         public JToken card_sets, card_images, card_prices, banlist_info;
+        [NonSerialized, JsonIgnore] internal Dictionary<string, int> deckLimits;
+        [NonSerialized, JsonIgnore] internal int deckIdentity;
         public List<CardEffect> effects = new List<CardEffect>();
         public List<DuelAbility> abilities = new List<DuelAbility>();
         public MaterialRecipe recipe;
@@ -106,15 +108,19 @@ public partial class CardsDB : I_SerializationCallbackReceiver
         public int linkMarkers;
         public bool tuner;
         public int copies, alias;
+        public int[] alternateArt;
         public List<string> tags;
         public FieldReferences references;
+        public List<int> generatedCards;
         public List<string> hiddenTags;
         [NonSerialized, JsonIgnore] internal FieldLinks fieldLinks;
         public bool onceSpecial, onceProcedure;
         public bool specialOnly;
+        public bool ownEffectOnly, battleProofVsExtra, blocksExtraDeck, ritualProcedure;
         public WatchSpec passive;
         public EquipmentSpec equipment;
         public List<CardAura> auras;
+        public ContinuousRules supportRules;
     }
 }
 

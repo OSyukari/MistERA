@@ -23,6 +23,16 @@ public partial class scr_panel_Cellphone
 
     private void ClearBoardRows(string zone)
     {
+        if (fixedLabels.TryGetValue(zone, out var labels))
+            foreach (var label in labels)
+                if (label != null) label.SetActive(false);
+        if (fixedGroups.TryGetValue(zone, out var controls))
+            foreach (var control in controls)
+            {
+                if (control == null) continue;
+                ((DuelButton)control.Validator).Bind(null, null);
+                control.gameObject.SetActive(false);
+            }
         if (!boardRows.TryGetValue(zone, out var rows)) return;
         for (int i = 0; i < rows.buttonCount; i++)
         {
@@ -37,33 +47,41 @@ public partial class scr_panel_Cellphone
         rows.buttonCount = rows.labelCount = 0;
     }
 
-    private scr_SelectableText BoardRow(string zone, string title, System.Action action, string tip)
+    private scr_SelectableText BoardRow(string zone, string title, System.Action action, string tip,
+        bool? toggled = null)
     {
         if (!boardRows.TryGetValue(zone, out var rows)) boardRows.Add(zone, rows = new BoardRows());
+        var parent = Zone(zone);
         if (action == null)
         {
             if (rows.labelCount == rows.labels.Count)
-                rows.labels.Add(Instantiate(CardPrefab("CardText"), Zone(zone), false).GetComponent<scr_HoverableText>());
+                rows.labels.Add(Instantiate(CardPrefab("CardText"), parent, false).GetComponent<scr_HoverableText>());
             var text = rows.labels[rows.labelCount++];
             text.gameObject.SetActive(true);
-            text.transform.SetAsLastSibling();
+            canvasControls.PlaceRow(text.transform);
             text.SetText(title);
             text.SetExternalTooltip(tip);
             return null;
         }
         if (rows.buttonCount == rows.buttons.Count)
         {
-            var button = Instantiate(CardPrefab("CardButton"), Zone(zone), false).GetComponent<scr_SelectableText>();
+            var prefab = CardPrefab(liveBoard ? "CardButton" : "DeckButton");
+            var button = Instantiate(prefab, parent, false).GetComponent<scr_SelectableText>();
             RegisterDynamicButton(button, new DuelButton(this, action, tip ?? title), pageButtons);
             button.Hover.UseButtonBounds = true;
             rows.buttons.Add(button);
         }
         var current = rows.buttons[rows.buttonCount++];
         current.gameObject.SetActive(true);
-        current.transform.SetAsLastSibling();
+        canvasControls.PlaceRow(current.transform);
         ((DuelButton)current.Validator).Bind(action, tip ?? title);
-        current.SetText(title);
+        if (current.isButtonToggle || toggled.HasValue)
+        {
+            current.isButtonToggle = true;
+            current.Toggle(true, toggled ?? false);
+        }
         current.Validate();
+        current.SetText(title);
         return current;
     }
 
@@ -127,6 +145,11 @@ public partial class scr_panel_Cellphone
     private BoardTile TakeTile(string zone)
     {
         if (!boardStrips.TryGetValue(zone, out var strip)) boardStrips[zone] = strip = new TileStrip();
+        return TakeTile(zone, strip);
+    }
+
+    private BoardTile TakeTile(string zone, TileStrip strip)
+    {
         if (strip.used == strip.tiles.Count)
         {
             var root = Instantiate(CardPrefab("DuelBoardTile"), Zone(zone), false);
@@ -169,7 +192,7 @@ public partial class scr_panel_Cellphone
             return;
         }
         if (builderPage != BuilderPage.Deck) return;
-        foreach (string zone in new[] { "Main", "Extra" })
+        foreach (string zone in new[] { "Main", "Extra", "Side" })
             if (boardStrips.TryGetValue(zone, out var strip)) strip.Trim();
     }
 
@@ -202,7 +225,7 @@ public partial class scr_panel_Cellphone
 
     private void ClearBoardPool()
     {
-        if (!liveBoard && !liveBuilder) return;
+        // The duel setup page shares these pools with the builder and board.
         if (liveBoard) ClearCalculator();
         boardRows.Clear();
         boardStrips.Clear();

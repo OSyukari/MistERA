@@ -1,10 +1,18 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text;
 using Move = MistEra.Duels.EraDuelSave.Move;
 using Kind = MistEra.Duels.EraDuelSave.Kind;
 
 namespace MistEra.Duels
 {
+    public sealed partial class DuelState
+    {
+        internal bool MarkedForEndBanish(int slot) => Zone(slot) == CardZone.Monster &&
+            cards[slot].up && cards[slot].endBanishTurn == Turn;
+    }
+
     [Serializable]
     public sealed class DuelLogEntry
     {
@@ -14,6 +22,109 @@ namespace MistEra.Duels
 
     public sealed partial class EraDuelHost
     {
+        string diagnosticPath;
+        StringBuilder journal;
+        bool committing;
+
+        internal void OpenDiagnostics(string root)
+        {
+            if (journal != null) return;
+            try
+            {
+                var folder = Directory.CreateDirectory(Path.Combine(root, "DuelLogs"));
+                if ((folder.Attributes & FileAttributes.ReparsePoint) != 0) return;
+                // The immutable opening identifies old saves too, without adding any save fields.
+                using var hash = System.Security.Cryptography.SHA256.Create();
+                var key = $"{Save.seed:X8}/{Save.firstSeat}/{Save.practice}/{Save.ruleset}/{Save.firstDeck}/{Save.secondDeck}";
+                var id = new Guid(new ArraySegment<byte>(hash.ComputeHash(Encoding.UTF8.GetBytes(key)), 0, 16).ToArray());
+                diagnosticPath = Path.Combine(folder.FullName, $"Duel_{id:N}.log");
+                journal = new StringBuilder();
+                if (File.Exists(diagnosticPath))
+                {
+                    if ((File.GetAttributes(diagnosticPath) & FileAttributes.ReparsePoint) != 0)
+                    {
+                        journal = null;
+                        return;
+                    }
+                    journal.AppendLine($"\nResume after command {Save.moves.Count} at {DateTime.UtcNow:O}");
+                }
+                else
+                {
+                    journal.AppendLine($"Duel {id:N} | {DateTime.UtcNow:O} | practice={Save.practice} | seed={Save.seed} | first=P{Save.firstSeat+1}")
+                        .AppendLine($"Rules: {Save.ruleset} | banlist={Save.banlist}")
+                        .AppendLine($"P1 {Save.firstModule} {Save.firstDeck}")
+                        .AppendLine($"P2 {Save.secondModule} {Save.secondDeck}");
+                    if (Save.moves.Count > 0) journal.AppendLine($"Recovered history through command {Save.moves.Count} (no earlier AI trace)");
+                    foreach (var entry in Save.log) journal.AppendLine(entry.text);
+                }
+                journal.AppendLine($"Turn {state.Turn} | {Stage()} | LP {state.Life(0)}/{state.Life(1)}");
+                FlushDiagnostics();
+                if (journal != null) PruneDiagnostics(folder);
+            }
+            catch (Exception ex) { DiagnosticFailure(ex); }
+        }
+
+        void PruneDiagnostics(DirectoryInfo folder)
+        {
+            try
+            {
+                var files = new List<FileInfo>();
+                foreach (var file in folder.EnumerateFiles("Duel_*.log"))
+                    if (file.Name.Length == 41 && Guid.TryParseExact(file.Name.Substring(5,32), "N", out _) &&
+                        file.FullName != diagnosticPath && (file.Attributes & FileAttributes.ReparsePoint) == 0)
+                        files.Add(file);
+                files.Sort((a,b) => b.LastWriteTimeUtc.CompareTo(a.LastWriteTimeUtc));
+                for (int i = 19; i < files.Count; i++) files[i].Delete();
+            }
+            catch (Exception ex)
+            {
+                UnityEngine.Debug.LogWarning($"Duel log cleanup deferred: {ex.Message}");
+            }
+        }
+
+        void DiagnosticFailure(Exception ex)
+        {
+            journal = null;
+            UnityEngine.Debug.LogWarning($"Duel diagnostics unavailable: {ex.Message}");
+        }
+
+        void FlushDiagnostics()
+        {
+            if (journal == null || journal.Length == 0) return;
+            try
+            {
+                File.AppendAllText(diagnosticPath, journal.ToString());
+                journal.Clear();
+            }
+            catch (Exception ex) { DiagnosticFailure(ex); }
+        }
+
+        internal static string DescribeDecisionMove(DuelState s, Move move)
+        {
+            string CardAt(int slot) => slot < 0 || slot >= s.Count ? "-" :
+                s.VisibleId(1, slot) == 0 ? $"hidden#{slot}" : $"{s.EraName(slot)}[{s.VisibleId(1,slot)}]#{slot}";
+            if (move.kind == Kind.Phase) return $"Phase {(Phase)move.target}";
+            if (move.kind == Kind.Attack)
+                return $"Attack {CardAt(move.slot)} -> {(move.target < 0 ? "direct" : CardAt(move.target))}" +
+                    (s.MarkedForEndBanish(move.slot) ? " [attacker marked for End Phase banish]" : "");
+            string result = move.kind.ToString();
+            if (move.slot >= 0) result += " " + CardAt(move.slot);
+            if (!string.IsNullOrEmpty(move.ability)) result += " " + move.ability;
+            if (move.target >= 0) result += " target=" + CardAt(move.target);
+            if (move.kind == Kind.Activate)
+            {
+                if (move.secondTarget >= 0) result += " second=" + CardAt(move.secondTarget);
+                if (move.cost >= 0) result += " cost=" + CardAt(move.cost);
+                if (move.setSearch) result += " setSearch";
+            }
+            if (move.choosePartners) result += " choosePartners";
+            if (move.column.HasValue) result += " column=" + move.column;
+            if (move.columns != null) result += " columns=" + string.Join(",", move.columns);
+            if (move.targets != null) result += " targets=" + string.Join(",", move.targets);
+            if (move.materials != null) result += " materials=" + string.Join(",", move.materials);
+            return result;
+        }
+
         static string Word(string value)
         {
             string key = "duel_" + value.Replace(' ', '_');
@@ -52,7 +163,10 @@ namespace MistEra.Duels
 
         void Log(string text,bool debug = false)
         {
-            if (!string.IsNullOrEmpty(text)) Save.log.Add(new DuelLogEntry { text = text, debug = debug });
+            if (string.IsNullOrEmpty(text)) return;
+            Save.log.Add(new DuelLogEntry { text = text, debug = debug });
+            journal?.AppendLine(text);
+            if (!committing) FlushDiagnostics();
         }
 
         public IEnumerable<string> History(bool debug)
@@ -66,13 +180,23 @@ namespace MistEra.Duels
             Log($"{Word("Turn")} {state.Turn} · P{state.ActivePlayer+1} · {Stage()}");
         }
 
-        void Commit(Move move)
+        void Commit(Move move, bool planned = false)
         {
+            move.fusionPool = null;
+            int actor = state.PendingChoice ? state.ChoosingPlayer : inspectingSeat ?? state.ActivePlayer;
+            journal?.AppendLine($"#{Save.moves.Count+1} | Turn {state.Turn} | {Stage()} | P{actor+1} | {DescribeDecisionMove(state, move)}");
+            committing = true;
             try { ApplyLogged(move); }
             catch (InvalidOperationException) { Log(Word("Invalid move"),true); throw; }
             catch (System.IO.InvalidDataException) { Log(Word("Invalid move"),true); throw; }
+            finally
+            {
+                committing = false;
+                FlushDiagnostics();
+            }
             revision++;
             Save.moves.Add(move);
+            if (ComboStatus != null) ComboCommitted(move, actor, planned);
             Pump();
         }
 
@@ -97,7 +221,10 @@ namespace MistEra.Duels
             string card = s >= 0 && s < count && move.kind != Kind.Set && move.kind != Kind.Accept
                 ? Display(s) : "";
             string activation = move.kind == Kind.Activate ? Ability(s,move.abilityIndex) : "";
+            int first = -1, second = -1;
+            bool page = move.kind == Kind.Accept && state.PageReveal(s, out first, out second);
             Apply(move);
+            if (page) Log(top + " · " + Display(first) + " · " + Display(second) + " · " + Display(s));
             switch (move.kind)
             {
                 case Kind.NextTurn:

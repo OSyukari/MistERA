@@ -1,5 +1,5 @@
 // node Tools/DuelBridge/Board/live-checks.mjs [port] against the local server.
-// Use --timing for deterministic timing checks with no server or archive writes.
+// Use --timing or --calculator for deterministic checks with no server or archive writes.
 // Uses the real browser handlers and replaces only DOM, storage and timers.
 import assert from "node:assert/strict";
 import {runInNewContext} from "node:vm";
@@ -7,6 +7,43 @@ import {readFile} from "node:fs/promises";
 
 const base = "http://127.0.0.1:" + (process.argv[2] || "5187");
 const timingOnly = process.argv[2] === "--timing";
+const calculatorOnly = process.argv[2] === "--calculator";
+const openings = [];
+let cancelOpening;
+let otherJob;
+let rankedRoutes;
+let exploration;
+let responsePreset;
+async function calculatorRequest(url,options) {
+  if (url === "/api/calculator" && !options.body) return Response.json({
+    anyCard:true,
+    decks:[{name:"Twin",main:[1,1,2],extra:[3],goals:["Link"],handSize:3},
+      {name:"Other",main:[2],extra:[],goals:[]}],
+    cards:{1:{name:"Alpha",text:"Card text"},2:{name:"Beta"},3:{name:"Link"}}
+  });
+  if (url.startsWith("/api/calculator/progress")) return Response.json(otherJob || {progress:30});
+  if (url === "/api/calculator/cancel") {
+    if (otherJob?.id) {
+      assert.equal(JSON.parse(options.body).id,otherJob.id);
+      otherJob = {error:"Calculation cancelled."};
+      return Response.json({});
+    }
+    assert.equal(JSON.parse(options.body).id,openings.at(-1).id);
+    cancelOpening(Response.json({error:"Cancelled"},{status:400}));
+    return Response.json({});
+  }
+  if (url === "/api/calculator") {
+    openings.push(JSON.parse(options.body));
+    if (otherJob) return Response.json(otherJob);
+    if (rankedRoutes) return Response.json({elapsedMs:22,routes:rankedRoutes,exploration,
+      preset:responsePreset ?? openings.at(-1).preset,turn:openings.at(-1).turn,phased:openings.at(-1).phased});
+    if (openings.length === 2) return new Promise(resolve => cancelOpening = resolve);
+    return Response.json({elapsedMs:13,routes:[{hand:1,damage:0,power:2000,monsters:1,grave:1,actions:1,
+      summons:1,disruptions:1,field:[3,null],steps:[{action:"Summon",card:3,effect:0,payment:[1],targets:[null],
+        arrivals:[{card:3,column:5}]}]}]});
+  }
+  return timingRequest(url,options);
+}
 const steps = [];
 let view;
 async function timingRequest(url,options) {
@@ -25,6 +62,7 @@ async function timingRequest(url,options) {
 }
 let calculations = 0;
 const request = (url,options) => {
+  if (calculatorOnly) return calculatorRequest(url,options);
   if (timingOnly) return timingRequest(url,options);
   if (url === "/api/live/calculate") calculations++;
   return fetch(base + url,options);
@@ -37,10 +75,11 @@ class Element {
   children = [];
   dataset = {};
   classes = new Set();
-  classList = {add:s => this.classes.add(s), remove:s => this.classes.delete(s)};
+  classList = {add:s => this.classes.add(s), remove:s => this.classes.delete(s), contains:s => this.classes.has(s)};
   constructor(text,value) { this.textContent = text; this.value = value; }
   append(...nodes) { this.children.push(...nodes); }
-  replaceChildren(...nodes) { this.children = nodes; }
+  replaceChildren(...nodes) { this.children = nodes; if (nodes[0]?.value != null) this.value = nodes[0].value; }
+  reportValidity() { return true; }
   add(option) { if (!this.length) this.value = option.value; this.append(option); }
   get childElementCount() { return this.children.length; }
   get firstElementChild() { return this.children[0]; }
@@ -75,8 +114,9 @@ const localStorage = {
 let tick, delay;
 const context = {document:doc, Option:Element, matchMedia:() => ({matches:false}), URLSearchParams,
   innerWidth:1600, innerHeight:900, window:{addEventListener(){}}, fetch:request, localStorage, confirm:()=>true, structuredClone,
-  setTimeout:(fn,ms) => { delay = ms; return tick = fn; }, clearTimeout:()=>tick = null };
-for (const file of ["editor","app","play","log","live"]) {
+  setTimeout:(fn,ms) => { delay = ms; return tick = fn; }, clearTimeout:id=>{ if (tick === id) tick = null; } };
+if (calculatorOnly) Object.assign(context,{location:{hash:"#calculator"},crypto:globalThis.crypto});
+for (const file of ["editor","app","play","log","live",...(calculatorOnly ? ["calculator"] : [])]) {
   const response = await request("/" + file + ".js");
   assert.equal(response.status,200);
   await runInNewContext(await response.text(),context);
@@ -92,6 +132,424 @@ async function click(label,node = doc.body) {
 assert.ok(ui.error.hidden,ui.error.textContent);
 const opening = doc.body.querySelector(".new-duel");
 const field = name => all(opening).find(el => el["aria-label"] === name);
+if (calculatorOnly) {
+  assert.ok(!opening.open && !ui.openingLab.hidden);
+  const {openingPool:pool, openingHand:hand, solveOpening:solve, openingRoutes:routes} = ui;
+  const preset = ui.openingPreset, searchTurn = ui.openingTurn;
+  const phased = ui.phasedSearch;
+  assert.equal(phased.checked,false);
+  assert.ok(!phased.disabled && !ui.phasedOption.hidden);
+  assert.equal(preset.value,"disruption");
+  assert.equal(searchTurn.value,"1");
+  assert.deepEqual(preset.children.map(option => option.textContent),
+    ["Max Disruption","Max Damage","Standard"]);
+  assert.equal(pool.length,2);
+  await pool.children[0].onmouseenter();
+  has(doc.body.querySelector(".live-preview"),"Card text");
+  pool.children[0].onclick();
+  pool.children[0].onclick();
+  assert.ok(pool.children[0].disabled);
+  hand.children[0].onclick();
+  assert.ok(!pool.children[0].disabled);
+  ui.filterCards.value = "beta";
+  ui.filterCards.oninput();
+  assert.equal(pool.length,1);
+  pool.children[0].onclick();
+  ui.openingGoal.value = "0";
+  ui.openingGoal.onchange();
+  await solve.onclick();
+  assert.deepEqual(openings[0],{id:openings[0].id,deck:0,goal:0,hand:[1,2],preset:"disruption",turn:1,phased:false});
+  has(ui.openingStatus,"13 ms");
+  const route = routes.children[0];
+  route.open = true;
+  route.ontoggle();
+  has(route,"Material · Alpha");
+  has(route,"Target · Unknown card");
+  has(route,"Extra monster 1");
+  preset.value = "standard";
+  preset.onchange();
+  assert.ok(ui.phasedOption.hidden && phased.disabled && !phased.checked);
+  assert.equal(routes.length,0);
+  const pending = solve.onclick();
+  assert.equal(openings[1].goal,0);
+  assert.equal(openings[1].preset,"standard");
+  assert.ok(ui.openingDeck.disabled && hand.children[0].disabled && preset.disabled && searchTurn.disabled);
+  await tick();
+  assert.equal(ui.openingProgress.value,30);
+  await solve.onclick();
+  await pending;
+  assert.notEqual(openings[1].id,openings[0].id);
+  assert.deepEqual(openings[1].hand,openings[0].hand);
+  has(ui.openingStatus,"Cancelled");
+  assert.ok(!ui.openingDeck.disabled && !solve.disabled && !preset.disabled && !searchTurn.disabled);
+  ui.drawHand.onclick();
+  assert.equal(hand.length,3);
+  ui.clearHand.onclick();
+  assert.equal(ui.openingCount.textContent,0);
+  ui.openingDeck.value = "1";
+  ui.openingDeck.onchange();
+  assert.ok(ui.openingGoal.disabled && ui.openingExtra.hidden);
+  assert.equal(routes.length,0);
+  await solve.onclick();
+  assert.deepEqual(openings[2],{id:openings[2].id,deck:1,goal:-1,hand:[],preset:"standard",turn:1,phased:false});
+  otherJob = {id:"another",deck:0,hand:[1],goal:-1,progress:22,elapsedMs:3200};
+  await solve.onclick();
+  has(ui.openingStatus,"22% · 3 s");
+  assert.equal(solve.textContent,"Cancel other search");
+  otherJob.progress = 56;
+  await tick();
+  assert.equal(ui.openingProgress.value,56);
+  otherJob = null;
+  await tick();
+  assert.ok(!ui.openingDeck.disabled);
+  assert.equal(ui.openingDeck.value,"1");
+  ui.addAnyCard.onclick();
+  has(hand,"Any card");
+  assert.ok(ui.addAnyCard.disabled && pool.children[0].disabled);
+  await solve.onclick();
+  assert.deepEqual(openings.at(-1).hand,[0]);
+  has(ui.openingStatus,"Hypothetical");
+  hand.children[0].onclick();
+  assert.ok(!ui.addAnyCard.disabled && !pool.children[0].disabled);
+  function ranked(currentRank, newRank, damage, units) {
+    return {currentRank,newRank,damage,actions:1,hand:1,power:100,summons:1,
+      currentReason:"Ahead on damage",newReason:"Behind on effective disruption",
+      score:{outcome:0,damage,threats:0,disruptionUnits:units,disruptionValue:units/300,sources:1,
+        control:2,repeatNegations:1,removal:0,resourceValue:4,extraSpent:1,firstDraw:0,incomplete:true,
+        protectedControl:1,flexibility:0,netCards:1,followUp:true},
+      zones:{monsters:[3],spells:[null],grave:[1,1],banished:[]},
+      steps:[{action:"Activate",card:1,effect:2,payment:[0],targets:[],arrivals:[]}]};
+  }
+  rankedRoutes = [ranked(1,2,100,450),ranked(2,1,0,600)];
+  rankedRoutes[1].newScore = {...rankedRoutes[1].score,disruptionUnits:750,disruptionValue:2.5};
+  exploration = {explored:60,pending:40,boards:7,newExplored:20,newBoards:2,percent:60,
+    previousPercent:80,limited:true,resumed:true};
+  await solve.onclick();
+  const coverage = routes.querySelector(".deck-coverage");
+  has(coverage,"Other");
+  has(coverage,"Standard");
+  has(coverage,"60% of known states");
+  has(coverage,"−20 percentage points");
+  has(coverage,"60 of 100 explored");
+  has(coverage,"40 pending");
+  has(coverage,"7 verified boards retained");
+  has(coverage,"+20 states");
+  has(coverage,"+2 boards");
+  has(coverage,"Resumed");
+  has(coverage,"Search limit reached");
+  has(coverage,"can drop");
+  const list = routes.querySelector(".ranked-list");
+  const [npc,ai] = routes.querySelectorAll("button");
+  assert.equal(ai["aria-pressed"],"true");
+  const best = list.children[0];
+  has(best,"Route 2");
+  has(best,"#2 2 disruption");
+  has(best,"#1 2.5 disruption");
+  has(best,"Partial evaluation");
+  const zones = best.querySelectorAll(".route-zone");
+  assert.equal(zones.length,4);
+  assert.deepEqual(zones.map(row => text(row).trim().replace(/\s+/g," ")),
+    ["Monsters 1 Link","Spells / traps 1 Unknown card","Graveyard 2 Alpha Alpha","Banished 0 —"]);
+  await zones[2].querySelector(".opening-card").onmouseenter();
+  has(doc.body.querySelector(".live-preview"),"Card text");
+  const score = best.querySelector(".route-score");
+  has(score,"Original NPC · Rank 2 Ahead on damage");
+  has(score,"New AI · Rank 1 Behind on effective disruption");
+  has(score,"Disruption units 600 → 750");
+  has(score,"Follow-up Yes");
+  has(score,"Control includes repeat negations");
+  const combo = best.querySelector(".calc-line");
+  combo.open = true;
+  combo.ontoggle();
+  has(combo,"Payment · Any card");
+  const count = openings.length;
+  npc.onclick();
+  assert.equal(npc["aria-pressed"],"true");
+  has(list.children[0],"Route 1");
+  has(list.children[0],"#1 1.5 disruption");
+  assert.equal(list.children[1],best);
+  npc.onclick();
+  assert.equal(list.children[0],best);
+  assert.ok(combo.open);
+  ai.onclick();
+  ai.onclick();
+  assert.equal(list.children[1],best);
+  assert.equal(openings.length,count);
+  assert.equal(routes.querySelector(".deck-coverage"),coverage);
+  rankedRoutes = [ranked(1,1,0,450),ranked(2,2,0,300)];
+  exploration = null;
+  await solve.onclick();
+  assert.equal(routes.querySelectorAll(".deck-coverage").length,0);
+  has(routes.querySelector(".ranked-list").children[0],"Route 1");
+  assert.equal(routes.querySelectorAll("button")[1]["aria-pressed"],"true");
+  rankedRoutes = [];
+  exploration = {explored:1,pending:7,boards:0,newExplored:1,newBoards:0,percent:12.5,
+    previousPercent:0,limited:false,resumed:false};
+  await solve.onclick();
+  has(ui.openingStatus,"No verified routes");
+  has(routes,"Fresh search");
+  has(routes,"+12.5 percentage points");
+  has(routes,"+1 state");
+  assert.ok(!text(routes).includes("Search limit reached"));
+  ui.openingDeck.value = "0";
+  ui.openingDeck.onchange();
+  assert.equal(routes.length,0);
+  preset.value = "disruption";
+  preset.onchange();
+  ui.openingGoal.value = "0";
+  pool.children[0].onclick();
+  const variant = ranked(null,null,0,150);
+  delete variant.currentReason;
+  delete variant.newReason;
+  variant.newScore = {...variant.score,disruptionUnits:225,disruptionValue:0.75};
+  variant.contributions = [{card:2,role:"Removal",value:0.75}];
+  variant.opponentTurn = {damage:0,disruption:0.75,lethal:false,partial:false,replayed:false,steps:[]};
+  variant.zones.banished = [2];
+  variant.steps[0].card = 2;
+  rankedRoutes = [ranked(1,2,100,450),ranked(2,1,0,600)];
+  rankedRoutes[0].contributions = [{card:1,role:"Negation",value:1},{card:1,role:"Repeat",value:0.5}];
+  rankedRoutes[0].newScore = {...rankedRoutes[0].score,outcome:1};
+  rankedRoutes[0].opponentTurn = {damage:800,disruption:1.5,lethal:true,partial:true,replayed:true,steps:[
+    {opponent:true,action:"Summon",card:3,effect:"",targets:[],payments:[],damage:0,results:[]},
+    {opponent:false,action:"Activate",card:1,effect:"Counter",payments:[2,2],targets:[3],
+      damage:800,results:["Negated summon","Removed Link"]},
+    {opponent:false,action:"Resolve",card:0,effect:"",targets:[],payments:[],damage:0,results:[]}
+  ]};
+  rankedRoutes[0].variations = [variant];
+  rankedRoutes[1].contributions = [];
+  rankedRoutes[1].variations = [];
+  await solve.onclick();
+  assert.equal(openings.at(-1).goal,0);
+  has(routes.querySelector(".deck-coverage"),"Max Disruption");
+  has(routes,"observed interactions");
+  const rankedList = routes.querySelector(".ranked-list");
+  const first = rankedList.children[0];
+  has(first,"Route 1");
+  has(first,"Alpha Negation 1");
+  has(first,"Alpha Repeat 0.5");
+  has(first,"100 current-turn damage");
+  has(first,"Ongoing → Win");
+  const turn = first.querySelector(".opponent-turn");
+  has(turn,"Opponent turn · 800 damage · 1.5 disruption · Lethal");
+  has(turn,"Replay verified");
+  assert.equal(turn.querySelectorAll(".phase-heading").length,0);
+  has(turn,"Partial search");
+  has(turn,"simulated opponent");
+  has(turn,"NPC decisions may differ");
+  assert.equal(turn.querySelectorAll("li").length,0);
+  turn.open = true;
+  turn.ontoggle();
+  const responses = turn.querySelectorAll("li");
+  assert.equal(responses.length,3);
+  has(responses[0],"Opponent · Summon Link");
+  has(responses[1],"You · Activate Alpha Counter");
+  has(responses[1],"Cost Beta Beta");
+  has(responses[1],"Target Link");
+  has(responses[1],"800 damage");
+  has(responses[1],"Negated summon Removed Link");
+  await responses[1].querySelector(".turn-card").onmouseenter();
+  has(doc.body.querySelector(".live-preview"),"Card text");
+  has(responses[2],"You · Resolve");
+  assert.doesNotMatch(text(responses[2]),/Any card|Unknown card/);
+  assert.equal(rankedList.children[1].querySelectorAll(".opponent-turn").length,0);
+  const variants = first.querySelector(".route-variations");
+  has(variants,"1 variation");
+  variants.open = true;
+  variants.ontoggle();
+  has(variants,"Beta Removal 0.75");
+  const variationTurn = variants.querySelector(".opponent-turn");
+  has(variationTurn,"Opponent turn · 0 damage · 0.75 disruption");
+  has(variationTurn,"Replay unverified");
+  assert.doesNotMatch(text(variationTurn),/Replay verified|Partial search|Lethal/);
+  has(variants,"Disruption units 150 → 225");
+  has(variants,"Banished 1");
+  assert.doesNotMatch(text(variants),/undefined|null|Rank |ranking reasons/);
+  const variantSteps = variants.querySelector(".calc-line");
+  variantSteps.open = true;
+  variantSteps.ontoggle();
+  has(variantSteps,"Effect 2 · Beta");
+  const [originalOrder,,sortAI] = routes.querySelectorAll("button");
+  sortAI.onclick();
+  assert.equal(rankedList.children[1],first);
+  originalOrder.onclick();
+  assert.equal(rankedList.children[0],first);
+  assert.ok(variants.open && variantSteps.open && turn.open);
+  turn.ontoggle();
+  assert.equal(turn.querySelectorAll("li").length,3);
+  otherJob = {id:"preset",deck:0,goal:0,hand:[1],preset:"standard",progress:22,elapsedMs:1300};
+  await solve.onclick();
+  assert.equal(solve.textContent,"Cancel other search");
+  otherJob = {routes:rankedRoutes,preset:"standard",elapsedMs:23};
+  await tick();
+  assert.equal(routes.length,0);
+  otherJob = null;
+  responsePreset = "standard";
+  await solve.onclick();
+  has(routes.querySelector(".deck-coverage"),"Standard");
+  has(routes.querySelector(".ranked-list").children[0],"Route 2");
+  assert.equal(routes.querySelectorAll(".route-variations").length,0);
+  assert.equal(routes.querySelectorAll(".opponent-turn").length,0);
+  otherJob = {id:"restored",deck:0,goal:0,hand:[1],preset:"standard",progress:33,elapsedMs:2000};
+  await runInNewContext(await (await request("/calculator.js")).text(),context);
+  assert.equal(preset.value,"standard");
+  assert.equal(ui.openingGoal.value,"0");
+  assert.ok(preset.disabled);
+  otherJob = {routes:[],preset:"standard",elapsedMs:3000};
+  await tick();
+  assert.ok(!preset.disabled);
+  assert.equal(searchTurn.value,"1");
+  otherJob = responsePreset = null;
+  otherJob = {id:"legacy",deck:0,goal:0,hand:[1],preset:"efficiency",progress:33,elapsedMs:2000};
+  await runInNewContext(await (await request("/calculator.js")).text(),context);
+  assert.equal(preset.value,"efficiency");
+  assert.ok(preset.disabled && ui.phasedOption.hidden);
+  assert.equal(searchTurn.value,"2");
+  rankedRoutes[0].cardAdvantage = {opening:1,hand:3,field:2,net:4,draws:1};
+  rankedRoutes[0].disruptionPeak = 2.5;
+  rankedRoutes[1].cardAdvantage = {opening:1,hand:0,field:1,net:0,draws:0};
+  rankedRoutes[1].disruptionPeak = 3.25;
+  variant.cardAdvantage = {opening:1,hand:0,field:0,net:-1,draws:2};
+  variant.disruptionPeak = null;
+  otherJob = {preset:"efficiency",turn:2,routes:rankedRoutes,exploration,elapsedMs:3000};
+  await tick();
+  otherJob = null;
+  assert.equal(preset.value,"disruption");
+  assert.equal(preset.children.some(o => o.value === "efficiency"),false);
+  has(ui.openingStatus,"Disruption + Card Advantage · Turn 2");
+  has(routes.querySelector(".deck-coverage"),"Turn 2");
+  has(routes,"Immediate wins");
+  has(routes,"conditional wins");
+  has(routes,"ongoing duels");
+  has(routes,"before the display limit");
+  has(routes,"within 1.0");
+  has(routes,"net gain, then by disruption");
+  has(routes,"remaining routes by disruption");
+  const [advantage,neutral] = routes.querySelector(".ranked-list").children;
+  has(advantage,"1.5 disruption · +4 cards");
+  has(advantage,"3 in hand + 2 on field − 1 opening = +4");
+  has(advantage,"1 opponent-turn draw during replay");
+  has(advantage,"Disruption peak 2.5");
+  has(advantage,"Opponent turn · 800 damage");
+  has(neutral,"2 disruption · 0 cards");
+  has(neutral,"Disruption peak 3.25");
+  assert.doesNotMatch(text(routes),/efficiency|recoverable|recycled|Net cards/i);
+  const options = advantage.querySelector(".route-variations");
+  options.open = true;
+  options.ontoggle();
+  has(options,"0.75 disruption · −1 card");
+  has(options,"2 opponent-turn draws during replay");
+  assert.doesNotMatch(text(options),/Disruption peak|null|undefined/);
+  searchTurn.value = "1";
+  searchTurn.onchange();
+  assert.equal(routes.length,0);
+  await solve.onclick();
+  assert.equal(openings.at(-1).turn,1);
+  preset.value = "damage";
+  preset.onchange();
+  assert.ok(!phased.checked && !phased.disabled && !ui.phasedOption.hidden);
+  assert.equal(searchTurn.value,"2");
+  rankedRoutes[0].damage = 7200;
+  await solve.onclick();
+  has(ui.openingStatus,"Max Damage · Turn 2");
+  has(routes,"8000 LP");
+  const damaging = routes.querySelector(".ranked-list").children[0];
+  has(damaging,"#2 7200 damage");
+  has(damaging,"Opponent turn · 800 damage");
+  assert.doesNotMatch(text(damaging),/8000 damage|Card advantage|Disruption peak/);
+  const damageVariants = damaging.querySelector(".route-variations");
+  damageVariants.open = true;
+  damageVariants.ontoggle();
+  has(damageVariants,"New AI 0 damage");
+  phased.checked = true;
+  phased.onchange();
+  assert.equal(routes.length,0);
+  const phase = effect => ({action:"Phase",opponent:true,card:0,effect,payments:[],targets:[],results:[],damage:0});
+  const action = (action,card) => ({action,card,effect:0,payment:[],targets:[],arrivals:[]});
+  rankedRoutes[0].steps = [action("Summon",1),action("Battle",0),action("Attack",1),
+    action("Main 2",0),action("Set",2)];
+  rankedRoutes[0].opponentTurn = {phased:true,completed:true,damageTaken:700,prevented:1,survived:true,
+    damage:100,disruption:1.5,partial:true,replayed:true,lethal:false,steps:[
+      phase("Main Phase 1"),phase("Battle Phase"),
+      {...phase("Direct attack"),action:"Attack",card:3,results:["700 damage taken"]},
+      {...phase("Counter"),opponent:false,action:"Activate",card:1,payments:[2],targets:[3],results:["Attack stopped"]},
+      phase("Main Phase 2"),{...phase("End Phase"),results:null}]};
+  variant.opponentTurn = {...rankedRoutes[0].opponentTurn,completed:false,steps:[phase("Main Phase 1")]};
+  await solve.onclick();
+  assert.deepEqual(openings.at(-1),{id:openings.at(-1).id,deck:0,goal:0,hand:[1],preset:"damage",turn:2,phased:true});
+  has(ui.openingStatus,"Phased search");
+  const experiment = routes.querySelector(".ranked-list").children[0];
+  const yours = experiment.querySelector(".calc-line");
+  yours.open = true;
+  yours.ontoggle();
+  assert.deepEqual(yours.querySelectorAll(".phase-heading").map(text),["Main Phase 1","Battle Phase","Main Phase 2"]);
+  has(yours,"Attack · Alpha");
+  has(yours,"Set · Beta");
+  const script = experiment.querySelector(".opponent-turn");
+  has(script,"700 damage taken");
+  has(script,"1 attack stopped");
+  has(script,"Survived");
+  has(script,"Opponent End Phase reached");
+  has(script,"Partial search");
+  has(script,"Replay verified");
+  script.open = true;
+  script.ontoggle();
+  assert.deepEqual(script.querySelectorAll(".phase-heading").map(text),
+    ["Main Phase 1","Battle Phase","Main Phase 2","End Phase"]);
+  has(script,"Scripted opponent · Attack Link");
+  has(script,"Cost Beta");
+  has(script,"Attack stopped");
+  const phasedVariants = experiment.querySelector(".route-variations");
+  phasedVariants.open = true;
+  phasedVariants.ontoggle();
+  has(phasedVariants,"Incomplete replay");
+  has(phasedVariants,"Recorded steps verified");
+  assert.doesNotMatch(text(phasedVariants),/End Phase reached|Survived/);
+  otherJob = {id:"other-mode",deck:0,goal:0,hand:[1],preset:"damage",turn:2,phased:false,progress:20};
+  await solve.onclick();
+  assert.equal(solve.textContent,"Cancel other search");
+  otherJob = {routes:[],preset:"damage",turn:2,phased:false,elapsedMs:2300};
+  await tick();
+  assert.equal(routes.length,0);
+  assert.ok(phased.checked);
+  phased.checked = false;
+  phased.onchange();
+  otherJob = {id:"other-turn",deck:0,goal:0,hand:[1],preset:"damage",turn:1,progress:22,elapsedMs:1300};
+  await solve.onclick();
+  assert.equal(solve.textContent,"Cancel other search");
+  otherJob = {routes:rankedRoutes,preset:"damage",turn:1,elapsedMs:2300};
+  await tick();
+  assert.equal(routes.length,0);
+  assert.equal(searchTurn.value,"2");
+  otherJob = {id:"restore-phased",deck:0,goal:0,hand:[1],preset:"disruption",turn:1,phased:true,progress:33};
+  await runInNewContext(await (await request("/calculator.js")).text(),context);
+  assert.ok(phased.checked && phased.disabled);
+  await solve.onclick();
+  await tick();
+  has(ui.openingStatus,"Calculation cancelled.");
+  assert.ok(phased.checked && !phased.disabled);
+  otherJob = null;
+  await solve.onclick();
+  assert.equal(openings.at(-1).phased,true);
+  assert.equal(openings.at(-1).preset,"disruption");
+  preset.value = "standard";
+  preset.onchange();
+  assert.ok(ui.phasedOption.hidden && phased.disabled && !phased.checked);
+  otherJob = {id:"reconnected",deck:0,goal:0,hand:[1],preset:"efficiency",turn:1,progress:33,elapsedMs:2000};
+  await runInNewContext(await (await request("/calculator.js")).text(),context);
+  assert.equal(searchTurn.value,"1");
+  assert.equal(preset.value,"efficiency");
+  assert.equal(preset.children.find(option => option.value === preset.value).textContent,"Disruption + Card Advantage");
+  assert.ok(searchTurn.disabled);
+  await solve.onclick();
+  await tick();
+  has(ui.openingStatus,"Calculation cancelled.");
+  assert.ok(!searchTurn.disabled && !solve.disabled);
+  preset.value = "disruption";
+  preset.onchange();
+  assert.equal(searchTurn.value,"1");
+  console.log("Passed hands, presets, turns, phased search, legacy reconnect, cancel, ranks, damage, variations and steps.");
+  process.exit(0);
+}
 if (timingOnly) {
   const dock = doc.body.querySelector(".duel-dock");
   await click("Start duel",opening);

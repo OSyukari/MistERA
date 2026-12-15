@@ -31,7 +31,8 @@ class BuildProcessorExtend : IPostprocessBuildWithReport, IPreprocessBuildWithRe
 
 
 
-    protected void CopyDataFrom(string sourcePath, string targetPath, List<string> exceptSuffixes, List<string> pathFilters = null)
+    protected void CopyDataFrom(string sourcePath, string targetPath, List<string> exceptSuffixes,
+        List<string> pathFilters = null, string excludedTree = null)
     {
         Debug.Log($"CopyDataFrom {sourcePath} -> {targetPath}");
         if (!Directory.Exists(sourcePath)) return;
@@ -39,10 +40,13 @@ class BuildProcessorExtend : IPostprocessBuildWithReport, IPreprocessBuildWithRe
         Directory.CreateDirectory(targetPath);
 
         DirectoryInfo d = new DirectoryInfo(sourcePath);
+        string excluded = excludedTree == null ? null :
+            Path.GetFullPath(Path.Combine(d.FullName, excludedTree)) + Path.DirectorySeparatorChar;
         //Copy all the files & Replaces any files with the same name
         foreach (var newPath in d.GetFiles("*.*", SearchOption.AllDirectories))
         {
             if (exceptSuffixes.Contains(newPath.Extension)) continue;
+            if (excluded != null && newPath.FullName.StartsWith(excluded, StringComparison.OrdinalIgnoreCase)) continue;
 
             if (pathFilters != null)
             {
@@ -117,7 +121,7 @@ class BuildProcessorExtend : IPostprocessBuildWithReport, IPreprocessBuildWithRe
             CopyDataFrom($"{appPath}/Data/", $"{rootDir}/Data/", allExtensiosn, sfwKeywords);
             // Ship the bundled deck lists, never the builder's private decks.
             CopyDataFrom($"{appPath}/Presets/", $"{rootDir}/Presets/", allExtensiosn,
-                new List<string> { Path.Combine("Presets", "Decks", "Custom") });
+                new List<string>(), Path.Combine("Decks", "Custom"));
 
             // asset pack portrait / image generation config; the asset packs themselves are distributed as mods
             CopyDataTo($"{appPath}/Mods/Assetpacks/", $"{rootDir}/Mods/Assetpacks/", "Image_Generation_Config.json");

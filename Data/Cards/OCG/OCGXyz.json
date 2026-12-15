@@ -30,6 +30,7 @@
     },
     {
       "id": 28331069, "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling", "type": "XYZ Monster",
+      "alternateArt": [28331070],
       "level": 8, "race": "Dragon", "attribute": "LIGHT", "atk": 4500, "def": 3000, "tags": ["Photon", "Galaxy-Eyes"],
       "recipe": { "kind": "Xyz", "min": 3, "max": 3 },
       "abilities": [
@@ -49,6 +50,7 @@
     },
     {
       "id": 90448279, "name": "Divine Arsenal AA-ZEUS - Sky Thunder", "type": "XYZ Monster",
+      "alternateArt": [90448280, 90448281, 90448282],
       "level": 12, "race": "Machine", "attribute": "LIGHT", "atk": 3000, "def": 3000, "tags": [],
       "recipe": { "kind": "Xyz" },
       "abilities": [

@@ -9,6 +9,8 @@ namespace MistEra.Duels
     {
         public int attack, attackPerRating, opponentAttack;
         public bool piercing, protectTarget;
+        public string levelTag;
+        public int perLevel, perControlled;
     }
 
     [Serializable]
@@ -82,9 +84,23 @@ namespace MistEra.Duels
         // same column share an index regardless of each controller's own ordering.
         public int Column(int slot) => columns[slot];
 
+        // Column five is reserved for the Field Zone, including Set Field Spells.
+        public const int FieldColumn = 5;
+        private bool IsFieldSpell(int slot) => cards[slot].card.race == "Field" &&
+            cards[slot].card.type == "Spell Card";
+        private bool CanPlaceSpellTrap(int player, int slot) => IsFieldSpell(slot) || HasBackRowSpace(player);
+        private int BackRowColumn(int slot) => Zone(slot) != CardZone.BackRow ? -1 :
+            IsFieldSpell(slot) ? FieldColumn : FreeColumn(Controller(slot));
+        private int FieldSpellAt(int player)
+        {
+            for (int i = 0; i < columns.Count; i++)
+                if (columns[i] == FieldColumn && Controller(i) == player) return i;
+            return -1;
+        }
+
         public bool PlaceColumn(int slot, int column)
         {
-            if (ChainCount != 0 || !Has(slot) || Zone(slot) != CardZone.BackRow ||
+            if (ChainCount != 0 || !Has(slot) || Zone(slot) != CardZone.BackRow || IsFieldSpell(slot) ||
                 cards[slot].card.id == Vidolium && column != 0 && column != 4 ||
                 (uint)column >= 5 || !ColumnFree(Controller(slot), column, slot)) return false;
             columns[slot] = column;
@@ -107,15 +123,24 @@ namespace MistEra.Duels
 
         private bool HasBackRowSpace(int player) => FreeColumn(player) >= 0;
         private void EquipmentAdded(int slot)
-            => columns.Add(Zone(slot) == CardZone.BackRow ? FreeColumn(Controller(slot)) : -1);
+            => columns.Add(BackRowColumn(slot));
 
-        private void EquipmentMoved(int slot, CardZone from)
+        private void EquipmentMoved(int slot, CardZone from, bool destroyed = false)
         {
-            columns[slot] = Zone(slot) == CardZone.BackRow ? FreeColumn(Controller(slot)) : -1;
+            columns[slot] = BackRowColumn(slot);
             if (from == CardZone.BackRow)
             {
                 for (int i = equipment.Count - 1; i >= 0; i--)
-                    if (equipment[i].equip == slot) equipment.RemoveAt(i);
+                    if (equipment[i].equip == slot)
+                    {
+                        int host = equipment[i].host;
+                        equipment.RemoveAt(i);
+                        if (cards[slot].card.id == ComicHandId)
+                        {
+                            ReleaseComicHand(host, Controller(slot));
+                            break;
+                        }
+                    }
             }
             if (from != CardZone.Monster) return;
             for (int i = equipment.Count - 1; i >= 0; i--)
@@ -124,7 +149,13 @@ namespace MistEra.Duels
                 if (binding.host != slot) continue;
                 equipment.RemoveAt(i);
                 // Losing the equipped monster is a rule cleanup, not effect destruction.
-                Move(binding.equip, CardZone.Graveyard, MoveReason.Move);
+                int before = events.Count;
+                if (Move(binding.equip, CardZone.Graveyard, MoveReason.Move) && destroyed)
+                {
+                    var occurrence = events[before];
+                    occurrence.lostDestroyedHost = true;
+                    events[before] = occurrence;
+                }
             }
         }
 
@@ -139,6 +170,8 @@ namespace MistEra.Duels
 
         internal bool Equip(int source, int target, int player)
         {
+            if (Has(source) && cards[source].card.id == ComicHandId)
+                return EquipComicHand(source, target, player);
             if (!Has(target) || !Has(source) || source == target || !HasBackRowSpace(player) ||
                 Zone(target) != CardZone.Monster || Controller(target) != player || !cards[target].up ||
                 (Zone(source) != CardZone.Monster && Zone(source) != CardZone.Graveyard) ||
@@ -183,6 +216,7 @@ namespace MistEra.Duels
                 if (binding.host != slot || !ActiveEquipment(binding.equip)) continue;
                 var effect = cards[binding.equip].card.equipment;
                 if (effect == null) continue;
+                if (effect.levelTag != null) value += DogmaEquipValue(binding.equip, slot, effect);
                 value += effect.attack;
                 if (effect.attackPerRating != 0) value += effect.attackPerRating * EquippedRating(slot);
             }
@@ -209,7 +243,7 @@ namespace MistEra.Duels
             if (Controller(slot) == player) return true;
             if (GoblinGuarded(slot)) return false;
             if (Zone(slot) == CardZone.Monster && cards[slot].up &&
-                (cards[slot].card.id == 38811586 || cards[slot].card.id == 85065943) &&
+                (cards[slot].card.id == 38811586 || cards[slot].card.id == 85065943 || cards[slot].card.id == CrimsonLubellion) &&
                 !HasChange(slot, Change.Silence)) return false;
             foreach (var binding in equipment)
                 if (binding.host == slot && cards[binding.equip].card.equipment?.protectTarget == true &&

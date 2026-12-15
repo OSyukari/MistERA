@@ -2884,7 +2884,7 @@ public static class EventUtility
     static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false, int? requesterRefOverride = null, bool optionalStatCost = false, Action<string> onFailure = null, bool autoUndress = false, bool ignoreRequireExisting = false, bool allowUpgrade = false)
     {
         // A duel runs the normal request and refusal path. Its event flushes the outcome on its own branch.
-        bool duel = owner.CurrentEventID == EraDuelEvents.EventId;
+        bool duel = owner.CurrentEventID == EraDuelEvents.EventId || owner.CurrentEventTrigger == EventTrigger.OnDuelEffect;
         if (duel) resolveInEvent = true;
         bool untilClimax = exec.Type == Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax;
         List<Character_Trainable> doers = null, receivers = null;
@@ -2897,6 +2897,7 @@ public static class EventUtility
         bool forceAccept = false;
         string permissionMode = "none";
         string outputMode = OutputModeFull;
+        string resolvedComId = null;
 
         string Refs(IEnumerable<Character_Trainable> actors, int argument = -1)
         {
@@ -2941,10 +2942,32 @@ public static class EventUtility
                 state = sb.Append(']').ToString();
             }
             owner.duelDebug?.Invoke(reason);
+            string comArg = resolvedComId ?? (exec.arguments != null && exec.arguments.Count > 2 ? exec.arguments[2] : "<missing>");
             Debug.LogWarning($"Event AP failed: event={owner.CurrentEventID}, entry={owner.CurrentEntryLabel ?? "<none>"}, "
-                + $"source=[{owner.EntryResultsSource ?? "direct"}], executor={exec.Type}, COM={(exec.arguments != null && exec.arguments.Count > 2 ? exec.arguments[2] : "<missing>")}, "
+                + $"source=[{owner.EntryResultsSource ?? "direct"}], executor={exec.Type}, COM={comArg}, "
                 + $"args=[{(exec.arguments == null ? "null" : string.Join(", ", exec.arguments))}], doers=[{Refs(doers, 0)}], receivers=[{Refs(receivers, 1)}], "
                 + $"required=[{Refs(required)}], completedActors=[{Refs(completed)}], attemptedIteration={attempted}, completedIterations={completedIterations}, injected={injected}, limit={maxIteration}, ignoreStatCost={ignoreStatCost}, forceAccept={forceAccept}, permissions={permissionMode}; reason={reason}{state}");
+            if (duel)
+            {
+                string cardId = owner.AppendStrings.TryGetValue("duelCardId", out var cids) && cids.Count > 0 ? cids[0] : "";
+                string trig = owner.AppendStrings.TryGetValue("duelTrigger", out var trs) && trs.Count > 0 ? trs[0] : "";
+                string doerName = doers != null && doers.Count > 0 && doers[0] != null ? doers[0].FirstName : Refs(doers, 0);
+                string recvName = receivers != null && receivers.Count > 0 && receivers[0] != null ? receivers[0].FirstName : Refs(receivers, 1);
+                string actors = string.IsNullOrEmpty(recvName) || recvName == "unresolved" ? doerName : $"{doerName} -> {recvName}";
+                string ctx = string.IsNullOrEmpty(cardId)
+                    ? $"event={owner.CurrentEventID}"
+                    : $"event={owner.CurrentEventID}, card={cardId}{(string.IsNullOrEmpty(trig) ? "" : ":" + trig)}";
+                string notice = reason == "missing COM"
+                    ? $"[Unimplemented Duel AP] {comArg} ({actors}) [{ctx}]"
+                    : $"[Duel AP Fallback] {comArg} ({actors}) failed: {reason} [{ctx}]";
+                owner.duelLine?.Invoke(notice);
+                if (!owner.EntryResultsSilentActive && owner.message != null)
+                {
+                    var desc = new DescriptionCollector(notice, owner.RelevantActors);
+                    desc.message_excludeRelated = notice;
+                    owner.message.AddMessage_After(desc, owner.Self?.CurrentRoom);
+                }
+            }
             onFailure?.Invoke(reason);
             return false;
         }
@@ -3013,10 +3036,11 @@ public static class EventUtility
         if (!string.IsNullOrEmpty(comID) && comID.IndexOf('$') >= 0)
             foreach (var kvp in owner.AppendStrings)
                 if (kvp.Value.Count > 0) comID = comID.Replace($"${kvp.Key}$", kvp.Value[0]);
-        var com = scr_System_Serializer.current.MasterList.COMs.GetByID(comID);
+        resolvedComId = comID;
+        var com = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(comID);
+        if (com == null) return Fail("missing COM");
         if (job == null) return Fail("missing interaction job");
         if (job.ParentRoom == null) return Fail("missing job room");
-        if (com == null) return Fail("missing COM");
         bool sceneEntry = com.comTags.Contains("initSex");
         if (sceneEntry && SleepSexUtility.IsRequiredPlayerSkip(owner)) return Fail("bedtime event does not allow sex scene entry");
         bool isDevicePulse = owner.Parameters.ContainsKey(EquipmentEventUtility.VibrationLevelParam);

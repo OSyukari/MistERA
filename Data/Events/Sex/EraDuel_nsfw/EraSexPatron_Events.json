@@ -87,7 +87,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "42501_性獄神の聖女ファインメルト.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1961),MASTER,100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1961),MASTER,100)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -219,7 +220,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "42502_性獄神の奏者リテラ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1962),MASTER,100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1962),MASTER,100)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -351,7 +353,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "42503_性獄神の竜機エララ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1967),MASTER,100)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -474,7 +477,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "42504_性獄神の英雄.ERB | (narration / card effect only, no EROTIC_MOVE)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -606,7 +610,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "42505_性獄神の歌姫ルキナ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1964),MASTER,100) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1964),MASTER,100)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -729,7 +734,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "42506_性獄神の歌姫ディーナ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1965),MASTER,100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1965),MASTER,100)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -861,7 +867,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "42507_性獄神の歌姫フォルトナ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1966),MASTER,100) ; CALL EROTIC_MOVE(\"自発騎乗位\",NO_TO_CHARANUM(1966),MASTER,100)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -964,6 +971,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_lust_aura",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_lust_aura",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "78901_性獄神との邂逅.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -1025,6 +1095,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_lust_aura",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_lust_aura",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "97003_性獄神の秘儀.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]

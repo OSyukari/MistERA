@@ -1,0 +1,788 @@
+{
+  "Cards": {
+    "modules": {
+      "BrandedSupport": {
+        "order": 802,
+        "data": [
+          {
+            "id": 1041278,
+            "name": "Branded Expulsion",
+            "type": "Trap Card",
+            "tags": [
+              "Branded",
+              "Mentions Albaz"
+            ],
+            "race": "Normal",
+            "abilities": [
+              {
+                "id": "split",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "type": "Fusion Monster"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "monster": true
+                  },
+                  "also": [
+                    "Banished"
+                  ],
+                  "revivable": true,
+                  "exceptType": "Fusion Monster"
+                },
+                "secondTarget": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "monster": true
+                  },
+                  "also": [
+                    "Banished"
+                  ],
+                  "revivable": true,
+                  "exceptType": "Fusion Monster"
+                },
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "SplitOrDefend",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "monster": true
+                      },
+                      "also": [
+                        "Banished"
+                      ]
+                    },
+                    "bothIfTributeTag": "AlbazFusion"
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            }
+          },
+          {
+            "id": 10065487,
+            "name": "Branded Loss",
+            "type": "Spell Card",
+            "tags": [
+              "Branded",
+              "Mentions Albaz"
+            ],
+            "race": "Normal",
+            "abilities": [
+              {
+                "id": "return",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "special": true,
+                  "summonedFromExtra": true
+                },
+                "secondTarget": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "ReturnPairAndSchedule",
+                    "use": "Source"
+                  }
+                ]
+              },
+              {
+                "id": "summon",
+                "from": "Graveyard",
+                "delayedSearch": true,
+                "timing": "Fast",
+                "phase": "End",
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "SummonFromExtraByTurnOrder",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "AlbazFusion",
+                        "type": "Fusion Monster"
+                      }
+                    },
+                    "optional": true
+                  },
+                  {
+                    "$type": "Branded",
+                    "kind": "SummonFromExtraByTurnOrder",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "AlbazFusion",
+                        "type": "Fusion Monster"
+                      }
+                    },
+                    "optional": true
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            }
+          },
+          {
+            "id": 19271881,
+            "name": "Brightest, Blazing, Branded King",
+            "type": "Trap Card",
+            "tags": [
+              "Branded",
+              "Mentions Albaz"
+            ],
+            "race": "Normal",
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "SilenceExceptChoice",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "AlbazFusion",
+                        "type": "Fusion Monster"
+                      },
+                      "faceUp": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "timing": "Fast",
+                "phase": "End",
+                "limit": "NameTurn",
+                "sharedLimit": "negate",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ],
+                "fusionSentThisTurn": true
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            }
+          },
+          {
+            "id": 34536828,
+            "name": "Branded Disciple",
+            "type": "Spell Card",
+            "tags": [
+              "Branded",
+              "BrandedContinuous"
+            ],
+            "race": "Continuous",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "destroy",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "continuous": true,
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "DamageStepEnd",
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "DestroyZeroBattleOpponent",
+                    "use": "Source"
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "NegateZeroStatEffect",
+                "sourceZone": "BackRow",
+                "targetFilter": {
+                  "type": "Fusion Monster",
+                  "race": "Fiend",
+                  "minLevel": 8
+                }
+              }
+            ]
+          },
+          {
+            "id": 45675980,
+            "name": "Etude of the Branded",
+            "type": "Trap Card",
+            "tags": [
+              "Branded",
+              "BrandedContinuous"
+            ],
+            "race": "Continuous",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "quickSynchro",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "continuous": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "synchro": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Synchro Monster"
+                      }
+                    },
+                    "requiredMaterialRace": "Dragon"
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "BanishOpponentMaterials",
+                "sourceZone": "BackRow",
+                "targetFilter": {
+                  "tag": "Bystial"
+                }
+              }
+            ]
+          },
+          {
+            "id": 60442460,
+            "name": "Branded Befallen",
+            "type": "Trap Card",
+            "tags": [
+              "Branded",
+              "BrandedContinuous"
+            ],
+            "race": "Continuous",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "negate",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "continuous": true,
+                "timing": "Response",
+                "opponentResponse": true,
+                "limit": "CopyTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "monster": true,
+                    "attribute": "LIGHT",
+                    "alternateAttribute": "DARK"
+                  },
+                  "canBanish": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  },
+                  {
+                    "$type": "Negate",
+                    "ifSuccess": true
+                  }
+                ],
+                "respondsToTargetTag": "Bystial",
+                "soleTargetOrPriorEffect": true
+              }
+            ]
+          },
+          {
+            "id": 62022479,
+            "name": "Branded Bond",
+            "type": "Spell Card",
+            "tags": [
+              "Branded",
+              "Mentions Albaz"
+            ],
+            "race": "Normal",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine",
+                      "filter": {
+                        "cardId": 68468459
+                      },
+                      "also": [
+                        "Graveyard",
+                        "Banished"
+                      ]
+                    },
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "phase": "End",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ],
+                "paidForName": 68468459
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            }
+          },
+          {
+            "id": 67100549,
+            "name": "Screams of the Branded",
+            "type": "Trap Card",
+            "tags": [
+              "Branded",
+              "Mentions Albaz"
+            ],
+            "race": "Normal",
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster"
+                      },
+                      "also": [
+                        "Banished"
+                      ]
+                    }
+                  }
+                ],
+                "fusionSentThisTurn": true
+              },
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "phase": "End",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ],
+                "paidForName": 68468459
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            }
+          },
+          {
+            "id": 72554664,
+            "name": "Light of the Branded",
+            "type": "Spell Card",
+            "tags": [
+              "Branded",
+              "Mentions Albaz"
+            ],
+            "race": "Quick-Play",
+            "abilities": [
+              {
+                "id": "return",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "filter": {
+                    "type": "Fusion Monster"
+                  },
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "faceUpOnField": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "ExtraDeck",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Branded",
+                    "kind": "ChooseFirstSummon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Mine",
+                      "filter": {
+                        "cardId": 68468459
+                      }
+                    },
+                    "optional": true,
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Branded",
+                    "kind": "SummonToBothFields",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Opponent",
+                      "filter": {
+                        "monster": true
+                      }
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            }
+          },
+          {
+            "id": 81767888,
+            "name": "Branded Sword",
+            "type": "Trap Card",
+            "tags": [
+              "Branded",
+              "Mentions Albaz"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              81767889
+            ],
+            "abilities": [
+              {
+                "id": "tokens",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Branded",
+                    "spellTrap": true
+                  }
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "TokensPerCost",
+                    "use": "Source",
+                    "token": 81767889
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "sharedLimit": "tokens",
+                "selfBanish": true,
+                "target": {
+                  "zone": "Banished",
+                  "side": "Mine",
+                  "filter": {
+                    "monster": true,
+                    "anyTag": [
+                      "Albaz",
+                      "Mentions Albaz"
+                    ]
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            }
+          },
+          {
+            "id": 81767889,
+            "name": "Iceblade Token",
+            "type": "Token",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 2500,
+            "def": 2000,
+            "abilities": []
+          },
+          {
+            "id": 93595154,
+            "name": "Judgment of the Branded",
+            "type": "Trap Card",
+            "tags": [
+              "Branded",
+              "Mentions Albaz"
+            ],
+            "race": "Normal",
+            "abilities": [
+              {
+                "id": "destroy",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "type": "Fusion Monster"
+                  },
+                  "minCurrentLevel": 8,
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "DestroyAtLeastTargetAttack",
+                    "use": "Source"
+                  }
+                ]
+              },
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "phase": "End",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ],
+                "paidForName": 68468459
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            }
+          },
+          {
+            "id": 90179822,
+            "name": "Despian Comedy",
+            "type": "Effect Monster",
+            "tags": [
+              "Despia"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 2000,
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "Hand",
+                "timing": "Response",
+                "opponentResponse": true,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Negate"
+                  }
+                ],
+                "respondsToTargetTag": "Despia"
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "sharedLimit": "negate",
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "type": "Fusion Monster"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -8,11 +8,13 @@
   <link rel="stylesheet" href="editor.css">
   <link rel="stylesheet" href="live.css">
   <link rel="stylesheet" href="log.css">
+  <link rel="stylesheet" href="calculator.css">
   <script defer src="editor.js"></script>
   <script defer src="app.js"></script>
   <script defer src="play.js"></script>
   <script defer src="log.js"></script>
   <script defer src="live.js"></script>
+  <script defer src="calculator.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -47,6 +49,10 @@
     <header>
       <svg class="brand" aria-hidden="true"><use href="#emblem"/></svg>
       <div class="title"><div class="eyebrow">MistEra</div><h1>Duel Lab</h1></div>
+      <div class="lab-mode" role="group" aria-label="Duel Lab mode">
+        <button id="boardMode" aria-pressed="true">Board</button>
+        <button id="openingMode" aria-pressed="false">Calculator</button>
+      </div>
       <div class="controls">
         <label for="preset">Preset</label>
         <select id="preset" disabled aria-label="Position preset"></select>
@@ -56,6 +62,53 @@
         <button id="restore" hidden><svg aria-hidden="true"><use href="#reset"/></svg>Reload preset</button>
       </div>
     </header>
+    <section id="openingLab" hidden aria-label="Opening hand calculator">
+      <section class="opening-inputs">
+        <div class="opening-options">
+          <div><label for="openingDeck">Deck</label><select id="openingDeck" disabled></select></div>
+          <div><label for="openingGoal">End board</label><select id="openingGoal" disabled></select></div>
+        </div>
+        <div class="opening-tools">
+          <h2>Starting hand <span id="openingCount"></span></h2>
+          <button id="addAnyCard" hidden disabled>+ Any card</button>
+          <input id="drawSize" type="number" min="0" value="5" aria-label="Random draw size" required disabled>
+          <button id="drawHand" disabled><svg aria-hidden="true"><use href="#reset"/></svg>Draw</button>
+          <button id="clearHand" disabled>Clear</button>
+        </div>
+        <div id="openingHand"></div>
+        <p id="anyExplanation" hidden>Any card can pay one unrestricted discard. A placeholder leaves all named deck copies available.</p>
+        <div class="opening-tools">
+          <span id="mainCount" class="eyebrow">Main deck</span>
+          <input id="filterCards" type="search" placeholder="Find by name or ID" aria-label="Filter main deck" disabled>
+        </div>
+        <div id="openingPool"></div>
+        <details id="openingExtra"><summary class="eyebrow"></summary><div id="extraPool"></div></details>
+      </section>
+      <section class="opening-output">
+        <div class="opening-search">
+          <h2>Combo routes</h2>
+          <div>
+            <label for="openingPreset">Search preset</label>
+            <select id="openingPreset" disabled></select>
+          </div>
+          <div>
+            <label for="openingTurn">Turn</label>
+            <select id="openingTurn" disabled>
+              <option value="1">1</option>
+              <option value="2">2</option>
+            </select>
+          </div>
+          <button id="solveOpening" disabled>Calculate</button>
+          <div id="phasedOption" hidden>
+            <label><input id="phasedSearch" type="checkbox" disabled>Phased search</label>
+            <span>Experimental · Tests a scripted opponent through the End Phase. May take longer.</span>
+          </div>
+        </div>
+        <div id="openingStatus" role="status">Loading decks…</div>
+        <progress id="openingProgress" aria-label="Search progress" max="100" hidden></progress>
+        <div id="openingRoutes"></div>
+      </section>
+    </section>
     <section id="livebar" hidden aria-label="Duel controls"></section>
     <section id="sandbox" hidden aria-label="Bot controls">
       <span id="match" class="eyebrow"></span>

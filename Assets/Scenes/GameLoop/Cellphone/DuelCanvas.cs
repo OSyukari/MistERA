@@ -12,17 +12,20 @@ public partial class scr_panel_Cellphone
     private readonly HashSet<int> portraitMode = new HashSet<int>();
     private readonly Dictionary<string, Transform> cardZones = new Dictionary<string, Transform>();
     private readonly List<scr_SelectableText> pageButtons = new List<scr_SelectableText>();
-    private readonly List<scr_SelectableText> previewButtons = new List<scr_SelectableText>();
-    private readonly List<GameObject> previewObjects = new List<GameObject>();
     private readonly List<GameObject> pageObjects = new List<GameObject>();
-    private DuelCardView sidebarView, enlargedView;
+    private DuelCardView sidebarView;
+    private scr_CharPortraitBox sidebarPortrait;
     private static readonly Dictionary<string, GameObject> cardPrefabs = new Dictionary<string, GameObject>();
     private scr_System_CampaignManager cardCampaign;
     private GameObject cardPage;
+    private DuelCanvasControls canvasControls;
+    private readonly Dictionary<string, List<scr_SelectableText>> fixedGroups =
+        new Dictionary<string, List<scr_SelectableText>>();
+    private readonly Dictionary<string, List<GameObject>> fixedLabels = new Dictionary<string, List<GameObject>>();
     private CardPageRunner runner;
     private Card previewCard;
     private string previewName;
-    private readonly List<(int id, DuelCardView view, Character_Trainable actor)> switchable = new List<(int, DuelCardView, Character_Trainable)>();
+
     private Character_Trainable previewActor;
     private scr_SelectableText artSwitch;
     private scr_SelectableText builderArtSwitch;
@@ -52,19 +55,37 @@ public partial class scr_panel_Cellphone
 
     private void ClearCardPage(bool closingScene = false)
     {
+        if (liveBoard) duelHost?.LeaveCombo();
         artwork.CancelPending();
         ReleaseBuilderGrid();
         ReleaseBuilderSearch();
+        ReleaseCardFilters();
+        CancelProbability();
+        CloseGoalEditor();
+        if (liveBuilder) ClearCalculator();
+        showingCombo = false;
+        comboOperations.Clear();
+        usedOperations = 0;
+        categoryNameInput = null;
+        handPickerInput = null;
+        handPickerFilter = "";
+        libraryFiltersOpen = false;
+        if (duelLibrary == library) duelLibrary = null;
         InvalidateDeckList();
-        builderInputs.Clear();
-        sidebarView = enlargedView = null;
+        deckPickerRows.Clear();
+        pickerPreview = null;
+        deckNameInput = deckCommentInput = null;
+        rulesetDropdown = banlistDropdown = null;
+        sidebarView = null;
+        sidebarPortrait = null;
         ClearBoardPool();
-        ClearDynamicList(previewButtons, previewObjects);
         ClearDynamicList(pageButtons, pageObjects);
+        fixedGroups.Clear();
+        fixedLabels.Clear();
+        canvasControls = null;
         cardZones.Clear();
         previewCard = null;
         previewName = null;
-        switchable.Clear();
         previewActor = null;
         artSwitch = null;
         builderArtSwitch = null;
@@ -87,6 +108,7 @@ public partial class scr_panel_Cellphone
 
     private void CloseCardPage(bool returnToRoom = true)
     {
+        ResetLibraryFilters();
         if (cardCampaign == null && cardPage == null) return;
         var campaign = cardCampaign;
         cardCampaign = null;
@@ -130,7 +152,7 @@ public partial class scr_panel_Cellphone
                 cardCampaign = scr_System_CampaignManager.current;
                 cardCampaign.Observer_CurrentViewMode += OnCardView;
                 runner = new GameObject("Duel page controller").AddComponent<CardPageRunner>();
-                runner.onUpdate = () => { artwork.PumpAsync(4); UpdateBuilderGrid(); };
+                runner.onUpdate = () => { artwork.PumpAsync(4); UpdateBuilderGrid(); PollProbability(); };
                 cardCampaign.ChangeCurrentViewMode(ViewMode.View_Duel);
             }
             if (duelPlayer != cardCampaign.Player) LoadDuelSession(cardCampaign.Player);
@@ -139,6 +161,12 @@ public partial class scr_panel_Cellphone
             if (match && liveBoard && boardSession == duelHost && cardPage != null)
             {
                 RebuildDuel();
+                cardPage.SetActive(cardCampaign.CurrentViewMode == ViewMode.View_Duel);
+                return;
+            }
+            if (!builder && !match && !liveBoard && !liveBuilder && cardPage != null)
+            {
+                RefreshSetupPage();
                 cardPage.SetActive(cardCampaign.CurrentViewMode == ViewMode.View_Duel);
                 return;
             }
@@ -151,10 +179,10 @@ public partial class scr_panel_Cellphone
             ClearCardPage();
             liveBoard = match;
             liveBuilder = builder;
-            if (builder)
+            if (!match)
             {
-                var prefab = CardPrefab("Canvas_DeckBuilder").GetComponent<RectTransform>();
-                cardPage = scr_System_SceneManager.current.LoadCanvasIntoScene(this, prefab).gameObject;
+                cardPage = scr_System_SceneManager.current.LoadCanvasIntoScene(this,
+                    builder ? deckBuilderCanvas : practiceDuelCanvas).gameObject;
                 var menu = cardPage.AddComponent<DeckBuilderMenu>();
                 menu.ParentCanvas = ParentCanvas;
                 menu.onSelfExit = () =>
@@ -164,28 +192,38 @@ public partial class scr_panel_Cellphone
                     GoHome();
                 };
             }
-            else cardPage = Instantiate(CardPrefab(match ? "Canvas_Duel" : "Canvas_PracticeDuel"));
-            foreach (var rect in cardPage.GetComponentsInChildren<RectTransform>(true))
-                cardZones[rect.name] = rect;
-            cardZones["MenuPane"].gameObject.SetActive(false);
+            else cardPage = Instantiate(duelCanvas).gameObject;
+            canvasControls = cardPage.GetComponent<DuelCanvasControls>();
+            canvasControls.Initialize();
+            canvasControls.IndexZones(cardZones);
+            if (builder)
+            {
+                canvasControls.PrepareBuilderLayout();
+                canvasControls.CopyName.onValueChanged.AddListener(value => builderInput = value);
+                cardPage.SetActive(cardCampaign.CurrentViewMode == ViewMode.View_Duel);
+                BindFilterDismissal();
+            }
+            else cardZones["MenuPane"].gameObject.SetActive(false);
             artwork.BeginPage();
+            fallbackBack = Resources.Load<Texture2D>("Duel/CelestialBack");
             if (match)
             {
-                fallbackBack = Resources.Load<Texture2D>("Duel/CompassBack");
                 Zone("Mat").GetComponent<RawImage>().texture = Resources.Load<Texture2D>("Duel/Astrolabe");
                 menuSize = ((RectTransform)Zone("Command")).sizeDelta;
                 menuTitleMin = ((RectTransform)Zone("CommandTitle")).anchorMin;
                 menuContentMax = ((RectTransform)Zone("CommandsPane")).anchorMax;
                 Zone("Dismiss").gameObject.AddComponent<CardPointer>();
             }
-            else Row("Footer", LocalizeDictionary.QueryThenParse("phone_nav_back_tooltip"), GoBack);
-            if (cardZones.TryGetValue("CardInfo", out var info))
+            else if (!builder)
+                FixedButton("Footer", "Back", DuelText("close"), GoBack, LocalizeDictionary.QueryThenParse("phone_nav_back_tooltip"));
+            if (builder) Zone("CardInfo").gameObject.SetActive(false);
+            else if (cardZones.TryGetValue("CardInfo", out var info))
             {
                 void Close() => info.gameObject.SetActive(false);
                 var dismiss = info.gameObject.AddComponent<CardPointer>();
                 dismiss.click = dismiss.right = Close;
                 Zone("InfoPanel").gameObject.AddComponent<CardPointer>().right = Close;
-                Row("CloseInfo", LocalizeDictionary.QueryThenParse("phone_nav_back_tooltip"), Close);
+                FixedButton("CloseInfo", "CloseCardInfo", LocalizeDictionary.QueryThenParse("phone_nav_back_tooltip"), Close);
                 Close();
             }
             if (builder)
@@ -204,10 +242,9 @@ public partial class scr_panel_Cellphone
     {
         artwork.CancelPending();
         artwork.BeginPage();
-        switchable.Clear();
-        foreach (string zone in new[] { "Header", "Tools", "MainTitle", "ExtraTitle", "Search", "Footer", "HandTools", "HandTitle" })
+        foreach (string zone in new[] { "Header", "MainTitle", "ExtraTitle", "SideTitle", "Search", "HandTools", "HandTitle" })
             ClearBoardRows(zone);
-        Row("Footer", LocalizeDictionary.QueryThenParse("phone_nav_back_tooltip"), GoBack);
+        ClearBoardRows("LibraryHeader");
         RebuildBuilder();
         TrimBuilderStrips();
         artwork.Trim();
@@ -219,9 +256,98 @@ public partial class scr_panel_Cellphone
         return cardZones[name];
     }
 
+    private GameObject FixedRoot(string id) => canvasControls.Part(id);
+    private static void SetActionText(scr_SelectableText button, string label) =>
+        ((FixedDuelButton)button.Validator).SetCaption(label);
+
+    private sealed class FixedDuelButton : DuelButton
+    {
+        private readonly scr_SelectableText control;
+
+        public FixedDuelButton(scr_panel_Cellphone owner, scr_SelectableText control)
+            : base(owner, null, null) => this.control = control;
+
+        public void SetCaption(string label) => control.SetText(label);
+
+        public void Show(string label, System.Action callback, string hint = null)
+        {
+            Bind(callback, hint ?? label);
+            control.Validate();
+            SetCaption(label);
+        }
+
+        public void ShowCalculation(bool hasResults, string assumptions)
+        {
+            var phone = (scr_panel_Cellphone)parent;
+            if (phone.calculatorRoute != null)
+                Show(CalcText("stop"), phone.calculatorHost.StopCombo);
+            else if (phone.calculating != null)
+                Show(CalculationLabel(0), phone.InvalidateComboRoutes, CalcText("cancel"));
+            else
+            {
+                bool ready = phone.calculatorReady && (phone.liveBoard ||
+                    (phone.learningDeck == null && phone.sampleHand.Count > 0));
+                Show(CalcText(hasResults ? "again" : "run"), ready ? phone.RequestCalculation : null,
+                    CalcText(assumptions));
+                if (ready) phone.runOpening = control;
+            }
+        }
+    }
+    private T FixedPart<T>(string id) where T : Component => FixedRoot(id).GetComponent<T>();
+
+    private scr_SelectableText FixedAction(string zone, string id, string label, System.Action click,
+        string tip = null, bool? toggled = null)
+    {
+        var button = FixedButton(zone, id, label, click, tip, toggled);
+        canvasControls.PlaceRow(button.transform);
+        return button;
+    }
+
+    private void FixedLabel(string zone, string id, string text, string tip = null)
+    {
+        var label = FixedPart<scr_HoverableText>(id);
+        if (!fixedLabels.TryGetValue(zone, out var labels))
+            fixedLabels.Add(zone, labels = new List<GameObject>());
+        if (!labels.Contains(label.gameObject)) labels.Add(label.gameObject);
+        label.gameObject.SetActive(true);
+        canvasControls.PlaceRow(label.transform);
+        label.SetText(text);
+        label.SetExternalTooltip(tip);
+    }
+
+    // Group by refresh lifetime, independently of where the button is placed in the prefab.
+    private scr_SelectableText FixedButton(string group, string id, string label, System.Action click,
+        string tooltip = null, bool? toggled = null)
+    {
+        var button = PrepareFixedButton(group, id);
+        if (toggled.HasValue)
+        {
+            button.isButtonToggle = true;
+            button.Toggle(true, toggled.Value);
+        }
+        ((FixedDuelButton)button.Validator).Show(label, click, tooltip);
+        return button;
+    }
+
+    private scr_SelectableText PrepareFixedButton(string group, string id)
+    {
+        if (group == "Menu") Zone("MenuPane").gameObject.SetActive(true);
+        var button = canvasControls[id];
+        if (button.Validator == null)
+        {
+            RegisterDynamicButton(button, new FixedDuelButton(this, button), pageButtons);
+            button.Hover.UseButtonBounds = true;
+            if (!fixedGroups.TryGetValue(group, out var buttons))
+                fixedGroups.Add(group, buttons = new List<scr_SelectableText>());
+            buttons.Add(button);
+        }
+        button.gameObject.SetActive(true);
+        return button;
+    }
+
     private scr_SelectableText Row(string zone, string label, System.Action click = null, string tooltip = null)
     {
-        if ((liveBoard || liveBuilder) && zone != "Switch" && (liveBuilder || zone != "Details") && zone != "CloseInfo")
+        if (zone != "Switch" && (liveBuilder || zone != "Details") && zone != "CloseInfo")
             return BoardRow(zone, label, click, tooltip);
         var parent = Zone(zone);
         if (click == null)
@@ -232,12 +358,10 @@ public partial class scr_panel_Cellphone
             return null;
         }
         var button = Instantiate(CardPrefab("CardButton"), parent, false).GetComponent<scr_SelectableText>();
-        RegisterDynamicButton(button, new DuelButton(this, click, tooltip ?? label),
-            zone == "BuilderDetails" ? previewButtons : pageButtons);
+        RegisterDynamicButton(button, new DuelButton(this, click, tooltip ?? label), pageButtons);
         button.Hover.UseButtonBounds = true;
+        button.Validate();
         button.SetText(label);
-        // Hover and selection can replace the sidebar outside RefreshPhone's validation pass.
-        if (zone == "BuilderDetails") button.Validate();
         return button;
     }
 
@@ -256,6 +380,11 @@ public partial class scr_panel_Cellphone
     {
         if (!HasPortrait(actor)) return;
         var box = Instantiate(CardPrefab("Portrait"), parent, false).GetComponent<scr_CharPortraitBox>();
+        BindPortrait(box, actor);
+    }
+
+    private static void BindPortrait(scr_CharPortraitBox box, Character_Trainable actor)
+    {
         var campaign = scr_System_CampaignManager.current;
         var previous = campaign.CurrentTargetEXPortrait;
         try { box.InitializeWithArgument(actor); }
@@ -303,65 +432,71 @@ public partial class scr_panel_Cellphone
 
     private void Preview(Card card) => Preview(card, CardActor(card));
 
-    private void Preview(Card card, Character_Trainable actor, string nameOverride = null, bool inspect = false)
+    private void Preview(Card card, Character_Trainable actor, string nameOverride = null)
     {
         if (card != null) artwork.TryGetCached(card.id, out _);
-        bool changed = previewCard != card || actor != previewActor || previewName != nameOverride;
-        if (!changed && !inspect) return;
+        if (previewCard == card && actor == previewActor && previewName == nameOverride) return;
         previewName = nameOverride;
         previewCard = card;
         previewActor = actor;
-        bool builder = cardZones.ContainsKey("BuilderDetails");
-        if (builder && changed) DrawPreviewText("BuilderDetails");
-        if (!builder || inspect) DrawPreviewText("Details");
+        if (liveBuilder) DrawBuilderDetails();
+        else DrawPreviewText();
         DrawPreviewImage();
     }
 
-    private void DrawPreviewText(string zone)
+    private void DrawPreviewText()
     {
-        bool sidebar = zone == "BuilderDetails";
-        if (liveBuilder) ClearBoardRows(zone);
-        else
-        {
-            if (sidebar) ClearDynamicList(previewButtons, previewObjects);
-            ClearChildren(Zone(zone));
-        }
+        const string zone = "Details";
+        ClearChildren(Zone(zone));
         var card = previewCard;
         if (card == null) return;
-        foreach (string line in CardData(card, previewActor, previewName, !sidebar)) Row(zone, line);
-        if (sidebar)
-        {
-            DrawBuilderFields(card);
-            string desc = Description(card);
-            if (!string.IsNullOrWhiteSpace(desc)) Row(zone, desc);
-        }
+        foreach (string line in CardData(card, previewActor, previewName)) Row(zone, line);
         // Reset the scroll content without referencing the project's shadowed ScrollRect.
         ((RectTransform)Zone(zone)).anchoredPosition = Vector2.zero;
     }
 
-    private IEnumerable<string> CardData(Card card, Character_Trainable actor, string nameOverride, bool includeDescription = true)
+    private static string CardTitle(Card card, string nameOverride)
     {
-        yield return (nameOverride ?? DuelNames.Card(card)) + (card.id > 0 ? "  ·  #" + card.id : "");
+        string primary = nameOverride ?? DuelNames.Card(card);
+        string alt = nameOverride == null ? DuelNames.AlternateName(card) : string.Empty;
+        string title = !string.IsNullOrEmpty(alt) && alt != primary ? primary + " (" + alt + ")" : primary;
+        return title + (card.id > 0 ? "  ·  #" + card.id : "");
+    }
+
+    private static string CardTypeData(Card card)
+    {
         var info = new List<string>();
         foreach (var value in new[] { card.type, card.race, card.attribute.ToString(), card.archetype, card.eraGender })
             if (!string.IsNullOrEmpty(value) && value != "None") info.Add(BuilderValue(value));
-        if (info.Count > 0) yield return string.Join(" · ", info);
-        if (card.level > 0 || card.linkRating > 0 || card.type == "Token" || card.id < 0)
-            yield return (card.linkRating > 0 ? "LINK-" + card.linkRating + " " + LinkArrows(card.linkMarkers)
-                : BuilderText(card.type == "XYZ Monster" ? "Rank" : "Level") + " " + card.level) +
-                "   ATK " + card.atk + (card.linkRating > 0 ? "" : "   DEF " + card.def);
+        return string.Join(" · ", info);
+    }
+
+    private static string CardStats(Card card)
+    {
+        if (card.level <= 0 && card.linkRating <= 0 && card.type != "Token" && card.id >= 0) return null;
+        return (card.linkRating > 0 ? "LINK-" + card.linkRating + " " + LinkArrows(card.linkMarkers)
+            : BuilderText(card.type == "XYZ Monster" || card.type == "XYZ Pendulum Effect Monster" ? "Rank" : "Level") + " " + card.level) +
+            "   ATK " + card.atk + (card.linkRating > 0 ? "" : "   DEF " + card.def);
+    }
+
+    private IEnumerable<string> CardData(Card card, Character_Trainable actor, string nameOverride)
+    {
+        yield return CardTitle(card, nameOverride);
+        string type = CardTypeData(card);
+        if (type.Length > 0) yield return type;
+        string stats = CardStats(card);
+        if (stats != null) yield return stats;
         if (actor != null) yield return actor.FullName;
-        if (!includeDescription) yield break;
         string desc = Description(card);
         if (!string.IsNullOrWhiteSpace(desc)) yield return desc;
     }
 
     private void DrawPreviewImage()
     {
-        if (cardZones.TryGetValue("BuilderDisplay", out var sidebar))
+        if (liveBuilder)
         {
-            DrawPreviewImage(sidebar, "BuilderSwitch", ref builderArtSwitch, DuelCardView.DisplayMode.Small);
-            if (!Zone("CardInfo").gameObject.activeSelf) return;
+            DrawPreviewImage(Zone("BuilderDisplay"), "BuilderSwitch", ref builderArtSwitch, DuelCardView.DisplayMode.Large);
+            return;
         }
         DrawPreviewImage(Zone("Display"), "Switch", ref artSwitch, cardZones.ContainsKey("CardInfo")
             ? DuelCardView.DisplayMode.Large : DuelCardView.DisplayMode.Small);
@@ -370,24 +505,16 @@ public partial class scr_panel_Cellphone
     private void DrawPreviewImage(Transform display, string switchZone, ref scr_SelectableText toggle,
         DuelCardView.DisplayMode mode)
     {
-        bool small = mode == DuelCardView.DisplayMode.Small;
-        DuelCardView view = liveBuilder ? (small ? sidebarView : enlargedView) : null;
+        DuelCardView view = liveBuilder ? sidebarView : null;
         if (!liveBuilder) ClearChildren(display);
-        else if (view != null)
-        {
-            view.gameObject.SetActive(previewCard != null);
-            if (small) HideCardIcon(view);
-            else ClearChildren(view.Art.transform);
-        }
+        else if (view != null) view.gameObject.SetActive(previewCard != null);
         Sprite sprite = null;
         bool asyncPending = false;
         if (previewCard != null)
         {
-            if (liveBuilder && mode == DuelCardView.DisplayMode.Small)
-            {
-                if (!artwork.TryGetCached(previewCard.id, out sprite)) asyncPending = true;
-            }
-            else sprite = artwork.Get(previewCard.id);
+            if (liveBuilder) asyncPending = !artwork.TryGetCached(previewCard.id, out sprite);
+            else sprite = artwork.Get(previewCard);
+            if (!asyncPending) sprite = artwork.Face(previewCard, sprite);
         }
         bool portrait = previewCard != null && HasPortrait(previewActor);
         bool showActor = portrait && (sprite == null || portraitMode.Contains(previewCard.id));
@@ -395,80 +522,99 @@ public partial class scr_panel_Cellphone
         {
             if (view == null)
             {
-                view = DuelCardView.Create(display, mode);
+                if (liveBuilder)
+                {
+                    var sidebar = FixedRoot("SidebarCard");
+                    sidebar.SetActive(true);
+                    view = sidebar.GetComponentInChildren<DuelCardView>(true);
+                }
+                else view = DuelCardView.Create(display, mode);
+                view.gameObject.SetActive(true);
                 view.Fit();
                 if (liveBuilder)
                 {
-                    if (small) sidebarView = view;
-                    else enlargedView = view;
+                    view.SetMode(mode);
+                    view.showCardTooltip = false;
+                    sidebarView = view;
                 }
             }
             view.Bind(previewCard, sprite, null, null, false, showActor);
             view.SetName(previewName ?? DuelNames.Card(previewCard));
+            view.SetAttributeIcon(artwork.Attribute(previewCard));
             if (mode == DuelCardView.DisplayMode.Large)
             {
-                view.SetAttributeIcon(artwork.Attribute(previewCard));
-                if (showActor) Portrait(view.Art.transform, previewActor);
+                if (liveBuilder) ShowSidebarPortrait(showActor);
+                else if (showActor) Portrait(view.Art.transform, previewActor);
             }
             else if (showActor) CardIcon(view, previewActor);
         }
+        // A missing file completes RequestAsync inline, including the final toggle state.
+        if (sprite != null && (portrait || artwork.CanCycle(previewCard)))
+            UpdateArtToggle(switchZone, ref toggle, showActor);
+        else if (toggle != null) toggle.gameObject.SetActive(false);
         if (asyncPending && view != null)
         {
             var expectedCard = previewCard;
             var expectedActor = previewActor;
             var expectedView = view;
-            bool isSidebar = mode == DuelCardView.DisplayMode.Small;
-            artwork.RequestAsync(expectedCard.id, (loadedId, loadedSprite) =>
+            artwork.RequestAsync(expectedCard, (loadedId, loadedSprite) =>
             {
-                if (expectedView == null || previewCard != expectedCard || expectedView.BoundCard != expectedCard) return;
+                if (expectedView == null || sidebarView != expectedView || previewCard != expectedCard ||
+                    previewActor != expectedActor || expectedView.BoundCard != expectedCard) return;
+                loadedSprite = artwork.Face(expectedCard, loadedSprite);
                 bool p = HasPortrait(expectedActor);
                 bool showP = p && (loadedSprite == null || portraitMode.Contains(loadedId));
-                if (showP != showActor)
-                {
-                    HideCardIcon(expectedView);
-                    expectedView.SetArt(loadedSprite, showP);
-                    if (showP) CardIcon(expectedView, expectedActor);
-                }
-                else expectedView.SetArt(loadedSprite, showP);
-                if (p && loadedSprite != null)
-                {
-                    if (isSidebar) UpdateArtToggle(switchZone, ref builderArtSwitch, showP);
-                    else UpdateArtToggle(switchZone, ref artSwitch, showP);
-                }
+                expectedView.SetArt(loadedSprite, showP);
+                if (showP != showActor) ShowSidebarPortrait(showP);
+                if (loadedSprite != null && (p || artwork.CanCycle(expectedCard)))
+                    UpdateArtToggle(switchZone, ref builderArtSwitch, showP);
             });
         }
-        if (portrait && sprite != null) UpdateArtToggle(switchZone, ref toggle, showActor);
-        else if (toggle != null) toggle.gameObject.SetActive(false);
+    }
+
+    private void ShowSidebarPortrait(bool visible)
+    {
+        if (!visible)
+        {
+            if (sidebarPortrait != null) sidebarPortrait.gameObject.SetActive(false);
+            return;
+        }
+        if (sidebarPortrait == null)
+            sidebarPortrait = FixedPart<scr_CharPortraitBox>("SidebarPortrait");
+        sidebarPortrait.gameObject.SetActive(true);
+        BindPortrait(sidebarPortrait, previewActor);
     }
 
     private void UpdateArtToggle(string switchZone, ref scr_SelectableText toggle, bool showActor)
     {
-        string label = DuelText(showActor ? "art" : "portrait");
+        bool variants = artwork.CanCycle(previewCard);
+        string label = DuelText(variants ? "next_art" : showActor ? "art" : "portrait");
         if (toggle == null)
         {
-            toggle = Row(switchZone, label, () => {
+            toggle = FixedButton(switchZone, "SwitchArtwork", label, () => {
                 if (previewCard == null) return;
-                bool showPortrait = portraitMode.Add(previewCard.id);
-                if (!showPortrait) portraitMode.Remove(previewCard.id);
-                foreach (var tile in switchable)
-                {
-                    if (tile.id != previewCard.id) continue;
-                    ToggleIcon(tile.view, tile.actor, showPortrait);
-                }
+                int id = previewCard.id;
+                bool actor = HasPortrait(previewActor);
+                bool wasPortrait = portraitMode.Remove(id);
+                bool changed = artwork.Cycle(previewCard, !actor || wasPortrait);
+                bool showPortrait = actor && !wasPortrait && !changed;
+                if (showPortrait) portraitMode.Add(id);
                 foreach (var entry in boardTiles.Values)
                 {
                     if (!entry.root.activeSelf || entry.hidden || entry.card?.id != previewCard.id ||
-                        entry.view == null || !HasPortrait(entry.actor)) continue;
-                    entry.portrait = showPortrait;
-                    ToggleIcon(entry.view, entry.actor, showPortrait);
+                        entry.view == null) continue;
+                    entry.portrait = showPortrait && HasPortrait(entry.actor);
+                    if (changed) entry.view.SetArt(artwork.Get(previewCard), entry.portrait);
+                    ToggleIcon(entry.view, entry.actor, entry.portrait);
                 }
                 DrawPreviewImage();
             });
         }
         toggle.gameObject.SetActive(true);
-        toggle.SetText(label);
-        ((DuelButton)toggle.Validator).SetHint(label);
+        ((DuelButton)toggle.Validator).SetHint(variants ? DuelText("next_art_hint") :
+            liveBuilder ? BuilderText(showActor ? "art_hint" : "portrait_hint") : label);
         toggle.Validate();
+        toggle.SetText(label);
     }
 
     private static void SetTileDrag(GameObject tile, string drag)
@@ -487,9 +633,9 @@ public partial class scr_panel_Cellphone
     private GameObject Tile(string zone, Card card, string caption, System.Action click = null,
         System.Action right = null, System.Action hover = null, string drag = null,
         System.Action<string> drop = null, Character_Trainable liveActor = null, string liveName = null,
-        bool concealed = false)
+        bool concealed = false, BoardTile preplaced = null, int deckCopies = 0, bool copiesMaxed = false)
     {
-        var entry = liveBoard ? TakeTile(zone) : liveBuilder ? TakeBuilderTile(zone) : null;
+        var entry = preplaced ?? (liveBoard ? TakeTile(zone) : TakeBuilderTile(zone));
         var tile = entry?.root ?? Instantiate(CardPrefab("CardTile"), Zone(zone), false);
         var input = entry?.input ?? tile.AddComponent<CardPointer>();
         input.click = click;
@@ -502,29 +648,23 @@ public partial class scr_panel_Cellphone
         bool asyncArt = false;
         if (visible)
         {
-            if (liveBuilder) asyncArt = !artwork.TryGetCached(card.id, out sprite);
-            else sprite = artwork.Get(card.id);
+            if (!liveBoard) asyncArt = !artwork.TryGetCached(card.id, out sprite);
+            else sprite = artwork.Get(card);
+            if (!asyncArt) sprite = artwork.Face(card, sprite);
         }
         bool portrait = visible && HasPortrait(actor) && (sprite == null || portraitMode.Contains(card.id));
         bool same = entry != null && entry.card == card && entry.actor == actor && entry.caption == caption &&
             entry.hidden == concealed && entry.portrait == portrait && !entry.artPending && !asyncArt;
-        if (same && (liveBuilder || !visible || input.hover != null))
+        if (same && (input.hover != null || (!visible && zone != "Sample")))
         {
-            if (liveBuilder && visible)
-            {
-                input.hover = hover;
-                if (cardZones.TryGetValue("CardInfo", out var cardInfo))
-                    input.inspect = builderPage == BuilderPage.Library ? null : (System.Action)(() =>
-                    {
-                        cardInfo.gameObject.SetActive(true);
-                        Preview(card, actor, liveName, inspect: currentScreen == PhoneScreen.Builder);
-                    });
-            }
+            // A deck edit or banlist change can leave the card and artwork unchanged.
+            entry.view?.SetDeckCopies(deckCopies, copiesMaxed);
             return tile;
         }
+        if (!liveBoard && input.hovering) input.exit?.Invoke();
         input.hover = input.exit = input.inspect = null;
-        var area = tile.transform.Find("Art");
-        area.GetComponent<Image>().enabled = false;
+        var area = preplaced == null ? tile.transform.Find("Art") : null;
+        if (area != null) area.GetComponent<Image>().enabled = false;
         var view = entry?.view;
         if (card != null || concealed)
         {
@@ -544,8 +684,10 @@ public partial class scr_panel_Cellphone
             else HideCardIcon(view);
             view.Rect.gameObject.SetActive(true);
             view.Bind(card, sprite, concealed ? artwork.Back() : null, fallbackBack, concealed, portrait);
+            view.SetDeckCopies(deckCopies, copiesMaxed);
             if (visible)
             {
+                view.SetAttributeIcon(artwork.Attribute(card));
                 string name = liveName ?? DuelNames.Card(card);
                 view.SetName(name);
                 if (!liveBoard && caption != null && caption.Length > name.Length &&
@@ -553,7 +695,7 @@ public partial class scr_panel_Cellphone
                     view.SetCounters(caption.Substring(name.Length).TrimStart());
                 else view.SetCounters(null);
                 if (portrait) CardIcon(view, actor);
-                if (!liveBoard && !liveBuilder && sprite != null && HasPortrait(actor)) switchable.Add((card.id, view, actor));
+
             }
         }
         else if (view != null) view.Rect.gameObject.SetActive(false);
@@ -569,12 +711,12 @@ public partial class scr_panel_Cellphone
         }
         if (asyncArt && entry != null && view != null)
         {
-            int expectedId = card.id;
-            artwork.RequestAsync(expectedId, (loadedId, loadedSprite) =>
+            artwork.RequestAsync(card, (loadedId, loadedSprite) =>
             {
-                if (entry.root == null || !entry.root.activeInHierarchy || entry.card == null ||
-                    entry.card.id != loadedId || entry.view == null) return;
+                if (entry.root == null || !entry.root.activeSelf || entry.card == null ||
+                    entry.card.id != loadedId || entry.hidden || entry.view == null) return;
                 entry.artPending = false;
+                loadedSprite = artwork.Face(entry.card, loadedSprite);
                 bool showPortrait = HasPortrait(entry.actor) && (loadedSprite == null || portraitMode.Contains(loadedId));
                 if (entry.portrait != showPortrait)
                 {
@@ -586,38 +728,39 @@ public partial class scr_panel_Cellphone
                 else entry.view.SetArt(loadedSprite, showPortrait);
             });
         }
-        tile.transform.Find("Caption").gameObject.SetActive(false);
-        var full = tile.transform.Find("Full");
-        bool labelOnly = card == null && !concealed;
-        full.gameObject.SetActive(labelOnly);
-        if (labelOnly) full.GetComponent<scr_HoverableText>().SetText(caption ?? "");
-        if (visible && cardZones.TryGetValue("CardInfo", out var info))
+        if (preplaced == null)
         {
-            if (liveBuilder)
-            {
-                // Builder sidebar already shows full card details; avoid redundant hover tooltips on every tile.
-                input.hover = hover;
-                input.exit = null;
-            }
-            else
-            {
-                var handler = cardPage.GetComponent<scr_Canvas_tooltipHandler>();
-                var anchor = view.NameText;
-                input.hover = () =>
-                {
-                    hover?.Invoke();
-                    handler.NotifyExit();
-                    handler.NotifyHover(anchor, string.Join("\n", CardData(card, actor, liveName)));
-                };
-                input.exit = handler.NotifyExit;
-            }
-            if (!liveBoard) input.inspect = (liveBuilder && builderPage == BuilderPage.Library) ? null : (System.Action)(() =>
-            {
-                info.gameObject.SetActive(true);
-                Preview(card, actor, liveName, inspect: currentScreen == PhoneScreen.Builder);
-            });
+            tile.transform.Find("Caption").gameObject.SetActive(false);
+            var full = tile.transform.Find("Full");
+            bool labelOnly = card == null && !concealed;
+            full.gameObject.SetActive(labelOnly);
+            if (labelOnly) full.GetComponent<scr_HoverableText>().SetText(caption ?? "");
         }
-        else if (visible) input.hover = hover ?? (() => Preview(card, actor));
+        if (visible)
+        {
+            var handler = cardPage.GetComponent<scr_Canvas_tooltipHandler>();
+            var anchor = view.NameText;
+            input.hover = () =>
+            {
+                hover?.Invoke();
+                if (!view.showCardTooltip) return;
+                handler.NotifyExit();
+                handler.NotifyHover(anchor, string.Join("\n", CardData(card, actor, liveName)));
+            };
+            input.exit = handler.NotifyExit;
+        }
+        // The full tile, including a label-only placeholder, comes forward in its original slot.
+        if (!liveBoard && tile.transform.parent.TryGetComponent<OpeningHandLayout>(out var deckLayout))
+        {
+            var rect = (RectTransform)tile.transform;
+            input.hover += () => input.coveredBy = deckLayout.Reveal(rect);
+            input.exit += () => {
+                input.coveredBy = null;
+                deckLayout.Restore(rect);
+            };
+        }
+        // A pooled tile can change cards without another pointer-enter event.
+        if (!liveBoard && input.hovering) input.hover?.Invoke();
         return tile;
     }
 
@@ -634,16 +777,35 @@ public partial class scr_panel_Cellphone
         private void Update() => onUpdate?.Invoke();
     }
 
-    private sealed class CardPointer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, IDropHandler
+    private sealed class CardPointer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, IDropHandler, ICanvasRaycastFilter
     {
         public System.Action click, right, hover, exit, inspect;
-        public void OnPointerExit(PointerEventData e) => exit?.Invoke();
+        internal RectTransform coveredBy;
+        public bool IsRaycastLocationValid(Vector2 point, Camera camera) =>
+            coveredBy == null || !coveredBy.gameObject.activeInHierarchy ||
+            !RectTransformUtility.RectangleContainsScreenPoint(coveredBy, point, camera);
+        public bool hovering { get; private set; }
+        public void OnPointerExit(PointerEventData e)
+        {
+            hovering = false;
+            exit?.Invoke();
+        }
+        private void OnDisable()
+        {
+            if (hovering) OnPointerExit(null);
+        }
         public System.Action<string> drop;
-        public void OnPointerEnter(PointerEventData e) => hover?.Invoke();
+        public void OnPointerEnter(PointerEventData e)
+        {
+            hovering = true;
+            hover?.Invoke();
+        }
         public void OnPointerClick(PointerEventData e)
         {
             if (e.dragging) return;
-            exit?.Invoke();
+            // A preview-only card remains hovered until the pointer actually leaves.
+            if (click == null && right == null && inspect == null) return;
+            OnPointerExit(e);
             if (e.button == PointerEventData.InputButton.Left)
             {
                 if (e.clickCount == 2 && inspect != null) inspect();

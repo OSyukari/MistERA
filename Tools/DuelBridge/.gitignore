@@ -2,3 +2,6 @@
 /obj/
 /MatchLogs/
 !DuelBridge.csproj
+/Calculator/bin/
+/Calculator/obj/
+!Calculator/PlayerCalculator.csproj

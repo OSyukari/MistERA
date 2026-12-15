@@ -22,6 +22,7 @@ namespace MistEra.Duels
         Stage stage;
         readonly Stage targetStage;
         readonly bool interchangeable;
+        readonly FusionPool fusionPool;
 
         public bool HasNextStage => stage == Stage.FirstTarget ||
             stage == Stage.Cost && targetStage != Stage.Combined;
@@ -75,6 +76,7 @@ namespace MistEra.Duels
         {
             this.moves = moves ?? throw new ArgumentNullException(nameof(moves));
             var action = moves[index];
+            fusionPool = action.fusionPool;
             bool pendingGroup = action.kind == Kind.Accept && action.materials?.Length > 0;
             if (action.slot < 0 && !pendingGroup || action.kind == Kind.Invalid)
                 throw new ArgumentException("Expected a card command.", nameof(index));
@@ -92,11 +94,11 @@ namespace MistEra.Duels
                 // can be paid instead of another card it must remain selectable.
                 if (move.materials != null || move.cost != move.slot) implicitSelfCost = false;
             }
-            if (staged && action.kind == Kind.Activate)
+            if (staged && (action.kind == Kind.Activate || action.kind == Kind.Attack && action.materials != null))
             {
                 if (hasTargets)
                 {
-                    targetStage = OrderedTargets(action) ? Stage.FirstTarget : Stage.Targets;
+                    targetStage = action.kind == Kind.Activate && OrderedTargets(action) ? Stage.FirstTarget : Stage.Targets;
                     // Both permutations of these pairs describe the same group.
                     // The player assigns Albion's sides separately at resolution.
                     interchangeable = action.boardCardId == 38811586 || action.boardCardId == 5800323;
@@ -154,6 +156,17 @@ namespace MistEra.Duels
             Refresh();
         }
 
+        // Commit the chosen slots, never the example pair used by automated callers.
+        public Move SelectedMove(int index)
+        {
+            if (!matches.Contains(index)) throw new InvalidOperationException("Incomplete board selection.");
+            var move = moves[index];
+            if (fusionPool != null || move.kind == Kind.Accept && move.slot < 0 &&
+                move.materials?.Length > 1 && selected.Count == move.materials.Length)
+                move.materials = selected.ToArray();
+            return move;
+        }
+
         void Add(int slot)
         {
             if (slot >= 0 && !picks.Contains(slot)) picks.Add(slot);
@@ -188,7 +201,7 @@ namespace MistEra.Duels
                     break;
                 case Kind.Attack:
                 case Kind.Protect:
-                    Add(move.target);
+                    if (stage != Stage.Cost) Add(move.target);
                     break;
             }
         }
@@ -199,6 +212,17 @@ namespace MistEra.Duels
             matches.Clear();
             eligible.Clear();
             seen.Clear();
+            if (fusionPool != null)
+            {
+                Minimum = 2;
+                Maximum = fusionPool.Maximum;
+                candidates.Add(group[0]);
+                if (fusionPool.Fits(selected)) matches.Add(group[0]);
+                foreach (int slot in fusionPool.options)
+                    if (!selected.Contains(slot) && fusionPool.Fits(selected, slot) && seen.Add(slot))
+                        eligible.Add(slot);
+                return;
+            }
             Minimum = int.MaxValue;
             Maximum = 0;
             foreach (int index in group)

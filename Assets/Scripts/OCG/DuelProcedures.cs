@@ -10,11 +10,74 @@ namespace MistEra.Duels
         public readonly int slot;
         public readonly bool normal;
         public readonly int[] materials;
-        internal SummonOffer(int slot, bool normal, int[] materials)
+        internal readonly FusionPool pool;
+        internal SummonOffer(int slot, bool normal, int[] materials, FusionPool pool = null)
         {
             this.slot = slot;
             this.normal = normal;
             this.materials = materials;
+            this.pool = pool;
+        }
+    }
+
+    // Compact representation of the legal groups for an open-ended Fusion:
+    // a legal pair plus any number of distinct, eligible additional partners.
+    // Contains only slot numbers, never the duel state or concealed identities.
+    internal sealed class FusionPool
+    {
+        readonly List<int[]> pairs = new List<int[]>();
+        readonly HashSet<int> partners = new HashSet<int>();
+        internal readonly List<int> options = new List<int>();
+        internal int Maximum { get; private set; }
+
+        internal FusionPool(DuelState state, MaterialRole partner, List<int> eligible,
+            List<SummonOffer> offers, int start, int maximum)
+        {
+            for (int i = start; i < offers.Count; i++) pairs.Add(offers[i].materials);
+            foreach (int slot in eligible)
+                if (state.RoleAllowed(partner, slot) &&
+                    partner.Matches(state.EraCard(slot), state.IsTuner(slot), state.EraGender(slot), true))
+                    partners.Add(slot);
+            foreach (var pair in pairs)
+            {
+                int count = partners.Count;
+                if (!partners.Contains(pair[0])) count++;
+                if (!partners.Contains(pair[1])) count++;
+                Maximum = Math.Max(Maximum, Math.Min(maximum, count));
+            }
+            foreach (int slot in eligible)
+                if (Fits(Array.Empty<int>(), slot)) options.Add(slot);
+        }
+
+        internal bool Fits(IReadOnlyList<int> selected, int add = -1)
+        {
+            if (selected == null) return false;
+            int count = selected.Count + (add >= 0 ? 1 : 0);
+            if (count > Maximum) return false;
+            // Only the fixed material can be outside the repeatable role.
+            int fixedSlot = -1;
+            for (int i = 0; i < count; i++)
+            {
+                int slot = i == selected.Count ? add : selected[i];
+                if (slot < 0) return false;
+                for (int j = 0; j < i; j++) if (selected[j] == slot) return false;
+                if (partners.Contains(slot)) continue;
+                if (fixedSlot >= 0) return false;
+                fixedSlot = slot;
+            }
+            foreach (var pair in pairs)
+            {
+                if (fixedSlot >= 0 && pair[0] != fixedSlot && pair[1] != fixedSlot) continue;
+                bool first = pair[0] == add, second = pair[1] == add;
+                for (int i = 0; i < selected.Count && !(first && second); i++)
+                {
+                    first |= selected[i] == pair[0];
+                    second |= selected[i] == pair[1];
+                }
+                if (first && second || add >= 0 && count + (first ? 0 : 1) + (second ? 0 : 1) <= Maximum)
+                    return true;
+            }
+            return false;
         }
     }
 
@@ -28,6 +91,7 @@ namespace MistEra.Duels
     {
         public RuleKind kind;
         public CardFilter allow;
+        public List<MaterialKind> allowKinds;
         public int amount;
         public bool extraOnly, whileSource;
         internal override void Validate(DuelAbility a, List<Card> data, Dictionary<int, Card> index)
@@ -129,7 +193,7 @@ namespace MistEra.Duels
 
         public bool TrySet(int player, int slot)
         {
-            if (!CanOpen(player, slot) || !HasBackRowSpace(player) ||
+            if (!CanOpen(player, slot) || !CanPlaceSpellTrap(player, slot) ||
                 (cards[slot].card.type != "Spell Card" && cards[slot].card.type != "Trap Card")) return false;
             events.Clear();
             return Move(slot, CardZone.BackRow, MoveReason.Set);
@@ -145,7 +209,7 @@ namespace MistEra.Duels
             if (requested < -1 || requested > 6) return -1;
             // Arrows constrain summons from the Extra Deck only. Returns and revivals use main zones.
             link &= extra;
-            int occupied = 0, pointed = 0;
+            int occupied = DisabledZones(player), pointed = 0;
             bool ownsExtra = false;
             for (int i = 0; i < Count; i++)
             {
@@ -206,6 +270,7 @@ namespace MistEra.Duels
         {
             result.Clear();
             var slots = new List<int>();
+            var eligible = new List<int>();
             var definitions = new List<Card>();
             if (hasEra) CollectGoblinProcedures(player,result);
             for (int s = 0; s < Count; s++)
@@ -229,25 +294,51 @@ namespace MistEra.Duels
                 int min = normal ? TributeCount(s) : recipe.min;
                 int max = normal ? min : recipe.max;
                 var fusion = PendingFusionAction;
+                if (fusion != null && fusion.maxMaterials > 0) max = Math.Min(max, fusion.maxMaterials);
+                if (min > max) continue;
                 bool recycle = fusion != null && fusion.recycleGrave;
                 bool banish = fusion != null && fusion.banishMaterials;
                 bool useDeck = fusion != null && fusion.useDeck;
                 bool recycleFB = fusion != null && fusion.recycleFieldBanished;
+                // Individual eligibility is independent of the partial group.
+                // Keep ascending slot order and check group constraints below.
+                eligible.Clear();
+                if (max > 0)
+                    for (int k = 0; k < Count; k++)
+                    {
+                        if (normal ? Controller(k) != player || Zone(k) != CardZone.Monster || Crowned(k) :
+                            !MaterialValid(player, s, k, recipe, recycle, banish, useDeck, recycleFB)) continue;
+                        eligible.Add(k);
+                    }
+                if (eligible.Count < min) continue;
+                // Preserve all small offers. For a large open recipe enumerate only
+                // the legal base pairs, never the power set of eligible Dragons.
+                if (!normal && recipe.repeatPartners)
+                    max = fusion != null && fusion.maxMaterials > 0 ?
+                        Math.Min(eligible.Count, fusion.maxMaterials) : eligible.Count;
+                int firstOffer = result.Count;
+                bool incremental = !normal && recipe.repeatPartners && max > 8;
                 Search(0);
+                if (incremental && result.Count > firstOffer)
+                {
+                    var pool = new FusionPool(this, recipe.roles[1], eligible, result, firstOffer, max);
+                    var representative = result[firstOffer];
+                    result.RemoveRange(firstOffer, result.Count - firstOffer);
+                    result.Add(new SummonOffer(s, false, representative.materials, pool));
+                }
                 void Search(int start)
                 {
                     if (!normal && !recipe.CheckOutsideHand(this, slots)) return;
                     if (slots.Count >= min && (normal ? Placement(player, false, false, slots) >= 0 :
                         recipe.Matches(definitions, this, slots) && Placement(player, true, recipe.kind == MaterialKind.Link, slots) >= 0))
                         result.Add(new SummonOffer(s, normal, slots.ToArray()));
-                    if (slots.Count == max) return;
-                    for (int k = start; k < Count; k++)
+                    if (slots.Count == max || incremental && slots.Count == min) return;
+                    for (int index = start; index < eligible.Count; index++)
                     {
-                        if (normal ? Controller(k) != player || Zone(k) != CardZone.Monster || Crowned(k) :
-                            !MaterialValid(player, s, k, recipe, recycle, banish, useDeck, recycleFB)) continue;
+                        int k = eligible[index];
                         slots.Add(k);
                         definitions.Add(cards[k].card);
-                        Search(k + 1);
+                        Search(index + 1);
                         slots.RemoveAt(slots.Count - 1);
                         definitions.RemoveAt(definitions.Count - 1);
                     }
@@ -257,31 +348,41 @@ namespace MistEra.Duels
 
         private bool CanSpecial(int player, Card card, CardZone from)
         {
+            if (from == CardZone.ExtraDeck && DogmaLocked(player)) return false;
+            if (!AllowsSpecialFrom(player, card, from)) return false;
             if (from == CardZone.ExtraDeck && card.attribute == CardAttribute.DARK && (forestLock & (1 << player)) != 0) return false;
             if (from != CardZone.ExtraDeck && (card.id == 75147529 || card.id == 98462037)) return false;
             if (from == CardZone.ExtraDeck && card.recipe?.kind != MaterialKind.Synchro &&
                 CenterEffect(player, ElfnotePatron, CardZone.Monster)) return false;
+            if (card.id == CrimsonLubellion && ControlsCardId(player, CrimsonLubellion)) return false;
             if (card.onceSpecial && specialUsed.Contains((player, card.id))) return false;
             foreach (var r in restrictions)
             {
                 if (r.player != player || r.rule.extraOnly && from != CardZone.ExtraDeck) continue;
                 if (r.rule.whileSource && (!StillHere(r.source, r.revision) ||
                     Zone(r.source) != CardZone.Monster || !cards[r.source].up)) continue;
-                if (!r.rule.allow.Matches(card)) return false;
+                if (!r.rule.allow.Matches(card) ||
+                    r.rule.allowKinds != null && !r.rule.allowKinds.Contains(card.recipe?.kind ?? MaterialKind.None)) return false;
             }
             return true;
         }
 
-        private bool SpecialCandidate(int player, int slot)
+        private bool SpecialCandidate(int player, int slot) => EligibleSpecialSummon(player, slot) &&
+            Placement(player, false, false) >= 0;
+
+        private bool EligibleSpecialSummon(int player, int slot)
         {
             var c = cards[slot];
-            return c.card.id != Vidolium && (c.card.recipe == null || c.proper) && CanSpecial(player, c.card, c.zone) &&
-                Placement(player, false, false) >= 0;
+            if (ToonProcedure(c.card.id) && !c.proper && c.zone is CardZone.Graveyard or CardZone.Banished)
+                return false;
+            if (c.card.ownEffectOnly || DogmaRitual(slot) && !c.proper) return false;
+            return c.card.id != Vidolium && (c.card.recipe == null || c.proper) && CanSpecial(player, c.card, c.zone);
         }
 
         private bool LinkPairValid(Link link, int summon)
         {
             if (Crowned(link.source) || Crowned(link.target)) return false;
+            if (!TriMaterialAllowed(link.player, link.source) || !TriMaterialAllowed(link.player, link.target)) return false;
             if (!StillHere(link.source, link.sourceVersion) || !StillHere(link.target, link.targetVersion) ||
                 Zone(link.source) != CardZone.Monster || Zone(link.target) != CardZone.Monster ||
                 !cards[link.target].up || Controller(link.target) == link.player) return false;
@@ -393,7 +494,10 @@ namespace MistEra.Duels
             foreach (var step in ability.steps)
             {
                 bool summon = step is ZoneAction { reason: MoveReason.Summon } ||
-                    step is BrandedAction { kind: BrandedKind.Split or BrandedKind.Tribute } ||
+                    step is DogmaAction { kind: DogmaKind.SummonAndBanishTargets or DogmaKind.Ritual or DogmaKind.ChooseRecovery } ||
+                    step is BrandedAction { kind: BrandedKind.Split or BrandedKind.Tribute or BrandedKind.SplitOrDefend or
+                        BrandedKind.SummonToBothFields or BrandedKind.TokensPerCost or BrandedKind.SummonDefenseOrAdd or
+                        BrandedKind.SummonOrAdd } ||
                     step is OverlayAction { kind: OverlayChoice.Photon } ||
                     step is StrikerAction { kind: StrikerKind.Deploy or StrikerKind.Linkage or StrikerKind.Link
                         or StrikerKind.Pair or StrikerKind.Shark or StrikerKind.Donate } ||
@@ -401,6 +505,9 @@ namespace MistEra.Duels
                     step is ElfnoteAction { kind: ElfnoteKind.Patron or ElfnoteKind.Revive or ElfnoteKind.Call };
                 if (category == ResponseKind.SpecialSummon && summon) return true;
                 if (category != ResponseKind.DeckAccess) continue;
+                if (step is BrandedAction { kind: BrandedKind.SelectFromDeck }) return true;
+                if (step is DogmaAction { kind: DogmaKind.SendForRevival or DogmaKind.SearchBySentAttack or DogmaKind.SearchFiltered } ||
+                    step is DogmaAction { kind: DogmaKind.Ritual, choice: { also: { } zones } } && zones.Contains(CardZone.Deck)) return true;
                 if (step is OverlayAction { kind: OverlayChoice.Photon }) return true;
                 if (step is StrikerAction { kind: StrikerKind.Pair }) return true;
                 if (step is TacticsAction { kind: Tactic.Thrust or Tactic.Branded or Tactic.Typhoon }) return true;
@@ -418,9 +525,16 @@ namespace MistEra.Duels
             return false;
         }
 
-        private bool Meets(int player, int source, DuelAbility a)
+        private bool Meets(int player, int source, DuelAbility a, bool capacity = false)
         {
             var c = cards[source];
+            if (a.opponentControlsMoreMonsters)
+            {
+                int difference = 0;
+                foreach (var monster in cards)
+                    if (monster.zone == CardZone.Monster) difference += monster.player == player ? -1 : 1;
+                if (difference <= 0) return false;
+            }
             if (a.steps[0] is RuleAction { kind: RuleKind.CrystalBoost } && !CrystalBattle(source) ||
                 a.steps[0] is RuleAction { kind: RuleKind.Berserker } && !BerserkerBattle(source)) return false;
             if (a.onceFaceUp && c.usedFaceUp || a.sentThisTurn && c.sentTurn != Turn ||
@@ -432,14 +546,18 @@ namespace MistEra.Duels
                 a.opponentSummons > SummonCount(1 - player) ||
                 a.requiresAlso != null && !Exists(a.requiresAlso, player, source) ||
                 a.absent != null && Exists(a.absent, player, source) || !WatchAvailable(player, a)) return false;
-            if (a.play && (c.zone == CardZone.Hand ? !HasBackRowSpace(player) :
-                c.up || c.card.type == "Trap Card" && c.setTurn == Turn && !a.allowSetTurn)) return false;
+            if (a.play && (c.zone == CardZone.Hand ? !CanPlaceSpellTrap(player, source) :
+                c.up || c.card.type == "Trap Card" && c.setTurn == Turn && !a.allowSetTurn &&
+                !(c.setTurnRequirement != null && Exists(c.setTurnRequirement, player, source)))) return false;
             if (a.selfBanish && !CanMove(source, CardZone.Banished, MoveReason.Banish)) return false;
             if (a.selfTribute && !CanMove(source, CardZone.Graveyard, MoveReason.Tribute)) return false;
-            if (a.timing == Timing.Response)
+            if (capacity && a.priorTag != null) return false;
+            if (!capacity && a.timing == Timing.Response)
             {
                 var top = chain[chain.Count - 1];
                 if (a.opponentResponse && top.player == player) return false;
+                if (c.card.id == ToonTerror && !top.ability.play && !top.wasSet &&
+                    !cards[top.source].card.type.Contains("Monster")) return false;
                 if (a.response == ResponseKind.FieldDestruction)
                 {
                     if (!WouldDestroyField(top)) return false;
@@ -464,8 +582,10 @@ namespace MistEra.Duels
                     cards[chain[chain.Count - 2].source].card.tags?.Contains(a.priorTag) != true)) return false;
             }
             foreach (var step in a.steps)
-                if (step is EquipAction && !HasBackRowSpace(player) ||
-                    step is ZoneAction { use: Use.Source, reason: MoveReason.Summon } && !SpecialCandidate(player, source))
+                if (step is EquipAction && (c.card.id == ComicHandId
+                        ? Placement(player, false, false) < 0 || c.zone != CardZone.BackRow && !HasBackRowSpace(player)
+                        : !HasBackRowSpace(player)) ||
+                    step is ZoneAction { use: Use.Source, reason: MoveReason.Summon } && a.payAs != MoveReason.Tribute && !SpecialCandidate(player, source))
                     return false;
             return true;
         }

@@ -1,0 +1,1998 @@
+{
+  "Cards": {
+    "modules": {
+      "AlbazSupport": {
+        "order": 803,
+        "data": [
+          {
+            "id": 1906812,
+            "name": "Sprind the Irondash Dragon",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 8,
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion"
+            ],
+            "abilities": [
+              {
+                "id": "shift",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Shift"
+                  },
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "ClearColumn",
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "endSearch",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "sentThisTurn": true,
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "SelectFromDeck",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "monster": true,
+                        "anyTag": [
+                          "Albaz",
+                          "Springans"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Branded",
+                    "kind": "SummonOrAdd",
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "recipe": {
+              "kind": "Fusion",
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "effectMonster": true
+                    }
+                  ],
+                  "specialThisTurn": true
+                }
+              ]
+            }
+          },
+          {
+            "id": 3410461,
+            "name": "Alba-Lenatus the Abyss Dragon",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion"
+            ],
+            "abilities": [
+              {
+                "id": "endAdd",
+                "from": "Graveyard",
+                "limit": "CopyTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "sentThisTurn": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "type": "Spell Card",
+                        "race": "Normal",
+                        "tag": "FusionSpell"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "recipe": {
+              "kind": "Fusion",
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "race": "Dragon"
+                    }
+                  ]
+                }
+              ],
+              "contact": true,
+              "repeatPartners": true,
+              "contactBothFields": true
+            },
+            "supportRules": {
+              "noFusionMaterial": true,
+              "requireProcedure": true,
+              "extraOnly": true,
+              "attacksPerMaterial": true
+            }
+          },
+          {
+            "id": 4079728,
+            "name": "Gung-Ho! Springans!",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "FIRE",
+            "atk": 2500,
+            "def": 1600,
+            "level": 4,
+            "tags": [
+              "Mentions Albaz",
+              "Springans"
+            ],
+            "abilities": [
+              {
+                "id": "captain",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "sharedLimit": "captain",
+                "requireProcedure": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "cardId": 29601381
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "captainGrave",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "sharedLimit": "captain",
+                "requireProcedure": false,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "cardId": 29601381
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "searchOrSummon",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "sharedLimit": "captain",
+                "cost": {
+                  "zone": "Attached",
+                  "attachedToSelf": true
+                },
+                "detach": 2,
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "SelectFromDeck",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "monster": true,
+                        "anyTag": [
+                          "Springans",
+                          "Therion",
+                          "Albaz",
+                          "Mentions Albaz"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Branded",
+                    "kind": "SummonOrAdd",
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459,
+                29601381
+              ]
+            },
+            "recipe": {
+              "kind": "Xyz",
+              "max": 6,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 6,
+                  "anyOf": [
+                    {
+                      "tag": "Springans",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": 10584050,
+            "name": "Springans Blast!",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Mentions Albaz",
+              "Springans"
+            ],
+            "abilities": [
+              {
+                "id": "blast1",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 1,
+                    "second": 0
+                  }
+                ]
+              },
+              {
+                "id": "blast12",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 1,
+                    "second": 2
+                  }
+                ]
+              },
+              {
+                "id": "blast13",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 1,
+                    "second": 3
+                  }
+                ]
+              },
+              {
+                "id": "blast14",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 1,
+                    "second": 4
+                  }
+                ]
+              },
+              {
+                "id": "blast15",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 1,
+                    "second": 5
+                  }
+                ]
+              },
+              {
+                "id": "blast2",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 2,
+                    "second": 0
+                  }
+                ]
+              },
+              {
+                "id": "blast23",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 2,
+                    "second": 3
+                  }
+                ]
+              },
+              {
+                "id": "blast24",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 2,
+                    "second": 4
+                  }
+                ]
+              },
+              {
+                "id": "blast25",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 2,
+                    "second": 5
+                  }
+                ]
+              },
+              {
+                "id": "blast3",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 3,
+                    "second": 0
+                  }
+                ]
+              },
+              {
+                "id": "blast34",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 3,
+                    "second": 4
+                  }
+                ]
+              },
+              {
+                "id": "blast35",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 3,
+                    "second": 5
+                  }
+                ]
+              },
+              {
+                "id": "blast4",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 4,
+                    "second": 0
+                  }
+                ]
+              },
+              {
+                "id": "blast45",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 4,
+                    "second": 5
+                  }
+                ]
+              },
+              {
+                "id": "blast5",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "activationLimit": true,
+                "sharedLimit": "blast",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Blast",
+                    "column": 5,
+                    "second": 0
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            }
+          },
+          {
+            "id": 19304410,
+            "name": "Tri-Brigade Springans Kitt",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "LIGHT",
+            "atk": 1700,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Mentions Albaz",
+              "Springans",
+              "Tri-Brigade"
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "anyTag": [
+                      "Springans",
+                      "Tri-Brigade"
+                    ],
+                    "monster": true,
+                    "exceptId": 19304410
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Defend",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "anyTag": [
+                          "Springans",
+                          "Tri-Brigade",
+                          "Albaz",
+                          "Mentions Albaz"
+                        ],
+                        "monster": true,
+                        "exceptId": 19304410
+                      },
+                      "revivable": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "eraGender": "Female"
+          },
+          {
+            "id": 29601381,
+            "name": "Springans Captain Sargas",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "FIRE",
+            "atk": 1500,
+            "def": 2800,
+            "level": 8,
+            "tags": [
+              "Springans"
+            ],
+            "abilities": [
+              {
+                "id": "attach",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "sharedLimit": "attach",
+                "alternateFrom": "Graveyard",
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "type": "XYZ Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "AttachSelf",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "attachField",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "sharedLimit": "attach",
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "type": "XYZ Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "AttachSelf",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "destroy",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "opponentTurn": true,
+                "cost": {
+                  "zone": "Attached"
+                },
+                "payTo": "Graveyard",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "use": "Target"
+                  }
+                ]
+              }
+            ],
+            "supportRules": {
+              "grantedAttack": 500,
+              "grantsTo": {
+                "type": "XYZ Monster",
+                "tag": "Springans"
+              }
+            }
+          },
+          {
+            "id": 34848821,
+            "name": "Brigrand the Glory Dragon",
+            "type": "Fusion Monster",
+            "race": "Beast",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 8,
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion"
+            ],
+            "abilities": [
+              {
+                "id": "endSearch",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "sentThisTurn": true,
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "SelectFromDeck",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "monster": true,
+                        "anyTag": [
+                          "Albaz",
+                          "Tri-Brigade"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Branded",
+                    "kind": "SummonOrAdd",
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "recipe": {
+              "kind": "Fusion",
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "minLevel": 8,
+                      "hasLevel": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "supportRules": {
+              "battleProof": true,
+              "protectOthers": true,
+              "monsterSourcesOnly": true,
+              "whileProcedure": true
+            }
+          },
+          {
+            "id": 37683547,
+            "name": "Albaz the Ashen",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Mentions Albaz",
+              "Albaz",
+              "Fallen of Albaz"
+            ],
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSelf": false,
+                "eventSide": "Mine",
+                "alreadyPresent": true,
+                "exceptDamageStep": true,
+                "requires": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "type": "Fusion Monster"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "eraGender": "Male",
+            "supportRules": {
+              "fieldGraveName": 68468459,
+              "nameTags": [
+                "Albaz",
+                "Fallen of Albaz"
+              ],
+              "eventOpponentEffect": true,
+              "attackPerGraveMonster": 200,
+              "protectOthers": true,
+              "condition": {
+                "zone": "Graveyard",
+                "filter": {
+                  "type": "Fusion Monster",
+                  "minLevel": 8,
+                  "maxLevel": 8
+                }
+              }
+            }
+          },
+          {
+            "id": 48285768,
+            "name": "Springans Merrymaker",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "FIRE",
+            "atk": 1100,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "Mentions Albaz",
+              "Springans"
+            ],
+            "abilities": [
+              {
+                "id": "send",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Springans",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "evade",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "opponentTurn": true,
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Evade",
+                    "minimumAttached": 2
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "AlbazFusion",
+                        "type": "Fusion Monster"
+                      }
+                    },
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "supportRules": {
+              "eventFromExtra": true
+            }
+          },
+          {
+            "id": 56787189,
+            "alternateArt": [
+              56787190
+            ],
+            "name": "New Frontier",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Mentions Albaz"
+            ],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Opponent",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "exceptDamageStep": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "anyTag": [
+                          "Albaz",
+                          "Mentions Albaz"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "summon",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Opponent",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "exceptDamageStep": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "anyTag": [
+                          "Albaz",
+                          "Mentions Albaz"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "supportRules": {
+              "eventAdvancedSummon": true,
+              "oneTriggerPerChain": true
+            }
+          },
+          {
+            "id": 60884672,
+            "name": "Great Sand Sea - Gold Golgonda",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "summon",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "absent": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "type": "XYZ Monster"
+                  },
+                  "faceUp": true
+                },
+                "cost": {
+                  "zone": "Hand",
+                  "filter": {
+                    "tag": "Springans"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Springans",
+                        "type": "XYZ Monster"
+                      }
+                    },
+                    "fromExtra": true
+                  }
+                ]
+              },
+              {
+                "id": "block",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Mine",
+                "eventFilter": {
+                  "type": "XYZ Monster"
+                },
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "exceptDamageStep": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Block",
+                    "use": "Target"
+                  }
+                ]
+              }
+            ],
+            "supportRules": {
+              "eventByEffect": true
+            },
+            "auras": [
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "BackRow",
+                "targetFilter": {
+                  "tag": "Springans",
+                  "type": "XYZ Monster"
+                },
+                "targetSide": "Either",
+                "amount": 1000
+              }
+            ]
+          },
+          {
+            "id": 70485614,
+            "name": "Decisive Battle of Golgonda",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Mentions Albaz"
+            ],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "endSummon",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "requireFaceUp": true,
+                "requires": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "Albaz"
+                  },
+                  "also": [
+                    "Monster",
+                    "BackRow"
+                  ],
+                  "faceUpOnField": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "tag": "Springans",
+                        "monster": true
+                      },
+                      "also": [
+                        "Deck"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459,
+                60884672
+              ]
+            },
+            "supportRules": {
+              "fieldGraveName": 60884672,
+              "replaceDestruction": {
+                "type": "Fusion Monster",
+                "tag": "AlbazFusion"
+              }
+            }
+          },
+          {
+            "id": 73819701,
+            "name": "Fallen of the White Dragon",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Albaz",
+              "Fallen of Albaz",
+              "Mentions Albaz"
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "ExtraDeck",
+                  "filter": {
+                    "tag": "Mentions Albaz",
+                    "monster": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "minLevel": 8,
+                      "maxLevel": 8
+                    },
+                    "allowKinds": [
+                      "Fusion",
+                      "Synchro"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "ecclesia",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "tag": "Ecclesia",
+                        "monster": true
+                      },
+                      "also": [
+                        "Deck",
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "alias": 68468459,
+            "eraGender": "Male",
+            "supportRules": {
+              "fixedName": 68468459
+            }
+          },
+          {
+            "id": 74405783,
+            "name": "The Three Champions of Swordsoul",
+            "type": "Synchro Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Mentions Albaz",
+              "Swordsoul"
+            ],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Search",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "equalStats": true
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    },
+                    "levels": [
+                      4,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "negate",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence",
+                    "duration": "UntilLeaves",
+                    "amount": 1
+                  },
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Destroy",
+                    "use": "Target",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "requiresField": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "anyTag": [
+                          "Ecclesia",
+                          "Albaz"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "recipe": {
+              "kind": "Synchro",
+              "max": 5,
+              "roles": [
+                {
+                  "tuner": true,
+                  "anyOf": [
+                    {
+                      "minLevel": 4,
+                      "maxLevel": 4
+                    }
+                  ]
+                },
+                {
+                  "tuner": false,
+                  "max": 4
+                }
+              ]
+            }
+          },
+          {
+            "id": 76666602,
+            "name": "The Dragon that Devours the Dogma",
+            "type": "Fusion Monster",
+            "race": "Beast",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion"
+            ],
+            "abilities": [
+              {
+                "id": "shuffle",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Shuffle",
+                    "upTo": 2,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "also": [
+                        "Banished"
+                      ],
+                      "side": "Either"
+                    },
+                    "optional": false
+                  }
+                ]
+              },
+              {
+                "id": "endAdd",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "sentThisTurn": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "anyTag": [
+                          "Dogmatika",
+                          "Tri-Brigade"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "recipe": {
+              "kind": "Fusion",
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "attribute": "LIGHT",
+                      "alternateAttribute": "DARK"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "effectMonster": true
+                    }
+                  ]
+                }
+              ],
+              "min": 3,
+              "max": 3
+            },
+            "supportRules": {
+              "condition": {
+                "zone": "Monster",
+                "also": [
+                  "Graveyard"
+                ],
+                "side": "Either",
+                "faceUpOnField": true,
+                "filter": {
+                  "tag": "Ecclesia",
+                  "monster": true
+                }
+              },
+              "immune": true,
+              "attack": 500
+            }
+          },
+          {
+            "id": 82489470,
+            "name": "The Golden Swordsoul",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Mentions Albaz",
+              "Swordsoul"
+            ],
+            "abilities": [
+              {
+                "id": "stop",
+                "from": "Hand",
+                "timing": "Trigger",
+                "on": "Attack",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "StopAttack",
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Destroy",
+                    "use": "EventCard",
+                    "ifSuccess": true,
+                    "optional": true,
+                    "requiresField": {
+                      "zone": "Monster",
+                      "faceUp": true,
+                      "filter": {
+                        "tag": "AlbazFusion",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "alternateFrom": "Monster",
+                "on": "Banished",
+                "eventFilter": {
+                  "monster": true
+                },
+                "exceptDamageStep": true,
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "attribute": "LIGHT",
+                        "race": "Spellcaster",
+                        "equalStats": true
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "tuner": true
+          },
+          {
+            "id": 83199011,
+            "name": "Springans Call!",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Mentions Albaz",
+              "Springans"
+            ],
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "anyTag": [
+                      "Springans",
+                      "Albaz"
+                    ],
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "attach",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "selfBanish": true,
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "type": "Fusion Monster"
+                  }
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Springans",
+                    "type": "XYZ Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "Attach",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "AlbazFusion",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "supportRules": {
+              "exceptTurnSent": true
+            }
+          },
+          {
+            "id": 93053159,
+            "name": "Alba System Dogmatikalamity",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 4500,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Mentions Albaz",
+              "Dogmatika",
+              "ドラグマ",
+              "AlbazFusion"
+            ],
+            "abilities": [
+              {
+                "id": "sendAll",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "requireProcedure": true,
+                "steps": [
+                  {
+                    "$type": "ZoneEffect",
+                    "kind": "SendBothExtra"
+                  }
+                ]
+              }
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "recipe": {
+              "kind": "Fusion",
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ],
+                  "min": 6,
+                  "max": 6,
+                  "distinctNames": true,
+                  "requiredZone": "Graveyard"
+                }
+              ],
+              "min": 7,
+              "max": 7
+            },
+            "supportRules": {
+              "requireProcedure": true,
+              "attackAll": true,
+              "extraAttackCost": true,
+              "distinctGrave": {
+                "tag": "AlbazFusion",
+                "type": "Fusion Monster"
+              },
+              "minimumNames": 6
+            }
+          }
+        ]
+      }
+    }
+  }
+}

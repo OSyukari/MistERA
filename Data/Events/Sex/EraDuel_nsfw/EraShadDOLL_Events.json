@@ -87,7 +87,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59530_EraShadDOLLミドラーシュ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -219,7 +220,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59532_EraShadDOLLネフィリム.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 300) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 600) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 1200) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 1500) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 3000)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -351,7 +353,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -394,7 +397,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -526,7 +530,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79530_Era影牢の呪縛.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, RESULT:1) ; CALL EROTIC_MOVE(\"亀甲縛り\", 調教対象, -1, 50) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, 500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -569,7 +574,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79530_Era影牢の呪縛.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, RESULT:1) ; CALL EROTIC_MOVE(\"亀甲縛り\", 調教対象, -1, 50) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, 500)"
                   },
                   {
                     "Type": "JumpToLabel",

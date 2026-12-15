@@ -60,6 +60,7 @@ namespace MistEra.Duels
 
         private readonly string definitions;
         private readonly Dictionary<int, string> modules;
+        private readonly CardsDB catalog;
 
         public IReadOnlyList<CardsDB.CardInfo> AllCards { get; }
         public FieldRegistry Fields { get; }
@@ -68,7 +69,7 @@ namespace MistEra.Duels
         {
             this.definitions = definitions;
             this.modules = modules;
-            var catalog = CardsDB.LoadJson(definitions);
+            catalog = CardsDB.LoadJson(definitions);
             AllCards = catalog.data.AsReadOnly();
             Fields = catalog.Fields;
         }
@@ -144,23 +145,49 @@ namespace MistEra.Duels
 
         private static readonly HashSet<string> DeckKeys = new HashSet<string>(StringComparer.Ordinal)
         {
-            "main", "extra", "name", "description", "ruleset", "banlist", "signatures"
+            "main", "extra", "side", "name", "description", "ruleset", "banlist", "signatures", "probability", "goals"
         };
 
         public CardsDB FromJson(string deckJson)
         {
             var root = Parse(deckJson);
+            return BuildPlayable(ReadJsonCounts(root, false), root);
+        }
+
+        private CardsDB BuildPlayable(Dictionary<int, (bool extra, int copies)> counts, JObject metadata)
+        {
+            // Side cards count towards the limit but stay out of the playable CardsDB.
+            if (new DuelDecks.Draft(this, counts, metadata).ExceedsCopyLimit())
+                throw new JsonSerializationException("Card copy limit exceeded across deck sections.");
+            return Build(counts);
+        }
+
+        // A duel started under the old ERAOCG rules must replay with its original card counts.
+        internal CardsDB FromMatchSnapshot(string deckJson)
+        {
+            var root = Parse(deckJson);
+            bool legacyEra = string.Equals((string)root["ruleset"], "NoRules", StringComparison.OrdinalIgnoreCase);
+            var counts = ReadJsonCounts(root, legacyEra);
+            if (root["side"] != null) ReadSide(root["side"], Definition);
+            return Build(counts);
+        }
+
+        // Opening analysis receives a snapshot of an editable draft, including over-limit decks.
+        internal CardsDB FromDraftJson(string json) => Build(ReadJsonCounts(Parse(json), true));
+
+        internal Dictionary<int, (bool extra, int copies)> ReadJsonCounts(JObject root, bool editing)
+        {
             if (!(root["main"] is JArray main) || !(root["extra"] is JArray extra) ||
                 root.Properties().Any(p => !DeckKeys.Contains(p.Name)))
                 throw new JsonSerializationException("Expected main and extra arrays.");
             var rulesetToken = root["ruleset"];
             if (rulesetToken != null && rulesetToken.Type != JTokenType.Null && rulesetToken.Type != JTokenType.String)
                 throw new JsonSerializationException("Expected string ruleset");
-            bool unlimitedCopies = string.Equals((string)rulesetToken, "NoRules", StringComparison.OrdinalIgnoreCase);
             var counts = new Dictionary<int, (bool extra, int copies)>();
             Read(main, false);
             Read(extra, true);
-            return Build(counts, unlimitedCopies);
+            Validate(counts, editing);
+            return counts;
 
             void Read(JArray entries, bool isExtra)
             {
@@ -175,7 +202,30 @@ namespace MistEra.Duels
             }
         }
 
-        public CardsDB FromYdk(string ydkText)
+        internal static Dictionary<int, (CardsDB.CardInfo card, int count)> ReadSide(JToken token,
+            Func<int, CardsDB.CardInfo> definition)
+        {
+            if (!(token is JArray entries)) throw new JsonSerializationException("Expected side array.");
+            var result = new Dictionary<int, (CardsDB.CardInfo, int)>();
+            foreach (var item in entries)
+            {
+                if (!(item is JObject entry) || entry.Count != 2)
+                    throw new JsonSerializationException("Expected id and copies at " + item.Path);
+                int id = Number(entry["id"], "id");
+                int copies = Number(entry["copies"], "copies");
+                CardsDB.CardInfo card;
+                try { card = definition(id); }
+                catch (KeyNotFoundException ex) { throw new JsonSerializationException("Unknown side card " + id, ex); }
+                if (copies < 1 || card.type == "Token" || result.ContainsKey(id))
+                    throw new JsonSerializationException("Invalid side deck entry " + id);
+                result.Add(id, (card, copies));
+            }
+            return result;
+        }
+
+        public CardsDB FromYdk(string ydkText) => BuildPlayable(ReadYdkCounts(ydkText), null);
+
+        internal Dictionary<int, (bool extra, int copies)> ReadYdkCounts(string ydkText)
         {
             var counts = new Dictionary<int, (bool extra, int copies)>();
             bool main = false, extra = false;
@@ -205,28 +255,35 @@ namespace MistEra.Duels
                 counts[id] = (extra, prior.copies + 1);
             }
             if (!main) throw new JsonSerializationException("Missing #main section.");
-            return Build(counts);
+            Validate(counts, false);
+            return counts;
         }
 
-        private CardsDB Build(Dictionary<int, (bool extra, int copies)> counts, bool unlimitedCopies = false)
+        private void Validate(Dictionary<int, (bool extra, int copies)> counts, bool unlimitedCopies)
         {
             var unknown = counts.Keys.Where(id => !modules.ContainsKey(id)).OrderBy(id => id).ToArray();
             if (unknown.Length != 0)
                 throw new JsonSerializationException("Unknown card IDs " + string.Join(", ", unknown));
 
-            // Each deck owns its prepared definitions. No mutable counts or cached
-            // target references are shared with other decks loaded from this catalog.
-            var db = CardsDB.LoadJson(definitions);
             foreach (var pair in counts)
             {
-                var card = db.GetDefinition(pair.Key);
+                var card = catalog.GetDefinition(pair.Key);
                 var entry = pair.Value;
                 if (entry.copies < 1 || (!unlimitedCopies && entry.copies > 3))
                     throw new JsonSerializationException("Expected 1 to 3 copies of " + pair.Key);
                 if (card.type == "Token" || entry.extra != (card.recipe != null))
                     throw new JsonSerializationException("Invalid deck zone for " + pair.Key);
-                card.copies = entry.copies;
             }
+        }
+
+        internal CardsDB.CardInfo Definition(int id) => catalog.GetDefinition(id);
+
+        private CardsDB Build(Dictionary<int, (bool extra, int copies)> counts)
+        {
+            // Each playable deck owns its prepared definitions and mutable state.
+            var db = CardsDB.LoadJson(definitions);
+            foreach (var pair in counts)
+                db.GetDefinition(pair.Key).copies = pair.Value.copies;
             return db;
         }
 
@@ -238,7 +295,7 @@ namespace MistEra.Duels
             return value;
         }
 
-        private static JObject Parse(string json)
+        internal static JObject Parse(string json)
         {
             using var input = new StringReader(json);
             using var reader = new JsonTextReader(input) { DateParseHandling = DateParseHandling.None, MaxDepth = 48 };

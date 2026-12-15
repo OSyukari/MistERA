@@ -31,6 +31,7 @@ namespace MistEra.Duels
                     (CurrentDamageStep <= DamageStep.Start || cards[defending].up);
             if (!CanAttackDirectly(ActivePlayer)) return false;
             if (cards[attacking].card.id == 8491308 && !HasChange(attacking, Change.Silence)) return true;
+            if (ToonAttackAllowed(attacking, -1, out bool toonDirect, out _) && toonDirect) return true;
             foreach (var c in cards)
                 if (c.player != ActivePlayer && c.zone == CardZone.Monster) return false;
             return true;
@@ -90,12 +91,13 @@ namespace MistEra.Duels
                     CurrentDamageStep = DamageStep.End;
                     moveBatch++;
                     if (battleResult.loseDefender && BattleParticipant(defending) &&
-                        (castleProtected & 1 << Controller(defending)) == 0)
+                        ((castleProtected | substituteProtected | kingdomProtected) & 1 << Controller(defending)) == 0)
                         battleResult.destroyedDefender = Move(defending, CardZone.Graveyard, MoveReason.Destroy, battle: true);
                     if (battleResult.loseAttacker && BattleParticipant(attacking) &&
-                        (castleProtected & 1 << Controller(attacking)) == 0)
+                        ((castleProtected | substituteProtected | kingdomProtected) & 1 << Controller(attacking)) == 0)
                         battleResult.destroyedAttacker = Move(attacking, CardZone.Graveyard, MoveReason.Destroy, battle: true);
-                    castleProtected = openingDecided = 0;
+                    substituteProtected = castleProtected = openingDecided = 0;
+                    ClearToonProtection();
                     BattleEvent(DuelEvent.DamageStepEnd, attacking);
                     break;
                 case DamageStep.End:
@@ -107,7 +109,8 @@ namespace MistEra.Duels
 
         private int MandatoryBattleEffect(int slot)
         {
-            if (CurrentDamageStep != DamageStep.Calculation && CurrentDamageStep != DamageStep.End ||
+            if (CurrentDamageStep != DamageStep.Calculation && CurrentDamageStep != DamageStep.End &&
+                CurrentDamageStep != DamageStep.Start ||
                 !BattleParticipant(slot)) return -1;
             var abilities = cards[slot].card.abilities;
             for (int i = 0; i < abilities.Count; i++)
@@ -128,7 +131,8 @@ namespace MistEra.Duels
             triggerWindow.Clear();
         }
 
-        private bool BattleLoss(int slot) => !cards[slot].battleProof &&
+        private bool BattleLoss(int slot) => !cards[slot].battleProof && !BattleIndestructible(slot) &&
+            !DogmaBattleProof(slot) &&
             CanMove(slot, CardZone.Graveyard, MoveReason.Destroy, battle: true);
 
         private void CalculateBattle()

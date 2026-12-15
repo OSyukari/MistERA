@@ -87,7 +87,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59781_カタルシスター・エリステラ.ERB | CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2100),-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2101),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2100),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2101),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",RESULT,-1,500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -210,7 +211,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59781_カタルシスター・エリステラ.ERB | CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2100),-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2101),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2100),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2101),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",RESULT,-1,500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -333,7 +335,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59782_カタルシスター・ソフィルーン.ERB | CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",RESULT,-1,500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -456,7 +459,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59782_カタルシスター・ソフィルーン.ERB | CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",RESULT,-1,500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -588,7 +592,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79780_悪霊アスモデウス.ERB | (narration / card effect only, no EROTIC_MOVE)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -711,7 +716,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79781_エクソシスター・クライム.ERB | (narration / card effect only, no EROTIC_MOVE)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -834,7 +840,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79782_エクソシスター・ポリューション.ERB | (narration / card effect only, no EROTIC_MOVE)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -957,7 +964,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "99780_悪霊マルコシア.ERB | (narration / card effect only, no EROTIC_MOVE)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1060,6 +1068,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_corrupt_mind",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_corrupt_mind",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "99781_悪霊リターン.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]

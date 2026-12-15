@@ -11,6 +11,14 @@ param(
     [switch]$SleepSpot,
     [switch]$SleepVisitors,
     [switch]$CardDefinitions,
+    [switch]$DuelDiagnostics,
+    [switch]$OcgTextAndEffects,
+    [switch]$DeckEditor,
+    [switch]$DeckCopyName,
+    [switch]$DeckCopyIme,
+    [switch]$DeckCopyOverlay,
+    [switch]$ComboParity,
+    [switch]$ComboGpu,
     [switch]$DebugRoomPhone
 )
 $ErrorActionPreference = 'Stop'
@@ -26,7 +34,15 @@ if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedAct
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
 if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
+if ($DuelDiagnostics) { $testName = 'EraPracticeChecks.DuelDiagnostics' }
+if ($OcgTextAndEffects) { $testName = 'CardDefinitionTests.OcgTextAndEffects' }
+if ($DeckEditor) { $testName = 'CardDefinitionTests.DeckEditorCopyLimitsAndControls' }
+if ($DeckCopyName) { $testName = 'CardDefinitionTests.DeckCopyNameBackspace' }
+if ($DeckCopyIme) { $testName = 'CardDefinitionTests.DeckCopyNameComposition' }
+if ($DeckCopyOverlay) { $testName = 'CardDefinitionTests.DeckCopyOverlay' }
+if ($ComboParity) { $testName = 'CardDefinitionTests.DuelLabOpeningParity' }
 if ($DebugRoomPhone) { $testName = 'RemoteCommunicationTests.DebugRoomStart_GrantsOneCellphoneOnlyInDebugRoom' }
+if ($ComboGpu) { $testName = 'CardDefinitionTests.ComboGpuParity' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
 
 function Assert-PlainPath([string]$Path) {
@@ -137,6 +153,7 @@ function Invoke-EditorStep([string]$Step) {
         $arguments = @($arguments | Where-Object { $_ -ne '-nographics' })
         $arguments += @('-executeMethod','MistEraAutomation.PlaySession.Start')
     } elseif ($Step -eq 'Test') {
+        if ($ComboGpu) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
         $exact = '^'+[regex]::Escape($testName)+'$'
         $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
     } else {

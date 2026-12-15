@@ -1,12 +1,52 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading;
 
 namespace MistEra.Duels
 {
+#if UNITY_EDITOR
+    // Inclusive worker times overlap. Sample only in the isolated calculator benchmark.
+    internal static class ComboProfile
+    {
+        internal enum Stage { Search, Fork, Expand, Summons, Measure, Extensions, Probe, Defense, Branch }
+        static readonly long[] ticks = new long[9], calls = new long[9];
+        static bool enabled;
+        internal readonly struct Sample : IDisposable
+        {
+            readonly int index;
+            readonly long start;
+            internal Sample(Stage stage)
+            {
+                index = (int)stage;
+                start = System.Diagnostics.Stopwatch.GetTimestamp();
+            }
+            public void Dispose()
+            {
+                if (start == 0) return;
+                Interlocked.Add(ref ticks[index], System.Diagnostics.Stopwatch.GetTimestamp() - start);
+                Interlocked.Increment(ref calls[index]);
+            }
+        }
+        internal static Sample Track(Stage stage) => enabled ? new Sample(stage) : default;
+        internal static void Reset(bool active)
+        {
+            enabled = active;
+            for (int i = 0; i < calls.Length; i++) calls[i] = ticks[i] = 0;
+        }
+        internal static string Summary()
+        {
+            var result = new StringBuilder("Combo profile (inclusive worker ms / calls)");
+            for (int i = 0; i < calls.Length; i++)
+                result.Append($" {(Stage)i}={ticks[i] * 1000.0 / System.Diagnostics.Stopwatch.Frequency:F0}/{calls[i]}");
+            return result.ToString();
+        }
+    }
+#endif
+
     public sealed partial class DeckAnalysis
     {
-        public enum PlayKind { Normal, Summon, Activate, Set }
+        public enum PlayKind { Normal, Summon, Activate, Set, Position }
 
         public readonly struct Decision
         {
@@ -42,6 +82,10 @@ namespace MistEra.Duels
                 {
                     case PlayKind.Normal: return s.TryNormalSummon(p, source, materials);
                     case PlayKind.Summon: return s.TrySummon(p, source, materials);
+                    case PlayKind.Position:
+                        if (!s.EraCanChangePosition(source)) return false;
+                        s.EraChangePosition(source);
+                        return true;
                     case PlayKind.Set: return s.TrySet(p, source);
                     default: return source == activation.source && s.TryActivate(p, activation);
                 }
@@ -62,7 +106,84 @@ namespace MistEra.Duels
             }
         }
 
-        public sealed class ComboLine
+        // Share only the action history. Retaining the parent ComboLine would
+        // also keep a complete duel snapshot alive for each earlier decision.
+        private sealed class History : IReadOnlyList<ComboPlay>
+        {
+            readonly History previous;
+            readonly ComboPlay last;
+            public int Count { get; }
+            internal History(IReadOnlyList<ComboPlay> parent, ComboPlay move)
+            {
+                previous = parent.Count == 0 ? null : (History)parent;
+                last = move;
+                Count = parent.Count + 1;
+            }
+            public ComboPlay this[int index]
+            {
+                get
+                {
+                    if ((uint)index >= Count) throw new ArgumentOutOfRangeException(nameof(index));
+                    var node = this;
+                    while (node.Count > index + 1) node = node.previous;
+                    return node.last;
+                }
+            }
+            public IEnumerator<ComboPlay> GetEnumerator()
+            {
+                for (int i = 0; i < Count; i++) yield return this[i];
+            }
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+
+            // Hash only to find candidates. Exact physical choices decide equality,
+            // including alternative costs, targets and the order of resolutions.
+            public override int GetHashCode()
+            {
+                int hash = Count;
+                for (var node = this; node != null; node = node.previous)
+                {
+                    var m = node.last;
+                    hash = unchecked(hash * 397 ^ m.source * 31 ^ (int)m.kind ^ m.activation.abilityIndex);
+                    foreach (var choice in m.choices) hash = unchecked(hash * 397 ^ choice.slot);
+                }
+                return hash;
+            }
+
+            public override bool Equals(object obj)
+            {
+                if (!(obj is History other) || other.Count != Count) return false;
+                for (var node = this; node != other; node = node.previous, other = other.previous)
+                {
+                    var x = node.last;
+                    var y = other.last;
+                    var a = x.activation;
+                    var b = y.activation;
+                    if (x.kind != y.kind || x.source != y.source || x.cardId != y.cardId ||
+                        a.source != b.source || a.abilityIndex != b.abilityIndex || a.cost != b.cost ||
+                        a.costId != b.costId || a.target != b.target || a.secondTarget != b.secondTarget ||
+                        !Same(x.materials, y.materials) || !Same(a.costs, b.costs) || !Same(a.targets, b.targets) ||
+                        x.choices.Length != y.choices.Length) return false;
+                    for (int i = 0; i < x.choices.Length; i++)
+                    {
+                        var p = x.choices[i];
+                        var q = y.choices[i];
+                        if (p.slot != q.slot || p.accept != q.accept || p.selectedId != q.selectedId ||
+                            !Same(p.group, q.group)) return false;
+                    }
+                }
+                return true;
+            }
+
+            static bool Same(int[] a, int[] b)
+            {
+                if (a == b) return true;
+                if (a == null || b == null || a.Length != b.Length) return false;
+                for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
+                return true;
+            }
+        }
+
+        public sealed partial class ComboLine
         {
             public IReadOnlyList<ComboPlay> plays { get; internal set; }
             public DuelState position { get; internal set; }
@@ -72,10 +193,8 @@ namespace MistEra.Duels
             public int draws => unknown.Count;
             internal readonly List<int> unknown = new List<int>();
             internal int priority, order, readiness;
-#if DUEL_DIAGNOSTICS
             internal int firstGain, firstDraw, attackPotential;
-            internal Program.Outlook outlook;
-#endif
+            internal Outlook outlook;
             internal List<ComponentMatch> progress;
             internal string key, shape;
             public bool IsUnseenDraw(int slot) => unknown.Contains(slot);
@@ -131,6 +250,7 @@ namespace MistEra.Duels
             private readonly Action<DuelState> setup;
             private readonly Func<DuelState, bool> opponent;
             private readonly int budget, defenseBudget, retain;
+            private readonly CancellationToken cancellation;
             private readonly ComboReport report = new ComboReport();
             private readonly List<ComboLine> next = new List<ComboLine>();
             private readonly List<SummonOffer> summons = new List<SummonOffer>();
@@ -140,13 +260,13 @@ namespace MistEra.Duels
             private readonly StringBuilder key = new StringBuilder();
             private readonly HashSet<int> namedMaterials = new HashSet<int>();
             private int sequence;
-#if !DUEL_DIAGNOSTICS
-            private const bool liveRoutes = false;
-#endif
+            internal bool liveRoutes, early;
+            private int player;
 
             internal ComboSearch(DeckAnalysis graph, Action<DuelState> setup, Func<DuelState, bool> opponent,
-                int budget, int defenseBudget, int retain)
+                int budget, int defenseBudget, int retain, CancellationToken cancellation = default)
             {
+                this.cancellation = cancellation;
                 this.graph = graph;
                 this.setup = setup;
                 this.opponent = opponent;
@@ -166,19 +286,29 @@ namespace MistEra.Duels
             internal ComboReport Run(DuelState opening, int depth, int width, ComponentLibrary library = null,
                 IReadOnlyList<int> unseen = null)
             {
+                player = opening.ActivePlayer;
+#if UNITY_EDITOR
+                using var searchTime = ComboProfile.Track(ComboProfile.Stage.Search);
+#endif
                 components = library;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                var acceleration = ComboAcceleration.Current;
+                deferWeights = acceleration?.GpuEnabled == true;
+                if (planning == null) acceleration?.Begin(width == 144 ? 1 : 45, width == 144 ? 45 : 55);
+#endif
                 report.owner = graph;
                 report.origin = opening.Fork();
                 var root = new ComboLine { position = opening, plays = Array.Empty<ComboPlay>() };
                 if (unseen != null)
                     foreach (int slot in unseen)
                     {
-                        if ((uint)slot >= (uint)opening.Count || opening.Controller(slot) != 0 ||
+                        if ((uint)slot >= (uint)opening.Count || opening.Controller(slot) != player ||
                             root.IsUnseenDraw(slot))
-                            throw new ArgumentException("Expected distinct player-zero draw slots.", nameof(unseen));
+                            throw new ArgumentException("Expected distinct active player draw slots.", nameof(unseen));
                         root.unknown.Add(slot);
                     }
                 Measure(root);
+                planning?.initialize?.Invoke(root);
                 Evaluate(root);
                 var frontier = new List<ComboLine> { root };
                 List<ComboLine> checkpoint = null;
@@ -199,6 +329,11 @@ namespace MistEra.Duels
                     for (int d = from; d < depth && frontier.Count != 0 && !report.budgetReached; d++)
                     {
                         next.Clear();
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                        if (acceleration != null && planning?.project == null && !liveRoutes && frontier.Count >= 4)
+                            ExpandParallel(frontier);
+                        else
+#endif
                         foreach (var parent in frontier)
                         {
                             Expand(parent);
@@ -206,50 +341,23 @@ namespace MistEra.Duels
                         }
                         // A visible board is a diversity key, never a proof that two positions are equivalent.
                         // Keep the strongest examples first and fill spare seats with alternative histories.
-                        next.Sort((a, b) => a.priority != b.priority ? b.priority.CompareTo(a.priority) : a.order.CompareTo(b.order));
                         if (hasPaymentAlternative && checkpoint == null)
                         {
                             checkpoint = new List<ComboLine>(frontier);
                             restart = d;
                         }
                         frontier.Clear();
-                        representatives.Clear();
-                        // Reserve part of the frontier for developed interaction pieces. They often
-                        // have fewer immediately available extensions than a board full of starters.
-                        var developed = new List<ComboLine>();
-                        foreach (var line in next) if (line.readiness > 0) developed.Add(line);
-                        developed.Sort((a,b) =>
-                        {
-                            int gap = (b.readiness + b.priority).CompareTo(a.readiness + a.priority);
-                            return gap == 0 ? a.order.CompareTo(b.order) : gap;
-                        });
-                        foreach (var line in developed)
-                        {
-                            if (frontier.Count >= width / 3) break;
-                            if (representatives.ContainsKey(line.shape)) continue;
-                            representatives.Add(line.shape, line);
-                            frontier.Add(line);
-                        }
-                        foreach (var line in next)
-                        {
-                            if (frontier.Count >= width) break;
-                            if (representatives.ContainsKey(line.shape)) continue;
-                            representatives.Add(line.shape, line);
-                            frontier.Add(line);
-                        }
-                        if (frontier.Count < width)
-                        {
-                            representatives.Clear();
-                            foreach (var line in frontier) representatives[line.key] = line;
-                            foreach (var line in next)
-                            {
-                                if (frontier.Count >= width) break;
-                                if (representatives.ContainsKey(line.key)) continue;
-                                representatives.Add(line.key, line);
-                                frontier.Add(line);
-                            }
-                        }
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                        acceleration?.Report(Math.Max((d + 1) * budget / depth, report.branches), budget);
+                        if (acceleration == null || !SelectAccelerated(acceleration, width, frontier))
+#endif
+                            SelectCpu(frontier, width);
                         report.pruned += next.Count - frontier.Count;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                        if (acceleration != null && frontier.Count >= 4)
+                            EvaluateParallel(frontier);
+                        else
+#endif
                         foreach (var line in frontier)
                             if (line.board == null) Evaluate(line);
                         ComboLine leader = null;
@@ -268,26 +376,78 @@ namespace MistEra.Duels
                 }
             }
 
+            private void SelectCpu(List<ComboLine> frontier, int width)
+            {
+                next.Sort((a, b) => a.priority != b.priority ? b.priority.CompareTo(a.priority) : a.order.CompareTo(b.order));
+                representatives.Clear();
+                // Reserve part of the frontier for developed interaction pieces. They often
+                // have fewer immediately available extensions than a board full of starters.
+                var developed = new List<ComboLine>();
+                foreach (var line in next) if (line.readiness > 0) developed.Add(line);
+                developed.Sort((a,b) =>
+                {
+                    int gap = (b.readiness + b.priority).CompareTo(a.readiness + a.priority);
+                    return gap == 0 ? a.order.CompareTo(b.order) : gap;
+                });
+                foreach (var line in developed)
+                {
+                    if (frontier.Count >= width / 3) break;
+                    if (representatives.ContainsKey(line.shape)) continue;
+                    representatives.Add(line.shape, line);
+                    frontier.Add(line);
+                }
+                foreach (var line in next)
+                {
+                    if (frontier.Count >= width) break;
+                    if (representatives.ContainsKey(line.shape)) continue;
+                    representatives.Add(line.shape, line);
+                    frontier.Add(line);
+                }
+                if (frontier.Count < width)
+                {
+                    representatives.Clear();
+                    foreach (var line in frontier) representatives[line.key] = line;
+                    foreach (var line in next)
+                    {
+                        if (frontier.Count >= width) break;
+                        if (representatives.ContainsKey(line.key)) continue;
+                        representatives.Add(line.key, line);
+                        frontier.Add(line);
+                    }
+                }
+            }
+
             private bool Spend()
             {
+                cancellation.ThrowIfCancellationRequested();
                 if (report.branches >= budget) { report.budgetReached = true; return false; }
                 report.branches++;
+#if UNITY_EDITOR
+                using var branch = ComboProfile.Track(ComboProfile.Stage.Branch);
+#endif
                 return true;
             }
 
             private void Expand(ComboLine parent)
             {
+#if UNITY_EDITOR
+                using var expand = ComboProfile.Track(ComboProfile.Stage.Expand);
+#endif
                 var s = parent.position.AnonymousFork(parent.unknown);
                 if (s.Finished) return;
-                s.CollectActivations(0, activations);
+                s.CollectActivations(player, activations);
                 bool mandatory = HasMandatory(parent, activations);
                 foreach (var offer in activations)
                 {
                     if (report.budgetReached) return;
-                    if (parent.IsUnseenDraw(offer.source) ||
-                        parent.IsUnseenDraw(offer.target) || parent.IsUnseenDraw(offer.secondTarget)) continue;
-                    int id = s.VisibleId(0, offer.source);
-                    var a = graph[id].abilities[offer.abilityIndex].definition;
+                    if (parent.IsUnseenDraw(offer.source)) continue;
+                    int id = s.VisibleId(player, offer.source);
+                    // Generated cards can offer actions without a printed copy in
+                    // this deck. They cannot become learned deck components.
+                    if (!graph.pieces.TryGetValue(id, out var piece)) { report.unsupportedPrompt = true; continue; }
+                    var a = piece.abilities[offer.abilityIndex].definition;
+                    if (parent.IsUnseenDraw(offer.target) && !s.AnyHandTarget(player, offer.target, a.target) ||
+                        parent.IsUnseenDraw(offer.secondTarget) && !s.AnyHandTarget(player, offer.secondTarget, a.secondTarget)) continue;
                     if (parent.IsUnseenDraw(offer.cost) &&
                         (s.Zone(offer.cost) != CardZone.Hand || a.cost.filter != null ||
                          a.cost.zone != CardZone.Hand || a.payAs != MoveReason.Discard)) continue;
@@ -296,26 +456,33 @@ namespace MistEra.Duels
                         cardId = id, activation = offer });
                 }
                 if (mandatory || report.budgetReached) return;
-                s.CollectSummons(0, summons);
+#if UNITY_EDITOR
+                using (ComboProfile.Track(ComboProfile.Stage.Summons))
+#endif
+                    s.CollectSummons(player, summons);
                 foreach (var offer in summons)
                 {
                     if (report.budgetReached) return;
                     if (parent.IsUnseenDraw(offer.slot)) continue;
+                    if (!graph.pieces.ContainsKey(s.VisibleId(player, offer.slot))) continue;
                     Explore(parent, s, new ComboPlay { kind = offer.normal ? PlayKind.Normal : PlayKind.Summon,
-                        cardId = s.VisibleId(0, offer.slot), source = offer.slot, materials = offer.materials });
+                        cardId = s.VisibleId(player, offer.slot), source = offer.slot, materials = offer.materials });
                 }
                 for (int i = 0; i < s.Count && !report.budgetReached; i++)
                 {
-                    if (s.Controller(i) != 0 || s.Zone(i) != CardZone.Hand || parent.IsUnseenDraw(i)) continue;
-                    int id = s.VisibleId(0, i);
-                    if (graph[id].card.type == "Trap Card")
+                    if (planning != null && s.EraCanChangePosition(i) && s.VisibleId(player, i) != 0)
+                        Explore(parent, s, new ComboPlay { kind = PlayKind.Position, cardId = s.VisibleId(player, i), source = i });
+                    if (s.Controller(i) != player || s.Zone(i) != CardZone.Hand || parent.IsUnseenDraw(i)) continue;
+                    int id = s.VisibleId(player, i);
+                    if (graph.pieces.TryGetValue(id, out var piece) && (piece.card.type == "Trap Card" || planning?.setSpells == true && piece.card.type == "Spell Card"))
                         Explore(parent, s, new ComboPlay { kind = PlayKind.Set, cardId = id, source = i });
                 }
             }
 
             private void Explore(ComboLine parent, DuelState masked, ComboPlay move)
             {
-                if (components != null && !components.Allows(move)
+                if (components != null && move.kind != PlayKind.Position && !components.Allows(move) &&
+                    planning?.requested?.Invoke(masked, move) != true && !(early && planning != null && graph.EarlyTrigger(masked, move))
 #if DUEL_DIAGNOSTICS
                     && observer?.IncludeTrigger(masked, move) != true
 #endif
@@ -324,9 +491,15 @@ namespace MistEra.Duels
 #if DUEL_DIAGNOSTICS
                     observer?.Filtered(move);
 #endif
+                    if (planning != null) planning.filtered++;
                     return;
                 }
                 if (!Spend()) return;
+                if (planning?.project != null)
+                {
+                    planning.project(parent, move, Spend, Complete);
+                    return;
+                }
                 var s = masked.Fork();
                 if (!move.Start(s) || (s.ChainCount != 0 && !s.ResolveTop() && !s.PendingChoice))
                 {
@@ -343,19 +516,21 @@ namespace MistEra.Duels
                 if (!s.PendingChoice)
                 {
                     if (s.ChainCount == 0 && !s.Finished) Complete(parent, move, s, decisions);
-#if DUEL_DIAGNOSTICS
-                    else if (liveRoutes && s.ChainCount == 0 && s.Life(1) == 0 && s.Life(0) > 0)
-                        Complete(parent, move, s, decisions);
+                    else if ((liveRoutes
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                        || planning?.objective != null
 #endif
+                        ) && s.ChainCount == 0 && s.Life(1-player) == 0 && s.Life(player) > 0)
+                        Complete(parent, move, s, decisions);
                     return;
                 }
                 if (s.PendingHallowed)
                 {
                     var picks = new List<int>();
-                    s.CollectChoices(0, picks);
+                    s.CollectChoices(player, picks);
                     foreach (int summon in picks)
                         foreach (var group in s.HallowedGroups(summon))
-                            Choose(new Decision(summon, group: group, selectedId: s.ChoiceId(0, summon)));
+                            Choose(new Decision(summon, group: group, selectedId: s.ChoiceId(player, summon)));
                     return;
                 }
                 if (s.PendingAction is SilenceGroupAction)
@@ -367,7 +542,7 @@ namespace MistEra.Duels
                 if (s.PendingDropletCount > 1)
                 {
                     var choices = new List<int>();
-                    s.CollectChoices(0, choices);
+                    s.CollectChoices(player, choices);
                     var group = new int[s.PendingDropletCount];
                     Select(0, 0);
                     void Select(int start, int count)
@@ -384,29 +559,29 @@ namespace MistEra.Duels
                 else if (s.PendingAction is FusionAction or StrikerAction { kind: StrikerKind.Link })
                 {
                     var offers = new List<SummonOffer>();
-                    s.CollectSummons(0, offers);
+                    s.CollectSummons(player, offers);
                     foreach (var offer in offers)
                     {
                         if (report.budgetReached) return;
                         bool hidden = false;
                         foreach (int slot in offer.materials) hidden |= Hidden(slot);
-                        if (!hidden) Choose(new Decision(offer.slot, true, offer.materials, s.VisibleId(0, offer.slot)));
+                        if (!hidden) Choose(new Decision(offer.slot, true, offer.materials, s.VisibleId(player, offer.slot)));
                     }
                 }
                 else
                 {
                     var slots = new List<int>();
-                    s.CollectChoices(0, slots);
+                    s.CollectChoices(player, slots);
                     var seen = new HashSet<(int, CardZone)>();
                     foreach (int slot in slots)
                     {
                         if (report.budgetReached) return;
-                        if (Hidden(slot)) continue;
+                        if (Hidden(slot) && !s.AnyHandChoice(slot)) continue;
                         // Identical private search copies are interchangeable until one leaves the deck.
                         var zone = s.Zone(slot);
-                        if ((zone == CardZone.Deck || zone == CardZone.ExtraDeck) && !seen.Add((s.ChoiceId(0, slot), zone))) continue;
-                        Choose(new Decision(slot, selectedId: s.ChoiceId(0, slot)));
-                        if (s.PendingSearchChoice) Choose(new Decision(slot, false, selectedId: s.ChoiceId(0, slot)));
+                        if ((zone == CardZone.Deck || zone == CardZone.ExtraDeck) && !seen.Add((s.ChoiceId(player, slot), zone))) continue;
+                        Choose(new Decision(slot, selectedId: s.ChoiceId(player, slot)));
+                        if (s.PendingSearchChoice) Choose(new Decision(slot, false, selectedId: s.ChoiceId(player, slot)));
                     }
                     if (slots.Count == 0 && s.MaySkip) Choose(new Decision(-1));
                 }
@@ -440,34 +615,49 @@ namespace MistEra.Duels
                 }
             }
 
-            private void Complete(ComboLine parent, ComboPlay move, DuelState s, List<Decision> decisions)
+            private ComboLine Child(ComboLine parent, ComboPlay move, DuelState s, Decision[] choices)
             {
                 s.RestoreDrawDefinitions(parent.position, parent.unknown);
-                var moves = new List<ComboPlay>(parent.plays);
-                moves.Add(new ComboPlay { kind = move.kind, source = move.source, cardId = move.cardId,
-                    activation = move.activation, materials = move.materials, choices = decisions.ToArray() });
+                var moves = new History(parent.plays, new ComboPlay { kind = move.kind, source = move.source, cardId = move.cardId,
+                    activation = move.activation, materials = move.materials, choices = choices });
                 var line = new ComboLine { position = s, plays = moves, order = ++sequence };
+                planning?.bind?.Invoke(parent, line);
                 line.unknown.AddRange(parent.unknown);
                 for (int i = 0; i < parent.position.Count; i++)
                 {
-                    if (s.Controller(i) != 0 || parent.position.Zone(i) != CardZone.Deck || s.Zone(i) != CardZone.Hand) continue;
+                    if (s.Controller(i) != player || parent.position.Zone(i) != CardZone.Deck || s.Zone(i) != CardZone.Hand) continue;
                     bool selected = false;
-                    foreach (var d in decisions) if (d.slot == i) selected = true;
+                    foreach (var d in choices) if (d.slot == i) selected = true;
                     if (!selected) line.unknown.Add(i);
                 }
-#if DUEL_DIAGNOSTICS
                 line.firstDraw = parent.firstDraw;
                 // A continuation after a prior draw (e.g. MP2) shares its
                 // first draw with every sibling. Do not rank a second draw as first.
                 if (parent.draws == 0 && line.draws > 0) line.firstDraw = moves.Count;
-                if (liveRoutes && s.Finished)
+                return line;
+            }
+
+            private void Complete(ComboLine parent, ComboPlay move, DuelState s, List<Decision> decisions)
+            {
+                var line = Child(parent, move, s, decisions.ToArray());
+                if ((liveRoutes || planning != null) && s.Finished)
                 {
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                    if (planning?.objective != null)
+                    {
+                        line.key = "terminal";
+                        if (planning.continueLine?.Invoke(line) == false) return;
+                        if (deferred != null) deferred.Add(line);
+                        else Evaluate(line);
+                        return;
+                    }
+#endif
                     line.board = new BoardResult();
                     line.key = "terminal";
+                    if (planning?.continueLine?.Invoke(line) == false) return;
                     Retain(line);
                     return;
                 }
-#endif
                 Measure(line);
                 if (components != null)
                 {
@@ -479,9 +669,19 @@ namespace MistEra.Duels
                         if (paymentFocus) line.priority += 16;
                     }
                 }
-#if DUEL_DIAGNOSTICS
-                observer?.Consider(parent, line);
-#endif
+                if (early) EarlyPriority(parent, line);
+                if (planning?.continueLine?.Invoke(line) == false) return;
+                if (planning?.project != null)
+                {
+                    // Different physical placements can enable different Link summons.
+                    var placement = new StringBuilder();
+                    for (int slot = 0; slot < s.Count; slot++)
+                        if (Field(s.Zone(slot)))
+                            placement.Append('|').Append(slot).Append('@').Append(s.Zone(slot) == CardZone.Monster
+                                ? s.MonsterPosition(slot) : s.Column(slot)).Append(s.EraDefending(slot) ? 'D' : 'A');
+                    line.key += placement.ToString();
+                    line.shape += placement.ToString();
+                }
                 // A free trigger can consume its own extension bonus. Score the
                 // result before pruning when it adds a field card without trading
                 // away attack or hand size.
@@ -495,6 +695,10 @@ namespace MistEra.Duels
                         {
                             // An optional gain can be inserted between two learned
                             // steps. Keep the previous continuation available too.
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                            line.ResolveWeights();
+                            parent.ResolveWeights();
+#endif
                             line.priority = Math.Max(line.priority, parent.priority + 2);
                             if (parent.progress != null)
                             {
@@ -502,7 +706,11 @@ namespace MistEra.Duels
                                 line.progress.AddRange(parent.progress);
                             }
                         }
-                        Evaluate(line);
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                        if (deferred != null) deferred.Add(line);
+                        else
+#endif
+                            Evaluate(line);
                     }
                 }
                 next.Add(line);
@@ -511,6 +719,9 @@ namespace MistEra.Duels
             // Only a heuristic for deciding which continuations to explore.
             private void Measure(ComboLine line)
             {
+#if UNITY_EDITOR
+                using var measurement = ComboProfile.Track(ComboProfile.Stage.Measure);
+#endif
                 var s = line.position.AnonymousFork(line.unknown);
                 int extensions = s.ExtensionValue(line.unknown);
                 if (s.HasPendingReturns)
@@ -522,12 +733,12 @@ namespace MistEra.Duels
                 int potential = 0, material = 0, reserve = 0;
                 for (int i = 0; i < s.Count; i++)
                 {
-                    if (s.Controller(i) != 0) continue;
+                    if (s.Controller(i) != player) continue;
                     CardZone z = s.Zone(i);
                     if (z == CardZone.Deck || z == CardZone.ExtraDeck) continue;
                     if (z == CardZone.Hand) line.hand++;
                     if (line.IsUnseenDraw(i)) continue;
-                    int id = s.VisibleId(0, i);
+                    int id = s.VisibleId(player, i);
                     if (!graph.pieces.TryGetValue(id, out var piece))
                     {
                         // Tokens can be controlled without a printed copy in this deck.
@@ -538,7 +749,7 @@ namespace MistEra.Duels
                             if (z == CardZone.Monster)
                             {
                                 material++;
-                                line.attack += s.VisibleAttack(0, i) ?? 0;
+                                line.attack += s.VisibleAttack(player, i) ?? 0;
                             }
                         }
                         continue;
@@ -556,19 +767,20 @@ namespace MistEra.Duels
                     line.field++;
                     if (z == CardZone.Monster)
                     {
-                        line.attack += s.VisibleAttack(0, i) ?? 0;
+                        line.attack += s.VisibleAttack(player, i) ?? 0;
                         material += Math.Max(1, piece.card.linkRating);
+                        bool protectedCard = !liveRoutes && s.ProtectedFromTargeting(i);
                         if (piece.card.recipe != null && (piece.roles & (PieceRole.Silence | PieceRole.Negate)) != 0)
                         {
                             reserve += 10;
                             line.readiness += 32;
-                            if (!liveRoutes && s.ProtectedFromTargeting(i)) line.readiness += 8;
+                            if (protectedCard) line.readiness += 8;
                         }
-                        if (!liveRoutes && s.ProtectedFromTargeting(i)) reserve += 5;
+                        if (protectedCard) reserve += 5;
                         if (piece.card.recipe != null && (piece.roles & PieceRole.Remove) != 0)
                             line.readiness += liveRoutes && s.Turn == 1 ? 6 : Math.Min(8, piece.card.atk / 400);
                     }
-                    foreach (var node in graph[id].abilities)
+                    foreach (var node in piece.abilities)
                     {
                         var a = node.definition;
                         if (a.timing == Timing.Main || a.ownTurn || a.from != z && a.alternateFrom != z) continue;
@@ -578,11 +790,38 @@ namespace MistEra.Duels
                 }
                 line.shape = key.Append('?').Append(line.draws).ToString();
                 for (int i = 0; i < s.Count; i++)
-                    if (s.Controller(i) == 0 && s.Zone(i) == CardZone.Graveyard && !line.IsUnseenDraw(i))
-                        key.Append('/').Append(s.VisibleId(0, i));
+                    if (s.Controller(i) == player && s.Zone(i) == CardZone.Graveyard && !line.IsUnseenDraw(i))
+                        key.Append('/').Append(s.VisibleId(player, i));
                 line.key = key.ToString();
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                if (planning?.favorResponses == true)
+                {
+                    // Keep material, extension and named recipe potential. Extra
+                    // attack, occupied zones and spare cards are not interruptions.
+                    line.priority = extensions + reserve + 3 * material + 6 * potential;
+                    line.readiness += 8 * potential;
+                    if (planning.objective.Damage)
+                    {
+                        int burn = planning.objective.Dealt(s);
+                        int attack = s.Turn > 1 && !s.EraSecondMain ? line.attack : 0;
+                        int pressure = (2 * burn + attack) / 250;
+                        line.priority = extensions + 3 * material + reserve / 2 + pressure;
+                        line.readiness += pressure;
+                    }
+                    else if (planning.objective.Advantage)
+                        line.priority += 3 * (line.hand + line.field);
+                    return;
+                }
+#endif
                 // Keep extension potential in the beam, but no turn-one ATK
                 // or generic reward for moving cards into occupied zones.
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                if (deferWeights && line.DeferWeights(liveRoutes ? 0 : line.field, line.hand, potential, material))
+                {
+                    line.priority = extensions + reserve + (liveRoutes && s.Turn == 1 ? 0 : line.attack / 900);
+                    return;
+                }
+#endif
                 line.priority = (liveRoutes ? 0 : 2 * line.field) + 6 * line.hand + 2 * potential +
                     3 * material + extensions + reserve + (liveRoutes && s.Turn == 1 ? 0 : line.attack / 900);
             }
@@ -591,37 +830,78 @@ namespace MistEra.Duels
             {
                 foreach (var offer in offers)
                     if (!line.IsUnseenDraw(offer.source) &&
-                        graph[line.position.VisibleId(0, offer.source)].abilities[offer.abilityIndex].definition.mandatory)
+                        line.position.EraCard(offer.source).abilities[offer.abilityIndex].mandatory)
                         return true;
                 return false;
             }
 
             private void Evaluate(ComboLine line)
             {
+                var end = Probe(line, stoppingOffers);
+                if (end != null) Publish(line, end);
+            }
+
+            private DuelState Probe(ComboLine line, List<Activation> offers)
+            {
+#if UNITY_EDITOR
+                using var probeTime = ComboProfile.Track(ComboProfile.Stage.Probe);
+#endif
+                cancellation.ThrowIfCancellationRequested();
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                if (planning?.objective != null && line.position.Finished)
+                {
+                    line.board = new BoardResult();
+                    return line.position;
+                }
+#endif
                 var masked = line.position.AnonymousFork(line.unknown);
-                masked.CollectActivations(0, stoppingOffers);
-                if (HasMandatory(line, stoppingOffers)) return;
+                masked.CollectOffers(player, offers, 0, masked.Count, mandatoryOnly: true);
+                if (HasMandatory(line, offers)) return null;
                 var end = masked.Fork();
                 end.BeginPhase(Phase.End);
                 line.field = line.attack = line.protection = 0;
                 for (int i = 0; i < end.Count; i++)
                 {
-                    if (end.Controller(i) != 0 || !Field(end.Zone(i))) continue;
+                    if (end.Controller(i) != player || !Field(end.Zone(i))) continue;
                     line.field++;
                     if (end.Zone(i) != CardZone.Monster) continue;
-                    line.attack += end.VisibleAttack(0, i) ?? 0;
+                    line.attack += end.VisibleAttack(player, i) ?? 0;
                     if (end.ProtectedFromTargeting(i)) line.protection++;
                 }
-#if DUEL_DIAGNOSTICS
-                line.board = graph.EvaluateBoard(masked, setup, opponent, line.unknown, defenseBudget,liveRoutes);
-                if (liveRoutes) line.outlook = Program.EvaluateLive(graph,report.origin,end,line.board,line.firstDraw);
-#else
-                line.board = graph.EvaluateBoard(masked, setup, opponent, line.unknown, defenseBudget);
+                var probes = planning?.probes;
+                if (probes == null || !probes.TryGetValue(line.plays, out var prior))
+                {
+#if UNITY_EDITOR
+                    using var defenseTime = ComboProfile.Track(ComboProfile.Stage.Defense);
 #endif
-                report.evaluated++;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                    if (planning?.objective != null)
+                        line.board = graph.EvaluateBoard(masked.NpcProbeCopy(), setup, opponent, null, defenseBudget,
+                            live: true, profile: true, availableOnly: planning.availableOnly);
+                    else
+#endif
+                    line.board = graph.EvaluateBoard(masked, setup, opponent, line.unknown, defenseBudget, liveRoutes
+#if UNITY_5_3_OR_NEWER
+                        , availableOnly: planning?.availableOnly == true
+#endif
+                        );
+                    probes?.TryAdd(line.plays, line.board);
+                }
+                else line.board = prior;
+                if (liveRoutes) line.outlook = Outlook.EvaluateLive(graph, report.origin, end, line.board, line.firstDraw);
 #if DUEL_DIAGNOSTICS
                 observer?.Evaluated(line, masked, end);
 #endif
+                return end;
+            }
+
+            private void Publish(ComboLine line, DuelState end)
+            {
+                report.evaluated++;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                planning?.objective?.Observe(line, end);
+#endif
+                planning?.examples?.Observe(line, end);
                 Retain(line);
             }
 
@@ -640,9 +920,10 @@ namespace MistEra.Duels
 
             private int Compare(ComboLine a, ComboLine b)
             {
-#if DUEL_DIAGNOSTICS
-                if (liveRoutes) return Diagnostics.CompareLive(a,b);
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                if (planning?.objective != null) return planning.objective.CompareLines(a, b);
 #endif
+                if (liveRoutes) return CompareLive(a,b);
                 int c = b.interruptions.CompareTo(a.interruptions);
                 if (c == 0) c = b.protection.CompareTo(a.protection);
                 if (c == 0) c = (b.attack >= 8000).CompareTo(a.attack >= 8000);
@@ -694,14 +975,20 @@ namespace MistEra.Duels
         // materials, reuse the graveyard, or bring another engine online.
         internal int ExtensionValue(List<int> unknown)
         {
+#if UNITY_EDITOR
+            using var extensionsTime = ComboProfile.Track(ComboProfile.Stage.Extensions);
+#endif
             int value = 0;
             for (int slot = 0; slot < Count; slot++)
             {
-                var c = cards[slot];
+                ref readonly var c = ref cards.Read(slot);
                 if (c.player != ActivePlayer || c.zone == CardZone.Deck || c.zone == CardZone.ExtraDeck ||
                     unknown.Contains(slot)) continue;
                 for (int n = 0; n < c.card.abilities.Count; n++)
                 {
+                    var candidate = c.card.abilities[n];
+                    if (!candidate.delayedSearch && candidate.from != c.zone && candidate.alternateFrom != c.zone)
+                        continue;
                     if (!Available(ActivePlayer, slot, n, out var ability, out _)) continue;
                     if (ability.cost != null && !Exists(ability.cost, ActivePlayer, slot)) continue;
                     if (ability.target != null && !Exists(ability.target, ActivePlayer, slot)) continue;

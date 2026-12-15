@@ -113,17 +113,18 @@ public partial class scr_panel_Cellphone
             rect.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Top, padding.top + index / columns * step.y, cell.y);
         }
         strip.Trim();
-        if (!gridDirty)
-        {
-            // Scrolling can traverse the entire catalog without a page refresh.
-            // Keep visible deck and preview sprites pinned while evicting old rows.
-            artwork.BeginPage();
-            foreach (var tile in boardTiles.Values)
-                if (tile.card != null && tile.root.activeInHierarchy)
-                    artwork.TryGetCached(tile.card.id, out _);
-            if (previewCard != null) artwork.TryGetCached(previewCard.id, out _);
-            artwork.Trim();
-        }
+        if (!gridDirty) TrimBuilderArtwork();
         gridDirty = false;
+    }
+
+    // Scrolling and filtering can both traverse the catalog without a full refresh.
+    private void TrimBuilderArtwork()
+    {
+        artwork.BeginPage();
+        foreach (var tile in boardTiles.Values)
+            if (tile.card != null && tile.root.activeInHierarchy)
+                artwork.TryGetCached(tile.card.id, out _);
+        if (previewCard != null) artwork.TryGetCached(previewCard.id, out _);
+        artwork.Trim();
     }
 }

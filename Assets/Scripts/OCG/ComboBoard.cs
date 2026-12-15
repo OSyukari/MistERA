@@ -5,6 +5,137 @@ namespace MistEra.Duels
 {
     public sealed partial class DeckAnalysis
     {
+        private static bool RevivalDraw(DuelAbility ability) =>
+            ability.timing == Timing.Trigger && ability.from == CardZone.Monster &&
+            (ability.on == DuelEvent.Special || ability.on == DuelEvent.Summoned) &&
+            ability.steps.Count == 1 && ability.steps[0] is DrawAction;
+
+        // A free single revival can enable an on-summon draw independently
+        // of a destruction trigger. Only credit a resolved, retained card.
+        private bool ProbeRevivalDraw(DuelState state,int player,List<Activation> offers,out DuelState drawn)
+        {
+            drawn = null;
+            foreach (var offer in offers)
+            {
+                var effect = state.EraCard(offer.source).abilities[offer.abilityIndex];
+                if (effect.cost != null || effect.pairedSummon ||
+                    effect.steps[0] is not ZoneAction { use:Use.Choose, reason:MoveReason.Summon,
+                        choice: { zone: CardZone.Graveyard } }) continue;
+                var fork = state.Fork();
+                if (!fork.TryActivate(player, offer) ||
+                    fork.ResolveTop() || !fork.PendingChoice || fork.ChoosingPlayer != player) continue;
+                var targets = new List<int>();
+                fork.CollectChoices(player,targets);
+                foreach (int slot in targets)
+                {
+                    if (!pieces.TryGetValue(state.VisibleId(player,slot),out var piece)) continue;
+                    foreach (var ability in piece.abilities)
+                    {
+                        if (!RevivalDraw(ability.definition)) continue;
+                        var next = fork.Fork();
+                        if (!next.ResolveTop(slot) || next.ChainCount != 0 ||
+                            !next.TryActivate(player,slot,ability.index) || !next.ResolveTop() || next.ChainCount != 0) continue;
+                        for (int i = 0; i < state.Count; i++)
+                            if (state.Controller(i) == player && state.Zone(i) == CardZone.Deck && next.Zone(i) == CardZone.Hand)
+                            {
+                                next.IgnoreBoardDraw(player,i);
+                                drawn = next;
+                                return true;
+                            }
+                    }
+                }
+            }
+            return false;
+        }
+
+        // A first removal witness can have picked a plain body instead of a
+        // draw trigger. Replay the same cost, removal source and target, and
+        // keep both effects only when they resolve together on the same fork.
+        private (int draws, bool flexible) ProbeResourceRemoval(DuelState state, int player, RemovalResult proof)
+        {
+            var first = proof.steps[0];
+            if (first.afterOpponentAction) return default;
+            if (proof.steps.Count == 1)
+                return (0, HasRevivalAlternative(state,player,first));
+            if (proof.steps.Count != 2 || !first.ability.definition.pairedSummon) return default;
+
+            var destroy = proof.steps[1];
+            if (destroy.afterOpponentAction || destroy.ability.definition.timing != Timing.Trigger ||
+                destroy.selections.Length != 0) return default;
+            var pair = first.activation;
+            var pop = destroy.activation;
+            int attempts = 4;
+            for (int slot = 0; slot < state.Count; slot++)
+            {
+                if (slot == pop.source || state.Controller(slot) != player || state.Zone(slot) != CardZone.Graveyard ||
+                    !pieces.TryGetValue(state.VisibleId(player,slot),out var piece)) continue;
+                foreach (var ability in piece.abilities)
+                {
+                    if (!RevivalDraw(ability.definition)) continue;
+                    if (attempts-- <= 0) return default;
+                    var branch = state.Fork();
+                    if (!branch.TryActivate(player, pair) ||
+                        branch.ResolveTop() || !branch.PendingChoice ||
+                        branch.ResolveTop(pop.source) || !branch.PendingChoice ||
+                        !branch.ResolveTop(slot) || branch.ChainCount != 0 ||
+                        branch.Zone(slot) != CardZone.Monster || branch.Zone(pop.source) != CardZone.Monster) continue;
+                    // Both triggers must be offered in the same summon window.
+                    // Stack removal above draw so no choice relies on a new card.
+                    if (!branch.TryActivate(player,slot,ability.index) ||
+                        !branch.TryActivate(player, pop) ||
+                        !branch.ResolveTop() || Field(branch.Zone(proof.removedSlot)) ||
+                        !branch.ResolveTop() || branch.ChainCount != 0) continue;
+                    int draws = 0;
+                    for (int i = 0; i < state.Count; i++)
+                    {
+                        if (state.Controller(i) != player || state.Zone(i) != CardZone.Deck ||
+                            branch.Zone(i) != CardZone.Hand) continue;
+                        branch.IgnoreBoardDraw(player,i);
+                        draws++;
+                    }
+                    if (draws == 0) continue;
+                    proof.steps[0] = new RemovalStep(first.ability, pair, new List<int> { pop.source, slot }, false);
+                    proof.steps.Insert(1,new RemovalStep(ability, new Activation(slot,ability.index,-1,-1,0), new List<int>(), false));
+                    proof.outcome = branch;
+                    return (draws,false);
+                }
+            }
+            return default;
+        }
+
+        // The alternative spends the very same payment and shared use. Its
+        // outcome must never be combined with the destruction branch.
+        private bool HasRevivalAlternative(DuelState state, int player, RemovalStep step)
+            => HasRevivalAlternative(state, player, step.activation);
+
+        internal static bool HasRevivalAlternative(DuelState state, int player, Activation a)
+        {
+            var abilities = state.EraCard(a.source).abilities;
+            var effect = abilities[a.abilityIndex];
+            if (effect.limit == Limit.None) return false;
+            for (int i = 0; i < abilities.Count; i++)
+            {
+                var alt = abilities[i];
+                if (i == a.abilityIndex || alt.limit != effect.limit ||
+                    (alt.sharedLimit ?? alt.id) != (effect.sharedLimit ?? effect.id) ||
+                    !alt.steps.Exists(action => action is ZoneAction {reason:MoveReason.Summon, use:Use.Choose})) continue;
+                var fork = state.Fork();
+                if (!fork.TryActivate(player,a.source,i,a.cost) || fork.ResolveTop() ||
+                    !fork.PendingChoice || fork.ChoosingPlayer != player ||
+                    fork.PendingAction is not ZoneAction {reason:MoveReason.Summon}) continue;
+                var choices = new List<int>();
+                fork.CollectChoices(player,choices);
+                foreach (int target in choices)
+                {
+                    if (fork.Zone(target) != CardZone.Graveyard || fork.Controller(target) != player) continue;
+                    if (fork.ResolveTop(target) && fork.ChainCount == 0 && fork.Zone(target) == CardZone.Monster)
+                        return true;
+                    break;
+                }
+            }
+            return false;
+        }
+
         public sealed class BoardEvidence
         {
             public readonly int source, abilityIndex, affected;
@@ -15,6 +146,11 @@ namespace MistEra.Duels
             internal readonly int draws;
             internal readonly bool flexible;
             internal int provider, committedCopies, firstUnits;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+            internal string response;
+            internal int reserves;
+            internal double previewUnits;
+#endif
 
             internal BoardEvidence(Activation activation, int affected, PieceRole kind, RemovalResult route = null,
                 int[] targets = null, int draws = 0, bool flexible = false)
@@ -34,12 +170,19 @@ namespace MistEra.Duels
         public sealed class BoardResult
         {
             public int removals, negations, silences, branches;
+            internal int availableUses;
             // Each live evidence entry represents one use, even for a group.
             // Keep the latter separate from interactions actually seen in the probe.
             internal int control, protectedControl, repeatNegations, disruptionSources;
             // Fixed point keeps halves, thirds and tenths exact for up to three copies.
             internal const int FullUse = 300, SummonNegate = 210, RepeatUse = 90;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+            internal double disruptionUnits;
+            internal BoardResult preview;
+            internal DisruptionProfile.Trace responses;
+#else
             internal int disruptionUnits;
+#endif
             internal int responseDraws, flexibleUses, responseHandDelta, extraTargets;
             // Successful alternatives may compete for costs. Use variety only to break ties.
             public readonly HashSet<int> provenSources = new HashSet<int>();
@@ -52,7 +195,11 @@ namespace MistEra.Duels
         // Compare lines in the same scenario. The callbacks must act only on their
         // fork. Live probes can test independent responses in successive windows.
         public BoardResult EvaluateBoard(DuelState main, Action<DuelState> setup, Func<DuelState, bool> play,
-            IReadOnlyCollection<int> unknown, int budget = 256, bool live = false)
+            IReadOnlyCollection<int> unknown, int budget = 256, bool live = false
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+            , bool profile = false, bool availableOnly = false
+#endif
+            )
         {
             if (main == null || !main.UsesCatalog(catalog) || main.ChainCount != 0 ||
                 main.Finished || main.CurrentPhase != Phase.Main)
@@ -68,6 +215,23 @@ namespace MistEra.Duels
             if (state.ActivePlayer == player || state.CurrentPhase != Phase.Main || state.ChainCount != 0)
                 throw new ArgumentException("Setup must leave an open opposing main phase.", nameof(setup));
             var search = new BoardProbe(this, player, play, budget, live ? state : null);
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+            if (live && profile) search.result.responses = new DisruptionProfile.Trace();
+#if UNITY_5_3_OR_NEWER
+            if (availableOnly)
+            {
+                bool opposingField = false;
+                for (int i = 0; i < state.Count; i++)
+                    if (state.Controller(i) != player && Field(state.Zone(i))) { opposingField = true; break; }
+                if (!opposingField)
+                {
+                    var board = search.result;
+                    board.disruptionUnits = BoardResult.FullUse * state.CalculatorCapacity(player, out board.availableUses);
+                    return board;
+                }
+            }
+#endif
+#endif
             search.Visit(state, false);
             return search.result;
         }
@@ -80,9 +244,7 @@ namespace MistEra.Duels
             private readonly Func<DuelState, bool> play;
             private readonly DuelState liveBoard;
             private readonly List<BoardEvidence> path = new List<BoardEvidence>();
-#if DUEL_DIAGNOSTICS
             private int revivalDraws;
-#endif
 
             internal BoardProbe(DeckAnalysis analysis, int player, Func<DuelState, bool> play, int budget,
                 DuelState liveBoard)
@@ -122,6 +284,9 @@ namespace MistEra.Duels
                     evidence.provider = activation.source;
                     (evidence.firstUnits,evidence.committedCopies) =
                         liveBoard.DisruptionWeight(activation,evidence.kind == PieceRole.Negate);
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                    result.responses?.Observe(liveBoard, evidence);
+#endif
                 }
                 path.Add(evidence);
             }
@@ -144,16 +309,37 @@ namespace MistEra.Duels
                 return last.source < liveBoard.Count && Field(liveBoard.Zone(last.source)) ? last : item.activation;
             }
 
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+            // Both lab policies see every payable path from the same probe. Each
+            // can choose its own best path when negation weights change.
             private bool PreferLivePath(DuelState state)
             {
-                int control = 0, protection = 0, reserves = 0;
-                int draws = 0, flexible = 0, extraTargets = 0;
-#if DUEL_DIAGNOSTICS
-                draws = revivalDraws;
+                var preview = result.preview ??= new BoardResult();
+                if (PreferLivePath(state, preview, true))
+                {
+                    result.responses?.Choose(liveBoard, path);
+                    preview.removals = 0;
+                    foreach (var item in path)
+                        if (item.kind != PieceRole.Negate && item.kind != PieceRole.Silence) preview.removals++;
+                }
+                return PreferLivePath(state, result, false);
+            }
+
+            private bool PreferLivePath(DuelState state, BoardResult result, bool preview)
+#else
+            private bool PreferLivePath(DuelState state)
 #endif
+            {
+                int control = 0, protection = 0, reserves = 0;
+                int draws = revivalDraws, flexible = 0, extraTargets = 0;
                 // Count physical cards on this payable path only. provenSources
                 // includes incompatible branches, and reserves share their host.
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                int sources = 0;
+                double units = 0;
+#else
                 int sources = 0, units = 0;
+#endif
                 for (int index = 0; index < path.Count; index++)
                 {
                     var item = path[index];
@@ -165,6 +351,12 @@ namespace MistEra.Duels
                             priorBest = Math.Max(priorBest,path[i].firstUnits / path[i].committedCopies);
                     int first = item.firstUnits / item.committedCopies;
                     int repeat = BoardResult.RepeatUse / item.committedCopies;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                    double before = units;
+                    bool geometric = preview && item.kind == PieceRole.Negate &&
+                        BoardRanking.RepeatableNegate(state, item.activation);
+                    if (geometric) first = BoardResult.FullUse / item.committedCopies;
+#endif
                     if (priorBest == 0) { sources++; units += first; }
                     else units += repeat + Math.Max(0,first - priorBest);
                     draws += item.draws;
@@ -176,12 +368,23 @@ namespace MistEra.Duels
                         // Recheck remaining costs on this exact branch after other plays.
                         extra = state.RemainingDetachCosts(player, item.activation);
                         reserves += extra;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                        if (geometric) units += BoardRanking.ReserveUnits(extra) / item.committedCopies;
+                        else
+#endif
                         units += extra * repeat;
                         control += 1 + extra;
                     }
                     else if (item.kind == PieceRole.Silence) control++;
                     if (source < liveBoard.Count && Field(liveBoard.Zone(source)) &&
                         liveBoard.ProtectedFromTargeting(source)) protection += 1 + extra;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                    if (preview && item.response != null)
+                    {
+                        item.previewUnits = units - before;
+                        item.reserves = extra;
+                    }
+#endif
                 }
                 if (units < result.disruptionUnits ||
                     units == result.disruptionUnits && sources < result.disruptionSources) return false;
@@ -284,10 +487,8 @@ namespace MistEra.Duels
                             PieceRole.TemporaryRemoval : PieceRole.Remove;
                         int draws = 0;
                         bool flexible = false;
-#if DUEL_DIAGNOSTICS
                         if (liveBoard != null && !AlreadyAffected(proof.removedSlot))
                             (draws,flexible) = analysis.ProbeResourceRemoval(state,player,proof);
-#endif
                         Continue(proof.outcome, consumed, new BoardEvidence(proof.steps[0].activation,
                             proof.removedSlot, kind, proof, draws:draws, flexible:flexible));
                     }
@@ -296,7 +497,6 @@ namespace MistEra.Duels
                 // A negate that also destroys its source still affects one card.
                 var offers = new List<Activation>();
                 state.CollectActivations(player, offers);
-#if DUEL_DIAGNOSTICS
                 // A draw-only revival has no removal witness. Try it from the
                 // current branch so later costs can spend the anonymous draw.
                 if (liveBoard != null && revivalDraws == 0 && state.ChainCount == 0 &&
@@ -306,7 +506,6 @@ namespace MistEra.Duels
                     ContinuePath(drawn,played);
                     revivalDraws = 0;
                 }
-#endif
                 foreach (var offer in offers)
                 {
                     if (!analysis.pieces.TryGetValue(state.VisibleId(player, offer.source), out var piece)) continue;
@@ -428,6 +627,11 @@ namespace MistEra.Duels
     {
         internal int BoardChainSource => chain[chain.Count - 1].source;
         internal int BoardGroupCapacity => EquippedRating(BoardChainSource);
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+        internal int ResponseCapacity(int source) => EquippedRating(source);
+        internal bool ResponseDestructionGuard(int source) =>
+            !CanMove(source, CardZone.Graveyard, MoveReason.Destroy);
+#endif
 
         internal (int units,int copies) DisruptionWeight(Activation activation, bool negate)
         {

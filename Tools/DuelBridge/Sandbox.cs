@@ -10,7 +10,8 @@ internal sealed partial class Program
     private static CardsDB TwinDeck() => DeckCatalog.Load(Path.Combine(Scripts, "..", "..", "Data", "Cards"))
         .FromJson(Scenario.ReadPreset(Scripts, "EvilTwin.json"));
 
-    private static readonly Lazy<HashSet<int>> ArtIds = new(() => TwinDeck().data.Select(c => c.id).ToHashSet());
+    private static readonly Lazy<HashSet<int>> ArtIds = new(() =>
+        DeckCatalog.Load(Path.Combine(Scripts, "..", "..", "Data", "Cards")).AllCards.Select(c => c.id).ToHashSet());
     private static string ArtPath(string route)
     {
         if (!route.EndsWith(".jpg", StringComparison.Ordinal) || route.Length <= 9 ||

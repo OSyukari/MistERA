@@ -1,0 +1,47 @@
+#pragma kernel SelectShapes
+#pragma kernel RankShapes
+
+// Each shape gets two independent winners. A larger low word means an earlier
+// insertion, so equal scores give the same result regardless of thread order.
+StructuredBuffer<int4> Candidates;
+RWStructuredBuffer<uint2> Winners;
+RWStructuredBuffer<uint2> Ranks;
+uint Count, Shapes, Width;
+
+[numthreads(128, 1, 1)]
+void SelectShapes(uint i : SV_DispatchThreadID)
+{
+    if (i >= Count) return;
+    int4 item = Candidates[i];
+    // Same integer heuristic as ComboLine.ResolveWeights. Inputs are frozen
+    // before probing opponent responses and fit in the existing 16-byte record.
+    uint terms = asuint(item.w);
+    int score = item.x + 2 * int(terms & 255u) + 6 * int((terms >> 8) & 255u)
+        + 2 * int((terms >> 16) & 255u) + 3 * int(terms >> 24);
+    uint tie = 65535u - i;
+    uint normal = ((uint)(score + 32768) << 16) | tie;
+    InterlockedMax(Winners[item.z].x, normal);
+    if (item.y > 0)
+    {
+        uint developed = ((uint)(score + item.y + 32768) << 16) | tie;
+        InterlockedMax(Winners[item.z].y, developed);
+    }
+}
+
+[numthreads(128, 1, 1)]
+void RankShapes(uint i : SV_DispatchThreadID)
+{
+    if (i >= Shapes) return;
+    uint2 score = Winners[i];
+    uint2 rank = 0;
+    for (uint j = 0; j < Shapes; ++j)
+    {
+        uint2 other = Winners[j];
+        rank.x += other.x > score.x ? 1u : 0u;
+        rank.y += other.y > score.y ? 1u : 0u;
+        if (rank.x >= Width && (score.y == 0 || rank.y >= Width / 3)) break;
+    }
+    // Zero denotes an empty seat. Distinct insertion numbers ensure unique ranks.
+    if (rank.x < Width) Ranks[rank.x].x = 65536u - (score.x & 65535u);
+    if (score.y != 0 && rank.y < Width / 3) Ranks[rank.y].y = 65536u - (score.y & 65535u);
+}

@@ -1,4 +1,5 @@
 using System.Linq;
+using System.IO;
 using System.Reflection;
 using System.Collections.Generic;
 using MistEra.Duels;
@@ -160,6 +161,21 @@ public static class EraPracticeChecks
         Offer(Kind.Resolve);
         Assert.IsTrue(State().PendingChoice);
         var pair = Offer(Kind.Accept, driver);
+        // Driver has two destinations. Its first choice blocks Gamma. A third,
+        // optional placement reserves the other column but never arrives.
+        var layout = new DuelDecks.Goal();
+        foreach (var item in new[] { (driver, 0), (driver, 1), (gamma, 0), (ki, 1) })
+            layout.Placements.Add(new DuelDecks.Requirement {
+                CardId = item.Item1, Zone = CardZone.Monster, Column = item.Item2
+            });
+        var plan = typeof(EraDuelHost).GetMethod("TryPlanPlacement", BindingFlags.Static | BindingFlags.NonPublic);
+        foreach (int[] prior in new int[][] { null, new[] { 0, 1 } })
+        {
+            object[] args = { State(), 1, layout, pair, null, prior };
+            Assert.AreEqual(true, plan.Invoke(null, args));
+            CollectionAssert.AreEqual(new[] { 1, 0 }, ((Move)args[3]).columns);
+            Assert.IsTrue(State().PendingChoice);
+        }
         int before = host.Save.moves.Count;
         Assert.AreEqual(1, Call("BoardSeat", pair));
         Assert.AreEqual(false, Call("BoardBackRow", pair));
@@ -233,6 +249,7 @@ public static class EraPracticeChecks
             }
             Assert.AreEqual(original, JsonConvert.SerializeObject(host.Save));
             CollectionAssert.AreEqual(board, host.Board());
+            CheckTwinPlan(Reload(host), seat);
             host.Options().First(x => x.label.Contains("Review responses")).run();
             Assert.AreEqual(false, ready.GetValue(host));
         }
@@ -240,8 +257,364 @@ public static class EraPracticeChecks
         Assert.AreEqual(false, ready.GetValue(bot));
     }
 
+    // Exercise the physical seat, card slots and command journal after the planner
+    // has interpreted both seats from the acting player's point of view.
+    static void CheckTwinPlan(EraDuelHost host, int seat)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        object Call(string method, params object[] args) =>
+            typeof(EraDuelHost).GetMethod(method, flags).Invoke(host, args);
+        string Status() => (string)typeof(EraDuelHost).GetProperty("ComboStatus", flags).GetValue(host);
+        const string target = @"{""goals"":[{""name"":""Columns"",""maxSummons"":2,
+            ""requirements"":[{""cardId"":36326160,""zone"":""Monster"",""column"":4},
+                              {""cardId"":73810864,""zone"":""Monster"",""column"":0}]}]}";
+        System.Collections.IList Search(DuelDecks.Goal board)
+        {
+            var task = (System.Threading.Tasks.Task)Call("CalculateGoalAsync", System.Threading.CancellationToken.None, board);
+            task.GetAwaiter().GetResult();
+            return (System.Collections.IList)task.GetType().GetProperty("Result").GetValue(task);
+        }
+        var goal = DuelDecks.ReadGoals(target).Single();
+        var limited = Newtonsoft.Json.Linq.JObject.Parse(target);
+        limited["goals"][0]["maxSummons"] = 1;
+        Assert.IsEmpty(Search(DuelDecks.ReadGoals(limited.ToString()).Single()));
+        var plans = Search(goal);
+        Assert.IsNotEmpty(plans, $"Both twins should be reachable for seat {seat}.");
+        var first = plans[0];
+        Assert.AreEqual(2, first.GetType().GetField("summons", flags).GetValue(first));
+        var moves = (List<Move>)first.GetType().GetField("moves", flags).GetValue(first);
+        Assert.AreEqual(true, Call("StartCombo", first));
+        for (int i = 0; i < moves.Count * 3 && Status() != "completed"; i++)
+        {
+            if (Status() == "waiting")
+                host.Options().Single(o => o.label.Contains("Review responses")).run();
+            else
+                Assert.AreEqual(true, Call("StepCombo"), $"Seat {seat}, command {i}.");
+        }
+        Assert.AreEqual("completed", Status());
+        CollectionAssert.AreEqual(moves.Select(m => m.kind),
+            host.Save.moves.Where(m => m.kind != Kind.Review).Select(m => m.kind));
+        var restored = Reload(host);
+        var state = (DuelState)typeof(EraDuelHost).GetField("state", flags).GetValue(restored);
+        Assert.AreEqual(2, state.SummonCount(seat));
+        Assert.AreEqual(0, state.SummonCount(1 - seat));
+        Assert.IsTrue(goal.Matches(state, seat), "The journal must restore the selected columns.");
+
+        // The same monsters can change position on their next turn. A new
+        // summon is forbidden by the cap and cannot stand in for this move.
+        state.BeginPhase(Phase.End);
+        state.BeginPhase(Phase.Main, true);
+        state.BeginPhase(Phase.End);
+        state.BeginPhase(Phase.Main, true);
+        state.BeginPhase(Phase.Battle);
+        state.BeginPhase(Phase.Main);
+        host = restored;
+        limited["goals"][0]["maxSummons"] = 0;
+        limited["goals"][0]["requirements"][0]["position"] = "Defense";
+        limited["goals"][0]["requirements"][1]["position"] = "Attack";
+        var positionPlans = Search(DuelDecks.ReadGoals(limited.ToString()).Single());
+        Assert.IsNotEmpty(positionPlans);
+        var turn = (List<Move>)positionPlans[0].GetType().GetField("moves", flags).GetValue(positionPlans[0]);
+        Assert.That(turn.Select(m => m.kind).ToArray(), Is.EqualTo(new[] { Kind.Position }));
+        Assert.AreEqual(36326160, state.VisibleId(seat, turn.Single().slot));
+    }
+
+    [Test]
+    public static void DuelDiagnostics()
+    {
+        var root = Path.Combine(UnityEngine.Application.temporaryCachePath, "DuelChecks_" + System.Guid.NewGuid().ToString("N"));
+        var folder = Directory.CreateDirectory(Path.Combine(root, "DuelLogs"));
+        try
+        {
+            var deck = DuelCatalog.Current.FromYdk("#main\n36326160\n36326160\n36326160\n73810864\n73810864");
+            var save = new EraDuelHost(deck, deck, new EraDuelRoster(), "Fixture", "Fixture", true, false, 1).Save;
+            save.seed = 3;
+            var host = EraDuelHost.Restore(save);
+            var control = Reload(host);
+            void Open(EraDuelHost duel) => typeof(EraDuelHost)
+                .GetMethod("OpenDiagnostics", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(duel, new object[] { root });
+            var keep = Path.Combine(folder.FullName, "Duel_notes.log");
+            File.WriteAllText(keep, "unrelated");
+            for (int i = 0; i < 20; i++)
+            {
+                string old = Path.Combine(folder.FullName, $"Duel_{i:x32}.log");
+                File.WriteAllText(old, "old");
+                File.SetLastWriteTimeUtc(old, System.DateTime.UtcNow.Date.AddDays(i-30));
+            }
+            Open(host);
+            Assert.AreEqual(21, folder.GetFiles().Length);
+            Assert.IsFalse(File.Exists(Path.Combine(folder.FullName, $"Duel_{0:x32}.log")));
+            Assert.AreEqual("unrelated", File.ReadAllText(keep));
+            Assert.IsTrue(host.StepBot());
+            Assert.IsTrue(control.StepBot());
+            Assert.AreEqual(JsonConvert.SerializeObject(control.Save.moves), JsonConvert.SerializeObject(host.Save.moves));
+            string path = folder.GetFiles().Single(f => File.ReadAllText(f.FullName).StartsWith("Duel ")).FullName;
+            string trace = File.ReadAllText(path);
+            StringAssert.Contains("seed=3", trace);
+            StringAssert.Contains("Search disruption", trace);
+            StringAssert.Contains("by first candidate", trace);
+            StringAssert.Contains("Projected P2 LP=", trace);
+            StringAssert.Contains("Execute planned step", trace);
+            StringAssert.Contains("#1 | Turn", trace);
+            StringAssert.DoesNotContain("Projected P2", JsonConvert.SerializeObject(host.Save));
+            Open(Reload(host));
+            StringAssert.StartsWith(trace + "\nResume after command 1", File.ReadAllText(path));
+            Assert.AreEqual(21, folder.GetFiles().Length);
+            const BindingFlags methods = BindingFlags.NonPublic | BindingFlags.Static;
+            typeof(EraDuelHost).GetNestedType("OpponentTurnPlanner", BindingFlags.NonPublic)
+                .GetMethod("CheckLiveResponses", methods).Invoke(null, new object[] { deck });
+            var battle = new DuelState(deck);
+            battle.BeginPhase(Phase.Main, true);
+            battle.Add(60764609, 1, CardZone.Monster);
+            battle.Add(36326160, 0, CardZone.Monster);
+            var goals = new List<DuelDecks.Goal>();
+            var report = new System.Text.StringBuilder();
+            var chosen = typeof(EraDuelHost).GetMethod("PlanTurnWithTrace", methods)
+                .Invoke(null, new object[] { battle, deck, goals, report });
+            Assert.IsNotNull(chosen);
+            StringAssert.Contains("Attack ", report.ToString());
+            StringAssert.Contains("Search damage", report.ToString());
+            StringAssert.Contains("line without attack ranked=", report.ToString());
+
+            // Exercise the phone's asynchronous poll path with a full second-turn hand.
+            var twins = DuelCatalog.Current.FromJson(File.ReadAllText(
+                DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EvilTwin.json")));
+            var opening = new EraDuelHost(EraDuelHost.LoadDeck("EraGoblin"), twins,
+                new EraDuelRoster(), "EraGoblin", "EvilTwin", true, false).Save;
+            opening.seed = 1;
+            var live = EraDuelHost.Restore(opening);
+            live.Options().Single(x => x.label == "Proceed · End").run();
+            live.Options().Single(x => x.label == "Next turn").run();
+            StringAssert.StartsWith("Turn 2 · P2", live.Status);
+            var stateField = typeof(EraDuelHost).GetField("state", BindingFlags.NonPublic | BindingFlags.Instance);
+            for (int i = 0; i < 12 && ((DuelState)stateField.GetValue(live)).CurrentPhase != Phase.Main; i++)
+                Assert.IsTrue(live.StepBot(), live.Status);
+            Assert.AreEqual(Phase.Main, ((DuelState)stateField.GetValue(live)).CurrentPhase);
+            Open(live);
+            var poll = typeof(EraDuelHost).GetMethod("PreparingPracticePlan", BindingFlags.NonPublic | BindingFlags.Instance);
+            int before = live.Save.moves.Count;
+            bool Waiting() => (bool)poll.Invoke(live, null);
+            bool waiting = Waiting();
+            var file = (string)typeof(EraDuelHost).GetField("diagnosticPath", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(live);
+            StringAssert.Contains("AI queued", File.ReadAllText(file));
+            var elapsed = System.Diagnostics.Stopwatch.StartNew();
+            // Make the first heartbeat due without imposing a minimum search time.
+            var progress = typeof(EraDuelHost).GetField("planProgress", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(live);
+            progress.GetType().GetField("nextPoll", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(progress, 0L);
+            bool checkedHeartbeat = false;
+            while (waiting)
+            {
+                System.Threading.Thread.Sleep(16);
+                waiting = Waiting();
+                if (waiting && !checkedHeartbeat)
+                {
+                    StringAssert.Contains("AI waiting", File.ReadAllText(file));
+                    checkedHeartbeat = true;
+                }
+                if (elapsed.Elapsed.TotalSeconds > 120)
+                    Assert.Fail(string.Join("\n", File.ReadLines(file).Where(line => line.StartsWith("AI "))));
+            }
+            Assert.AreEqual(before, live.Save.moves.Count);
+            Assert.IsTrue(live.StepBot());
+            Assert.AreEqual(before + 1, live.Save.moves.Count);
+            var checkpoints = File.ReadLines(file).Where(line => line.StartsWith("AI ")).ToArray();
+            string timeline = string.Join("\n", checkpoints);
+            UnityEngine.Debug.Log(timeline);
+            StringAssert.Contains("search damage", timeline);
+            StringAssert.Contains("battle sources=", timeline);
+            StringAssert.Contains("opponent replay and grouping", timeline);
+            StringAssert.Contains("AI RanToCompletion", timeline);
+            StringAssert.DoesNotContain("AI queued", JsonConvert.SerializeObject(live.Save));
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
+    static void CheckBoardPlanning()
+    {
+        const int a = 36326160, b = 73810864;
+        var deck = DuelCatalog.Current.FromYdk("#main\n36326160\n36326160\n36326160\n73810864\n73810864");
+        EraDuelHost Start(string metadata)
+        {
+            var save = new EraDuelHost(deck, deck, new EraDuelRoster(), "Fixture", "Fixture",
+                true, false, 1, secondMetadata: metadata).Save;
+            save.seed = 3;
+            return EraDuelHost.Restore(save);
+        }
+        DuelState State(EraDuelHost host) => (DuelState)typeof(EraDuelHost)
+            .GetField("state", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(host);
+        int Summon(EraDuelHost host)
+        {
+            Assert.IsTrue(host.StepBot());
+            var move = host.Save.moves.Last();
+            Assert.AreEqual(Kind.Normal, move.kind);
+            return State(host).VisibleId(1, move.slot);
+        }
+        int normal = Summon(Start(null));
+        int preferred = normal == a ? b : a;
+        var goal = new DuelDecks.Goal { Name = "Other twin" };
+        goal.Requirements.Add(new DuelDecks.Requirement { CardId = preferred, Zone = CardZone.Monster, Column = 3 });
+        string Metadata() => JsonConvert.SerializeObject(new {
+            goals = DuelDecks.WriteGoals(new List<DuelDecks.Goal> { goal })
+        });
+        var guided = Start(Metadata());
+        Assert.AreEqual(preferred, Summon(guided), "A matching preset breaks an equal board score.");
+        int slot = guided.Save.moves.Last().slot;
+        Assert.AreEqual(3, State(guided).MonsterPosition(slot));
+        Assert.AreEqual(3, State(Reload(guided)).MonsterPosition(slot));
+
+        // A direct revival resolves without a second selection prompt.
+        // Practice must accept an NPC column without exposing it to seat zero.
+        var revival = Start(null);
+        var position = State(revival);
+        position.Add(a, 1, CardZone.Monster);
+        int sweet = position.Add(82699999, 1, CardZone.Graveyard);
+        Assert.IsTrue(position.TryActivate(1, sweet, 1));
+        const BindingFlags privateHost = BindingFlags.NonPublic | BindingFlags.Instance;
+        object Call(string method, params object[] args) =>
+            typeof(EraDuelHost).GetMethod(method, privateHost).Invoke(revival, args);
+        var resolve = new Move(Kind.Resolve) { columns = new[] { 4 } };
+        Assert.AreEqual(true, Call("CanChoosePlacement", resolve));
+        Assert.AreEqual(true, Call("CanPlayComboMove", resolve, 1, false));
+        CollectionAssert.IsEmpty((int[])Call("BoardPlacements", new Move(Kind.Resolve)));
+        Call("Apply", resolve);
+        Assert.AreEqual(4, position.MonsterPosition(sweet));
+
+        // On turn two the ordinary line follows through with an attack.
+        // Stopping immediately at the prescribed summon would lose damage.
+        var turnTwo = new DuelState(deck);
+        turnTwo.BeginPhase(Phase.Main, true);
+        turnTwo.Add(preferred, 1, CardZone.Hand);
+        var plan = typeof(EraDuelHost).GetMethod("PlanTurn", BindingFlags.NonPublic | BindingFlags.Static)
+            .Invoke(null, new object[] { turnTwo, deck, new List<DuelDecks.Goal> { goal } });
+        var path = (List<Move>)plan.GetType().GetField("moves", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(plan);
+        Assert.IsTrue(path.Any(m => m.kind == Kind.Attack), "A preset must not outrank higher damage.");
+
+        var many = new DuelDecks.Draft(deck) { Ruleset = DuelDecks.Ruleset.NoRules };
+        many.Goals.Add(goal);
+        var db = DuelCatalog.Current.FromJson(many.Json());
+        var unrestricted = new EraDuelHost(db, db, new EraDuelRoster(), "Fixture", "Fixture",
+            firstMetadata: many.Json(), secondMetadata: many.Json());
+        Assert.AreEqual(goal.Name, DuelDecks.ReadGoals(Reload(unrestricted).Save.firstDeck).Single().Name);
+        goal.Requirements[0].CardId = 39905;
+        Assert.AreEqual(normal, Summon(Start(Metadata())), "Missing targets must preserve normal ranking.");
+    }
+
+    static void CheckAssignmentPreview()
+    {
+        var cards = new[]
+        {
+            new CardsDB.CardInfo { id = 39650, name = "Goblin", type = "Effect Monster", eraGender = "Male" },
+            new CardsDB.CardInfo { id = 39774, type = "Effect Monster", eraLinks = new[] { 1880 } },
+            new CardsDB.CardInfo { id = 159773, type = "Token", eraLinks = new[] { 1880, 1881, 1888 } },
+            new CardsDB.CardInfo { id = 39771, type = "Ritual Monster" }
+        };
+        var roster = new EraDuelRoster();
+        roster.Configure(cards);
+        var before = JsonConvert.SerializeObject(roster);
+        var preview = typeof(EraDuelRoster).GetMethod("PreviewAssignments", BindingFlags.Instance | BindingFlags.NonPublic);
+        var rows = ((IEnumerable<(CardsDB.CardInfo card, string name, bool temporary)>)preview.Invoke(
+            roster, new object[] { cards.Concat(cards) })).ToList();
+        CollectionAssert.AreEqual(new[] { 39650, 39774, 159773, 159773 }, rows.Select(row => row.card.id));
+        Assert.AreEqual(DuelNames.Card(cards[0]), rows[0].name);
+        Assert.IsTrue(rows[0].temporary);
+        Assert.AreEqual(before, JsonConvert.SerializeObject(roster));
+        var identities = new[] { 1880, 1881, 1888 };
+        for (int i = 0; i < identities.Length; i++)
+        {
+            var actor = EraDuelActors.FindProjection(identities[i]);
+            Assert.AreEqual(actor == null, rows[i + 1].temporary);
+            if (actor != null) Assert.AreEqual(actor.FullName, rows[i + 1].name);
+        }
+    }
+
+    static void CheckDarkDuelSetup()
+    {
+        var catalog = DuelCatalog.Current;
+        var draft = new DuelDecks.Draft { Ruleset = DuelDecks.Ruleset.NoRules };
+        var normal = catalog.AllCards.Single(c => c.id == 26077387);
+        foreach (var card in DuelDeckChecks.DistinctMain(catalog, normal).Take(30))
+            Assert.IsTrue(draft.Add(card));
+        var extra = catalog.AllCards.Single(c => c.id == 59650);
+        Assert.IsTrue(draft.AddSide(extra));
+        Assert.IsTrue(draft.Legal);
+        string plainJson = draft.Json();
+        var plain = catalog.FromJson(plainJson);
+        Assert.IsTrue(draft.Move(extra, false));
+        Assert.IsTrue(draft.Legal);
+        string extraOnlyJson = draft.Json();
+        var extraOnly = catalog.FromJson(extraOnlyJson);
+        Assert.IsTrue(draft.Remove(extra.id));
+        Assert.IsTrue(draft.Add(catalog.AllCards.Single(c => c.id == 39650)));
+        Assert.IsTrue(draft.Legal);
+        var mainOnly = catalog.FromJson(draft.Json());
+        foreach (bool practice in new[] { false, true })
+        {
+            var roster = new EraDuelRoster();
+            roster.BindDuelist(1, -1);
+            Assert.IsNull(roster.ResolveDuelist(1));
+            var ordinary = new EraDuelHost(plain, plain, roster, "Fixture", "Fixture", practice, false);
+            Assert.IsFalse(ordinary.DarkDuel);
+            Assert.IsFalse(ordinary.Save.reflectExperience);
+            var left = new EraDuelHost(mainOnly, plain, roster, "Fixture", "Fixture", practice, true);
+            Assert.IsTrue(left.DarkDuel);
+            var right = new EraDuelHost(plain, extraOnly, roster, "Fixture", "Fixture", practice, true,
+                firstMetadata: plainJson, secondMetadata: extraOnlyJson,
+                ruleset: practice ? DuelDecks.Ruleset.NoRules : DuelDecks.Ruleset.MasterRule,
+                banlist: practice ? "Example" : DuelDecks.DefaultBanlist);
+            Assert.IsTrue(right.DarkDuel);
+            var restored = EraDuelHost.Restore(JsonConvert.DeserializeObject<EraDuelSave>(JsonConvert.SerializeObject(right.Save)));
+            Assert.AreEqual(right.Save.ruleset, restored.Save.ruleset);
+            Assert.AreEqual(right.Save.banlist, restored.Save.banlist);
+            Assert.IsTrue(restored.DarkDuel);
+            Assert.IsTrue(restored.Save.reflectExperience);
+            Assert.IsNull(restored.Save.roster.ResolveDuelist(1));
+        }
+    }
+
+    static void CheckCampaignDeckKeys(EraDuelHost manual, EraDuelHost practice)
+    {
+        var root = new UnityEngine.GameObject("Duel deck key checks");
+        root.SetActive(false);
+        try
+        {
+            var campaign = root.AddComponent<scr_System_CampaignManager>();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            void Call(string method, object value) =>
+                typeof(scr_System_CampaignManager).GetMethod(method, flags).Invoke(campaign, new[] { value });
+            scr_System_CampaignManager_Serializable Capture()
+            {
+                var state = new scr_System_CampaignManager_Serializable();
+                Call("SaveDuelState", state);
+                return state;
+            }
+            Call("SetDuelHost", manual);
+            Assert.AreEqual(manual.Save.firstModule, Capture().LastPlayerDeckKey);
+            Call("SetDuelHost", null);
+            Call("SetDuelHost", practice);
+            Assert.AreSame(practice.Save, Capture().ActiveDuel);
+            Call("SetDuelHost", null);
+            var saved = JsonConvert.SerializeObject(Capture());
+            Call("LoadDuelState", null);
+            Assert.IsNull(Capture().LastPlayerDeckKey);
+            Assert.IsNull(Capture().LastOpponentDeckKey);
+            Call("LoadDuelState", JsonConvert.DeserializeObject<scr_System_CampaignManager_Serializable>(saved));
+            var loaded = Capture();
+            Assert.IsNull(loaded.ActiveDuel);
+            Assert.AreEqual(practice.Save.firstModule, loaded.LastPlayerDeckKey);
+            Assert.AreEqual(practice.Save.secondModule, loaded.LastOpponentDeckKey);
+            Call("LoadDuelState", JsonConvert.DeserializeObject<scr_System_CampaignManager_Serializable>("{}"));
+            Assert.IsNull(Capture().LastPlayerDeckKey);
+            Assert.IsNull(Capture().LastOpponentDeckKey);
+        }
+        finally { UnityEngine.Object.DestroyImmediate(root); }
+    }
+
     public static void Run()
     {
+        CheckAssignmentPreview();
+        CheckDarkDuelSetup();
+        CheckBoardPlanning();
         CheckCalculator();
         CheckPlacement();
         CheckMultiplePlacements();
@@ -255,10 +628,14 @@ public static class EraPracticeChecks
         // files. Restore must use the two snapshots, including the opponent's.
         var save = new EraDuelHost(first,second,new EraDuelRoster(),
             "Custom/Goblins","Custom/Machines",true,false).Save;
+        // Legacy practice journals could have both flags off even with ERA decks.
+        save.darkDuel = false;
         save.seed = 1;
         var host = EraDuelHost.Restore(save);
         Assert.IsTrue(host.Save.practice);
+        Assert.IsFalse(host.DarkDuel);
         Assert.IsFalse(host.Save.reflectExperience);
+        CheckCampaignDeckKeys(manual, host);
         CheckCanvas(host, true);
         Assert.IsFalse(host.Board().Any(x => x.label.StartsWith("P2 · Hand · #") ||
             x.label.StartsWith("P2 · ExtraDeck · #")));
@@ -273,9 +650,19 @@ public static class EraPracticeChecks
         // The seeded bot summons a Machine while the player holds Ambush.
         // Pass responses, including one that crosses a save boundary.
         bool response = false;
+        var trace = new List<string>();
+        var directHits = new List<(int card, int atk, int remaining)>();
+        var declared = new HashSet<int>();
+        var stateField = typeof(EraDuelHost).GetField("state", BindingFlags.NonPublic | BindingFlags.Instance);
+        int attacker = -1;
         for (int i = 0; i < 120 && !host.Finished && !host.Status.StartsWith("Turn 3 · P1"); i++)
         {
             int before = host.Save.moves.Count;
+            var state = (DuelState)stateField.GetValue(host);
+            int lp = state.Life(0);
+            var step = state.CurrentDamageStep;
+            int? atk = attacker >= 0 ? state.VisibleAttack(1, attacker) : null;
+            int? def = attacker >= 0 ? state.VisibleDefense(1, attacker) : null;
             if (!host.StepBot())
             {
                 var rows = host.Options();
@@ -294,11 +681,79 @@ public static class EraPracticeChecks
                 Assert.IsTrue(host.Save.log.Last().debug);
             }
             Assert.AreEqual(before + 1,host.Save.moves.Count);
+            var command = host.Save.moves.Last();
+            state = (DuelState)stateField.GetValue(host);
+            if (command.kind == Kind.Attack)
+            {
+                attacker = command.slot;
+                Assert.IsTrue(declared.Add(attacker), "Unexpected repeat attack.");
+                Assert.AreEqual(-1, command.target, "Player passed on an empty field.");
+                Assert.AreEqual(1, state.Controller(attacker));
+                Assert.AreEqual(CardZone.Monster, state.Zone(attacker));
+                Assert.AreEqual(Phase.Battle, state.CurrentPhase);
+                Assert.AreEqual(host.Save.initialCards[attacker], state.VisibleId(1, attacker));
+            }
+            if (command.kind == Kind.Attack || command.kind == Kind.Normal || command.kind == Kind.Summon ||
+                command.kind == Kind.Activate)
+                trace.Add($"{before} {command.kind} #{command.slot} card {host.Save.initialCards[command.slot]} {command.ability}");
+            if (lp != state.Life(0))
+            {
+                Assert.AreEqual(Kind.Damage, command.kind);
+                Assert.AreEqual(DamageStep.Calculation, step);
+                Assert.IsTrue(atk.HasValue);
+                Assert.AreEqual(System.Math.Max(0, lp - atk.Value), state.Life(0));
+                directHits.Add((host.Save.initialCards[attacker], atk.Value, state.Life(0)));
+                trace.Add($"{before} {command.kind} {step} attacker #{attacker} ATK {atk} DEF {def} LP {lp} -> {state.Life(0)}");
+            }
         }
+        // Restore validates every move against the offers on its original
+        // board, replays costs and choices, and reconstructs the result.
+        Reload(host);
+        UnityEngine.Debug.Log("Practice journal verified " + host.Status + "\n" + string.Join("\n", trace));
         Assert.IsTrue(response, "Expected the human's response window during the bot turn.");
         Assert.IsTrue(host.Save.moves.Any(m => m.kind == Kind.Normal && m.slot >= 55));
         Assert.IsTrue(host.Save.moves.Any(m => m.kind == Kind.Activate && m.slot >= 55));
         Assert.IsTrue(host.Save.moves.Any(m => m.kind == Kind.Attack && m.slot >= 55));
+        CollectionAssert.AreEqual(new[] { (39901, 3900, 4100), (39907, 3500, 600), (39903, 2700, 0) }, directHits);
+        Assert.IsTrue(host.Finished && host.Status.StartsWith("Turn 2 · P2"), host.Status);
+        Assert.AreEqual(8000, ((DuelState)stateField.GetValue(host)).Life(1));
+        Assert.IsFalse(host.History(false).Any(line => line.EndsWith(" · Pass")));
+        CheckPracticeHandoff(first);
+    }
+
+    // Both Pawns allow Ambush and can attack together. With no Fusion
+    // monsters or ATK boosts the two attacks cannot end the duel.
+    static void CheckPracticeHandoff(CardsDB first)
+    {
+        var pawns = DuelCatalog.Current.FromYdk("#main\n39903\n39903\n39903\n39904\n39904\n39904");
+        var save = new EraDuelHost(first, pawns, new EraDuelRoster(), "Custom/Goblins", "Custom/Pawns", true, false).Save;
+        save.darkDuel = false;
+        save.seed = 1;
+        var host = EraDuelHost.Restore(save);
+        host.Options().Single(x => x.label == "Proceed · End").run();
+        host.Options().Single(x => x.label == "Next turn").run();
+        Assert.IsTrue(host.Status.StartsWith("Turn 2 · P2"));
+        host = Reload(host);
+        bool resumed = false;
+        for (int i = 0; i < 120 && !host.Finished && !host.Status.StartsWith("Turn 3 · P1"); i++)
+        {
+            int before = host.Save.moves.Count;
+            if (!host.StepBot())
+            {
+                var rows = host.Options();
+                Assert.IsFalse(rows.Any(x => x.label.StartsWith("P2 · ")), host.Status);
+                Assert.IsTrue(rows.Any(x => x.run != null && x.label != "Pass"));
+                if (!resumed) { host = Reload(host); resumed = true; }
+                host.Options().Single(x => x.label == "Pass").run();
+                Assert.IsTrue(host.Save.log.Last().debug);
+            }
+            Assert.AreEqual(before + 1, host.Save.moves.Count);
+        }
+        Assert.IsTrue(resumed, "Expected response before turn handoff.");
+        Assert.IsTrue(host.Save.moves.Any(m => m.kind == Kind.Normal && m.slot >= 55));
+        Assert.IsTrue(host.Save.moves.Any(m => m.kind == Kind.Activate && m.slot >= 55));
+        Assert.IsTrue(host.Save.moves.Any(m => m.kind == Kind.Attack && m.slot >= 55));
+        Assert.IsFalse(host.Finished);
         Assert.IsTrue(host.Status.StartsWith("Turn 3 · P1"),host.Status);
         Assert.IsFalse(host.History(false).Any(line => line.EndsWith(" · Pass")));
         Reload(host);

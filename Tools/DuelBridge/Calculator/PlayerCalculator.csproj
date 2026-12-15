@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Rules>../../../Assets/Scripts/OCG</Rules>
+    <DefineConstants>$(DefineConstants);DUEL_BRIDGE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Rules)/BoardRanking.cs;$(Rules)/CardAdvantage.cs;$(Rules)/DisruptionSearch.cs;
+                      $(Rules)/PhasedBattle.cs;$(Rules)/PhasedResponses.cs;$(Rules)/OpponentTurnChecks.cs"
+             Link="Rules/%(Filename)%(Extension)" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildToolsPath)/Newtonsoft.Json.dll" />
+    <Compile Include="$(Rules)/DuelDecks.cs;$(Rules)/DeckProbability.cs;$(Rules)/EraDuelCalculator.cs;
+                      $(Rules)/EraDuelSave.cs;$(Rules)/EraDuelHost.cs;$(Rules)/ComboAcceleration.cs;
+                      $(Rules)/ComboKnowledge.cs;$(Rules)/EraComboPlanner.cs;$(Rules)/EraComboComponents.cs;
+                      $(Rules)/EraComboShortcuts.cs;$(Rules)/OpponentTurnPlanner.cs" Link="Rules/%(Filename)%(Extension)" />
+    <Compile Include="$(Rules)/EraBoardGroups.cs;$(Rules)/EraComboExecution.cs" Link="Rules/%(Filename)%(Extension)" />
+    <Compile Include="$(Rules)/DuelDamage.cs" Link="Rules/DuelDamage.cs" />
+    <Compile Include="$(Rules)/DuelEra*.cs" Link="Rules/%(Filename)%(Extension)" />
+    <Compile Include="$(Rules)/DuelBranded.cs" Link="Rules/DuelBranded.cs" />
+    <Compile Include="$(Rules)/Duel*Support.cs" Link="Rules/%(Filename)%(Extension)" />
+    <Compile Include="$(Rules)/DuelWitchcrafter.cs" Link="Rules/DuelWitchcrafter.cs" />
+    <Compile Include="$(Rules)/DuelDracotail.cs" Link="Rules/DuelDracotail.cs" />
+    <Compile Include="$(Rules)/DuelForest.cs" Link="Rules/DuelForest.cs" />
+    <Compile Include="$(Rules)/DeckCatalog.cs;$(Rules)/ComponentKnowledge.cs" Link="Rules/%(Filename)%(Extension)" />
+    <Compile Include="$(Rules)/DuelStriker.cs;$(Rules)/DuelElfnote.cs;$(Rules)/DuelTactics.cs;$(Rules)/DuelSynchro.cs" Link="Rules/%(Filename)%(Extension)" />
+    <Compile Include="$(Rules)/cards.cs;$(Rules)/CardDefinitions.cs;$(Rules)/FieldRegistry.cs;
+                      $(Rules)/ComboAssembly.cs;$(Rules)/ComboBoard.cs;$(Rules)/ComboDiscovery.cs;
+                      $(Rules)/ComboTraining.cs;$(Rules)/ComboPlanning.cs;$(Rules)/EraBoardEvaluation.cs;
+                      $(Rules)/DeckAnalysis.cs;$(Rules)/DeckAnalysisSearch.cs;
+                      $(Rules)/DuelAbility.cs;$(Rules)/DuelChain.cs;$(Rules)/DuelEquipment.cs;
+                      $(Rules)/DuelMaterials.cs;$(Rules)/DuelProcedures.cs;$(Rules)/DuelState.cs;
+                      $(Rules)/DuelWatch.cs" Link="Rules/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

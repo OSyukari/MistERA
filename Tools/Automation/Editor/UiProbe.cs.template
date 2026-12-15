@@ -213,11 +213,56 @@ namespace MistEraAutomation
 
         public static void Hover(int id) => MoveTo(Resolve(id), false);
 
-        public static void Click(int id)
+        public static void Drag(int from, int to)
+        {
+            var source = Resolve(from);
+            var target = Resolve(to);
+            var p = MoveTo(source, true);
+            Canvas.ForceUpdateCanvases();
+            p.pointerCurrentRaycast = p.pointerPressRaycast = Ray(p);
+            var hit = p.pointerPressRaycast.gameObject;
+            if (!Enabled(source) || !Enabled(target) || !RoutesTo(source, hit, true) ||
+                ExecuteEvents.GetEventHandler<IDragHandler>(hit) != source)
+                throw new InvalidOperationException("Expected an unobstructed draggable control");
+            p.pressPosition = p.position;
+            p.pointerDrag = source;
+            p.pointerPress = ExecuteEvents.ExecuteHierarchy(hit, p, ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(source, p, ExecuteEvents.initializePotentialDrag);
+            try
+            {
+                ExecuteEvents.Execute(source, p, ExecuteEvents.beginDragHandler);
+                p.dragging = true;
+                var end = MoveTo(target, false);
+                p.delta = end.position - p.position;
+                p.position = end.position;
+                p.pointerCurrentRaycast = end.pointerCurrentRaycast;
+                ExecuteEvents.Execute(source, p, ExecuteEvents.dragHandler);
+                if (p.pointerPress) ExecuteEvents.Execute(p.pointerPress, p, ExecuteEvents.pointerUpHandler);
+                p.pointerPress = null;
+                p.pointerCurrentRaycast = Ray(p);
+                var release = p.pointerCurrentRaycast.gameObject;
+                if (!target || !Enabled(target) || !RoutesTo(target, release, false) ||
+                    ExecuteEvents.GetEventHandler<IDropHandler>(release) != target ||
+                    !ExecuteEvents.Execute(target, p, ExecuteEvents.dropHandler))
+                    throw new InvalidOperationException("Drop did not reach the requested control");
+            }
+            finally
+            {
+                if (p.pointerPress) ExecuteEvents.Execute(p.pointerPress, p, ExecuteEvents.pointerUpHandler);
+                if (source) ExecuteEvents.Execute(source, p, ExecuteEvents.endDragHandler);
+            }
+        }
+
+        public static void Click(int id, bool right = false)
         {
             var target = Resolve(id);
             if (!Enabled(target)) throw new InvalidOperationException("Disabled control");
             var p = MoveTo(target, true);
+            if (right)
+            {
+                p.pointerId = -2;
+                p.button = PointerEventData.InputButton.Right;
+            }
             Canvas.ForceUpdateCanvases();
             p.pointerCurrentRaycast = p.pointerPressRaycast = Ray(p);
             var hit = p.pointerPressRaycast.gameObject;

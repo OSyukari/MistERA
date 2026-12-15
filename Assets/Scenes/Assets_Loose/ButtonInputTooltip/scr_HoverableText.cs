@@ -130,7 +130,12 @@ public class scr_HoverableText : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         this.m_TextMeshPro = GetComponent<TextMeshProUGUI>();
         this.button = GetComponent<scr_SelectableText>();
-        if (this.GetComponent<scr_SelectableText>() == null) this.m_TextMeshPro.text = replaceText != "" ? LocalizeDictionary.QueryThenParse(replaceText) : LocalizeDictionary.QueryThenParse(this.m_TextMeshPro.text);
+        if (button == null)
+        {
+            // An explicit clear before Awake must not restore the prefab's preview caption.
+            string caption = hasPendingText || replaceText != "" ? replaceText : m_TextMeshPro.text;
+            m_TextMeshPro.text = string.IsNullOrEmpty(caption) ? "" : LocalizeDictionary.QueryThenParse(caption);
+        }
         this.m_TextMeshPro.font = scr_System_CentralControl.current.Font;
         this.m_TextMeshPro.UpdateFontAsset();
         this.m_TextMeshPro.verticalAlignment = VerticalAlignmentOptions.Geometry;
@@ -166,6 +171,7 @@ public class scr_HoverableText : MonoBehaviour, IPointerEnterHandler, IPointerEx
     }
 
     public string replaceText = "";
+    private bool hasPendingText;
     public string Text
     {
         get
@@ -178,7 +184,8 @@ public class scr_HoverableText : MonoBehaviour, IPointerEnterHandler, IPointerEx
         if (this.m_TextMeshPro == null || this.m_TextMeshPro.text == null)
         {
             // fallback
-            replaceText = text;
+            hasPendingText = true;
+            replaceText = text ?? "";
             return;
         }
         if (text == null) text = "";

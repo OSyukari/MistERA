@@ -4,7 +4,11 @@ using System.IO;
 using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+#if DUEL_BRIDGE
+using Debug = MistEra.Duels.PlayerCalculator;
+#elif !DUEL_DIAGNOSTICS
 using UnityEngine;
+#endif
 using Card = CardsDB.CardInfo;
 
 namespace MistEra.Duels
@@ -13,7 +17,18 @@ namespace MistEra.Duels
     // An active match retains its own immutable JSON, independent of this library.
     public static class DuelDecks
     {
+        // NoRules is the persisted identifier for ERAOCG in existing decks and saves.
         public enum Ruleset { MasterRule, NoRules }
+        public enum DeckIssue { None, Empty, Main, Extra, Side, Copies, EraMain }
+
+        static DeckIssue SizeIssue(Ruleset rule, int main, int extra, int side)
+        {
+            if (rule == Ruleset.NoRules)
+                return main == 0 ? DeckIssue.Empty : main < 30 ? DeckIssue.EraMain : DeckIssue.None;
+            if (main < 40 || main > 60) return DeckIssue.Main;
+            if (extra > 15) return DeckIssue.Extra;
+            return side > 15 ? DeckIssue.Side : DeckIssue.None;
+        }
         public const string DefaultBanlist = "None";
         public const int MaxSignatures = 3;
 
@@ -69,12 +84,51 @@ namespace MistEra.Duels
             public string banlist { get; }
             public IReadOnlyList<int> signatures { get; }
             public Breakdown details { get; }
+            public Breakdown sideDetails { get; }
             public bool custom { get; }
             public string json { get; }
+            public string loadError { get; }
             public bool legal { get; }
+            public bool hasEraCards { get; }
             public int main { get; }
             public int extra { get; }
+            public int side { get; }
+            public DeckIssue issue { get; }
+            readonly bool overCopyLimit;
+
+            public DeckIssue IssueFor(Ruleset rule)
+            {
+                var size = SizeIssue(rule, main, extra, side);
+                return size == DeckIssue.None && overCopyLimit ? DeckIssue.Copies : size;
+            }
+
+            public bool MatchesBanlist(string selected) =>
+                string.Equals(banlist, NormalizeBanlist(selected), StringComparison.OrdinalIgnoreCase);
+
+            public bool Playable(Ruleset rule, string selected) =>
+                loadError == null && IssueFor(rule) == DeckIssue.None && MatchesBanlist(selected);
+
+            // Record the selected ruleset in the match snapshot.
+            public string MatchJson(Ruleset rule)
+            {
+                if (rule == ruleset) return json;
+                var root = JObject.Parse(json);
+                root["ruleset"] = rule.ToString();
+                return root.ToString(Formatting.None);
+            }
             internal readonly string source;
+
+            // Picker-only rows never reserve a playable key, even when a later deck shares this stem.
+            internal Entry(string relativePath, bool isCustom, string error)
+            {
+                key = "Unreadable/" + relativePath;
+                custom = isCustom;
+                name = Path.GetFileName(relativePath);
+                fileName = Path.GetFileNameWithoutExtension(relativePath);
+                loadError = error;
+                legal = false;
+                signatures = Array.Empty<int>();
+            }
 
             internal Entry(string stem, bool isCustom, string text, Draft deck, string relative = null)
             {
@@ -82,46 +136,430 @@ namespace MistEra.Duels
                 fileName = stem;
                 key = relative == null ? (custom ? "Custom/" : "Default/") + stem : "Preset/" + relative;
                 customName = deck.Name ?? "";
+#if DUEL_BRIDGE || DUEL_DIAGNOSTICS
+                name = !string.IsNullOrWhiteSpace(customName) ? customName : stem;
+#else
                 string labelKey = "phone_duel_" + stem;
                 name = !string.IsNullOrWhiteSpace(customName) ? customName
                     : !custom && LocalizeDictionary.HasKey(labelKey)
                     ? LocalizeDictionary.QueryThenParse(labelKey) : stem;
+#endif
                 if (relative != null) name = relative;
                 description = deck.Description ?? "";
                 ruleset = deck.Ruleset;
                 banlist = NormalizeBanlist(deck.Banlist);
                 signatures = deck.Signatures.ToArray();
                 details = deck.GetBreakdown();
+                sideDetails = deck.GetSideBreakdown();
                 source = text;
                 json = deck.Json();
                 main = deck.Main;
                 extra = deck.Extra;
-                legal = deck.Legal;
+                side = deck.Side;
+                overCopyLimit = deck.ExceedsCopyLimit();
+                issue = IssueFor(ruleset);
+                legal = issue == DeckIssue.None;
+                hasEraCards = deck.HasEraCards();
             }
         }
 
         public static bool Deckable(Card card) =>
             card.type != "Token" && (card.id < 79840 || card.id > 79848);
 
+        internal static bool IsEraCard(Card card) =>
+            card.tags?.Contains("E.R.A") == true;
+
         public static string NormalizeBanlist(string value) =>
             string.IsNullOrWhiteSpace(value) ? DefaultBanlist : value.Trim();
+
+        static int Identity(Card card) => card.deckIdentity > 0 ? card.deckIdentity :
+            card.alias > 0 ? card.alias : card.id;
+
+        static bool SameCard(Card a, Card b) => a.name == b.name || Identity(a) == Identity(b);
+
+        // A restriction on one printing applies even if the deck contains only another.
+        internal static void PrepareCopyLimits(List<Card> cards)
+        {
+            // A same-name printing and an alias can both point to the same original.
+            var names = new Dictionary<string, int>(StringComparer.Ordinal);
+            var links = new Dictionary<int, int>();
+            int Root(int id)
+            {
+                while (links.TryGetValue(id, out int next)) id = next;
+                return id;
+            }
+            void Join(int a, int b)
+            {
+                a = Root(a);
+                b = Root(b);
+                if (a != b) links[a] = b;
+            }
+            foreach (var card in cards)
+            {
+                if (card.alias > 0) Join(card.id, card.alias);
+                if (names.TryGetValue(card.name, out int first)) Join(card.id, first);
+                else names.Add(card.name, card.id);
+            }
+            var byIdentity = new Dictionary<int, Dictionary<string, int>>();
+            foreach (var source in cards)
+            {
+                source.deckIdentity = Root(source.id);
+                if (!(source.banlist_info is JObject info)) continue;
+                foreach (var entry in info.Properties())
+                {
+                    string name = entry.Name.StartsWith("ban_", StringComparison.OrdinalIgnoreCase)
+                        ? entry.Name.Substring(4).ToUpperInvariant() : entry.Name;
+                    name = NormalizeBanlist(name);
+                    if (name.Equals(DefaultBanlist, StringComparison.OrdinalIgnoreCase)) continue;
+                    int limit;
+                    switch ((string)entry.Value)
+                    {
+                        case "Forbidden": limit = 0; break;
+                        case "Limited": limit = 1; break;
+                        case "Semi-Limited": limit = 2; break;
+                        case "Unlimited":
+                        case "Unrestricted": limit = 3; break;
+                        default: throw new JsonSerializationException("Invalid banlist status for " + source.id + " on " + name);
+                    }
+                    if (!byIdentity.TryGetValue(source.deckIdentity, out var limits))
+                        byIdentity.Add(source.deckIdentity, limits = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase));
+                    if (!limits.TryGetValue(name, out int current) || limit < current) limits[name] = limit;
+                }
+            }
+            foreach (var card in cards) byIdentity.TryGetValue(card.deckIdentity, out card.deckLimits);
+        }
+
+        public enum Position { Any, Attack, Defense, FaceUp, FaceDown }
+
+        public sealed class Requirement
+        {
+            public int CardId;
+            public int Count = 1;
+            public CardZone Zone;
+            // Physical monster columns 0..6, back row 0..4, Field Zone 5 (including Set cards).
+            public int Column = -1;
+            public Position Position;
+            public int HostId;
+            public bool Opponent;
+
+            public int Controller(int player) => Opponent ? 1 - player : player;
+
+            internal Requirement Copy(bool mirror = false)
+            {
+                var result = (Requirement)MemberwiseClone();
+                if (mirror && Column >= 0)
+                {
+                    if (Column < 5) result.Column = 4 - Column;
+                    else if (Zone == CardZone.Monster) result.Column = Column == 5 ? 6 : 5;
+                }
+                return result;
+            }
+
+            internal bool Accepts(DuelState state, int player, int slot)
+            {
+                if (state.Zone(slot) != Zone || CardId <= 0) return false;
+                if (Opponent)
+                {
+                    if ((Zone != CardZone.Monster && Zone != CardZone.BackRow) ||
+                        state.Controller(slot) != Controller(player)) return false;
+                    // A token supplied by the player remains known across a change of control.
+                    if (state.VisibleId(player, slot) == 0 &&
+                        (state.Owner(slot) != player || state.EraCard(slot).type != "Token")) return false;
+                }
+                else if (Zone == CardZone.Attached)
+                {
+                    int host = state.AttachedTo(slot);
+                    if (host < 0 || state.Controller(host) != player ||
+                        HostId != 0 && state.EraCard(host).id != HostId) return false;
+                }
+                else if (state.Controller(slot) != player) return false;
+                var card = state.EraCard(slot);
+                if (card.id != CardId) return false;
+                bool up = state.FaceUp(slot);
+                if (Column != -1)
+                {
+                    int location = Zone == CardZone.Monster ? state.MonsterPosition(slot) : state.Column(slot);
+                    if (Column != location) return false;
+                }
+                return Position switch
+                {
+                    Position.Any => true,
+                    Position.FaceDown => !up,
+                    Position.FaceUp => up,
+                    Position.Attack => Zone == CardZone.Monster && up && !state.EraDefending(slot),
+                    Position.Defense => Zone == CardZone.Monster && up && state.EraDefending(slot),
+                    _ => false
+                };
+            }
+        }
+
+        public sealed class Goal
+        {
+            public string Name = "";
+            internal int? MaxSummons;
+            public readonly List<Requirement> Requirements = new List<Requirement>();
+            // Alternative legal destinations for intermediate plays. These cards
+            // need not remain on the final board or be played at all.
+            public readonly List<Requirement> Placements = new List<Requirement>();
+            public readonly List<Goal> Alternatives = new List<Goal>();
+
+            public Goal Copy()
+            {
+                var result = CopyBoard();
+                foreach (var alternative in Alternatives)
+                {
+                    var copy = alternative.CopyBoard();
+                    copy.MaxSummons = MaxSummons;
+                    result.Alternatives.Add(copy);
+                }
+                return result;
+            }
+
+            public Goal CopyBoard(bool mirror = false)
+            {
+                var result = new Goal { Name = Name, MaxSummons = MaxSummons };
+                foreach (var requirement in Requirements) result.Requirements.Add(requirement.Copy(mirror));
+                foreach (var placement in Placements) result.Placements.Add(placement.Copy(mirror));
+                return result;
+            }
+
+            public bool Matches(DuelState state, int player)
+            {
+                if (state.ChainCount != 0 || state.PendingChoice || state.EraBattle ||
+                    MaxSummons.HasValue && state.SummonCount(player) > MaxSummons.Value) return false;
+                Progress(state, player, out bool complete);
+                if (complete) return true;
+                foreach (var alternative in Alternatives)
+                {
+                    alternative.Progress(state, player, out complete);
+                    if (complete) return true;
+                }
+                return false;
+            }
+
+            // An unconstrained requirement and an exact one may compete for the same
+            // physical copy. Reassign earlier matches along an augmenting path.
+            internal int Progress(DuelState state, int player, out bool complete)
+            {
+                if (MaxSummons.HasValue && state.SummonCount(player) > MaxSummons.Value)
+                {
+                    complete = false;
+                    return 0;
+                }
+                int[] assigned = new int[state.Count], seen = new int[state.Count];
+                int matched = 0, attempt = 0;
+                complete = Requirements.Count != 0;
+                for (int i = 0; i < Requirements.Count; i++)
+                {
+                    if (Requirements[i].Count < 1) complete = false;
+                    for (int n = 0; n < Requirements[i].Count; n++)
+                    {
+                        attempt++;
+                        if (!Assign(i)) { complete = false; break; }
+                        matched++;
+                    }
+                }
+                return matched;
+
+                bool Assign(int index)
+                {
+                    for (int slot = 0; slot < state.Count; slot++)
+                    {
+                        if (seen[slot] == attempt || !Requirements[index].Accepts(state, player, slot)) continue;
+                        seen[slot] = attempt;
+                        if (assigned[slot] != 0 && !Assign(assigned[slot] - 1)) continue;
+                        assigned[slot] = index + 1;
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        }
+
+        public static JArray WriteGoals(List<Goal> goals)
+        {
+            var output = new JArray();
+            foreach (var goal in goals)
+            {
+                var entry = new JObject { ["name"] = goal.Name };
+                if (goal.MaxSummons.HasValue)
+                {
+                    if (goal.MaxSummons.Value < 0) throw new JsonSerializationException("Invalid endboard maxSummons.");
+                    entry["maxSummons"] = goal.MaxSummons.Value;
+                }
+                WriteBoard(entry, goal);
+                if (goal.Alternatives.Count != 0)
+                {
+                    var alternatives = new JArray();
+                    foreach (var board in goal.Alternatives)
+                    {
+                        if (board.Alternatives.Count != 0)
+                            throw new JsonSerializationException("Nested endboard alternatives are invalid.");
+                        var option = new JObject();
+                        WriteBoard(option, board);
+                        alternatives.Add(option);
+                    }
+                    entry["alternatives"] = alternatives;
+                }
+                output.Add(entry);
+            }
+            return output;
+
+            static void WriteBoard(JObject entry, Goal goal)
+            {
+                entry["requirements"] = WriteRows(goal.Requirements);
+                if (goal.Placements.Count != 0) entry["placements"] = WriteRows(goal.Placements);
+            }
+
+            static JArray WriteRows(List<Requirement> items)
+            {
+                var rows = new JArray();
+                foreach (var item in items)
+                {
+                    var row = new JObject
+                    {
+                        ["cardId"] = item.CardId, ["count"] = item.Count, ["zone"] = item.Zone.ToString(),
+                        ["column"] = item.Column, ["position"] = item.Position.ToString(), ["hostId"] = item.HostId
+                    };
+                    if (item.Opponent) row["opponent"] = true;
+                    rows.Add(row);
+                }
+                return rows;
+            }
+        }
+
+        public static List<Goal> ReadGoals(string json) =>
+            ParseGoals(string.IsNullOrWhiteSpace(json) ? null : JObject.Parse(json)["goals"]);
+
+        static List<Goal> ParseGoals(JToken token)
+        {
+            var result = new List<Goal>();
+            if (token == null) return result;
+            if (!(token is JArray presets)) throw new JsonSerializationException("Expected goals array.");
+            foreach (var preset in presets)
+            {
+                if (!(preset is JObject obj) || obj["name"]?.Type != JTokenType.String)
+                    throw new JsonSerializationException("Invalid endboard goal.");
+                var goal = ReadBoard(obj);
+                goal.Name = (string)obj["name"];
+                if (obj["maxSummons"] != null)
+                {
+                    int limit = Number(obj, "maxSummons", -1);
+                    if (limit < 0) throw new JsonSerializationException("Invalid endboard maxSummons.");
+                    goal.MaxSummons = limit;
+                }
+                if (obj["alternatives"] != null)
+                {
+                    if (!(obj["alternatives"] is JArray alternatives))
+                        throw new JsonSerializationException("Expected alternatives array.");
+                    foreach (var option in alternatives)
+                    {
+                        if (!(option is JObject board) || board["alternatives"] != null)
+                            throw new JsonSerializationException("Invalid endboard alternative.");
+                        var alternative = ReadBoard(board);
+                        alternative.MaxSummons = goal.MaxSummons;
+                        goal.Alternatives.Add(alternative);
+                    }
+                }
+                result.Add(goal);
+            }
+            return result;
+
+            static Goal ReadBoard(JObject obj)
+            {
+                if (!(obj["requirements"] is JArray conditions))
+                    throw new JsonSerializationException("Expected requirements array.");
+                var goal = new Goal();
+                ReadRows(conditions, goal.Requirements, false);
+                if (obj["placements"] != null)
+                {
+                    if (!(obj["placements"] is JArray placements))
+                        throw new JsonSerializationException("Expected placements array.");
+                    ReadRows(placements, goal.Placements, true);
+                }
+                return goal;
+            }
+
+            static void ReadRows(JArray rows, List<Requirement> destination, bool placement)
+            {
+                foreach (var entry in rows)
+                {
+                    if (!(entry is JObject row) || !Enum.TryParse(row["zone"]?.ToString(), out CardZone zone) ||
+                        !Enum.IsDefined(typeof(CardZone), zone) || zone == CardZone.None ||
+                        !Enum.TryParse(row["position"]?.ToString() ?? "Any", out Position position) ||
+                        !Enum.IsDefined(typeof(Position), position) ||
+                        row["opponent"] != null && row["opponent"].Type != JTokenType.Boolean)
+                        throw new JsonSerializationException("Invalid endboard location.");
+                    var item = new Requirement
+                    {
+                        CardId = Number(row, "cardId", 0), Count = Number(row, "count", 1),
+                        Column = Number(row, "column", -1), HostId = Number(row, "hostId", 0),
+                        Zone = zone, Position = position, Opponent = (bool?)row["opponent"] ?? false
+                    };
+                    if ((item.Opponent || placement) && zone != CardZone.Monster && zone != CardZone.BackRow ||
+                        item.CardId < 1 || item.Count < 1 || item.HostId < 0 || item.Column < (placement ? 0 : -1) ||
+                        item.Column > (zone == CardZone.Monster ? 6 : zone == CardZone.BackRow ? 5 : -1))
+                        throw new JsonSerializationException("Invalid endboard requirement.");
+                    destination.Add(item);
+                }
+            }
+
+            static int Number(JObject row, string key, int fallback)
+            {
+                if (row[key] == null) return fallback;
+                if (row[key].Type == JTokenType.Integer && int.TryParse(row[key].ToString(), out int n)) return n;
+                throw new JsonSerializationException("Invalid endboard " + key);
+            }
+        }
 
         public sealed class Draft
         {
             readonly Dictionary<int, (Card card, int count)> slots = new Dictionary<int, (Card, int)>();
+            Dictionary<int, (Card card, int count)> sideSlots = new Dictionary<int, (Card, int)>();
             readonly List<int> signatures = new List<int>(MaxSignatures);
             public string Name { get; set; } = "";
             public string Description { get; set; } = "";
             public Ruleset Ruleset { get; set; } = Ruleset.MasterRule;
             public string Banlist { get; set; } = CampaignDefaultBanlist();
+            public int HandSize = 5;
+            public readonly List<DeckProbability.Category> Categories = new List<DeckProbability.Category>();
+            public readonly List<Goal> Goals = new List<Goal>();
+            internal int MainCopies(int id) => slots.TryGetValue(id, out var slot) && slot.card.recipe == null ? slot.count : 0;
+            // Left, middle, right. Card IDs are positive, so zero reserves an empty position.
+            // Trailing empty positions are omitted to keep compact legacy lists unchanged.
             public IReadOnlyList<int> Signatures => signatures;
+            public int SignatureCount
+            {
+                get
+                {
+                    int count = 0;
+                    foreach (int id in signatures)
+                        if (id != 0) count++;
+                    return count;
+                }
+            }
             public int Main { get; private set; }
             public int Extra { get; private set; }
-            public bool Legal => Ruleset == Ruleset.NoRules
-                ? Main >= 1
-                : Main >= 40 && Main <= 60 && Extra <= 15 && WithinCopyLimit();
+            public int Side { get; private set; }
+            public DeckIssue Issue => IssueFor(Ruleset);
+            internal DeckIssue IssueFor(Ruleset rule)
+            {
+                var size = SizeIssue(rule, Main, Extra, Side);
+                if (size != DeckIssue.None) return size;
+                return ExceedsCopyLimit() ? DeckIssue.Copies : DeckIssue.None;
+            }
+            public bool Legal => Issue == DeckIssue.None;
             public int Count(int id) => slots.TryGetValue(id, out var slot) ? slot.count : 0;
-            public bool IsSignature(int id) => signatures.Contains(id);
+            public int SideCount(int id) => sideSlots.TryGetValue(id, out var slot) ? slot.count : 0;
+            public bool IsSignature(int id) => id > 0 && signatures.Contains(id);
+
+            internal bool HasEraCards()
+            {
+                // Catalog definitions have zero copies. The draft owns both main and extra counts.
+                foreach (var slot in slots.Values)
+                    if (slot.count > 0 && IsEraCard(slot.card)) return true;
+                return false;
+            }
 
             public Draft() { }
 
@@ -138,84 +576,165 @@ namespace MistEra.Duels
 
             public Draft(CardsDB db, string metadataJson)
             {
-                JObject meta = null;
-                if (!string.IsNullOrWhiteSpace(metadataJson))
-                {
-                    meta = JObject.Parse(metadataJson);
-                    string rulesetStr = OptionalString(meta, "ruleset");
-                    if (Enum.TryParse(rulesetStr, true, out Ruleset parsed)) Ruleset = parsed;
-                    Name = (OptionalString(meta, "name") ?? "").Trim();
-                    Description = (OptionalString(meta, "description") ?? "").Trim();
-                    Banlist = NormalizeBanlist(OptionalString(meta, "banlist"));
-                }
                 foreach (var card in db.data)
+                    if (card.copies > 0) LoadSlot(card, card.copies);
+                if (!string.IsNullOrWhiteSpace(metadataJson)) LoadMetadata(DeckCatalog.Parse(metadataJson), db.GetDefinition);
+            }
+
+            internal Draft(DeckCatalog catalog, Dictionary<int, (bool extra, int copies)> counts, JObject metadata)
+            {
+                // The draft owns counts. Never write copies onto shared catalog definitions.
+                foreach (var pair in counts)
+                    LoadSlot(catalog.Definition(pair.Key), pair.Value.copies);
+                if (metadata != null) LoadMetadata(metadata, catalog.Definition);
+            }
+
+            private void LoadSlot(Card card, int copies)
+            {
+                if (!Deckable(card) || copies > int.MaxValue - Main - Extra)
+                    throw new JsonSerializationException("Invalid deck entry " + card.id);
+                slots[card.id] = (card, Count(card.id) + copies);
+                if (card.recipe == null) Main += copies;
+                else Extra += copies;
+            }
+
+            private void LoadMetadata(JObject meta, Func<int, Card> definition)
+            {
+                if (meta["side"] != null)
                 {
-                    if (card.copies <= 0) continue;
-                    if (!Deckable(card)) throw new JsonSerializationException("Invalid deck entry " + card.id);
-                    slots[card.id] = (card, Count(card.id) + card.copies);
-                    if (card.recipe == null) Main += card.copies;
-                    else Extra += card.copies;
+                    sideSlots = DeckCatalog.ReadSide(meta["side"], definition);
+                    foreach (var slot in sideSlots.Values)
+                    {
+                        if (!Deckable(slot.card) || slot.count > int.MaxValue - Side - Main - Extra)
+                            throw new JsonSerializationException("Invalid side deck entry " + slot.card.id);
+                        Side += slot.count;
+                    }
                 }
-                if (meta?["signatures"] is JArray sigs)
+                string rulesetStr = OptionalString(meta, "ruleset");
+                if (Enum.TryParse(rulesetStr, true, out Ruleset parsed)) Ruleset = parsed;
+                Name = (OptionalString(meta, "name") ?? "").Trim();
+                Description = (OptionalString(meta, "description") ?? "").Trim();
+                Banlist = NormalizeBanlist(OptionalString(meta, "banlist"));
+                if (meta["goals"] != null) Goals.AddRange(ParseGoals(meta["goals"]));
+                if (meta["probability"] is JObject probability)
+                {
+                    HandSize = ReadNumber(probability["handSize"], HandSize);
+                    if (probability["categories"] is JArray categories)
+                        foreach (var entry in categories.OfType<JObject>())
+                        {
+                            var category = new DeckProbability.Category
+                            {
+                                Name = OptionalString(entry, "name") ?? "",
+                                Min = ReadNumber(entry["min"], 1),
+                                Max = ReadNumber(entry["max"], int.MaxValue)
+                            };
+                            if (entry["ids"] is JArray ids)
+                            {
+                                var seen = new HashSet<int>();
+                                foreach (var token in ids)
+                                {
+                                    int id = ReadNumber(token, 0);
+                                    if (MainCopies(id) > 0 && seen.Add(id)) category.CardIds.Add(id);
+                                }
+                            }
+                            Categories.Add(category);
+                        }
+                }
+                if (meta["signatures"] is JArray sigs)
                 {
                     foreach (var token in sigs)
                     {
                         if (signatures.Count >= MaxSignatures) break;
-                        if (token.Type == JTokenType.Integer && int.TryParse(token.ToString(), out int id) &&
-                            Count(id) > 0 && !signatures.Contains(id))
-                            signatures.Add(id);
+                        signatures.Add(token.Type == JTokenType.Integer && int.TryParse(token.ToString(), out int id) &&
+                            id > 0 && Count(id) > 0 && !signatures.Contains(id) ? id : 0);
                     }
+                    TrimSignatures();
                 }
+
+                static int ReadNumber(JToken token, int fallback) =>
+                    token?.Type == JTokenType.Integer && int.TryParse(token.ToString(), out int value) && value >= 0
+                        ? value : fallback;
             }
 
-            public bool HasOverThreeCopies()
+            public bool ExceedsCopyLimit() => ExceedsLimit(slots) || ExceedsLimit(sideSlots);
+
+            bool ExceedsLimit(Dictionary<int, (Card card, int count)> entries)
             {
-                foreach (var item in slots.Values)
-                    if (item.count > 3) return true;
+                foreach (var item in entries.Values)
+                    if (TotalCopies(item.card) > CopyLimit(item.card))
+                        return true;
                 return false;
             }
 
-            bool WithinCopyLimit()
+            static int MatchingCopies(Card card, Dictionary<int, (Card card, int count)> entries)
             {
-                foreach (var item in slots.Values)
+                int count = 0;
+                foreach (var item in entries.Values)
                 {
-                    var card = item.card;
-                    int count = 0;
-                    int identity = card.alias > 0 ? card.alias : card.id;
-                    foreach (var otherItem in slots.Values)
-                    {
-                        var other = otherItem.card;
-                        if (other.name == card.name || (other.alias > 0 ? other.alias : other.id) == identity)
-                            count += otherItem.count;
-                    }
-                    if (count > 3) return false;
+                    var other = item.card;
+                    if (SameCard(card, other))
+                        count += item.count;
                 }
+                return count;
+            }
+
+            public int TotalCopies(Card card) => MatchingCopies(card, slots) + MatchingCopies(card, sideSlots);
+
+            public int CopyLimit(Card card) => card.deckLimits != null &&
+                card.deckLimits.TryGetValue(NormalizeBanlist(Banlist), out int limit) ? limit : 3;
+
+            public bool CanAdd(Card card) => Deckable(card) && Main + Extra + Side < int.MaxValue && TotalCopies(card) < CopyLimit(card);
+
+            public bool AddSide(Card card)
+            {
+                if (!CanAdd(card)) return false;
+                InsertSide(card);
                 return true;
             }
 
-            public bool CanAdd(Card card)
+            void InsertSide(Card card)
+            {
+                sideSlots[card.id] = (card, SideCount(card.id) + 1);
+                Side++;
+            }
+
+            public bool RemoveSide(int id)
+            {
+                if (!sideSlots.TryGetValue(id, out var slot)) return false;
+                if (slot.count == 1) sideSlots.Remove(id);
+                else sideSlots[id] = (slot.card, slot.count - 1);
+                Side--;
+                return true;
+            }
+
+            public bool Move(Card card, bool toSide)
             {
                 if (!Deckable(card)) return false;
-                if (Ruleset == Ruleset.NoRules) return true;
-                if (card.recipe == null ? Main >= 60 : Extra >= 15) return false;
-                int count = 0;
-                int identity = card.alias > 0 ? card.alias : card.id;
-                foreach (var item in slots.Values)
-                {
-                    var other = item.card;
-                    if (other.name == card.name || (other.alias > 0 ? other.alias : other.id) == identity)
-                        count += item.count;
-                }
-                return count < 3;
+                // Moving a copy preserves the total, even while repairing an over-limit draft.
+                if (!(toSide ? Remove(card.id) : RemoveSide(card.id))) return false;
+                RestoreRemovedCopy(card, toSide);
+                return true;
+            }
+
+            // Only for transfers and undoing a removal, including from a legacy draft.
+            internal void RestoreRemovedCopy(Card card, bool side)
+            {
+                if (side) InsertSide(card);
+                else Insert(card);
             }
 
             public bool Add(Card card)
             {
                 if (!CanAdd(card)) return false;
+                Insert(card);
+                return true;
+            }
+
+            void Insert(Card card)
+            {
                 slots[card.id] = (card, Count(card.id) + 1);
                 if (card.recipe == null) Main++;
                 else Extra++;
-                return true;
             }
 
             public bool Remove(int id)
@@ -224,7 +743,13 @@ namespace MistEra.Duels
                 if (slot.count == 1)
                 {
                     slots.Remove(id);
-                    signatures.Remove(id);
+                    foreach (var category in Categories) category.CardIds.Remove(id);
+                    int index = signatures.IndexOf(id);
+                    if (index >= 0)
+                    {
+                        signatures[index] = 0;
+                        TrimSignatures();
+                    }
                 }
                 else slots[id] = (slot.card, slot.count - 1);
                 if (slot.card.recipe == null) Main--;
@@ -234,18 +759,39 @@ namespace MistEra.Duels
 
             public bool ToggleSignature(int id)
             {
-                if (signatures.Remove(id)) return true;
-                if (signatures.Count >= MaxSignatures || Count(id) <= 0) return false;
-                signatures.Add(id);
+                int slot = signatures.IndexOf(id);
+                if (slot < 0) slot = signatures.IndexOf(0);
+                return ToggleSignature(id, slot < 0 ? signatures.Count : slot);
+            }
+
+            public bool ToggleSignature(int id, int slot)
+            {
+                if (slot < 0 || slot >= MaxSignatures || id <= 0 || Count(id) <= 0) return false;
+                int previous = signatures.IndexOf(id);
+                if (previous >= 0) signatures[previous] = 0;
+                while (signatures.Count <= slot) signatures.Add(0);
+                if (previous != slot) signatures[slot] = id;
+                TrimSignatures();
                 return true;
             }
 
-            public Breakdown GetBreakdown()
+            private void TrimSignatures()
+            {
+                while (signatures.Count > 0 && signatures[signatures.Count - 1] == 0)
+                    signatures.RemoveAt(signatures.Count - 1);
+            }
+
+            public Breakdown GetBreakdown() => CountTypes(slots);
+
+            // Side Deck cards retain their Main or Extra type without affecting the active counts.
+            public Breakdown GetSideBreakdown() => Side == 0 ? default : CountTypes(sideSlots);
+
+            static Breakdown CountTypes(Dictionary<int, (Card card, int count)> entries)
             {
                 int monsters = 0, normalM = 0, effectM = 0, ritualM = 0, pendulumM = 0;
                 int spells = 0, traps = 0;
                 int fusion = 0, synchro = 0, xyz = 0, link = 0, otherExtra = 0;
-                foreach (var item in slots.Values)
+                foreach (var item in entries.Values)
                 {
                     var card = item.card;
                     int c = item.count;
@@ -271,7 +817,8 @@ namespace MistEra.Duels
                         else otherExtra += c;
                     }
                 }
-                return new Breakdown(Main, Extra, monsters, normalM, effectM, ritualM, pendulumM,
+                return new Breakdown(monsters + spells + traps, fusion + synchro + xyz + link + otherExtra,
+                    monsters, normalM, effectM, ritualM, pendulumM,
                     spells, traps, fusion, synchro, xyz, link, otherExtra);
             }
 
@@ -288,45 +835,98 @@ namespace MistEra.Duels
                 if (!string.Equals(normalizedBanlist, DefaultBanlist, StringComparison.OrdinalIgnoreCase))
                     root["banlist"] = normalizedBanlist;
                 if (signatures.Count > 0) root["signatures"] = new JArray(signatures);
+                if (Goals.Count > 0) root["goals"] = WriteGoals(Goals);
+                if (HandSize != 5 || Categories.Count != 0)
+                {
+                    var categories = new JArray();
+                    foreach (var category in Categories)
+                    {
+                        var entry = new JObject { ["name"] = category.Name, ["min"] = category.Min };
+                        if (category.Max != int.MaxValue) entry["max"] = category.Max;
+                        entry["ids"] = new JArray(category.CardIds);
+                        categories.Add(entry);
+                    }
+                    root["probability"] = new JObject { ["handSize"] = HandSize, ["categories"] = categories };
+                }
                 root["main"] = new JArray(entries.Where(s => s.card.recipe == null)
                     .Select(s => new JObject { ["id"] = s.card.id, ["copies"] = s.count }));
                 root["extra"] = new JArray(entries.Where(s => s.card.recipe != null)
                     .Select(s => new JObject { ["id"] = s.card.id, ["copies"] = s.count }));
+                if (Side > 0)
+                    root["side"] = new JArray(sideSlots.Values.OrderBy(s => s.card.id)
+                        .Select(s => new JObject { ["id"] = s.card.id, ["copies"] = s.count }));
                 return root.ToString(Formatting.Indented);
             }
         }
 
-        // Read on demand when entering the deck library. A damaged file must not hide other decks.
-        public static List<Entry> List()
+        public static Draft Preview(this DeckCatalog catalog, string json)
         {
+            var root = DeckCatalog.Parse(json);
+            return new Draft(catalog, catalog.ReadJsonCounts(root, true), root);
+        }
+
+        public static Draft PreviewYdk(this DeckCatalog catalog, string text) =>
+            new Draft(catalog, catalog.ReadYdkCounts(text), null);
+
+        // Read on demand when entering the deck library. A damaged file must not hide other decks.
+#if !DUEL_DIAGNOSTICS
+        public static List<Entry> List() => List(null, null);
+
+        internal static List<Entry> ListForPicker() => ReadLibrary(null, null, true);
+
+        // Preserve the library's duplicate-stem ordering while parsing only the
+        // requested decks and any earlier candidates with the same filename.
+        internal static List<Entry> List(string first, string second) => ReadLibrary(first, second, false);
+
+        static List<Entry> ReadLibrary(string first, string second, bool includeErrors)
+        {
+            var files = DeckCatalog.PresetFiles(DuelCatalog.PresetRoot, true,
+                (dir, ex) => Debug.LogWarning($"Cannot read duel folder {dir}: {ex.Message}"));
+            return ReadEntries(DuelCatalog.Current, files, ReadSource, first, second, includeErrors,
+                (file, ex) => Debug.LogWarning($"Cannot read duel deck {file}: {ex.Message}"));
+
+            static string ReadSource(string file)
+            {
+                RejectLink(file);
+                return File.ReadAllText(file);
+            }
+        }
+
+        static List<Entry> ReadEntries(DeckCatalog catalog, IEnumerable<string> files, Func<string, string> readSource,
+            string first, string second, bool includeErrors, Action<string, Exception> failed)
+        {
+            string Stem(string key) => key == null ? null : Path.GetFileNameWithoutExtension(
+                key.StartsWith("Preset/", StringComparison.Ordinal) ? key : key + ".json");
+            string a = Stem(first), b = Stem(second);
             var result = new List<Entry>();
-            var catalog = DuelCatalog.Current;
             string root = DuelCatalog.PresetRoot;
             string customDir = Path.GetFullPath(Path.Combine(root, "Custom"));
             var keys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            var files = DeckCatalog.PresetFiles(root, true,
-                (dir, ex) => Debug.LogWarning($"Cannot read duel folder {dir}: {ex.Message}"));
             foreach (string file in files.OrderBy(path => DeckCatalog.PresetOrder(root, path))
                          .ThenBy(path => path, StringComparer.OrdinalIgnoreCase))
             {
                 bool ydk = file.EndsWith(".ydk", StringComparison.OrdinalIgnoreCase);
                 bool custom = !ydk && string.Equals(Path.GetDirectoryName(file), customDir, StringComparison.OrdinalIgnoreCase);
                 string name = Path.GetFileNameWithoutExtension(file);
+                if (first != null && !name.Equals(a, StringComparison.OrdinalIgnoreCase) &&
+                    !name.Equals(b, StringComparison.OrdinalIgnoreCase)) continue;
                 if (custom && !ValidName(name)) continue;
                 try
                 {
-                    RejectLink(file);
-                    string source = File.ReadAllText(file);
-                    var db = ydk ? catalog.FromYdk(source) : catalog.FromJson(source);
-                    var deck = new Draft(db, ydk ? null : source);
+                    string source = readSource(file);
+                    var deck = ydk ? catalog.PreviewYdk(source) : catalog.Preview(source);
                     // Existing saves and practice choices refer to Default/<stem>.
-                    string relative = keys.Add((custom ? "Custom/" : "Default/") + name)
-                        ? null : Path.GetRelativePath(root, file).Replace('\\', '/');
+                    bool privatePreset = !custom && file.StartsWith(customDir + Path.DirectorySeparatorChar,
+                        StringComparison.OrdinalIgnoreCase);
+                    string relative = privatePreset || !keys.Add((custom ? "Custom/" : "Default/") + name)
+                        ? Path.GetRelativePath(root, file).Replace('\\', '/') : null;
                     result.Add(new Entry(name, custom, source, deck, relative));
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is JsonException)
                 {
-                    Debug.LogWarning($"Cannot read duel deck {file}: {ex.Message}");
+                    if (includeErrors)
+                        result.Add(new Entry(Path.GetRelativePath(root, file).Replace('\\', '/'), custom, ex.Message));
+                    failed?.Invoke(file, ex);
                 }
             }
             return result;
@@ -417,11 +1017,12 @@ namespace MistEra.Duels
             string from = Unchanged(original);
             if (newFileName == original.fileName) return original;
             string to = CustomPath(newFileName);
-            var next = new Entry(newFileName, true, original.source, new Draft(DuelCatalog.Current.FromJson(original.json), original.json));
+            var next = new Entry(newFileName, true, original.source, DuelCatalog.Current.Preview(original.json));
             File.Move(from, to);
             return next;
         }
 
         public static void Delete(Entry original) => File.Delete(Unchanged(original));
+#endif
     }
 }

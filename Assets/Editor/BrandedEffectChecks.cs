@@ -18,6 +18,7 @@ public static class BrandedEffectChecks
         CheckTribute(db);
         CheckQuaeritis(db);
         CheckMagnamhut(db);
+        CheckOrigins(db);
         CheckRetribution(db);
     }
 
@@ -228,6 +229,33 @@ public static class BrandedEffectChecks
         Assert.IsFalse(s.TryActivate(1, dragon, 2));
         Assert.IsTrue(s.TryActivate(0, dragon, 2) && s.ResolveTop(find));
         Assert.AreEqual(CardZone.Hand, s.Zone(find));
+    }
+
+    private static void CheckOrigins(CardsDB db)
+    {
+        foreach (var origin in new[] { CardZone.Hand, CardZone.Graveyard })
+        {
+            var state = new DuelState(db);
+            int source = state.Add(25451383, 0, origin);
+            int cost = state.Add(Albaz, 0, CardZone.Deck);
+            int draw = state.Add(Cartesia, 0, CardZone.Deck);
+            Assert.IsTrue(state.TryActivate(0, source, 0, cost) && state.ResolveTop());
+            Assert.AreEqual(CardZone.Deck, state.Zone(source));
+            Assert.AreEqual(origin == CardZone.Hand ? CardZone.Hand : CardZone.Deck, state.Zone(draw));
+        }
+        var s = new DuelState(db);
+        int dragon = s.Add(Magnamhut, 1, CardZone.Hand);
+        int target = s.Add(Albaz, 0, CardZone.Graveyard);
+        int dusk = s.Add(24915933, 0, CardZone.Graveyard);
+        int ecclesia = s.Add(60303688, 0, CardZone.Deck);
+        int despia = s.Add(Quaeritis, 0, CardZone.ExtraDeck);
+        Assert.IsFalse(s.TryActivate(1, dragon, 0, target: target));
+        s.Add(Cartesia, 0, CardZone.Monster);
+        Assert.IsTrue(s.TryActivate(1, dragon, 0, target: target) && s.ResolveTop());
+        Assert.IsTrue(s.TryActivate(0, dusk, 1));
+        Assert.IsTrue(s.Fork().ResolveTop(despia));
+        Assert.IsTrue(s.ResolveTop(ecclesia));
+        Assert.AreEqual(CardZone.Monster, s.Zone(ecclesia));
     }
 
     private static void CheckRetribution(CardsDB db)

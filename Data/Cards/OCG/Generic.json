@@ -4,6 +4,7 @@
   "data": [
     {
       "id": 23434538,
+      "alternateArt": [23434539],
       "name": "Maxx \"C\"",
       "type": "Effect Monster",
       "tags": [],
@@ -71,6 +72,7 @@
     },
     {
       "id": 27204311,
+      "alternateArt": [27204313, 27204314],
       "name": "Nibiru, the Primal Being",
       "type": "Effect Monster",
       "tags": [],
@@ -133,6 +135,7 @@
     },
     {
       "id": 29301450,
+      "alternateArt": [29301451],
       "name": "S:P Little Knight",
       "type": "Link Monster",
       "tags": [],
@@ -213,6 +216,7 @@
     },
     {
       "id": 4731783,
+      "alternateArt": [4731784],
       "name": "A Bao A Qu, the Lightless Shadow",
       "type": "Link Monster",
       "tags": [],

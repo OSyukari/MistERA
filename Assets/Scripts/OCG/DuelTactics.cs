@@ -27,7 +27,8 @@ namespace MistEra.Duels
         private bool Crowned(int slot) => Has(slot) && cards[slot].crownedTurn == Turn;
         private bool ImmuneToActivation(int slot, int source) => Has(slot) && Zone(slot) == CardZone.Monster &&
             slot != source && Has(source) &&
-            (Crowned(slot) || SynchroImmune(slot, source) || VidoliumImmune(slot, source));
+            (DogmaImmunity(slot, source) ||
+             ContinuousImmunity(slot, source) || Crowned(slot) || SynchroImmune(slot, source) || VidoliumImmune(slot, source));
 
         private int OriginalType(int slot) => cards[slot].card.type switch
         {
@@ -62,7 +63,7 @@ namespace MistEra.Duels
                 if (!CanTemporarilyBanish(source) || cards[source].position >= 5 && Placement(player, false, false) < 0)
                     return false;
                 for (int i = 0; i < Count; i++)
-                    if (Matches(summon.choice, player, source, i, false) && CanSpecial(player, cards[i].card, Zone(i)))
+                    if (Matches(summon.choice, player, source, i, false) && EligibleSpecialSummon(player, i))
                         return true;
                 return false;
             }

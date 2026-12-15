@@ -1,0 +1,694 @@
+{
+  "Cards": {
+    "modules": {
+      "Dogmatika": {
+        "order": 141,
+        "data": [
+          {
+            "id": 60303688,
+            "alternateArt": [
+              60303689
+            ],
+            "name": "Dogmatika Ecclesia, the Virtuous",
+            "type": "Effect Monster",
+            "tags": [
+              "Dogmatika",
+              "ドラグマ",
+              "Ecclesia",
+              "エクレシア",
+              "烙印の聖女"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "eraGender": "Female",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ],
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "summonedFromExtra": true
+                }
+              },
+              {
+                "id": "search",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dogmatika",
+                        "exceptId": 60303688
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "ForbidExtra"
+                  }
+                ]
+              }
+            ],
+            "battleProofVsExtra": true
+          },
+          {
+            "id": 69680031,
+            "alternateArt": [
+              69680032
+            ],
+            "name": "Dogmatika Fleurdelis, the Knighted",
+            "type": "Effect Monster",
+            "tags": [
+              "Dogmatika",
+              "ドラグマ",
+              "Fleurdelis",
+              "フルルドリス",
+              "烙印の聖女"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "eraGender": "Female",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Choose",
+                    "change": "Silence",
+                    "duration": "Turn",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either",
+                      "faceUp": true
+                    },
+                    "requiresField": {
+                      "zone": "Monster",
+                      "faceUp": true,
+                      "filter": {
+                        "tag": "Dogmatika"
+                      },
+                      "excludeSelf": true
+                    }
+                  }
+                ],
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "summonedFromExtra": true
+                }
+              },
+              {
+                "id": "boost",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSelf": false,
+                "eventSide": "Mine",
+                "eventCardOnly": true,
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "change": "Attack",
+                    "amount": 500,
+                    "use": "All",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine",
+                      "faceUp": true,
+                      "filter": {
+                        "tag": "Dogmatika"
+                      }
+                    },
+                    "duration": "UntilLeaves"
+                  }
+                ],
+                "eventFilter": {
+                  "tag": "Dogmatika"
+                }
+              }
+            ]
+          },
+          {
+            "id": 95679145,
+            "name": "Dogmatika Maximus",
+            "type": "Effect Monster",
+            "tags": [
+              "Dogmatika",
+              "ドラグマ"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 3000,
+            "level": 8,
+            "eraGender": "Male",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "monster": true
+                  },
+                  "extraMonster": true
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "millExtra",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "SendDifferentNames",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine"
+                    },
+                    "count": 2
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "OpponentSends",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Opponent"
+                    },
+                    "count": 2
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "ForbidExtra"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 1984618,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "name": "Nadir Servant",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Mentions Albaz"
+            ],
+            "abilities": [
+              {
+                "id": "nadir",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "dispose": true,
+                "play": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "SendForSearch",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine"
+                    }
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "SearchBySentAttack",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Dogmatika",
+                          "Fallen of Albaz"
+                        ],
+                        "monster": true
+                      }
+                    },
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "ForbidExtra"
+                  }
+                ],
+                "activationLimit": true
+              }
+            ]
+          },
+          {
+            "id": 82956214,
+            "name": "Dogmatika Punishment",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Dogmatika",
+              "ドラグマ"
+            ],
+            "abilities": [
+              {
+                "id": "punish",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "activationLimit": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "SendAtLeastTargetAttack",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine"
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "use": "Target",
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "ForbidExtraThroughNextTurn"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 48654323,
+            "name": "White Relic of Dogmatika",
+            "type": "Ritual Monster",
+            "tags": [
+              "Dogmatika",
+              "ドラグマ",
+              "烙印の聖女"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "def": 2500,
+            "level": 4,
+            "specialOnly": true,
+            "eraGender": "Female",
+            "abilities": [
+              {
+                "id": "boost",
+                "from": "Monster",
+                "limit": "None",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "faceUp": true
+                },
+                "secondTarget": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "ShareAttack",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either",
+                      "faceUp": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "millExtra",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": false,
+                "exceptDamageStep": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "InspectExtra",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Opponent"
+                    }
+                  }
+                ],
+                "eventFrom": "ExtraDeck",
+                "eventSide": "Opponent"
+              }
+            ],
+            "ritualProcedure": true,
+            "auras": [
+              {
+                "kind": "BattleProtection",
+                "targetFilter": {
+                  "tag": "Dogmatika",
+                  "minLevel": 8
+                }
+              }
+            ]
+          },
+          {
+            "id": 51522296,
+            "name": "Dogmatika Alba Zoa",
+            "type": "Ritual Monster",
+            "tags": [
+              "Dogmatika",
+              "ドラグマ"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 4000,
+            "def": 4000,
+            "level": 12,
+            "specialOnly": true,
+            "abilities": [
+              {
+                "id": "millOpp",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "SendHalfOrReturnExtra",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Opponent",
+                      "also": [
+                        "Hand",
+                        "Monster"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "ritualProcedure": true,
+            "auras": [
+              {
+                "kind": "ImmuneOpponentExtraEffects",
+                "targetFilter": {
+                  "tag": "Dogmatika"
+                }
+              }
+            ]
+          },
+          {
+            "id": 35569555,
+            "name": "Dogmatikamatrix",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Dogmatika",
+              "ドラグマ"
+            ],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "SearchFiltered",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dogmatika"
+                      }
+                    },
+                    "optional": true,
+                    "filter": {
+                      "tag": "儀式魔法"
+                    }
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "SearchFiltered",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dogmatika"
+                      }
+                    },
+                    "optional": true,
+                    "ifSuccess": true,
+                    "requiresField": {
+                      "zone": "Monster",
+                      "side": "Opponent"
+                    }
+                  }
+                ],
+                "activationLimit": true
+              },
+              {
+                "id": "millExtra",
+                "from": "BackRow",
+                "continuous": true,
+                "requireFaceUp": true,
+                "limit": "CopyTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Dogmatika",
+                    "type": "Ritual Monster"
+                  },
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "InspectExtra",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Either"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 31002402,
+            "name": "Dogmatikalamity",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Dogmatika",
+              "ドラグマ",
+              "儀式魔法"
+            ],
+            "abilities": [
+              {
+                "id": "ritual",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "dispose": true,
+                "play": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "Ritual",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dogmatika",
+                        "type": "Ritual Monster"
+                      }
+                    },
+                    "rule": "ExactOrExtra"
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "Material",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine",
+                      "also": [
+                        "Hand",
+                        "Graveyard",
+                        "ExtraDeck"
+                      ]
+                    },
+                    "ifSuccess": true,
+                    "rule": "ExactOrExtra"
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "ForbidExtra"
+                  }
+                ],
+                "activationLimit": true
+              }
+            ]
+          },
+          {
+            "id": 60921537,
+            "name": "Dogmatikamacabre",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Dogmatika",
+              "ドラグマ",
+              "儀式魔法"
+            ],
+            "abilities": [
+              {
+                "id": "ritual",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "dispose": true,
+                "play": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogma",
+                    "kind": "Ritual",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "Dogmatika",
+                        "type": "Ritual Monster"
+                      }
+                    },
+                    "rule": "AtLeast"
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "Material",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine",
+                      "also": [
+                        "Hand",
+                        "Graveyard",
+                        "ExtraDeck"
+                      ]
+                    },
+                    "ifSuccess": true,
+                    "rule": "AtLeast"
+                  },
+                  {
+                    "$type": "Dogma",
+                    "kind": "InspectExtra",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Either"
+                    },
+                    "optional": true,
+                    "ifSuccess": true,
+                    "requireCards": [
+                      40352445,
+                      48654323
+                    ]
+                  }
+                ],
+                "activationLimit": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

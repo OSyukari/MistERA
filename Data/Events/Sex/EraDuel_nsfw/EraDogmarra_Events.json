@@ -78,7 +78,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "39770_淫教の天使.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象, -1, 500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -201,7 +202,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "39771_淫教の性鎧.ERB | CALL EROTIC_MOVE(\"生体パーツ\",調教対象, -1, 500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -324,7 +326,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "39772_淫教の化身.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象, -1, 500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -447,7 +450,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "39772_淫教の化身.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象, -1, 500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -588,7 +592,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "39774_淫教の性徒.ERB | CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(1880),MASTER,500) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1880),MASTER,500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -711,7 +716,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "39774_淫教の性徒.ERB | CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(1880),MASTER,500) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1880),MASTER,500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -861,7 +867,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "39775_淫教の性騎士.ERB | CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1881),MASTER,800) ; CALL EROTIC_MOVE(\"騎乗位\",NO_TO_CHARANUM(1881),MASTER,800)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -904,7 +911,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "39775_淫教の性騎士.ERB | CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1881),MASTER,800) ; CALL EROTIC_MOVE(\"騎乗位\",NO_TO_CHARANUM(1881),MASTER,800)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1034,6 +1042,69 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_corrupt_mind",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "receiver",
+                      "com_eraduel_corrupt_mind",
+                      "1",
+                      "false",
+                      "false",
+                      "none",
+                      "full"
+                    ],
+                    "_comment_eraocg": "39776_淫教の飼竜.ERB | CALL EROTIC_MOVE(\"自慰\",NO_TO_CHARANUM(1884),-1,50) ; CALL EROTIC_MOVE(\"スクワット\",NO_TO_CHARANUM(1884),-1,50)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "isLast": true
           }
         ]
@@ -1142,7 +1213,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59774_淫教の性歌隊.ERB | CALL EROTIC_MOVE(\"ディープキス\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1883),MASTER,600)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1185,7 +1257,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59774_淫教の性歌隊.ERB | CALL EROTIC_MOVE(\"ディープキス\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1883),MASTER,600)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1228,7 +1301,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59774_淫教の性歌隊.ERB | CALL EROTIC_MOVE(\"ディープキス\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1883),MASTER,600)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1369,7 +1443,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59775_飼主と飼竜.ERB | CALL EROTIC_MOVE(\"手コキ\",NO_TO_CHARANUM(1880),NO_TO_CHARANUM(1884),100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1880),MASTER,500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1412,7 +1487,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "59775_飼主と飼竜.ERB | CALL EROTIC_MOVE(\"手コキ\",NO_TO_CHARANUM(1880),NO_TO_CHARANUM(1884),100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1880),MASTER,500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1535,7 +1611,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79775_淫教の夜宴.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1667,7 +1744,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79777_淫教の教育施設.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象, -1, 500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1799,7 +1877,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "99770_淫教の礼拝堂.ERB | CALL EROTIC_MOVE(\"フェラチオ\",調教対象, -1, 500) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象, -1, 500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1842,7 +1921,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "99770_淫教の礼拝堂.ERB | CALL EROTIC_MOVE(\"フェラチオ\",調教対象, -1, 500) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象, -1, 500)"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1974,7 +2054,8 @@
                       "false",
                       "none",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "99771_淫教の尋問.ERB | CALL EROTIC_MOVE(\"全身愛撫\",調教対象, -1, 条件達成*100)"
                   },
                   {
                     "Type": "JumpToLabel",

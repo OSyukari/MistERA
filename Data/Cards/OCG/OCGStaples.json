@@ -4,6 +4,7 @@
   "data": [
     {
       "id": 97268402,
+      "alternateArt": [97268403],
       "name": "Effect Veiler",
       "type": "Effect Monster",
       "race": "Spellcaster", "attribute": "LIGHT", "level": 1, "atk": 0, "def": 0,
@@ -22,6 +23,7 @@
     },
     {
       "id": 59438930,
+      "alternateArt": [59438931, 59438932],
       "name": "Ghost Ogre & Snow Rabbit",
       "type": "Effect Monster",
       "race": "Psychic", "attribute": "LIGHT", "level": 3, "atk": 0, "def": 1800,
@@ -56,6 +58,7 @@
     },
     {
       "id": 94145021,
+      "alternateArt": [94145022],
       "name": "Droll & Lock Bird",
       "type": "Effect Monster",
       "race": "Spellcaster", "attribute": "WIND", "level": 1, "atk": 0, "def": 0, "tags": [],

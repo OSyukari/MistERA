@@ -141,6 +141,12 @@ namespace MistEraAutomation
                         output["burst"] = (JObject)read.Invoke(null, null);
                         break;
                     case "click": UiProbe.Click(int.Parse(arg)); break;
+                    case "drag":
+                        var endpoints = arg.Split(',');
+                        if (endpoints.Length != 2) throw new ArgumentException("Expected sourceId,targetId");
+                        UiProbe.Drag(int.Parse(endpoints[0]), int.Parse(endpoints[1]));
+                        break;
+                    case "rightclick": UiProbe.Click(int.Parse(arg), right: true); break;
                     case "hover": UiProbe.Hover(int.Parse(arg)); break;
                     case "world":
                         output["world"] = JObject.FromObject(new LLM_WorldState(false));

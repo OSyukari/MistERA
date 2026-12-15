@@ -113,6 +113,7 @@
     },
     {
       "id": 44508094, "name": "Stardust Dragon", "type": "Synchro Monster",
+      "alternateArt": [44508095, 44508096, 44508097],
       "level": 8, "race": "Dragon", "attribute": "WIND", "atk": 2500, "def": 2000, "tags": ["Stardust"],
       "recipe": { "kind": "Synchro", "max": 6 },
       "abilities": [
@@ -159,6 +160,7 @@
       "abilities": [
         {
           "id": "empower", "from": "Monster", "timing": "Trigger", "on": "LeftExtraDeck", "limit": "CopyTurn",
+          "exceptDamageStep": true,
           "requireFaceUp": true,
           "steps": [
             { "$type": "Rule", "kind": "BoostTeam", "amount": 500 },

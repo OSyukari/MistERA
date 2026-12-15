@@ -1,0 +1,46 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "ed_39700_ambush_0": "巨型触手沙虫破土而出，一口将$receiver.firstname$吞入湿滑蠕动的触手腹腔牢牢捕缚，改造成产卵苗床！",
+        "ed_39702_seedbed_fog_0": "触手鹳鸟散播浓烈淫腥的催化体液，场上雌性怪兽吸入后浑身发软，彻底沾染上触手苗床的气息！",
+        "ed_39703_capture_stork_0": "白鹳触手凶狠扑倒$receiver.firstname$，粗大粘腻的触手尖端直接顶开小穴狂暴抽插，将其拖进魔法与陷阱区域化作活体苗床！",
+        "ed_39704_palace_open_0": "触手苗床姬张开双腿化作巢穴核心，无数漆黑蠕动的藤蔓触手瞬间蔓延全场，筑起淫靡的触手宫殿！",
+        "ed_39705_hypno_oral_0": "休普诺释放催眠触手缠住$receiver.firstname$，令她眼神迷离地跪下深喉吞吐肉棒触手，彻底沦为忠实苗床！",
+        "ed_39706_larva_bind_0": "触手异虫从墓地爬出死死吸附在$receiver.firstname$身上喷洒粘稠淫液，将其彻底束缚改造成无力反抗的苗床！",
+        "ed_39707_evil_eye_0": "触手宫魔眼闪烁诡异桃光！$receiver.firstname$瞬间陷入催眠，羞耻地当众自慰高潮并乖乖走入触手阵营！",
+        "ed_59700_fallen_princess_0": "堕落的触手苗床姬浑身缠满蠕动触手娇喘连连，疯狂汲取墓地触手精华让淫靡魔力暴涨！",
+        "ed_59701_swarm_bind_0": "密密麻麻的触手异虫群蜂拥而上，将战败的$receiver.firstname$全身包裹捆缚成不断颤抖的活体苗床！",
+        "ed_59702_queen_command_0": "触手宫女王高踞肉壁王座，一声淫靡娇啸唤醒除外区的触手眷属再度肆虐全场！",
+        "ed_59704_torture_seedbed_0": "触手拷问机械伸出冰冷钳臂从墓地拖出$receiver.firstname$，将其嵌进触手刑具沦为源源不断产卵的生体零件！",
+        "ed_79770_egg_hatch_0": "粘滑滚烫的起源触手卵剧烈脉动破裂，新的贪婪触手怪兽伴随淫液溅射爬上战场！",
+        "ed_79770_egg_seedbed_0": "无数细小触手钻进$receiver.firstname$体内产下淫卵，将她牢牢固定在魔法与陷阱区域化作苗床！",
+        "ed_79771_investigate_0": "踏入触手宫调查的$receiver.firstname$瞬间踩中藤蔓陷阱，被直接拖入漆黑蠕动的怪兽区域深处！",
+        "ed_99700_palace_open_0": "触手宫 -藤蔓•宫殿- 全面展开！天花板与地面垂落无数滴落粘液的粗大触手，将整个决斗场化作淫靡魔窟！",
+        "ed_99701_aphrodisiac_gas_0": "粉紫色的浓烈催淫气体瞬间灌满战场！对方雌性怪兽呼吸急促、双腿发软，效果在酥麻发情中彻底失效！",
+        "ed_99703_fallen_vine_0": "头顶垂落的淫靡藤蔓瞬间吊起$receiver.firstname$，湿滑触手尖端死死顶在阴蒂上高速摩擦喷洒粘液，令其攻势大减！",
+        "ed_99831_tentacle_wall_0": "厚实温热的触手肉壁骤然隆起，将对方发动的效果连同苗床的淫液一并吞噬抵消！"
+      },
+      "en-us": {
+        "ed_39700_ambush_0": "The Giant Sandworm erupts from below, swallowing $receiver.firstname$ into its writhing tentacle belly as a living Seedbed!",
+        "ed_39702_seedbed_fog_0": "The Tentacle Stork releases thick, musky mist, saturating female monsters on the field with Seedbed pheromones!",
+        "ed_39703_capture_stork_0": "White Stork pins $receiver.firstname$ down, ramming slick tentacles deep into her pussy and dragging her into the S&T Zone as a Seedbed!",
+        "ed_39704_palace_open_0": "Tentacle Seedbed Princess spreads her legs as the hive core, unleashing writhing vines across the field to build the Tentacle Palace!",
+        "ed_39705_hypno_oral_0": "Hypno wraps hypnotic tendrils around $receiver.firstname$, making her kneel and eagerly deepthroat its cock-tentacle as a devoted Seedbed!",
+        "ed_39706_larva_bind_0": "Tentacle Larva crawls out of the GY, drenching $receiver.firstname$ in sticky slime and binding her into a helpless Seedbed!",
+        "ed_39707_evil_eye_0": "The Evil Eye flashes pink! $receiver.firstname$ falls into a trance, masturbating lewdly as she crosses over to the Tentacle side!",
+        "ed_59700_fallen_princess_0": "Entwined in writhing tendrils, Fallen Seedbed Princess moans as she drinks in Graveyard tentacle essence!",
+        "ed_59701_swarm_bind_0": "A writhing swarm of larvae engulfs the defeated $receiver.firstname$, cocooning her into a trembling living Seedbed!",
+        "ed_59702_queen_command_0": "Enthroned in pulsing flesh, Tentacle Palace Queen calls banished tentacles back to ravage the field!",
+        "ed_59704_torture_seedbed_0": "The Tentacle Torture Machine hauls $receiver.firstname$ from the GY, locking her into its rig as a living Seedbed component!",
+        "ed_79770_egg_hatch_0": "The slick Primordial Tentacle Egg pulses and bursts open, birthing a fresh tentacle monster onto the field!",
+        "ed_79770_egg_seedbed_0": "Tiny tentacles burrow into $receiver.firstname$ to plant eggs, pinning her in the S&T Zone as a Seedbed!",
+        "ed_79771_investigate_0": "Investigating the Tentacle Palace, $receiver.firstname$ triggers a vine snare and is dragged straight onto the Monster Zone!",
+        "ed_99700_palace_open_0": "Tentacle Palace - Vine Palace unfolds! Dripping tendrils hang from floor to ceiling, turning the duel into a lewd lair!",
+        "ed_99701_aphrodisiac_gas_0": "Thick pink aphrodisiac gas floods the arena! Opponent's female monsters buckle in helpless heat, their effects shutting down!",
+        "ed_99703_fallen_vine_0": "Falling vines hoist $receiver.firstname$ off the ground, slick tips furiously rubbing her clit and sapping her attack power!",
+        "ed_99831_tentacle_wall_0": "A pulsing Tentacle Wall surges upward, swallowing and negating the opponent's effect completely!"
+      }
+    }
+  }
+}

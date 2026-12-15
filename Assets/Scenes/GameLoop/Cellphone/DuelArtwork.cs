@@ -8,22 +8,90 @@ using Object = UnityEngine.Object;
 
 namespace MistEra.Duels
 {
-    // Only enabled mods participate. Never make the MDPro installation a runtime dependency.
+    // Prefer enabled mods. Local OCG illustrations are optional and never enter deck data.
     internal sealed class DuelArtwork : IDisposable
     {
         const int MaxCachedSprites = 320;
         const int TrimTargetSprites = 256;
+
+        readonly Dictionary<int, int[]> available = new Dictionary<int, int[]>();
+        static string Preference(int id) => "Duel.Art." + id;
+
+        static string CardPath(int id, bool local = true)
+        {
+            string key = id.ToString();
+            string mod = FindMod(key, scr_System_Serializer.current?.Mods);
+            if (mod != null || !local) return mod;
+            string home = Environment.GetEnvironmentVariable("MDPRO3_HOME") ?? @"D:\Game\MDPro3";
+            string file = Path.Combine(home, "Picture", "Art", key + ".jpg");
+            return File.Exists(file) ? file : null;
+        }
+
+        int[] Available(CardsDB.CardInfo card)
+        {
+            if (card.alternateArt == null) return Array.Empty<int>();
+            int id = card.id;
+            if (!available.TryGetValue(id, out var found))
+            {
+                var prints = new int[card.alternateArt.Length + 1];
+                prints[0] = id;
+                card.alternateArt.CopyTo(prints, 1);
+                available[id] = found = Array.FindAll(prints, print => CardPath(print) != null);
+            }
+            return found;
+        }
+
+        public bool CanCycle(CardsDB.CardInfo card) => Available(card).Length > 1;
+
+        static int NextPrint(int[] choices, int current, bool wrap)
+        {
+            int next = Array.IndexOf(choices, current) + 1;
+            if (next < choices.Length) return choices[next];
+            return wrap && choices.Length != 0 ? choices[0] : 0;
+        }
+
+        int SelectedPrint(CardsDB.CardInfo card)
+        {
+            var choices = Available(card);
+            if (choices.Length == 0) return card.id;
+            int saved = PlayerPrefs.GetInt(Preference(card.id), card.id);
+            return Array.IndexOf(choices, saved) < 0 ? choices[0] : saved;
+        }
+
+        // Replace the cached face only after a successful decode. Callbacks and
+        // pooled tiles always use the original password, even during a switch.
+        public bool Cycle(CardsDB.CardInfo card, bool wrap)
+        {
+            int id = card.id;
+            var choices = Available(card);
+            if (choices.Length < 2) return false;
+            int print = SelectedPrint(card);
+            for (int i = 1; i < choices.Length; i++)
+            {
+                print = NextPrint(choices, print, wrap);
+                if (print == 0) return false;
+                var next = Load(print);
+                if (next == null) continue;
+                if (sprites.TryGetValue(id, out var previous)) Release(previous);
+                sprites[id] = next;
+                lastUsed[id] = ++useTick;
+                PlayerPrefs.SetInt(Preference(id), print);
+                return true;
+            }
+            return false;
+        }
 
         readonly Dictionary<int, Sprite> sprites = new Dictionary<int, Sprite>();
         readonly Dictionary<int, long> lastUsed = new Dictionary<int, long>();
         readonly Dictionary<string, Sprite> frames = new Dictionary<string, Sprite>();
         static readonly string[] Extensions = { ".png", ".jpg", ".webp" };
         readonly HashSet<int> showing = new HashSet<int>();
+        readonly HashSet<int> setupCards = new HashSet<int>();
         readonly List<int> expired = new List<int>();
         readonly Dictionary<int, List<Action<int, Sprite>>> pending = new Dictionary<int, List<Action<int, Sprite>>>();
         readonly HashSet<int> inFlight = new HashSet<int>();
         readonly ConcurrentQueue<LoadedBytes> readyQueue = new ConcurrentQueue<LoadedBytes>();
-        readonly string eraRoot = Environment.GetEnvironmentVariable("ERAOCG_HOME") ?? @"D:\Era Repository\[本体]eraOCG2";
+        Sprite starFace, heartFace;
         long useTick;
         int generation;
 
@@ -45,13 +113,22 @@ namespace MistEra.Duels
             }
         }
 
-        public void BeginPage() => showing.Clear();
+        public void BeginPage()
+        {
+            showing.Clear();
+            setupCards.Clear();
+        }
+
+        // The setup decks stay visible behind the picker as its preview changes.
+        public void KeepSetupCards() => setupCards.UnionWith(showing);
+
+        public void BeginPickerPreview() => showing.Clear();
 
         public void Trim()
         {
             if (sprites.Count <= MaxCachedSprites) return;
             expired.Clear();
-            foreach (var id in sprites.Keys) if (!showing.Contains(id)) expired.Add(id);
+            foreach (var id in sprites.Keys) if (!showing.Contains(id) && !setupCards.Contains(id)) expired.Add(id);
             expired.Sort((a, b) =>
             {
                 lastUsed.TryGetValue(a, out long ta);
@@ -117,14 +194,22 @@ namespace MistEra.Duels
             return null;
         }
 
-        internal static string Find(int id, IList<ModInfo> mods, string root)
+        // Shared Resources textures belong to Unity. Only the sprite wrappers are ours.
+        public Sprite Face(CardsDB.CardInfo card, Sprite loaded)
         {
-            if (id <= 0) return null;
-            var match = FindMod(id.ToString(), mods);
-            if (match != null || string.IsNullOrEmpty(root)) return match;
-            string path = Path.Combine(root, "resources", "DUEL", id + "_DUEL");
-            if (File.Exists(path + ".png")) return path + ".png";
-            return File.Exists(path + ".webp") ? path + ".webp" : null;
+            if (loaded != null || card == null) return loaded;
+            return card.tags?.Contains("E.R.A") == true
+                ? Placeholder(ref heartFace, "Duel/HeartFace")
+                : Placeholder(ref starFace, "Duel/StarFace");
+        }
+
+        static Sprite Placeholder(ref Sprite sprite, string path)
+        {
+            if (sprite != null) return sprite;
+            var texture = Resources.Load<Texture2D>(path);
+            if (texture != null)
+                sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.one * .5f);
+            return sprite;
         }
 
         public bool TryGetCached(int id, out Sprite sprite)
@@ -138,17 +223,19 @@ namespace MistEra.Duels
             return false;
         }
 
-        public Sprite Get(int id)
+        public Sprite Get(CardsDB.CardInfo card)
         {
+            int id = card.id;
             if (TryGetCached(id, out var sprite)) return sprite;
-            sprite = Load(id);
+            sprite = Load(SelectedPrint(card), local: card.tags?.Contains("E.R.A") != true);
             sprites[id] = sprite;
             lastUsed[id] = ++useTick;
             return sprite;
         }
 
-        public void RequestAsync(int id, Action<int, Sprite> onReady)
+        public void RequestAsync(CardsDB.CardInfo card, Action<int, Sprite> onReady)
         {
+            int id = card.id;
             if (id <= 0)
             {
                 onReady?.Invoke(id, null);
@@ -164,8 +251,7 @@ namespace MistEra.Duels
             if (onReady != null) callbacks.Add(onReady);
             if (!inFlight.Add(id)) return;
 
-            var mods = scr_System_Serializer.current?.Mods;
-            string path = Find(id, mods, eraRoot);
+            string path = CardPath(SelectedPrint(card), card.tags?.Contains("E.R.A") != true);
             if (path == null)
             {
                 inFlight.Remove(id);
@@ -232,12 +318,13 @@ namespace MistEra.Duels
                 callbacks[i]?.Invoke(id, sprite);
         }
 
-        Sprite Load(int id, string frame = null)
+        Sprite Load(int id, string frame = null, bool local = true)
         {
             try
             {
                 var mods = scr_System_Serializer.current?.Mods;
-                string path = frame == null ? Find(id, mods, eraRoot) : FindMod(frame, mods);
+                if (frame == null && id <= 0) return null;
+                string path = frame != null ? FindMod(frame, mods) : CardPath(id, local);
                 if (path == null) return null;
                 var bytes = File.ReadAllBytes(path);
                 return DecodeSprite(frame ?? id.ToString(), path, bytes);
@@ -290,7 +377,11 @@ namespace MistEra.Duels
             while (readyQueue.TryDequeue(out _)) { }
             foreach (var sprite in sprites.Values) Release(sprite);
             foreach (var frame in frames.Values) Release(frame);
+            if (starFace != null) Object.Destroy(starFace);
+            if (heartFace != null) Object.Destroy(heartFace);
+            starFace = heartFace = null;
             frames.Clear();
+            available.Clear();
             sprites.Clear();
             lastUsed.Clear();
             showing.Clear();

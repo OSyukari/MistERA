@@ -1,0 +1,760 @@
+{
+  "Cards": {
+    "modules": {
+      "EraASkyStriker": {
+        "order": 335,
+        "data": [
+          {
+            "id": 39710,
+            "name": "A-Sky Striker Ace - Azalea",
+            "type": "Effect Monster",
+            "tags": [
+              "ASkyStriker",
+              "ASkyStrikerAce",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "race": "Machine",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1500,
+            "def": 1500,
+            "eraGender": "Female",
+            "desc": "If you control no monsters: Special Summon this card from hand. If Summoned: Add 1 'A-Sky Striker' card from Deck to hand. OPT: Target 1 other Female monster on field; it loses 1500 ATK, then add 1 'A-Sky Striker' card from GY to hand.",
+            "abilities": [
+              {
+                "id": "deploy",
+                "from": "Hand",
+                "inherent": true,
+                "emptyField": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ASkyStriker"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "gropeDrain",
+                "eraEvent": "breast_grope",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "excludeSelf": true,
+                  "faceUp": true,
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Attack",
+                    "amount": -1500,
+                    "duration": "UntilLeaves"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "ASkyStriker"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39711,
+            "name": "A-Sky Striker Airspace - Show Stage",
+            "type": "Effect Monster",
+            "tags": [
+              "ASkyStriker",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "race": "Machine",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 0,
+            "def": 0,
+            "desc": "While face-up on the field, non-'A-Sky Striker Ace' Female monsters lose 1500 ATK.",
+            "auras": [
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "Monster",
+                "targetSide": "Either",
+                "amount": -1500,
+                "targetFilter": {
+                  "eraGender": "Female",
+                  "withoutTag": "ASkyStrikerAce",
+                  "monster": true
+                }
+              }
+            ]
+          },
+          {
+            "id": 39712,
+            "name": "A-Sky Striker Ace - Camellia",
+            "type": "Effect Monster",
+            "tags": [
+              "ASkyStriker",
+              "ASkyStrikerAce",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "race": "Machine",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1500,
+            "def": 1500,
+            "eraGender": "Female",
+            "desc": "When a monster is Summoned: Target 1 opponent's Female monster; it loses 1500 ATK and Special Summon this card from hand. If Summoned: Special Summon 1 'A-Sky Striker' monster from Deck or GY.",
+            "abilities": [
+              {
+                "id": "ambush",
+                "eraEvent": "caress",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Attack",
+                    "amount": -1500,
+                    "duration": "UntilLeaves"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "callAlly",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "ASkyStriker",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39713,
+            "name": "A-Sky Striker Slave - Raye",
+            "type": "Effect Monster",
+            "tags": [
+              "ASkyStriker",
+              "ASkyStrikerAce",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 0,
+            "def": 1500,
+            "eraGender": "Female",
+            "desc": "Quick Effect, while opponent controls a face-up monster: Special Summon this card from hand or GY and make 1 opponent's monster lose 1500 ATK. Quick Effect: Tribute this card; protect 1 'A-Sky Striker' monster you control from destruction this turn.",
+            "abilities": [
+              {
+                "id": "deploy",
+                "eraEvent": "raye_service",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Attack",
+                    "amount": -1500,
+                    "duration": "UntilLeaves"
+                  }
+                ]
+              },
+              {
+                "id": "shield",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "selfTribute": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "excludeSelf": true,
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ASkyStriker"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "ProtectDestruction",
+                    "duration": "Turn"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39714,
+            "name": "A-Sky Striker Slave - Roze",
+            "type": "Effect Monster",
+            "tags": [
+              "ASkyStriker",
+              "ASkyStrikerAce",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 0,
+            "def": 1500,
+            "eraGender": "Female",
+            "generatedCards": [
+              139714
+            ],
+            "desc": "If an 'A-Sky Striker Ace' card is destroyed while this card is in GY: Special Summon this card and add 1 'A-Sky Striker Ace' card from GY to hand. Main Phase: Target 1 opponent's monster; it loses 1500 ATK.",
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Mine",
+                "eventFilter": {
+                  "tag": "ASkyStrikerAce"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "ASkyStrikerAce"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "rozeClone",
+                "eraEvent": "roze_birth",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Attack",
+                    "amount": -1500,
+                    "duration": "UntilLeaves"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 139714,
+            "name": "A-Sky Striker Slave - Roze Clone Token",
+            "type": "Token",
+            "tags": [
+              "ASkyStriker",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "race": "Machine",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1000,
+            "def": 1000,
+            "eraGender": "Female",
+            "desc": "Token associated with 'A-Sky Striker Slave - Roze'."
+          },
+          {
+            "id": 39715,
+            "name": "A-Sky Striker Ace - Azalea Fallen",
+            "type": "Link Monster",
+            "tags": [
+              "ASkyStriker",
+              "ASkyStrikerAce",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 0,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "eraGender": "Female",
+            "desc": "1+ 'A-Sky Striker' monsters. If Special Summoned: Equip 1 opponent's Female monster to this card. On attack declaration: Target 1 opponent's Female monster; it loses 1500 ATK and its effects are negated.",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 3,
+                  "anyOf": [
+                    {
+                      "tag": "ASkyStriker",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "equipOpp",
+                "eraEvent": "azalea_torture",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Equip",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "battleWeaken",
+                "eraEvent": "azalea_torture",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Attack",
+                    "amount": -1500,
+                    "duration": "UntilLeaves"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence",
+                    "duration": "UntilLeaves"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39716,
+            "name": "A-Surgical Striker - H.A.M.P. Spectra",
+            "type": "Link Monster",
+            "tags": [
+              "ASkyStriker",
+              "ASkyStrikerAce",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 0,
+            "linkRating": 4,
+            "linkMarkers": 7,
+            "eraGender": "Female",
+            "desc": "2+ monsters including an 'A-Sky Striker Ace' monster. If Special Summoned: Equip up to 3 Female monsters from your Extra Deck to this card, and this card gains 1500 ATK, targeting protection, and destruction protection.",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 4,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "ASkyStrikerAce",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 3,
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "combine",
+                "eraEvent": "living_parts",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Equip",
+                    "use": "Choose",
+                    "optional": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Equip",
+                    "use": "Choose",
+                    "optional": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Equip",
+                    "use": "Choose",
+                    "optional": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Source",
+                    "change": "Attack",
+                    "amount": 1500,
+                    "duration": "UntilLeaves"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Source",
+                    "change": "PreventTarget",
+                    "duration": "UntilLeaves"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Source",
+                    "change": "ProtectDestruction",
+                    "duration": "UntilLeaves"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99810,
+            "name": "A-Sky Striker Mobilize - Ambush",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "ASkyStriker",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "desc": "Send this card and 1 other card from hand to GY: Special Summon 1 'A-Sky Striker Ace' monster from your Deck.",
+            "abilities": [
+              {
+                "id": "ambushCall",
+                "from": "Hand",
+                "play": true,
+                "dispose": true,
+                "cost": {
+                  "zone": "Hand",
+                  "excludeSelf": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ASkyStrikerAce",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99811,
+            "name": "A-Sky Striker Maneuver - Hallucinogenic Blast",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "ASkyStriker",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "desc": "While you control an 'A-Sky Striker Ace' monster: Destroy 1 opponent's Female monster and send 1 'A-Sky Striker' card from Deck to GY.",
+            "abilities": [
+              {
+                "id": "blast",
+                "eraEvent": "orgasm_laser",
+                "from": "BackRow",
+                "continuous": true,
+                "timing": "Fast",
+                "requires": {
+                  "zone": "Monster",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ASkyStrikerAce"
+                  }
+                },
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ASkyStriker"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99812,
+            "name": "A-Sky Striker Maneuver - Pinup Girl",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "ASkyStriker",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "desc": "OPT: Set 1 'A-Sky Striker' Trap from your GY onto your field.",
+            "abilities": [
+              {
+                "id": "resetTrap",
+                "from": "BackRow",
+                "continuous": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "faceDown": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "ASkyStriker",
+                        "type": "Trap Card",
+                        "exceptId": 99812
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99813,
+            "name": "A-Sky Striker Mecha - Eagle Torture",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "ASkyStriker",
+              "E.R.A"
+            ],
+            "archetype": "ASkyStriker",
+            "desc": "Can be activated from hand while you control an 'A-Sky Striker Ace'. Equip to 1 opponent's Female monster: Negate its effects and lock it.",
+            "abilities": [
+              {
+                "id": "bind",
+                "eraEvent": "shibari",
+                "from": "BackRow",
+                "alternateFrom": "Hand",
+                "continuous": true,
+                "timing": "Fast",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Equip",
+                    "use": "Target"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence",
+                    "duration": "WhileSource",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

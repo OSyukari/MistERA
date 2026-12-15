@@ -79,6 +79,15 @@ public partial class CardsDB
             card.OnAfterDeserialize();
             index.Add(card.id, card);
         }
+        var illustrations = new HashSet<int>();
+        foreach (var card in data)
+        {
+            if (card.alternateArt == null) continue;
+            foreach (int print in card.alternateArt)
+                if (print <= 0 || index.ContainsKey(print) || !illustrations.Add(print))
+                    throw new JsonSerializationException($"Invalid alternate illustration {print} on {card.id}.");
+        }
+        DuelDecks.PrepareCopyLimits(data);
         // Resolve authored references before compiling any query or material candidates.
         var fields = new FieldRegistry(index);
         DuelState.PrepareGenni(index);
@@ -170,11 +179,15 @@ namespace MistEra.Duels
                 if (typeName == "Overlay") return typeof(OverlayAction);
                 if (typeName == "LinkWithTarget") return typeof(LinkWithTargetAction);
                 if (typeName == "Tactics") return typeof(TacticsAction);
+                if (typeName == "Dogma") return typeof(DogmaAction);
+                if (typeName == "ZoneEffect") return typeof(ZoneEffectAction);
                 if (typeName == "Branded") return typeof(BrandedAction);
                 if (typeName == "Dracotail") return typeof(DracotailAction);
                 if (typeName == "Era") return typeof(EraAction);
                 if (typeName == "Dogmarra") return typeof(DogmarraAction);
+                if (typeName == "EraBranded") return typeof(EraBrandedAction);
                 if (typeName == "Machine") return typeof(MachineAction);
+                if (typeName == "GenericEra") return typeof(GenericEraAction);
             }
             throw new JsonSerializationException("Unknown card effect: " + typeName);
         }
@@ -204,11 +217,15 @@ namespace MistEra.Duels
             else if (serializedType == typeof(OverlayAction)) typeName = "Overlay";
             else if (serializedType == typeof(LinkWithTargetAction)) typeName = "LinkWithTarget";
             else if (serializedType == typeof(TacticsAction)) typeName = "Tactics";
+            else if (serializedType == typeof(DogmaAction)) typeName = "Dogma";
+            else if (serializedType == typeof(ZoneEffectAction)) typeName = "ZoneEffect";
             else if (serializedType == typeof(BrandedAction)) typeName = "Branded";
             else if (serializedType == typeof(DracotailAction)) typeName = "Dracotail";
             else if (serializedType == typeof(EraAction)) typeName = "Era";
             else if (serializedType == typeof(DogmarraAction)) typeName = "Dogmarra";
+            else if (serializedType == typeof(EraBrandedAction)) typeName = "EraBranded";
             else if (serializedType == typeof(MachineAction)) typeName = "Machine";
+            else if (serializedType == typeof(GenericEraAction)) typeName = "GenericEra";
             else throw new JsonSerializationException("Unregistered card effect: " + serializedType);
         }
     }
@@ -227,6 +244,7 @@ namespace MistEra.Duels
         public string referencesTag, relatedTag;
         public int? referencesCard;
         public List<string> anyTag;
+        public List<string> anyRace;
         public int? exceptId;
         public bool monster, nonLink, effectMonster, spellTrap;
         public bool equalStats, hasLevel, tuner;
@@ -237,14 +255,38 @@ namespace MistEra.Duels
             && (!referencesCard.HasValue || card.fieldLinks?.cards.Contains(referencesCard.Value) == true)
             && (relatedTag == null || card.fieldLinks?.Has(relatedTag) == true);
 
-        internal bool Matches(CardsDB.CardInfo card) => Matches(card, false);
-        internal bool Matches(CardsDB.CardInfo card, bool continuousSpell, bool? currentTuner = null)
+        /// <summary>
+        /// Precise ERA gender matching. Futanari = female appearance + penis.
+        /// "Female" matches Female or Futanari; "Male" matches Male; "HasPenis" matches Male or Futanari;
+        /// "Futanari" matches Futanari; "Genderless" matches null/empty; "AnyGender" matches any non-empty;
+        /// "NonFemale" matches Male or Genderless.
+        /// </summary>
+        public static bool MatchesEraGender(string filterGender, string actualGender)
         {
-            return (!cardId.HasValue || cardId.Value == card.id)
-                && card.id != exceptId
-                && (tag == null || card.tags != null && card.tags.Contains(tag))
-                && (withoutTag == null || card.tags == null || !card.tags.Contains(withoutTag))
-                && (anyTag == null || HasTag(card))
+            if (string.IsNullOrEmpty(filterGender)) return true;
+            switch (filterGender)
+            {
+                case "Female": return actualGender == "Female" || actualGender == "Futanari";
+                case "Male": return actualGender == "Male";
+                case "HasPenis": return actualGender == "Male" || actualGender == "Futanari";
+                case "Futanari": return actualGender == "Futanari";
+                case "Genderless": return string.IsNullOrEmpty(actualGender);
+                case "AnyGender": return !string.IsNullOrEmpty(actualGender);
+                case "NonFemale": return actualGender != "Female" && actualGender != "Futanari";
+                default: return actualGender == filterGender;
+            }
+        }
+
+        internal bool Matches(CardsDB.CardInfo card) => Matches(card, false);
+        internal bool Matches(CardsDB.CardInfo card, bool continuousSpell, bool? currentTuner = null,
+            int? currentName = null, List<string> inactiveTags = null)
+        {
+            int identity = currentName ?? card.id;
+            return (!cardId.HasValue || cardId.Value == identity)
+                && identity != exceptId
+                && (tag == null || card.tags?.Contains(tag) == true && inactiveTags?.Contains(tag) != true)
+                && (withoutTag == null || card.tags?.Contains(withoutTag) != true || inactiveTags?.Contains(withoutTag) == true)
+                && (anyTag == null || HasTag(card, inactiveTags))
                 && MatchesReferences(card)
                 && (!monster || !continuousSpell && (card.type.Contains("Monster") || card.type == "Token"))
                 && (!equalStats || card.atk == card.def)
@@ -256,15 +298,17 @@ namespace MistEra.Duels
                 && (archetype == null || archetype == card.archetype)
                 && (type == null || type == (continuousSpell ? "Spell Card" : card.type))
                 && (race == null || race == card.race)
+                && (anyRace == null || anyRace.Contains(card.race))
                 && (!attribute.HasValue || attribute.Value == card.attribute || alternateAttribute == card.attribute)
                 && (!minLevel.HasValue || card.level >= minLevel.Value)
                 && (!maxLevel.HasValue || card.level <= maxLevel.Value);
         }
 
-        private bool HasTag(CardsDB.CardInfo card)
+        private bool HasTag(CardsDB.CardInfo card, List<string> inactiveTags)
         {
             if (card.tags != null)
-                foreach (var name in anyTag) if (card.tags.Contains(name)) return true;
+                foreach (var name in anyTag)
+                    if (card.tags.Contains(name) && inactiveTags?.Contains(name) != true) return true;
             return false;
         }
     }

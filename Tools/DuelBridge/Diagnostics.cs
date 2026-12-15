@@ -8,16 +8,15 @@ using static MistEra.Duels.DeckAnalysis;
 // legal actions, component matching, frontier retention or board evaluation.
 internal sealed class Diagnostics
 {
-    private const int Depth = 23, ProbeBudget = 2048, DisplayLimit = 12;
+    private const int Depth = ComboTraining.Depth, ProbeBudget = ComboTraining.ProbeBudget,
+        DisplayLimit = ComboTraining.DisplayLimit;
     private readonly Scenario scenario;
     private readonly ComboLine[] witnesses;
-    private readonly List<ComboLine> examples = new();
+    private readonly BoardExamples examples = new();
     private readonly List<ComboLine> attackers = new();
     private bool live;
-    private readonly HashSet<string> shapes = new();
     private ComboLine pass, complete;
-    private bool opportunities;
-    private readonly List<Activation> pending = new();
+    internal bool opportunities;
     private readonly List<ComboLine> alternatives = new();
     private readonly HashSet<string> outcomes = new();
     private ComboLine removal;
@@ -25,44 +24,14 @@ internal sealed class Diagnostics
     private int removalStep = int.MaxValue;
     private int extraOffers;
 
-    private bool UsefulTrigger(DuelState state, Activation offer)
-    {
-        var ability = scenario.Graph[state.VisibleId(0, offer.source)].abilities[offer.abilityIndex];
-        return ability.definition.timing == Timing.Trigger &&
-            ((ability.roles & PieceRole.Draw) != 0 || ((ability.roles & PieceRole.Remove) != 0 &&
-                offer.target >= 0 && state.Controller(offer.target) == 1));
-    }
-
     internal bool IncludeTrigger(DuelState state, ComboPlay move)
     {
         if (!opportunities || (!scenario.RevealedDraws.Contains(move.source) &&
-            (move.kind != PlayKind.Activate || !UsefulTrigger(state, move.activation)))) return false;
+            !scenario.Graph.EarlyTrigger(state, move))) return false;
         extraOffers++;
         return true;
     }
 
-    // A learned chain can carry up to 64 priority points. Give one expiring
-    // offer a chance to compete with it, then require an actual gain.
-    internal void Consider(ComboLine parent, ComboLine line)
-    {
-        if (!opportunities) return;
-        var state = line.position.AnonymousFork(line.unknown);
-        line.firstGain = parent.firstGain;
-        if (line.firstGain == 0 && (line.draws > parent.draws || Program.Removed(parent.position, state).Length > 0))
-            line.firstGain = line.plays.Count;
-        int value = line.firstGain > 0 ? 80 - line.firstGain : 0;
-        state.CollectActivations(0, pending);
-        foreach (var offer in pending)
-        {
-            if (line.IsUnseenDraw(offer.source)) continue;
-            if (UsefulTrigger(state, offer))
-            {
-                value = Math.Max(value, 64);
-                break;
-            }
-        }
-        line.priority += value;
-    }
     private int filtered, rejected, incomplete;
     private readonly List<string> unknownActions = new(), rejectedActions = new();
 
@@ -146,36 +115,10 @@ internal sealed class Diagnostics
 
         // Keep representatives outside the ranked report, including deeper
         // alternatives, without retaining a full duel state for every branch.
-        if (shapes.Add(BoardKey(end)))
-        {
-            if (examples.Count == DisplayLimit) examples.RemoveAt(0);
-            examples.Add(line);
-        }
+        examples.Observe(line, end);
     }
 
-    private static string BoardKey(DuelState end)
-    {
-        var cards = new List<string>();
-        for (int i = 0; i < end.Count; i++)
-        {
-            var zone = end.Zone(i);
-            if (zone is not (CardZone.Monster or CardZone.BackRow or CardZone.Attached)) continue;
-            int host = zone == CardZone.Attached ? end.AttachedTo(i) : end.EquippedTo(i);
-            int column = zone == CardZone.BackRow ? end.Column(i) : end.MonsterPosition(i);
-            cards.Add($"{end.Controller(i)}/{zone}/{column}/{end.VisibleId(0, i)}/{end.BoardDown(i)}/" +
-                $"{end.VisibleAttack(0, i)}/{(host < 0 ? 0 : end.VisibleId(0, host))}");
-        }
-        cards.Sort(StringComparer.Ordinal);
-        return string.Join(",", cards);
-    }
-
-    internal static int CompareLive(ComboLine a, ComboLine b)
-    {
-        if (a.position.Finished != b.position.Finished) return a.position.Finished ? -1 : 1;
-        int order = Program.CompareOutlook(a.outlook,b.outlook).order;
-        if (order == 0) order = a.plays.Count.CompareTo(b.plays.Count);
-        return order == 0 ? a.order.CompareTo(b.order) : order;
-    }
+    internal static int CompareLive(ComboLine a, ComboLine b) => DeckAnalysis.CompareLive(a, b);
 
     internal static List<ComboLine> Run(Scenario scenario, ComponentLibrary library, Action<DuelState> setup,
         Func<DuelState, bool> probe, List<string> diagnostics, bool live = false)
@@ -214,22 +157,26 @@ internal sealed class Diagnostics
                 diagnostics.Add($"{d.incomplete - incompleteBefore} incomplete defense probes (branch limit or unsupported choice).");
         }
 
-        Search("Components", library, 12, scenario.Budget);
-        if (scenario.Budget > 1 && (reports[0].branches > 0 || d.filtered > 0))
+        bool retry = false;
+        ComboTraining.RunPasses(scenario.Budget, d.witnesses.Length > 0, (pass, width, budget) =>
         {
-            d.opportunities = true;
-            Search("Early effects", library, 24, scenario.Budget);
-            if (d.extraOffers > 0) diagnostics.Add($"Considered {d.extraOffers} trigger or revealed-card offers outside learned actions.");
+            d.opportunities = pass == ComboTraining.Pass.Early;
+            retry |= pass == ComboTraining.Pass.Unfiltered;
+            if (retry)
+                diagnostics.Add("Component search missed the combined target. Retrying without the learned-action filter.");
+            string name = pass switch
+            {
+                ComboTraining.Pass.Learned => "Components",
+                ComboTraining.Pass.Early => "Early effects",
+                ComboTraining.Pass.Custom => "Custom position",
+                _ => "Unfiltered"
+            };
+            Search(name, pass == ComboTraining.Pass.Learned || d.opportunities ? library : null, width, budget);
+            if (d.opportunities && d.extraOffers > 0)
+                diagnostics.Add($"Considered {d.extraOffers} trigger or revealed-card offers outside learned actions.");
             d.opportunities = false;
-        }
-        bool retry = d.complete == null && d.witnesses.Length > 0;
-        if (d.witnesses.Length == 0 && d.filtered > 0)
-            Search("Custom position", null, 24, scenario.Budget);
-        if (retry)
-        {
-            diagnostics.Add("Component search missed the combined target. Retrying without the learned-action filter.");
-            Search("Unfiltered", null, 144, scenario.Budget == 4500 ? 55000 : scenario.Budget);
-        }
+            return (reports[^1].branches, d.filtered, d.complete != null);
+        });
 
         var result = new List<ComboLine>();
         var shown = new HashSet<string>();
@@ -238,7 +185,7 @@ internal sealed class Diagnostics
             if (line == null || result.Contains(line)) return;
             var end = line.position.AnonymousFork(line.unknown).Fork();
             if (!end.Finished) end.BeginPhase(Phase.End);
-            if (shown.Add(BoardKey(end)) || required) result.Add(line);
+            if (shown.Add(BoardExamples.Key(end)) || required) result.Add(line);
         }
         // Prefer an existing ranked witness when available, but never lose a
         // target solely because the deck report omitted it.
@@ -285,14 +232,14 @@ internal sealed class Diagnostics
         if (d.complete == null)
             foreach (var witness in d.witnesses) Add(witness, true);
         Add(d.pass, true);
-        foreach (var line in ranked.Take(8).Concat(d.examples.AsEnumerable().Reverse()).Concat(ranked.Skip(8)))
+        foreach (var line in d.examples.Candidates(ranked))
         {
             if (result.Count >= DisplayLimit) break;
             Add(line);
         }
         // Keep pass available, without making it the default selection on a miss.
         if (d.pass != d.complete && result.Remove(d.pass)) result.Add(d.pass);
-        diagnostics.Add($"{d.shapes.Count} distinct observed fields · {result.Count} lines selected for replay.");
+        diagnostics.Add($"{d.examples.Count} distinct observed fields · {result.Count} lines selected for replay.");
         return result;
     }
 }
@@ -304,7 +251,6 @@ namespace MistEra.Duels
         private sealed partial class ComboSearch
         {
             internal Diagnostics observer;
-            internal bool liveRoutes;
         }
 
         internal ComboReport Diagnose(DuelState state, Action<DuelState> setup, Func<DuelState, bool> probe,
@@ -312,7 +258,7 @@ namespace MistEra.Duels
             int probeBudget, int retain, bool live = false)
         {
             if (!state.UsesCatalog(catalog)) throw new ArgumentException("Scenario deck mismatch.");
-            return new ComboSearch(this, setup, probe, budget, probeBudget, retain) { observer = observer, liveRoutes = live }
+            return new ComboSearch(this, setup, probe, budget, probeBudget, retain) { observer = observer, liveRoutes = live, early = observer?.opportunities == true }
                 .Run(state.Fork(), depth, width, filter, unseen);
         }
     }

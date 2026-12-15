@@ -1,0 +1,32 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "ed_39750_slime_birth_0": "半透明的粘稠史莱姆繁殖卵剧烈蠕动破裂，温热滑腻的淫靡史莱姆溅射满场！",
+        "ed_39751_slime_bind_0": "滚烫粘滑的史莱姆群涌向$receiver.firstname$，顺着大腿钻进每一处缝隙将她包裹成透明蠕动的活体苗床！",
+        "ed_39752_slime_bind_0": "分裂史莱姆扑哧分裂成两团粘腻淫液，贪婪地朝$receiver.firstname$蠕动蔓延！",
+        "ed_39753_slime_bind_0": "长满细密吸盘的触手史莱姆从墓地钻出，粘腻触手瞬间缠上战场寻觅新的雌性苗床！",
+        "ed_39754_slime_bind_0": "寄生史莱姆包裹着$receiver.firstname$娇躯剧烈脉动，强行操控她从魔法与陷阱区域爬回怪兽区作战！",
+        "ed_59751_slime_bind_0": "淫靡的史莱姆公主妖艳一笑，甩出浓稠粘液将$receiver.firstname$彻底裹成半透明的颤抖苗床！",
+        "ed_59752_slime_bind_0": "史莱姆女王伸出晶莹粘稠的巨手直接探入$receiver.firstname$卡组，硬生生揪出一只雌性怪兽淹没成苗床！",
+        "ed_59753_slime_goddess_0": "史莱姆女神降临！滚滚桃色粘液海啸般吞没战场，将对方雌性怪兽成片淹没成不断产卵痉挛的淫靡苗床！",
+        "ed_79750_slime_bind_0": "史莱姆繁殖苗床咕嘟冒泡，将墓地里的$receiver.firstname$缓缓吞入粘液槽内持续榨取魔力！",
+        "ed_99750_slime_bind_0": "温热的史莱姆繁殖之泉喷涌而出，把$receiver.firstname$卷入沸腾的淫靡粘液池底！",
+        "ed_99751_slime_bind_0": "$receiver.firstname$一脚踩空坠入深不见底的史莱姆粘液落穴，瞬间被无数蠕动触手糊满全身！"
+      },
+      "en-us": {
+        "ed_39750_slime_birth_0": "The translucent Slime Breeding Egg squelches open, splattering warm, slick slime across the field!",
+        "ed_39751_slime_bind_0": "Warm, glistening slime engulfs $receiver.firstname$, oozing into every crevice and trapping her as a living Seedbed!",
+        "ed_39752_slime_bind_0": "Breeding Split Slime squelches apart into twin writhing masses creeping toward $receiver.firstname$!",
+        "ed_39753_slime_bind_0": "Breeding Tentacle Slime oozes back from the GY, slick tendrils hunting for fresh female Seedbeds!",
+        "ed_39754_slime_bind_0": "Parasite Slime pulses around $receiver.firstname$'s body, puppeteering her back into the Monster Zone!",
+        "ed_59751_slime_bind_0": "Lewd Slime Princess giggles, hurling thick jelly to cocoon $receiver.firstname$ into a quivering Seedbed!",
+        "ed_59752_slime_bind_0": "Lewd Slime Queen plunges a glossy arm into $receiver.firstname$'s Deck, dragging out a female monster to cocoon!",
+        "ed_59753_slime_goddess_0": "Lewd Slime Goddess descends! A tidal wave of pink slime sweeps the field, submerging female monsters into spawning Seedbeds!",
+        "ed_79750_slime_bind_0": "Slime Breeding Seedbed bubbles as it draws $receiver.firstname$ from the GY into its slick pool!",
+        "ed_99750_slime_bind_0": "Slime Breeding Spring erupts, dragging $receiver.firstname$ down into its churning slime basin!",
+        "ed_99751_slime_bind_0": "$receiver.firstname$ tumbles straight into the Slime Pitfall, instantly smothered by squirming slime!"
+      }
+    }
+  }
+}

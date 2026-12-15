@@ -14,6 +14,7 @@ namespace MistEra.Duels
     {
         [JsonProperty] private Dictionary<int, int> bindings = new Dictionary<int, int>();
         [JsonProperty] private Dictionary<int, int> automatic = new Dictionary<int, int>();
+        [JsonProperty] private Dictionary<int, int> duelistCards = new Dictionary<int, int>();
         [JsonProperty] private HashSet<int> owned = new HashSet<int>();
         [JsonProperty] private Dictionary<int,int> practiceCopies;
         [JsonProperty] private int firstDuelist = -1, secondDuelist = -1;
@@ -141,6 +142,7 @@ namespace MistEra.Duels
             owned?.Remove(refId);
             RemoveMatches(bindings, refId);
             RemoveMatches(automatic, refId);
+            duelistCards?.Remove(refId);
             if (practiceCopies != null) RemoveMatches(practiceCopies, refId);
         }
 
@@ -153,9 +155,10 @@ namespace MistEra.Duels
             if (keys != null) foreach (var key in keys) map.Remove(key);
         }
 
-        public void Prepare(IEnumerable<CardsDB.CardInfo> cards, Func<int, Character_Trainable> project,
-            Func<int, CardsDB.CardInfo, Character_Trainable> generate)
+        private IEnumerable<(CardsDB.CardInfo card, int key, Character_Trainable bound)> Assignments(
+            IEnumerable<CardsDB.CardInfo> cards)
         {
+            var seen = new HashSet<int>();
             foreach (var card in cards)
             {
                 if (card.type != "Token" && card.type?.Contains("Monster") != true) continue;
@@ -163,17 +166,37 @@ namespace MistEra.Duels
                 for (int slot = 0; slot < Count(card.id); slot++)
                 {
                     int key = Identity(card.id, slot);
-                    if (Resolve(card.id, slot) != null) continue;
-                    var actor = project(key);
-                    if (actor == null)
-                    {
-                        actor = generate(key, card);
-                        if (actor == null || !actor.isTemporaryActor || actor.RefID <= 0)
-                            throw new InvalidOperationException($"Cannot create duel character {key} for {card.name}");
-                        owned.Add(actor.RefID);
-                    }
-                    automatic.Add(key, actor.RefID);
+                    if (seen.Add(key)) yield return (card, key, Resolve(card.id, slot));
                 }
+            }
+        }
+
+        internal IEnumerable<(CardsDB.CardInfo card, string name, bool temporary)> PreviewAssignments(
+            IEnumerable<CardsDB.CardInfo> cards)
+        {
+            foreach (var (card, key, bound) in Assignments(cards))
+            {
+                var actor = bound ?? EraDuelActors.FindProjection(key);
+                if (actor != null) yield return (card, actor.FullName, actor.isTemporaryActor);
+                else yield return (card, EraDuelActors.TemporaryName(key, card), true);
+            }
+        }
+
+        public void Prepare(IEnumerable<CardsDB.CardInfo> cards, Func<int, Character_Trainable> project,
+            Func<int, CardsDB.CardInfo, Character_Trainable> generate)
+        {
+            foreach (var (card, key, bound) in Assignments(cards))
+            {
+                if (bound != null) continue;
+                var actor = project(key);
+                if (actor == null)
+                {
+                    actor = generate(key, card);
+                    if (actor == null || !actor.isTemporaryActor || actor.RefID <= 0)
+                        throw new InvalidOperationException($"Cannot create duel character {key} for {card.name}");
+                    owned.Add(actor.RefID);
+                }
+                automatic.Add(key, actor.RefID);
             }
         }
 
@@ -195,6 +218,65 @@ namespace MistEra.Duels
         {
             var actor = Resolve(originalCardId, slot);
             return actor == null ? fallback : actor.isFemale;
+        }
+
+        /// <summary>Reverse registry: duelist RefID -> spawned/linked card ID.</summary>
+        public void RegisterDuelistCard(int duelistRefId, int cardId)
+        {
+            if (duelistRefId < 0 || cardId <= 0) return;
+            duelistCards ??= new Dictionary<int, int>();
+            duelistCards[duelistRefId] = cardId;
+        }
+
+        public bool TryGetDuelistCard(int duelistRefId, out int cardId)
+        {
+            cardId = 0;
+            if (duelistRefId < 0) return false;
+            if (duelistCards != null && duelistCards.TryGetValue(duelistRefId, out cardId) && cardId > 0) return true;
+            // Also check if any card binding already points to this duelist character
+            foreach (var pair in bindings)
+                if (pair.Value == duelistRefId && pair.Key > 0) { cardId = pair.Key; return true; }
+            foreach (var pair in automatic)
+                if (pair.Value == duelistRefId && pair.Key > 0) { cardId = pair.Key; return true; }
+            return false;
+        }
+
+        public bool IsValidDuelist(int player)
+        {
+            var actor = ResolveDuelist(player);
+            if (actor == null) return false;
+            if (actor.isTemporaryActor && (string.IsNullOrEmpty(actor.BaseID) || actor.BaseID.Contains("dummy", StringComparison.OrdinalIgnoreCase)))
+                return false;
+            return true;
+        }
+
+        public static string ExactGender(Character_Trainable actor)
+        {
+            if (actor == null) return null;
+            bool femaleApp = actor.Appearance == Humanoid_GenderAppearance.Female;
+            bool hasPenis = actor.Body != null && actor.Body.HasBodyTag("penis");
+            if (femaleApp && hasPenis) return "Futanari";
+            return actor.isFemale ? "Female" : "Male";
+        }
+
+        /// <summary>Capture exact gender strings (Female / Male / Futanari) once at setup.</summary>
+        public Dictionary<int, string> SnapshotGenderStrings()
+        {
+            if (links == null) throw new InvalidOperationException("Configure the duel roster with the card catalog first.");
+            var result = new Dictionary<int, string>();
+            if (bindings.Count == 0 && automatic.Count == 0) return result;
+            foreach (int id in links.Keys)
+            {
+                int slots = Count(id);
+                for (int i = 0; i < slots; i++)
+                {
+                    var actor = Resolve(id, i);
+                    if (actor == null) continue;
+                    result.Add(id, ExactGender(actor));
+                    break;
+                }
+            }
+            return result;
         }
 
         /// <summary>Capture once at setup. Forks and replay never consult the live campaign.</summary>

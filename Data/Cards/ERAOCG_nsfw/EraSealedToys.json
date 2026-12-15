@@ -1,0 +1,496 @@
+{
+  "Cards": {
+    "modules": {
+      "EraSealedToys": {
+        "order": 325,
+        "data": [
+          {
+            "id": 39607,
+            "name": "Queen of Sealed Lewd Toys",
+            "type": "Effect Monster",
+            "tags": [
+              "SealedToy",
+              "E.R.A"
+            ],
+            "archetype": "SealedToy",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 5,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Female",
+            "desc": "While you control a 'Sealed Lewd Toy' Equip Spell: Special Summon from hand or GY. Send 1 'Sealed Lewd Toy' Equip Spell from hand/field to GY: Add 1 other 'Sealed Lewd Toy' card from Deck or GY to hand.",
+            "abilities": [
+              {
+                "id": "deploy",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "BackRow",
+                  "also": [
+                    "Monster"
+                  ],
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "SealedToyEquip"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "BackRow",
+                    "Monster"
+                  ],
+                  "filter": {
+                    "tag": "SealedToyEquip"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "SealedToy",
+                        "exceptId": 39607
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39608,
+            "name": "Fitter of Sealed Lewd Toys",
+            "type": "Effect Monster",
+            "tags": [
+              "SealedToy",
+              "E.R.A"
+            ],
+            "archetype": "SealedToy",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 3,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Male",
+            "desc": "Send this card from hand/field to GY: Place 1 'Sealed Lewd Toy' Equip Spell from Deck face-up in your S&T Zone (equipped to opponent duelist). Banish from GY: Place 1 from GY.",
+            "abilities": [
+              {
+                "id": "fitDeck",
+                "eraEvent": "fit_toy",
+                "from": "Hand",
+                "alternateFrom": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Monster"
+                  ],
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "SealedToyEquip"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "fitGy",
+                "eraEvent": "fit_toy",
+                "from": "Graveyard",
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "SealedToyEquip"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39609,
+            "name": "Trainer of Sealed Lewd Toys",
+            "type": "Effect Monster",
+            "tags": [
+              "SealedToy",
+              "E.R.A"
+            ],
+            "archetype": "SealedToy",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Male",
+            "desc": "OPT Main Phase: Special Summon 1 face-up 'Sealed Lewd Toy' Equip Spell from your S&T Zone, then add 1 other 'Sealed Lewd Toy' card from Deck to hand.",
+            "abilities": [
+              {
+                "id": "animateToy",
+                "eraEvent": "animate_toy",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "target": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "SealedToyEquip"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "ifSuccess": true,
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "SealedToy",
+                        "exceptId": 39609
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79640,
+            "name": "Sealed Lewd Toy - Ball Gag",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "SealedToy",
+              "SealedToyEquip",
+              "E.R.A"
+            ],
+            "archetype": "SealedToy",
+            "desc": "Continuous Equip to opponent duelist. Quick Effect while you also control 'Sealed Lewd Toy - Vibrator' and 'Sealed Lewd Toy - Anal Plug': Inflict 8000 damage to opponent!",
+            "abilities": [
+              {
+                "id": "activate",
+                "eraEvent": "gag",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              },
+              {
+                "id": "toyBreak",
+                "eraEvent": "break_duelist",
+                "from": "BackRow",
+                "alternateFrom": "Monster",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "requires": {
+                  "zone": "BackRow",
+                  "also": [
+                    "Monster"
+                  ],
+                  "faceUp": true,
+                  "filter": {
+                    "cardId": 79644
+                  }
+                },
+                "requiresAlso": {
+                  "zone": "BackRow",
+                  "also": [
+                    "Monster"
+                  ],
+                  "faceUp": true,
+                  "filter": {
+                    "cardId": 79643
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": -8000,
+                    "opponent": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79641,
+            "name": "Sealed Lewd Toy - Milker",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "SealedToy",
+              "SealedToyEquip",
+              "E.R.A"
+            ],
+            "archetype": "SealedToy",
+            "desc": "Continuous Equip to opponent duelist. While face-up in S&T Zone, all opponent's monsters lose 600 ATK.",
+            "abilities": [
+              {
+                "id": "activate",
+                "eraEvent": "milker",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "BackRow",
+                "targetSide": "Opponent",
+                "amount": -600,
+                "targetFilter": {
+                  "monster": true
+                }
+              }
+            ]
+          },
+          {
+            "id": 79642,
+            "name": "Sealed Lewd Toy - Clit Sucker",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "SealedToy",
+              "SealedToyEquip",
+              "E.R.A"
+            ],
+            "archetype": "SealedToy",
+            "desc": "Equipped to opponent duelist. Once while face-up, during opponent's End Phase while you control a 'Sealed Lewd Toy' monster: Opponent sends 1 card from hand to GY.",
+            "abilities": [
+              {
+                "id": "activate",
+                "eraEvent": "clit_sucker",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              },
+              {
+                "id": "handRip",
+                "eraEvent": "clit_sucker",
+                "from": "BackRow",
+                "alternateFrom": "Monster",
+                "requireFaceUp": true,
+                "onceFaceUp": true,
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "opponentTurn": true,
+                "requires": {
+                  "zone": "Monster",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "SealedToy",
+                    "effectMonster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Opponent"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79643,
+            "name": "Sealed Lewd Toy - Vibrator",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "SealedToy",
+              "SealedToyEquip",
+              "E.R.A"
+            ],
+            "archetype": "SealedToy",
+            "desc": "Equipped to opponent duelist. Once while face-up, when opponent activates a monster effect while you control a 'Sealed Lewd Toy' monster: Negate that activation.",
+            "abilities": [
+              {
+                "id": "activate",
+                "eraEvent": "vibrator",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              },
+              {
+                "id": "negateMonster",
+                "eraEvent": "vibrator",
+                "from": "BackRow",
+                "alternateFrom": "Monster",
+                "requireFaceUp": true,
+                "onceFaceUp": true,
+                "timing": "Response",
+                "opponentResponse": true,
+                "response": "Monster",
+                "requires": {
+                  "zone": "Monster",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "SealedToy",
+                    "effectMonster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Negate",
+                    "activation": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79644,
+            "name": "Sealed Lewd Toy - Anal Plug",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "SealedToy",
+              "SealedToyEquip",
+              "E.R.A"
+            ],
+            "archetype": "SealedToy",
+            "desc": "Continuous Equip to opponent duelist. Once while face-up when opponent attacks (while you control a 'Sealed Lewd Toy' Effect Monster): Target 1 face-up opponent's monster; it loses 1000 ATK this turn.",
+            "abilities": [
+              {
+                "id": "activate",
+                "eraEvent": "anal_plug",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              },
+              {
+                "id": "stopAttack",
+                "eraEvent": "anal_plug",
+                "from": "BackRow",
+                "alternateFrom": "Monster",
+                "requireFaceUp": true,
+                "onceFaceUp": true,
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "requires": {
+                  "zone": "Monster",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "SealedToy",
+                    "effectMonster": true
+                  }
+                },
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Attack",
+                    "amount": -1000,
+                    "duration": "Turn"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

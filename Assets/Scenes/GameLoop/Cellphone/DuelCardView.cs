@@ -22,10 +22,17 @@ public sealed class DuelCardView : MonoBehaviour
     public enum DisplayMode { Small, Large }
 
     [Header("Display")]
+    public bool showCardTooltip = true;
     [SerializeField] DisplayMode mode;
     [SerializeField] RectTransform edgeOverlay;
     [SerializeField] GameObject smallHeader;
     [SerializeField] scr_HoverableText smallName;
+    [SerializeField] DuelAttributeBadge smallAttributeBadge;
+    [SerializeField] scr_HoverableText smallAttribute;
+    [SerializeField] Image smallAttributeIcon;
+    [SerializeField] GameObject deckCountBadge;
+    [SerializeField] scr_HoverableText deckCount;
+    [SerializeField] Color deckCountNormal, deckCountMaxed;
     [SerializeField] RectTransform inscriptions;
     [Header("Large face labels")]
     [SerializeField] scr_HoverableText cardName;
@@ -50,11 +57,14 @@ public sealed class DuelCardView : MonoBehaviour
     scr_HoverableText ActiveName => mode == DisplayMode.Small ? smallName : cardName;
     internal TextMeshProUGUI NameText => ActiveName.GetComponent<TextMeshProUGUI>();
     CardsDB.CardInfo boundCard;
+    GameObject statBackground;
     string displayName;
     int lastMask = -1;
-    string lastCounters;
+    string lastCounters = string.Empty;
+    int lastDeckCopies = -1;
+    bool lastCopiesMaxed;
 
-    internal static DuelCardView Create(Transform parent, DisplayMode displayMode = DisplayMode.Small)
+    static void EnsureTemplate()
     {
         if (template == null)
         {
@@ -64,8 +74,14 @@ public sealed class DuelCardView : MonoBehaviour
             foreach (Transform sample in prefab.transform.Find("Palette"))
                 palette.Add(sample.name, sample.GetComponent<Image>().color);
         }
+    }
+
+    internal static DuelCardView Create(Transform parent, DisplayMode displayMode = DisplayMode.Small)
+    {
+        EnsureTemplate();
         var view = Instantiate(template, parent, false);
         view.name = "DuelCardView(Clone)";
+        view.gameObject.SetActive(true);
         view.SetMode(displayMode);
         return view;
     }
@@ -76,8 +92,8 @@ public sealed class DuelCardView : MonoBehaviour
         Rect.GetComponent<AspectRatioFitter>().enabled = true;
     }
 
-    // Only edge markers and the thumbnail strip follow the card scale.
-    // The large labels stretch with their parent at the prefab's font sizes.
+    // Only markers and counters follow the card scale. Keep the thumbnail
+    // header at its prefab height so that the attribute stays readable.
     void OnRectTransformDimensionsChange()
     {
         if (edgeOverlay == null) return;
@@ -89,11 +105,13 @@ public sealed class DuelCardView : MonoBehaviour
 
     public void SetMode(DisplayMode value)
     {
+        var icon = mode == DisplayMode.Small ? smallAttributeIcon.sprite : attributeIcon.sprite;
         mode = value;
         smallHeader.SetActive(mode == DisplayMode.Small);
         inscriptions.gameObject.SetActive(mode == DisplayMode.Large);
         if (boundCard == null) return;
         ActiveName.SetText(displayName);
+        SetAttributeIcon(icon);
         if (mode == DisplayMode.Large) BindDetails(boundCard);
     }
 
@@ -105,22 +123,26 @@ public sealed class DuelCardView : MonoBehaviour
 
     internal void SetAttributeIcon(Sprite icon)
     {
-        attributeIcon.sprite = icon;
-        attributeIcon.enabled = icon != null;
+        bool small = mode == DisplayMode.Small;
+        var image = small ? smallAttributeIcon : attributeIcon;
+        var badge = small ? smallAttributeBadge : attributeBadge;
+        var label = small ? smallAttribute : attribute;
+        image.sprite = icon;
+        image.enabled = icon != null;
         bool showBadge = icon == null && boundCard != null;
         if (showBadge)
         {
-            showBadge = attributeBadge.TryColors(boundCard, out var fill, out var ink);
+            showBadge = badge.TryColors(boundCard, out var fill, out var ink);
             if (showBadge)
             {
-                attributeBadge.color = fill;
-                attribute.gameObject.SetActive(true);
-                attribute.GetComponent<TextMeshProUGUI>().color = ink;
-                attribute.SetText(DuelFaceLabels.Attribute(boundCard));
+                badge.color = fill;
+                label.gameObject.SetActive(true);
+                label.GetComponent<TextMeshProUGUI>().color = ink;
+                label.SetText(DuelFaceLabels.Attribute(boundCard));
             }
         }
-        attributeBadge.enabled = showBadge;
-        if (!showBadge) attribute.gameObject.SetActive(false);
+        badge.enabled = showBadge;
+        if (!showBadge) label.gameObject.SetActive(false);
     }
 
     internal void SetArt(Sprite sprite, bool portrait)
@@ -148,10 +170,9 @@ public sealed class DuelCardView : MonoBehaviour
     {
         bool visible = !concealed && card != null;
         boundCard = visible ? card : null;
-        attributeIcon.sprite = null;
-        attributeIcon.enabled = false;
         displayName = null;
         face.SetActive(visible);
+        SetAttributeIcon(null);
         sleeve.sprite = concealed ? back : null;
         sleeve.enabled = sleeve.sprite != null;
         defaultSleeve.texture = concealed && back == null ? fallbackBack : null;
@@ -162,9 +183,12 @@ public sealed class DuelCardView : MonoBehaviour
         art.sprite = visible ? sprite : null;
         SetPortrait(visible && portrait);
         if (!visible) return;
+        // A preplaced ace can be bound before the first dynamically created card.
+        if (palette.Count == 0) EnsureTemplate();
         string type = DuelArtwork.FrameName(card);
         plate.color = type != null && palette.TryGetValue(type, out var tint) ? tint : palette["Default"];
         SetMarkers(card.linkRating > 0 ? card.linkMarkers : 0, false);
+        if (lastDeckCopies < 0) SetDeckCopies(0, false);
         SetCounters(null);
         if (mode == DisplayMode.Large) BindDetails(card);
     }
@@ -172,17 +196,29 @@ public sealed class DuelCardView : MonoBehaviour
     void BindDetails(CardsDB.CardInfo card)
     {
         string type = DuelArtwork.FrameName(card);
-        cardType.SetText(DuelFaceLabels.Type(card));
-        SetAttributeIcon(attributeIcon.sprite);
+        cardType.SetText(DuelFaceLabels.TypeWithGender(card));
         bool monster = type != "Spell" && type != "Trap";
         bool isLink = card.linkRating > 0;
-        stars.Bind(monster && !isLink ? card.level : 0, type == "Xyz");
+        if (statBackground == null) statBackground = inscriptions.Find("Footer").gameObject;
+        statBackground.SetActive(monster || isLink);
+        stars.Bind(monster && !isLink ? card.level : 0, type == "Xyz" || card.type == "XYZ Pendulum Effect Monster");
         link.gameObject.SetActive(isLink);
         if (isLink) link.SetText(DuelFaceLabels.Link(card.linkRating));
         attack.gameObject.SetActive(monster);
         defense.gameObject.SetActive(monster && !isLink);
         if (monster) attack.SetText(DuelFaceLabels.Attack(card.atk));
         if (monster && !isLink) defense.SetText(DuelFaceLabels.Defense(card.def));
+    }
+
+    internal void SetDeckCopies(int copies, bool maxed)
+    {
+        if (copies == lastDeckCopies && maxed == lastCopiesMaxed) return;
+        lastDeckCopies = copies;
+        lastCopiesMaxed = maxed;
+        deckCountBadge.SetActive(copies > 0);
+        if (copies <= 0) return;
+        deckCount.SetText(copies.ToString());
+        deckCount.GetComponent<TextMeshProUGUI>().color = maxed ? deckCountMaxed : deckCountNormal;
     }
 
     internal void SetCounters(string text)

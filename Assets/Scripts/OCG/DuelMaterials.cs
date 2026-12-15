@@ -12,6 +12,8 @@ namespace MistEra.Duels
     {
         public int min = 1, max = 1;
         public bool? tuner;
+        public bool specialThisTurn, distinctNames;
+        public CardZone requiredZone;
         public List<CardFilter> anyOf;
 
         internal bool Matches(Card card, bool? currentTuner = null, string gender = null, bool checkGender = false)
@@ -19,7 +21,7 @@ namespace MistEra.Duels
             if (tuner.HasValue && tuner.Value != (currentTuner ?? card.tuner)) return false;
             if (anyOf == null) return true;
             foreach (var filter in anyOf)
-                if ((!checkGender || filter.eraGender == null || filter.eraGender == gender) &&
+                if ((!checkGender || filter.eraGender == null || CardFilter.MatchesEraGender(filter.eraGender, gender)) &&
                     filter.Matches(card, false, currentTuner)) return true;
             return false;
         }
@@ -35,12 +37,18 @@ namespace MistEra.Duels
         public int tunerCount = 1;
         public bool distinctNames;
         public bool distinctLevels, contact;
+        public bool contactBothFields;
+        // One fixed material plus one or more interchangeable partners. A legal
+        // pair is sufficient to prove availability; resolution rechecks every slot.
+        public bool repeatPartners;
+        internal int Maximum(int available) => repeatPartners ? available : max;
         public int maxOutsideHand, minPartnerAttack;
         public string outsideHandTag, partnerTag;
         public List<MaterialRole> roles = new List<MaterialRole>();
 
         [NonSerialized] private Card owner;
         [NonSerialized] private HashSet<Card> candidates;
+        [NonSerialized] private bool zoneRestricted, distinctRoles;
         [JsonIgnore] public IReadOnlyList<int> CandidateIds { get; private set; }
         [JsonIgnore] public CardZone MaterialDestination =>
             kind == MaterialKind.Xyz ? CardZone.Attached : CardZone.Graveyard;
@@ -55,11 +63,19 @@ namespace MistEra.Duels
                 throw new JsonSerializationException(context + "invalid kind, rating, level or count.");
 
             long required = 0, capacity = 0;
+            if (repeatPartners && (kind != MaterialKind.Fusion || min != 2 || max != 2 ||
+                roles.Count != 2 || distinctNames || distinctLevels || minPartnerAttack != 0 || maxOutsideHand != 0))
+                throw new JsonSerializationException(context + "repeatable partners need a two-role Fusion recipe.");
+            zoneRestricted = distinctRoles = false;
             foreach (var role in roles)
             {
                 if (role == null || role.min < 0 || role.max < 1 || role.min > role.max || role.anyOf?.Count == 0)
                     throw new JsonSerializationException(context + "invalid role.");
                 required += role.min;
+                if (repeatPartners && (role.min != 1 || role.max != 1 || role.distinctNames))
+                    throw new JsonSerializationException(context + "expected one material per base role.");
+                zoneRestricted |= role.requiredZone != CardZone.None;
+                distinctRoles |= role.distinctNames;
                 capacity += role.max;
                 if (role.anyOf == null) continue;
                 foreach (var filter in role.anyOf)
@@ -85,6 +101,7 @@ namespace MistEra.Duels
         private bool Eligible(Card card, int? modifiedLevel = null, bool? currentTuner = null)
         {
             int level = modifiedLevel ?? card.level;
+            if (kind == MaterialKind.Fusion && card.supportRules?.noFusionMaterial == true) return false;
             if (kind == MaterialKind.Link && card.tags?.Contains("NoLinkMaterial") == true) return false;
             if (!card.type.Contains("Monster") && card.type != "Token" && !card.tuner) return false;
             if (distinctLevels && (level <= 0 || card.recipe?.kind == MaterialKind.Xyz || card.linkRating > 0)) return false;
@@ -116,6 +133,15 @@ namespace MistEra.Duels
 
         internal bool CheckOutsideHand(DuelState state, IReadOnlyList<int> slots)
         {
+            // Prune partial groups before enumerating combinations from a full Deck.
+            if (zoneRestricted && state != null)
+                foreach (var role in roles)
+                {
+                    if (role.requiredZone == CardZone.None) continue;
+                    int outsideBudget = max - role.min;
+                    for (int i = 0; i < slots.Count; i++)
+                        if (state.Zone(slots[i]) != role.requiredZone && --outsideBudget < 0) return false;
+                }
             if (maxOutsideHand <= 0 || state == null) return true;
             int outside = 0;
             for (int i = 0; i < slots.Count; i++)
@@ -142,8 +168,9 @@ namespace MistEra.Duels
 
         internal bool Matches(IReadOnlyList<Card> selection, DuelState state, IReadOnlyList<int> slots)
         {
-            if (selection == null || selection.Count < min || selection.Count > max) return false;
+            if (selection == null || selection.Count < min || !repeatPartners && selection.Count > max) return false;
             if (state != null && (!state.AlbazSelection(slots) || !state.DogmarraSelection(slots) ||
+                !state.EraBrandedSelection(slots) ||
                 !CheckPartnerAttack(state, slots) || !CheckOutsideHand(state, slots))) return false;
             long levels = 0;
             int tuners = 0;
@@ -157,13 +184,17 @@ namespace MistEra.Duels
                         if ((state == null ? selection[j].level : state.Level(slots[j])) == level) return false;
                 if (distinctNames)
                     for (int j = 0; j < i; j++)
-                        if (selection[j].name == card.name) return false;
+                        if (selection[j].name == card.name || state != null &&
+                            state.CurrentNameId(slots[j]) == state.CurrentNameId(slots[i])) return false;
                 levels += level;
                 if (state == null ? card.tuner : state.IsTuner(slots[i])) tuners++;
             }
             if (kind == MaterialKind.Synchro && (levels != owner.level || tuners != tunerCount)) return false;
             if (kind == MaterialKind.Link && !LinkTotal(selection, owner.linkRating - selection.Count)) return false;
-            return roles.Count == 0 || MatchRoles(selection, state, slots);
+            if (roles.Count == 0) return true;
+            if (state != null && state.HasFirstMaterialRequirement())
+                return MatchRolesWithFirst(selection, state, slots);
+            return MatchRoles(selection, state, slots, -1);
         }
 
         // Each Link material contributes either one or its full rating, never an intermediate value.
@@ -199,23 +230,68 @@ namespace MistEra.Duels
             return false;
         }
 
+        private bool MatchRolesWithFirst(IReadOnlyList<Card> cards, DuelState state, IReadOnlyList<int> materials)
+        {
+            for (int i = 0; i < cards.Count; i++)
+            {
+                if (!state.IsRequiredFirstMaterial(materials[i])) continue;
+                if (!state.RoleAllowed(roles[0], materials[i])) continue;
+                if (!roles[0].Matches(cards[i], state.IsTuner(materials[i]), state.EraGender(materials[i]), true))
+                    continue;
+                if (MatchRoles(cards, state, materials, i)) return true;
+            }
+            return false;
+        }
+
         // Fill mandatory slots first. Reassign earlier picks along an augmenting path
         // when a specific role needs a card that already satisfied a broader filter.
-        private bool MatchRoles(IReadOnlyList<Card> cards, DuelState state, IReadOnlyList<int> materials)
+        private bool MatchRoles(IReadOnlyList<Card> cards, DuelState state, IReadOnlyList<int> materials, int lockedFirst)
         {
             int count = cards.Count;
+            if (repeatPartners)
+            {
+                bool hasFirst = false;
+                int requiredFirst = -1;
+                for (int i = 0; i < count; i++)
+                {
+                    bool first = (lockedFirst < 0 || i == lockedFirst) && Fits(roles[0], i);
+                    hasFirst |= first;
+                    if (Fits(roles[1], i)) continue;
+                    if (!first || requiredFirst >= 0) return false;
+                    requiredFirst = i;
+                }
+                return hasFirst;
+
+                bool Fits(MaterialRole role, int i) =>
+                    (state == null || state.RoleAllowed(role, materials[i])) &&
+                    role.Matches(cards[i], state?.IsTuner(materials[i]),
+                        state == null ? cards[i].eraGender : state.EraGender(materials[i]), true);
+            }
             Span<int> assigned = count <= 64 ? stackalloc int[count] : new int[count];
+            if (distinctRoles)
+            {
+                Span<int> counts = roles.Count <= 64 ? stackalloc int[roles.Count] : new int[roles.Count];
+                counts.Clear();
+                return AssignWithNames(cards, state, materials, lockedFirst, assigned, counts, 0);
+            }
             Span<bool> visited = count <= 64 ? stackalloc bool[count] : new bool[count];
             assigned.Fill(-1);
             int filled = 0;
+            if (lockedFirst >= 0)
+            {
+                assigned[lockedFirst] = 0;
+                filled = 1;
+            }
             for (int pass = 0; pass < 2; pass++)
                 for (int r = 0; r < roles.Count; r++)
                 {
-                    int slots = pass == 0 ? roles[r].min : roles[r].max - roles[r].min;
+                    int minNeeded = r == 0 && lockedFirst >= 0 ? Math.Max(0, roles[r].min - 1) : roles[r].min;
+                    int maxCap = r == 0 && lockedFirst >= 0 ? Math.Max(0, roles[r].max - 1) : roles[r].max;
+                    int slots = pass == 0 ? minNeeded : maxCap - minNeeded;
                     for (int i = 0; i < slots; i++)
                     {
                         visited.Clear();
-                        if (!Assign(r, cards, assigned, visited, state, materials))
+                        if (!Assign(r, cards, assigned, visited, state, materials, lockedFirst))
                         {
                             if (pass == 0) return false;
                             break;
@@ -226,15 +302,55 @@ namespace MistEra.Duels
             return filled == count;
         }
 
+        private static int PrintedName(Card card) =>
+            card.supportRules?.fixedName > 0 ? card.supportRules.fixedName : card.id;
+
+        // Distinctness is local to a role. A duplicate may legally occupy a different
+        // role, so try another assignment when an earlier match consumes its slot.
+        private bool AssignWithNames(IReadOnlyList<Card> cards, DuelState state, IReadOnlyList<int> materials,
+            int lockedFirst, Span<int> assigned, Span<int> counts, int index)
+        {
+            int required = 0;
+            for (int r = 0; r < roles.Count; r++) required += Math.Max(0, roles[r].min - counts[r]);
+            if (required > cards.Count - index) return false;
+            if (index == cards.Count) return true;
+            var card = cards[index];
+            for (int r = 0; r < roles.Count; r++)
+            {
+                var role = roles[r];
+                if (index == lockedFirst && r != 0 || counts[r] >= role.max ||
+                    state != null && !state.RoleAllowed(role, materials[index]) ||
+                    !role.Matches(card, state?.IsTuner(materials[index]),
+                        state == null ? card.eraGender : state.EraGender(materials[index]), true)) continue;
+                if (role.distinctNames)
+                {
+                    bool duplicate = false;
+                    for (int j = 0; j < index; j++)
+                        if (assigned[j] == r && (state == null
+                            ? cards[j].name == card.name || PrintedName(cards[j]) == PrintedName(card)
+                            : state.CurrentNameId(materials[j]) == state.CurrentNameId(materials[index])))
+                        { duplicate = true; break; }
+                    if (duplicate) continue;
+                }
+                assigned[index] = r;
+                counts[r]++;
+                if (AssignWithNames(cards, state, materials, lockedFirst, assigned, counts, index + 1)) return true;
+                counts[r]--;
+            }
+            return false;
+        }
+
         private bool Assign(int role, IReadOnlyList<Card> cards, Span<int> assigned, Span<bool> visited,
-            DuelState state, IReadOnlyList<int> materials)
+            DuelState state, IReadOnlyList<int> materials, int lockedFirst)
         {
             for (int i = 0; i < cards.Count; i++)
             {
+                if (i == lockedFirst) continue;
+                if (state != null && !state.RoleAllowed(roles[role], materials[i])) continue;
                 if (visited[i] || !roles[role].Matches(cards[i], state?.IsTuner(materials[i]),
                     state == null ? cards[i].eraGender : state.EraGender(materials[i]), true)) continue;
                 visited[i] = true;
-                if (assigned[i] != -1 && !Assign(assigned[i], cards, assigned, visited, state, materials)) continue;
+                if (assigned[i] != -1 && !Assign(assigned[i], cards, assigned, visited, state, materials, lockedFirst)) continue;
                 assigned[i] = role;
                 return true;
             }

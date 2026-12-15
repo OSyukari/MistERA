@@ -8,6 +8,7 @@
 *.md
 
 !.gitignore
+!/RunDuelLab.bat
 !.gitattributes
 !gitlab-ci.yml
 !README.md

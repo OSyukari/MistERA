@@ -37,5 +37,15 @@ namespace MistEra.Duels
             string key = "duel_card_" + id.ToString(CultureInfo.InvariantCulture);
             return LocalizeDictionary.HasKey(key) ? LocalizeDictionary.QueryThenParse(key) : fallback;
         }
+
+        public static string AlternateName(CardsDB.CardInfo card) =>
+            card == null ? string.Empty : AlternateName(card.id);
+
+        public static string AlternateName(int id)
+        {
+            if (id <= 0 || LocalizeDictionary.Instance == null) return string.Empty;
+            string key = "duel_card_alt_" + id.ToString(CultureInfo.InvariantCulture);
+            return LocalizeDictionary.HasKey(key) ? LocalizeDictionary.QueryThenParse(key) : string.Empty;
+        }
     }
 }

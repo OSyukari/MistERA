@@ -42,9 +42,9 @@ public static class EraCatalogChecks
 
         var legacy = Load("EvilTwin");
         var era = legacy.data.Where(c => c.tags?.Contains("E.R.A") == true).ToArray();
-        Assert.AreEqual(113, era.Length);
+        Assert.AreEqual(276, era.Length);
         Assert.IsTrue(era.All(c => c.copies == 0));
-        CollectionAssert.AreEquivalent(new[] { 159773, 179776, 139907, 139911, 159647, 666, 159793, 179530 },
+        CollectionAssert.AreEquivalent(new[] { 159773, 179776, 139907, 139911, 159647, 666, 159793, 179530, 139614, 199700, 179680, 139714 },
             era.Where(c => c.type == "Token").Select(c => c.id));
         CollectionAssert.AreEquivalent(Enumerable.Range(79840, 9),
             era.Where(c => catalog.Module(c.id) == "EraMindControl").Select(c => c.id));
@@ -70,5 +70,13 @@ public static class EraCatalogChecks
         Assert.IsFalse(Card(59773).recipe.Matches(new[] { Card(39773), Card(39770) }));
         Assert.IsTrue(Card(39907).recipe.Matches(new[] { Card(39901), Card(39903), Card(39904) }));
         Assert.IsFalse(Card(39907).recipe.Matches(new[] { Card(39906), Card(39903), Card(39904) }));
+        // EraBranded + Branded/Despia/Dogmatika/Tri-Brigade recipes & metadata
+        Assert.IsTrue(Card(59740).recipe.Matches(new[] { Card(62962630), Card(39630) }));
+        Assert.IsTrue(Card(59740).recipe.Matches(new[] { Card(45005708), Card(60303688), Card(69680031) }));
+        Assert.IsFalse(Card(59740).recipe.Matches(new[] { Card(62962630), Card(95679145) }));
+        Assert.IsTrue(Card(6855503).recipe.Matches(new[] { Card(62962630), Card(60303688) }));
+        Assert.IsTrue(Card(18666161).recipe.Matches(new[] { Card(99456344), Card(60303688), Card(68468459) }));
+        Assert.IsTrue(Card(26847978).recipe.Matches(new[] { Card(56196385), Card(39633) }));
+        CollectionAssert.Contains(Card(79778).generatedCards, 68468459);
     }
 }

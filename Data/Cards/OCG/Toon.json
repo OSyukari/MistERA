@@ -1,0 +1,798 @@
+{
+  "Cards": {
+    "modules": {
+      "Toon": {
+        "order": 125,
+        "data": [
+          {
+            "id": 15259703,
+            "alternateArt": [15259704],
+            "name": "Toon World",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Mentions Toon World",
+              "Toon",
+              "ToonWorld"
+            ],
+            "archetype": "Toon",
+            "desc": "Activate this card by paying 1000 LP.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "payLife": 1000,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 43175858,
+            "name": "Toon Kingdom",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Mentions Toon World",
+              "Toon",
+              "ToonWorld"
+            ],
+            "archetype": "Toon",
+            "desc": "When this card is activated: Banish 3 cards from the top of your Deck, face-down. This card's name becomes 'Toon World' while in the Field Zone. Your opponent cannot target Toon monsters you control with card effects.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "PreventOpponentTarget",
+                "targetFilter": {
+                  "tag": "Toon",
+                  "monster": true
+                },
+                "sourceZone": "BackRow"
+              }
+            ]
+          },
+          {
+            "id": 89997728,
+            "name": "Toon Table of Contents",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "desc": "Add 1 'Toon' card from your Deck to your hand.",
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Toon"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 91500017,
+            "name": "Toon Bookmark",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "desc": "Add 1 'Toon World', or 1 card that mentions it, from your Deck to your hand, except 'Toon Bookmark'. You can only activate 1 'Toon Bookmark' per turn.",
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Mentions Toon World",
+                        "exceptId": 91500017
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 27699122,
+            "name": "Toon Page-Flip",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "desc": "If you control 'Toon World': Special Summon 1 Toon monster from your Deck, ignoring its Summoning conditions. You can only activate 1 'Toon Page-Flip' per turn.",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "timing": "Fast",
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "requires": {
+                  "zone": "BackRow",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ToonWorld"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Toon",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 33453260,
+            "name": "Comic Hand",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Mentions Toon World"
+            ],
+            "archetype": "Toon",
+            "desc": "If you control 'Toon World', equip to an opponent's monster. Take control of it. It is treated as a Toon monster.",
+            "abilities": [
+              {
+                "id": "equip",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "requires": {
+                  "zone": "BackRow",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ToonWorld"
+                  }
+                },
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Equip",
+                    "use": "Target"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 5832914,
+            "name": "Toon Briefcase",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "desc": "When your opponent Summons a monster(s) while you control a Toon monster: Shuffle that monster(s) into the Deck.",
+            "abilities": [
+              {
+                "id": "bounce",
+                "play": true,
+                "from": "BackRow",
+                "dispose": true,
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSide": "Opponent",
+                "requires": {
+                  "zone": "Monster",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Toon",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "EventCard",
+                    "to": "Deck"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 53094821,
+            "name": "Toon Terror",
+            "type": "Trap Card",
+            "race": "Counter",
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "desc": "When a Spell/Trap Card, or monster effect, is activated, while you control both 'Toon World' and a Toon monster(s): Negate the activation, and if you do, destroy that card. You can only activate 1 'Toon Terror' per turn.",
+            "abilities": [
+              {
+                "id": "negate",
+                "play": true,
+                "from": "BackRow",
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "timing": "Response",
+                "counter": true,
+                "requires": {
+                  "zone": "BackRow",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ToonWorld"
+                  }
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Toon",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Negate",
+                    "activation": true,
+                    "destroy": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 28711704,
+            "name": "Toon Black Luster Soldier",
+            "type": "Effect Monster",
+            "specialOnly": true,
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "level": 8,
+            "atk": 3000,
+            "def": 2500,
+            "eraGender": "Male",
+            "desc": "Cannot be Normal Summoned/Set. Must first be Special Summoned from your hand by Tributing Toon monsters from your hand or field. Once per turn, if you control 'Toon World': You can target 1 card on the field; banish it.",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "inherent": true,
+                "cost": {
+                  "zone": "Monster",
+                  "excludeSelf": true,
+                  "also": [
+                    "Hand"
+                  ],
+                  "filter": {
+                    "tag": "Toon",
+                    "monster": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "banish",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "requires": {
+                  "zone": "BackRow",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ToonWorld"
+                  }
+                },
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 21296502,
+            "name": "Toon Dark Magician",
+            "type": "Effect Monster",
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 7,
+            "atk": 2500,
+            "def": 2100,
+            "eraGender": "Male",
+            "desc": "Once per turn: You can discard 1 'Toon' card, then Special Summon 1 Toon monster from your Deck or add 1 'Toon' Spell/Trap from your Deck to your hand.",
+            "abilities": [
+              {
+                "id": "summonToon",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "sharedLimit": "toonMagic",
+                "cost": {
+                  "zone": "Hand",
+                  "filter": {
+                    "tag": "Toon"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Toon",
+                        "monster": true,
+                        "exceptId": 21296502
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "searchToon",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "sharedLimit": "toonMagic",
+                "cost": {
+                  "zone": "Hand",
+                  "filter": {
+                    "tag": "Toon"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Toon",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 90960358,
+            "alternateArt": [90960359],
+            "name": "Toon Dark Magician Girl",
+            "type": "Effect Monster",
+            "specialOnly": true,
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2000,
+            "def": 1700,
+            "eraGender": "Female",
+            "desc": "Can be Special Summoned from your hand by Tributing 1 monster while you control 'Toon World'. Gains 300 ATK for every 'Dark Magician' in either GY.",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "inherent": true,
+                "requires": {
+                  "zone": "BackRow",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ToonWorld"
+                  }
+                },
+                "cost": {
+                  "zone": "Monster"
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 64116319,
+            "name": "Toon Harpie Lady",
+            "type": "Effect Monster",
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "level": 4,
+            "atk": 1300,
+            "def": 1400,
+            "eraGender": "Female",
+            "desc": "If you control 'Toon World': You can Special Summon this card from your hand, then, if you control another Toon monster, you can destroy 1 Spell/Trap your opponent controls.",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "BackRow",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ToonWorld"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "optional": true,
+                    "requiresField": { "zone": "Monster", "excludeSelf": true, "faceUp": true, "filter": { "tag": "Toon", "monster": true } },
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "BackRow",
+                      "side": "Opponent"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65458948,
+            "name": "Toon Mermaid",
+            "type": "Effect Monster",
+            "specialOnly": true,
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "level": 4,
+            "atk": 1400,
+            "def": 1500,
+            "eraGender": "Female",
+            "desc": "If you control 'Toon World', you can Special Summon this card from your hand.",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "inherent": true,
+                "requires": {
+                  "zone": "BackRow",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ToonWorld"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 83629030,
+            "name": "Toon Cyber Dragon",
+            "type": "Effect Monster",
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "level": 5,
+            "atk": 2100,
+            "def": 1600,
+            "desc": "If only your opponent controls a monster, you can Special Summon this card from your hand.",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "inherent": true,
+                "absent": { "zone": "Monster" },
+                "requires": { "zone": "Monster", "side": "Opponent" },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 31733941,
+            "name": "Red-Eyes Toon Dragon",
+            "type": "Effect Monster",
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "level": 7,
+            "atk": 2400,
+            "def": 2000,
+            "desc": "Once per turn: You can Special Summon 1 Toon monster from your hand, except 'Red-Eyes Toon Dragon', ignoring its Summoning conditions.",
+            "abilities": [
+              {
+                "id": "summonFromHand",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "tag": "Toon",
+                        "monster": true,
+                        "exceptId": 31733941
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 53183600,
+            "alternateArt": [53183601],
+            "name": "Blue-Eyes Toon Dragon",
+            "type": "Effect Monster",
+            "specialOnly": true,
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "level": 8,
+            "atk": 3000,
+            "def": 2500,
+            "eraGender": "Female",
+            "desc": "Must first be Special Summoned from your hand by Tributing 2 monsters while you control 'Toon World'.",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "inherent": true,
+                "requires": {
+                  "zone": "BackRow",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "ToonWorld"
+                  }
+                },
+                "cost": {
+                  "zone": "Monster"
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 42386471,
+            "name": "Toon Gemini Elf",
+            "type": "Effect Monster",
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Spellcaster",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 1900,
+            "def": 900,
+            "eraGender": "Female",
+            "desc": "If this card inflicts battle damage to your opponent: Discard 1 random card from their hand.",
+            "abilities": [
+              {
+                "id": "handRip",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "BattleDamage",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Discard",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Opponent"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79875176,
+            "name": "Toon Cannon Soldier",
+            "type": "Effect Monster",
+            "tags": [
+              "Mentions Toon World",
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "race": "Machine",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1400,
+            "def": 1300,
+            "desc": "You can Tribute 1 monster; inflict 500 damage to your opponent.",
+            "abilities": [
+              {
+                "id": "burn",
+                "from": "Monster",
+                "cost": {
+                  "zone": "Monster"
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": -500,
+                    "opponent": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

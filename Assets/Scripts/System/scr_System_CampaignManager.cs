@@ -33,6 +33,10 @@ public class scr_System_CampaignManager_Serializable
     public RecreationGroupRegistry RecreationGroups;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public MistEra.Duels.EraDuelSave ActiveDuel;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public string LastPlayerDeckKey;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public string LastOpponentDeckKey;
     public PermissionGrantDatabase PermissionGrants;
     public QuestStateDatabase QuestStates;
     // LogsManager? dont need serializing, logs are throwaway lines anyway
@@ -45,11 +49,32 @@ public class scr_System_CampaignManager : MonoBehaviour
 {
     [NonSerialized] public MistEra.Duels.EraDuelSave ActiveDuel;
     internal MistEra.Duels.EraDuelHost ActiveDuelHost { get; private set; }
+    internal string LastPlayerDeckKey { get; private set; }
+    internal string LastOpponentDeckKey { get; private set; }
 
     internal void SetDuelHost(MistEra.Duels.EraDuelHost host)
     {
         ActiveDuelHost = host;
         ActiveDuel = host?.Save;
+        if (host == null) return;
+        if (Application.isPlaying) host.OpenDiagnostics(Application.persistentDataPath);
+        LastPlayerDeckKey = host.Save.firstModule;
+        LastOpponentDeckKey = host.Save.secondModule;
+    }
+
+    private void SaveDuelState(scr_System_CampaignManager_Serializable obj)
+    {
+        obj.ActiveDuel = ActiveDuel;
+        obj.LastPlayerDeckKey = LastPlayerDeckKey;
+        obj.LastOpponentDeckKey = LastOpponentDeckKey;
+    }
+
+    private void LoadDuelState(scr_System_CampaignManager_Serializable obj)
+    {
+        ActiveDuelHost = null;
+        ActiveDuel = obj?.ActiveDuel;
+        LastPlayerDeckKey = obj?.LastPlayerDeckKey;
+        LastOpponentDeckKey = obj?.LastOpponentDeckKey;
     }
 
     internal void RemoveDuelActor(Character_Trainable actor)
@@ -65,7 +90,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         if (ActiveDuel == null) return;
         try
         {
-            SetDuelHost(MistEra.Duels.EraDuelHost.Restore(ActiveDuel));
+            ActiveDuelHost = MistEra.Duels.EraDuelHost.Restore(ActiveDuel);
+            if (Application.isPlaying) ActiveDuelHost.OpenDiagnostics(Application.persistentDataPath);
         }
         catch (System.IO.InvalidDataException ex)
         {
@@ -326,7 +352,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         obj.LLMResponseStorage = this.LLMResponseStorage;
         obj.RecreationBoard = this.RecreationBoard;
         obj.RecreationGroups = this.RecreationGroups;
-        obj.ActiveDuel = ActiveDuel;
+        SaveDuelState(obj);
         obj.PermissionGrants = this.PermissionGrants.CreateSnapshot();
         obj.QuestStates = this.QuestStates.CreateSnapshot();
 
@@ -421,8 +447,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         QuestOverrideService.Reset();
         this.recreationBoard = obj.RecreationBoard;
         this.recreationGroups = obj.RecreationGroups;
-        ActiveDuelHost = null;
-        ActiveDuel = obj.ActiveDuel;
+        LoadDuelState(obj);
         this.permissionGrants = obj.PermissionGrants?.CreateSnapshot() ?? new PermissionGrantDatabase();
         this.questStates = obj.QuestStates?.CreateSnapshot() ?? new QuestStateDatabase();
 
@@ -2702,7 +2727,7 @@ public class scr_System_CampaignManager : MonoBehaviour
 
     public void StartCampaign(CampaignStartSelection selection, Character_Trainable main, Character_Trainable sub = null)
     {
-        SetDuelHost(null);
+        LoadDuelState(null);
         pendingInheritance = null;
         CampaignSettings camp = selection?.campaign;
         CampaignSettings_ExtraOptions camp_ex = selection?.rootOption;
