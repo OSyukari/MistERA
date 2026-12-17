@@ -388,7 +388,8 @@ namespace MistEra.Duels
                     (cards[attacker].extraBattleAttackTurn != Turn && !MachineExtraAttack(attacker) || defender == -1) ||
                 cards[attacker].attackBlockedRevision == cards[attacker].revision + 1) return false;
             int other = 1 - ActivePlayer;
-            if (!GoblinRedirect(defender) || Has(defender) && GoblinGuarded(defender)) return false;
+            if (!GoblinRedirect(defender) || Has(defender) && (GoblinGuarded(defender) || !LabrynthAttackTargetAllowed(other, defender))) return false;
+            if (!BlueArchiveAttackAllowed(attacker, defender)) return false;
             if ((patronAttackOnly & (1 << ActivePlayer)) != 0 && !PowerPatron(attacker)) return false;
             if (!ToonAttackAllowed(attacker, defender, out bool toonDirect, out int cost)) return false;
             if (defender == -1)
@@ -433,7 +434,11 @@ namespace MistEra.Duels
             MachineAttacked(attacker);
             attackLive = true;
             if (Goblin(attacker) && (ActiveId(ActivePlayer,59650) || ActiveId(other,59650)))
+            {
                 Adjust(other,-Attack(attacker));
+                if (eraTriggerSink != null && Has(defender) && EraGender(defender) == "Female")
+                    EmitEraTrigger(59650, "attack", ActivePlayer, attacker, new[] { defender });
+            }
             events.Add(new Occurrence { slot = attacker, player = ActivePlayer, kind = DuelEvent.Attack,
                 stamp = ++stamp, revision = attackRevision });
             return true;
@@ -447,7 +452,8 @@ namespace MistEra.Duels
         }
 
         private bool BattleInvolves(CardFilter filter, Occurrence e)
-            => filter.Matches(cards[e.slot].card) || (Has(defending) && filter.Matches(cards[defending].card));
+            => filter.Matches(cards[e.slot].card) && MatchesArousal(filter, e.slot) ||
+                Has(defending) && filter.Matches(cards[defending].card) && MatchesArousal(filter, defending);
 
         public bool ApplyBattleDamage(int recipient, int amount)
         {
@@ -470,6 +476,14 @@ namespace MistEra.Duels
                 stamp = ++stamp, kind = DuelEvent.Battled });
             if (amount == 0) return;
             Adjust(recipient, -amount);
+            if (eraTriggerSink != null && recipient != ActivePlayer)
+            {
+                if (defending == -1 && Goblin(attacking) && ActiveId(ActivePlayer, 79651, CardZone.BackRow))
+                    EmitEraTrigger(79651, "den", ActivePlayer, attacking, targetActorOverrides: new[] { -1 - recipient });
+                int atkId = cards[attacking].card.id;
+                if (atkId == 59530) EmitEraTrigger(59530, "doll", ActivePlayer, attacking, targetActorOverrides: new[] { -1 - recipient });
+                else if (atkId == 59535) EmitEraTrigger(59535, "flame", ActivePlayer, attacking, targetActorOverrides: new[] { -1 - recipient });
+            }
             events.Add(new Occurrence { slot = attacking, revision = attackRevision, player = recipient,
                 stamp = ++stamp, kind = DuelEvent.BattleDamage, amount = amount });
         }

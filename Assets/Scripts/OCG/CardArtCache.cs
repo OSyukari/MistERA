@@ -1,0 +1,322 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace MistEra.Duels
+{
+    // Card art thumbnails for card faces drawn small (tiles): each image downscaled to fit ThumbSize, with its mip chain,
+    // stored as raw RGBA32 in <persistentDataPath>/TexCache/Cards/<path hash>.texcache. Reading one skips the source
+    // decode. Every image format goes through the same cache; only the decoder differs (libwebp on a worker for WebP,
+    // UnityWebRequestTexture for everything else). The boot pass builds a thumbnail for every OCG and ERA card image, and a
+    // draw that misses (such as a character still shown as card art) builds the same file. A thumbnail is rebuilt when its source's size or write time
+    // changes. The cache sits outside the game and mod folders, which may not be writable (an MDPro3 install).
+    internal static class CardArtCache
+    {
+        public const int ThumbSize = 256;
+        const int Magic = 0x31424854; // "THB1"
+        static string root;
+
+        // Main thread (persistentDataPath), before the first thumbnail is read or written.
+        public static void Initialize()
+        {
+            if (root != null) return;
+            root = Path.Combine(Application.persistentDataPath, "TexCache", "Cards");
+            try { Directory.CreateDirectory(root); }
+            catch (Exception ex) { Debug.LogWarning($"Card art cache folder {root}: {ex.Message}"); }
+        }
+
+        public static bool IsWebP(string source) => source.EndsWith(".webp", StringComparison.OrdinalIgnoreCase);
+
+        static string CachePath(string source)
+        {
+            ulong hash = 14695981039346656037UL;
+            foreach (char c in source.ToLowerInvariant())
+            {
+                hash ^= c;
+                hash *= 1099511628211UL;
+            }
+            return Path.Combine(root, hash.ToString("x16") + ".texcache");
+        }
+
+        // Header: magic, source size, source write ticks, source path, width, height, data length, then the pixels.
+        static bool ReadHeader(BinaryReader reader, string source, FileInfo info) =>
+            reader.ReadInt32() == Magic && reader.ReadInt64() == info.Length &&
+            reader.ReadInt64() == info.LastWriteTimeUtc.Ticks &&
+            string.Equals(reader.ReadString(), source, StringComparison.OrdinalIgnoreCase);
+
+        // Any thread: whether the thumbnail exists and matches its source.
+        public static bool IsCurrent(string source)
+        {
+            try
+            {
+                string path = CachePath(source);
+                var info = new FileInfo(source);
+                if (!info.Exists || !File.Exists(path)) return false;
+                using var reader = new BinaryReader(File.OpenRead(path));
+                return ReadHeader(reader, source, info);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return false; }
+        }
+
+        // Any thread: the thumbnail's pixels (level 0 bottom row first, then its mips) and size, or null when it is
+        // missing or its source changed.
+        public static byte[] Read(string source, out int width, out int height)
+        {
+            width = height = 0;
+            if (root == null) return null;
+            try
+            {
+                string path = CachePath(source);
+                var info = new FileInfo(source);
+                if (!info.Exists || !File.Exists(path)) return null;
+                using var reader = new BinaryReader(File.OpenRead(path));
+                if (!ReadHeader(reader, source, info)) return null;
+                width = reader.ReadInt32();
+                height = reader.ReadInt32();
+                int length = reader.ReadInt32();
+                var data = reader.ReadBytes(length);
+                return data.Length == length ? data : null;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return null; }
+        }
+
+        // Any thread: the thumbnail of decoded RGBA32 pixels (bottom row first), with its mips, written to the cache.
+        public static byte[] Build(string source, byte[] rgba, int width, int height, out int thumbWidth, out int thumbHeight)
+        {
+            var thumb = Downscale(rgba, width, height, out thumbWidth, out thumbHeight);
+            var chain = WithMipmaps(thumb, thumbWidth, thumbHeight);
+            Write(source, chain, thumbWidth, thumbHeight);
+            return chain;
+        }
+
+        // Any thread: decodes a WebP source with libwebp and builds its thumbnail.
+        public static byte[] BuildWebP(string source, out int width, out int height)
+        {
+            var bytes = File.ReadAllBytes(source);
+            WebP.Texture2DExt.GetWebPDimensions(bytes, out int w, out int h);
+            var pixels = WebP.Texture2DExt.LoadRGBAFromWebP(bytes, ref w, ref h, false, out var error);
+            if (error != WebP.Error.Success) throw new InvalidDataException(error.ToString());
+            return Build(source, pixels, w, h, out width, out height);
+        }
+
+        // Main thread: decodes any other format on Unity's worker, readable and without mips, for TakePixels.
+        public static UnityWebRequest RequestPixels(string source)
+        {
+            var parameters = DownloadedTextureParams.Default;
+            parameters.readable = true;
+            parameters.mipmapChain = false;
+            var request = UnityWebRequestTexture.GetTexture(new Uri(source).AbsoluteUri, parameters);
+            request.SendWebRequest();
+            return request;
+        }
+
+        // Main thread: a finished RequestPixels as RGBA32 pixels, bottom row first, or null. Disposes the request.
+        public static byte[] TakePixels(UnityWebRequest request, string source, out int width, out int height)
+        {
+            width = height = 0;
+            try
+            {
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    Debug.LogWarning($"Card art {source}: {request.error}");
+                    return null;
+                }
+                var texture = DownloadHandlerTexture.GetContent(request);
+                if (texture == null) return null;
+                width = texture.width;
+                height = texture.height;
+                var pixels = System.Runtime.InteropServices.MemoryMarshal.AsBytes(texture.GetPixels32().AsSpan()).ToArray();
+                UnityEngine.Object.Destroy(texture);
+                return pixels;
+            }
+            finally { request.Dispose(); }
+        }
+
+        static void Write(string source, byte[] chain, int width, int height)
+        {
+            if (root == null) return;
+            string path = CachePath(source);
+            string temp = path + ".tmp";
+            try
+            {
+                var info = new FileInfo(source);
+                using (var writer = new BinaryWriter(File.Create(temp)))
+                {
+                    writer.Write(Magic);
+                    writer.Write(info.Length);
+                    writer.Write(info.LastWriteTimeUtc.Ticks);
+                    writer.Write(source);
+                    writer.Write(width);
+                    writer.Write(height);
+                    writer.Write(chain.Length);
+                    writer.Write(chain);
+                }
+                if (File.Exists(path)) File.Delete(path);
+                File.Move(temp, path);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"Card art cache write {source}: {ex.Message}");
+            }
+        }
+
+        // Fits the image inside ThumbSize, each pixel the average of the source pixels it covers. Never enlarges.
+        static byte[] Downscale(byte[] rgba, int width, int height, out int thumbWidth, out int thumbHeight)
+        {
+            float scale = Math.Min(1f, (float)ThumbSize / Math.Max(width, height));
+            thumbWidth = Math.Max(1, (int)Math.Round(width * scale));
+            thumbHeight = Math.Max(1, (int)Math.Round(height * scale));
+            if (thumbWidth == width && thumbHeight == height) return rgba;
+            var result = new byte[thumbWidth * thumbHeight * 4];
+            for (int y = 0; y < thumbHeight; y++)
+            {
+                int y0 = y * height / thumbHeight, y1 = Math.Max(y0 + 1, (y + 1) * height / thumbHeight);
+                for (int x = 0; x < thumbWidth; x++)
+                {
+                    int x0 = x * width / thumbWidth, x1 = Math.Max(x0 + 1, (x + 1) * width / thumbWidth);
+                    int r = 0, g = 0, b = 0, a = 0;
+                    for (int sy = y0; sy < y1; sy++)
+                    {
+                        int i = (sy * width + x0) * 4;
+                        for (int sx = x0; sx < x1; sx++, i += 4)
+                        {
+                            r += rgba[i];
+                            g += rgba[i + 1];
+                            b += rgba[i + 2];
+                            a += rgba[i + 3];
+                        }
+                    }
+                    int n = (x1 - x0) * (y1 - y0), o = (y * thumbWidth + x) * 4;
+                    result[o] = (byte)((r + n / 2) / n);
+                    result[o + 1] = (byte)((g + n / 2) / n);
+                    result[o + 2] = (byte)((b + n / 2) / n);
+                    result[o + 3] = (byte)((a + n / 2) / n);
+                }
+            }
+            return result;
+        }
+
+        // Any thread: the full mip chain Unity expects after level 0 (each level half the previous, at least 1 px),
+        // each pixel the average of its 2x2 block in the level above.
+        public static byte[] WithMipmaps(byte[] level0, int width, int height)
+        {
+            int total = 0;
+            for (int w = width, h = height; ; w = Math.Max(1, w / 2), h = Math.Max(1, h / 2))
+            {
+                total += w * h * 4;
+                if (w == 1 && h == 1) break;
+            }
+            var chain = new byte[total];
+            Buffer.BlockCopy(level0, 0, chain, 0, width * height * 4);
+            int source = 0, pw = width, ph = height;
+            int target = width * height * 4;
+            while (pw > 1 || ph > 1)
+            {
+                int nw = Math.Max(1, pw / 2), nh = Math.Max(1, ph / 2);
+                for (int y = 0; y < nh; y++)
+                {
+                    int y0 = Math.Min(y * 2, ph - 1), y1 = Math.Min(y * 2 + 1, ph - 1);
+                    for (int x = 0; x < nw; x++)
+                    {
+                        int x0 = Math.Min(x * 2, pw - 1), x1 = Math.Min(x * 2 + 1, pw - 1);
+                        int a = source + (y0 * pw + x0) * 4, b = source + (y0 * pw + x1) * 4;
+                        int c = source + (y1 * pw + x0) * 4, d = source + (y1 * pw + x1) * 4;
+                        int o = target + (y * nw + x) * 4;
+                        for (int k = 0; k < 4; k++)
+                            chain[o + k] = (byte)((chain[a + k] + chain[b + k] + chain[c + k] + chain[d + k] + 2) >> 2);
+                    }
+                }
+                source = target;
+                target += nw * nh * 4;
+                pw = nw;
+                ph = nh;
+            }
+            return chain;
+        }
+
+        // Boot: makes sure every source has a current thumbnail. Current ones are only header-checked, on a worker.
+        // WebP builds entirely on workers; other formats decode on Unity's worker, and only their pixel copy runs here.
+        // onCheck(done, total) counts the header checks, onProgress(done, total) the thumbnails that needed building.
+        public static IEnumerator BuildCoroutine(ICollection<string> sources, Action<int, int> onCheck, Action<int, int> onProgress)
+        {
+            Initialize();
+            var all = new List<string>(sources);
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            int checkedCount = 0;
+            var check = Task.Run(() =>
+            {
+                var stale = new List<string>();
+                foreach (var source in all)
+                {
+                    if (File.Exists(source) && !IsCurrent(source)) stale.Add(source);
+                    System.Threading.Interlocked.Increment(ref checkedCount);
+                }
+                return stale;
+            });
+            while (!check.IsCompleted)
+            {
+                onCheck?.Invoke(System.Threading.Volatile.Read(ref checkedCount), all.Count);
+                yield return null;
+            }
+            if (check.IsFaulted)
+            {
+                Debug.LogWarning($"Card art cache check failed: {check.Exception?.GetBaseException().Message}");
+                yield break;
+            }
+            var toBuild = check.Result;
+            int total = toBuild.Count;
+            Debug.Log($"Card art cache: {all.Count} thumbnails checked in {watch.ElapsedMilliseconds} ms, {total} to build");
+            if (total == 0) yield break;
+            watch.Restart();
+
+            int maxInFlight = Math.Max(2, Environment.ProcessorCount - 1);
+            var tasks = new List<Task>(maxInFlight);
+            var requests = new List<(string source, UnityWebRequest request)>();
+            int next = 0, done = 0;
+            while (done < total)
+            {
+                while (next < total && tasks.Count + requests.Count < maxInFlight)
+                {
+                    string source = toBuild[next++];
+                    if (IsWebP(source)) tasks.Add(Task.Run(() => BuildLogged(source, null, 0, 0)));
+                    else requests.Add((source, RequestPixels(source)));
+                }
+                yield return null;
+                for (int i = requests.Count - 1; i >= 0; i--)
+                {
+                    var (source, request) = requests[i];
+                    if (!request.isDone) continue;
+                    requests.RemoveAt(i);
+                    var pixels = TakePixels(request, source, out int width, out int height);
+                    if (pixels == null) done++;
+                    else tasks.Add(Task.Run(() => BuildLogged(source, pixels, width, height)));
+                }
+                for (int i = tasks.Count - 1; i >= 0; i--)
+                    if (tasks[i].IsCompleted)
+                    {
+                        tasks.RemoveAt(i);
+                        done++;
+                    }
+                onProgress?.Invoke(done, total);
+            }
+            Debug.Log($"Card art cache: {total} thumbnails built in {watch.ElapsedMilliseconds} ms");
+        }
+
+        static void BuildLogged(string source, byte[] pixels, int width, int height)
+        {
+            try
+            {
+                if (pixels == null) BuildWebP(source, out _, out _);
+                else Build(source, pixels, width, height, out _, out _);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"Card art cache build {source}: {ex.Message}");
+            }
+        }
+    }
+}

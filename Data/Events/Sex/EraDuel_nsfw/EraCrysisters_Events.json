@@ -85,7 +85,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59781_カタルシスター・エリステラ.ERB | CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2100),-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2101),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2100),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2101),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",RESULT,-1,500)"
@@ -209,7 +209,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59781_カタルシスター・エリステラ.ERB | CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2100),-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2101),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2100),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2101),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",RESULT,-1,500)"
@@ -322,30 +322,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59782_カタルシスター・ソフィルーン.ERB | CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",RESULT,-1,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "59782_カタルシスター・ソフィルーン.ERB | CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",RESULT,-1,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -457,7 +449,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59782_カタルシスター・ソフィルーン.ERB | CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2102),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(2103),-1,500) ; CALL EROTIC_MOVE(\"全身愛撫\",RESULT,-1,500)"
@@ -579,30 +571,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_B_force",
-                "Results": [
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79780_悪霊アスモデウス.ERB | (narration / card effect only, no EROTIC_MOVE)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79780_悪霊アスモデウス.ERB | (narration / card effect only, no EROTIC_MOVE)"
               },
               {
                 "option": "command unavailable or refused",
@@ -714,7 +698,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "79781_エクソシスター・クライム.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -827,30 +811,23 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79782_エクソシスター・ポリューション.ERB | (narration / card effect only, no EROTIC_MOVE)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 60,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "requiredClimax": "doer",
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79782_エクソシスター・ポリューション.ERB | (narration / card effect only, no EROTIC_MOVE)"
               },
               {
                 "option": "command unavailable or refused",
@@ -962,7 +939,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99780_悪霊マルコシア.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -1086,7 +1063,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99781_悪霊リターン.ERB | (narration / card effect only, no EROTIC_MOVE)"

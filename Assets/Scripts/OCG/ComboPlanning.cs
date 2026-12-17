@@ -4,8 +4,259 @@ using System.Threading;
 
 namespace MistEra.Duels
 {
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+    public sealed partial class DuelState
+    {
+        // A cheap prerequisite check, not a substitute for a legal activation.
+        internal bool GoalEffectReady(int source, int player, DuelAbility effect)
+        {
+            var zone = Zone(source);
+            return (zone == effect.from || zone == effect.alternateFrom) &&
+                (effect.limit == Limit.None || !used.Contains(Key(source, player, effect)));
+        }
+    }
+#endif
+
     public sealed partial class DeckAnalysis
     {
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+        // Compile once per search and reuse across depths, phases and passes.
+        // Only the beam sees this estimate. Exact goals still require Matches
+        // and the normal placement, offer and replay checks.
+        internal sealed class GoalGuide
+        {
+            sealed class Target
+            {
+                readonly DuelDecks.Requirement requirement;
+                readonly HashSet<int> materials = new();
+                readonly Dictionary<int, List<DuelAbility>> enablers = new();
+                readonly bool graveMaterials;
+
+                internal Target(DeckAnalysis graph, DuelDecks.Requirement requirement)
+                {
+                    this.requirement = requirement;
+                    int id = requirement.CardId;
+                    var kind = graph.pieces.TryGetValue(id, out var target)
+                        ? target.card.recipe?.kind ?? MaterialKind.None : MaterialKind.None;
+                    foreach (var piece in graph.Pieces)
+                    {
+                        if (piece.materialFor.Contains(id)) materials.Add(piece.card.id);
+                        foreach (var node in piece.abilities)
+                        {
+                            var effect = node.definition;
+                            foreach (var step in effect.steps)
+                            {
+                                // A summon effect can unlock an Extra Deck target
+                                // even before we have every required material.
+                                if (step is FusionAction fusion &&
+                                    kind == (fusion.synchro ? MaterialKind.Synchro : MaterialKind.Fusion) &&
+                                    Includes(fusion.choice, id))
+                                {
+                                    graveMaterials |= fusion.recycleGrave;
+                                    if (!enablers.TryGetValue(piece.card.id, out var list))
+                                        enablers.Add(piece.card.id, list = new List<DuelAbility>());
+                                    list.Add(effect);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                static bool Includes(CardQuery query, int id)
+                {
+                    foreach (int candidate in query.CandidateIds)
+                        if (candidate == id) return true;
+                    return false;
+                }
+
+                internal int Score(DuelState state, int player)
+                {
+                    int direct = 0, support = 0, matched = 0;
+                    bool canSummon = false;
+                    for (int slot = 0; slot < state.Count; slot++)
+                    {
+                        if (state.Controller(slot) != player) continue;
+                        var zone = state.Zone(slot);
+                        if (zone == CardZone.Deck || zone == CardZone.ExtraDeck) continue;
+                        int id = state.VisibleId(player, slot);
+                        if (id <= 0) continue;
+                        if (id == requirement.CardId)
+                        {
+                            if (requirement.Accepts(state, player, slot))
+                            {
+                                if (++matched == requirement.Count) return 24;
+                                continue;
+                            }
+                            if (zone == requirement.Zone) direct = 5;
+                            else if (zone == CardZone.Hand || zone == CardZone.Monster)
+                                direct = Math.Max(direct, 2);
+                        }
+                        if (support < 6 && (zone == CardZone.Monster && state.FaceUp(slot) ||
+                            graveMaterials && zone == CardZone.Graveyard) && materials.Contains(id))
+                            support += 2;
+                        if (!canSummon && enablers.TryGetValue(id, out var effects))
+                            foreach (var effect in effects)
+                                if (state.GoalEffectReady(slot, player, effect)) canSummon = true;
+                    }
+                    int setup = direct + support + (canSummon ? 4 : 0);
+                    return (24 * matched + setup) / Math.Max(1, requirement.Count);
+                }
+            }
+
+            // Each branch carries one index into this search's immutable activation
+            // histories. Siblings share the same prefix. Repeating a hint never
+            // adds another bonus, and there is no fixed limit on hint count.
+            readonly List<(int parent, int hint)> history = new() { default };
+            readonly Dictionary<(int parent, int hint), int> transitions = new();
+            readonly List<(int card, DuelAbility effect, int target)> hints = new();
+            readonly List<(List<Target> targets, List<int> hints, int? maximum, int id)> layouts = new();
+            readonly List<Activation> offers = new();
+            internal bool HasHints => hints.Count != 0;
+
+            // A learned component filter may know neither the suggested
+            // activation nor the summons that bring its source/target into play.
+            internal bool Suggests(DuelState state, int player, ComboPlay move)
+            {
+                foreach (var hint in hints)
+                {
+                    if (move.kind == PlayKind.Activate)
+                    {
+                        if (move.cardId == hint.card &&
+                            state.EraCard(move.source).abilities[move.activation.abilityIndex].id == hint.effect.id &&
+                            Targets(state, player, move.activation, hint.target)) return true;
+                    }
+                    else if (move.cardId == hint.card || move.cardId == hint.target) return true;
+                }
+                return false;
+            }
+
+            internal GoalGuide(DeckAnalysis graph, DuelDecks.Goal target, IReadOnlyList<DuelDecks.Goal> guidance)
+                : this(graph, DuelDecks.Goal.SearchBoards(target == null ? guidance : new[] { target }), target != null)
+            { }
+
+            internal GoalGuide(DeckAnalysis graph, IReadOnlyList<DuelDecks.Goal> boards, bool targeted)
+            {
+                for (int i = 0; i < boards.Count; i++)
+                {
+                    var layout = boards[i];
+                    // Match the route numbering in ComboProjection. General practice considers all layouts.
+                    int id = targeted && boards.Count > 1 ? i + 1 : 0;
+                    var targets = new List<Target>();
+                    foreach (var item in layout.Requirements)
+                        if (!item.Opponent) targets.Add(new Target(graph, item));
+                    var actions = new List<int>();
+                    foreach (var hint in layout.Hints)
+                    {
+                        if (hint == null || !graph.pieces.TryGetValue(hint.CardId, out var piece)) continue;
+                        foreach (var node in piece.abilities)
+                        {
+                            if (node.definition.id != hint.EffectId) continue;
+                            var key = (hint.CardId, node.definition, hint.TargetId);
+                            int index = hints.IndexOf(key);
+                            if (index < 0) { index = hints.Count; hints.Add(key); }
+                            if (!actions.Contains(index)) actions.Add(index);
+                            break;
+                        }
+                    }
+                    if (targets.Count != 0 || actions.Count != 0) layouts.Add((targets, actions, layout.MaxSummons, id));
+                }
+            }
+
+            bool Played(int cursor, int index)
+            {
+                for (; cursor != 0; cursor = history[cursor].parent)
+                    if (history[cursor].hint == index) return true;
+                return false;
+            }
+
+            static bool Targets(DuelState state, int player, Activation offer, int id)
+            {
+                if (id == 0) return true;
+                if (Known(offer.target) || Known(offer.secondTarget)) return true;
+                if (offer.targets != null)
+                    foreach (int slot in offer.targets) if (Known(slot)) return true;
+                return false;
+                bool Known(int slot) => (uint)slot < (uint)state.Count && state.VisibleId(player, slot) == id;
+            }
+
+            // Capture names on the masked position before paying or moving cards.
+            // The history reaches a child only if its simulated play succeeds.
+            internal int Advance(int cursor, DuelState before, int player, Activation offer)
+            {
+                int source = offer.source;
+                if ((uint)source >= (uint)before.Count) return cursor;
+                int card = before.VisibleId(player, source);
+                if (card <= 0) return cursor;
+                var abilities = before.EraCard(source).abilities;
+                if ((uint)offer.abilityIndex >= (uint)abilities.Count) return cursor;
+                for (int i = 0; i < hints.Count; i++)
+                {
+                    var hint = hints[i];
+                    if (card != hint.card || abilities[offer.abilityIndex].id != hint.effect.id ||
+                        !Targets(before, player, offer, hint.target) || Played(cursor, i)) continue;
+                    var key = (cursor, i);
+                    if (!transitions.TryGetValue(key, out int next))
+                    {
+                        next = history.Count;
+                        transitions.Add(key, next);
+                        history.Add(key);
+                    }
+                    cursor = next;
+                }
+                return cursor;
+            }
+
+            int Readiness(DuelState state, int player, int index)
+            {
+                var hint = hints[index];
+                bool sourceReady = false, targetReady = false;
+                for (int slot = 0; slot < state.Count; slot++)
+                {
+                    int id = state.VisibleId(player, slot);
+                    if (id <= 0) continue;
+                    if (id == hint.target && (Potential(hint.effect.target, slot) ||
+                        Potential(hint.effect.secondTarget, slot))) targetReady = true;
+                    if (id != hint.card || state.Controller(slot) != player ||
+                        !state.GoalEffectReady(slot, player, hint.effect)) continue;
+                    sourceReady = true;
+                    state.CollectOffers(player, offers, slot, slot + 1);
+                    foreach (var offer in offers)
+                        if (state.EraCard(slot).abilities[offer.abilityIndex].id == hint.effect.id &&
+                            Targets(state, player, offer, hint.target)) return 14;
+                }
+                return (sourceReady ? 5 : 0) + (targetReady ? 4 : 0);
+
+                bool Potential(CardQuery query, int slot) => query != null &&
+                    query.Includes(state.Zone(slot)) && (!query.faceUp || state.FaceUp(slot)) &&
+                    (query.side == Side.Either || (query.side == Side.Mine) == (state.Controller(slot) == player));
+            }
+
+            internal int Score(DuelState state, int player) => ScoreWithHistory(state, player, 0);
+
+            internal int ScoreWithHistory(DuelState state, int player, int cursor,
+                List<EraDuelHost.ComboProjection.Route> routes = null)
+            {
+                int best = 0;
+                foreach (var layout in layouts)
+                {
+                    if (state.SummonCount(player) > layout.maximum) continue;
+                    if (layout.id != 0 && routes != null)
+                    {
+                        int i = 0;
+                        while (i < routes.Count && routes[i].layout != layout.id) i++;
+                        if (i == routes.Count) continue;
+                    }
+                    int score = 0;
+                    foreach (var target in layout.targets) score += target.Score(state, player);
+                    foreach (int index in layout.hints)
+                        score += Played(cursor, index) ? 18 : Readiness(state, player, index);
+                    best = Math.Max(best, score);
+                }
+                return best;
+            }
+        }
+#endif
+
         // The game supplies its journal and placement rules. Search, pruning,
         // component matching and opponent probes stay in the same ComboSearch.
         internal sealed class BoardExamples
@@ -56,6 +307,7 @@ namespace MistEra.Duels
                 Action<ComboLine, ComboPlay, DuelState, List<Decision>> complete);
             internal Project project { get; set; }
             internal Action<ComboLine> initialize { get; set; }
+            internal Action<ComboLine> depthLeader;
             internal Action<ComboLine, ComboLine> bind { get; set; }
             internal Func<ComboLine, bool> continueLine { get; set; }
             internal Func<DuelState, ComboPlay, bool> requested { get; set; }
@@ -67,6 +319,8 @@ namespace MistEra.Duels
             internal bool availableOnly;
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
             internal DisruptionSearch objective;
+            internal GoalGuide guidance;
+            internal int priorHints;
             internal bool favorResponses;
 #endif
             internal int filtered;

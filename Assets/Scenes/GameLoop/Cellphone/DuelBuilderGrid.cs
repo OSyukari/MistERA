@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Card = CardsDB.CardInfo;
 
-public partial class scr_panel_Cellphone
+public abstract partial class scr_Menu_DuelCanvas
 {
     private RectTransform gridViewport, gridContent;
     private GridLayoutGroup gridLayout;
@@ -14,12 +14,30 @@ public partial class scr_panel_Cellphone
     private Vector2 gridSize;
     private float gridOffset;
 
+    // MDPro3's OnScrollSetFreeze: art decoding pauses while the catalog scrolls fast. Slower movement ends the
+    // pause at once; otherwise it lasts FreezeTime after the last fast movement.
+    private const float FreezeSpeed = 200f, FreezeTime = 0.15f;
+    private float gridLastY, gridFreezeUntil;
+
+    private bool CatalogScrollFrozen()
+    {
+        if (gridContent == null || !gridContent.gameObject.activeInHierarchy) return false;
+        float y = gridContent.anchoredPosition.y;
+        float dt = Time.unscaledDeltaTime;
+        float speed = dt > 0 ? Mathf.Abs(y - gridLastY) / dt : 0;
+        gridLastY = y;
+        if (speed >= FreezeSpeed) gridFreezeUntil = Time.unscaledTime + FreezeTime;
+        else if (speed > 0) gridFreezeUntil = 0;
+        return Time.unscaledTime < gridFreezeUntil;
+    }
+
     private void BindBuilderGrid(List<Card> cards, bool editable, bool resetScroll)
     {
         if (gridContent == null)
         {
-            gridViewport = (RectTransform)Zone("CatalogPane");
-            gridContent = (RectTransform)Zone("Catalog");
+            var ed = BuilderCanvas.editorSection;
+            gridViewport = ed.catalogPane;
+            gridContent = ed.catalogContent;
             // The prefab supplies the geometry. Its children represent only a window
             // of the results, so their preferred height cannot size the scroll area.
             gridLayout = gridContent.GetComponent<GridLayoutGroup>();
@@ -41,6 +59,8 @@ public partial class scr_panel_Cellphone
         gridEditable = editable;
         gridDirty = true;
         UpdateBuilderGrid();
+        // A refilter's jump back to the top is not a scroll.
+        gridLastY = gridContent.anchoredPosition.y;
     }
 
     private void ReleaseBuilderGrid()
@@ -49,6 +69,7 @@ public partial class scr_panel_Cellphone
         gridLayout = null;
         gridCards = null;
         gridFirst = gridColumns = gridRows = 0;
+        gridLastY = gridFreezeUntil = 0;
     }
 
     private void UpdateBuilderGrid()
@@ -57,6 +78,10 @@ public partial class scr_panel_Cellphone
         Vector2 size = gridViewport.rect.size;
         float offset = gridContent.anchoredPosition.y;
         if (size.x <= 0 || size.y <= 0 || (!gridDirty && size == gridSize && offset == gridOffset)) return;
+        long start = BuilderClock();
+        bool fullRedraw = gridDirty;
+        int drawn = 0;
+        ResetTileSteps();
 
         Vector2 cell = gridLayout.cellSize;
         Vector2 step = cell + gridLayout.spacing;
@@ -80,8 +105,8 @@ public partial class scr_panel_Cellphone
         bool sameShape = columns == gridColumns && rows == gridRows;
         if (!gridDirty && sameShape && first == gridFirst) return;
 
-        if (!boardStrips.TryGetValue("Catalog", out var strip))
-            boardStrips.Add("Catalog", strip = new TileStrip());
+        if (!directStrips.TryGetValue(gridContent, out var strip))
+            directStrips.Add(gridContent, strip = new TileStrip());
         int capacity = columns * rows;
         int shift = first - gridFirst;
         if (sameShape && shift != 0 && Mathf.Abs(shift) < capacity && strip.tiles.Count >= capacity)
@@ -107,7 +132,8 @@ public partial class scr_panel_Cellphone
                 strip.used++;
                 continue;
             }
-            DrawBuilderTile("Catalog", card, gridEditable);
+            DrawBuilderTile(gridContent, card, gridEditable);
+            drawn++;
             var rect = (RectTransform)strip.tiles[slot].root.transform;
             rect.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Left, padding.left + index % columns * step.x, cell.x);
             rect.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Top, padding.top + index / columns * step.y, cell.y);
@@ -115,16 +141,25 @@ public partial class scr_panel_Cellphone
         strip.Trim();
         if (!gridDirty) TrimBuilderArtwork();
         gridDirty = false;
+        LogTileSteps(fullRedraw ? "grid full" : "grid scroll");
+        BuilderLog("Grid", start, fullRedraw ? "full" : "scroll", drawn);
     }
 
     // Scrolling and filtering can both traverse the catalog without a full refresh.
     private void TrimBuilderArtwork()
     {
+        long start = BuilderClock();
         artwork.BeginPage();
         foreach (var tile in boardTiles.Values)
             if (tile.card != null && tile.root.activeInHierarchy)
-                artwork.TryGetCached(tile.card.id, out _);
-        if (previewCard != null) artwork.TryGetCached(previewCard.id, out _);
+            {
+                artwork.TryGetCached(tile.card, tile.art, out _, thumb: true);
+                // A tile in portrait mode shows the character's still portrait (TilePortrait).
+                string still = tile.portrait ? CardStill(tile.card, tile.actor) : "";
+                if (still.Length > 0) artwork.TryGetCachedFile(still, out _, thumb: true);
+            }
+        if (previewCard != null) artwork.TryGetCached(previewCard, PreviewArt, out _);
         artwork.Trim();
+        BuilderLog("TrimBuilderArtwork", start, null, boardTiles.Count);
     }
 }

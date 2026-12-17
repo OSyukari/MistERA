@@ -39,7 +39,9 @@ namespace MistEra.Duels
         {
             var card = cards[slot].card;
             if (card.linkRating > 0 || card.recipe?.kind == MaterialKind.Xyz || card.level <= 0) return 0;
-            return Zone(slot) == CardZone.Monster ? Math.Max(1, Value(slot, Change.Level, card.level)) : card.level;
+            int level = Zone(slot) == CardZone.Monster ? Math.Max(1, Value(slot, Change.Level, card.level)) : card.level;
+            BlueArchiveLevelAdjust(slot, ref level);
+            return level;
         }
 
         private bool HasSynchro(int player)
@@ -79,19 +81,20 @@ namespace MistEra.Duels
 
         // Medius chooses the card first. When both destinations are legal, accepting
         // summons it and declining adds that same card to hand.
-        private bool ResolvePatron(Link link, bool summon, int position)
+        private bool ResolvePatron(Link link, bool summon, int position, bool? forcedDefense)
         {
             int slot = link.firstPick;
-            bool moved = summon ? CallElfnote(link.player, slot, position, false) :
+            bool moved = summon ? CallElfnote(link.player, slot, position, false, forcedDefense) :
                 Move(slot, CardZone.Hand, MoveReason.Move) && Reveal(slot);
             if (moved) Shuffle(link.player);
             return moved;
         }
 
-        private bool CallElfnote(int player, int slot, int position, bool banish)
+        private bool CallElfnote(int player, int slot, int position, bool banish, bool? forcedDefense = null)
         {
             int destination = Placement(player, false, false, requested: position);
-            if (destination < 0 || !Move(slot, CardZone.Monster, MoveReason.Summon, position: destination)) return false;
+            if (destination < 0 || !Move(slot, CardZone.Monster, MoveReason.Summon, position: destination,
+                forcedDefense: forcedDefense)) return false;
             if (banish)
             {
                 var c = cards[slot];

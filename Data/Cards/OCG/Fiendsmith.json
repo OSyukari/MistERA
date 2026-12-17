@@ -3,11 +3,12 @@
   "order": 20,
   "data": [
     {
-      "id": 60764609,
+      "id": 60764609, "ocgId": 60764609, "eraocgId": 1446, "category": 263688,
+      "eraGender": "Male",
       "name": "Fiendsmith Engraver",
       "type": "Effect Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -30,7 +31,7 @@
               "choice": {
                 "zone": "Deck",
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "spellTrap": true
                 },
                 "side": "Mine"
@@ -45,7 +46,7 @@
           "target": {
             "zone": "BackRow",
             "filter": {
-              "tag": "Smith"
+              "tag": "Fiendsmith"
             },
             "side": "Mine",
             "equipped": true
@@ -101,11 +102,13 @@
       "def": 2400
     },
     {
-      "id": 28803166,
+      "id": 28803166, "ocgId": 28803166, "eraocgId": 1445, "category": 262184,
+      "eraCharacter": "era_duel_1445",
+      "eraGender": "Female",
       "name": "Lacrima the Crimson Tears",
       "type": "Effect Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -124,7 +127,7 @@
               "choice": {
                 "zone": "Deck",
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "exceptId": 28803166
                 },
                 "side": "Mine"
@@ -141,7 +144,7 @@
           "target": {
             "zone": "Graveyard",
             "filter": {
-              "tag": "Smith",
+              "tag": "Fiendsmith",
               "type": "Link Monster"
             },
             "side": "Mine",
@@ -172,11 +175,11 @@
       "def": 1200
     },
     {
-      "id": 98567237,
+      "id": 98567237, "ocgId": 98567237, "eraocgId": 61446, "category": 268698184,
       "name": "Fiendsmith's Tract",
       "type": "Spell Card",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -232,7 +235,7 @@
               "choice": {
                 "zone": "ExtraDeck",
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "type": "Fusion Monster"
                 },
                 "side": "Mine"
@@ -244,11 +247,11 @@
       "race": "Normal"
     },
     {
-      "id": 99989863,
+      "id": 99989863, "ocgId": 99989863, "category": 8,
       "name": "Fiendsmith in Paradise",
       "type": "Trap Card",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -303,7 +306,7 @@
                   "ExtraDeck"
                 ],
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "monster": true
                 },
                 "side": "Mine"
@@ -315,11 +318,12 @@
       "race": "Normal"
     },
     {
-      "id": 82135803,
+      "id": 82135803, "ocgId": 82135803, "eraocgId": 11446, "category": 2147484680,
       "name": "Fiendsmith's Desirae",
+      "eraGender": "Male",
       "type": "Fusion Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -402,11 +406,12 @@
       }
     },
     {
-      "id": 46640168,
+      "id": 46640168, "ocgId": 46640168, "eraocgId": 41445, "category": 272901120,
       "name": "Fiendsmith's Lacrima",
+      "eraGender": "Male",
       "type": "Fusion Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -521,11 +526,11 @@
       }
     },
     {
-      "id": 32991300,
+      "id": 32991300, "ocgId": 32991300, "eraocgId": 41449, "category": 278528,
       "name": "Fiendsmith's Agnumday",
       "type": "Link Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -591,11 +596,11 @@
       }
     },
     {
-      "id": 49867899,
+      "id": 49867899, "ocgId": 49867899, "eraocgId": 41448, "category": 302252032,
       "name": "Fiendsmith's Sequence",
       "type": "Link Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -672,11 +677,11 @@
       }
     },
     {
-      "id": 2463794,
+      "id": 2463794, "ocgId": 2463794, "eraocgId": 41447, "category": 270336,
       "name": "Fiendsmith's Requiem",
       "type": "Link Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -704,7 +709,7 @@
                   "Deck"
                 ],
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "monster": true
                 },
                 "side": "Mine"

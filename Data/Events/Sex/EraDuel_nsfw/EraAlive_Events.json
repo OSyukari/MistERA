@@ -76,7 +76,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59645_AliVe♡Twin キスキル.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -200,7 +200,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59645_AliVe♡Twin キスキル.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -324,7 +324,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59646_AliVe♡Twin リィラ.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -448,7 +448,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59646_AliVe♡Twin リィラ.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -572,7 +572,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59647_AliVe♡Twins キスキル・リィラ.ERB | CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,400)"
@@ -696,7 +696,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "79695_AliVe♡Twin チャンネル.ERB | CALL EROTIC_MOVE(\"催眠自発自慰\",NO_TO_CHARANUM(2077),-1,100) ; CALL EROTIC_MOVE(\"催眠自発自慰\",NO_TO_CHARANUM(2078),-1,100) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,100)"
@@ -820,7 +820,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "79696_Live♥Do プライス.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -942,30 +942,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_B_force",
-                "Results": [
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
               },
               {
                 "option": "command unavailable or refused",
@@ -986,30 +978,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_oral_V_force",
-                "Results": [
+                "option": "execute com_sex_oral_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_oral_V_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1121,7 +1105,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
@@ -1245,7 +1229,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99696_Live♥Do デス★トロイ.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -1369,7 +1353,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99697_Live♥Do テンプテーション.ERB | CALL EROTIC_MOVE(\"晒しもの\",調教対象,-1,100)"

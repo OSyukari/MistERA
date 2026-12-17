@@ -3,7 +3,8 @@
 .SYNOPSIS
 Build the optional DuelArt mod from locally supplied card images.
 .DESCRIPTION
-Imports numbered card art, type frames and a card back for the supported catalog.
+Imports numbered card art (including alternate prints), MDPro3 animated art
+(Video/Art/<print>.mp4), type frames and a card back for the supported catalog.
 Local MDPro3 UnityFS textures use Python 3 with Pillow. Loose files work independently.
 Run with -WhatIf to see the counts before importing. Existing images are kept.
 .PARAMETER Source
@@ -31,6 +32,8 @@ if (![IO.Directory]::Exists($art)) { throw "Expected a folder at $art" }
 $root = (Resolve-Path -LiteralPath $GameRoot).ProviderPath
 $definitions = Join-Path $root 'Data/Cards'
 $ids = [Collections.Generic.SortedSet[int]]::new()
+# Alternate prints are separate artwork files for the same card definition.
+$prints = [Collections.Generic.SortedSet[int]]::new()
 foreach ($file in Get-ChildItem -LiteralPath $definitions -Recurse -File -Filter '*.json') {
     if ($file.Directory.Name -ieq 'Localization') { continue }
     $catalog = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable
@@ -39,6 +42,10 @@ foreach ($file in Get-ChildItem -LiteralPath $definitions -Recurse -File -Filter
         foreach ($card in $module.data) {
             $id = [int]$card.id
             if ($id -le 0 -or !$ids.Add($id)) { throw "Invalid or duplicate card ID $id in $file" }
+            [void]$prints.Add($id)
+            if ($card.ContainsKey('alternateArt') -and $null -ne $card.alternateArt) {
+                foreach ($print in $card.alternateArt) { if ([int]$print -gt 0) { [void]$prints.Add([int]$print) } }
+            }
         }
     }
 }
@@ -65,9 +72,32 @@ if ([IO.File]::Exists($manifest)) {
     throw "Existing folder $mod has no About/About.json. Check its contents before importing."
 }
 
+# MDPro3 lists every artwork of a card in cards.cdb. The game reads the result from Cards/prints.json,
+# so alternate artwork that the catalog does not name is still offered.
+$printMap = [ordered]@{}
+$cdb = Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'Data/locales') -Recurse -File -Filter 'cards.cdb' -ErrorAction SilentlyContinue |
+    Sort-Object Length -Descending | Select-Object -First 1
+$printHelper = Join-Path $PSScriptRoot 'Read-DuelPrints.py'
+$python = Get-Command python -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($cdb -and $python -and [IO.File]::Exists($printHelper)) {
+    $lines = @(($ids | ForEach-Object { "$_" }) | & $python.Source -B $printHelper $cdb.FullName)
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning 'Could not read alternate artwork from cards.cdb. Only the catalog prints are imported.'
+    } else {
+        foreach ($line in $lines) {
+            $parts = $line.Split(':')
+            $group = @($parts[1].Split(',') | ForEach-Object { [int]$_ })
+            $printMap["$($parts[0])"] = $group
+            foreach ($print in $group) { [void]$prints.Add($print) }
+        }
+    }
+} elseif ($cdb) {
+    Write-Warning 'For alternate artwork from cards.cdb, use Python 3 and keep Read-DuelPrints.py beside this importer.'
+}
+
 $files = [Collections.Generic.List[IO.FileInfo]]::new()
 $existing = 0
-foreach ($id in $ids) {
+foreach ($id in $prints) {
     if ([IO.File]::Exists((Join-Path $cards "$id.jpg")) -or [IO.File]::Exists((Join-Path $cards "$id.png"))) {
         $existing++
         continue
@@ -77,6 +107,23 @@ foreach ($id in $ids) {
         if ($file.Exists -and $file.Length -gt 0 -and !($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
             $files.Add($file)
             break
+        }
+    }
+}
+
+# MDPro3 keeps animated illustrations as Video/Art/<print>.mp4 beside Picture/Art.
+$videoSource = Join-Path $sourceRoot 'Video/Art'
+$videos = [Collections.Generic.List[IO.FileInfo]]::new()
+$existingVideos = 0
+if ([IO.Directory]::Exists($videoSource)) {
+    foreach ($id in $prints) {
+        if ([IO.File]::Exists((Join-Path $cards "$id.mp4"))) {
+            $existingVideos++
+            continue
+        }
+        $file = [IO.FileInfo]::new((Join-Path $videoSource "$id.mp4"))
+        if ($file.Exists -and $file.Length -gt 0 -and !($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            $videos.Add($file)
         }
     }
 }
@@ -142,15 +189,21 @@ if ($requests.Count -and $bundle.Exists -and !($bundle.Attributes -band [IO.File
     }
 }
 
-$missing = $ids.Count - $existing - $files.Count
-Write-Host "Catalog $($ids.Count) | Available to import $($files.Count) | Already installed $existing | Missing $missing"
+$missing = $prints.Count - $existing - $files.Count
+Write-Host "Catalog $($ids.Count) cards, $($prints.Count) prints | Available to import $($files.Count) | Already installed $existing | Missing $missing"
+Write-Host "Animated art | Available to import $($videos.Count) | Already installed $existingVideos"
 $frameCount = $loose.Count + $available.Count
 Write-Host "Frames and back | Loose $($loose.Count) | Bundled $($available.Count) | Already installed $existingFrames | Missing $($requests.Count - $available.Count)"
-if ($files.Count -eq 0 -and $frameCount -eq 0) {
+# The print list is generated, so a newer cards.cdb replaces it.
+$printList = Join-Path $cards 'prints.json'
+$printJson = if ($printMap.Count) { $printMap | ConvertTo-Json -Depth 3 -Compress } else { $null }
+$printChanged = $null -ne $printJson -and (![IO.File]::Exists($printList) -or [IO.File]::ReadAllText($printList) -cne $printJson)
+Write-Host "Alternate artwork | Cards with several prints $($printMap.Count) | Print list $(if ($printChanged) { 'to update' } else { 'up to date' })"
+if ($files.Count -eq 0 -and $videos.Count -eq 0 -and $frameCount -eq 0 -and !$printChanged) {
     if ($existing -eq 0 -and $existingFrames -eq 0) { Write-Warning "No matching art or frames in $sourceRoot" }
     return
 }
-if (!$PSCmdlet.ShouldProcess($mod, "Import $($files.Count) card images and $frameCount frame/back images from $sourceRoot")) { return }
+if (!$PSCmdlet.ShouldProcess($mod, "Import $($files.Count) card images, $($videos.Count) animated images and $frameCount frame/back images from $sourceRoot")) { return }
 
 if (![IO.File]::Exists($manifest)) {
     $metadata = [ordered]@{
@@ -179,6 +232,14 @@ foreach ($file in $files) {
     [IO.File]::Copy($file.FullName, (Join-Path $cards $file.Name), $false)
 }
 Write-Host "Imported $($files.Count) images into $cards"
+foreach ($file in $videos) {
+    [IO.File]::Copy($file.FullName, (Join-Path $cards $file.Name), $false)
+}
+if ($videos.Count) { Write-Host "Imported $($videos.Count) animated images into $cards" }
+if ($printChanged) {
+    [IO.File]::WriteAllText($printList, $printJson, [Text.UTF8Encoding]::new($false))
+    Write-Host "Wrote alternate artwork for $($printMap.Count) cards to $printList"
+}
 if ($frameCount -gt 0) {
     [void][IO.Directory]::CreateDirectory($frames)
     foreach ($name in $loose.Keys) {

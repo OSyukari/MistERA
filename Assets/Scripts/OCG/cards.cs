@@ -47,6 +47,9 @@ public partial class CardsDB : I_SerializationCallbackReceiver
         }
 
         public int id;
+        // Collection ordering metadata. Category is a bit mask that can exceed Int32.
+        public long category;
+        public bool ritualSpell;
         public string name;
         public List<string> typeline;
         // Dragon Fusion Effect
@@ -97,6 +100,7 @@ public partial class CardsDB : I_SerializationCallbackReceiver
         public string archetype;
         public string eraGender;
         public int[] eraLinks;
+        public string eraCharacter;
         public string ygoprodeck_url;
         public JToken card_sets, card_images, card_prices, banlist_info;
         [NonSerialized, JsonIgnore] internal Dictionary<string, int> deckLimits;
@@ -108,6 +112,8 @@ public partial class CardsDB : I_SerializationCallbackReceiver
         public int linkMarkers;
         public bool tuner;
         public int copies, alias;
+        // Optional counterpart IDs: the OCG passcode and the eraOCG2 card number of this card.
+        public int ocgId, eraocgId;
         public int[] alternateArt;
         public List<string> tags;
         public FieldReferences references;
@@ -116,11 +122,35 @@ public partial class CardsDB : I_SerializationCallbackReceiver
         [NonSerialized, JsonIgnore] internal FieldLinks fieldLinks;
         public bool onceSpecial, onceProcedure;
         public bool specialOnly;
+        // Cannot be Tributed for a Tribute Summon or a card effect.
+        public bool noTribute;
+        // A maintenance cost: while face-up in the Monster Zone, its steps run once at the start of each
+        // `phase` of its controller's turn, without a chain (e.g. "Tribute 1 other monster or destroy this card").
+        public DuelAbility maintenance;
         public bool ownEffectOnly, battleProofVsExtra, blocksExtraDeck, ritualProcedure;
         public WatchSpec passive;
         public EquipmentSpec equipment;
         public List<CardAura> auras;
         public ContinuousRules supportRules;
+        public SpellCopySpec copySpells;
+    }
+
+    // Generates one ability per matching Spell that resolves that Spell's
+    // activation effect. Costs and use limits of the copied Spell never apply.
+    [System.Serializable]
+    public sealed class SpellCopySpec
+    {
+        public CardFilter spells;
+        public List<string> exceptRaces;
+        public CardZone from = CardZone.Monster;
+        public CardQuery cost;
+        public CardZone payTo;
+        public MoveReason payAs;
+        public int payLife;
+        public bool selfBanish;
+        public Limit limit;
+        public string sharedLimit;
+        public List<DuelAction> extraSteps;
     }
 }
 

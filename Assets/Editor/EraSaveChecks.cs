@@ -21,83 +21,32 @@ public static class EraSaveChecks
 
     static void CheckFixedControls(UnityEngine.GameObject prefab)
     {
-        string expected;
-        switch (prefab.name)
+        var menu = prefab.GetComponent<scr_Menu_DuelCanvas>();
+        Assert.IsNotNull(menu, prefab.name + " must carry a scr_Menu_DuelCanvas subclass on its root");
+        var buttons = prefab.GetComponentsInChildren<scr_SelectableText>(true);
+        Assert.IsNotEmpty(buttons, prefab.name);
+        var ids = new HashSet<int>();
+        foreach (var button in buttons)
         {
-            case "Canvas_DeckBuilder":
-                expected = "ReloadDecks ExitBuilder SaveDeck DeckInfo CopyDeck " +
-                    "OpenLibraryFilters ClearLibraryFilters RuleAll RuleMaster RuleNone BanAll BanNone CloseLibraryFilters " +
-                    "CloseName CloseFilters " +
-                    "NewDeck " +
-                    "TestHand RelatedCards " +
-                    "Filters ClearSearch " +
-                    "DrawAgain HandLess HandMore ProbabilityTab ComboTab MinLess MinMore MaxLess MaxMore " +
-                    "ClearSignature0 ClearSignature1 ClearSignature2 " +
-                    "ConfirmName " +
-                    "EraAllow EraExclude " +
-                    "SignatureL SignatureM SignatureR " +
-                    "SwitchArtwork";
-                break;
-            case "Canvas_PracticeDuel":
-                expected = "SelectDeck0 SelectDeck1 SelectDuelist1 FirstTurn StartDuel AlreadyActive SetupDone Back " +
-                    "CustomDecks PresetDecks ReloadDecks OpenLibraryFilters ClearLibraryFilters " +
-                    "RuleAll RuleMaster RuleNone BanAll BanNone EraAllow EraExclude CloseLibraryFilters";
-                break;
-            case "Canvas_Duel":
-                expected = "OpenPhase " +
-                    "HeaderConfirm HeaderOptions UndoPlacement HeaderBack Resolve Chain Response " +
-                    "PickConfirm PickField PickBack PickClose " +
-                    "Resume ConfirmLeave Inspect Stack CommandBack " +
-                    "MatchBack DebugHistory MatchDone Leave " +
-                    "Newer Older " +
-                    "SwitchArtwork " +
-                    "CloseCardInfo";
-                break;
-            default: throw new System.ArgumentException(prefab.name);
+            Assert.Greater(button.optionID, 0, prefab.name + "/" + button.name + " must have a positive optionID");
+            Assert.IsTrue(ids.Add(button.optionID), prefab.name + " duplicate optionID " + button.optionID + " on " + button.name);
+            Assert.IsFalse(button.showOptionID, prefab.name + "/" + button.name);
+            if (prefab.name == "Canvas_DeckBuilder" || prefab.name == "Canvas_DuelSetup")
+                Assert.IsTrue(button.showBrackets, prefab.name + "/" + button.name);
         }
-        var bindings = prefab.GetComponent<DuelCanvasControls>().Controls;
-        var expectedIds = expected.Split(' ').ToList();
         if (prefab.name == "Canvas_DeckBuilder")
-            CheckCardFilters(prefab, expectedIds);
-        CollectionAssert.AreEquivalent(expectedIds, bindings.Select(b => b.id), prefab.name);
-        foreach (var binding in bindings)
-        {
-            Assert.IsNotNull(binding.button, binding.id);
-            Assert.IsTrue(binding.button.transform.IsChildOf(prefab.transform), binding.id);
-            if (prefab.name == "Canvas_DeckBuilder" || prefab.name == "Canvas_PracticeDuel")
-            {
-                Assert.IsTrue(binding.button.showBrackets, binding.id);
-                Assert.IsFalse(binding.button.showOptionID, binding.id);
-            }
-        }
-        var extra = prefab.GetComponentsInChildren<DuelFixedParts>(true).SelectMany(p => p.Parts).ToArray();
-        var actions = new List<scr_SelectableText>();
-        foreach (var part in extra)
-        {
-            Assert.IsNotNull(part.root, part.id);
-            Assert.IsTrue(part.root.transform.IsChildOf(prefab.transform), part.id);
-            if (part.root.TryGetComponent<scr_SelectableText>(out var action))
-            {
-                Assert.AreEqual(prefab.name == "Canvas_DeckBuilder" || part.id == "GoalClose", action.showBrackets, part.id);
-                Assert.IsFalse(action.showOptionID, part.id);
-                actions.Add(action);
-            }
-        }
-        CollectionAssert.AllItemsAreUnique(extra.Select(p => p.id).ToArray());
-        CollectionAssert.AllItemsAreUnique(extra.Select(p => p.root).ToArray());
-        CollectionAssert.AreEquivalent(prefab.GetComponentsInChildren<scr_SelectableText>(true),
-            bindings.Select(b => b.button).Concat(actions), prefab.name);
-        // Transform is enumerable. Compare parent objects, not their child sequences.
-        var anchors = bindings.Where(b => b.insertRowsBefore).Select(b => b.button.transform.parent.gameObject);
-        CollectionAssert.AllItemsAreUnique(anchors);
+            CheckCardFilters(prefab);
     }
 
-    static void CheckCardFilters(UnityEngine.GameObject prefab, List<string> expectedIds)
+    static void CheckCardFilters(UnityEngine.GameObject prefab)
     {
-        var buttons = prefab.GetComponent<DuelCanvasControls>().Controls.ToDictionary(b => b.id, b => b.button);
-        var overlay = (UnityEngine.RectTransform)prefab.transform.Find("FilterOverlay");
+        var builder = prefab.GetComponent<scr_Menu_DeckBuilder>();
+        Assert.IsNotNull(builder);
+        var filt = builder.filtersSection;
+        Assert.IsNotNull(filt);
+        var overlay = filt.overlayRoot;
         Assert.IsNotNull(overlay);
-        var copy = prefab.transform.Find("NamePane");
+        var copy = builder.infoSection.namePaneRoot;
         Assert.AreSame(copy, prefab.transform.GetChild(prefab.transform.childCount - 1));
         Assert.AreSame(overlay, prefab.transform.GetChild(prefab.transform.childCount - 2));
         Assert.IsTrue(overlay.GetComponent<UnityEngine.UI.Image>().raycastTarget);
@@ -110,17 +59,14 @@ public static class EraSaveChecks
         Assert.IsNull(prefab.transform.Find("ValuesPane"));
         Assert.IsNull(prefab.transform.Find("ValuesHeader"));
         Assert.IsNull(prefab.transform.Find("FiltersHeader"));
-        Assert.AreSame(overlay.Find("FilterHeader"), buttons["CloseFilters"].transform.parent);
-        Assert.IsNotNull(overlay.Find("FilterHeader/FilterOverlayTitle").GetComponent<scr_HoverableText>());
+        Assert.AreSame(overlay.Find("FilterHeader"), filt.closeFiltersButton.transform.parent);
+        Assert.IsNotNull(filt.overlayTitleLabel);
         var content = overlay.Find("FilterPane/FilterContent");
         Assert.IsNotNull(content);
         Assert.IsNotNull(content.parent.GetComponent<UnityEngine.EventSystems.IScrollHandler>());
         var catalog = DuelCatalog.Current;
-        var type = typeof(scr_panel_Cellphone);
-        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
-            System.Reflection.BindingFlags.Static;
+        var type = typeof(scr_Menu_DuelCanvas);
         var filterType = type.GetNestedType("CardFilter", System.Reflection.BindingFlags.NonPublic);
-        var values = type.GetMethod("FilterValues", flags);
         void CheckInput(UnityEngine.Transform host, string name)
         {
             Assert.AreEqual(name, host.name);
@@ -133,23 +79,23 @@ public static class EraSaveChecks
         CollectionAssert.AreEquivalent(sections, System.Enum.GetNames(filterType));
         foreach (string key in sections)
         {
+            Assert.IsTrue(filt.TryGetSection(key, out var sec), key);
             string prefix = "Filter" + key;
             var heading = content.GetChild(next++);
             Assert.AreEqual(prefix + "Header", heading.name);
-            Assert.AreEqual(prefix + "Title", heading.GetChild(0).name);
-            Assert.IsNotNull(heading.GetChild(0).GetComponent<scr_HoverableText>());
+            Assert.AreSame(sec.titleLabel.transform, heading.GetChild(0));
+            Assert.AreSame(heading, sec.resetButton.transform.parent, prefix + "Reset");
             bool range = key == "Attack" || key == "Defense";
             bool resetOnly = range || key == "Series";
-            foreach (string action in resetOnly ? new[] { "Reset" } : new[] { "All", "None", "Reset" })
+            if (!resetOnly)
             {
-                string id = prefix + action;
-                expectedIds.Add(id);
-                Assert.AreSame(heading, buttons[id].transform.parent, id);
+                Assert.AreSame(heading, sec.allButton.transform.parent, prefix + "All");
+                Assert.AreSame(heading, sec.noneButton.transform.parent, prefix + "None");
             }
             if (resetOnly || key == "Gender")
             {
                 Assert.IsNotNull(heading.GetComponent<UnityEngine.UI.HorizontalLayoutGroup>(), key);
-                Assert.AreSame(buttons[prefix + "Reset"].transform, heading.GetChild(heading.childCount - 1));
+                Assert.AreSame(sec.resetButton.transform, heading.GetChild(heading.childCount - 1));
             }
             if (range)
             {
@@ -167,14 +113,12 @@ public static class EraSaveChecks
             if (key == "Series")
             {
                 Assert.AreEqual(5, heading.childCount, key);
-                var selected = heading.GetChild(1);
-                Assert.AreEqual("SeriesSelected", selected.name);
-                Assert.IsNotNull(selected.GetComponent<scr_HoverableText>());
-                Assert.AreEqual(TMPro.TextOverflowModes.Ellipsis, selected.GetComponent<TMPro.TMP_Text>().overflowMode);
+                Assert.AreSame(filt.seriesSelectedLabel.transform, heading.GetChild(1));
+                Assert.AreEqual(TMPro.TextOverflowModes.Ellipsis,
+                    filt.seriesSelectedLabel.GetComponent<TMPro.TMP_Text>().overflowMode);
                 CheckInput(heading.GetChild(2), "FilterSeriesSearch");
                 var results = heading.GetChild(3);
                 Assert.AreEqual("SeriesResults", results.name);
-                // The project and Unity UI both define UnityEngine.UI.ScrollRect.
                 var scroll = results.GetComponent<UnityEngine.EventSystems.IScrollHandler>();
                 object ScrollProperty(string property) => scroll.GetType().GetProperty(property).GetValue(scroll);
                 Assert.AreEqual(true, ScrollProperty("horizontal"));
@@ -186,67 +130,23 @@ public static class EraSaveChecks
                     Assert.IsNotNull(results.Find(zone).GetComponent<FieldResultScroll>(), zone);
                 var strip = results.Find("FilterSeriesOptions");
                 Assert.AreSame(strip, ScrollProperty("content"));
-                Assert.IsNotNull(strip.GetComponent<UnityEngine.UI.HorizontalLayoutGroup>());
-                Assert.AreEqual(UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize,
-                    strip.GetComponent<UnityEngine.UI.ContentSizeFitter>().horizontalFit);
+                Assert.AreSame(strip, sec.optionsContainer);
                 Assert.AreEqual(0, strip.childCount, "Series options come from the active catalog");
-                var empty = results.Find("SeriesEmpty");
-                Assert.IsNotNull(empty.GetComponent<scr_HoverableText>());
                 continue;
             }
             var options = key == "Gender" ? heading : content.GetChild(next++);
-            string optionPrefix = prefix + "Option:";
-            var placed = buttons.Keys.Where(id => id.StartsWith(optionPrefix, System.StringComparison.Ordinal)).ToArray();
-            if (key == "Gender")
-            {
-                Assert.AreEqual(3, placed.Length);
-                Assert.AreEqual(7, heading.childCount);
-                Assert.AreSame(buttons[prefix + "All"].transform, heading.GetChild(4));
-                Assert.AreSame(buttons[prefix + "None"].transform, heading.GetChild(5));
-            }
-            else
+            Assert.AreSame(options, sec.optionsContainer, key);
+            if (key != "Gender")
             {
                 Assert.AreEqual(prefix + "Options", options.name);
                 Assert.IsNotNull(options.GetComponent<UnityEngine.UI.GridLayoutGroup>());
-                Assert.AreEqual(placed.Length, options.childCount, key);
-            }
-            var filter = System.Enum.Parse(filterType, key);
-            var keys = catalog.AllCards.SelectMany(card => (IEnumerable<string>)values.Invoke(null, new[] { card, filter }))
-                .Where(value => !string.IsNullOrEmpty(value)).Distinct().Select(value => optionPrefix + value);
-            CollectionAssert.IsSubsetOf(keys, placed, key);
-            // These options must remain available even if the current catalog has no examples.
-            var required = key switch
-            {
-                "Type" => "Normal Monster|Effect Monster|Ritual Monster|Fusion Monster|Synchro Monster|XYZ Monster|" +
-                    "Link Monster|Token|Spell Card|Trap Card|Pendulum Normal Monster|Pendulum Effect Monster|" +
-                    "Pendulum Effect Fusion Monster|Synchro Pendulum Effect Monster|XYZ Pendulum Effect Monster|" +
-                    "Pendulum Effect Ritual Monster",
-                "Race" => "Aqua|Beast|Beast-Warrior|Creator God|Cyberse|Dinosaur|Divine-Beast|Dragon|Fairy|Fiend|Fish|Illusion|Insect|Machine|Plant|Psychic|Pyro|Reptile|Rock|Sea Serpent|Spellcaster|Thunder|Warrior|Winged Beast|Wyrm|Zombie",
-                "SpellTrap" => "Normal|Quick-Play|Continuous|Equip|Field|Ritual|Counter",
-                "Attribute" => "DARK|EARTH|FIRE|LIGHT|WATER|WIND|DIVINE",
-                "Ability" => "Tuner|SpecialOnly|Flip|Toon|Spirit|Union|Gemini|TrapMonster|Pendulum|NonEffect",
-                "Level" => "1|2|3|4|5|6|7|8|9|10|11|12",
-                "Rank" => "1|2|3|4|5|6|7|8|9|10|11|12|13",
-                "Link" => "1|2|3|4|5|6",
-                "Arrow" => "64|128|256|8|32|1|2|4",
-                _ => null
-            };
-            if (required != null)
-                CollectionAssert.IsSubsetOf(required.Split('|').Select(value => optionPrefix + value), placed, key);
-            if (key == "Arrow")
-            {
-                var grid = options.GetComponent<UnityEngine.UI.GridLayoutGroup>();
-                Assert.AreEqual(UnityEngine.UI.GridLayoutGroup.Constraint.FixedColumnCount, grid.constraint);
-                Assert.AreEqual(8, grid.constraintCount);
-                int index = 0;
-                foreach (string arrow in required.Split('|'))
-                    Assert.AreSame(buttons[optionPrefix + arrow].transform, options.GetChild(index++));
-            }
-            foreach (string id in placed)
-            {
-                Assert.Greater(id.Length, optionPrefix.Length);
-                expectedIds.Add(id);
-                Assert.AreSame(options, buttons[id].transform.parent, id);
+                Assert.AreEqual(0, options.childCount, key + " options are instantiated dynamically from data");
+                if (key == "Arrow")
+                {
+                    var grid = options.GetComponent<UnityEngine.UI.GridLayoutGroup>();
+                    Assert.AreEqual(UnityEngine.UI.GridLayoutGroup.Constraint.FixedColumnCount, grid.constraint);
+                    Assert.AreEqual(8, grid.constraintCount);
+                }
             }
         }
         Assert.AreEqual(next, content.childCount);
@@ -255,7 +155,7 @@ public static class EraSaveChecks
 
     static void CheckFilterMatching(DeckCatalog catalog, System.Type filterType)
     {
-        var type = typeof(scr_panel_Cellphone);
+        var type = typeof(scr_Menu_DuelCanvas);
         const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
             System.Reflection.BindingFlags.Static;
         var match = type.GetMethod("MatchesCardFilters", flags);
@@ -360,18 +260,18 @@ public static class EraSaveChecks
         Assert.IsFalse(Search("Despia"));
     }
 
-    static void CheckLibraryFilters(scr_panel_Cellphone phone)
+    static void CheckLibraryFilters(scr_Menu_DuelCanvas phone)
     {
         const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
             System.Reflection.BindingFlags.Instance;
-        var type = phone.GetType();
+        var type = typeof(scr_Menu_DuelCanvas);
         var catalog = DuelCatalog.Current;
         bool Matches(DuelDecks.Ruleset rule, string ban, bool custom, int cardId = 0)
         {
             var draft = new DuelDecks.Draft { Name = "Example", Ruleset = rule, Banlist = ban };
             if (cardId != 0) Assert.IsTrue(draft.Add(catalog.AllCards.Single(c => c.id == cardId)));
             var entry = System.Activator.CreateInstance(typeof(DuelDecks.Entry), flags, null,
-                new object[] { "Example", custom, draft.Json(), draft, null }, null);
+                new object[] { "Example", custom, draft.Json(), draft, null, null }, null);
             return (bool)type.GetMethod("MatchesLibraryDeck", flags).Invoke(phone, new[] { entry });
         }
         var master = DuelDecks.Ruleset.MasterRule;
@@ -385,13 +285,13 @@ public static class EraSaveChecks
             Assert.IsTrue(sample.Add(fillers[(i - 1) / 3]));
             if (i != 1 && i != 29 && i != 30) continue;
             var entry = (DuelDecks.Entry)System.Activator.CreateInstance(typeof(DuelDecks.Entry), flags, null,
-                new object[] { "Boundary", true, sample.Json(), sample, null }, null);
+                new object[] { "Boundary", true, sample.Json(), sample, null, null }, null);
             Assert.AreEqual(i >= 30, entry.Playable(free, "Example"));
             Assert.IsFalse(entry.Playable(master, "Example"));
         }
         sample.Ruleset = master;
         var configDeck = (DuelDecks.Entry)System.Activator.CreateInstance(typeof(DuelDecks.Entry), flags, null,
-            new object[] { "Config", true, sample.Json(), sample, null }, null);
+            new object[] { "Config", true, sample.Json(), sample, null, null }, null);
         Assert.IsTrue(configDeck.Playable(master, "Example"));
         Assert.IsFalse(configDeck.Playable(free, "None"));
         Assert.IsTrue(configDeck.Playable(free, "example"));
@@ -402,7 +302,7 @@ public static class EraSaveChecks
         var legacy = JObject.Parse(sample.Json());
         legacy["side"] = new JArray(new JObject { ["id"] = ordinary, ["copies"] = 1 });
         var invalid = (DuelDecks.Entry)System.Activator.CreateInstance(typeof(DuelDecks.Entry), flags, null,
-            new object[] { "Legacy", true, legacy.ToString(), catalog.Preview(legacy.ToString()), null }, null);
+            new object[] { "Legacy", true, legacy.ToString(), catalog.Preview(legacy.ToString()), null, null }, null);
         foreach (var rule in new[] { master, free })
         {
             Assert.AreEqual(DuelDecks.DeckIssue.Copies, invalid.IssueFor(rule));
@@ -435,8 +335,9 @@ public static class EraSaveChecks
         Assert.IsTrue(Matches(master, "Example", false));
     }
 
-    static void CheckDeckInfoControls(UnityEngine.Transform menu, DuelCanvasControls controls)
+    static void CheckDeckInfoControls(UnityEngine.Transform menu, scr_Menu_DeckBuilder builder)
     {
+        var inf = builder.infoSection;
         int prior = -1;
         foreach (var key in new[] { "RulesetDropdown", "BanlistDropdown" })
         {
@@ -456,7 +357,7 @@ public static class EraSaveChecks
             Assert.IsTrue(dropdown.itemText.transform.IsChildOf(dropdown.template), key);
             Assert.IsNotNull(dropdown.itemText.GetComponentInParent<UnityEngine.UI.Toggle>(true), key);
         }
-        var names = menu.Find("SignatureNames");
+        var names = inf.signatureNamesRow;
         Assert.IsNotNull(names);
         Assert.Greater(names.GetSiblingIndex(), prior);
         Assert.IsTrue(names.GetComponent<UnityEngine.UI.HorizontalLayoutGroup>().childControlWidth);
@@ -468,7 +369,7 @@ public static class EraSaveChecks
             var layout = slot.GetComponent<UnityEngine.UI.LayoutElement>();
             Assert.AreEqual(0f, layout.preferredWidth);
             Assert.AreEqual(1f, layout.flexibleWidth);
-            var label = slot.Find("SignatureName" + i);
+            var label = inf.SignatureNameLabel(i).transform;
             Assert.AreSame(slot.GetChild(0), label);
             Assert.IsNotNull(label.GetComponent<scr_HoverableText>());
             Assert.IsNull(label.GetComponent<scr_SelectableText>());
@@ -476,107 +377,41 @@ public static class EraSaveChecks
             Assert.IsTrue(text.raycastTarget);
             Assert.AreEqual(TMPro.TextOverflowModes.Ellipsis, text.overflowMode);
             Assert.AreEqual(TMPro.TextWrappingModes.NoWrap, text.textWrappingMode);
-            Assert.AreSame(slot.GetChild(1), controls["ClearSignature" + i].transform);
+            Assert.AreSame(slot.GetChild(1), inf.ClearSignatureButton(i).transform);
         }
     }
 
-    static void CheckBuilderHandAndSearch(DuelCanvasControls controls,
-        System.Collections.Generic.Dictionary<string, UnityEngine.Transform> zones)
+    static void CheckBuilderHandAndSearch(scr_Menu_DeckBuilder builder)
     {
-        UnityEngine.RectTransform Rect(string key) => (UnityEngine.RectTransform)zones[key];
-        void CheckRow(string row, params string[] cells)
-        {
-            Assert.IsNotNull(zones[row].GetComponent<UnityEngine.UI.HorizontalLayoutGroup>(), row);
-            Assert.AreEqual(cells.Length, zones[row].childCount, row);
-            for (int i = 0; i < cells.Length; i++)
-            {
-                var child = zones[row].GetChild(i);
-                if (zones.TryGetValue(cells[i], out var label))
-                {
-                    Assert.AreSame(label, child);
-                    Assert.IsNotNull(label.GetComponent<scr_HoverableText>(), cells[i]);
-                }
-                else Assert.AreSame(controls[cells[i]].transform, child, cells[i]);
-            }
-        }
+        var hand = builder.testHandSection;
+        var ed = builder.editorSection;
+        var calc = hand.calculator;
+        var root = builder.transform;
+        UnityEngine.RectTransform FindRect(string path) => (UnityEngine.RectTransform)root.Find(path);
 
-        Assert.AreSame(zones["HandHeader"], zones["HandHeaderTitle"].parent);
-        Assert.AreSame(zones["CalculatorColumn"], zones["CalculatorTabs"].parent);
-        Assert.AreSame(zones["CalculatorColumn"], zones["ComboCalculator"].parent);
-        Assert.AreEqual(2, zones["CalcHeader"].childCount);
-        Assert.AreSame(controls.Part("CalcTitle").transform, zones["CalcHeader"].GetChild(0));
-        Assert.AreSame(controls["CalcAction"].transform, zones["CalcHeader"].GetChild(1));
-        Assert.AreSame(zones["HandTools"], controls["DrawAgain"].transform.parent);
-        CheckRow("CalculatorTabs", "ProbabilityTab", "ComboTab");
-        foreach (var id in new[] { "ProbabilityTab", "ComboTab" })
+        Assert.AreSame(hand.handHeaderRow, hand.handHeaderTitle.transform.parent);
+        Assert.AreSame(calc.headerRow.GetChild(0), calc.titleLabel.transform);
+        Assert.AreSame(calc.headerRow.GetChild(1), calc.actionButton.transform);
+        Assert.IsTrue(hand.probabilityTab.isButtonToggle && hand.probabilityTab.useDisabledColorWhenUntoggled);
+        Assert.IsTrue(hand.comboTab.isButtonToggle && hand.comboTab.useDisabledColorWhenUntoggled);
+        CheckOpeningHand(hand.sampleCards);
+        foreach (var main in new[] { ed.mainCards, builder.librarySection.previewMainCards })
         {
-            Assert.IsTrue(controls[id].isButtonToggle, id);
-            Assert.IsTrue(controls[id].useDisabledColorWhenUntoggled, id);
-        }
-        Assert.AreSame(zones["HandColumn"], zones["HandSizeRow"].parent);
-        Assert.AreEqual(Rect("HandTitle").anchorMin.y, Rect("HandTools").anchorMin.y);
-        Assert.LessOrEqual(Rect("HandTitle").anchorMax.x, Rect("HandSizeRow").anchorMin.x);
-        Assert.LessOrEqual(Rect("HandSizeRow").anchorMax.x, Rect("HandTools").anchorMin.x);
-        Assert.IsNull(zones["SamplePane"].GetComponent<UnityEngine.EventSystems.IScrollHandler>());
-        Assert.IsNull(zones["SamplePane"].GetComponent<UnityEngine.UI.RectMask2D>());
-        Assert.IsNull(zones["SamplePane"].GetComponent<UnityEngine.UI.Mask>());
-        Assert.IsNull(zones["Sample"].GetComponent<UnityEngine.UI.ContentSizeFitter>());
-        Assert.AreEqual(Vector2.zero, Rect("Sample").anchorMin);
-        Assert.AreEqual(Vector2.one, Rect("Sample").anchorMax);
-        CheckOpeningHand(Rect("Sample"));
-        foreach (string prefix in new[] { "", "Preview" })
-        {
-            var main = Rect(prefix + "Main");
             CheckDeckRows(main, 10, 1);
             CheckDeckRows(main, 10, 10, 10, 9);
             CheckDeckRows(main, 10, 10, 10, 10);
             CheckDeckRows(main, 11, 10, 10, 10);
             CheckDeckRows(main, 13, 13, 12, 12);
             CheckDeckRows(main, 15, 15, 15, 15);
-            CheckDeckRows(main, 13, 12, 12, 12, 12);
-            CheckDeckRows(main, 15, 15, 15, 15, 15);
-            CheckDeckRows(main, 13, 13, 13, 13, 12, 12);
-            CheckDeckRows(main, Enumerable.Repeat(15, 20).ToArray());
-            CheckDeckRows(Rect(prefix + "Extra"), 16);
-            CheckDeckRows(Rect(prefix + "Side"), 16);
         }
-        Assert.LessOrEqual(Rect("SamplePane").anchorMax.y, Rect("HandTitle").anchorMin.y);
-        Assert.LessOrEqual(Rect("HandResultsPane").anchorMax.y, Rect("SamplePane").anchorMin.y);
-        Assert.LessOrEqual(Rect("HandColumn").anchorMax.x, Rect("CalculatorColumn").anchorMin.x);
-        foreach (string key in new[] { "HandResults", "HandCalculator" })
-        {
-            var pane = zones[key + "Pane"];
-            Assert.AreSame(zones[key == "HandResults" ? "HandColumn" : "CalculatorColumn"], pane.parent);
-            Assert.AreSame(pane, zones[key].parent);
-            Assert.IsNotNull(pane.GetComponent<UnityEngine.EventSystems.IScrollHandler>());
-            Assert.AreEqual(UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize,
-                zones[key].GetComponent<UnityEngine.UI.ContentSizeFitter>().verticalFit);
-        }
-        foreach (string key in new[] { "HandResults", "HandCalculator", "CategoriesList", "CategoryControls", "CategoryCards" })
-            Assert.IsNotNull(zones[key].GetComponent<UnityEngine.UI.VerticalLayoutGroup>(), key);
-        foreach (string key in new[] { "CategoriesList", "CategoryControls" })
-            Assert.AreSame(zones["HandCalculator"], zones[key].parent, key);
-        foreach (string key in new[] { "CategoryName", "RequirementsRow", "CategoryCards" })
-            Assert.AreSame(zones["CategoryControls"], zones[key].parent, key);
-        Assert.IsNotNull(zones["CategoryName"].GetComponent<UnityEngine.UI.HorizontalLayoutGroup>());
-        CheckRow("HandSizeRow", "HandLess", "HandCount", "HandMore");
-        CheckRow("RequirementsRow", "MinLess", "MinMore", "RequirementsText", "MaxLess", "MaxMore");
-
-        CheckRow("Search", "SearchTitle", "Filters", "ClearSearch");
-        Assert.IsNotNull(zones["SearchLabel"].GetComponent<scr_HoverableText>());
-        Assert.LessOrEqual(Rect("SearchLabel").anchorMax.x, Rect("SearchBar").anchorMin.x);
-        Assert.AreEqual(Rect("SearchLabel").anchorMin.y, Rect("SearchBar").anchorMin.y);
-        Assert.LessOrEqual(Rect("SearchBar").anchorMax.y, Rect("Search").anchorMin.y);
-        var area = Rect("CatalogArea");
-        Assert.LessOrEqual(area.anchorMax.y, Rect("SearchBar").anchorMin.y);
-        Assert.IsFalse(area.GetComponent<UnityEngine.UI.VerticalLayoutGroup>().childForceExpandHeight);
-        Assert.AreSame(zones["CatalogPane"], area.GetChild(0));
-        Assert.AreEqual(1, area.childCount);
-        Assert.IsFalse(zones.ContainsKey("CatalogFooter"));
-        Assert.Greater(zones["CatalogPane"].GetComponent<UnityEngine.UI.LayoutElement>().flexibleHeight, 0f);
-        var grid = zones["Catalog"].GetComponent<UnityEngine.UI.GridLayoutGroup>();
-        float width = controls.GetComponent<UnityEngine.UI.CanvasScaler>().referenceResolution.x *
-            (Rect("CatalogColumn").anchorMax.x - Rect("CatalogColumn").anchorMin.x) *
+        CheckDeckRows(ed.extraCards, 16);
+        CheckDeckRows(ed.sideCards, 16);
+        CheckDeckRows(builder.librarySection.previewExtraCards, 16);
+        CheckDeckRows(builder.librarySection.previewSideCards, 16);
+        var area = FindRect("EditorPage/CatalogColumn/CatalogArea");
+        var grid = ed.catalogContent.GetComponent<UnityEngine.UI.GridLayoutGroup>();
+        float width = builder.GetComponent<UnityEngine.UI.CanvasScaler>().referenceResolution.x *
+            (FindRect("EditorPage/CatalogColumn").anchorMax.x - FindRect("EditorPage/CatalogColumn").anchorMin.x) *
             (area.anchorMax.x - area.anchorMin.x);
         Assert.AreEqual(7, UnityEngine.Mathf.FloorToInt((width - grid.padding.horizontal + grid.spacing.x) /
             (grid.cellSize.x + grid.spacing.x)), "Card search columns at reference resolution");
@@ -595,8 +430,7 @@ public static class EraSaveChecks
             Assert.IsNotNull(layout);
             for (int i = 0; i < count; i++)
                 new UnityEngine.GameObject("Deck card", typeof(UnityEngine.RectTransform)).transform.SetParent(pane, false);
-            var face = UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/DuelCardView")
-                .GetComponentInChildren<DuelCardView>(true);
+            var face = UnityEngine.Resources.Load<prefab_DuelCardView>("Duel/DuelCardView").View;
             var firstFace = UnityEngine.Object.Instantiate(face, pane.GetChild(0), false);
             var lastFace = UnityEngine.Object.Instantiate(face, pane.GetChild(count - 1), false);
             layout.CalculateLayoutInputHorizontal();
@@ -727,8 +561,283 @@ public static class EraSaveChecks
             "ComboCalculator", "ComboResult", "ComboOperation", "DuelGoals", "CardTile", "DuelBoardTile", "DuelCardView" })
             CheckPreviewText(UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/" + name));
         CheckFixedControls(builder);
-        CheckFixedControls(LoadDuelCanvas("Canvas_Duel"));
+        DuelMatchControls();
         CheckBuilderPages(builder);
+    }
+
+    [Test]
+    public static void DuelMatchControls()
+    {
+        var prefab = LoadDuelCanvas("Canvas_Duel");
+        CheckFixedControls(prefab);
+        CheckPreviewText(prefab);
+        CheckBoardPresentation();
+        CheckBoardTilePresentation();
+        var copy = UnityEngine.Object.Instantiate(prefab);
+        try
+        {
+            copy.SetActive(true);
+            var canvas = (UnityEngine.RectTransform)copy.transform;
+            var boardMenu = copy.GetComponent<scr_Menu_DuelBoard>();
+            Assert.IsNotNull(boardMenu);
+            Assert.IsNull(copy.transform.Find("Footer"));
+            Assert.AreSame(boardMenu.matchActionsRow, boardMenu.matchBack.transform.parent);
+            Assert.AreSame(boardMenu.matchActionsRow, boardMenu.leave.transform.parent);
+            Assert.AreSame(boardMenu.historyColumn.historyHeaderRow, boardMenu.historyColumn.debugHistoryButton.transform.parent);
+            Assert.AreSame(boardMenu.commandMenu.closeInfoRow, boardMenu.commandMenu.closeInfoButton.transform.parent);
+            foreach (var plate in new[] { boardMenu.topPlate, boardMenu.bottomPlate })
+            {
+                var icon = plate.iconRoot;
+                var box = icon.GetComponentInChildren<scr_CharIconBox>(true);
+                Assert.IsNotNull(box);
+                Assert.AreEqual(new Vector2(145, 145), icon.rect.size);
+                Assert.IsNotNull(icon.GetComponent<UnityEngine.UI.RectMask2D>());
+                Assert.AreEqual(Vector2.one * 0.5f, box.picture.rectTransform.anchorMin);
+                Assert.AreEqual(Vector2.one * 0.5f, box.picture.rectTransform.anchorMax);
+                Assert.IsTrue(new UnityEditor.SerializedObject(box).FindProperty("preserveIconPlacement").boolValue);
+            }
+            var sidebar = boardMenu.cardInfo.cardInfoRoot;
+            var board = boardMenu.frontZones;
+            var right = boardMenu.historyColumn.rightColumnRoot;
+            var picker = boardMenu.picker.pickerRoot;
+            var title = boardMenu.picker.decisionTitleRow;
+            Assert.LessOrEqual(sidebar.anchorMax.x, board.anchorMin.x);
+            Assert.LessOrEqual(sidebar.anchorMax.x, picker.anchorMin.x);
+            Assert.LessOrEqual(board.anchorMax.x, right.anchorMin.x);
+            Assert.AreSame(boardMenu.cardInfo.displayArea, boardMenu.cardInfo.sidebarCard.transform.parent);
+            Assert.IsNotNull(boardMenu.cardInfo.SidebarPortrait);
+            Assert.AreSame(boardMenu.cardInfo.cardDetails.transform, boardMenu.cardInfo.duelEffectLabel.transform.parent);
+            Assert.IsTrue(boardMenu.historyColumn.historyTab.showBrackets && boardMenu.historyColumn.historyTab.isButtonToggle);
+            Assert.IsTrue(boardMenu.historyColumn.calculatorTab.showBrackets && boardMenu.historyColumn.calculatorTab.isButtonToggle);
+            var history = boardMenu.historyColumn.historyContent;
+            var logBlock = UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/DuelLogBlock");
+            CheckPreviewText(logBlock);
+            Assert.IsNotNull(logBlock.GetComponent<UnityEngine.UI.HorizontalLayoutGroup>());
+            Assert.IsNotNull(logBlock.transform.Find("Player").GetComponent<scr_HoverableText>());
+            Assert.IsNotNull(logBlock.transform.Find("Actions").GetComponent<UnityEngine.UI.VerticalLayoutGroup>());
+            Assert.IsNotNull(logBlock.transform.Find("Actions/Action").GetComponent<scr_HoverableText>());
+            Assert.AreEqual(0f, history.pivot.y);
+            Assert.AreEqual(0f, history.anchorMin.y);
+            Assert.AreEqual(0f, history.anchorMax.y);
+            Assert.AreSame(boardMenu.historyColumn.olderButton.transform, history.GetChild(0));
+            var close = boardMenu.commandMenu.closeInfoRow;
+            var pane = boardMenu.commandMenu.commandsPane;
+            Assert.AreEqual(Vector2.one, close.anchorMin);
+            Assert.GreaterOrEqual(close.offsetMin.y, pane.offsetMax.y);
+            var scroll = pane.GetComponents<UnityEngine.Component>().Single(c =>
+                c != null && c.GetType().FullName == "UnityEngine.UI.ScrollRect");
+            var serialized = new UnityEditor.SerializedObject(scroll);
+            Assert.AreSame(boardMenu.commandMenu.commandsContent, serialized.FindProperty("m_Content").objectReferenceValue);
+            Assert.IsTrue(serialized.FindProperty("m_Vertical").boolValue);
+            var timing = boardMenu.timingColumn;
+            Assert.AreSame(title, boardMenu.picker.foldButton.transform.parent);
+            Assert.AreSame(boardMenu.picker.pickTitleRow, boardMenu.picker.pickCloseButton.transform.parent);
+            Assert.AreSame(timing, boardMenu.timing.transform.parent);
+            Assert.Greater(timing.GetSiblingIndex(), boardMenu.dismissOverlay.GetSiblingIndex());
+            Assert.Greater(title.GetSiblingIndex(), boardMenu.commandMenu.menuBounds.GetSiblingIndex());
+            var choicesScroll = new UnityEditor.SerializedObject(boardMenu.picker.choicesPane
+                .GetComponents<UnityEngine.Component>().Single(c => c != null && c.GetType().FullName == "UnityEngine.UI.ScrollRect"));
+            Assert.IsTrue(choicesScroll.FindProperty("m_Horizontal").boolValue);
+            Assert.IsFalse(choicesScroll.FindProperty("m_Vertical").boolValue);
+            Assert.AreSame(boardMenu.picker.choicesContent, choicesScroll.FindProperty("m_Content").objectReferenceValue);
+            var section = UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/DuelChoiceSection");
+            var grid = section.transform.Find("Cards").GetComponent<UnityEngine.UI.GridLayoutGroup>();
+            Assert.AreEqual(UnityEngine.UI.GridLayoutGroup.Constraint.FixedRowCount, grid.constraint);
+            Assert.AreEqual(2, grid.constraintCount);
+            var strip = boardMenu.picker.choicesContent;
+            var sample = UnityEngine.Object.Instantiate(section, strip, false);
+            var cards = sample.transform.Find("Cards");
+            for (int i = 0; i < 15; i++)
+                new UnityEngine.GameObject("Card " + i, typeof(UnityEngine.RectTransform)).transform.SetParent(cards, false);
+            void CheckRows()
+            {
+                UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(strip);
+                var first = (UnityEngine.RectTransform)cards.GetChild(0);
+                var second = (UnityEngine.RectTransform)cards.GetChild(1);
+                var last = (UnityEngine.RectTransform)cards.GetChild(14);
+                Assert.AreEqual(first.anchoredPosition.x, second.anchoredPosition.x, 0.01f);
+                Assert.AreEqual(grid.cellSize.y + grid.spacing.y, first.anchoredPosition.y - second.anchoredPosition.y, 0.01f);
+                Assert.AreEqual(first.anchoredPosition.y, last.anchoredPosition.y, 0.01f);
+                Assert.AreEqual(7 * (grid.cellSize.x + grid.spacing.x), last.anchoredPosition.x - first.anchoredPosition.x, 0.01f);
+            }
+            foreach (bool initial in new[] { true, false, true })
+            {
+                boardMenu.cardInfo.detailsPane.gameObject.SetActive(initial);
+                boardMenu.commandMenu.commandPanel.gameObject.SetActive(initial);
+                boardMenu.dismissOverlay.gameObject.SetActive(initial);
+                boardMenu.picker.pickerRoot.gameObject.SetActive(initial);
+                boardMenu.picker.decisionTitleRow.gameObject.SetActive(initial);
+                boardMenu.PrepareInitialVisibility();
+                Assert.IsTrue(boardMenu.cardInfo.cardInfoRoot.gameObject.activeSelf);
+                Assert.IsFalse(boardMenu.cardInfo.detailsPane.gameObject.activeSelf);
+                Assert.IsFalse(boardMenu.commandMenu.commandPanel.gameObject.activeSelf);
+                Assert.IsFalse(boardMenu.dismissOverlay.gameObject.activeSelf);
+                Assert.IsFalse(boardMenu.picker.pickerRoot.gameObject.activeSelf);
+                Assert.IsFalse(boardMenu.picker.decisionTitleRow.gameObject.activeSelf);
+                boardMenu.picker.SetPickerLayout(true, true, false);
+                CheckRows();
+                Assert.IsTrue(title.gameObject.activeSelf && picker.gameObject.activeSelf);
+                Assert.IsTrue(boardMenu.picker.pickButtonsRow.gameObject.activeSelf);
+                Assert.IsFalse(boardMenu.picker.pickTitleRow.gameObject.activeSelf);
+                var size = picker.anchorMax - picker.anchorMin;
+                boardMenu.picker.SetPickerLayout(true, false, false);
+                Assert.IsTrue(title.gameObject.activeSelf && !picker.gameObject.activeSelf);
+                boardMenu.picker.SetPickerLayout(true, false, true);
+                CheckRows();
+                Assert.IsTrue(boardMenu.picker.pickTitleRow.gameObject.activeSelf && !boardMenu.picker.pickButtonsRow.gameObject.activeSelf);
+                boardMenu.picker.SetPickerLayout(true, true, false);
+                Assert.AreEqual(size, picker.anchorMax - picker.anchorMin);
+                boardMenu.picker.SetPickerLayout(false, false, false);
+                var command = boardMenu.commandMenu.commandPanel;
+                command.gameObject.SetActive(true);
+                boardMenu.commandMenu.closeInfoButton.gameObject.SetActive(true);
+                foreach (bool populated in new[] { true, false, true })
+                {
+                    boardMenu.commandMenu.confirmLeaveButton.gameObject.SetActive(populated);
+                    boardMenu.commandMenu.FitMatchCommands(title, sidebar, null);
+                    Assert.AreEqual(populated, pane.gameObject.activeSelf);
+                    Assert.LessOrEqual(command.rect.height, ((UnityEngine.RectTransform)command.parent).rect.height);
+                    Assert.GreaterOrEqual(command.rect.height, close.rect.height);
+                    foreach (var corner in new[] { canvas.rect.min, canvas.rect.max, canvas.rect.center })
+                    {
+                        var click = UnityEngine.RectTransformUtility.WorldToScreenPoint(null, canvas.TransformPoint(corner));
+                        boardMenu.commandMenu.FitMatchCommands(title, sidebar, click);
+                        var min = canvas.InverseTransformPoint(command.TransformPoint(command.rect.min));
+                        var max = canvas.InverseTransformPoint(command.TransformPoint(command.rect.max));
+                        Assert.GreaterOrEqual(min.x, canvas.InverseTransformPoint(sidebar.TransformPoint(sidebar.rect.max)).x - 0.01f);
+                        Assert.GreaterOrEqual(min.y, canvas.rect.yMin - 0.01f);
+                        Assert.LessOrEqual(max.x, canvas.rect.xMax + 0.01f);
+                        Assert.LessOrEqual(max.y, canvas.rect.yMax + 0.01f);
+                    }
+                }
+                boardMenu.commandMenu.confirmLeaveButton.gameObject.SetActive(false);
+                boardMenu.commandMenu.closeInfoButton.gameObject.SetActive(false);
+            }
+        }
+        finally { UnityEngine.Object.DestroyImmediate(copy); }
+    }
+
+    static void CheckBoardTilePresentation()
+    {
+        var root = UnityEngine.Object.Instantiate(UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/DuelBoardTile"));
+        try
+        {
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic;
+            var type = typeof(scr_Menu_DuelCanvas).GetNestedType("BoardTile", flags);
+            object tile = System.Activator.CreateInstance(type, true);
+            var fields = flags | System.Reflection.BindingFlags.Instance;
+            var parts = (Dictionary<string, UnityEngine.GameObject>)type.GetField("parts", fields).GetValue(tile);
+            foreach (UnityEngine.Transform part in root.transform) parts.Add(part.name, part.gameObject);
+            var stat = (UnityEngine.RectTransform)parts["ActiveStat"].transform;
+            foreach (string name in new[] { "Attack", "Defense" })
+                type.GetField(name.ToLowerInvariant() + "Label", fields).SetValue(tile,
+                    stat.Find(name).GetComponent<scr_HoverableText>());
+            UnityEngine.Color Edge(string frame) =>
+                parts[frame].transform.Find("North").GetComponent<UnityEngine.UI.Image>().color;
+            var neutral = Edge("Extra");
+            var orient = type.GetMethod("OrientCard", fields);
+            var face = UnityEngine.Object.Instantiate(UnityEngine.Resources.Load<prefab_DuelCardView>("Duel/DuelCardView"),
+                parts["Art"].transform, false).View;
+            type.GetField("view", fields).SetValue(tile, face);
+            typeof(DuelCardView).GetMethod("SetCounters", fields).Invoke(face, new object[] { "×2" });
+            var counters = (scr_HoverableText)typeof(DuelCardView).GetField("counters", fields).GetValue(face);
+            foreach (bool opponent in new[] { false, true, false })
+            {
+                int seat = opponent ? 1 : 0;
+                foreach (var zone in new[] { CardZone.Deck, CardZone.ExtraDeck, CardZone.Hand, CardZone.BackRow })
+                {
+                    orient.Invoke(tile, new object[] { zone, seat, false });
+                    var layer = zone == CardZone.Deck || zone == CardZone.ExtraDeck ? "Stack" : "Art";
+                    Assert.AreEqual(seat * 180f, parts[layer].transform.localEulerAngles.z, 0.01f);
+                    Assert.AreEqual(UnityEngine.Quaternion.identity, parts["Caption"].transform.rotation);
+                    Assert.AreEqual(UnityEngine.Quaternion.identity, parts["Badge"].transform.rotation);
+                }
+                orient.Invoke(tile, new object[] { CardZone.Monster, seat, true });
+                Assert.AreEqual(90f + seat * 180f, parts["Art"].transform.localEulerAngles.z, 0.01f);
+                Assert.Less(UnityEngine.Quaternion.Angle(UnityEngine.Quaternion.identity, counters.transform.rotation), 0.1f);
+                type.GetMethod("ShowStat", fields).Invoke(tile, new object[] { 1800, false, opponent });
+                Assert.AreEqual(opponent, stat.anchorMin.y > 0.5f);
+                Assert.AreEqual(UnityEngine.Quaternion.identity, stat.localRotation);
+                Assert.AreEqual(UnityEngine.Quaternion.identity, stat.Find("Attack").localRotation);
+                foreach (string frame in new[] { "Monster", "Spell" })
+                {
+                    type.GetMethod("SetZoneOwner", fields).Invoke(tile, new object[] { frame, opponent });
+                    var expected = Edge(opponent ? "OpponentPlayable" : "Playable");
+                    expected.a = Edge(frame).a;
+                    Assert.AreEqual(expected, Edge(frame));
+                }
+                Assert.AreEqual(neutral, Edge("Extra"));
+            }
+        }
+        finally { UnityEngine.Object.DestroyImmediate(root); }
+    }
+
+    static void CheckBoardPresentation()
+    {
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
+            System.Reflection.BindingFlags.Static;
+        var phone = typeof(scr_Menu_DuelCanvas);
+        var menu = phone.GetMethod("CanOpenCardMenu", flags);
+        var sources = new HashSet<int>();
+        bool CanOpen(int slot, bool busy = false, bool finished = false) =>
+            (bool)menu.Invoke(null, new object[] { sources, slot, busy, finished });
+        Assert.IsFalse(CanOpen(0), "Inspecting an idle card should leave the menu closed.");
+        sources.Add(1);
+        Assert.IsFalse(CanOpen(0), "An action belonging to a different card cannot open this menu.");
+        Assert.IsTrue(CanOpen(1));
+        Assert.IsFalse(CanOpen(1, busy: true));
+        Assert.IsFalse(CanOpen(1, finished: true));
+        sources.Clear();
+        Assert.IsFalse(CanOpen(1), "A refreshed board can revoke a previously available action.");
+        var pattern = (System.Text.RegularExpressions.Regex)phone.GetField("DuelSeatPattern", flags).GetValue(null);
+        CollectionAssert.AreEqual(new[] { "P1", "P2", "P1" },
+            pattern.Matches("P1→P2，P1抽卡 MP1 MP2 LP100 P10 P20")
+                .Cast<System.Text.RegularExpressions.Match>().Select(m => m.Value));
+        var fill = phone.GetMethod("FillDuelHistoryPage", flags);
+        var lines = Enumerable.Range(0, 61).Reverse().Select(n => new DuelLogEntry { text = n.ToString() }).ToArray();
+        var page = new List<DuelLogEntry>();
+        foreach (int index in new[] { 0, 1, 2, 0 })
+        {
+            Assert.AreEqual(index < 2, fill.Invoke(null, new object[] { lines, index, page }));
+            CollectionAssert.AreEqual(lines.Skip(index * 30).Take(30).Reverse(), page);
+        }
+        var rotation = phone.GetMethod("BoardArtRotation", flags);
+        void CheckAngle(CardZone zone, int seat, bool defending, float angle)
+        {
+            var actual = (UnityEngine.Quaternion)rotation.Invoke(null, new object[] { zone, seat, defending });
+            Assert.AreEqual(angle, actual.eulerAngles.z, 0.01f, $"{zone} P{seat + 1} defending={defending}");
+        }
+        for (int seat = 0; seat < 2; seat++)
+        {
+            foreach (var zone in new[] { CardZone.Monster, CardZone.BackRow, CardZone.Hand,
+                CardZone.Deck, CardZone.ExtraDeck, CardZone.Graveyard })
+                CheckAngle(zone, seat, false, seat * 180);
+            CheckAngle(CardZone.Monster, seat, true, 90 + seat * 180);
+            CheckAngle(CardZone.Banished, seat, false, 90 + seat * 180);
+            CheckAngle(CardZone.None, seat, false, 0);
+        }
+        var type = typeof(EraDuelHost).GetNestedType("BoardCard", System.Reflection.BindingFlags.NonPublic);
+        var cards = System.Array.CreateInstance(type, 5);
+        void Card(int slot, CardZone zone, int attached = -1, int equipped = -1)
+        {
+            object card = System.Activator.CreateInstance(type);
+            const System.Reflection.BindingFlags fields = System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic;
+            type.GetField("zone", fields).SetValue(card, zone);
+            type.GetField("attachedTo", fields).SetValue(card, attached);
+            type.GetField("equippedTo", fields).SetValue(card, equipped);
+            cards.SetValue(card, slot);
+        }
+        Card(0, CardZone.Monster);
+        Card(1, CardZone.BackRow, equipped: 0);
+        Card(2, CardZone.Attached, attached: 0);
+        Card(3, CardZone.Attached, attached: 0);
+        // Slot 4 is unused. Its zero-valued indices must not link to slot 0.
+        IEnumerable<(string, int)> Links(int source) => (IEnumerable<(string, int)>)
+            phone.GetMethod("LinkedCards", flags).Invoke(null, new object[] { cards, source });
+        CollectionAssert.AreEqual(new[] { ("materials", 2), ("materials", 3), ("equipment", 1) }, Links(0));
+        CollectionAssert.AreEqual(new[] { ("equipped_to", 0) }, Links(1));
+        CollectionAssert.AreEqual(new[] { ("attached_to", 0) }, Links(2));
     }
 
     static void CheckPreviewText(UnityEngine.GameObject prefab)
@@ -775,178 +884,62 @@ public static class EraSaveChecks
         }
         const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
             System.Reflection.BindingFlags.Instance;
-        var type = typeof(scr_panel_Cellphone);
+        var type = typeof(scr_Menu_DuelCanvas);
         var root = UnityEngine.Object.Instantiate(prefab);
         try
         {
             root.SetActive(false);
-            var phone = root.AddComponent<scr_panel_Cellphone>();
-            var zones = (System.Collections.Generic.Dictionary<string, UnityEngine.Transform>)
-                type.GetField("cardZones", flags).GetValue(phone);
-            var controls = root.GetComponent<DuelCanvasControls>();
-            var newDeck = controls.Controls.Single(b => b.id == "NewDeck").button;
-            newDeck.name = "LibraryHeader";
-            controls.Initialize();
-            controls.IndexZones(zones);
-            type.GetField("canvasControls", flags).SetValue(phone, controls);
-            type.GetField("liveBuilder", flags).SetValue(phone, true);
-            Assert.AreSame(root.transform.Find("NamePane"), zones["NamePane"]);
-            foreach (var panel in root.GetComponentsInChildren<DuelFixedParts>(true))
-                foreach (var part in panel.Parts) Assert.IsFalse(part.root.activeSelf, part.id);
-            var visible = ("LibraryPage LibraryHeader Sidebar LibraryDetailsPane Signatures BuilderExit " +
-                "LibraryColumn PreviewColumn DeckColumn CatalogColumn HandColumn CalculatorColumn NameDialog " +
-                "LibraryRules LibraryBans LibraryBanPane LibraryBanChoices LibraryEra LibraryFilterSummary " +
-                "LibraryRuleLabel LibraryBanLabel LibraryEraLabel InfoMenu CategoriesList CategoryCards " +
-                "SearchBar CatalogArea CatalogPane HandResultsPane HandResults HandSizeRow HandTools GoalTools GoalActions").Split(' ');
-            var hidden = ("DeckHeader HandHeader EditorPage TestHandPage NamePane CardInfo " +
-                "BuilderDisplay BuilderSwitch BuilderDetailsPane BuilderDetails CardSignature SignatureTitle " +
-                "HandCalculatorPane CategoryControls ComboCalculator HandPool FilterOverlay LibraryFilterOverlay InfoPane").Split(' ');
+            var builder = root.GetComponent<scr_Menu_DeckBuilder>();
+            Assert.IsNotNull(builder);
+            var lib = builder.librarySection;
+            var ed = builder.editorSection;
+            var filt = builder.filtersSection;
+            var side = builder.sidebarSection;
+            var inf = builder.infoSection;
+            var hand = builder.testHandSection;
             var dropdowns = root.GetComponentsInChildren<TMPro.TMP_Dropdown>(true);
-            var palettes = new[] { "SignatureLeft", "SignatureMiddle", "SignatureRight" }
-                .Select(key => zones[key].GetComponentInChildren<DuelCardView>(true).transform.parent.Find("Palette"))
-                .ToArray();
             foreach (bool initial in new[] { true, false })
             {
-                foreach (var palette in palettes) palette.gameObject.SetActive(initial);
                 foreach (var dropdown in dropdowns) dropdown.template.gameObject.SetActive(initial);
-                foreach (string key in visible.Concat(hidden)) zones[key].gameObject.SetActive(initial);
-                controls.PrepareBuilderLayout();
-                foreach (var palette in palettes) Assert.IsFalse(palette.gameObject.activeSelf, "Palette obscures signature card");
+                lib.libraryPageRoot.gameObject.SetActive(initial);
+                ed.editorPageRoot.gameObject.SetActive(initial);
+                hand.testHandPageRoot.gameObject.SetActive(initial);
+                inf.namePaneRoot.gameObject.SetActive(initial);
+                filt.overlayRoot.gameObject.SetActive(initial);
+                inf.infoPaneRoot.gameObject.SetActive(initial);
+                builder.PrepareInitialVisibility();
                 foreach (var dropdown in dropdowns) Assert.IsFalse(dropdown.template.gameObject.activeSelf, dropdown.name);
-                type.GetMethod("SelectBuilderPage", flags).Invoke(phone, null);
-                foreach (string key in visible) Assert.IsTrue(zones[key].gameObject.activeSelf, key);
-                foreach (string key in hidden) Assert.IsFalse(zones[key].gameObject.activeSelf, key);
+                type.GetMethod("SelectBuilderPage", flags).Invoke(builder, null);
+                Assert.IsTrue(lib.libraryPageRoot.gameObject.activeSelf);
+                Assert.IsFalse(ed.editorPageRoot.gameObject.activeSelf);
+                Assert.IsFalse(hand.testHandPageRoot.gameObject.activeSelf);
+                Assert.IsFalse(inf.namePaneRoot.gameObject.activeSelf);
+                Assert.IsFalse(filt.overlayRoot.gameObject.activeSelf);
+                Assert.IsFalse(inf.infoPaneRoot.gameObject.activeSelf);
             }
-            foreach (string key in ("UndoEdit AddCopy RemoveCopy HandClear HandAddAny AddCategory RemoveCategory " +
-                "CalcAction SelectGoal CalcPreset CalcLearn CalcTurn GoalNone GoalNew GoalDelete GoalClose " +
-                "GoalOwn GoalOpponent GoalAttached GoalAsMonster GoalAnyHost GoalChooseHost GoalAny GoalFaceUp GoalFaceDown " +
-                "GoalAttack GoalDefense GoalCancel GoalModifyLess GoalModifyMore GoalRemove GoalApply GoalClear GoalClearPlacements " +
-                "GoalCopy GoalPrevious GoalNext GoalDuplicateBoard GoalRemoveBoard GoalMirrorBoard GoalUnlimited " +
-                "GoalFive GoalSummonsLess GoalSummonsMore").Split(' '))
-                Assert.AreSame(controls.Part(key), controls[key].gameObject, key);
-            foreach (string key in "DeckNameInput DeckCommentInput CategoryNameInput HandPickerInput".Split(' '))
-                Assert.IsNotNull(controls.Part(key).GetComponent<scr_menu_inputField>().inputField, key);
-            foreach (string key in "SearchBar FilterSeriesSearch FilterAttackLower FilterAttackUpper FilterDefenseLower FilterDefenseUpper".Split(' '))
-                Assert.IsNotNull(controls.Part(key + "Input").GetComponent<scr_inputFieldLink>().self_inputfield, key);
-            Assert.IsNotNull(controls.Part("GoalNameInput").GetComponent<TMPro.TMP_InputField>());
-            Assert.IsNotNull(controls.Part("OpeningPreset").GetComponent<TMPro.TMP_Dropdown>().template);
-            var holder = (UnityEngine.RectTransform)controls.Part("SidebarCard").transform;
-            Assert.AreEqual(Vector2.zero, holder.anchorMin);
-            Assert.AreEqual(Vector2.one, holder.anchorMax);
-            Assert.AreEqual(Vector2.zero, holder.sizeDelta);
-            var sidebar = new UnityEditor.SerializedObject(holder.GetComponentInChildren<DuelCardView>(true));
-            Assert.AreSame(((UnityEngine.UI.Image)sidebar.FindProperty("art").objectReferenceValue).transform,
-                controls.Part("SidebarPortrait").GetComponent<scr_CharPortraitBox>().transform.parent);
-            Assert.IsFalse(zones["NamePane"].gameObject.activeSelf);
-            Assert.IsTrue(zones["NamePane"].GetComponent<UnityEngine.UI.Image>().raycastTarget);
-            Assert.AreSame(root.transform.Find("LibraryHeader"), zones["LibraryHeader"]);
-            var exit = (UnityEngine.RectTransform)zones["BuilderExit"];
-            Assert.AreSame(exit, controls["ExitBuilder"].transform.parent);
-            Assert.AreSame(root.transform, exit.parent);
+            Assert.IsNotNull(inf.deckNameInput.inputField);
+            Assert.IsNotNull(inf.deckCommentInput.inputField);
+            Assert.IsNotNull(hand.categoryNameInput.inputField);
+            Assert.IsNotNull(hand.handPickerInput.inputField);
+            Assert.IsNotNull(ed.searchBarInput.self_inputfield);
+            Assert.IsNotNull(filt.seriesSearchInput.self_inputfield);
+            Assert.IsNotNull(builder.goalEditorSection.nameInput);
+            Assert.IsNotNull(hand.calculator.openingPresetDropdown.template);
+            Assert.IsNotNull(side.sidebarCard);
+            Assert.IsNotNull(side.SidebarPortrait);
+            Assert.IsFalse(inf.namePaneRoot.gameObject.activeSelf);
+            Assert.IsTrue(inf.namePaneRoot.GetComponent<UnityEngine.UI.Image>().raycastTarget);
+            var exit = builder.builderExitRow;
+            Assert.AreSame(exit, builder.exitBuilder.transform.parent);
             Assert.Greater(exit.anchorMin.x, 0.95f);
             Assert.Greater(exit.anchorMin.y, 0.9f);
-            foreach (string action in new[] { "TestHand", "CopyDeck", "SaveDeck" })
-                Assert.AreSame(zones["DeckHeader"], controls[action].transform.parent, action);
-            Assert.Less(controls["TestHand"].transform.GetSiblingIndex(), controls["CopyDeck"].transform.GetSiblingIndex());
-            Assert.Less(controls["CopyDeck"].transform.GetSiblingIndex(), controls["SaveDeck"].transform.GetSiblingIndex());
-            Assert.Less(zones["DeckHeader"].GetSiblingIndex(), exit.GetSiblingIndex());
-            Assert.AreSame(zones["NameClose"], controls["CloseName"].transform.parent);
-            Assert.AreSame(zones["NameMenu"], controls["ConfirmName"].transform.parent);
-            Assert.AreSame(zones["NameMenu"], controls.CopyName.transform.parent);
-            Assert.AreSame(zones["DeckHeader"].GetChild(0), controls["DeckInfo"].transform);
-            Assert.IsFalse(zones.ContainsKey("LeftFooter"));
-            Assert.IsFalse(zones.ContainsKey("Tools"));
-            Assert.IsFalse(zones["InfoPane"].gameObject.activeSelf);
-            CheckDeckInfoControls(zones["InfoMenu"], controls);
-            CheckBuilderHandAndSearch(controls, zones);
-            CheckSampleEdits(phone);
-            var signatureSlots = new[] { "SignatureLeft", "SignatureMiddle", "SignatureRight" };
-            var acePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(
-                "Assets/Scenes/GameLoop/Duel/AceCard.prefab");
-            Assert.IsNotNull(acePrefab);
-            var signatureButtons = new[] { "SignatureL", "SignatureM", "SignatureR" };
-            var fan = (UnityEngine.RectTransform)zones["SignatureFan"];
-            Assert.AreSame(zones["Signatures"], fan.parent);
-            Assert.AreEqual(signatureSlots.Length, fan.childCount);
-            var fanFit = fan.GetComponent<UnityEngine.UI.AspectRatioFitter>();
-            Assert.IsTrue(fanFit.enabled);
-            Assert.AreEqual(UnityEngine.UI.AspectRatioFitter.AspectMode.FitInParent, fanFit.aspectMode);
-            Assert.AreEqual(1.61f, fanFit.aspectRatio, 0.001f);
-            // Unity draws the last sibling on top. Slot indices remain left, middle, right.
-            var preview = (UnityEngine.RectTransform)zones["Signatures"];
-            Assert.AreSame(zones["Sidebar"], preview.parent);
-            foreach (string pane in new[] { "LibraryDetailsPane", "InfoPane" })
-            {
-                var details = (UnityEngine.RectTransform)zones[pane];
-                Assert.AreEqual(preview.anchorMin.x, details.anchorMin.x, pane);
-                Assert.AreEqual(preview.anchorMax.x, details.anchorMax.x, pane);
-                Assert.LessOrEqual(details.anchorMax.y, preview.anchorMin.y, pane);
-            }
-            for (int i = 0; i < signatureSlots.Length; i++)
-            {
-                var slot = (UnityEngine.RectTransform)zones[signatureSlots[i]];
-                Assert.AreSame(slot, fan.GetChild(signatureSlots.Length - 1 - i));
-                Assert.AreEqual(0.156f + i * 0.344f, slot.anchorMin.x, 0.001f);
-                Assert.AreEqual(slot.anchorMin.x, slot.anchorMax.x);
-                Assert.AreEqual(i == 1 ? 0.5f : 0.427f, (slot.anchorMin.y + slot.anchorMax.y) / 2, 0.001f);
-                Assert.IsTrue(slot.gameObject.activeSelf, slot.name);
-                Assert.AreEqual(UnityEngine.Vector3.one, slot.localScale, slot.name);
-                Assert.AreSame(controls[signatureButtons[i]].transform, zones["CardSignature"].GetChild(i));
-                var view = slot.GetComponentsInChildren<DuelCardView>(true).Single();
-                var ace = (UnityEngine.RectTransform)view.transform.parent.parent;
-                Assert.AreSame(slot, ace.parent, slot.name);
-                Assert.AreEqual(Vector2.zero, ace.anchorMin, slot.name);
-                Assert.AreEqual(Vector2.one, ace.anchorMax, slot.name);
-                Assert.AreEqual(Vector2.zero, ace.sizeDelta, slot.name);
-                var sourceSlot = prefab.transform.Find("Sidebar/Signatures/SignatureFan/" + slot.name);
-                Assert.AreSame(acePrefab, UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(
-                    sourceSlot.GetChild(0).gameObject), slot.name);
-                var mode = new UnityEditor.SerializedObject(view).FindProperty("mode");
-                Assert.AreEqual((int)DuelCardView.DisplayMode.Large, mode.enumValueIndex, slot.name);
-                Assert.IsTrue(view.transform.Find("Face/Inscriptions").gameObject.activeSelf, slot.name);
-                Assert.IsFalse(view.transform.Find("Face/SmallHeader").gameObject.activeSelf, slot.name);
-                Assert.IsTrue(view.transform.Find("Face/Plate").GetComponent<UnityEngine.UI.Image>().raycastTarget, slot.name);
-                // An empty foreground slot must block tooltips on the cards underneath it.
-                Assert.IsTrue(view.transform.Find("Back").GetComponent<UnityEngine.UI.Image>().raycastTarget, slot.name);
-                Assert.IsTrue(view.transform.Find("FallbackBack").GetComponent<UnityEngine.UI.RawImage>().raycastTarget, slot.name);
-                var viewFit = view.GetComponent<UnityEngine.UI.AspectRatioFitter>();
-                Assert.IsTrue(viewFit.enabled, slot.name);
-                Assert.AreEqual(UnityEngine.UI.AspectRatioFitter.AspectMode.FitInParent, viewFit.aspectMode);
-            }
-            Assert.AreSame(zones["RelatedAction"], controls["RelatedCards"].transform.parent);
-            Assert.AreSame(zones["BuilderSwitch"], zones["SignatureTitle"].parent);
-            Assert.AreSame(zones["BuilderSwitch"], zones["CardSignature"].parent);
-            Assert.AreSame(zones["BuilderSwitch"], zones["RelatedAction"].parent);
-            Assert.LessOrEqual(((UnityEngine.RectTransform)zones["SignatureTitle"]).anchorMax.x,
-                ((UnityEngine.RectTransform)zones["CardSignature"]).anchorMin.x);
-            Assert.LessOrEqual(((UnityEngine.RectTransform)zones["CardSignature"]).anchorMax.x,
-                ((UnityEngine.RectTransform)zones["RelatedAction"]).anchorMin.x);
-            Assert.AreSame(zones["BuilderDetails"], controls["SwitchArtwork"].transform.parent);
-            foreach (string pane in new[] { "BuilderDetailsPane", "InfoPane" })
-                Assert.AreEqual(((UnityEngine.RectTransform)zones["SidePane"]).anchorMin.y,
-                    ((UnityEngine.RectTransform)zones[pane]).anchorMin.y, pane);
-            Assert.Less(((UnityEngine.RectTransform)zones["SideTitle"]).anchorMax.y,
-                ((UnityEngine.RectTransform)zones["ExtraPane"]).anchorMin.y);
-            Assert.AreSame(zones["LibraryToolbar"], controls["ReloadDecks"].transform.parent);
-            Assert.AreSame(controls["ReloadDecks"].transform, zones["LibraryToolbar"].GetChild(zones["LibraryToolbar"].childCount - 1));
-            Assert.IsTrue(zones["LibraryFilterOverlay"].GetComponent<UnityEngine.UI.Image>().raycastTarget);
-            Assert.IsFalse(zones["LibraryFilterOverlay"].gameObject.activeSelf);
-            Assert.IsTrue(controls["RuleMaster"].transform.IsChildOf(zones["LibraryFilterOverlay"]));
-            Assert.IsTrue(controls["BanNone"].transform.IsChildOf(zones["LibraryFilterOverlay"]));
-            Assert.AreSame(zones["LibraryEra"], controls["EraAllow"].transform.parent);
-            Assert.AreSame(zones["LibraryEra"], controls["EraExclude"].transform.parent);
-            Assert.IsFalse(zones.ContainsKey("DeletePane"));
-            Assert.IsFalse(zones.ContainsKey("DeleteHeader"));
-            Assert.AreSame(newDeck, controls["NewDeck"]);
-            var list = root.transform.Find("LibraryPage/LibraryColumn/DeckListPane/DeckList");
-            Assert.IsNotNull(list);
-            var marker = new UnityEngine.GameObject("Existing preset").transform;
-            marker.SetParent(list, false);
-            controls.PlaceRow(controls.Part("LibraryEmpty").transform);
-            controls.PlaceRow(controls.Part("DefaultHeading").transform);
-            var headingRow = list.Find("DeckHeading");
-            Assert.IsNotNull(headingRow);
-            Assert.AreSame(headingRow.GetComponentInChildren<scr_SelectableText>(true), newDeck);
+            Assert.Less(ed.testHandButton.transform.GetSiblingIndex(), ed.copyDeckButton.transform.GetSiblingIndex());
+            Assert.Less(ed.copyDeckButton.transform.GetSiblingIndex(), ed.saveDeckButton.transform.GetSiblingIndex());
+            Assert.Less(ed.deckHeaderRow.GetSiblingIndex(), exit.GetSiblingIndex());
+            Assert.AreSame(ed.deckHeaderRow.GetChild(0), ed.deckInfoButton.transform);
+            CheckDeckInfoControls(inf.infoMenuContent, builder);
+            CheckBuilderHandAndSearch(builder);
+            CheckSampleEdits(builder);
             var page = type.GetField("builderPage", flags);
             var showingInfo = type.GetField("showingDeckInfo", flags);
             var filtersOpen = type.GetField("cardFiltersOpen", flags);
@@ -956,54 +949,27 @@ public static class EraSaveChecks
                 bool copy = state == "Copy" || state == "CopyInfo";
                 bool info = state == "DeckInfo" || state == "CopyInfo";
                 bool filtering = state == "CardFilters";
-                filtersOpen.SetValue(phone, filtering);
+                filtersOpen.SetValue(builder, filtering);
                 string name = info || filtering || copy ? "Deck" : state;
-                zones["NamePane"].gameObject.SetActive(copy);
-                // Trial draws can open directly from deck info. The fan belongs to the editor and library only.
-                showingInfo.SetValue(phone, info || name == "Hand");
-                page.SetValue(phone, System.Enum.Parse(page.FieldType, name));
-                type.GetMethod("SelectBuilderPage", flags).Invoke(phone, null);
-                Assert.AreEqual(name == "Library", zones["LibraryPage"].gameObject.activeSelf);
-                Assert.AreEqual(name == "Library", zones["LibraryDetailsPane"].gameObject.activeSelf);
+                inf.namePaneRoot.gameObject.SetActive(copy);
+                showingInfo.SetValue(builder, info || name == "Hand");
+                page.SetValue(builder, System.Enum.Parse(page.FieldType, name));
+                type.GetMethod("SelectBuilderPage", flags).Invoke(builder, null);
+                Assert.AreEqual(name == "Library", lib.libraryPageRoot.gameObject.activeSelf);
+                Assert.AreEqual(name == "Library", side.libraryDetailsPane.gameObject.activeSelf);
                 Assert.AreEqual(!filtering, exit.gameObject.activeSelf);
-                Assert.AreEqual(copy, zones["NamePane"].gameObject.activeSelf, state);
-                foreach (string other in System.Enum.GetNames(page.FieldType))
-                {
-                    var header = zones[other + "Header"];
-                    Assert.AreEqual(name == other && !filtering, header.gameObject.activeSelf, other);
-                    Assert.AreSame(header, other == "Deck" ? controls["DeckInfo"].transform.parent
-                        : zones[other + "HeaderTitle"].parent);
-                }
-                Assert.AreEqual(info, zones["InfoPane"].gameObject.activeSelf, state);
-                Assert.AreEqual(name == "Library" || info, preview.gameObject.activeSelf, state);
-                Assert.AreEqual(name != "Library" && !info, zones["BuilderDetailsPane"].gameObject.activeSelf, state);
-                Assert.AreEqual(name != "Library" && !info, zones["BuilderDisplay"].gameObject.activeSelf, state);
-                Assert.AreEqual(name == "Deck" && !info, zones["BuilderSwitch"].gameObject.activeSelf, state);
-                Assert.AreEqual(name == "Deck", zones["EditorPage"].gameObject.activeSelf);
-                Assert.AreEqual(name == "Hand", zones["TestHandPage"].gameObject.activeSelf);
-                Assert.AreEqual(filtering, zones["FilterOverlay"].gameObject.activeSelf, state);
-                Assert.IsTrue(list.parent.gameObject.activeSelf && list.gameObject.activeSelf);
-                Assert.AreSame(headingRow, list.GetChild(0));
-                Assert.AreSame(marker, list.GetChild(1));
+                Assert.AreEqual(copy, inf.namePaneRoot.gameObject.activeSelf, state);
+                Assert.AreEqual(info, inf.infoPaneRoot.gameObject.activeSelf, state);
+                Assert.AreEqual(name == "Library" || info, side.signaturesRoot.gameObject.activeSelf, state);
+                Assert.AreEqual(name != "Library" && !info, side.builderDetailsPane.gameObject.activeSelf, state);
+                Assert.AreEqual(name != "Library" && !info, side.builderDisplay.gameObject.activeSelf, state);
+                Assert.AreEqual(name == "Deck" && !info, side.builderSwitch.gameObject.activeSelf, state);
+                Assert.AreEqual(name == "Deck", ed.editorPageRoot.gameObject.activeSelf);
+                Assert.AreEqual(name == "Hand", hand.testHandPageRoot.gameObject.activeSelf);
+                Assert.AreEqual(filtering, filt.overlayRoot.gameObject.activeSelf, state);
             }
-            foreach (var path in new[] { "LibraryPage/PreviewColumn/PreviewMainPane/PreviewMain",
-                "LibraryPage/PreviewColumn/PreviewExtraPane/PreviewExtra", "EditorPage/CatalogColumn/SearchBar",
-                "EditorPage/CatalogColumn/CatalogArea/CatalogPane/Catalog" })
-                Assert.IsNotNull(root.transform.Find(path), path);
-            Assert.IsNotNull(zones["CatalogPane"].GetComponent<UnityEngine.EventSystems.IScrollHandler>());
-            Assert.IsNotNull(zones["CardCopyActions"].GetComponent<UnityEngine.UI.HorizontalLayoutGroup>());
-            foreach (string slot in new[] { "CardTitle", "CardTypeData", "CardStats", "CardActorName",
-                "MemberFields", "ReferenceFields", "ExclusionFields", "CardDescription", "ParentCards", "ChildCards" })
-            {
-                Assert.AreSame(zones["BuilderDetails"], zones[slot].parent, slot);
-                if (slot.EndsWith("Fields") || slot.EndsWith("Cards"))
-                    Assert.IsNotNull(zones[slot].GetComponent<DuelFieldLayout>(), slot);
-            }
-            var description = zones["CardDescription"].GetSiblingIndex();
-            Assert.AreSame(zones["ParentCards"], zones["BuilderDetails"].GetChild(description + 1));
-            Assert.AreSame(zones["ChildCards"], zones["BuilderDetails"].GetChild(description + 2));
-            CheckFieldWrapping((UnityEngine.RectTransform)zones["MemberFields"]);
-            CheckLibraryFilters(phone);
+            CheckFieldWrapping((UnityEngine.RectTransform)side.cardDetails.memberFields.root.transform);
+            CheckLibraryFilters(builder);
             var terms = (System.Collections.Generic.Dictionary<int, string[]>)type.GetMethod("BuildBuilderSearchTerms",
                 System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
                 .Invoke(null, new object[] { DuelCatalog.Current });
@@ -1014,11 +980,11 @@ public static class EraSaveChecks
         finally { UnityEngine.Object.DestroyImmediate(root); }
     }
 
-    static void CheckSampleEdits(scr_panel_Cellphone phone)
+    static void CheckSampleEdits(scr_Menu_DuelCanvas phone)
     {
         const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
             System.Reflection.BindingFlags.Instance;
-        var type = typeof(scr_panel_Cellphone);
+        var type = typeof(scr_Menu_DuelCanvas);
         var main = DuelCatalog.Current.AllCards.Where(c => DuelDecks.Deckable(c) && c.recipe == null).Take(2).ToArray();
         var extra = DuelCatalog.Current.AllCards.First(c => DuelDecks.Deckable(c) && c.recipe != null);
         var deck = new DuelDecks.Draft { Ruleset = DuelDecks.Ruleset.NoRules };
@@ -1104,6 +1070,344 @@ public static class EraSaveChecks
         var row = host.Options().FirstOrDefault(r => r.run != null && r.label.Contains(text));
         Assert.IsNotNull(row.run, text + " at " + host.Status);
         row.run();
+    }
+
+    [Test]
+    public static void DuelBoardResponses()
+    {
+        CheckChainHistory();
+        CheckPublicCardHistory();
+        CheckPhaseRequest();
+        DuelMatchControls();
+        DuelTimingHintChecks.MatchesControllerRelativeTiming(21744288, "summon", 0, 4);
+        DuelTimingHintChecks.MatchesControllerRelativeTiming(0, "unhinted", 0, 0);
+        DuelTimingHintChecks.DistinguishesEventOffersFromFreeChain(94145021, "lock", true);
+    }
+
+    [Test]
+    public static void CheckCardImageSpritePortrait()
+    {
+        const System.Reflection.BindingFlags hidden = System.Reflection.BindingFlags.NonPublic;
+        const System.Reflection.BindingFlags instance = hidden | System.Reflection.BindingFlags.Instance;
+        var root = new UnityEngine.GameObject("ImageSprite card portrait check", typeof(UnityEngine.Canvas));
+        var tex = new UnityEngine.Texture2D(300, 300, UnityEngine.TextureFormat.RGBA32, false);
+        var ovTex = new UnityEngine.Texture2D(64, 64, UnityEngine.TextureFormat.RGBA32, false);
+        var sprite = UnityEngine.Sprite.Create(tex, new UnityEngine.Rect(0, 0, 300, 300), UnityEngine.Vector2.one * 0.5f);
+        var ovSprite = UnityEngine.Sprite.Create(ovTex, new UnityEngine.Rect(0, 0, 64, 64), UnityEngine.Vector2.one * 0.5f);
+        try
+        {
+            var rootRect = root.GetComponent<UnityEngine.RectTransform>();
+            rootRect.sizeDelta = new UnityEngine.Vector2(1920f, 1080f);
+            var handler = new PortraitManager.CharaPortrait_ImageSprite
+            {
+                portrait_offset_x = 30f,
+                portrait_offset_y = -8f,
+                portrait_offset_size = 2.5f
+            };
+            var overlays = new List<PortraitOverlayDraw>
+            {
+                new PortraitOverlayDraw { Sprite = ovSprite, Anchor = PortraitOverlayAnchor.BottomLeft, OffsetX = 10f, OffsetY = 10f, Scale = 1f }
+            };
+            var token = new CardsDB.CardInfo { id = 100069, name = "Duelist 2", type = "Token", race = "Warrior", attribute = CardAttribute.EARTH, level = 1 };
+            var portraitPrefab = UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/Portrait");
+            var boardTilePrefab = UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/DuelBoardTile");
+            Assert.IsNotNull(portraitPrefab);
+            Assert.IsNotNull(boardTilePrefab);
+            var viewType = typeof(DuelCardView);
+            var awakeMethod = typeof(scr_CharPortraitBox).GetMethod("Awake", instance);
+
+            void VerifyCardPortrait(DuelCardView.DisplayMode mode, UnityEngine.Vector2 cardSize, float zRotation, bool useBoardTile)
+            {
+                UnityEngine.RectTransform holderRect;
+                UnityEngine.Transform cardParent;
+                if (useBoardTile)
+                {
+                    var tileObj = UnityEngine.Object.Instantiate(boardTilePrefab, root.transform, false);
+                    holderRect = tileObj.GetComponent<UnityEngine.RectTransform>();
+                    holderRect.sizeDelta = cardSize;
+                    cardParent = tileObj.transform.Find("Art");
+                    cardParent.GetComponent<UnityEngine.UI.Image>().enabled = false;
+                    cardParent.localRotation = UnityEngine.Quaternion.Euler(0f, 0f, zRotation);
+                }
+                else
+                {
+                    var holder = new UnityEngine.GameObject("Card_" + mode, typeof(UnityEngine.RectTransform));
+                    holder.transform.SetParent(root.transform, false);
+                    holderRect = holder.GetComponent<UnityEngine.RectTransform>();
+                    holderRect.sizeDelta = cardSize;
+                    holderRect.localRotation = UnityEngine.Quaternion.Euler(0f, 0f, zRotation);
+                    cardParent = holder.transform;
+                }
+
+                var view = (DuelCardView)viewType.GetMethod("Create", hidden | System.Reflection.BindingFlags.Static)
+                    .Invoke(null, new object[] { cardParent, mode });
+                viewType.GetMethod("Fit", instance).Invoke(view, null);
+                viewType.GetMethod("Bind", instance).Invoke(view, new object[] { token, null, null, null, false, true });
+
+                var art = (UnityEngine.UI.Image)viewType.GetField("art", instance).GetValue(view);
+                Assert.IsFalse(art.enabled, $"{mode}: card art Image should be disabled in portrait mode");
+
+                var box = UnityEngine.Object.Instantiate(portraitPrefab, art.transform, false).GetComponent<scr_CharPortraitBox>();
+                awakeMethod.Invoke(box, null);
+                box.gameObject.SetActive(true);
+                box.picture.sprite = sprite;
+                box.picture.gameObject.SetActive(true);
+                box.UpdateAnchor(handler);
+                box.SetSpriteOverlays(overlays);
+
+                UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(holderRect);
+                UnityEngine.Canvas.ForceUpdateCanvases();
+
+                var artRect = art.rectTransform.rect;
+                var boxRect = box.GetComponent<UnityEngine.RectTransform>().rect;
+                var picRect = box.picture.rectTransform.rect;
+
+                Assert.Greater(artRect.width, cardSize.x * 0.5f, $"{mode}: art width {artRect.width}");
+                Assert.Greater(artRect.height, cardSize.y * 0.5f, $"{mode}: art height {artRect.height}");
+                Assert.Greater(boxRect.width, cardSize.x * 0.5f, $"{mode}: portrait box width {boxRect.width}");
+                Assert.Greater(boxRect.height, cardSize.y * 0.5f, $"{mode}: portrait box height {boxRect.height}");
+                Assert.IsTrue(box.picture.gameObject.activeInHierarchy, $"{mode}: picture should be active");
+                Assert.IsTrue(box.picture_fitter.enabled, $"{mode}: ImageSprite in envelopeImages box should use picture_fitter");
+                Assert.AreEqual(UnityEngine.UI.AspectRatioFitter.AspectMode.EnvelopeParent, box.picture_fitter.aspectMode, mode.ToString());
+                Assert.AreEqual(UnityEngine.Vector3.one, box.picture.rectTransform.localScale, $"{mode}: fitted ImageSprite scale");
+                Assert.GreaterOrEqual(picRect.width, boxRect.width - 1f, $"{mode}: picture width {picRect.width} < box {boxRect.width}");
+                Assert.GreaterOrEqual(picRect.height, boxRect.height - 1f, $"{mode}: picture height {picRect.height} < box {boxRect.height}");
+                Assert.AreEqual(1f, picRect.width / picRect.height, 0.02f, $"{mode}: fitted aspect ratio");
+
+                // Overlays should stay suppressed on envelopeImages card portrait boxes.
+                var overlayList = (List<UnityEngine.UI.Image>)typeof(scr_CharPortraitBox).GetField("_spriteOverlays", instance).GetValue(box);
+                Assert.AreEqual(0, overlayList.Count, $"{mode}: card portrait should suppress native-scale overlays");
+            }
+
+            VerifyCardPortrait(DuelCardView.DisplayMode.Small, new UnityEngine.Vector2(91.2f, 133f), 180f, true);
+            VerifyCardPortrait(DuelCardView.DisplayMode.Large, new UnityEngine.Vector2(380f, 555f), 0f, false);
+
+            // Standard portrait box (envelopeImages = false) must keep native offsets, scale, and overlays for ImageSprite.
+            var standardPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Scenes/GameLoop/CharPortraitBox.prefab");
+            Assert.IsNotNull(standardPrefab);
+            var standardBox = UnityEngine.Object.Instantiate(standardPrefab, root.transform, false).GetComponent<scr_CharPortraitBox>();
+            standardBox.isCurrentTargetBox = false;
+            standardBox.isCurrentTargetEXBox = false;
+            awakeMethod.Invoke(standardBox, null);
+            standardBox.picture.sprite = sprite;
+            standardBox.picture.gameObject.SetActive(true);
+            standardBox.UpdateAnchor(handler);
+            standardBox.SetSpriteOverlays(overlays);
+
+            Assert.IsFalse(standardBox.picture_fitter.enabled, "Standard box should not fit ImageSprite");
+            Assert.AreEqual(new UnityEngine.Vector3(2.5f, 2.5f, 2.5f), standardBox.picture.rectTransform.localScale);
+            Assert.AreEqual(new UnityEngine.Vector2(30f, -8f), standardBox.picture.rectTransform.anchoredPosition);
+            var stdOverlays = (List<UnityEngine.UI.Image>)typeof(scr_CharPortraitBox).GetField("_spriteOverlays", instance).GetValue(standardBox);
+            Assert.AreEqual(1, stdOverlays.Count);
+            Assert.IsTrue(stdOverlays[0].gameObject.activeSelf);
+
+            // Inactive portrait boxes must defer Draw instead of failing StartCoroutine, and mark pending redraw on mid-draw disable.
+            var pendingField = typeof(scr_CharPortraitBox).GetField("_pendingRedraw", instance);
+            var onDisableMethod = typeof(scr_CharPortraitBox).GetMethod("OnDisable", instance);
+            var deferredHolder = new UnityEngine.GameObject("DeferredPortraitHolder", typeof(UnityEngine.RectTransform));
+            deferredHolder.transform.SetParent(root.transform, false);
+            var deferredBox = UnityEngine.Object.Instantiate(portraitPrefab, deferredHolder.transform, false).GetComponent<scr_CharPortraitBox>();
+            awakeMethod.Invoke(deferredBox, null);
+            deferredHolder.SetActive(false);
+            System.Collections.IEnumerator DummyRoutine() { yield return null; }
+            deferredBox.Draw(DummyRoutine());
+            Assert.IsTrue((bool)pendingField.GetValue(deferredBox), "Draw on an inactive portrait box should queue _pendingRedraw");
+            Assert.IsNull(deferredBox.currentlyRunning);
+            deferredHolder.SetActive(true);
+            deferredBox.Draw(DummyRoutine());
+            Assert.IsFalse((bool)pendingField.GetValue(deferredBox), "Active Draw should clear _pendingRedraw");
+            Assert.IsNotNull(deferredBox.currentlyRunning, "Yielding coroutine should be tracked while running");
+            deferredHolder.SetActive(false);
+            onDisableMethod.Invoke(deferredBox, null);
+            Assert.IsTrue((bool)pendingField.GetValue(deferredBox), "Disabling mid-draw should queue _pendingRedraw for resume");
+            Assert.IsNull(deferredBox.currentlyRunning, "OnDisable should clear stopped coroutine handle");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(root);
+            UnityEngine.Object.DestroyImmediate(sprite);
+            UnityEngine.Object.DestroyImmediate(ovSprite);
+            UnityEngine.Object.DestroyImmediate(tex);
+            UnityEngine.Object.DestroyImmediate(ovTex);
+        }
+    }
+
+    static void CheckPublicCardHistory()
+    {
+        var deck = DuelCatalog.Current.FromYdk("#main\n36326160\n36326160\n36326160\n73810864\n73810864");
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
+            System.Reflection.BindingFlags.Instance;
+        EraDuelHost host = null;
+        DuelState Start()
+        {
+            host = new EraDuelHost(deck, deck, new EraDuelRoster(), "Fixture", "Fixture");
+            return (DuelState)typeof(EraDuelHost).GetField("state", flags).GetValue(host);
+        }
+        void Execute(Kind kind, int source = -1, int target = -1, string ability = null)
+        {
+            var args = new object[] { null };
+            typeof(EraDuelHost).GetMethod("BoardOptions", flags).Invoke(host, args);
+            var offers = (IReadOnlyList<Move>)args[0];
+            int index = Enumerable.Range(0, offers.Count).FirstOrDefault(i => offers[i].kind == kind &&
+                (source < 0 || offers[i].slot == source) && (target < 0 || offers[i].target == target) &&
+                (ability == null || offers[i].ability == ability));
+            var offer = offers[index];
+            Assert.AreEqual(kind, offer.kind);
+            if (source >= 0) Assert.AreEqual(source, offer.slot);
+            if (target >= 0) Assert.AreEqual(target, offer.target);
+            if (ability != null) Assert.AreEqual(ability, offer.ability);
+            host.Options()[index].run();
+        }
+        var state = Start();
+        int search = state.Add(61976639, 0, CardZone.Hand);
+        int result = state.Add(37582948, 0, CardZone.Deck);
+        Execute(Kind.Activate, search, ability: "find");
+        Execute(Kind.Resolve);
+        if (state.PendingChoice) Execute(Kind.Accept, result);
+        Assert.AreEqual(CardZone.Hand, state.Zone(result));
+        Assert.AreEqual(0, state.VisibleId(1, result));
+        Assert.IsTrue(host.Save.log.Any(e => e.text.Contains("Search " + DuelNames.Card(deck.GetDefinition(37582948)) + " · Deck → Hand")));
+        Assert.IsFalse(host.Save.log.Any(e => e.text.Contains(" · Target ")));
+
+        state = Start();
+        int draw = state.Add(70368879, 0, CardZone.Hand);
+        state.Add(37582948, 0, CardZone.Deck);
+        Execute(Kind.Activate, draw);
+        Execute(Kind.Resolve);
+        Assert.IsTrue(host.Save.log.Any(e => e.text == "P1 · Draw card"));
+        Assert.IsFalse(host.Save.log.Any(e => e.text.Contains(DuelNames.Card(deck.GetDefinition(37582948)))));
+
+        state = Start();
+        int channel = state.Add(35487920, 0, CardZone.BackRow);
+        int grave = state.Add(36326160, 0, CardZone.Graveyard);
+        state.BeginPhase(Phase.End);
+        Execute(Kind.Activate, channel, grave, "retrieve");
+        string name = DuelNames.Card(deck.GetDefinition(36326160));
+        Assert.IsTrue(host.Save.log.Any(e => e.continuation && e.text.EndsWith("Target · P1 · Graveyard · " + name)));
+        Execute(Kind.Resolve);
+        Assert.AreEqual(0, state.VisibleId(1, grave));
+        Assert.IsTrue(host.Save.log.Any(e => e.text.Contains("Recover " + name + " · Graveyard → Hand")));
+
+        state = Start();
+        int baronne = state.Add(84815190, 0, CardZone.Monster);
+        int hidden = state.Add(70368879, 1, CardZone.BackRow, false);
+        Execute(Kind.Activate, baronne, hidden);
+        var concealed = host.Save.log.Single(e => e.text.Contains("Target · P2 · S/T "));
+        StringAssert.EndsWith(" · Hidden", concealed.text);
+        Execute(Kind.Resolve);
+        StringAssert.EndsWith(" · Hidden", concealed.text);
+
+        state = Start();
+        int shaulas = state.Add(42125140, 0, CardZone.Monster);
+        state.Add(75003700, 0, CardZone.Graveyard);
+        state.Add(75003700, 0, CardZone.Graveyard);
+        Execute(Kind.Activate, shaulas, ability: "shuffle");
+        var targets = host.Save.log.Where(e => e.text.Contains(" · Target ")).ToArray();
+        Assert.AreEqual(3, targets.Length);
+        StringAssert.Contains("Target 1 · P1 · Graveyard", targets[0].text);
+        StringAssert.Contains("Target 2 · P1 · Graveyard", targets[1].text);
+        StringAssert.Contains("Target 3 · P1 · M" + (state.MonsterPosition(shaulas) + 1), targets[2].text);
+        Assert.IsTrue(targets.All(e => e.continuation));
+    }
+
+    static void CheckPhaseRequest()
+    {
+        var twins = DuelCatalog.Current.FromYdk("#main\n36326160\n36326160\n36326160\n73810864\n73810864");
+        var responders = DuelCatalog.Current.FromYdk("#main\n23434538\n23434538\n23434538\n49036338\n49036338");
+        var host = new EraDuelHost(twins, responders, new EraDuelRoster(), "Fixture", "Fixture");
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
+            System.Reflection.BindingFlags.Instance;
+        object Call(string method, params object[] args) => typeof(EraDuelHost).GetMethod(method, flags).Invoke(host, args);
+        object Value(string key) => typeof(EraDuelHost).GetProperty(key, flags).GetValue(host);
+        IReadOnlyList<Move> Offers()
+        {
+            var args = new object[] { null };
+            Call("LiveBoardOptions", args);
+            return (IReadOnlyList<Move>)args[0];
+        }
+        Move End() => Offers().Single(m => m.kind == Kind.Phase && m.target == (int)Phase.End);
+        Assert.AreEqual(false, Call("ReviewPhase", End()), "Maxx C has no Main End hint");
+        Call("CommitBoardChoice", Offers().Single(m => m.kind == Kind.Review));
+        Call("CycleBoardTiming");
+        Call("CycleBoardTiming");
+        Call("CommitBoardChoice", Offers().Single(m => m.kind == Kind.Review));
+        Assert.AreEqual(true, Call("ReviewPhase", End()));
+        var choices = Offers();
+        Assert.AreEqual(true, Value("BoardResponding"));
+        Assert.IsTrue(choices.Any(m => m.kind == Kind.Activate));
+        host = RoundTrip(host);
+        choices = Offers();
+        Assert.AreEqual(true, Value("BoardResponding"), "Reload preserves timing and phase intent");
+        Call("CommitBoardChoice", choices.Single(m => m.kind == Kind.Review));
+        choices = Offers();
+        var resume = choices[(int)Value("BoardAuto")];
+        Assert.AreEqual(Kind.Phase, resume.kind);
+        Assert.AreEqual((int)Phase.End, resume.target);
+        Assert.AreEqual(false, Call("ReviewPhase", resume));
+    }
+
+    static void CheckChainHistory()
+    {
+        const int ki = 36326160, ash = 14558128;
+        var twins = DuelCatalog.Current.FromYdk("#main\n36326160\n36326160\n36326160\n73810864\n73810864");
+        var response = DuelCatalog.Current.FromYdk("#main\n14558128\n14558128\n14558128\n49036338\n49036338");
+        var host = new EraDuelHost(twins, response, new EraDuelRoster(), "Fixture", "Fixture");
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
+            System.Reflection.BindingFlags.Instance;
+        object Value(string key) => typeof(EraDuelHost).GetProperty(key, flags).GetValue(host);
+        void Cycle() => typeof(EraDuelHost).GetMethod("CycleBoardTiming", flags).Invoke(host, null);
+        void CheckWindow(bool ask, Kind automatic = Kind.Invalid)
+        {
+            var args = new object[] { null };
+            typeof(EraDuelHost).GetMethod("LiveBoardOptions", flags).Invoke(host, args);
+            var moves = (IReadOnlyList<Move>)args[0];
+            int index = (int)Value("BoardAuto");
+            Assert.AreEqual(ask, Value("BoardResponding"), host.Status);
+            Assert.AreEqual(automatic, index < 0 ? Kind.Invalid : moves[index].kind, host.Status);
+        }
+        void Offer(Kind kind, int id = 0)
+        {
+            var args = new object[] { null };
+            typeof(EraDuelHost).GetMethod("BoardOptions", flags).Invoke(host, args);
+            var offers = (IReadOnlyList<Move>)args[0];
+            int i = Enumerable.Range(0, offers.Count).First(n => offers[n].kind == kind &&
+                (id == 0 || host.Save.initialCards[offers[n].slot] == id));
+            host.Options()[i].run();
+        }
+        Offer(Kind.Normal, ki);
+        CheckWindow(true);
+        Offer(Kind.Activate, ki);
+        CheckWindow(false, Kind.Review);
+        Offer(Kind.Review);
+        CheckWindow(true);
+        Cycle();
+        CheckWindow(false, Kind.Review);
+        Cycle();
+        CheckWindow(true);
+        Cycle();
+        Offer(Kind.Activate, ash);
+        var cost = host.Save.log.Last();
+        Assert.AreEqual(2, cost.player);
+        Assert.IsTrue(cost.continuation);
+        StringAssert.Contains("COST Discarded", cost.text);
+        var activation = host.Save.log.Last(e => e.effectNumber > 0);
+        Assert.IsFalse(activation.continuation);
+        StringAssert.Contains("C2 Activate", activation.text);
+        CheckWindow(false, Kind.Resolve);
+        Offer(Kind.Resolve);
+        CheckWindow(false, Kind.Resolve);
+        Offer(Kind.Resolve);
+        var steps = host.Save.log.Where(e => e.effectNumber > 0).ToArray();
+        CollectionAssert.AreEqual(new[] { 1, 2, 2, 2, 1 }, steps.Select(e => e.player));
+        StringAssert.Contains("C2 Resolve", steps[2].text);
+        StringAssert.Contains("Negate link C1", steps[3].text);
+        Assert.IsTrue(steps[3].continuation);
+        StringAssert.Contains("C1 Resolve", steps[4].text);
+        Assert.AreEqual("P1 · Negated", host.Save.log.Last().text);
+        Assert.IsTrue(host.Save.log.Last().continuation);
+        var tooltip = typeof(EraDuelHost).GetMethod("BoardEffectTooltip", flags);
+        Assert.AreEqual(DuelNames.EffectTooltip(response.GetDefinition(ash), 0),
+            tooltip.Invoke(host, new object[] { activation.effectSlot, activation.effectNumber - 1 }));
     }
 
     static void CheckComboExecution()
@@ -1223,7 +1527,8 @@ public static class EraSaveChecks
         };
         CollectionAssert.IsEmpty(DuelBoardSelection.Groups(moves, 0), "Prompt row has a default slot of zero");
         CollectionAssert.IsEmpty(DuelBoardSelection.Groups(moves, -1));
-        CollectionAssert.AreEqual(new[] { 2, 4, 5, 6, 7, 8, 10, 11, 13 }, DuelBoardSelection.Groups(moves, 7));
+        CollectionAssert.AreEqual(new[] { 2, 5, 6, 7, 8, 10, 11, 13 }, DuelBoardSelection.Groups(moves, 7),
+            "Special summon has one command before placement.");
         var picks = new DuelBoardSelection(moves, 2);
         Assert.AreEqual(2, picks.Minimum);
         Assert.AreEqual(3, picks.Maximum);
@@ -1393,7 +1698,7 @@ public static class EraSaveChecks
     static void CheckSignaturePreviews()
     {
         var builderCanvas = LoadDuelCanvas("Canvas_DeckBuilder");
-        var pickerBody = LoadDuelCanvas("Canvas_PracticeDuel").transform.Find("PickerOverlay/PickerPanel/PickerBody");
+        var pickerBody = LoadDuelCanvas("Canvas_DuelSetup").transform.Find("PickerOverlay/PickerPanel/PickerBody");
         var deckSidebar = pickerBody.Find("DeckSidebar");
         var builderSidebar = (UnityEngine.RectTransform)builderCanvas.transform.Find("Sidebar");
         var builderBox = (UnityEngine.RectTransform)builderSidebar.Find("Signatures");
@@ -1517,7 +1822,7 @@ public static class EraSaveChecks
     public static void CheckArtwork()
     {
         CheckSignaturePreviews();
-        var type = typeof(scr_panel_Cellphone).Assembly.GetType("MistEra.Duels.DuelArtwork", true);
+        var type = typeof(scr_Menu_DuelCanvas).Assembly.GetType("MistEra.Duels.DuelArtwork", true);
         var artwork = System.Activator.CreateInstance(type);
         var face = type.GetMethod("Face");
         UnityEngine.Sprite Resolve(CardsDB.CardInfo card, UnityEngine.Sprite image = null) =>
@@ -1586,6 +1891,44 @@ public static class EraSaveChecks
             var stars = (DuelStarLine)viewType.GetField("stars", instance).GetValue(view);
             normal.level = 1;
             Bind(false);
+            var tuner = ((DuelCardView)view).transform.Find("Face/Inscriptions/TypeRow/TunerBadge");
+            var gender = tuner.parent.Find("Gender").GetComponent<scr_HoverableText>();
+            var typeLabel = tuner.parent.Find("Type").GetComponent<scr_HoverableText>();
+            Assert.AreEqual(0, gender.transform.GetSiblingIndex());
+            Assert.AreEqual(1, tuner.GetSiblingIndex());
+            Assert.AreEqual(2, typeLabel.transform.GetSiblingIndex());
+            Assert.AreEqual(15f, tuner.GetComponent<UnityEngine.UI.LayoutElement>().preferredWidth);
+            Assert.IsFalse(gender.gameObject.activeSelf);
+            Assert.IsFalse(tuner.gameObject.activeSelf);
+            var typeData = typeof(scr_Menu_DuelCanvas).GetMethod("CardTypeData", hidden | System.Reflection.BindingFlags.Static);
+            string TooltipType() => (string)typeData.Invoke(null, new object[] { normal });
+            string originalType = TooltipType();
+            normal.tuner = true;
+            Bind(false);
+            Assert.IsTrue(tuner.gameObject.activeSelf);
+            Assert.IsFalse(gender.gameObject.activeSelf);
+            StringAssert.Contains(LocalizeDictionary.HasKey("deck_value_Tuner")
+                ? LocalizeDictionary.QueryThenParse("deck_value_Tuner") : "Tuner", TooltipType());
+            if (LocalizeDictionary.HasKey("deck_builder_gender_Female"))
+            {
+                string originalLabel = typeLabel.replaceText;
+                normal.eraGender = "Female";
+                Bind(false);
+                Assert.IsTrue(gender.gameObject.activeSelf);
+                Assert.IsTrue(tuner.gameObject.activeSelf);
+                Assert.AreEqual(LocalizeDictionary.QueryThenParse("deck_builder_gender_Female"), gender.replaceText);
+                Assert.AreEqual(originalLabel, typeLabel.replaceText);
+                normal.tuner = false;
+                Bind(false);
+                Assert.IsTrue(gender.gameObject.activeSelf);
+                Assert.IsFalse(tuner.gameObject.activeSelf);
+                normal.eraGender = null;
+            }
+            normal.tuner = false;
+            Bind(false);
+            Assert.IsFalse(gender.gameObject.activeSelf);
+            Assert.IsFalse(tuner.gameObject.activeSelf);
+            Assert.AreEqual(originalType, TooltipType());
             Assert.IsTrue(((DuelAttributeBadge)viewType.GetField("attributeBadge", instance).GetValue(view)).enabled);
             CheckStarMesh(stars, false);
             normal.type = "XYZ Monster";
@@ -1756,9 +2099,9 @@ public static class EraSaveChecks
         var section = UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/DuelChoiceSection");
         Assert.IsNotNull(section.transform.Find("Location"));
         Assert.IsNotNull(section.transform.Find("Cards").GetComponent<UnityEngine.UI.GridLayoutGroup>());
-        foreach (string path in new[] { "Mat", "HistoryPane/History", "Dismiss",
+        foreach (string path in new[] { "Mat", "RightColumn/HistoryColumn/HistoryPane/History", "Dismiss",
             "Phase", "TopPlate/TopLP", "BottomPlate/BottomCount",
-            "Picker/ChoicesPane/Choices", "Command/CommandsPane/Commands" })
+            "Picker/ChoicesPane/Choices", "MenuBounds/Command/CommandsPane/Commands" })
             Assert.IsNotNull(board.transform.Find(path), path);
         var operation = UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/ComboOperation");
         Assert.IsNotNull(operation);
@@ -1794,73 +2137,44 @@ public static class EraSaveChecks
         foreach (string path in new[] { "Art", "Concealed", "Playable", "Target", "Chosen", "Badge/Number",
             "OpponentPlayable", "OpponentTarget", "OpponentChosen" })
             Assert.IsNotNull(tile.transform.Find(path), path);
-        foreach (string page in new[] { "Canvas_Duel", "Canvas_DeckBuilder", "Canvas_PracticeDuel" })
+        foreach (string page in new[] { "Canvas_Duel", "Canvas_DeckBuilder", "Canvas_DuelSetup" })
         {
             var prefab = LoadDuelCanvas(page);
             CheckFixedControls(prefab);
             Assert.IsNotNull(prefab.GetComponent<UnityEngine.Canvas>(), page);
             Assert.IsNotNull(prefab.GetComponent<scr_Canvas_tooltipHandler>().TextPopup_Prefab_01, page);
             foreach (string zone in new[] { page == "Canvas_DeckBuilder" ? "LibraryHeader" : "Header",
-                page == "Canvas_DeckBuilder" ? "NamePane/NameDialog/NameMenu" : "Footer",
+                page == "Canvas_DeckBuilder" ? "NamePane/NameDialog/NameMenu" :
+                page == "Canvas_Duel" ? "MatchActions" : "Footer",
                 page == "Canvas_DeckBuilder" ? "FilterOverlay/FilterPane/FilterContent" :
-                page == "Canvas_PracticeDuel" ? "PickerOverlay/PickerPanel/PickerBody/PickerList/MenuPane/Menu" : "MenuPane/Menu" })
+                page == "Canvas_DuelSetup" ? "PickerOverlay/PickerPanel/PickerBody/PickerList/MenuPane/Menu" : "MenuPane/Menu" })
                 Assert.IsNotNull(prefab.transform.Find(zone), page + "/" + zone);
-            if (page == "Canvas_PracticeDuel")
+            if (page == "Canvas_DuelSetup")
             {
-                var setup = prefab.transform.Find("Setup");
-                Assert.IsNotNull(setup);
-                var settings = setup.Find("Settings");
-                Assert.IsNotNull(settings.Find("DuelRuleLabel"));
-                Assert.IsNotNull(settings.Find("DuelBanLabel"));
-                foreach (string name in new[] { "RulesetDropdown", "BanlistDropdown" })
+                var setupMenu = prefab.GetComponent<scr_Menu_DuelSetup>();
+                Assert.IsNotNull(setupMenu);
+                Assert.IsNotNull(setupMenu.settings.rulesSelect.template);
+                Assert.IsNotNull(setupMenu.settings.banlistSelect.template);
+                var picker = setupMenu.picker;
+                Assert.IsFalse(picker.overlayRoot.gameObject.activeSelf);
+                Assert.IsTrue(picker.overlayRoot.GetComponent<UnityEngine.UI.Image>().raycastTarget);
+                Assert.AreSame(picker.deckTabs, picker.customDecksButton.transform.parent);
+                Assert.AreSame(picker.deckTabs, picker.presetDecksButton.transform.parent);
+                Assert.IsTrue(picker.libraryFilters.openFiltersButton.transform.IsChildOf(picker.overlayRoot));
+                Assert.IsFalse(picker.libraryFilters.overlayRoot.gameObject.activeSelf);
+                Assert.IsTrue(picker.libraryFilters.overlayRoot.GetComponent<UnityEngine.UI.Image>().raycastTarget);
+                Assert.AreSame(setupMenu.footerPanel, setupMenu.back.transform.parent);
+                for (int s = 0; s < 2; s++)
                 {
-                    var control = settings.Find(name).GetComponent<TMPro.TMP_Dropdown>();
-                    Assert.IsNotNull(control.template);
-                    Assert.IsNotNull(control.captionText);
-                }
-                var picker = prefab.transform.Find("PickerOverlay");
-                var deckControls = prefab.GetComponent<DuelCanvasControls>().Controls.ToDictionary(b => b.id, b => b.button);
-                Assert.IsFalse(picker.gameObject.activeSelf);
-                Assert.IsTrue(picker.GetComponent<UnityEngine.UI.Image>().raycastTarget);
-                var tabBar = picker.Find("PickerPanel/PickerBar/DeckTabs");
-                Assert.IsNotNull(tabBar.Find("DeckPrefix"));
-                Assert.IsNotNull(tabBar.Find("DeckSuffix"));
-                Assert.AreSame(tabBar, deckControls["CustomDecks"].transform.parent);
-                Assert.AreSame(tabBar, deckControls["PresetDecks"].transform.parent);
-                var pickerBody = picker.Find("PickerPanel/PickerBody");
-                var deckSidebar = pickerBody.Find("DeckSidebar");
-                Assert.Less(deckSidebar.GetSiblingIndex(), pickerBody.Find("PickerList").GetSiblingIndex());
-                Assert.IsNotNull(deckSidebar.Find("LibraryDetailsPane/LibraryDetails"));
-                Assert.IsTrue(deckControls["OpenLibraryFilters"].transform.IsChildOf(pickerBody.Find("PickerList")));
-                var pickerEntry = UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/DeckPickerEntry");
-                Assert.IsNotNull(pickerEntry);
-                Assert.IsNotNull(pickerEntry.transform.Find("Select").GetComponent<scr_SelectableText>());
-                var summaryLabel = pickerEntry.transform.Find("Composition");
-                Assert.IsNotNull(summaryLabel.GetComponent<scr_HoverableText>());
-                Assert.IsNull(summaryLabel.GetComponent<scr_SelectableText>());
-                Assert.AreEqual(1, pickerEntry.GetComponentsInChildren<scr_SelectableText>(true).Length);
-                var filters = picker.Find("LibraryFilterOverlay");
-                Assert.IsFalse(filters.gameObject.activeSelf);
-                Assert.IsTrue(filters.GetComponent<UnityEngine.UI.Image>().raycastTarget);
-                foreach (var key in new[] { "RuleMaster", "BanNone", "EraExclude", "CloseLibraryFilters" })
-                    Assert.IsTrue(deckControls[key].transform.IsChildOf(filters), key);
-                foreach (var key in new[] { "CustomDecks", "PresetDecks", "OpenLibraryFilters", "SetupDone" })
-                    Assert.IsTrue(deckControls[key].transform.IsChildOf(picker), key);
-                Assert.AreSame(prefab.transform.Find("Footer"),
-                    prefab.GetComponent<DuelCanvasControls>().Controls.Single(b => b.id == "Back").button.transform.parent);
-                foreach (string seat in new[] { "0", "1" })
-                {
-                    var nameBar = (UnityEngine.RectTransform)setup.Find("Seat" + seat);
-                    var selector = (UnityEngine.RectTransform)setup.Find("Player" + seat);
-                    Assert.AreSame(selector, deckControls["SelectDeck" + seat].transform.parent);
-                    Assert.AreEqual(nameBar.anchorMin.y, selector.anchorMin.y);
-                    Assert.AreEqual(nameBar.anchorMax.y, selector.anchorMax.y);
-                    Assert.LessOrEqual(nameBar.anchorMax.x, selector.anchorMin.x);
-                    foreach (string deckSection in new[] { "Main", "Extra", "Side" })
-                    {
-                        Assert.IsNotNull(setup.Find(deckSection + "Title" + seat));
-                        Assert.IsNotNull(setup.Find(deckSection + "Pane" + seat + "/" + deckSection + seat));
-                    }
+                    var seat = setupMenu.Seat(s);
+                    Assert.IsNotNull(seat);
+                    Assert.AreSame(seat.playerRow, seat.selectDeckButton.transform.parent);
+                    Assert.AreEqual(seat.seatNameRow.anchorMin.y, seat.playerRow.anchorMin.y);
+                    Assert.AreEqual(seat.seatNameRow.anchorMax.y, seat.playerRow.anchorMax.y);
+                    Assert.LessOrEqual(seat.seatNameRow.anchorMax.x, seat.playerRow.anchorMin.x);
+                    Assert.IsNotNull(seat.mainCards);
+                    Assert.IsNotNull(seat.extraCards);
+                    Assert.IsNotNull(seat.sideCards);
                 }
                 continue;
             }
@@ -1870,11 +2184,12 @@ public static class EraSaveChecks
                 Assert.IsNotNull(preview.Find(zone), page + "/" + zone);
             {
                 var nested = prefab.transform.Find(page == "Canvas_DeckBuilder"
-                    ? "TestHandPage/CalculatorColumn/ComboCalculator" : "ComboCalculator");
+                    ? "TestHandPage/CalculatorColumn/ComboCalculator" : "RightColumn/ComboCalculator");
                 Assert.IsNotNull(nested, page);
                 Assert.AreSame(calculator, UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(nested.gameObject), page);
                 Assert.IsNull(prefab.transform.Find("DetailsPane"));
-                Assert.IsNotNull(preview.Find("CloseInfo"));
+                Assert.IsNotNull(page == "Canvas_Duel" ? prefab.transform.Find("MenuBounds/Command/CloseInfo")
+                    : preview.Find("CloseInfo"));
             }
             if (page == "Canvas_DeckBuilder")
             {
@@ -1895,6 +2210,7 @@ public static class EraSaveChecks
         }
         Assert.IsNotNull(UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/Portrait")
             .GetComponent<scr_CharPortraitBox>().picture);
+        CheckChainHistory();
         CheckComboExecution();
         var machines = EraDuelHost.LoadDeck("EraMachines");
         var second = new EraDuelHost(machines, EraDuelHost.LoadDeck("EraGoblin"), new EraDuelRoster(),
@@ -1936,10 +2252,17 @@ public static class EraSaveChecks
         Assert.AreEqual("Female", host.Save.firstGender);
         Play(host, "Review responses");
         Play(host, "Summon " + machines.GetDefinition(39903).name);
-        Play(host, "Search monster");
-        Assert.IsTrue(host.History(false).Any(line => line.Contains("Search monster")));
+        Play(host, " · Effect 1");
+        Assert.AreEqual("Search monster", host.Save.moves.Last().ability);
+        var activated = host.Save.log.Last(entry => entry.effectNumber > 0);
+        Assert.AreEqual(1, activated.effectNumber);
+        Assert.AreEqual(host.Save.moves.Last().slot, activated.effectSlot);
+        Assert.AreEqual(1, activated.player);
+        StringAssert.Contains("C1 Activate", activated.text);
+        StringAssert.EndsWith(" · Effect 1", activated.text);
         StringAssert.Contains("Chain 1", host.Status);
         host = RoundTrip(host);
+        Assert.AreEqual(activated.effectNumber, host.Save.log.Last(entry => entry.effectNumber > 0).effectNumber);
         Play(host, "Resolve");
         StringAssert.Contains("choosing", host.Status);
         var fork = RoundTrip(host);

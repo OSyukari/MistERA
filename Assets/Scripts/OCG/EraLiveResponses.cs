@@ -20,10 +20,10 @@ namespace MistEra.Duels
             }
 
             internal static Move SelectLive(DuelState sample, int viewer, List<Move> legal,
-                System.Text.StringBuilder trace = null)
+                System.Text.StringBuilder trace = null, System.Threading.CancellationToken token = default)
             {
                 var planner = new OpponentTurnPlanner(sample, viewer);
-                return planner.LiveDecision(legal, trace);
+                return planner.LiveDecision(legal, trace, token);
             }
 
 #if UNITY_EDITOR
@@ -61,7 +61,7 @@ namespace MistEra.Duels
             }
 #endif
 
-            Move LiveDecision(List<Move> legal, System.Text.StringBuilder trace)
+            Move LiveDecision(List<Move> legal, System.Text.StringBuilder trace, System.Threading.CancellationToken token)
             {
                 var root = new Node { state = start };
                 var candidates = LiveOffers(root).Where(m => legal.Exists(m.MatchesOffer)).Take(32).ToList();
@@ -71,6 +71,7 @@ namespace MistEra.Duels
                 trace?.AppendLine("Live responses in search order. Higher scores win from left to right (survive, win, disruption units, LP, damage dealt, negative depth).");
                 foreach (var first in candidates)
                 {
+                    token.ThrowIfCancellationRequested();
                     // Reserve a share for each competing activation or group.
                     remaining = System.Math.Min(96, 512 / candidates.Count);
                     var previous = best;
@@ -108,6 +109,7 @@ namespace MistEra.Duels
 
                 void Explore(Node n, Move move, Move first)
                 {
+                    token.ThrowIfCancellationRequested();
                     if (--remaining < 0 || n.depth >= 24) return;
                     var s = n.state;
                     if (move.kind == Kind.Review)

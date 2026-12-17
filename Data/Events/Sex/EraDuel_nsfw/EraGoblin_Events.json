@@ -85,7 +85,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39650_ゴブリン奇襲部隊.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象) ; CALL EROTIC_MOVE(\"ぶっかけ\",調教対象)"
@@ -118,30 +118,23 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39650_ゴブリン奇襲部隊.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象) ; CALL EROTIC_MOVE(\"ぶっかけ\",調教対象)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 60,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "requiredClimax": "doer",
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39650_ゴブリン奇襲部隊.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象) ; CALL EROTIC_MOVE(\"ぶっかけ\",調教対象)"
               },
               {
                 "option": "command unavailable or refused",
@@ -256,13 +249,13 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "doer",
                       "com_sex_breast_P",
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39651_ゴブリン催眠部隊.ERB | CALL EROTIC_MOVE(\"パイズリ\",調教対象) ; CALL EROTIC_MOVE(\"両穴凌辱\",調教対象) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,MASTER,300)"
@@ -300,13 +293,13 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "doer",
                       "com_sex_oral_P",
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39651_ゴブリン催眠部隊.ERB | CALL EROTIC_MOVE(\"パイズリ\",調教対象) ; CALL EROTIC_MOVE(\"両穴凌辱\",調教対象) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,MASTER,300)"
@@ -428,30 +421,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39652_ゴブリン調教部隊.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "39652_ゴブリン調教部隊.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -472,30 +457,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_A_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy_A",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_A_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39652_ゴブリン調教部隊.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39652_ゴブリン調教部隊.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -605,30 +582,23 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39652_ゴブリン調教部隊.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 60,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "requiredClimax": "doer",
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39652_ゴブリン調教部隊.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -749,7 +719,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39653_ゴブリン窃盗部隊.ERB | CALL EROTIC_MOVE(\"パンツ晒し\",調教対象,-1,100)"
@@ -871,30 +841,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59650_ゴブリン・アルファ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,150) ; CALL EROTIC_MOVE(\"悪臭汚染\",調教対象)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "59650_ゴブリン・アルファ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,150) ; CALL EROTIC_MOVE(\"悪臭汚染\",調教対象)"
               },
               {
                 "option": "command unavailable or refused",
@@ -995,30 +957,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59651_ゴブリンズ・クラウド.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "59651_ゴブリンズ・クラウド.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1039,30 +993,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_A_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary_A",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_A_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59651_ゴブリンズ・クラウド.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "59651_ゴブリンズ・クラウド.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1168,13 +1114,13 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "doer",
                       "com_sex_P_cowgirl",
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59652_プリンセス・ゴブリン.ERB | CALL EROTIC_MOVE(\"全身凌辱\", RESULT, -1, 800) ; CALL EROTIC_MOVE(\"疑似出産\", 取込カードID, -1, 1000) ; CALL EROTIC_MOVE(\"前穴凌辱\", 取込カードID, -1, 400)"
@@ -1287,30 +1233,23 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59652_プリンセス・ゴブリン.ERB | CALL EROTIC_MOVE(\"全身凌辱\", RESULT, -1, 800) ; CALL EROTIC_MOVE(\"疑似出産\", 取込カードID, -1, 1000) ; CALL EROTIC_MOVE(\"前穴凌辱\", 取込カードID, -1, 400)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 60,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "requiredClimax": "doer",
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "59652_プリンセス・ゴブリン.ERB | CALL EROTIC_MOVE(\"全身凌辱\", RESULT, -1, 800) ; CALL EROTIC_MOVE(\"疑似出産\", 取込カードID, -1, 1000) ; CALL EROTIC_MOVE(\"前穴凌辱\", 取込カードID, -1, 400)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1411,30 +1350,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_A_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy_A",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_A_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59655_ディアベルズ・アス・ゴブリンライダーズ.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"Ａ単発\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,50)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "59655_ディアベルズ・アス・ゴブリンライダーズ.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"Ａ単発\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,50)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1501,7 +1432,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelSource"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -1513,7 +1444,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelSource"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -1555,7 +1486,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "66676_白き森の小鬼乗騎.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1930),-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1930),-1,100)"
@@ -1646,7 +1577,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelFieldFemales"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -1668,30 +1599,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79651_ゴブリンの巣穴.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,GETVAR(@\"%決闘者%_MZ_攻:%決闘者%_戦闘カード\"))"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79651_ゴブリンの巣穴.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,GETVAR(@\"%決闘者%_MZ_攻:%決闘者%_戦闘カード\"))"
               },
               {
                 "option": "command unavailable or refused",
@@ -1792,30 +1715,23 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79652_RUM-望まぬ戴冠式.ERB | CALL EROTIC_MOVE(\"全身凌辱\", RESULT, -1, 800)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 60,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "requiredClimax": "doer",
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79652_RUM-望まぬ戴冠式.ERB | CALL EROTIC_MOVE(\"全身凌辱\", RESULT, -1, 800)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1916,30 +1832,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_B_force",
-                "Results": [
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79653_百鬼羅刹之罪宝綱.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,50)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79653_百鬼羅刹之罪宝綱.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,50)"
               },
               {
                 "option": "command unavailable or refused",
@@ -2040,30 +1948,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_B_force",
-                "Results": [
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99651_ゴブリンの人質劇.ERB | (narration / card effect only, no EROTIC_MOVE)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "99651_ゴブリンの人質劇.ERB | (narration / card effect only, no EROTIC_MOVE)"
               },
               {
                 "option": "command unavailable or refused",
@@ -2175,10 +2075,606 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99651_ゴブリンの人質劇.ERB | (narration / card effect only, no EROTIC_MOVE)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39650_regroup",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39650"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "regroup"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39650_regroup_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39650_ゴブリン奇襲部隊.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象)"
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39651_heal",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39651"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "heal"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39651_heal_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39651_ゴブリン催眠部隊.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,MASTER,300)"
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59650_attack",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59650"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "attack"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59650_attack_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "59650_ゴブリン・アルファ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,150)"
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59652_birth",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59652"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "birth"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59652_birth_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pseudo_birth",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "receiver",
+                      "com_eraduel_pseudo_birth",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59652_プリンセス・ゴブリン.ERB | CALL EROTIC_MOVE(\"疑似出産\", 取込カードID, -1, 1000)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59650_stench",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59650"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "stench"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59650_stench_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_stench_stun",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "receiver",
+                      "com_eraduel_stench_stun",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59650_ゴブリン・アルファ.ERB | CALL EROTIC_MOVE(\"悪臭汚染\",調教対象)"
                   },
                   {
                     "Type": "JumpToLabel",

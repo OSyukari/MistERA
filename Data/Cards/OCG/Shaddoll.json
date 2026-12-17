@@ -5,7 +5,7 @@
         "order": 200,
         "data": [
           {
-            "id": 30328508,
+            "id": 30328508, "ocgId": 30328508, "eraocgId": 20352, "category": 10,
             "name": "Shaddoll Squamata",
             "type": "Effect Monster",
             "tags": [
@@ -43,7 +43,7 @@
             ]
           },
           {
-            "id": 4939890,
+            "id": 4939890, "ocgId": 4939890, "eraocgId": 20351, "category": 512,
             "name": "Shaddoll Hedgehog",
             "type": "Effect Monster",
             "tags": [
@@ -83,7 +83,7 @@
             ]
           },
           {
-            "id": 3717252,
+            "id": 3717252, "ocgId": 3717252, "eraocgId": 20350, "category": 256,
             "name": "Shaddoll Beast",
             "type": "Effect Monster",
             "tags": [
@@ -113,7 +113,7 @@
             ]
           },
           {
-            "id": 77723643,
+            "id": 77723643, "ocgId": 77723643, "eraocgId": 20355, "category": 17,
             "name": "Shaddoll Dragon",
             "type": "Effect Monster",
             "tags": [
@@ -149,7 +149,7 @@
             ]
           },
           {
-            "id": 37445295,
+            "id": 37445295, "ocgId": 37445295, "eraocgId": 20357, "category": 262144,
             "name": "Shaddoll Falco",
             "type": "Effect Monster",
             "tags": [
@@ -182,7 +182,7 @@
             ]
           },
           {
-            "id": 44394295,
+            "id": 44394295, "ocgId": 44394295, "eraocgId": 61831, "category": 268697608,
             "name": "Shaddoll Fusion",
             "type": "Spell Card",
             "race": "Normal",
@@ -216,12 +216,13 @@
             ]
           },
           {
-            "id": 6417578,
+            "id": 6417578, "ocgId": 6417578, "eraocgId": 61830, "category": 262144,
             "name": "El Shaddoll Fusion",
             "type": "Spell Card",
             "race": "Quick-Play",
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "FusionSpell"
             ],
             "archetype": "Shaddoll",
             "abilities": [
@@ -250,7 +251,8 @@
             ]
           },
           {
-            "id": 94977269,
+            "id": 94977269, "ocgId": 94977269, "eraocgId": 1830, "category": 16778240,
+            "eraCharacter": "era_duel_1830",
             "alternateArt": [94977270],
             "name": "El Shaddoll Winda",
             "type": "Fusion Monster",
@@ -327,7 +329,7 @@
             ]
           },
           {
-            "id": 20366274,
+            "id": 20366274, "ocgId": 20366274, "eraocgId": 41832, "category": 1034,
             "alternateArt": [20366275, 20366276],
             "name": "El Shaddoll Construct",
             "type": "Fusion Monster",

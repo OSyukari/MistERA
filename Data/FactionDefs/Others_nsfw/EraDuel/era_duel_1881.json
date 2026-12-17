@@ -8,5 +8,32 @@
     "Template": {
         "Appearance": "Female",
         "personalityID": "personality_default"
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "EraCards/(1881)(_[0-9]+)?[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1881/eraocg_1881_icon.webp"
+            }
+        ],
+        "useGlobalHandler": [
+            {
+                "path": "eraocg_1881/eraocg_1881_sex"
+            }
+        ],
+        "globalHandlerIcon": "eraocg_1881/eraocg_1881_icon.webp"
     }
 }

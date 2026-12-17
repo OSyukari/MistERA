@@ -12,33 +12,42 @@ namespace MistEra.Duels
         public event System.Action<int, int> HandCardConfirmed;
 
         // A prepared catalog can be serialized with the generated copy choices.
-        internal static bool IsGenniCopy(int owner, DuelAbility ability) =>
-            owner == GenniId && ability.sharedLimit == "copy" &&
-            ability.cost?.filter?.cardId is int spell && ability.id == "copy-" + spell;
+        internal static bool IsGenniCopy(int owner, DuelAbility ability) => ability?.copiedFrom > 0;
 
-        // The spell determines the target when Genni is activated. Use its actual
-        // operation at resolution without activating the Spell or spending its limit.
+        // The spell determines the target when a copy resolves. Use its actual
+        // operation without activating the Spell or spending its limit.
         internal static void PrepareGenni(Dictionary<int, CardsDB.CardInfo> index)
         {
-            if (!index.TryGetValue(GenniId, out var genni) || genni.abilities == null) return;
-            foreach (var spell in index.Values)
+            foreach (var source in index.Values)
             {
-                if (spell.type != "Spell Card" || spell.race == "Continuous" ||
-                    spell.tags?.Contains("Witchcrafter") != true || spell.abilities == null) continue;
-                foreach (var operation in spell.abilities)
+                var spec = source.copySpells;
+                if (spec?.spells == null || source.abilities == null) continue;
+                foreach (var spell in index.Values)
                 {
-                    if (operation == null || !operation.play) continue;
+                    if (spell == source || spell.type != "Spell Card" || spell.abilities == null ||
+                        spec.exceptRaces?.Contains(spell.race) == true ||
+                        !spec.spells.Matches(spell, false, spell.tuner, spell.supportRules?.fixedName)) continue;
+                    DuelAbility operation = null;
+                    foreach (var candidate in spell.abilities)
+                        if (candidate != null && candidate.play) { operation = candidate; break; }
+                    if (operation == null) continue;
                     string id = "copy-" + spell.id;
-                    if (genni.abilities.Exists(existing => existing?.id == id)) break;
-                    genni.abilities.Add(new DuelAbility {
-                        id = id, sharedLimit = "copy", limit = Limit.NameTurn,
-                        from = CardZone.Graveyard, selfBanish = true,
-                        cost = new CardQuery { zone = CardZone.Graveyard, filter = new CardFilter { cardId = spell.id } },
-                        payTo = CardZone.Banished, payAs = MoveReason.Banish,
+                    if (source.abilities.Exists(existing => existing?.id == id)) continue;
+                    var steps = operation.steps;
+                    if (spec.extraSteps != null)
+                    {
+                        steps = new List<DuelAction>(operation.steps);
+                        steps.AddRange(spec.extraSteps);
+                    }
+                    source.abilities.Add(new DuelAbility {
+                        id = id, copiedFrom = spell.id, sharedLimit = spec.sharedLimit, limit = spec.limit,
+                        from = spec.from, selfBanish = spec.selfBanish, payLife = spec.payLife,
+                        cost = spec.cost == null ? null : new CardQuery { zone = spec.cost.zone, side = spec.cost.side,
+                            excludeSelf = spec.cost.excludeSelf, also = spec.cost.also,
+                            filter = new CardFilter { cardId = spell.id, tag = spec.cost.filter?.tag, type = spec.cost.filter?.type } },
+                        payTo = spec.payTo, payAs = spec.payAs,
                         requires = operation.requires, target = operation.target,
-                        secondTarget = operation.secondTarget, steps = operation.steps
-                    });
-                    break;
+                        secondTarget = operation.secondTarget, steps = steps });
                 }
             }
         }

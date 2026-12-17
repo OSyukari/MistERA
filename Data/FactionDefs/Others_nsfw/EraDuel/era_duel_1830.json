@@ -1,0 +1,44 @@
+{
+    "baseID": "era_duel_1830",
+    "firstName": "era_duel_1830_name",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_human",
+    "raceTemplate": "humanRaceAddon_Magician",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_default"
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1830_portrait/1830_body_[0-9]+[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1830/eraocg_1830_icon.webp"
+            }
+        ],
+        "useGlobalHandler": [
+            {
+                "path": "eraocg_1830/eraocg_1830_modn",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1830/eraocg_1830_unif",
+                "disabled": true
+            }
+        ],
+        "globalHandlerIcon": "eraocg_1830/eraocg_1830_icon.webp"
+    }
+}

@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 59680,
+            "eraocgId": 59680,
             "name": "Sugar Rush☆Pastry Chef",
             "type": "Synchro Monster",
             "tags": [
@@ -68,6 +69,7 @@
           },
           {
             "id": 59681,
+            "eraocgId": 59681,
             "name": "Sugar Rush☆Ace Bartender",
             "type": "XYZ Monster",
             "tags": [
@@ -84,7 +86,7 @@
             "generatedCards": [
               179680
             ],
-            "desc": "2 Level 4 monsters. Quick Effect: Detach 2 materials and target 1 face-up opponent's monster; negate its effects.",
+            "desc": "2 Level 4 monsters. Quick Effect: Detach 2 materials and target 1 face-up opponent's monster; negate its effects, then Special Summon 1 'Happy Friend' Token.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -126,6 +128,11 @@
                     "use": "Target",
                     "change": "Silence",
                     "duration": "UntilLeaves"
+                  },
+                  {
+                    "$type": "GenericEra",
+                    "effect": "GenerateTokenToField",
+                    "param": 179680
                   }
                 ]
               }
@@ -133,6 +140,7 @@
           },
           {
             "id": 59682,
+            "eraocgId": 59682,
             "name": "Sugar Rush☆Pharmacist",
             "type": "Fusion Monster",
             "tags": [
@@ -217,6 +225,7 @@
           },
           {
             "id": 79680,
+            "eraocgId": 79680,
             "name": "Sugar Rush★Chocolate",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -264,6 +273,7 @@
           },
           {
             "id": 79681,
+            "eraocgId": 79681,
             "name": "Sugar Rush★Castella",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -309,6 +319,7 @@
           },
           {
             "id": 79682,
+            "eraocgId": 79682,
             "name": "Sugar Rush★Butter Cookie",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -352,6 +363,7 @@
           },
           {
             "id": 79684,
+            "eraocgId": 79684,
             "name": "Trip Treat Truck!",
             "type": "Spell Card",
             "race": "Field",
@@ -402,6 +414,7 @@
           },
           {
             "id": 79685,
+            "eraocgId": 79685,
             "name": "Trip Treat Paradise",
             "type": "Spell Card",
             "race": "Normal",
@@ -433,6 +446,7 @@
           },
           {
             "id": 79686,
+            "eraocgId": 79686,
             "name": "Treat Pusher",
             "type": "Spell Card",
             "race": "Normal",
@@ -471,6 +485,7 @@
           },
           {
             "id": 99680,
+            "eraocgId": 99680,
             "name": "Sugar Rush★Craft Cola",
             "type": "Trap Card",
             "race": "Normal",
@@ -509,12 +524,14 @@
                       }
                     }
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99681,
+            "eraocgId": 99681,
             "name": "Sugar Rush★Lemonade",
             "type": "Trap Card",
             "race": "Normal",
@@ -549,12 +566,14 @@
                     "to": "Graveyard",
                     "reason": "Destroy"
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99682,
+            "eraocgId": 99682,
             "name": "Sugar Rush★Ice Cream",
             "type": "Trap Card",
             "race": "Normal",
@@ -593,7 +612,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           }

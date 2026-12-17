@@ -18,11 +18,15 @@
         "duel_face_level": "★"
       },
       "zh-cn": {
+        "duel_face_effect": "效果",
+        "duel_face_normal": "通常",
         "duel_face_monster": "{0}／{1}",
         "duel_face_spell": "{0}魔法",
         "duel_face_trap": "{0}陷阱"
       },
       "en-us": {
+        "duel_face_effect": "Effect Monster",
+        "duel_face_normal": "Normal Monster",
         "duel_face_monster": "{0}/{1}",
         "duel_face_spell": "{0} Spell",
         "duel_face_trap": "{0} Trap"

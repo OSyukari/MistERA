@@ -556,10 +556,14 @@ namespace MistEra.Duels
                 profile.contributions.Clear();
                 var signature = new List<string>();
 #if UNITY_5_3_OR_NEWER && !DUEL_BRIDGE
-                foreach (var (slot, ability, value) in reserved)
+                // The calculator expands results after this method releases the simulation.
+                if (reserved.Count != 0) AvailableEffects = new (int, int)[reserved.Count];
+                for (int i = 0; i < reserved.Count; i++)
                 {
+                    var (slot, ability, value) = reserved[i];
                     sources.Add(slot);
                     var card = start.EraCard(slot).id;
+                    AvailableEffects[i] = (card, ability);
                     signature.Add(card + "/Available/" + ability + "/" + value);
                     profile.contributions.Add(new { card, role = "Available", value });
                 }

@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39760,
+            "eraocgId": 39760,
             "name": "MIA Power Cell",
             "type": "Effect Monster",
             "tags": [
@@ -42,6 +43,7 @@
           },
           {
             "id": 39761,
+            "eraocgId": 39761,
             "name": "MIA Victim",
             "type": "Effect Monster",
             "tags": [
@@ -129,6 +131,7 @@
           },
           {
             "id": 39762,
+            "eraocgId": 39762,
             "name": "MIA Vanguard",
             "type": "Effect Monster",
             "tags": [
@@ -223,6 +226,7 @@
           },
           {
             "id": 39763,
+            "eraocgId": 39763,
             "name": "MIA Follower",
             "type": "Effect Monster",
             "tags": [
@@ -322,6 +326,7 @@
           },
           {
             "id": 39764,
+            "eraocgId": 39764,
             "name": "MIA Loader",
             "type": "Effect Monster",
             "tags": [
@@ -425,6 +430,7 @@
           },
           {
             "id": 59760,
+            "eraocgId": 59760,
             "name": "MIA Predator",
             "type": "XYZ Monster",
             "tags": [
@@ -551,6 +557,7 @@
           },
           {
             "id": 59761,
+            "eraocgId": 59761,
             "name": "MIA Alien",
             "type": "XYZ Monster",
             "tags": [
@@ -667,6 +674,7 @@
           },
           {
             "id": 59762,
+            "eraocgId": 59762,
             "name": "MIA Terminator",
             "type": "XYZ Monster",
             "tags": [
@@ -762,6 +770,7 @@
           },
           {
             "id": 79760,
+            "eraocgId": 79760,
             "name": "MIA Nanocell",
             "type": "Spell Card",
             "race": "Normal",
@@ -813,6 +822,11 @@
                     "$type": "Move",
                     "use": "Source",
                     "to": "Deck"
+                  },
+                  {
+                    "$type": "GenericEra",
+                    "effect": "MiaConvertPowerCell",
+                    "ifSuccess": true
                   }
                 ]
               }
@@ -820,6 +834,7 @@
           },
           {
             "id": 79761,
+            "eraocgId": 79761,
             "name": "Metal Invasion - Assault",
             "type": "Spell Card",
             "race": "Normal",
@@ -906,6 +921,11 @@
                     "$type": "Move",
                     "use": "Source",
                     "to": "Deck"
+                  },
+                  {
+                    "$type": "GenericEra",
+                    "effect": "MiaConvertPowerCell",
+                    "ifSuccess": true
                   }
                 ]
               }
@@ -913,6 +933,7 @@
           },
           {
             "id": 99760,
+            "eraocgId": 99760,
             "name": "MIA Overlord Fortress",
             "type": "Trap Card",
             "race": "Continuous",
@@ -950,7 +971,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "play": true
               },
               {
                 "id": "captureVictim",
@@ -981,6 +1003,12 @@
                     "use": "Target",
                     "to": "Banished",
                     "reason": "Banish"
+                  },
+                  {
+                    "$type": "GenericEra",
+                    "effect": "MiaConvertPowerCell",
+                    "use": "Target",
+                    "ifSuccess": true
                   }
                 ]
               }
@@ -988,6 +1016,7 @@
           },
           {
             "id": 99761,
+            "eraocgId": 99761,
             "name": "MIA Suicide Bomb",
             "type": "Trap Card",
             "race": "Normal",
@@ -1049,7 +1078,8 @@
                       "side": "Opponent"
                     }
                   }
-                ]
+                ],
+                "play": true
               },
               {
                 "id": "gyRecycle",

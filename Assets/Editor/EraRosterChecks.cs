@@ -11,6 +11,310 @@ public sealed class EraRosterChecks
     [Test]
     public void SharedBindingsSurviveReload() => Run();
 
+    [Test]
+    public void IndecenturionEffects()
+    {
+        Run();
+        var db = EraDuelHost.LoadDeck("EraGoblin");
+        var dictionary = new Dictionary_Index();
+        foreach (string file in new[] { "dictionary_DuelGoals.json", "dictionary_DuelBuilder.json" })
+        {
+            string path = System.IO.Path.Combine(Application.dataPath, "..", "Data", "Dictionary_UI", file);
+            dictionary.MergeWith(JsonConvert.DeserializeObject<MasterList>(System.IO.File.ReadAllText(path)).Dictionary);
+        }
+        foreach (string language in new[] { "zh-cn", "en-us" })
+        {
+            dictionary.cachedLang = language;
+            var text = new DuelEffectText(dictionary);
+            foreach (int id in new[] { 59790, 59791, 59792, 59793, 59794, 59795, 79693, 99693 })
+            {
+                var card = db.GetDefinition(id);
+                for (int i = 0; i < card.abilities.Count; i++)
+                    StringAssert.DoesNotContain("duel_effect_", text.EffectTooltip(card, i), $"{id} {language}");
+            }
+        }
+        CheckIndecenturion(db);
+        DuelMaterialChecks.CheckGeneratedMaterials(db);
+        EraDuelChecks.CheckAtriizard(db);
+        new EraEventChecks().EventHasOneValidatedRequestAndBothOutcomePaths();
+    }
+
+    public static void CheckIndecenturion(CardsDB db)
+    {
+        const CardZone field = CardZone.Monster;
+        foreach (int id in new[] { 59793, 59794 })
+        {
+            string race = db.GetDefinition(id).race;
+            Assert.AreEqual(CardFilter.ScaledBeast, race);
+            Assert.IsTrue(CardFilter.MatchesRace(race, "Reptile"));
+            Assert.IsTrue(CardFilter.MatchesRace(race, "Dinosaur"));
+            Assert.IsFalse(CardFilter.MatchesRace(race, "Dragon"));
+        }
+        var roles = new EraDuelRoster();
+        roles.Configure(db.data);
+        var identity = typeof(EraDuelRoster).GetMethod("Identity", BindingFlags.Instance | BindingFlags.NonPublic);
+        foreach (var pair in new[] { (59791, 15005145), (59792, 42493140), (59794, 96030710), (59795, 81696879) })
+            Assert.AreEqual(identity.Invoke(roles, new object[] { pair.Item2, 0 }),
+                identity.Invoke(roles, new object[] { pair.Item1, 0 }));
+
+        foreach (bool rabbit in new[] { true, false })
+        {
+            var route = new DuelState(db);
+            int emperor = route.Add(rabbit ? 15982593 : 71858682, 0, field);
+            int link = route.Add(rabbit ? 59792 : 59795, 0, CardZone.ExtraDeck);
+            int shadow = route.Add(rabbit ? 59790 : 59793, 0, CardZone.ExtraDeck);
+            int spell = route.Add(79693, 0, CardZone.Deck);
+            int xyz = route.Add(rabbit ? 59791 : 59794, 0, CardZone.ExtraDeck);
+            Assert.IsTrue(route.TrySummon(0, link, new[] { emperor }), "Link Summon");
+            Assert.IsTrue(route.IsAroused(link));
+            Assert.IsTrue(route.TryActivate(0, link, 0), "Link trigger");
+            Assert.IsTrue(route.ResolveTop(rabbit ? spell : emperor));
+            if (rabbit) Assert.AreEqual(CardZone.Hand, route.Zone(spell));
+            Assert.IsTrue(route.TryActivate(0, link, 1), "Tribute Link");
+            Assert.IsTrue(route.ResolveTop(shadow));
+            Assert.AreEqual(field, route.Zone(shadow));
+            if (rabbit)
+            {
+                Assert.IsTrue(route.TryActivate(0, shadow, 0), "Revive Legatia");
+                Assert.IsTrue(route.ResolveTop(emperor));
+            }
+            Assert.IsTrue(route.IsAroused(emperor));
+            Assert.IsTrue(route.TrySummon(0, xyz, new[] { emperor, shadow }), "Rebuild as Xyz");
+            Assert.IsFalse(route.IsAroused(emperor));
+            if (!rabbit)
+            {
+                var full = route.Fork();
+                for (int k = 0; k < 5; k++) full.Add(159793, 1, field);
+                Assert.IsFalse(full.TryActivate(0, shadow, 0));
+                int token = route.Count;
+                Assert.IsTrue(route.TryActivate(0, shadow, 0), "Wyvern as material");
+                Assert.IsTrue(route.ResolveTop());
+                Assert.AreEqual(159793, route.VisibleId(0, token));
+                Assert.AreEqual(1, route.Controller(token));
+                Assert.IsFalse(route.IsAroused(xyz), "A genderless token cannot enable Arousal");
+            }
+        }
+        List<int> Materials(DuelState s, int host)
+        {
+            var result = new List<int>();
+            for (int i = 0; i < s.Count; i++)
+                if (s.Zone(i) == CardZone.Attached && s.AttachedTo(i) == host) result.Add(i);
+            return result;
+        }
+        void Male(DuelState s, int id) => typeof(DuelState).GetMethod("BindEra",
+            BindingFlags.Instance | BindingFlags.NonPublic).Invoke(s,
+                new object[] { new Dictionary<int,bool> { [id] = false }, null, null, null });
+        var state = new DuelState(db);
+        int prima = state.Add(59791, 0, field);
+        int victim = state.Add(59792, 1, field);
+        int zero = state.Add(159793, 1, field);
+        Assert.IsFalse(state.IsAroused(prima));
+        Assert.IsTrue(state.IsAroused(victim));
+        Assert.IsTrue(state.AddMaterialTokens(prima, 2));
+        var plain = state.Fork();
+        Assert.IsTrue(plain.TryActivate(0, prima, 0, costs: Materials(plain, prima)));
+        Assert.IsTrue(plain.ResolveTop(victim));
+        Assert.AreEqual(8000, plain.Life(1));
+        Assert.IsEmpty(Materials(plain, prima));
+        Male(state, 59792);
+        Assert.IsTrue(state.IsAroused(prima));
+        var offers = new List<Activation>();
+        state.CollectActivations(0, offers);
+        Assert.IsTrue(offers.Exists(a => a.source == prima && a.costs?.Length == 2));
+        Assert.IsTrue(state.TryActivate(0, prima, 0, costs: Materials(state, prima)));
+        Assert.IsTrue(state.ResolveTop(zero));
+        Assert.AreEqual(2, Materials(state, prima).Count, "0 ATK still replenishes two materials");
+        Assert.IsTrue(state.TryActivate(0, prima, 0, costs: Materials(state, prima)));
+        Assert.IsTrue(state.ResolveTop(victim));
+        Assert.AreEqual(8000 - db.GetDefinition(59792).atk, state.Life(1));
+        Assert.AreEqual(2, Materials(state, prima).Count);
+        Assert.IsFalse(state.IsAroused(prima), "The sole opposing male left the field");
+
+        foreach (int shadow in new[] { 59790, 59793 })
+        {
+            state = new DuelState(db);
+            int grave = state.Add(shadow, 0, CardZone.Graveyard);
+            int partner = state.Add(shadow == 59790 ? 59791 : 59794, 0, field);
+            Assert.IsTrue(state.TryActivate(0, grave, 1));
+            Assert.IsTrue(state.ResolveTop(partner));
+            Assert.AreEqual(CardZone.Banished, state.Zone(grave));
+            Assert.IsTrue(state.IsAroused(partner));
+            Assert.AreEqual(2, Materials(state, partner).Count);
+            state.BeginPhase(Phase.Draw, true);
+            Assert.IsFalse(state.IsAroused(partner));
+            Assert.AreEqual(2, Materials(state, partner).Count);
+        }
+        foreach (int side in new[] { 0, 1 })
+        {
+            state = new DuelState(db);
+            int brand = state.Add(79693, 0, CardZone.Hand);
+            int chosen = state.Add(59791, side, field);
+            int top = state.Add(79693, 0, CardZone.Deck);
+            int second = state.Add(99693, 0, CardZone.Deck);
+            Assert.IsTrue(state.TryActivate(0, brand, 0));
+            Assert.IsTrue(state.ResolveTop(chosen));
+            Assert.IsTrue(state.IsAroused(chosen));
+            Assert.AreEqual(side == 1 ? CardZone.Hand : CardZone.Deck, state.Zone(top));
+            Assert.AreEqual(state.Zone(top), state.Zone(second));
+            Assert.AreEqual(CardZone.Graveyard, state.Zone(brand));
+            int female = state.Add(59792, side, CardZone.BackRow);
+            Assert.IsTrue(state.TryActivate(0, brand, 1));
+            Assert.IsTrue(state.ResolveTop(female));
+            Assert.AreEqual(CardZone.Banished, state.Zone(female));
+            Assert.AreEqual(CardZone.Hand, state.Zone(brand));
+            Assert.IsFalse(state.TryActivate(0, brand, 0), "Only the already aroused monster remains");
+        }
+
+        state = new DuelState(db);
+        int attacker = state.Add(59794, 0, field);
+        int other = state.Add(59791, 1, field);
+        int trap = state.Add(99693, 1, CardZone.BackRow, false);
+        int unopened = state.Add(99693, 1, CardZone.BackRow, false);
+        Assert.IsTrue(state.TryActivate(1, trap, 0));
+        Assert.IsTrue(state.ResolveTop());
+        Assert.AreEqual(8000, state.Life(1), "Opening the trap grants no LP");
+        Assert.IsTrue(state.AddMaterialTokens(attacker, 1));
+        int material = Materials(state, attacker)[0];
+        Male(state, 59791);
+        state.BeginPhase(Phase.Battle);
+        Assert.IsTrue(state.TryActivate(0, attacker, 0));
+        Assert.IsFalse(state.TryActivate(1, trap, 1, material), "The responding monster must be male");
+        Male(state, 59794);
+        Assert.IsFalse(state.TryActivate(1, unopened, 1, material), "A Set trap must be opened first");
+        offers.Clear();
+        state.CollectActivations(1, offers);
+        Assert.AreEqual(1, offers.FindAll(a => a.source == trap && a.abilityIndex == 1).Count);
+        Assert.IsTrue(state.TryActivate(1, trap, 1, material));
+        Assert.AreEqual(CardZone.None, state.Zone(material));
+        Assert.IsTrue(state.ResolveTop());
+        Assert.AreEqual(CardZone.Graveyard, state.Zone(attacker));
+        Assert.AreEqual(8000 + db.GetDefinition(59794).atk, state.Life(1));
+        Assert.IsTrue(state.ResolveTop());
+        Assert.AreEqual(field, state.Zone(other));
+
+        var recycle = new DuelState(db);
+        int spent = recycle.Add(99693, 0, CardZone.Graveyard);
+        recycle.Add(59791, 0, CardZone.Graveyard);
+        Assert.IsFalse(recycle.TryActivate(0, spent, 2), "Cannot pay without a revival candidate");
+        Assert.AreEqual(CardZone.Graveyard, recycle.Zone(spent));
+        foreach (var location in new[] { CardZone.Graveyard, CardZone.BackRow })
+        {
+            var route = new DuelState(db);
+            int lure = route.Add(99693, 0, location);
+            int hidden = route.Add(99693, 0, CardZone.BackRow, false);
+            int rabbit = route.Add(59790, 0, field);
+            int xyz = route.Add(59791, 0, CardZone.ExtraDeck);
+            int second = route.Add(59790, 0, field);
+            int opponent = route.Add(159793, 1, field);
+            Assert.IsTrue(route.TrySummon(0, xyz, new[] { rabbit, second }));
+            Assert.IsTrue(route.TryActivate(0, xyz, 0, costs: new[] { rabbit, second }));
+            Assert.IsTrue(route.ResolveTop(opponent));
+            Assert.IsTrue(route.TryActivate(0, rabbit, 1));
+            Assert.IsTrue(route.ResolveTop(xyz));
+            int fallen = route.Add(59794, 0, CardZone.Graveyard);
+            Assert.IsFalse(route.TryActivate(0, hidden, 2));
+            Assert.IsTrue(route.TryActivate(0, lure, 2));
+            Assert.AreEqual(CardZone.Banished, route.Zone(lure));
+            Assert.IsFalse(route.ResolveTop(fallen));
+            Assert.IsTrue(route.PendingChoice);
+            Assert.IsTrue(route.ResolveTop(rabbit));
+            Assert.AreEqual(CardZone.ExtraDeck, route.Zone(fallen));
+            Assert.AreEqual(field, route.Zone(rabbit));
+        }
+    }
+
+    private static void CheckArousal(EraDuelRoster roster, Character_Trainable actor)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var sync = typeof(EraDuelRoster).GetMethod("SyncArousal", flags);
+        var field = typeof(StatsManager).GetField("duelArousal", flags);
+        var stats = actor.Stats;
+        typeof(StatsManager).GetField("owner", flags).SetValue(stats, actor);
+        var statuses = (Dictionary<string, StatusEx_Instance>)typeof(StatsManager)
+            .GetField("_statusInstancesEx", flags).GetValue(stats);
+        var lust = new StatusEx_Instance(new StatusEx_Base
+        {
+            statusID = MemoryManager.MemoryStat_Lust,
+            constant = true, noDisplay = true, capModded = true,
+            variationMode = new StatusEx_Base.Variations
+            {
+                variationType = StatusEx_Base.Status_Variation_Type.statModifiers
+            }
+        }, stats);
+        statuses.Add(MemoryManager.MemoryStat_Lust, lust);
+        Assert.AreEqual(0f, lust.UnclampedSeverity);
+        var db = CardsDB.LoadJson(@"{""data"":[
+            {""id"":39650,""name"":""Shared"",""type"":""Effect Monster""},
+            {""id"":11,""name"":""Source"",""type"":""Effect Monster"",""abilities"":[
+                {""id"":""apply"",""from"":""Monster"",""target"":{""zone"":""Monster"",""side"":""Either"",""faceUp"":true,""filter"":{""aroused"":false}},
+                 ""steps"":[{""$type"":""Modify"",""use"":""Target"",""change"":""Arousal""}]},
+                {""id"":""clear"",""from"":""Monster"",""target"":{""zone"":""Monster"",""side"":""Either"",""filter"":{""aroused"":true}},
+                 ""steps"":[{""$type"":""Modify"",""use"":""Target"",""change"":""ClearArousal""}]},
+                {""id"":""hide"",""from"":""Monster"",""steps"":[{""$type"":""Rule"",""kind"":""Silvera""}]},
+                {""id"":""remove"",""from"":""Monster"",""target"":{""zone"":""Monster"",""side"":""Opponent""},
+                 ""steps"":[{""$type"":""Move"",""use"":""Target"",""to"":""Graveyard""}]}]},
+            {""id"":12,""name"":""Passive"",""type"":""Effect Monster"",""supportRules"":{""aroused"":true,
+                ""condition"":{""zone"":""Monster"",""side"":""Opponent"",""faceUp"":true}}}
+        ]}");
+        var state = new DuelState(db);
+        int source = state.Add(11, 0, CardZone.Monster);
+        int a = state.Add(39650, 0, CardZone.Monster);
+        int b = state.Add(39650, 1, CardZone.Monster);
+        int passive = state.Add(12, 0, CardZone.Monster);
+        Stat_Modifier Sync()
+        {
+            sync.Invoke(roster, new object[] { state, true });
+            return (Stat_Modifier)field.GetValue(actor.Stats);
+        }
+        void Resolve(int index, int target = -1)
+        {
+            Assert.IsTrue(state.TryActivate(0, source, index, target: target), "Activate " + index);
+            Assert.IsTrue(state.ResolveTop());
+        }
+        Assert.IsTrue(state.IsAroused(passive), "An unbound card still has its own status");
+        Assert.IsNull(Sync());
+        Resolve(0, a);
+        Assert.IsTrue(state.IsAroused(a));
+        Assert.IsFalse(state.IsAroused(b));
+        var bonus = Sync();
+        Assert.AreEqual(MemoryManager.MemoryStat_Lust, bonus.statID);
+        Assert.AreEqual(Stat_Modifier.StatMod_Type.addBase, bonus.type);
+        Assert.AreEqual(3f, bonus.ValueFloat);
+        Assert.AreEqual(3f, lust.UnclampedSeverity);
+        Assert.IsFalse(state.TryActivate(0, source, 0, target: a));
+        Assert.IsFalse(state.TryActivate(0, source, 1, target: b));
+        Resolve(0, b);
+        Assert.AreSame(bonus, Sync());
+        Assert.AreEqual(3f, lust.UnclampedSeverity);
+        Resolve(1, a);
+        Assert.IsFalse(state.IsAroused(a));
+        Assert.IsTrue(state.IsAroused(b));
+        Assert.AreSame(bonus, Sync());
+        var next = state.Fork();
+        next.BeginPhase(Phase.Draw, true);
+        Assert.IsFalse(next.IsAroused(b));
+        Assert.IsTrue(next.IsAroused(passive));
+        Assert.IsTrue(state.IsAroused(b));
+        Assert.AreSame(bonus, field.GetValue(actor.Stats));
+        var beforeHide = state.Fork();
+        Resolve(2);
+        Assert.IsFalse(state.IsAroused(b));
+        Assert.IsFalse(state.IsAroused(passive));
+        Assert.IsNull(Sync());
+        Assert.AreEqual(0f, lust.UnclampedSeverity);
+        state = beforeHide;
+        Assert.IsNotNull(Sync());
+        Resolve(3, b);
+        Assert.AreEqual(CardZone.Graveyard, state.Zone(b));
+        Assert.IsFalse(state.IsAroused(b));
+        Assert.IsNull(Sync());
+        Resolve(0, a);
+        Assert.IsNotNull(Sync());
+        roster.Release(null);
+        Assert.IsNull(field.GetValue(actor.Stats));
+        Assert.AreEqual(0f, lust.UnclampedSeverity);
+    }
+
     public static void Run()
     {
         const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
@@ -60,6 +364,14 @@ public sealed class EraRosterChecks
             roster.BindDuelist(1, 42);
 
             var saved = JsonConvert.SerializeObject(roster);
+            var priorSerializer = scr_System_Serializer.current;
+            try
+            {
+                scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+                scr_System_Serializer.current.MasterList = new MasterList();
+                CheckArousal(roster, second);
+            }
+            finally { scr_System_Serializer.current = priorSerializer; }
             var loaded = JsonConvert.DeserializeObject<EraDuelRoster>(saved);
             loaded.Configure(definitions);
             Assert.AreSame(first, loaded.ResolveDuelist(0));
@@ -165,10 +477,9 @@ public sealed class EraRosterChecks
             Assert.IsNotNull(validated);
             Assert.AreSame(campaign.ActiveDuel, validated.Save);
             Assert.IsEmpty(removed);
-            var phone = host.AddComponent<scr_panel_Cellphone>();
-            typeof(scr_panel_Cellphone).GetMethod("LoadDuelSession", fields).Invoke(phone, new object[] { first });
-            Assert.AreSame(validated, typeof(scr_panel_Cellphone).GetField("duelHost", fields).GetValue(phone));
-            typeof(scr_panel_Cellphone).GetMethod("DetachDuel", fields).Invoke(phone, null);
+            DuelSession.Current.LoadDuelSession(first);
+            Assert.AreSame(validated, DuelSession.Current.duelHost);
+            DuelSession.Current.DetachDuel();
 
             // An illegal move discards the new session and its own temporary,
             // leaving the projection, unrelated actor and earlier save intact.

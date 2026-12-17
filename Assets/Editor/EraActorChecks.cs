@@ -13,8 +13,9 @@ public static class EraActorChecks
         var names = JObject.Parse(File.ReadAllText(Path.Combine(root, "era_duel_loc.json")))["Dictionary"]["Entries"];
         void Check(string id, string gender, string race, bool dedicated)
         {
-            var actor = JsonConvert.DeserializeObject<Character_SerializableTrainable>(
-                File.ReadAllText(Path.Combine(root, id + ".json")));
+            string json = File.ReadAllText(Path.Combine(root, id + ".json"));
+            Assert.IsFalse(json.Contains("eraOcgId"), id + " must not claim cards");
+            var actor = JsonConvert.DeserializeObject<Character_SerializableTrainable>(json);
             Assert.AreEqual(id, actor.baseID);
             Assert.AreEqual(gender, actor.Template.Appearance.ToString());
             Assert.AreEqual(race, actor.race);
@@ -48,5 +49,15 @@ public static class EraActorChecks
         }
         Assert.IsNull(EraDuelActors.TemplateId(39771, new CardsDB.CardInfo { race = "Spellcaster" }));
         Assert.IsNull(EraDuelActors.FindProjection(39650));
+
+        // Cards name their character; every card of that identity shares it.
+        Assert.AreEqual("Campaign1_Char_Ako", EraDuelActors.Character(6033));
+        Assert.AreEqual("Campaign1_Char_Yuuka", EraDuelActors.Character(6007));
+        Assert.AreEqual("era_duel_1880", EraDuelActors.Character(1880));
+        CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_1880"), 60303688);
+        CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_1880"), 39630);
+        Assert.IsNull(EraDuelActors.Character(6003));
+        Assert.IsNull(EraDuelActors.Character(39771));
+        Assert.IsEmpty(EraDuelActors.CardsOf("missing"));
     }
 }

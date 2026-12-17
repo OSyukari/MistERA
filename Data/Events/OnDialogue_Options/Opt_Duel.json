@@ -1,0 +1,83 @@
+{
+    "_doc": "Generic 'Duel' dialogue option. Offered when the current target is conscious and can sit at the duel menu (canDuel: duel system loaded, not a temporary actor). The player challenges the target, who asks back whether the player is sure; each answer gets its own follow-up line before the event ends. Yes opens the phone's duel setup (StartDuel) with the player as duelist 1 and the target as duelist 2, once the room view is back - decks, rules and first turn are still picked there.",
+    "Events": {
+        "list": [
+            {
+                "ID": "Opt_Duel",
+                "allowDuplicate": false,
+                "trigger": "OnDialogue_Options",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "exists" ] },
+                        { "parameters": [ "isPlayer" ] }
+                    ]
+                },
+                "TargetValidators": [
+                    {
+                        "refkeys": [ "opponent" ],
+                        "baseScope": "CurrentTarget",
+                        "chara_conditions": [
+                            { "parameters": [ "exists" ] },
+                            { "parameters": [ "excludePlayer" ] },
+                            { "parameters": [ "isConscious" ] },
+                            { "parameters": [ "canDuel" ] }
+                        ],
+                        "minTargetCount": 1
+                    }
+                ],
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "UISpec": { "portraitRefKey": "opponent", "selfTags": [ "focused" ] },
+                        "question": "Opt_Duel_question",
+                        "options": [
+                            {
+                                "option": "Opt_Duel_yes",
+                                "isDefaultAccept": true,
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "duel_start" ] } ]
+                            },
+                            {
+                                "option": "Opt_Duel_no",
+                                "isDefaultCancel": true,
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "duel_abort" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "duel_start",
+                        "UISpec": { "portraitRefKey": "opponent", "selfTags": [ "relaxed" ] },
+                        "line": "Opt_Duel_start",
+                        "Results": [
+                            { "Type": "StartDuel", "arguments": [ "self", "opponent" ] },
+                            { "Type": "EventEnd" }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "duel_abort",
+                        "UISpec": { "portraitRefKey": "opponent", "selfTags": [ "relaxed" ] },
+                        "line": "Opt_Duel_abort",
+                        "Results": [
+                            { "Type": "EventEnd" }
+                        ],
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "Opt_Duel": "决斗",
+                "Opt_Duel_question": "$self.name$拿出卡组，向$opponent.name$提出了决斗。\n「你确定要和我决斗吗？」",
+                "Opt_Duel_yes": "确定",
+                "Opt_Duel_no": "还是算了",
+                "Opt_Duel_start": "$opponent.name$洗好卡组，在$self.name$对面坐了下来。\n「既然如此——决斗！」",
+                "Opt_Duel_abort": "$self.name$把卡组收了回去。\n「什么嘛，那下次再说吧。」$opponent.name$耸了耸肩。"
+            }
+        }
+    }
+}

@@ -1766,6 +1766,8 @@ public class Character_Body
     }
 
     [JsonIgnore] public long ClimaxOccurrenceCount { get; private set; }
+    [JsonIgnore] public float LastClimaxIntensity { get; private set; }
+    [JsonIgnore] public int LastClimaxPartCount { get; private set; }
     [JsonIgnore] public bool ClimaxStartedThisRound { get; private set; }
     [JsonIgnore] MessageCollect eventActCollector;
 
@@ -1938,11 +1940,13 @@ public class Character_Body
             List<string> allClimaxComTags = new List<string>();
             // induced ovulation is triggered by vaginal stimulation only (Womb_Induced.NotifyClimax)
             bool vClimax = false;
+            int climaxParts = 0;
             foreach (var part in this.Internals)
             {
 
                 if (part.Sensitivity != "" && (int)Owner.Stats.GetStatusSeverityByStringMatch(part.Sensitivity) >= Owner.Stats.CumThreshold)
                 {
+                    climaxParts++;
                     if (part.Base.sensitivityClassString == "V") vClimax = true;
 
                     ConcatenateClimax(ref climaxKeywords, part.Sensitivity);// climaxKeywords.Add("Strong Climax "+ part.Sensitivity);
@@ -2102,6 +2106,12 @@ public class Character_Body
                         allClimaxOwnerTags.AddRange(selfTag);
                     }
                 }
+            }
+
+            if (climaxParts > 0)
+            {
+                LastClimaxIntensity = intensity;
+                LastClimaxPartCount = climaxParts;
             }
 
             if (Climax) Owner.Stats.Climaxing.SeverityAdd(Cum ? 2 : 7);

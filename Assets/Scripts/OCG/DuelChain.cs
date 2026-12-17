@@ -31,12 +31,18 @@ namespace MistEra.Duels
             internal int[] targets, versions;
             internal int[] shuffleChoices;
             internal int bounces, pageSecond, summonGroup;
+            // Monster summoned by this link's resolution, for later steps and schedules.
+            internal int summoned, summonedVersion;
             internal int triggeringAttack;
             internal int paidSlot;
             internal int eraHost, eraHostVersion;
             internal bool wasSet, grouped;
             internal int blockedTypes, paidCount;
             internal bool disciplePrompt, discipleChecked, expulsionPrompt, expulsionChecked;
+            internal DuelAbility copiedAbility;
+            internal int copiedSource, setupGoal;
+            internal int[] setupPicked;
+            internal int[] eventGroup;
         }
         private readonly List<Link> chain = new List<Link>();
         private readonly List<Link> cleanup = new List<Link>();
@@ -46,6 +52,10 @@ namespace MistEra.Duels
         public bool TopActivationNegated => chain.Count != 0 && chain[chain.Count - 1].activationNegated;
         public bool TopEffectNegated => chain.Count != 0 && chain[chain.Count - 1].effectNegated;
 
+        // Optional diagnostics. Bridge builds omit the live duel log entirely.
+        partial void RecordResolution(bool negated);
+        partial void BeginResolutionTiming();
+
         private static bool SideMatches(Side side, int player, int other)
             => side == Side.Either || (side == Side.Mine) == (player == other);
 
@@ -53,18 +63,22 @@ namespace MistEra.Duels
         // cannot prove a property of the card, including a negative type test.
         private static bool UnrestrictedCard(CardQuery q) =>
             q != null && q.filter == null && q.alternativeFilter == null && !q.self &&
-            !q.faceUp && !q.faceUpOnField && !q.center && !q.differentCostAttribute && !q.withSynchro &&
-            !q.canBanish && !q.sameRaceAsFirst && !q.firstChoiceOnly && q.attackOrDefense == null &&
+            !q.faceUp && !q.faceUpOnField && !q.faceDownOnField && !q.attackOnlyTrap && !q.center && !q.differentCostAttribute && !q.withSynchro &&
+            !q.canBanish && !q.canTribute && !q.freesMainZone && !q.canSpecial && !q.defensePosition && !q.sameRaceAsFirst && !q.firstChoiceOnly && !q.excludeFirst && q.attackOrDefense == null &&
             q.exceptType == null && q.currentLevelLimit == null && q.minCurrentLevel == null &&
             !q.mainMonster && !q.differentFromGrave && !q.trapDestination && !q.summonedFromExtra &&
             !q.extraMonster && !q.includeRitual && q.maxAttack == null && q.minAttack == null &&
-            !q.equipped && !q.attachedToSelf && !q.special && !q.faceDownOr && !q.revivable && !q.silenceable;
+            !q.equipped && !q.attachedToSelf && !q.special && !q.faceDownOr && !q.revivable && !q.silenceable && !q.fromEventGroup;
 
         internal bool AnyHandTarget(int player, int slot, CardQuery query) =>
             OpeningProjection && Has(slot) && cards[slot].card == AnonymousCard &&
             Controller(slot) == player && Zone(slot) == CardZone.Hand && UnrestrictedCard(query) &&
             query.Includes(CardZone.Hand);
 
+        private bool MatchesArousal(CardFilter filter, int slot) =>
+            filter.aroused is not bool expected || IsAroused(slot) == expected;
+
+        private readonly int[] leavingOne = new int[1];
         private bool Matches(CardQuery query, int player, int source, int slot, bool targeting)
         {
             if (!Has(slot) || query.excludeSelf && slot == source || query.self && slot != source) return false;
@@ -74,8 +88,18 @@ namespace MistEra.Duels
             if (query.attackOrDefense.HasValue && query.attackOrDefense != cards[slot].card.atk &&
                 query.attackOrDefense != cards[slot].card.def) return false;
             if (query.exceptType == cards[slot].card.type ||
-                query.canBanish && !CanMove(slot, CardZone.Banished, MoveReason.Banish)) return false;
+                query.canBanish && !CanMove(slot, CardZone.Banished, MoveReason.Banish) ||
+                query.canTribute && !CanMove(slot, CardZone.Graveyard, MoveReason.Tribute)) return false;
+            if (query.freesMainZone)
+            {
+                leavingOne[0] = slot;
+                if (Placement(player, false, false, leavingOne) < 0) return false;
+            }
             if (!query.Includes(Zone(slot))) return false;
+            // Material tokens have no printed characteristics, including zero-valued stats.
+            if (IsMaterialToken(slot) && (query.filter != null || query.alternativeFilter != null ||
+                query.attackOrDefense.HasValue || query.maxAttack.HasValue || query.minAttack.HasValue ||
+                query.exceptType != null || query.canBanish || query.revivable || query.canSpecial || query.silenceable)) return false;
             if (query.filter?.eraGender != null && !CardFilter.MatchesEraGender(query.filter.eraGender, EraGender(slot))) return false;
             ref readonly var c = ref cards.Read(slot);
             if (query.trapDestination && ((c.zone == CardZone.Graveyard) != (c.player == player) ||
@@ -84,6 +108,7 @@ namespace MistEra.Duels
                 query.maxAttack.HasValue && (!c.up || Attack(slot) > query.maxAttack.Value) ||
                 query.minAttack.HasValue && (!c.up || Attack(slot) < query.minAttack.Value) ||
                 query.differentFromGrave && GraveContains(player, c.card.id)) return false;
+            if (query.weakerOpponentExists && !WeakerOpponent(player, slot)) return false;
             if (c.zone == CardZone.Banished && !c.up && query.filter != null) return false;
             if (c.card == AnonymousCard && (c.zone != CardZone.Hand || !UnrestrictedCard(query) ||
                 targeting && !AnyHandTarget(player, slot, query)))
@@ -91,6 +116,8 @@ namespace MistEra.Duels
             if (!SideMatches(query.side, player,
                     c.zone == CardZone.Attached && Has(c.parent) ? Controller(c.parent) : c.player) ||
                 query.faceUpOnField && Field(c.zone) && !c.up ||
+                query.faceDownOnField && Field(c.zone) && c.up ||
+                query.attackOnlyTrap && !IsAttackOnlyNormalTrap(c.card) ||
                 query.center && (MonsterPosition(slot) != 2 || Level(slot) == 0) ||
                 query.currentLevelLimit.HasValue && (Level(slot) == 0 || Level(slot) > query.currentLevelLimit) ||
                 query.minCurrentLevel.HasValue && Level(slot) < query.minCurrentLevel ||
@@ -98,30 +125,54 @@ namespace MistEra.Duels
                 query.faceUp && !c.up || query.equipped && !IsEquip(slot) ||
                 query.attachedToSelf && c.parent != source || query.special && !c.special ||
                 query.revivable && !SpecialCandidate(player, slot) || query.silenceable && !CanSilence(slot) ||
+                query.canSpecial && !EligibleSpecialSummon(player, slot) ||
+                query.defensePosition && (c.zone != CardZone.Monster || !(c.defending || !c.up)) ||
                 targeting && (HasChange(slot, Change.PreventTarget) || !CanTarget(player, slot) ||
                     !PassesTargetShield(player, source, slot))) return false;
             if (query.faceDownOr && !c.up && Field(c.zone)) return true;
             // A monster being treated as an Equip Spell has no monster race
             // on the field. The face-down alternative above remains legal.
-            if (c.zone == CardZone.BackRow && c.up && !string.IsNullOrEmpty(query.filter?.race))
+            // A real Spell/Trap keeps its kind, such as a Continuous Spell.
+            if (c.zone == CardZone.BackRow && c.up && !string.IsNullOrEmpty(query.filter?.race) &&
+                c.card.type.Contains("Monster"))
                 return false;
             // A private search may inspect the player's own deck. Never offer private opposing slots.
             if (player != c.player && VisibleId(player, slot) == 0 &&
                 (!Field(c.zone) || query.filter != null)) return false;
             if (query.filter?.tag == MachineTag && (c.machine.converted || MachineEquipment(slot)))
-                return (!query.filter.monster || c.zone == CardZone.Monster) && query.filter.MatchesReferences(c.card);
+                return MatchesArousal(query.filter, slot) && (!query.filter.monster || c.zone == CardZone.Monster) &&
+                    query.filter.MatchesReferences(c.card);
             if (query.filter == null) return true;
-            if (c.zone == CardZone.BackRow && query.filter.tag == "ToonWorld") return IsToonWorld(slot);
+            if (c.zone == CardZone.BackRow && query.filter.tag == "ToonWorld")
+                return MatchesArousal(query.filter, slot) && IsToonWorld(slot);
             if (c.zone == CardZone.Monster && c.up && query.filter.tag == "Toon" && query.filter.monster)
-                return IsToonMonster(slot);
+                return MatchesArousal(query.filter, slot) && IsToonMonster(slot);
             int name = CurrentNameId(slot);
             var inactive = name == c.card.id ? c.card.supportRules?.nameTags : null;
             bool tuner = IsTuner(slot);
+            CardAttribute? element = CurrentAttribute(slot);
+            string currentRace = raceChangePresent ? CurrentRace(slot) : null;
             if (query.alternativeZone != CardZone.None)
-                return (c.zone == query.alternativeZone ? query.alternativeFilter : query.filter)
-                    ?.Matches(c.card, c.continuousSpell, tuner, name, inactive) == true;
-            return query.filter.Matches(c.card, c.continuousSpell, tuner, name, inactive) ||
-                query.alternativeFilter?.Matches(c.card, c.continuousSpell, tuner, name, inactive) == true;
+            {
+                var selected = c.zone == query.alternativeZone ? query.alternativeFilter : query.filter;
+                return selected?.Matches(c.card, c.continuousSpell, tuner, name, inactive, element, currentRace) == true &&
+                    MatchesArousal(selected, slot);
+            }
+            return query.filter.Matches(c.card, c.continuousSpell, tuner, name, inactive, element, currentRace) &&
+                    MatchesArousal(query.filter, slot) ||
+                query.alternativeFilter?.Matches(c.card, c.continuousSpell, tuner, name, inactive, element, currentRace) == true &&
+                    MatchesArousal(query.alternativeFilter, slot);
+        }
+
+        // Another face-up monster the opponent controls has ATK at most this card's.
+        private bool WeakerOpponent(int player, int slot)
+        {
+            if (!Has(slot) || !cards[slot].up) return false;
+            int attack = Attack(slot);
+            for (int i = 0; i < Count; i++)
+                if (i != slot && Zone(i) == CardZone.Monster && Controller(i) != player && cards[i].up && Attack(i) <= attack)
+                    return true;
+            return false;
         }
 
         private bool EventFor(DuelAbility a, int player, int source, out Occurrence found, int target = -1)
@@ -144,12 +195,19 @@ namespace MistEra.Duels
                     !cards[e.slot].up || Level(e.slot) == 0 || Level(e.slot) == declaration.level)) continue;
                 if (a.eventExceptType != null && Has(e.slot) && cards[e.slot].card.type == a.eventExceptType) continue;
                 if (a.destroyedBy != 0 && a.destroyedBy != e.effectId) continue;
+                if (a.eventNotSelf && e.slot == source || a.eventWasFaceUp && (!e.wasFaceUp || e.from != CardZone.Monster) ||
+                    a.eventNotDrawn && e.drawn || a.eventNotCost && e.cost ||
+                    a.eventProperProcedure && (!StillHere(e.slot, e.revision) || !cards[e.slot].procedure)) continue;
                 if (a.destroyedOther && (e.slot == source || !Field(e.from) || !e.battle && e.effectPlayer != 1 - player))
                     continue;
                 if (a.synchroMaterial && !e.synchroMaterial) continue;
                 if (a.fusionMaterial && !e.fusionMaterial) continue;
-                if (a.eventByEffect && e.effectId == 0 || a.fromHandOrField && e.from != CardZone.Hand && !Field(e.from))
+                if (a.eventByEffect && e.effectId == 0 || a.fromHandOrField && e.from != CardZone.Hand && !Field(e.from) ||
+                    a.eventFromHand && e.from != CardZone.Hand || a.eventAsCost && !e.cost)
                     continue;
+                if (a.eventNormalTrapLeave && (e.from != CardZone.Monster || e.to == CardZone.Monster ||
+                    e.effectPlayer != player || !e.normalTrapEffect)) continue;
+                if (!LabrynthEvent(player, source, a, e)) continue;
                 if (a.destroyedBattleOpponent)
                 {
                     if (!BattleParticipant(source) || e.slot != (source == attacking ? defending : attacking)) continue;
@@ -164,6 +222,7 @@ namespace MistEra.Duels
                     a.onFieldBefore && !Field(e.from) || a.alreadyPresent && cards[source].movedAt >= e.stamp) continue;
                 if (a.on != e.kind && !(a.on == DuelEvent.Moved && e.slot >= 0 && e.from != e.to) &&
                     !(a.on == DuelEvent.LeftExtraDeck && e.from == CardZone.ExtraDeck) &&
+                    !(a.on == DuelEvent.Added && a.eventNotDrawn && e.to == CardZone.Hand && e.from != CardZone.Hand) &&
                     !(a.on == DuelEvent.Summoned && e.kind == DuelEvent.Special) &&
                     !(a.on == DuelEvent.SentToGrave && e.to == CardZone.Graveyard) &&
                     !(a.on == DuelEvent.Banished && e.to == CardZone.Banished)) continue;
@@ -174,7 +233,9 @@ namespace MistEra.Duels
                 if (dogmaPresent && !DogmaEvent(source, a, e, window)) continue;
                 if (a.eventFilter != null && !(!a.eventCardOnly && (e.kind == DuelEvent.Attack ||
                     e.kind == DuelEvent.BattleDamage || e.kind == DuelEvent.Battled) ?
-                    BattleInvolves(a.eventFilter, e) : Has(e.slot) && a.eventFilter.Matches(cards[e.slot].card))) continue;
+                    BattleInvolves(a.eventFilter, e) : Has(e.slot) && a.eventFilter.Matches(cards[e.slot].card, false,
+                        currentAttribute: e.fieldAttribute, currentRace: e.fieldRace) &&
+                    MatchesArousal(a.eventFilter, e.slot))) continue;
                 if (a.battleDestroyed && !e.battle || a.battleParticipant &&
                     (!BattleParticipant(source) || defending < 0 &&
                         (a.on == DuelEvent.Attack || a.on == DuelEvent.DamageStepStart))) continue;
@@ -246,7 +307,7 @@ namespace MistEra.Duels
                 (uint)index >= (uint)cards[source].card.abilities.Count) return false;
             ref readonly var c = ref cards.Read(source);
             a = c.card.abilities[index];
-            if (c.zone == CardZone.None || !a.delayedSearch && a.from != c.zone && a.alternateFrom != c.zone)
+            if (c.zone == CardZone.None || !a.delayedSearch && !a.MatchesFrom(c.zone))
                 return false;
             if (hasEra && !MachineAvailable(player, source, a)) return false;
             if (c.card.archetype == Dogmarra && !DogmarraAvailable(player, source, a)) return false;
@@ -256,7 +317,9 @@ namespace MistEra.Duels
             if (a.delayedSearch ? c.searchTurn != Turn || c.searchPlayer != player :
                 c.player != player || c.tbLock == Turn || c.continuousSpell && !(c.seedSack && a.from == CardZone.BackRow)) return false;
             if (!ZoneEffectAvailable(player, source, a) || !BrandedAvailable(player, source, a) ||
-                !WitchAvailable(a, player, source) || !ForestAvailable(player, source, a)) return false;
+                !WitchAvailable(a, player, source) || !ForestAvailable(player, source, a) ||
+                !LabrynthAvailable(player, source, a) || !BlueArchiveAvailable(player, source, a) ||
+                BlueArchiveBlockedActivation(source, a)) return false;
             if (CurrentDamageStep != DamageStep.None && !DamageTimingAllows(source, a)) return false;
             if (c.zone == CardZone.Monster && !c.up && !a.delayedSearch) return false;
             if (c.card.id == ToonSoldier && a.id == "banish" && attackers.Contains((source, c.revision)))
@@ -290,6 +353,11 @@ namespace MistEra.Duels
             if ((a.ownTurn && ActivePlayer != player) ||
                 (a.phase != Phase.Any && a.phase != CurrentPhase) || ActivationLifeCost(player, a) > life[player] ||
                 (a.limit != Limit.None && used.Contains(Key(source, player, a)))) return false;
+            if (a.spellActivatedThisTurn && !SpellActivatedThisTurn) return false;
+            if (a.usesNormalMaterials && (c.normalMaterials <= 0 || MaterialUseCount(player, source, a.id) >= c.normalMaterials))
+                return false;
+            if (a.properProcedure && (c.zone == CardZone.ExtraDeck && ProcedureUsed(player, source) || !CanSpecial(player, c.card, c.zone)))
+                return false;
             if ((ActivePlayer != player || CurrentPhase != Phase.Main || chain.Count != 0) &&
                 (a.timing == Timing.Main || a.fastRequires != null && !Exists(a.fastRequires, player, source)))
                 return false;
@@ -318,12 +386,58 @@ namespace MistEra.Duels
                 if (needed > 0) return false;
             }
             // A future opponent event is conditional. Own triggers still need a real event.
-            return capacity && a.eventSide == Side.Opponent && !a.eventSelf ||
-                EventFor(a, player, source, out trigger);
+            bool ready = capacity && a.eventSide == Side.Opponent && !a.eventSelf || EventFor(a, player, source, out trigger);
+            if (!ready) return false;
+            int[] group = null;
+            return !UsesEventGroup(a) || CollectEventGroup(trigger, a.eventFilter, ref group) > 0;
+        }
+
+        private static bool UsesEventGroup(DuelAbility a)
+        {
+            foreach (var step in a.steps)
+                if (step is CardAction { choice: { fromEventGroup: true } }) return true;
+            return false;
+        }
+
+        private int CollectEventGroup(Occurrence trigger, CardFilter filter, ref int[] group)
+        {
+            int count = 0;
+            if (trigger.slot < 0) return count;
+            var window = chain.Count == 0 ? events : triggerWindow;
+            for (int i = 0; i < window.Count; i++)
+            {
+                var e = window[i];
+                if (e.slot < 0 || !e.cost || e.from != CardZone.Hand || e.to != CardZone.Graveyard ||
+                    e.batch != trigger.batch || !StillHere(e.slot, e.revision) ||
+                    !cards[e.slot].card.type.Contains("Monster") ||
+                    filter != null && !filter.Matches(cards[e.slot].card)) continue;
+                if (group == null) { count++; continue; }
+                Array.Resize(ref group, count * 2 + 2);
+                group[count * 2] = e.slot;
+                group[count * 2 + 1] = e.revision;
+                count++;
+            }
+            return count;
+        }
+
+        private int[] EventGroupFor(Occurrence trigger, DuelAbility a)
+        {
+            int[] group = Array.Empty<int>();
+            return CollectEventGroup(trigger, a.eventFilter, ref group) == 0 ? null : group;
+        }
+
+        private bool InEventGroup(Link link, int slot)
+        {
+            var group = link.eventGroup;
+            if (group == null) return false;
+            for (int i = 0; i < group.Length; i += 2)
+                if (group[i] == slot) return StillHere(slot, group[i + 1]);
+            return false;
         }
 
         private bool CostAllowed(DuelAbility a, int player, int source, int cost)
             => a.cost == null ? cost == -1 : WitchSubstitute(a, player, source, cost) || Matches(a.cost, player, source, cost, false) &&
+                (!IsMaterialToken(cost) || a.detach > 0 && a.cost.zone == CardZone.Attached) &&
                 (!(a.steps[0] is EraAction { kind: GoblinEffect.ReturnRope }) ||
                     Has(AttachedTo(cost)) && EraGender(AttachedTo(cost)) == "Female") &&
                 (!(a.steps[0] is TacticsAction { kind: Tactic.Droplet }) &&
@@ -331,13 +445,50 @@ namespace MistEra.Duels
                     cards[cost].card.type != "Token" && !cards[cost].banishOnLeave &&
                     !(cards[cost].card.id == Vidolium && Field(Zone(cost)))) &&
                 (cards[cost].card != AnonymousCard || a.payAs == MoveReason.Discard && a.cost.zone == CardZone.Hand) &&
+                (!a.properProcedure || a.costCount > 1 || Placement(player, Zone(source) == CardZone.ExtraDeck, cards[source].card.linkRating > 0, new[] { cost }) >= 0) &&
                 CanMove(cost, a.payTo, a.payAs);
+
+        private bool ValidMultiCosts(int player, int source, DuelAbility a, IReadOnlyList<int> costs)
+        {
+            if (costs == null || costs.Count != a.costCount) return false;
+            for (int i = 0; i < costs.Count; i++)
+            {
+                if (!CostAllowed(a, player, source, costs[i])) return false;
+                for (int j = 0; j < i; j++) if (costs[j] == costs[i]) return false;
+            }
+            return !a.inherent || Placement(player, Zone(source) == CardZone.ExtraDeck, cards[source].card.linkRating > 0, costs) >= 0;
+        }
+
+        private void CollectMultiCosts(int player, int source, int index, DuelAbility a, List<Activation> offers)
+        {
+            var group = new List<int>(a.costCount);
+            void Search(int start)
+            {
+                if (group.Count == a.costCount)
+                {
+                    if (!ValidMultiCosts(player, source, a, group)) return;
+                    int first = ToonFirstTribute(group);
+                    if (TargetAllowed(a, player, source, -1, first, group.Count))
+                        offers.Add(new Activation(source, index, -1, -1, cards[first].card.id, costs: group.ToArray()));
+                    return;
+                }
+                for (int i = start; i < Count; i++)
+                {
+                    if (!CostAllowed(a, player, source, i)) continue;
+                    group.Add(i);
+                    Search(i + 1);
+                    group.RemoveAt(group.Count - 1);
+                }
+            }
+            Search(0);
+        }
 
         private DuelState Preview(DuelAbility a, int player, int source, int cost)
         {
             if (a.target == null && !(a.steps[0] is CardAction { use: Use.Choose }) &&
-                !(a.steps[0] is ElfnoteAction { kind: ElfnoteKind.Call })) return this;
-            if (cost < 0 && !a.selfTribute && (cards[source].up || !Field(Zone(source)))) return this;
+                !(a.steps[0] is ElfnoteAction { kind: ElfnoteKind.Call }) &&
+                !(a.steps[0] is LabrynthAction { kind: LabrynthKind.AriasDeploy })) return this;
+            if (cost < 0 && !a.selfTribute && !a.selfToGrave && (cards[source].up || !Field(Zone(source)))) return this;
             var preview = Fork();
             preview.Pay(a, player, source, cost);
             return preview;
@@ -372,19 +523,31 @@ namespace MistEra.Duels
                 return;
             }
             int payment = ActivationLifeCost(player, a);
+            if (a.play && Zone(source) == CardZone.BackRow && !cards[source].up &&
+                cards[source].card.type == "Trap Card" && cards[source].setTurn == Turn &&
+                !a.allowSetTurn && !cards[source].setTurnFree &&
+                !(cards[source].setTurnRequirement != null && Exists(cards[source].setTurnRequirement, player, source)))
+                ConsumeCooclock(player);
             if (a.play && Zone(source) == CardZone.Hand) Move(source, CardZone.BackRow, MoveReason.Move);
             var c = cards[source];
             if (Field(c.zone)) c.up = true;
             if (a.onceFaceUp) c.usedFaceUp = true;
             if (c.zone == CardZone.Monster && !a.inherent) c.activatedTurn = Turn;
             cards[source] = c;
-            if (a.selfBanish) Move(source, CardZone.Banished, MoveReason.Banish);
-            if (a.selfTribute) Move(source, CardZone.Graveyard, MoveReason.Tribute);
+            bool cooclockSource = IsCooclockTriggerSource(a, c.card);
+            if (a.selfBanish) Move(source, CardZone.Banished, MoveReason.Banish, cost: true);
+            if (a.selfTribute) Move(source, CardZone.Graveyard, MoveReason.Tribute, cost: true);
+            if (a.selfToGrave)
+            {
+                bool fromHand = Zone(source) == CardZone.Hand;
+                if (Move(source, CardZone.Graveyard, MoveReason.Move, cost: true) && fromHand && cooclockSource)
+                    MarkCooclockCost(player);
+            }
             for (int i = 0, remaining = a.banishDeckCost; remaining > 0;)
             {
                 int slot = deck[i];
                 if (Controller(slot) != player) { i++; continue; }
-                Move(slot, CardZone.Banished, MoveReason.Banish);
+                Move(slot, CardZone.Banished, MoveReason.Banish, cost: true);
                 var removed = cards[slot];
                 removed.up = false;
                 cards[slot] = removed;
@@ -393,16 +556,26 @@ namespace MistEra.Duels
             if (cost >= 0)
             {
                 bool searched = Zone(cost) == CardZone.Deck;
-                if (!PayWitchSubstitute(a, player, source, cost)) Move(cost, a.payTo, a.payAs);
-                if (a.payTo == CardZone.Graveyard) BrandedPaid(source, cost);
+                bool fromHand = Zone(cost) == CardZone.Hand;
+                if (a.detach > 0) DetachMaterial(cost);
+                else if (!PayWitchSubstitute(a, player, source, cost)) Move(cost, a.payTo, a.payAs, cost: true);
+                if (a.payTo == CardZone.Graveyard)
+                {
+                    BrandedPaid(source, cost);
+                    if (fromHand && cooclockSource && Zone(cost) == CardZone.Graveyard)
+                        MarkCooclockCost(player);
+                }
                 if (searched || Zone(cost) == CardZone.Deck) Shuffle(player);
             }
             Adjust(player, -payment);
         }
 
-        private bool TargetAllowed(DuelAbility a, int player, int source, int target, int cost, int paidCount = 1)
+        private bool TargetAllowed(DuelAbility a, int player, int source, int target, int cost, int paidCount = 1,
+            Occurrence trigger = default)
         {
             if (dogmaPresent && !DogmaTarget(player, source, target, a)) return false;
+            if (a.steps[0] is LabrynthAction labTarget)
+                return LabrynthTargetAllowed(labTarget, a, player, source, target);
             if (a.target == null ? target != -1 : !Matches(a.target, player, source, target, true)) return false;
             if (a.targetEventCard && !EventFor(a, player, source, out _, target)) return false;
             if (a.steps[0] is BrandedAction { kind: BrandedKind.DestroyAtLeastTargetAttack } && !JudgmentHits(player, Attack(target), false)) return false;
@@ -411,6 +584,9 @@ namespace MistEra.Duels
                     BrandedSpaces(player) == 0 && (Zone(cost) != CardZone.Monster || MonsterPosition(cost) >= 5))) return false;
             if ((handMonsterLockMask & (1 << player)) != 0 && Zone(source) == CardZone.Hand && cards[source].card.type.Contains("Monster")) return false;
             if (a.steps.Count > 0 && a.steps[0] is GenericEraAction gAction && !CanActivateGenericEra(gAction.effect, player, source)) return false;
+            if (a.steps[0] is GenericEraAction { effect: GenericEraEffect.GenerateTokenToOppField } token &&
+                (Placement(1 - player, false, false) < 0 ||
+                    !CanSpecial(player, catalog.GetDefinition(token.param), CardZone.None))) return false;
             if (a.steps[0] is MachineAction { effect: MachineEffect.Trap } && EraGender(target) == null) return false;
             if (a.steps[0] is RuleAction { kind: RuleKind.GrantTuner } && IsTuner(target)) return false;
             if (a.steps[0] is ElfnoteAction { kind: ElfnoteKind.Chorozo } &&
@@ -427,6 +603,11 @@ namespace MistEra.Duels
                 return false;
             if (a.target != null && a.steps[0] is ZoneAction { use: Use.Target, reason: MoveReason.Set, to: CardZone.BackRow } &&
                 !HasBackRowSpace(player)) return false;
+            // A monster Tribute opens the zone the summoned target will occupy.
+            if (a.target != null && a.steps[0] is ZoneAction { use: Use.Target, reason: MoveReason.Summon } &&
+                a.payAs == MoveReason.Tribute && a.cost?.zone == CardZone.Monster && cost >= 0 && Zone(cost) == CardZone.Monster &&
+                EligibleSpecialSummon(player, target) &&
+                (Placement(player, false, false) >= 0 || Placement(player, false, false, new[] { cost }) >= 0)) return true;
             // Resolution will choose between the pair. Neither target is final until both pass the pair predicate.
             if (a.secondTarget != null && a.steps[0] is DogmaAction { kind: DogmaKind.RecoverAndBottomDeck or DogmaKind.ShareAttack })
                 return true;
@@ -435,7 +616,19 @@ namespace MistEra.Duels
                 if (cards[source].card.id == ToonGeminiElf && a.id == "handRip")
                     return GeminiHand(player, discard: false);
                 var link = new Link { player = player, source = source, ability = a, firstPick = -1, paidSlot = cost, paidCount = paidCount,
-                    sourceVersion = cards[source].revision, target = target, targetVersion = target < 0 ? -1 : cards[target].revision };
+                    sourceVersion = cards[source].revision, target = target, targetVersion = target < 0 ? -1 : cards[target].revision,
+                    eventGroup = UsesEventGroup(a) ? EventGroupFor(trigger, a) : null };
+                // Returning a GY card to the Extra Deck cannot open a monster zone or
+                // supply a banished revival candidate. Both choices must exist before paying.
+                if (first is ZoneAction { to: CardZone.ExtraDeck } && first.choice.zone == CardZone.Graveyard &&
+                    a.steps.Count == 2 && a.steps[1] is ZoneAction { use: Use.Choose, reason: MoveReason.Summon,
+                        optional: false, ifSuccess: true } revival && revival.choice.zone == CardZone.Banished)
+                {
+                    bool legal = false;
+                    for (int k = 0; k < Count; k++)
+                        if (ChoiceAllowed(link, revival, k)) { legal = true; break; }
+                    if (!legal) return false;
+                }
                 for (int k = 0; k < Count; k++) if (ChoiceAllowed(link, first, k)) return true;
                 return false;
             }
@@ -459,23 +652,31 @@ namespace MistEra.Duels
                 for (int k = 0; k < abilities.Count; k++)
                 {
                     if (mandatoryOnly && !abilities[k].mandatory) continue;
-                    if (!Available(player, s, k, out var a, out _)) continue;
+                    if (!Available(player, s, k, out var a, out var found)) continue;
                     if (ShaurusShuffle(s, a)) { CollectShaurus(player, s, k, a, result); continue; }
                     if (a.steps[0] is DogmaAction { kind: DogmaKind.SummonAndBanishTargets }) { CollectBanishTargetGroups(player, s, k, result); continue; }
                     if (a.inherent && card.card.id is ToonSoldier or BlueEyesToon)
                     { CollectToonTributes(player, s, k, a, result); continue; }
+                    if (a.costCount > 1) { CollectMultiCosts(player, s, k, a, result); continue; }
                     if (MachineGroupCost(s, a)) { CollectMachineCosts(player, s, k, a, result); continue; }
                     if (a.steps[0] is BrandedAction { kind: BrandedKind.TokensPerCost } || card.card.id == TriKitt && a.id == "summon")
                     { CollectBanishGroups(player, s, k, a, result); continue; }
                     if (a.steps[0] is DracotailAction) { CollectDracotail(player, s, k, a, result); continue; }
+                    if (a.steps[0] is LabrynthAction && CollectLabrynth(player, s, k, a, result)) continue;
                     if (a.steps[0] is RuleAction { kind: RuleKind.Patronus }) CollectPatronus(a, player, s, k, result);
                     if (ForestOffers(player, s, k, a, result)) continue;
                     if (a.recyclePairs || a.steps[0] is TacticsAction { kind: Tactic.Droplet })
                         CollectGroups(player, s, k, a, result);
+                    int firstOffer = result.Count;
                     if (a.detach > 0)
                     {
-                        CollectDetachments(player, s, k, a, result);
-                        if (a.detach > 1) continue;
+                        if (a.detach > 1 || a.steps[0] is RuleAction { kind: RuleKind.ShuffleTargets })
+                            CollectDetachments(player, s, k, a, result);
+                        if (a.detach > 1)
+                        {
+                            PreferDetachments(player, result, firstOffer);
+                            continue;
+                        }
                     }
                     for (int cost = a.cost == null ? -1 : 0; cost < (a.cost == null ? 0 : Count); cost++)
                     {
@@ -484,7 +685,7 @@ namespace MistEra.Duels
                         int paidId = cost < 0 ? 0 : cards[cost].card.id;
                         for (int t = a.target == null ? -1 : 0; t < (a.target == null ? 0 : Count); t++)
                         {
-                            if (!paid.TargetAllowed(a, player, s, t, cost)) continue;
+                            if (!paid.TargetAllowed(a, player, s, t, cost, 1, found)) continue;
                             if (a.secondTarget == null) result.Add(new Activation(s, k, cost, t, paidId));
                             else for (int u = 0; u < Count; u++)
                                 if (u != t && paid.Matches(a.secondTarget, player, s, u, true) &&
@@ -492,6 +693,7 @@ namespace MistEra.Duels
                                     result.Add(new Activation(s, k, cost, t, paidId, u));
                         }
                     }
+                    if (a.detach == 1) PreferDetachments(player, result, firstOffer);
                 }
             }
         }
@@ -522,6 +724,8 @@ namespace MistEra.Duels
             }
             if (a.steps[0] is DracotailAction && !DracotailTargets(player, source, a, ref target, ref secondTarget,
                 targets, out selected, out versions)) return false;
+            if (a.steps[0] is LabrynthAction labAct && !LabrynthTargets(labAct, player, source, a, ref target, ref secondTarget,
+                ref targets, out selected, out versions)) return false;
             if (a.steps[0] is RuleAction { kind: RuleKind.Patronus } &&
                 !PatronusTargets(a, player, source, ref target, ref targets, out selected, out versions)) return false;
             if (a.steps[0] is RuleAction { kind: RuleKind.Binder } &&
@@ -531,6 +735,11 @@ namespace MistEra.Duels
                 if (costs == null && cost >= 0) costs = new[] { cost };
                 else if (cost != -1) return false;
                 if (!ToonTributes(player, source, a, costs)) return false;
+                cost = ToonFirstTribute(costs);
+            }
+            else if (a.costCount > 1)
+            {
+                if (cost != -1 || !ValidMultiCosts(player, source, a, costs)) return false;
                 cost = ToonFirstTribute(costs);
             }
             else if (MachineGroupCost(source, a))
@@ -572,7 +781,7 @@ namespace MistEra.Duels
                 }
             }
             var paid = Preview(a, player, source, cost);
-            if (!paid.TargetAllowed(a, player, source, target, cost, costs?.Count ?? 1) ||
+            if (!paid.TargetAllowed(a, player, source, target, cost, costs?.Count ?? 1, trigger) ||
                 (a.secondTarget == null ? secondTarget != -1 : secondTarget == target ||
                     !paid.Matches(a.secondTarget, player, source, secondTarget, true) ||
                     !paid.PairLevels(source, target, secondTarget) || !paid.DogmaPair(a, target, secondTarget) ||
@@ -582,7 +791,8 @@ namespace MistEra.Duels
                 targets ??= new[] { target, secondTarget };
                 if (!RecycleTargets(player, source, targets, out selected, out versions)) return false;
             }
-            else if (targets != null && a.detach == 0 && !(a.steps[0] is DracotailAction)) return false;
+            else if (targets != null && a.detach == 0 && !(a.steps[0] is DracotailAction) && !(a.steps[0] is LabrynthAction)) return false;
+            int[] eventGroup = UsesEventGroup(a) ? EventGroupFor(trigger, a) : null;
             if (chain.Count == 0)
             {
                 triggerWindow.Clear();
@@ -592,6 +802,7 @@ namespace MistEra.Duels
                 events.Clear();
             }
             if (a.limit != Limit.None) used.Add(Key(source, player, a));
+            if (a.usesNormalMaterials) NoteMaterialUse(player, source, a.id);
             if (a.oncePerNameChain) used.Add((player, cards[source].card.id, a.id, Limit.NameChain));
             var c = cards[source];
             int triggeringAttack = c.zone == CardZone.Monster ? Attack(source) : -1;
@@ -604,21 +815,28 @@ namespace MistEra.Duels
             if (a.extraKindThisTurn != MaterialKind.None)
                 foreach (var step in a.steps)
                     if (step is RuleAction { kind: RuleKind.Restrict, extraOnly: true } restriction)
-                        restrictions.Add((player, source, cards[source].revision, restriction));
+                        restrictions.Add((player, source, cards[source].revision, restriction.throughNextTurn ? Turn + 1 : Turn, restriction));
             if (c.card.id == 39901 && a.id == "Discharge") MachineCounter(source, -c.eraCounters);
             if (costs != null && a.inherent && c.card.id is ToonSoldier or BlueEyesToon)
             {
                 for (int k = 0; k < costs.Count; k++)
-                    if (costs[k] != cost) Move(costs[k], CardZone.Graveyard, MoveReason.Tribute);
+                    if (costs[k] != cost) Move(costs[k], CardZone.Graveyard, MoveReason.Tribute, cost: true);
+            }
+            else if (costs != null && a.costCount > 1)
+            {
+                for (int k = 0; k < costs.Count; k++)
+                    if (costs[k] != cost) Move(costs[k], a.payTo, a.payAs, cost: true);
             }
             else if (costs != null)
                 for (int k = 1; k < costs.Count; k++)
                     if (c.card.id == 23151193 || c.card.id == 79892 || c.card.id == TriKitt || a.steps[0] is BrandedAction { kind: BrandedKind.TokensPerCost })
-                        Move(costs[k], CardZone.Banished, MoveReason.Banish);
-                    else Move(costs[k], CardZone.Graveyard, MoveReason.Move);
+                        Move(costs[k], CardZone.Banished, MoveReason.Banish, cost: true);
+                    else if (a.detach > 0) DetachMaterial(costs[k]);
+                    else Move(costs[k], CardZone.Graveyard, MoveReason.Move, cost: true);
             if (a.inherent)
             {
-                if (!Move(source, CardZone.Monster, MoveReason.Summon, position: a.toCenter ? 2 : -1)) return false;
+                if (!Move(source, CardZone.Monster, MoveReason.Summon, procedure: a.properProcedure,
+                    position: a.toCenter ? 2 : -1)) return false;
                 if (ToonProcedure(c.card.id))
                 {
                     var summoned = cards[source];
@@ -627,10 +845,15 @@ namespace MistEra.Duels
                 }
                 return true;
             }
-            if (dogmaPresent && CurrentDamageStep == DamageStep.None && ActivationWatcher(1 - player))
+            if (c.card.type == "Spell Card") NoteSpellActivated();
+            if (CurrentDamageStep == DamageStep.None && (dogmaPresent && ActivationWatcher(1 - player) ||
+                a.play && c.card.type == "Trap Card"))
                 events.Add(new Occurrence { kind = DuelEvent.EffectActivated, slot = source, player = player,
+                    effectId = c.card.id, effectPlayer = player,
+                    normalTrapEffect = c.card.type == "Trap Card" && c.card.race == "Normal",
                     revision = cards[source].revision, stamp = ++stamp });
-            chain.Add(new Link { ability = a, player = player, source = source, activatedFrom = c.zone,
+            RecordLabrynthActivation(c.card, a);
+            var linkObj = new Link { ability = a, player = player, source = source, activatedFrom = c.zone,
                 eraHost = eraHost, eraHostVersion = eraHost < 0 ? 0 : cards[eraHost].revision,
                 bounces = c.card.id == 39901 ? c.eraCounters : 0,
                 paidSlot = cost, triggeringAttack = triggeringAttack,
@@ -641,11 +864,15 @@ namespace MistEra.Duels
                 secondTarget = secondTarget, secondVersion = secondTarget < 0 ? -1 : cards[secondTarget].revision,
                 target = target, targetVersion = target < 0 ? -1 : cards[target].revision,
                 summonGroup = trigger.summonGroup,
-                eventCard = trigger.slot, eventVersion = trigger.revision, previous = true });
+                summoned = -1, summonedVersion = -1,
+                eventCard = trigger.slot, eventVersion = trigger.revision, previous = true, eventGroup = eventGroup };
+            CaptureLabrynthLink(ref linkObj);
+            chain.Add(linkObj);
             return true;
         }
 
-        internal bool Negate(bool activation, bool destroy, bool permitEndRevival = false, bool gainDestroyedAttack = false)
+        internal bool Negate(bool activation, bool destroy, bool permitEndRevival = false,
+            bool gainDestroyedAttack = false, int fixedGain = 0, bool recoverDestroyedAttack = false)
         {
             if (chain.Count < 2) return false;
             int i = chain.Count - 2;
@@ -661,8 +888,16 @@ namespace MistEra.Duels
             chain[i] = link;
             bool destroyed = destroy && StillHere(link.source, link.sourceVersion) &&
                 Move(link.source, CardZone.Graveyard, MoveReason.Destroy);
-            if (permitEndRevival || gainDestroyedAttack && destroyed)
-                AfterNegation(chain[i + 1], link.source, permitEndRevival, gainDestroyedAttack && destroyed);
+            if (destroyed && recoverDestroyedAttack)
+            {
+                var reply = chain[i + 1];
+                reply.firstPick = link.source;
+                chain[i + 1] = reply;
+                Adjust(reply.player, Math.Max(0, cards[link.source].originalAttack));
+            }
+            if (permitEndRevival || (gainDestroyedAttack || fixedGain > 0) && destroyed)
+                AfterNegation(chain[i + 1], link.source, permitEndRevival, gainDestroyedAttack && destroyed,
+                    destroyed ? fixedGain : 0);
             return true;
         }
 
@@ -684,6 +919,7 @@ namespace MistEra.Duels
                     (action is EquipAction { revivedTarget: true } ? 1 : 0)) ? link.target : -1;
                 case Use.SecondTarget: return StillHere(link.secondTarget, link.secondVersion) ? link.secondTarget : -1;
                 case Use.EventCard: return StillHere(link.eventCard, link.eventVersion) ? link.eventCard : -1;
+                case Use.Summoned: return StillHere(link.summoned, link.summonedVersion) ? link.summoned : -1;
                 case Use.All: return link.source;
                 default: return ChoiceAllowed(link, action, selected) ? selected : -1;
             }
@@ -714,7 +950,8 @@ namespace MistEra.Duels
             if (action is TacticsAction tactics) return TacticsChoice(link, tactics, slot);
             if (action is ZoneEffectAction support) return ZoneEffectChoice(link, support, slot);
             if (action is BrandedAction branded) return BrandedChoice(link, branded.kind, slot);
-            if (!Matches(action.choice, link.player, link.source, slot, false) ||
+            if (!Matches(action.choice, link.player, link.source, slot, false) &&
+                    !(action.choice.fromEventGroup && InEventGroup(link, slot)) ||
                 cards[slot].card == AnonymousCard && !(action is ZoneAction &&
                     AnyHandTarget(link.player, slot, action.choice)))
                 return false;
@@ -722,7 +959,10 @@ namespace MistEra.Duels
                 (link.bounces >= 1 && CurrentNameId(slot) == CurrentNameId(link.firstPick) ||
                  link.bounces >= 2 && CurrentNameId(slot) == CurrentNameId(link.pageSecond))) return false;
             if (action.choice.firstChoiceOnly && slot != link.firstPick ||
-                action.choice.sameRaceAsFirst && (!Has(link.firstPick) || cards[slot].card.race != cards[link.firstPick].card.race)) return false;
+                action.choice.excludeFirst && slot == link.firstPick ||
+                action.choice.sameRaceAsFirst && (!Has(link.firstPick) ||
+                    !CardFilter.MatchesRace(cards[slot].card.race, cards[link.firstPick].card.race) &&
+                    !CardFilter.MatchesRace(cards[link.firstPick].card.race, cards[slot].card.race))) return false;
             if (action is RevealAction && link.step + 1 < link.ability.steps.Count &&
                 link.ability.steps[link.step + 1] is CardAction { choice: { sameRaceAsFirst: true } } next)
             {
@@ -735,6 +975,7 @@ namespace MistEra.Duels
             if (action is EraAction { kind: GoblinEffect.Boost }) return RoyalMaterial(link.player,slot);
             if (action is EraAction { kind: GoblinEffect.Attach } && cards[slot].eraNoMaterial) return false;
             if (action is EraAction { kind: GoblinEffect.Capture or GoblinEffect.Train }) return GoblinChoice(link.player,slot);
+            if (action is FusionAction && cards[slot].card.recipe?.contactOnly == true) return false;
             if (action is FusionAction { includeSource: true }) return AlbazGroup(link, slot);
             if (action is FusionAction && cards[link.source].card.archetype == Dogmarra)
                 return DogmarraGroup(link, slot);
@@ -747,8 +988,10 @@ namespace MistEra.Duels
                  link.paidCount > 0 && cards[slot].card.linkRating != link.paidCount)) return false;
             if (cards[link.source].card.id == 94845588 && action is ZoneAction { fromExtra: true })
                 return HallowedCandidate(link.player, link.source, slot);
-            if (action is FusionAction f) return HasFusionGroup(link.player, slot, f.recycleGrave, f.synchro,
-                f.banishMaterials, useDeck: f.useDeck, recycleFieldBanished: f.recycleFieldBanished, effect: f);
+            if (action is FusionAction f) return f.materialFromTarget
+                ? TargetFusion(link, slot)
+                : HasFusionGroup(link.player, slot, f.recycleGrave, f.synchro,
+                    f.banishMaterials, useDeck: f.useDeck, recycleFieldBanished: f.recycleFieldBanished, effect: f);
             if (action is ElfnoteAction { kind: ElfnoteKind.Patron })
                 return !deckToHandBlocked || SpecialCandidate(link.player, slot);
             if (action is ZoneAction { to: CardZone.BackRow } && !CanPlaceSpellTrap(link.player, slot)) return false;
@@ -788,10 +1031,15 @@ namespace MistEra.Duels
         public bool PendingChoice { get; private set; }
         public bool MaySkip => PendingChoice && (PendingOpening || PendingDisciple || PendingExpulsion ||
             chain[chain.Count - 1].shuffleChoices != null ||
+            LabrynthMaySkip(chain[chain.Count - 1]) ||
             chain[chain.Count - 1].ability.steps[chain[chain.Count - 1].step].optional);
         public int ChoosingPlayer => PendingChoice ? PendingOpening ? Controller(openingVictim) : BrandedChooser(chain[chain.Count - 1]) : -1;
 
         private int openingVictim = -1, openingDecided, openingProtected;
+        // A personal replacement saves only its own monster in a simultaneous destruction.
+        // Keep one decision per occupied monster zone until the current operation completes.
+        private int detachDecided, detachProtected;
+        private int DetachBit(int slot) => 1 << (Controller(slot) * 7 + MonsterPosition(slot));
         private int interruptedChoice;
         private bool? interruptedAccept;
         private bool probingOpening;
@@ -800,6 +1048,8 @@ namespace MistEra.Duels
         private bool OpeningReplaces(int slot)
         {
             if (!resolving || !Field(Zone(slot))) return false;
+            if (detachDecided != 0 && Zone(slot) == CardZone.Monster && (detachDecided & DetachBit(slot)) != 0)
+                return (detachProtected & DetachBit(slot)) != 0;
             int bit = 1 << Controller(slot);
             if ((substituteProtected & bit) != 0) return true;
             if (slot == bookmarkProtected || (kingdomProtected & bit) != 0 && IsToonMonster(slot)) return true;
@@ -826,11 +1076,22 @@ namespace MistEra.Duels
             return false;
         }
 
+        private void ClearDestructionChoices()
+        {
+            substituteProtected = castleProtected = openingProtected = openingDecided = 0;
+            detachDecided = detachProtected = 0;
+            ClearToonProtection();
+        }
+
         // Probe only the current operation on a fork. Earlier steps and paid costs
-        // stay committed. One replacement covers simultaneous destruction.
+        // stay committed, including selections for other victims of this operation.
         private bool PauseForOpening(DuelAction action, Link link, int slot, int choice, bool? accept)
         {
             if (!(action is ZoneAction { reason: MoveReason.Destroy } ||
+                action is LabrynthAction { kind: LabrynthKind.LovelyDestroy or LabrynthKind.WelcomeLabyrinthBonus } ||
+                action is BlueArchiveAction { kind: BlueArchiveKind.NeruDestroyUpToCC or BlueArchiveKind.TsurugiDeckDestroy or
+                    BlueArchiveKind.TsurugiPopChain or BlueArchiveKind.HarunaXyzPop or BlueArchiveKind.HarunaNegateDestroyRevive or
+                    BlueArchiveKind.KasumiPopHotSpring or BlueArchiveKind.DestroyerSummonHina } ||
                 action is DogmaAction { kind: DogmaKind.DestroyAttackersAndBurn or DogmaKind.DestroyBattleOpponent } ||
                 action is GenericEraAction { effect: GenericEraEffect.SubmissiveHoneyPot or
                     GenericEraEffect.SensoryDeprivationTick or GenericEraEffect.LabrynthHoleDrain } ||
@@ -846,7 +1107,11 @@ namespace MistEra.Duels
                 if ((c.zone != CardZone.Graveyard || c.card.id != BrandedOpening && c.card.id != BookmarkId) &&
                     (c.zone != CardZone.BackRow || c.card.id != KingdomId || !c.up) &&
                     (c.zone != CardZone.BackRow || c.card.supportRules?.replaceDestruction == null) &&
-                    (c.zone != CardZone.BackRow || c.card.id != 79893 || c.eraCounters == 0) ||
+                    (c.zone != CardZone.BackRow || c.card.id != 79893 || c.eraCounters == 0) &&
+                    (c.zone != CardZone.BackRow || c.card.id != 79653 || !ActiveEquipment(i)) &&
+                    (c.card.supportRules?.detachSelfToPreventDestruction != true || !MayDetachToProtect(i) ||
+                        !HasAttachments(i, 1)) &&
+                    (c.zone != CardZone.Monster || c.card.id != 39770 || !c.up || HasChange(i, Change.Silence)) ||
                     (openingDecided & (1 << c.player)) != 0) continue;
                 var probe = Fork();
                 probe.probingOpening = true;
@@ -855,6 +1120,8 @@ namespace MistEra.Duels
                 probe.chain[probe.chain.Count - 1] = link;
                 probe.HandCardConfirmed = null;
                 if (action is DogmaAction dogma) probe.ResolveDogma(ref link, dogma, choice, accept);
+                else if (action is LabrynthAction lab) probe.ResolveLabrynth(ref link, lab, choice, accept);
+                else if (action is BlueArchiveAction archive) probe.ResolveBlueArchive(ref link, archive, choice, accept);
                 else action.Run(probe, link.player, slot, link.source);
                 if (!probe.PendingOpening) return false;
                 kingdomPayment = probe.kingdomPayment;
@@ -910,6 +1177,9 @@ namespace MistEra.Duels
             }
             if (link.ability.steps[link.step] is RuleAction { kind: RuleKind.Verre })
                 for (int j = 0; j < Count; j++) if (VerreSpell(player, j)) result.Add(j);
+            if (link.ability.steps[link.step] is LabrynthAction lab)
+                for (int i = 0; i < Count; i++)
+                    if (LabrynthChoice(link, lab, i)) result.Add(i);
             if (link.ability.steps[link.step] is CardAction action && action.use == Use.Choose)
                 for (int i = 0; i < Count; i++)
                     if (ChoiceAllowed(link, action, i)) result.Add(i);
@@ -922,7 +1192,14 @@ namespace MistEra.Duels
             {
                 int player = ChoosingPlayer;
                 int substitute = SubstituteSource(openingVictim, choice);
-                if (accept != false && ToonReplacement(openingVictim, choice))
+                bool personal = accept != false && DetachProtects(openingVictim, choice);
+                if (personal)
+                {
+                    if (!DetachMaterial(choice, ruleMove: true)) return false;
+                    if (chain.Count == 0) substituteProtected |= 1 << player;
+                    else detachProtected |= DetachBit(openingVictim);
+                }
+                else if (accept != false && ToonReplacement(openingVictim, choice))
                 {
                     if (!PayToonReplacement(openingVictim, choice)) return false;
                 }
@@ -936,6 +1213,15 @@ namespace MistEra.Duels
                 {
                     MachineCounter(choice, -1);
                     castleProtected |= 1 << player;
+                    if (eraTriggerSink != null) EmitEraTrigger(79893, "spread", player, -1, new[] { openingVictim });
+                }
+                else if (accept != false && EraReplacement(player, openingVictim, choice))
+                {
+                    int ropeHost = Zone(choice) == CardZone.Attached ? AttachedTo(choice) : -1;
+                    if (!Move(choice, CardZone.Graveyard, MoveReason.Move)) return false;
+                    substituteProtected |= 1 << player;
+                    if (eraTriggerSink != null && ropeHost >= 0 && Has(ropeHost))
+                        EmitEraTrigger(79653, "rope", player, GoblinFieldDoer(player), new[] { ropeHost });
                 }
                 else if (accept != false)
                 {
@@ -944,7 +1230,9 @@ namespace MistEra.Duels
                     used.Add((player, BrandedOpening, "protect", Limit.NameTurn));
                     openingProtected |= 1 << player;
                 }
-                openingDecided |= 1 << player;
+                if (chain.Count != 0 && (personal || accept == false && MayDetachToProtect(openingVictim)))
+                    detachDecided |= DetachBit(openingVictim);
+                else openingDecided |= 1 << player;
                 kingdomPayment = 0;
                 openingVictim = -1;
                 if (chain.Count == 0)
@@ -955,6 +1243,9 @@ namespace MistEra.Duels
                 choice = interruptedChoice;
                 accept = interruptedAccept;
             }
+            // A choice resumes the same link. An activation negated by the previous
+            // link never enters resolution and does not break that link's timing.
+            if (!PendingChoice && (!resolving || !TopActivationNegated)) BeginResolutionTiming();
             resolving = true;
             int i = chain.Count - 1;
             var link = chain[i];
@@ -984,9 +1275,10 @@ namespace MistEra.Duels
                 Has(link.source) && Zone(link.source) == CardZone.Monster && IsEraFutanari(link.source) &&
                 NextEraRandom(2) == 0)
                 link.effectNegated = true;
-            if (link.activationNegated || link.effectNegated || link.ability.continuous && !StillHere(link.source, link.sourceVersion) ||
+            bool resolutionNegated = link.activationNegated || link.effectNegated ||
                 (link.step == 0 && !link.ability.delayedSearch && StillHere(link.source, link.sourceVersion) &&
-                (HasChange(link.source, Change.Silence) && !CrypterProtected(link) || ColumnMuted(link.source))))
+                (HasChange(link.source, Change.Silence) && !CrypterProtected(link) || ColumnMuted(link.source)));
+            if (resolutionNegated || link.ability.continuous && !StillHere(link.source, link.sourceVersion))
                 link.step = steps.Count;
             if (link.step == 0 && link.ability.id == "summon" && cards[link.source].card.id is TriKitt or TriFerrijit)
                 triLinkLock |= 1 << link.player;
@@ -1015,7 +1307,9 @@ namespace MistEra.Duels
                 // A preceding step may have resolved without a prompt. Material checks
                 // read the active link while searching and committing the same summon.
                 if (action is FusionAction) chain[i] = link;
-                if (action.ifSuccess && !link.previous ||
+                if (action.ifSuccess && !link.previous || action.ifFailed && link.previous ||
+                    action is DrawAction { ifOpponentTarget: true } &&
+                    (!link.previous || link.firstPick < 0 || Controller(link.firstPick) == link.player) ||
                     action.activatedFrom != CardZone.None && action.activatedFrom != link.activatedFrom)
                 { link.step++; continue; }
                 if (link.ability.extraKindThisTurn != MaterialKind.None && action is RuleAction { kind: RuleKind.Restrict, extraOnly: true })
@@ -1064,8 +1358,8 @@ namespace MistEra.Duels
                     if (PauseForOpening(action, link, -1, choice, accept) ||
                         !ResolveDogma(ref link, dogma, choice, accept))
                     { chain[i] = link; PendingChoice = true; return false; }
-                    substituteProtected = castleProtected = openingProtected = openingDecided = 0;
-                    ClearToonProtection();
+                    ClearDestructionChoices();
+                    steps = link.ability.steps;
                     link.step++;
                     choice = -1;
                     accept = null;
@@ -1080,10 +1374,33 @@ namespace MistEra.Duels
                     accept = null;
                     continue;
                 }
+                if (action is LabrynthAction labAction)
+                {
+                    if (PauseForOpening(action, link, -1, choice, accept) ||
+                        !ResolveLabrynth(ref link, labAction, choice, accept))
+                    { chain[i] = link; PendingChoice = true; return false; }
+                    ClearDestructionChoices();
+                    steps = link.ability.steps;
+                    link.step++;
+                    choice = -1;
+                    accept = null;
+                    continue;
+                }
                 if (action is EraBrandedAction eraBranded)
                 {
                     if (!ResolveEraBranded(ref link, eraBranded, choice, accept))
                     { chain[i] = link; PendingChoice = true; return false; }
+                    link.step++;
+                    choice = -1;
+                    accept = null;
+                    continue;
+                }
+                if (action is BlueArchiveAction baAction)
+                {
+                    if (PauseForOpening(action, link, -1, choice, accept) ||
+                        !ResolveBlueArchive(ref link, baAction, choice, accept))
+                    { chain[i] = link; PendingChoice = true; return false; }
+                    ClearDestructionChoices();
                     link.step++;
                     choice = -1;
                     accept = null;
@@ -1127,14 +1444,8 @@ namespace MistEra.Duels
                     bool summon = SpecialCandidate(link.player, link.firstPick);
                     if (summon && !deckToHandBlocked && !accept.HasValue)
                     { chain[i] = link; PendingChoice = true; return false; }
-                    link.previous = ResolvePatron(link, summon && (deckToHandBlocked || accept == true), position);
-                    if (link.previous && action is BrandedAction { kind: BrandedKind.SummonDefenseOrAdd } &&
-                        Zone(link.firstPick) == CardZone.Monster)
-                    {
-                        var summoned = cards[link.firstPick];
-                        summoned.defending = true;
-                        cards[link.firstPick] = summoned;
-                    }
+                    link.previous = ResolvePatron(link, summon && (deckToHandBlocked || accept == true), position,
+                        action is BrandedAction { kind: BrandedKind.SummonDefenseOrAdd } ? true : (bool?)null);
                     accept = null;
                     link.step++;
                     continue;
@@ -1236,8 +1547,11 @@ namespace MistEra.Duels
                 }
                 else if (!skip && action is FusionAction fusion)
                 {
-                    if (!SummonGroup(link.player, slot, materials, fusion.recycleGrave, position,
-                        fusion.banishMaterials, fusion.useDeck, fusion.recycleFieldBanished))
+                    bool fused = fusion.materialFromTarget
+                        ? SummonFromTarget(link, slot, materials, position)
+                        : SummonGroup(link.player, slot, materials, fusion.recycleGrave, position,
+                            fusion.banishMaterials, fusion.useDeck, fusion.recycleFieldBanished);
+                    if (!fused)
                     {
                         chain[i] = link;
                         PendingChoice = true;
@@ -1246,28 +1560,49 @@ namespace MistEra.Duels
                     if (fusion.shield) ShieldSynchro(slot);
                     if (cards[link.source].card.id == 39776 && cards[slot].card.attribute != CardAttribute.LIGHT)
                         DogmarraConvert(slot, link.source);
+                    link.summoned = slot;
+                    link.summonedVersion = cards[slot].revision;
                     link.previous = true;
                     materials = null;
                 }
                 else if (!skip && (card == null || slot >= 0) &&
                     (slot < 0 || !ImmuneToActivation(slot, link.source)) &&
-                    (!(action is EquipAction || action is ColumnAction) || StillHere(link.source, link.sourceVersion)) &&
+                    (!(action is EquipAction || action is EquipMonsterAction || action is ColumnAction) || StillHere(link.source, link.sourceVersion)) &&
                     (!(action is ModifyAction { duration: Duration.WhileSource }) ||
                         StillHere(link.source, link.sourceVersion)))
                 {
                     if (PauseForOpening(action, link, slot, choice, accept))
                     { chain[i] = link; PendingChoice = true; return false; }
                     chain[i] = link;
+                    // Capture before destruction. The victim can be the only male keeping the source aroused.
+                    bool refund = action is ZoneAction { arousedRefund: true } &&
+                        StillHere(link.source, link.sourceVersion) && IsAroused(link.source);
+                    int originalAttack = refund ? Math.Max(0, cards[slot].originalAttack) : 0;
                     link.previous = action.Run(this, link.player, slot, link.source);
-                    substituteProtected = castleProtected = openingProtected = openingDecided = 0;
-                    ClearToonProtection();
+                    if (link.previous && refund)
+                    {
+                        if (originalAttack > 0) Adjust(1 - link.player, -originalAttack);
+                        if (StillHere(link.source, link.sourceVersion) && Zone(link.source) == CardZone.Monster)
+                            AddMaterialTokens(link.source, link.ability.detach);
+                    }
+                    if (link.previous && action is TokenAction)
+                        link.summonedVersion = (link.summoned = chain[i].summoned) < 0 ? -1 : chain[i].summonedVersion;
+                    if (link.previous && action is ModifyAction { use: Use.Choose, change: Change.Arousal })
+                        link.firstPick = slot;
+                    if (link.previous && action is NegateAction { recoverDestroyedAttack: true })
+                        link.firstPick = chain[i].firstPick;
+                    ClearDestructionChoices();
                 }
                 else link.previous = false;
                 if (link.ability.needsFreeExtra && action is ZoneAction && link.previous)
                     link.previous = Zone(slot) == CardZone.Graveyard;
                 if (link.previous && link.ability.pairedSummon && link.step == 0) link.firstPick = slot;
+                if (choosing && link.step == 0 && action is ZoneAction { reason: MoveReason.Destroy } && slot >= 0)
+                    link.firstPick = slot;
                 if (link.previous && action is ZoneAction { reason: MoveReason.Summon })
                 {
+                    link.summoned = slot;
+                    link.summonedVersion = cards[slot].revision;
                     if (cards[link.source].card.id == 20726052) link.firstPick = slot;
                     if (cards[link.source].card.id == 57111661)
                     {
@@ -1304,12 +1639,17 @@ namespace MistEra.Duels
                 soldier.preventAttackTurn = Turn;
                 cards[link.source] = soldier;
             }
-            if (link.ability.eraEvent != null && eraTriggerSink != null && !link.activationNegated && !link.effectNegated)
+            if (link.ability.eraEvent != null && eraTriggerSink != null && !link.activationNegated && !link.effectNegated &&
+                EraEventResolved(link, resolutionNegated))
             {
                 int targetSlot = link.target >= 0 ? link.target : link.firstPick >= 0 ? link.firstPick : link.eventCard;
-                EmitEraTrigger(cards[link.source].card.id, link.ability.eraEvent, link.player, link.source,
+                var srcCard = cards[link.source].card;
+                bool hasActor = !string.IsNullOrEmpty(EraGender(link.source)) &&
+                    (srcCard.type == "Token" || srcCard.type?.Contains("Monster") == true);
+                EmitEraTrigger(srcCard.id, link.ability.eraEvent, link.player, hasActor ? link.source : -1,
                     targetSlot >= 0 ? new[] { targetSlot } : null);
             }
+            RecordResolution(resolutionNegated);
             chain.RemoveAt(i);
             if (link.ability.dispose) cleanup.Add(link);
             if (chain.Count == 0)
@@ -1321,7 +1661,9 @@ namespace MistEra.Duels
                 cleanup.Clear();
                 used.RemoveWhere(key => key.Item4 == Limit.NameChain || key.Item4 == Limit.CopyChain);
                 resolving = false;
-                if (goblinBattleEnd == Turn && CurrentPhase == Phase.Battle && !attackLive)
+                if (chain.Count == 0) RunMaintenance();
+                if (scheduled.Count > 0) RunScheduled();
+                if (chain.Count == 0 && goblinBattleEnd == Turn && CurrentPhase == Phase.Battle && !attackLive)
                 {
                     goblinBattleEnd = 0;
                     BeginPhase(Phase.Main);

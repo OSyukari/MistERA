@@ -25,6 +25,8 @@ public class scr_System_CampaignManager_Serializable
     public List<string> WorldPlanIDs;
     public Dictionary<int, ExpeditionInstance> ExpeditionInstances;
     public int debugRoomRef, statisRoomRef, tempRoomRef;
+    /// <summary> -1 in saves from before the reserve room </summary>
+    public int reserveRoomRef = -1;
     public Dictionary<string, string> LLMResponseStorage;
     public List<int> specialUpdateJobs;
     /// <summary>RefIDs of I_TemporaryJob jobs (Job_Activity) of this save - see the campaign manager's temporaryJobs.</summary>
@@ -33,6 +35,8 @@ public class scr_System_CampaignManager_Serializable
     public RecreationGroupRegistry RecreationGroups;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public MistEra.Duels.EraDuelSave ActiveDuel;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public MistEra.Duels.Ocg.OcgDuelSave ActiveOcgDuel;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public string LastPlayerDeckKey;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
@@ -62,15 +66,32 @@ public class scr_System_CampaignManager : MonoBehaviour
         LastOpponentDeckKey = host.Save.secondModule;
     }
 
+    // Core (ocgcore) duel. The campaign owns it: saved as replay (OcgDuelSave), rebuilt once on load.
+    internal MistEra.Duels.Ocg.OcgDuelHost ActiveOcgDuelHost { get; private set; }
+    [NonSerialized] private MistEra.Duels.Ocg.OcgDuelSave pendingOcgDuel;
+
+    internal void SetOcgDuelHost(MistEra.Duels.Ocg.OcgDuelHost host)
+    {
+        if (ActiveOcgDuelHost != null && ActiveOcgDuelHost != host) ActiveOcgDuelHost.Dispose();
+        ActiveOcgDuelHost = host;
+        if (host == null) return;
+        LastPlayerDeckKey = host.FirstModule;
+        LastOpponentDeckKey = host.SecondModule;
+    }
+
     private void SaveDuelState(scr_System_CampaignManager_Serializable obj)
     {
         obj.ActiveDuel = ActiveDuel;
+        obj.ActiveOcgDuel = ActiveOcgDuelHost?.CreateSave();
         obj.LastPlayerDeckKey = LastPlayerDeckKey;
         obj.LastOpponentDeckKey = LastOpponentDeckKey;
     }
 
     private void LoadDuelState(scr_System_CampaignManager_Serializable obj)
     {
+        ActiveOcgDuelHost?.Dispose();
+        ActiveOcgDuelHost = null;
+        pendingOcgDuel = obj?.ActiveOcgDuel;
         ActiveDuelHost = null;
         ActiveDuel = obj?.ActiveDuel;
         LastPlayerDeckKey = obj?.LastPlayerDeckKey;
@@ -99,6 +120,25 @@ public class scr_System_CampaignManager : MonoBehaviour
             SetDuelHost(null);
             Debug.LogError($"Discarded invalid duel during campaign load. {ex.Message}");
             roster?.Release(removeActor);
+        }
+    }
+
+    // Rebuild the saved core duel by replay. A replay that no longer matches is kept (RestoreFailed) so the
+    // board can tell the player and restart it from the saved config.
+    private void RestoreActiveOcgDuel()
+    {
+        var save = pendingOcgDuel;
+        pendingOcgDuel = null;
+        if (save == null) return;
+        try
+        {
+            scr_Menu_DuelCanvas.EnsureOcgLibrary();
+            ActiveOcgDuelHost = MistEra.Duels.Ocg.OcgDuelHost.Restore(save);
+        }
+        catch (Exception ex)
+        {
+            ActiveOcgDuelHost = null;
+            Debug.LogError($"Discarded core duel during campaign load. {ex.Message}");
         }
     }
 
@@ -347,6 +387,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         obj.temporaryJobs = this.temporaryJobs;
 
         obj.statisRoomRef = this.statisRoomID;
+        obj.reserveRoomRef = this.reserveRoomID;
         obj.tempRoomRef = this.tempRoomID;
         obj.debugRoomRef = this.debugRoomRef;
         obj.LLMResponseStorage = this.LLMResponseStorage;
@@ -575,6 +616,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         PrisonMigration.Run(Factions, Index_referenceID.Values);
 
         this.statisRoomID = obj.statisRoomRef;
+        this.reserveRoomID = obj.reserveRoomRef;
+        this._reserveRoom = null;
         this.tempRoomID = obj.tempRoomRef;
         this.StasisRoom = null;
         this._tempRoom = null;
@@ -591,6 +634,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         RecreationBoard.RebuildAfterLoad();
         foreach (var i in Index_referenceID) i.Value.PostReloadUpdate();
         RestoreActiveDuel(RemoveDuelActor);
+        RestoreActiveOcgDuel();
         ActivityLifecycleLoading = false;
         RecreationUtility.RebuildActivityLifecycle(Index_referenceID.Values);
         QuestOverrideService.RebuildAll();
@@ -2673,6 +2717,87 @@ public class scr_System_CampaignManager : MonoBehaviour
         }
     }
 
+    protected int reserveRoomID = -1;
+    Room_Instance _reserveRoom = null;
+
+    /// <summary>
+    /// Room that keeps real characters outside the live world (for example duel characters that have not been met yet).
+    /// They stay dormant here: no per-minute updates. Unlike StasisRoom (copies such as combat dummies), a reserved
+    /// character is the one and only instance of its base, so a world spawn of that base promotes it instead of creating
+    /// another (InstantiateCharacter_FromBaseID). Any system may reserve characters through InstantiateReserved and
+    /// bring them into the world through ReleaseFromReserve.
+    /// </summary>
+    public Room_Instance ReserveRoom
+    {
+        get
+        {
+            if (_reserveRoom == null)
+            {
+                if (reserveRoomID == -1)
+                {
+                    _reserveRoom = new Room_Instance(null, null);
+                    reserveRoomID = Register(_reserveRoom);
+                }
+                else _reserveRoom = Map.GetRoomByRef(reserveRoomID);
+            }
+            return _reserveRoom;
+        }
+    }
+
+    bool InRoom(Character_Trainable c, int roomRef)
+    {
+        if (c == null || roomRef == -1) return false;
+        var room = map.FindRoomByChara(c.RefID);
+        return room != null && room.RefID == roomRef;
+    }
+
+    public bool IsReserved(Character_Trainable c) => InRoom(c, reserveRoomID);
+
+    /// <summary> A copy in the stasis room (such as a combat dummy), not the character itself </summary>
+    public bool IsStasisCopy(Character_Trainable c) => InRoom(c, statisRoomID);
+
+    /// <summary> The reserved character of this base, or null </summary>
+    public Character_Trainable FindReservedByBaseID(string baseID)
+    {
+        if (reserveRoomID == -1 || string.IsNullOrEmpty(baseID)) return null;
+        foreach (int refID in Map.CharaInRoom(reserveRoomID))
+        {
+            var c = FindInstanceByID(refID);
+            if (c != null && !c.isTemporaryActor && c.BaseID == baseID) return c;
+        }
+        return null;
+    }
+
+    /// <summary> Creates a character from its base directly in the reserve room, dormant </summary>
+    public Character_Trainable InstantiateReserved(string baseID)
+    {
+        var chara = InstantiateCharacter_FromBaseID(baseID, ReserveRoom);
+        chara?.SetDormant(true);
+        return chara;
+    }
+
+    /// <summary>
+    /// Lets a reserved character take part in something (such as a duel) without entering the world: woken where it is,
+    /// like a fallback worker taken out of its pool. ParkInReserve puts it back to sleep afterwards.
+    /// </summary>
+    public void WakeInReserve(Character_Trainable c)
+    {
+        if (IsReserved(c) && c.IsDormant) c.SetDormant(false);
+    }
+
+    public void ParkInReserve(Character_Trainable c)
+    {
+        if (IsReserved(c) && !c.IsDormant) c.SetDormant(true);
+    }
+
+    /// <summary> Brings a reserved character into the world: moved to room and woken (catches up the skipped time) </summary>
+    public void ReleaseFromReserve(Character_Trainable c, Room_Instance room)
+    {
+        if (c == null || room == null || !IsReserved(c)) return;
+        MoveCharacterTo(c, room, true);
+        c.SetDormant(false);
+    }
+
     protected int tempRoomID = -1;
     Room_Instance _tempRoom = null;
 
@@ -3466,8 +3591,9 @@ public class scr_System_CampaignManager : MonoBehaviour
         return null;
     }
     /// <summary>
-    /// Unique check for character generation: true if a live instance with this baseID exists outside the stasis room
-    /// (stasis houses persistent copies such as combat dummies, which must not block generating the real character).
+    /// Unique check for character generation: true if a live instance with this baseID exists outside the stasis and reserve rooms
+    /// (stasis houses persistent copies such as combat dummies, which must not block generating the real character; a reserved
+    /// character must not block it either, because generating it promotes the reserved one).
     /// </summary>
     public bool HasNonStasisInstanceWithBaseID(string baseID)
     {
@@ -3475,11 +3601,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         {
             var c = kvp.Value;
             if (c == null || c.BaseID != baseID) continue;
-            if (statisRoomID != -1)
-            {
-                var room = map.FindRoomByChara(c.RefID);
-                if (room != null && room.RefID == statisRoomID) continue;
-            }
+            if (InRoom(c, statisRoomID) || InRoom(c, reserveRoomID)) continue;
             return true;
         }
         return false;
@@ -4147,6 +4269,20 @@ public class scr_System_CampaignManager : MonoBehaviour
     {
         //Debug.Log($"CampaignManager: Instantiate request for ID [{ID}]");
         Character_Trainable chara = GetCharaTemplate(ID);
+
+        // A world spawn of a reserved base promotes the reserved character instead of creating a second one.
+        // A generator may have picked the base: its unregistered new character is dropped.
+        if (chara != null && !temporaryActor && forceRefID < 0 && room != null &&
+            room.RefID != reserveRoomID && room.RefID != statisRoomID && room.RefID != tempRoomID)
+        {
+            var reserved = FindReservedByBaseID(chara.BaseID);
+            if (reserved != null)
+            {
+                if (fallbackPoolID != null) reserved.fallbackPoolID = fallbackPoolID;
+                ReleaseFromReserve(reserved, room);
+                return reserved;
+            }
+        }
 
         if (chara != null && map.HasRoomWithRef(room.RefID))
         {

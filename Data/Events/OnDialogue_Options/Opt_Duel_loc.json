@@ -1,0 +1,17 @@
+{
+    "_doc": {
+        "purpose": "Localization companion for Opt_Duel.json."
+    },
+    "Dictionary": {
+        "Entries": {
+            "en-us": {
+                "Opt_Duel": "Duel",
+                "Opt_Duel_question": "$self.name$ takes out a deck and challenges $opponent.name$ to a duel.\n\"Are you sure you want to duel me?\"",
+                "Opt_Duel_yes": "I'm sure",
+                "Opt_Duel_no": "Never mind",
+                "Opt_Duel_start": "$opponent.name$ shuffles their deck and sits down across from $self.name$.\n\"If you insist - duel!\"",
+                "Opt_Duel_abort": "$self.name$ puts the deck away.\n\"Aw, some other time then.\" $opponent.name$ shrugs."
+            }
+        }
+    }
+}

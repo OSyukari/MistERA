@@ -3,7 +3,7 @@
   "order": 60,
   "data": [
     {
-      "id": 23434538,
+      "id": 23434538, "ocgId": 23434538, "category": 256,
       "alternateArt": [23434539],
       "name": "Maxx \"C\"",
       "type": "Effect Monster",
@@ -36,7 +36,7 @@
       "def": 200
     },
     {
-      "id": 84192580,
+      "id": 84192580, "ocgId": 84192580, "category": 288,
       "name": "Mulcharmy Purulia",
       "type": "Effect Monster",
       "tags": [],
@@ -71,7 +71,7 @@
       "def": 600
     },
     {
-      "id": 27204311,
+      "id": 27204311, "ocgId": 27204311, "eraocgId": 31100, "category": 786432,
       "alternateArt": [27204313, 27204314],
       "name": "Nibiru, the Primal Being",
       "type": "Effect Monster",
@@ -99,7 +99,7 @@
       "def": 600
     },
     {
-      "id": 42141493,
+      "id": 42141493, "ocgId": 42141493, "category": 288,
       "name": "Mulcharmy Fuwalos",
       "type": "Effect Monster",
       "tags": [],
@@ -134,7 +134,7 @@
       "def": 600
     },
     {
-      "id": 29301450,
+      "id": 29301450, "ocgId": 29301450, "eraocgId": 41320, "category": 4,
       "alternateArt": [29301451],
       "name": "S:P Little Knight",
       "type": "Link Monster",
@@ -215,7 +215,8 @@
       }
     },
     {
-      "id": 4731783,
+      "id": 4731783, "ocgId": 4731783, "eraocgId": 1659, "category": 262435,
+      "eraCharacter": "era_duel_1659",
       "alternateArt": [4731784],
       "name": "A Bao A Qu, the Lightless Shadow",
       "type": "Link Monster",
@@ -341,12 +342,540 @@
       }
     },
     {
-      "id": 27204312,
+      "id": 27204312, "ocgId": 27204312,
       "type": "Token",
       "name": "Primal Being Token",
       "level": 11,
       "attribute": "LIGHT",
       "race": "Rock"
+    },
+    {
+      "id": 70369116, "ocgId": 70369116, "eraocgId": 56050, "category": 268435464,
+      "name": "Predaplant Verte Anaconda",
+      "type": "Link Monster",
+      "tags": ["Predaplant"],
+      "race": "Plant",
+      "attribute": "DARK",
+      "atk": 500,
+      "linkRating": 2,
+      "linkMarkers": 5,
+      "recipe": {
+        "kind": "Link",
+        "min": 2,
+        "max": 2,
+        "roles": [
+          {
+            "min": 2,
+            "max": 2,
+            "anyOf": [
+              { "effectMonster": true }
+            ]
+          }
+        ]
+      },
+      "copySpells": {
+        "spells": { "tag": "FusionSpell" },
+        "exceptRaces": ["Continuous", "Field", "Equip", "Ritual"],
+        "from": "Monster",
+        "cost": { "zone": "Deck", "side": "Mine" },
+        "payTo": "Graveyard",
+        "payAs": "Move",
+        "payLife": 2000,
+        "limit": "NameTurn",
+        "sharedLimit": "copy",
+        "extraSteps": [
+          { "$type": "Rule", "kind": "Restrict", "blockAll": true }
+        ]
+      },
+      "abilities": [
+        {
+          "id": "attribute",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Main",
+          "target": {
+            "zone": "Monster",
+            "side": "Either",
+            "faceUp": true,
+            "filter": { "withoutAttribute": "DARK" }
+          },
+          "steps": [
+            {
+              "$type": "Modify",
+              "use": "Target",
+              "change": "Attribute",
+              "attribute": "DARK",
+              "duration": "Turn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46986414, "ocgId": 46986414, "eraocgId": 20000, "category": 0,
+      "alternateArt": [
+        46986415, 46986416, 46986417, 46986418,
+        46986419, 46986420, 46986421, 46986422,
+        46986423, 46986424, 46986425, 46986426,
+        46986427, 46986428, 46986429, 46986430
+      ],
+      "name": "Dark Magician",
+      "type": "Normal Monster",
+      "tags": [],
+      "race": "Spellcaster",
+      "attribute": "DARK",
+      "atk": 2500,
+      "def": 2100,
+      "level": 7,
+      "eraGender": "Male"
+    },
+    {
+      "id": 74677422, "ocgId": 74677422, "category": 0,
+      "alternateArt": [
+        74677423, 74677424, 74677425, 74677426, 74677427,
+        74677428, 74677429, 74677430, 74677431, 74677432
+      ],
+      "name": "Red-Eyes Black Dragon",
+      "type": "Normal Monster",
+      "tags": ["Red-Eyes"],
+      "race": "Dragon",
+      "attribute": "DARK",
+      "atk": 2400,
+      "def": 2000,
+      "level": 7
+    },
+    {
+      "id": 59400890, "ocgId": 59400890, "eraocgId": 50106, "category": 516,
+      "name": "Dark Magician of Destruction",
+      "type": "Fusion Monster",
+      "tags": [],
+      "race": "Spellcaster",
+      "attribute": "DARK",
+      "atk": 2800,
+      "def": 2600,
+      "level": 8,
+      "eraGender": "Male",
+      "onceProcedure": true,
+      "supportRules": {
+        "fieldGraveName": 46986414,
+        "requireProcedure": true
+      },
+      "recipe": {
+        "kind": "Fusion",
+        "min": 2,
+        "max": 2,
+        "roles": [
+          {
+            "min": 1,
+            "max": 1,
+            "anyOf": [
+              { "cardId": 46986414 }
+            ]
+          },
+          {
+            "min": 1,
+            "max": 1,
+            "anyOf": [
+              { "attribute": "LIGHT", "alternateAttribute": "DARK", "monster": true }
+            ]
+          }
+        ]
+      },
+      "abilities": [
+        {
+          "id": "altSummon",
+          "from": "ExtraDeck",
+          "timing": "Main",
+          "inherent": true,
+          "properProcedure": true,
+          "spellActivatedThisTurn": true,
+          "cost": {
+            "zone": "Monster",
+            "side": "Mine",
+            "filter": {
+              "race": "Spellcaster",
+              "attribute": "DARK",
+              "minLevel": 6,
+              "hasLevel": true
+            }
+          },
+          "payTo": "Banished",
+          "payAs": "Banish",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Source",
+              "to": "Monster",
+              "reason": "Summon"
+            }
+          ]
+        },
+        {
+          "id": "search",
+          "from": "Monster",
+          "timing": "Trigger",
+          "on": "Special",
+          "eventSelf": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Hand",
+              "reason": "Move",
+              "choice": {
+                "zone": "Deck",
+                "side": "Mine",
+                "filter": { "cardId": 46986414 },
+                "alternativeFilter": { "referencesCard": 46986414 }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22283204, "ocgId": 22283204, "eraocgId": 61006, "category": 268697636,
+      "references": { "cards": [46986414] },
+      "name": "The Gaze of Timaeus",
+      "type": "Spell Card",
+      "race": "Quick-Play",
+      "tags": [],
+      "abilities": [
+        {
+          "id": "fuse",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "timing": "Fast",
+          "play": true,
+          "dispose": true,
+          "limit": "NameTurn",
+          "activationLimit": true,
+          "target": {
+            "zone": "Monster",
+            "also": ["Graveyard"],
+            "side": "Mine",
+            "faceUpOnField": true,
+            "filter": { "cardId": 46986414 },
+            "alternativeFilter": { "cardId": 38033121 }
+          },
+          "steps": [
+            {
+              "$type": "Fusion",
+              "use": "Choose",
+              "materialFromTarget": true,
+              "choiceReferencesTarget": true,
+              "materialTo": "Deck",
+              "choice": {
+                "zone": "ExtraDeck",
+                "side": "Mine",
+                "filter": { "type": "Fusion Monster" }
+              }
+            },
+            {
+              "$type": "Schedule",
+              "phase": "End",
+              "steps": [
+                {
+                  "$type": "Move",
+                  "use": "Summoned",
+                  "to": "Banished",
+                  "reason": "Banish"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37818794, "ocgId": 37818794, "eraocgId": 50102, "category": 2202017795,
+      "alternateArt": [37818795],
+      "name": "Red-Eyes Dark Dragoon",
+      "type": "Fusion Monster",
+      "tags": ["Red-Eyes"],
+      "race": "Spellcaster",
+      "attribute": "DARK",
+      "atk": 3000,
+      "def": 2500,
+      "level": 8,
+      "eraGender": "Male",
+      "recipe": {
+        "kind": "Fusion",
+        "min": 2,
+        "max": 2,
+        "roles": [
+          {
+            "min": 1,
+            "max": 1,
+            "anyOf": [
+              { "cardId": 46986414 }
+            ]
+          },
+          {
+            "min": 1,
+            "max": 1,
+            "anyOf": [
+              { "cardId": 74677422 },
+              { "race": "Dragon", "effectMonster": true }
+            ]
+          }
+        ]
+      },
+      "auras": [
+        {
+          "kind": "ProtectEffectDestroy",
+          "sourceZone": "Monster",
+          "targetSelf": true
+        },
+        {
+          "kind": "PreventOpponentTarget",
+          "sourceZone": "Monster",
+          "targetSelf": true,
+          "bothPlayers": true
+        }
+      ],
+      "abilities": [
+        {
+          "id": "destroy",
+          "from": "Monster",
+          "timing": "Main",
+          "usesNormalMaterials": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Graveyard",
+              "reason": "Destroy",
+              "choice": {
+                "zone": "Monster",
+                "side": "Opponent"
+              }
+            },
+            {
+              "$type": "Life",
+              "ifSuccess": true,
+              "opponent": true,
+              "amount": -1,
+              "targetOriginalAttack": true
+            }
+          ]
+        },
+        {
+          "id": "negate",
+          "from": "Monster",
+          "timing": "Response",
+          "limit": "CopyTurn",
+          "cost": { "zone": "Hand", "side": "Mine" },
+          "payTo": "Graveyard",
+          "payAs": "Discard",
+          "steps": [
+            {
+              "$type": "Negate",
+              "activation": true,
+              "destroy": true,
+              "fixedGain": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 52947044, "ocgId": 52947044, "eraocgId": 78100, "category": 268697602,
+      "name": "Fusion Destiny",
+      "type": "Spell Card",
+      "race": "Normal",
+      "tags": ["FusionSpell"],
+      "abilities": [
+        {
+          "id": "fuse",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "timing": "Main",
+          "play": true,
+          "dispose": true,
+          "limit": "NameTurn",
+          "activationLimit": true,
+          "steps": [
+            {
+              "$type": "Fusion",
+              "use": "Choose",
+              "useDeck": true,
+              "noField": true,
+              "requiredMaterialTag": "Destiny HERO",
+              "choice": {
+                "zone": "ExtraDeck",
+                "side": "Mine",
+                "filter": {
+                  "type": "Fusion Monster",
+                  "referencesTag": "Destiny HERO"
+                }
+              }
+            },
+            {
+              "$type": "Schedule",
+              "phase": "End",
+              "steps": [
+                {
+                  "$type": "Move",
+                  "use": "Summoned",
+                  "to": "Graveyard",
+                  "reason": "Destroy"
+                }
+              ]
+            },
+            {
+              "$type": "Rule",
+              "kind": "Restrict",
+              "allow": { "attribute": "DARK", "tag": "HERO" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 60461804, "ocgId": 60461804, "eraocgId": 58540, "category": 270339,
+      "name": "Destiny HERO - Destroyer Phoenix Enforcer",
+      "type": "Fusion Monster",
+      "tags": ["HERO", "Destiny HERO"],
+      "race": "Warrior",
+      "attribute": "DARK",
+      "atk": 2500,
+      "def": 2100,
+      "level": 8,
+      "eraGender": "Male",
+      "recipe": {
+        "kind": "Fusion",
+        "min": 2,
+        "max": 2,
+        "roles": [
+          {
+            "min": 1,
+            "max": 1,
+            "anyOf": [
+              { "tag": "HERO", "minLevel": 6, "hasLevel": true }
+            ]
+          },
+          {
+            "min": 1,
+            "max": 1,
+            "anyOf": [
+              { "tag": "Destiny HERO" }
+            ]
+          }
+        ]
+      },
+      "auras": [
+        {
+          "kind": "AttackBonus",
+          "sourceZone": "Monster",
+          "targetSide": "Opponent",
+          "amount": -200,
+          "graveFilter": { "tag": "HERO" }
+        }
+      ],
+      "abilities": [
+        {
+          "id": "destroy",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "requires": {
+            "zone": "Monster",
+            "also": ["BackRow"],
+            "side": "Either"
+          },
+          "minimum": 2,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Graveyard",
+              "reason": "Destroy",
+              "choice": {
+                "zone": "Monster",
+                "also": ["BackRow"],
+                "side": "Mine"
+              }
+            },
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Graveyard",
+              "reason": "Destroy",
+              "choice": {
+                "zone": "Monster",
+                "also": ["BackRow"],
+                "side": "Either",
+                "excludeFirst": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "revive",
+          "from": "Graveyard",
+          "alternateFrom": "Banished",
+          "limit": "NameTurn",
+          "timing": "Trigger",
+          "on": "Destroyed",
+          "eventSelf": true,
+          "steps": [
+            {
+              "$type": "Schedule",
+              "phase": "Standby",
+              "steps": [
+                {
+                  "$type": "Move",
+                  "use": "Choose",
+                  "to": "Monster",
+                  "reason": "Summon",
+                  "choice": {
+                    "zone": "Graveyard",
+                    "side": "Mine",
+                    "revivable": true,
+                    "filter": { "tag": "Destiny HERO", "monster": true }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 65475294, "ocgId": 65475294, "category": 33,
+      "name": "The Unfriendly Amazon",
+      "type": "Effect Monster",
+      "race": "Warrior",
+      "attribute": "EARTH",
+      "level": 4,
+      "atk": 2000,
+      "def": 1000,
+      "tags": [],
+      "abilities": [],
+      "maintenance": {
+        "id": "maintenance",
+        "from": "Monster",
+        "phase": "Standby",
+        "steps": [
+          {
+            "$type": "Move",
+            "use": "Choose",
+            "to": "Graveyard",
+            "reason": "Tribute",
+            "optional": true,
+            "choice": { "zone": "Monster", "side": "Mine", "excludeSelf": true, "canTribute": true }
+          },
+          {
+            "$type": "Move",
+            "use": "Source",
+            "to": "Graveyard",
+            "reason": "Destroy",
+            "asCost": true,
+            "ifFailed": true
+          }
+        ]
+      }
     }
   ]
 }

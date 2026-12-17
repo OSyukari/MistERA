@@ -8,5 +8,27 @@
     "Template": {
         "Appearance": "Male",
         "personalityID": "personality_default"
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "EraCards/(1884)(_[0-9]+)?[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1884/eraocg_1884_icon.webp"
+            }
+        ],
+        "globalHandlerIcon": "eraocg_1884/eraocg_1884_icon.webp"
     }
 }

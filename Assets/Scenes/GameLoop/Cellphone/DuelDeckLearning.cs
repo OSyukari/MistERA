@@ -5,7 +5,7 @@ using MistEra.Duels;
 using TMPro;
 using UnityEngine;
 
-public partial class scr_panel_Cellphone
+public abstract partial class scr_Menu_DuelCanvas
 {
     private static readonly string[] OpeningPresets = { "disruption", "damage", "standard" };
     private TMP_Dropdown openingPreset;
@@ -33,7 +33,8 @@ public partial class scr_panel_Cellphone
 
     private void DrawLearningControls()
     {
-        var preset = FixedPart<TMP_Dropdown>("OpeningPreset");
+        var calc = CalculatorView;
+        var preset = calc.openingPresetDropdown;
         if (openingPreset != preset)
         {
             openingPreset = preset;
@@ -44,15 +45,16 @@ public partial class scr_panel_Cellphone
             });
         }
         openingPreset.gameObject.SetActive(true);
-        canvasControls.PlaceRow(openingPreset.transform);
+        openingPreset.transform.SetAsLastSibling();
         openingPreset.ClearOptions();
         openingPreset.AddOptions(new List<string>(Array.ConvertAll(OpeningPresets, CalcText)));
         openingPreset.SetValueWithoutNotify(Array.IndexOf(OpeningPresets, calculatorPreset));
         openingPreset.interactable = calculating == null;
         bool enabled = calculating == null && Math.Min(draft.Main, draft.HandSize) > 0;
         string label = CalcText(learningDeck == null ? "learn" : "stopLearning");
-        var action = FixedAction("CalcLines", "CalcLearn", label, enabled ? ToggleDeckLearning : null,
+        var action = BindButton(calc.linesContent, calc.learnButton, label, enabled ? ToggleDeckLearning : null,
             CalcText("learnHint"));
+        action.transform.SetAsLastSibling();
         learnButton = enabled ? action : null;
         ShowDeckCoverage();
     }

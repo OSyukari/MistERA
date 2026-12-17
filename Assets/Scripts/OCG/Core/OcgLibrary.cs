@@ -1,0 +1,307 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using Newtonsoft.Json;
+
+namespace MistEra.Duels.Ocg
+{
+    // Process-wide card and script source for ocgcore. The core's readers are global (not per duel) and are called
+    // from whichever thread runs a duel, so everything here is thread-safe.
+    public static class OcgLibrary
+    {
+        // Raw cdb `datas` row. level packs the Pendulum scales; def holds link markers for Link monsters.
+        public struct CardRow
+        {
+            public uint code, alias, type, level, attribute, race;
+            public ulong setcode;
+            public int atk, def;
+        }
+
+        const uint TypeLink = 0x4000000;
+        const int ArtworkOffset = 20;   // alias farther than this from code is a rule code (same name), not an artwork
+
+        static readonly Dictionary<uint, CardRow> cards = new Dictionary<uint, CardRow>();
+        static readonly Dictionary<string, byte[]> scriptCache = new Dictionary<string, byte[]>();
+        static readonly Dictionary<string, byte[]> virtualScripts = new Dictionary<string, byte[]>();
+        static readonly object gate = new object();
+        static string scriptDir;
+        static string[] scriptDirs = new string[0];      // searched in order (ERA scripts first)
+        static bool initialized;
+
+        [ThreadStatic] static IntPtr scriptBuffer;
+        [ThreadStatic] static int scriptBufferSize;
+        [ThreadStatic] static byte[] logBuffer;
+
+        // Kept in statics so the delegates handed to native code are never collected.
+        static readonly OcgNative.ScriptReader scriptReader = ReadScript;
+        static readonly OcgNative.CardReader cardReader = ReadCard;
+        static readonly OcgNative.MessageHandler messageHandler = OnMessage;
+        static readonly OcgNative.EraReader eraReader = ReadEra;
+
+        // Live duels by native handle, so Era.Get can reach the OcgDuel that asks.
+        static readonly Dictionary<IntPtr, OcgDuel> duels = new Dictionary<IntPtr, OcgDuel>();
+
+        internal static void Register(OcgDuel duel) { lock (gate) duels[duel.Handle] = duel; }
+        internal static void Unregister(IntPtr handle) { lock (gate) duels.Remove(handle); }
+
+        // Stage.Notify (Debug.Message("stage:...")) and script errors. Raised on the thread that runs the duel.
+        public static event Action<IntPtr, string> Notify;
+        public static event Action<IntPtr, string> ScriptError;
+
+        public static string ScriptDirectory => scriptDir;
+        public static int CardCount { get { lock (gate) return cards.Count; } }
+
+        public static void Initialize(string scriptDirectory, string cardsJson) => Initialize(new[] { scriptDirectory }, cardsJson);
+
+        // scriptDirectories are searched in order; the last one is the upstream script folder (ScriptDirectory).
+        public static void Initialize(string[] scriptDirectories, string cardsJson)
+        {
+            lock (gate)
+            {
+                scriptDirs = scriptDirectories;
+                scriptDir = scriptDirectories[scriptDirectories.Length - 1];
+                scriptCache.Clear();
+                cards.Clear();
+                LoadCards(cardsJson);
+                if (!initialized)
+                {
+                    OcgNative.set_script_reader(scriptReader);
+                    OcgNative.set_card_reader(cardReader);
+                    OcgNative.set_message_handler(messageHandler);
+                    OcgNative.set_era_reader(eraReader);
+                    initialized = true;
+                }
+            }
+        }
+
+        // Default layout: Data/OcgScriptsEra (handwritten ERA scripts + era.lua, searched first), Data/OcgScripts
+        // (upstream), Data/OcgCards/cards.json (official card stats), Data/OcgCards/era_archetypes.json (ERA set codes).
+        // ERA card stats come from the catalog: AddCatalogCards.
+        public static void InitializeDefault(string dataPath)
+        {
+            Initialize(new[] { Path.Combine(dataPath, "OcgScriptsEra"), Path.Combine(dataPath, "OcgScripts") },
+                Path.Combine(dataPath, "OcgCards", "cards.json"));
+            OcgEraCards.LoadArchetypes(Path.Combine(dataPath, "OcgCards", "era_archetypes.json"));
+            OcgEraCards.LoadRaces(Path.Combine(dataPath, "OcgCards", "era_races.json"));
+            // Synthetic 0/0 Duelist Avatar Tokens (seat 0 / seat 1) for real duelists without a bound card in deck.
+            lock (gate)
+            {
+                foreach (uint code in new uint[] { OcgDuelHost.DuelistAvatarSeat0, OcgDuelHost.DuelistAvatarSeat1 })
+                    if (!cards.ContainsKey(code))
+                        cards[code] = new CardRow { code = code, type = OcgEraCards.TypeMonster | OcgEraCards.TypeNormal | OcgEraCards.TypeToken, level = 1, race = 0x1, attribute = 0x1 };
+            }
+        }
+
+        // Adds catalog cards the official data does not have (ERA cards, tokens). Official rows win.
+        // Also records each card's catalog gender (the fallback when no character is linked) and merges
+        // ERA-range setcodes from catalog tags onto official cards so Lua IsSetCard reads card JSON tags directly.
+        public static void AddCatalogCards(IEnumerable<OcgCatalogCard> catalogCards)
+        {
+            lock (gate)
+            {
+                foreach (var c in catalogCards)
+                {
+                    if (c.id <= 0) continue;
+                    int g = OcgEraCards.GenderCode(c.gender);
+                    if (g != OcgEraCards.GenderNone) catalogGenders[c.id] = g;
+                    if (c.hasCharacter) characterCards.Add(c.id);
+                    if (c.tags != null && c.tags.Contains("E.R.A")) eraCards.Add(c.id);
+                    uint code = (uint)c.id;
+                    bool isOfficial = cards.ContainsKey(code);
+                    if (!isOfficial) cards[code] = OcgEraCards.ToRow(c);
+                    var extra = OcgEraCards.ExtraSetCodes(c.tags, eraRangeOnly: isOfficial);
+                    if (extra != null && extra.Length > 0) extraSetcodes[code] = extra;
+                }
+            }
+        }
+
+        static readonly Dictionary<int, int> catalogGenders = new Dictionary<int, int>();
+        static readonly HashSet<int> eraCards = new HashSet<int>();
+        static readonly HashSet<int> characterCards = new HashSet<int>();
+        static readonly Dictionary<uint, ushort[]> extraSetcodes = new Dictionary<uint, ushort[]>();
+
+        public static bool IsEraCard(int code)
+        {
+            lock (gate) return eraCards.Contains(code);
+        }
+
+        public static bool HasCharacter(int code)
+        {
+            lock (gate) return characterCards.Contains(code);
+        }
+
+        public static int[] AllCharacterCardIds()
+        {
+            lock (gate)
+            {
+                var arr = new int[characterCards.Count];
+                characterCards.CopyTo(arr);
+                return arr;
+            }
+        }
+
+        // True when c<code>.lua exists in any script folder (ERA folder first).
+        public static bool ScriptExists(uint code)
+        {
+            string file = "c" + code + ".lua";
+            foreach (var dir in scriptDirs) if (File.Exists(Path.Combine(dir, file))) return true;
+            return false;
+        }
+
+        public static int CatalogGender(int code)
+        {
+            lock (gate) return catalogGenders.TryGetValue(code, out int g) ? g : OcgEraCards.GenderNone;
+        }
+
+        public static bool TryGetCard(uint code, out CardRow row)
+        {
+            lock (gate) return cards.TryGetValue(code, out row);
+        }
+
+        // A generated script served by name (e.g. a DuelCtx table or a stage script). Names must be unique
+        // process-wide because the reader is not told which duel asks.
+        public static void SetVirtualScript(string name, string text)
+        {
+            lock (gate) virtualScripts[name] = Encoding.UTF8.GetBytes(text);
+        }
+
+        public static void RemoveVirtualScript(string name)
+        {
+            lock (gate) virtualScripts.Remove(name);
+        }
+
+        static void LoadCards(string path)
+        {
+            using (var reader = new JsonTextReader(new StreamReader(path)))
+            {
+                while (reader.Read())
+                    if (reader.TokenType == JsonToken.PropertyName && (string)reader.Value == "cards")
+                        break;
+                reader.Read();   // StartArray of rows
+                var row = new long[9];
+                while (reader.Read() && reader.TokenType == JsonToken.StartArray)
+                {
+                    int i = 0;
+                    while (reader.Read() && reader.TokenType != JsonToken.EndArray)
+                        if (i < row.Length) row[i++] = Convert.ToInt64(reader.Value);
+                    var c = new CardRow
+                    {
+                        code = (uint)row[0], alias = (uint)row[1], setcode = unchecked((ulong)row[2]), type = (uint)row[3],
+                        level = (uint)row[4], attribute = (uint)row[5], race = (uint)row[6], atk = (int)row[7], def = (int)row[8]
+                    };
+                    cards[c.code] = c;
+                }
+            }
+        }
+
+        static byte[] GetScript(string name)
+        {
+            lock (gate)
+            {
+                if (virtualScripts.TryGetValue(name, out var v)) return v;
+                if (scriptCache.TryGetValue(name, out var cached)) return cached;
+                byte[] bytes = null;
+                if (name.StartsWith("./script/", StringComparison.Ordinal))
+                {
+                    string file = name.Substring(9);
+                    foreach (var dir in scriptDirs)
+                    {
+                        string path = Path.Combine(dir, file);
+                        if (File.Exists(path)) { bytes = File.ReadAllBytes(path); break; }
+                    }
+                }
+                else if (File.Exists(name)) bytes = File.ReadAllBytes(name);
+                scriptCache[name] = bytes;
+                return bytes;
+            }
+        }
+
+        [AOT.MonoPInvokeCallback(typeof(OcgNative.ScriptReader))]
+        static IntPtr ReadScript(IntPtr namePtr, IntPtr lenPtr)
+        {
+            byte[] bytes = GetScript(Marshal.PtrToStringAnsi(namePtr));
+            if (bytes == null) return IntPtr.Zero;
+            // The core compiles the script from this pointer before asking for another one on this thread.
+            if (scriptBufferSize < bytes.Length)
+            {
+                if (scriptBuffer != IntPtr.Zero) Marshal.FreeHGlobal(scriptBuffer);
+                scriptBufferSize = Math.Max(bytes.Length, 256 * 1024);
+                scriptBuffer = Marshal.AllocHGlobal(scriptBufferSize);
+            }
+            Marshal.Copy(bytes, 0, scriptBuffer, bytes.Length);
+            Marshal.WriteInt32(lenPtr, bytes.Length);
+            return scriptBuffer;
+        }
+
+        // card_data layout (card_data.h): code, alias, setcode[16] (u16), type, level, attribute, race, attack, defense,
+        // lscale, rscale, link_marker, rule_code — 80 bytes.
+        [AOT.MonoPInvokeCallback(typeof(OcgNative.CardReader))]
+        static uint ReadCard(uint code, IntPtr d)
+        {
+            for (int i = 0; i < 80; i += 4) Marshal.WriteInt32(d, i, 0);
+            CardRow r;
+            ushort[] extra;
+            lock (gate)
+            {
+                if (!cards.TryGetValue(code, out r)) return 0;
+                extraSetcodes.TryGetValue(code, out extra);
+            }
+            uint alias = r.alias, ruleCode = 0;
+            if (alias != 0 && Math.Abs((long)r.code - alias) > ArtworkOffset) { ruleCode = alias; alias = 0; }
+            Marshal.WriteInt32(d, 0, (int)r.code);
+            Marshal.WriteInt32(d, 4, (int)alias);
+            ulong sc = r.setcode;
+            int n = 0;
+            for (; sc != 0 && n < 16; sc >>= 16)
+                if ((sc & 0xffff) != 0) Marshal.WriteInt16(d, 8 + 2 * n++, (short)(sc & 0xffff));
+            if (extra != null)
+            {
+                for (int i = 0; i < extra.Length && n < 16; i++)
+                {
+                    ushort ec = extra[i];
+                    if (ec == 0) continue;
+                    bool dup = false;
+                    for (ulong check = r.setcode; check != 0; check >>= 16)
+                        if ((ushort)(check & 0xffff) == ec) { dup = true; break; }
+                    if (!dup) Marshal.WriteInt16(d, 8 + 2 * n++, (short)ec);
+                }
+            }
+            bool link = (r.type & TypeLink) != 0;
+            Marshal.WriteInt32(d, 40, (int)r.type);
+            Marshal.WriteInt32(d, 44, (int)(r.level & 0xff));
+            Marshal.WriteInt32(d, 48, (int)r.attribute);
+            Marshal.WriteInt32(d, 52, (int)OcgEraCards.ExpandRace(r.race));    // eraOCG races count both ways
+            Marshal.WriteInt32(d, 56, r.atk);
+            Marshal.WriteInt32(d, 60, link ? 0 : r.def);
+            Marshal.WriteInt32(d, 64, (int)((r.level >> 24) & 0xff));
+            Marshal.WriteInt32(d, 68, (int)((r.level >> 16) & 0xff));
+            Marshal.WriteInt32(d, 72, link ? r.def : 0);
+            Marshal.WriteInt32(d, 76, (int)ruleCode);
+            return 0;
+        }
+
+        // Era.Get(key, player, code) from Lua.
+        [AOT.MonoPInvokeCallback(typeof(OcgNative.EraReader))]
+        static int ReadEra(IntPtr pduel, IntPtr key, int player, uint code)
+        {
+            OcgDuel duel;
+            lock (gate) duels.TryGetValue(pduel, out duel);
+            return duel != null ? duel.ReadEra(Marshal.PtrToStringUTF8(key) ?? string.Empty, player, code) : 0;
+        }
+
+        // type 1 = script error, type 2 = Debug.Message.
+        [AOT.MonoPInvokeCallback(typeof(OcgNative.MessageHandler))]
+        static uint OnMessage(IntPtr pduel, uint type)
+        {
+            if (logBuffer == null) logBuffer = new byte[256];
+            OcgNative.get_log_message(pduel, logBuffer);
+            int len = Array.IndexOf(logBuffer, (byte)0);
+            string text = Encoding.UTF8.GetString(logBuffer, 0, len < 0 ? logBuffer.Length : len);
+            if (type == 2) Notify?.Invoke(pduel, text);
+            else ScriptError?.Invoke(pduel, text);
+            return 0;
+        }
+    }
+}

@@ -1,1254 +1,1743 @@
-{"Cards":{"modules":{"SkyStriker":
 {
-  "order": 90,
-  "data": [
-    {
-      "id": 20357457,
-      "name": "Pillar of the Future - Cyanos",
-      "tags": [
-        "Striker",
-        "LIGHT"
-      ],
-      "type": "Effect Monster",
-      "race": "Machine",
-      "level": 1,
-      "atk": 500,
-      "def": 1500,
-      "attribute": "LIGHT",
-      "abilities": [
-        {
-          "id": "discard",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "cost": {
-            "zone": "Hand",
-            "filter": {
-              "type": "Spell Card"
-            }
-          },
-          "payAs": "Discard",
-          "payTo": "Graveyard",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            }
-          ]
-        },
-        {
-          "id": "call",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Summoned",
-          "eventSelf": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "cardId": 37351133
+  "Cards": {
+    "modules": {
+      "SkyStriker": {
+        "order": 90,
+        "data": [
+          {
+            "id": 20357457,
+            "ocgId": 20357457,
+            "eraocgId": 24019,
+            "category": 263184,
+            "eraGender": "Female",
+            "name": "Pillar of the Future - Cyanos",
+            "tags": [
+              "Striker",
+              "LIGHT"
+            ],
+            "type": "Effect Monster",
+            "race": "Machine",
+            "level": 1,
+            "atk": 500,
+            "def": 1500,
+            "attribute": "LIGHT",
+            "abilities": [
+              {
+                "id": "discard",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "filter": {
+                    "type": "Spell Card"
+                  }
                 },
-                "also": [
-                  "Graveyard"
+                "payAs": "Discard",
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
                 ]
-              }
-            },
-            {
-              "$type": "Rule",
-              "kind": "Restrict",
-              "extraOnly": true,
-              "allow": {
-                "race": "Machine"
-              }
-            }
-          ]
-        },
-        {
-          "id": "recoverHand",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "sharedLimit": "recover",
-          "selfBanish": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "choice": {
-                "zone": "Graveyard",
-                "filter": {
-                  "cardId": 37351133
-                },
-                "also": [
-                  "Banished"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "id": "recoverMonster",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "sharedLimit": "recover",
-          "selfBanish": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Graveyard",
-                "filter": {
-                  "cardId": 37351133
-                },
-                "also": [
-                  "Banished"
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 26077387,
-      "alternateArt": [26077388, 26077389, 26077390],
-      "name": "Sky Striker Ace - Raye",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DARK",
-        "LIGHT"
-      ],
-      "type": "Effect Monster",
-      "race": "Warrior",
-      "level": 4,
-      "atk": 1500,
-      "def": 1500,
-      "attribute": "DARK",
-      "abilities": [
-        {
-          "id": "deploy",
-          "from": "Monster",
-          "timing": "Fast",
-          "limit": "NameTurn",
-          "cost": {
-            "zone": "Monster",
-            "filter": null,
-            "self": true
-          },
-          "payAs": "Tribute",
-          "payTo": "Graveyard",
-          "needsFreeExtra": true,
-          "steps": [
-            {
-              "$type": "Striker",
-              "kind": "Deploy",
-              "use": "Choose",
-              "choice": {
-                "zone": "ExtraDeck",
-                "filter": {
-                  "tag": "Ace"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "return",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Moved",
-          "eventSide": "Mine",
-          "lostAce": true,
-          "alreadyPresent": true,
-          "eventFilter": {
-            "tag": "Ace",
-            "type": "Link Monster"
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 37351133,
-      "alternateArt": [37351134, 37351135],
-      "name": "Sky Striker Ace - Roze",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DARK",
-        "LIGHT"
-      ],
-      "type": "Effect Monster",
-      "race": "Warrior",
-      "level": 4,
-      "atk": 1500,
-      "def": 1500,
-      "attribute": "LIGHT",
-      "abilities": [
-        {
-          "id": "assist",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Summoned",
-          "eventFilter": {
-            "tag": "Ace",
-            "exceptId": 37351133
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            }
-          ]
-        },
-        {
-          "id": "return",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Moved",
-          "eventSide": "Opponent",
-          "lostExtra": true,
-          "alreadyPresent": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            },
-            {
-              "$type": "Modify",
-              "change": "Silence",
-              "use": "Choose",
-              "choice": {
-                "zone": "Monster",
-                "filter": null,
-                "side": "Opponent",
-                "faceUp": true,
-                "silenceable": true
               },
-              "ifSuccess": true,
-              "optional": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 63166095,
-      "alternateArt": [63166096, 63166097],
-      "name": "Sky Striker Mobilize - Engage!",
-      "tags": [
-        "Striker"
-      ],
-      "type": "Spell Card",
-      "race": "Normal",
-      "abilities": [
-        {
-          "id": "engage",
-          "from": "Hand",
-          "play": true,
-          "dispose": true,
-          "alternateFrom": "BackRow",
-          "absent": {
-            "zone": "Monster",
-            "filter": null,
-            "mainMonster": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "revealToOpponent": true,
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "tag": "Striker",
-                  "exceptId": 63166095
-                }
-              }
-            },
-            {
-              "$type": "Draw",
-              "ifSuccess": true,
-              "minGraveSpells": 3,
-              "optional": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 34433770,
-      "name": "Sky Striker Special Maneuver - Lemnisgate!",
-      "tags": [
-        "Striker"
-      ],
-      "type": "Spell Card",
-      "race": "Quick-Play",
-      "abilities": [
-        {
-          "id": "recycle",
-          "from": "Hand",
-          "play": true,
-          "dispose": true,
-          "alternateFrom": "BackRow",
-          "timing": "Fast",
-          "limit": "NameTurn",
-          "recyclePairs": true,
-          "target": {
-            "zone": "Graveyard",
-            "filter": {
-              "tag": "Ace"
-            }
-          },
-          "secondTarget": {
-            "zone": "Graveyard",
-            "filter": {
-              "type": "Spell Card",
-              "tag": "Striker"
-            }
-          },
-          "steps": [
-            {
-              "$type": "Striker",
-              "kind": "Recycle",
-              "use": "Source"
-            },
-            {
-              "$type": "Striker",
-              "kind": "Bounce",
-              "use": "Choose",
-              "choice": {
-                "zone": "Monster",
-                "also": [
-                  "BackRow"
-                ],
-                "side": "Either"
+              {
+                "id": "call",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "cardId": 37351133
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "race": "Machine"
+                    }
+                  }
+                ]
               },
-              "optional": true
-            }
-          ]
-        },
-        {
-          "id": "link",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "selfBanish": true,
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSide": "Mine",
-          "eventFilter": {
-            "tag": "Striker"
+              {
+                "id": "recoverHand",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "recover",
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "cardId": 37351133
+                      },
+                      "also": [
+                        "Banished"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recoverMonster",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "recover",
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "cardId": 37351133
+                      },
+                      "also": [
+                        "Banished"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
           },
-          "alreadyPresent": true,
-          "steps": [
-            {
-              "$type": "Striker",
+          {
+            "id": 26077387,
+            "ocgId": 26077387,
+            "eraocgId": 2000,
+            "category": 262144,
+            "eraCharacter": "era_duel_2000",
+            "eraGender": "Female",
+            "alternateArt": [
+              26077388,
+              26077389,
+              26077390
+            ],
+            "name": "Sky Striker Ace - Raye",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DARK",
+              "LIGHT"
+            ],
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "level": 4,
+            "atk": 1500,
+            "def": 1500,
+            "attribute": "DARK",
+            "abilities": [
+              {
+                "id": "deploy",
+                "from": "Monster",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "self": true
+                },
+                "payAs": "Tribute",
+                "payTo": "Graveyard",
+                "needsFreeExtra": true,
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "Deploy",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Ace"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "return",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Mine",
+                "lostAce": true,
+                "alreadyPresent": true,
+                "eventFilter": {
+                  "tag": "Ace",
+                  "type": "Link Monster"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 37351133,
+            "ocgId": 37351133,
+            "eraocgId": 2001,
+            "category": 2147745792,
+            "eraCharacter": "era_duel_2001",
+            "eraGender": "Female",
+            "alternateArt": [
+              37351134,
+              37351135
+            ],
+            "name": "Sky Striker Ace - Roze",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DARK",
+              "LIGHT"
+            ],
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "level": 4,
+            "atk": 1500,
+            "def": 1500,
+            "attribute": "LIGHT",
+            "abilities": [
+              {
+                "id": "assist",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventFilter": {
+                  "tag": "Ace",
+                  "exceptId": 37351133
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "return",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Opponent",
+                "lostExtra": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Modify",
+                    "change": "Silence",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "filter": null,
+                      "side": "Opponent",
+                      "faceUp": true,
+                      "silenceable": true
+                    },
+                    "ifSuccess": true,
+                    "optional": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 63166095,
+            "ocgId": 63166095,
+            "eraocgId": 62000,
+            "category": 768,
+            "alternateArt": [
+              63166096,
+              63166097
+            ],
+            "name": "Sky Striker Mobilize - Engage!",
+            "tags": [
+              "Striker"
+            ],
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": [
+              {
+                "id": "engage",
+                "from": "Hand",
+                "play": true,
+                "dispose": true,
+                "alternateFrom": "BackRow",
+                "absent": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "mainMonster": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Striker",
+                        "exceptId": 63166095
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Draw",
+                    "ifSuccess": true,
+                    "minGraveSpells": 3,
+                    "optional": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 34433770,
+            "ocgId": 34433770,
+            "eraocgId": 62010,
+            "category": 263728,
+            "name": "Sky Striker Special Maneuver - Lemnisgate!",
+            "tags": [
+              "Striker"
+            ],
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "abilities": [
+              {
+                "id": "recycle",
+                "from": "Hand",
+                "play": true,
+                "dispose": true,
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "recyclePairs": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "Ace"
+                  }
+                },
+                "secondTarget": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "type": "Spell Card",
+                    "tag": "Striker"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "Recycle",
+                    "use": "Source"
+                  },
+                  {
+                    "$type": "Striker",
+                    "kind": "Bounce",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Either"
+                    },
+                    "optional": true
+                  }
+                ]
+              },
+              {
+                "id": "link",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Mine",
+                "eventFilter": {
+                  "tag": "Striker"
+                },
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "Link",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Ace"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 51227866,
+            "ocgId": 51227866,
+            "eraocgId": 62009,
+            "category": 262148,
+            "name": "Sky Striker Mecha - Shark Cannon",
+            "tags": [
+              "Striker"
+            ],
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "abilities": [
+              {
+                "id": "shark",
+                "from": "Hand",
+                "play": true,
+                "dispose": true,
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "absent": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "mainMonster": true
+                },
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "monster": true
+                  },
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "Shark",
+                    "use": "Target",
+                    "minGraveSpells": 3,
+                    "optional": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 98338152,
+            "ocgId": 98338152,
+            "eraocgId": 62001,
+            "category": 2147487744,
+            "name": "Sky Striker Mecha - Widow Anchor",
+            "tags": [
+              "Striker"
+            ],
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "abilities": [
+              {
+                "id": "anchor",
+                "from": "Hand",
+                "play": true,
+                "dispose": true,
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "absent": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "mainMonster": true
+                },
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "effectMonster": true
+                  },
+                  "side": "Either",
+                  "faceUp": true,
+                  "silenceable": true
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "change": "Silence",
+                    "use": "Target"
+                  },
+                  {
+                    "$type": "Striker",
+                    "kind": "Anchor",
+                    "use": "Target",
+                    "ifSuccess": true,
+                    "minGraveSpells": 3,
+                    "optional": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 9726840,
+            "ocgId": 9726840,
+            "eraocgId": 62006,
+            "category": 270336,
+            "name": "Sky Striker Mobilize - Linkage!",
+            "tags": [
+              "Striker"
+            ],
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "abilities": [
+              {
+                "id": "linkage",
+                "from": "Hand",
+                "play": true,
+                "dispose": true,
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "absent": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "mainMonster": true
+                },
+                "needsFreeExtra": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Mine",
+                      "excludeSelf": true
+                    }
+                  },
+                  {
+                    "$type": "Striker",
+                    "kind": "Linkage",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Ace"
+                      }
+                    },
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "tag": "Ace"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 76072561,
+            "ocgId": 76072561,
+            "eraocgId": 42008,
+            "category": 263680,
+            "references": {
+              "cards": [
+                26077387,
+                37351133
+              ]
+            },
+            "hiddenTags": [
+              "NoLinkMaterial",
+              "DeployableAce",
+              "FIRE",
+              "WATER",
+              "WIND",
+              "DARK",
+              "LIGHT"
+            ],
+            "name": "Sky Striker Ace = Zero",
+            "tags": [
+              "Striker",
+              "Ace",
+              "NoLinkMaterial",
+              "DeployableAce",
+              "LIGHT"
+            ],
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 2000,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "onceSpecial": true,
+            "recipe": {
               "kind": "Link",
-              "use": "Choose",
-              "choice": {
-                "zone": "ExtraDeck",
-                "filter": {
-                  "tag": "Ace"
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "tag": "Ace"
+                    }
+                  ]
                 }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 51227866,
-      "name": "Sky Striker Mecha - Shark Cannon",
-      "tags": [
-        "Striker"
-      ],
-      "type": "Spell Card",
-      "race": "Quick-Play",
-      "abilities": [
-        {
-          "id": "shark",
-          "from": "Hand",
-          "play": true,
-          "dispose": true,
-          "alternateFrom": "BackRow",
-          "timing": "Fast",
-          "absent": {
-            "zone": "Monster",
-            "filter": null,
-            "mainMonster": true
-          },
-          "target": {
-            "zone": "Graveyard",
-            "filter": {
-              "monster": true
+              ]
             },
-            "side": "Opponent"
-          },
-          "steps": [
-            {
-              "$type": "Striker",
-              "kind": "Shark",
-              "use": "Target",
-              "minGraveSpells": 3,
-              "optional": true
-            },
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Banished",
-              "reason": "Banish"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 98338152,
-      "name": "Sky Striker Mecha - Widow Anchor",
-      "tags": [
-        "Striker"
-      ],
-      "type": "Spell Card",
-      "race": "Quick-Play",
-      "abilities": [
-        {
-          "id": "anchor",
-          "from": "Hand",
-          "play": true,
-          "dispose": true,
-          "alternateFrom": "BackRow",
-          "timing": "Fast",
-          "absent": {
-            "zone": "Monster",
-            "filter": null,
-            "mainMonster": true
-          },
-          "target": {
-            "zone": "Monster",
-            "filter": {
-              "effectMonster": true
-            },
-            "side": "Either",
-            "faceUp": true,
-            "silenceable": true
-          },
-          "steps": [
-            {
-              "$type": "Modify",
-              "change": "Silence",
-              "use": "Target"
-            },
-            {
-              "$type": "Striker",
-              "kind": "Anchor",
-              "use": "Target",
-              "ifSuccess": true,
-              "minGraveSpells": 3,
-              "optional": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 9726840,
-      "name": "Sky Striker Mobilize - Linkage!",
-      "tags": [
-        "Striker"
-      ],
-      "type": "Spell Card",
-      "race": "Quick-Play",
-      "abilities": [
-        {
-          "id": "linkage",
-          "from": "Hand",
-          "play": true,
-          "dispose": true,
-          "alternateFrom": "BackRow",
-          "timing": "Fast",
-          "absent": {
-            "zone": "Monster",
-            "filter": null,
-            "mainMonster": true
-          },
-          "needsFreeExtra": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "choice": {
-                "zone": "Monster",
-                "also": [
-                  "BackRow"
-                ],
-                "side": "Mine",
-                "excludeSelf": true
-              }
-            },
-            {
-              "$type": "Striker",
-              "kind": "Linkage",
-              "use": "Choose",
-              "choice": {
-                "zone": "ExtraDeck",
-                "filter": {
-                  "tag": "Ace"
-                }
-              },
-              "ifSuccess": true
-            },
-            {
-              "$type": "Rule",
-              "kind": "Restrict",
-              "extraOnly": true,
-              "allow": {
-                "tag": "Ace"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 76072561,
-      "references": {"cards": [26077387, 37351133]},
-      "hiddenTags": ["NoLinkMaterial", "DeployableAce", "FIRE", "WATER", "WIND"],
-      "name": "Sky Striker Ace = Zero",
-      "tags": [
-        "Striker",
-        "Ace",
-        "NoLinkMaterial",
-        "DeployableAce",
-        "LIGHT"
-      ],
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "LIGHT",
-      "atk": 2000,
-      "linkRating": 2,
-      "linkMarkers": 5,
-      "onceSpecial": true,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 2,
-        "roles": [
-          {
-            "min": 2,
-            "max": 2,
-            "anyOf": [
+            "abilities": [
               {
-                "tag": "Ace"
-              }
-            ]
-          }
-        ]
-      },
-      "abilities": [
-        {
-          "id": "search",
-          "from": "Monster",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "limit": "NameTurn",
-          "sharedLimit": "zero",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "revealToOpponent": true,
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "type": "Spell Card",
-                  "tag": "Striker"
+                "id": "search",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "zero",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "type": "Spell Card",
+                        "tag": "Striker"
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "split",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "sharedLimit": "zero",
+                "timing": "Fast",
+                "cost": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "self": true
                 },
-                "also": [
-                  "Graveyard"
+                "payAs": "Tribute",
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "Pair",
+                    "use": "Source"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Either"
+                    },
+                    "ifSuccess": true,
+                    "optional": true
+                  }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "id": "split",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "sharedLimit": "zero",
-          "timing": "Fast",
-          "cost": {
-            "zone": "Monster",
-            "filter": null,
-            "self": true
+            ],
+            "eraGender": "Female"
           },
-          "payAs": "Tribute",
-          "payTo": "Graveyard",
-          "steps": [
-            {
-              "$type": "Striker",
-              "kind": "Pair",
-              "use": "Source"
+          {
+            "id": 63288573,
+            "ocgId": 63288573,
+            "eraocgId": 42000,
+            "category": 9216,
+            "alternateArt": [
+              63288574
+            ],
+            "name": "Sky Striker Ace - Kagari",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DeployableAce",
+              "FIRE"
+            ],
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "FIRE",
+            "atk": 1500,
+            "linkRating": 1,
+            "linkMarkers": 64,
+            "onceSpecial": true,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Ace",
+                      "withoutTag": "FIRE"
+                    }
+                  ]
+                }
+              ]
             },
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "reason": "Destroy",
-              "choice": {
-                "zone": "Monster",
-                "also": [
-                  "BackRow"
-                ],
-                "side": "Either"
+            "abilities": [
+              {
+                "id": "retrieve",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "type": "Spell Card",
+                    "tag": "Striker"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand"
+                  }
+                ]
+              }
+            ],
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_2000"
+          },
+          {
+            "id": 90673288,
+            "ocgId": 90673288,
+            "eraocgId": 42001,
+            "category": 8704,
+            "alternateArt": [
+              90673289
+            ],
+            "name": "Sky Striker Ace - Shizuku",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DeployableAce",
+              "WATER"
+            ],
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "WATER",
+            "atk": 1500,
+            "linkRating": 1,
+            "linkMarkers": 256,
+            "onceSpecial": true,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Ace",
+                      "withoutTag": "WATER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "supply",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "phase": "End",
+                "summonedThisTurn": true,
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "type": "Spell Card",
+                        "tag": "Striker"
+                      },
+                      "differentFromGrave": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_2000"
+          },
+          {
+            "id": 8491308,
+            "ocgId": 8491308,
+            "eraocgId": 42002,
+            "category": 131080,
+            "alternateArt": [
+              8491309
+            ],
+            "name": "Sky Striker Ace - Hayate",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DeployableAce",
+              "WIND"
+            ],
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "WIND",
+            "atk": 1500,
+            "linkRating": 1,
+            "linkMarkers": 1,
+            "onceSpecial": true,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Ace",
+                      "withoutTag": "WIND"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "send",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Battled",
+                "battleParticipant": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Striker"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_2000"
+          },
+          {
+            "id": 25072579,
+            "ocgId": 25072579,
+            "eraocgId": 42007,
+            "category": 3,
+            "name": "Prototype Sky Striker Ace - Amatsu",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DeployableAce",
+              "DARK"
+            ],
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 1500,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "onceSpecial": true,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Ace"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "rewrite",
+                "requireFaceUp": true,
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "opponentResponse": true,
+                "response": "Monster",
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "Rewrite",
+                    "use": "Source"
+                  }
+                ]
               },
-              "ifSuccess": true,
-              "optional": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 63288573,
-      "alternateArt": [63288574],
-      "name": "Sky Striker Ace - Kagari",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DeployableAce",
-        "FIRE"
-      ],
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "FIRE",
-      "atk": 1500,
-      "linkRating": 1,
-      "linkMarkers": 64,
-      "onceSpecial": true,
-      "recipe": {
-        "kind": "Link",
-        "min": 1,
-        "max": 1,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
               {
-                "tag": "Ace",
-                "withoutTag": "FIRE"
-              }
-            ]
-          }
-        ]
-      },
-      "abilities": [
-        {
-          "id": "retrieve",
-          "from": "Monster",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "target": {
-            "zone": "Graveyard",
-            "filter": {
-              "type": "Spell Card",
-              "tag": "Striker"
-            }
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Hand"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 90673288,
-      "alternateArt": [90673289],
-      "name": "Sky Striker Ace - Shizuku",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DeployableAce",
-        "WATER"
-      ],
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "WATER",
-      "atk": 1500,
-      "linkRating": 1,
-      "linkMarkers": 256,
-      "onceSpecial": true,
-      "recipe": {
-        "kind": "Link",
-        "min": 1,
-        "max": 1,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
-                "tag": "Ace",
-                "withoutTag": "WATER"
-              }
-            ]
-          }
-        ]
-      },
-      "abilities": [
-        {
-          "id": "supply",
-          "from": "Monster",
-          "limit": "CopyTurn",
-          "phase": "End",
-          "summonedThisTurn": true,
-          "timing": "Trigger",
-          "on": "PhaseStart",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "revealToOpponent": true,
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "type": "Spell Card",
-                  "tag": "Striker"
+                "id": "trade",
+                "requireFaceUp": true,
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Attack",
+                "battleParticipant": true,
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Ace"
+                  },
+                  "faceUp": true
                 },
-                "differentFromGrave": true
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 8491308,
-      "alternateArt": [8491309],
-      "name": "Sky Striker Ace - Hayate",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DeployableAce",
-        "WIND"
-      ],
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "WIND",
-      "atk": 1500,
-      "linkRating": 1,
-      "linkMarkers": 1,
-      "onceSpecial": true,
-      "recipe": {
-        "kind": "Link",
-        "min": 1,
-        "max": 1,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
-                "tag": "Ace",
-                "withoutTag": "WIND"
-              }
-            ]
-          }
-        ]
-      },
-      "abilities": [
-        {
-          "id": "send",
-          "from": "Monster",
-          "timing": "Trigger",
-          "on": "Battled",
-          "battleParticipant": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "tag": "Striker"
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 25072579,
-      "name": "Prototype Sky Striker Ace - Amatsu",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DeployableAce",
-        "DARK"
-      ],
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "DARK",
-      "atk": 1500,
-      "linkRating": 1,
-      "linkMarkers": 2,
-      "onceSpecial": true,
-      "recipe": {
-        "kind": "Link",
-        "min": 1,
-        "max": 1,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
-                "tag": "Ace"
-              }
-            ]
-          }
-        ]
-      },
-      "abilities": [
-        {
-          "id": "rewrite",
-          "requireFaceUp": true,
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Response",
-          "opponentResponse": true,
-          "response": "Monster",
-          "steps": [
-            {
-              "$type": "Striker",
-              "kind": "Rewrite",
-              "use": "Source"
-            }
-          ]
-        },
-        {
-          "id": "trade",
-          "requireFaceUp": true,
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Attack",
-          "battleParticipant": true,
-          "target": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Ace"
-            },
-            "faceUp": true
-          },
-          "secondTarget": {
-            "zone": "Monster",
-            "also": [
-              "BackRow"
-            ],
-            "side": "Opponent"
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "reason": "Destroy"
-            },
-            {
-              "$type": "Move",
-              "use": "SecondTarget",
-              "to": "Graveyard",
-              "reason": "Destroy"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 75147529,
-      "name": "Sky Striker Ace - Zeke",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DARK"
-      ],
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "DARK",
-      "atk": 1500,
-      "linkRating": 2,
-      "linkMarkers": 130,
-      "onceSpecial": true,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 2,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
-                "tag": "Ace"
-              }
-            ]
-          },
-          {}
-        ]
-      },
-      "abilities": [
-        {
-          "id": "exile",
-          "from": "Monster",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "requireProcedure": true,
-          "target": {
-            "zone": "Monster",
-            "filter": null,
-            "side": "Either",
-            "faceUp": true
-          },
-          "steps": [
-            {
-              "$type": "Striker",
-              "kind": "Exile",
-              "use": "Target"
-            }
-          ]
-        },
-        {
-          "id": "gain",
-          "from": "Monster",
-          "limit": "CopyTurn",
-          "target": {
-            "zone": "Monster",
-            "also": [
-              "BackRow"
-            ],
-            "side": "Mine",
-            "excludeSelf": true
-          },
-          "steps": [
-            {
-              "$type": "Modify",
-              "change": "Attack",
-              "amount": 1000,
-              "duration": "UntilLeaves",
-              "use": "Source"
-            },
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "ifSuccess": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 98462037,
-      "name": "Sky Striker Ace - Azalea",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DARK"
-      ],
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "DARK",
-      "atk": 1500,
-      "linkRating": 2,
-      "linkMarkers": 68,
-      "onceSpecial": true,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 2,
-        "roles": [
-          {
-            "min": 2,
-            "max": 2,
-            "anyOf": [
-              {
-                "attribute": "LIGHT",
-                "alternateAttribute": "DARK"
-              }
-            ]
-          }
-        ]
-      },
-      "abilities": [
-        {
-          "id": "break",
-          "from": "Monster",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "target": {
-            "zone": "Monster",
-            "also": [
-              "BackRow"
-            ],
-            "side": "Either"
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "reason": "Destroy"
-            },
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Graveyard",
-              "ifSuccess": true,
-              "maxGraveSpells": 3
-            }
-          ]
-        },
-        {
-          "id": "battle",
-          "from": "Monster",
-          "limit": "CopyTurn",
-          "timing": "Trigger",
-          "on": "DamageStepStart",
-          "battleParticipant": true,
-          "cost": {
-            "zone": "Graveyard",
-            "filter": {
-              "type": "Spell Card"
-            }
-          },
-          "payTo": "Banished",
-          "payAs": "Banish",
-          "steps": [
-            {
-              "$type": "Striker",
-              "kind": "DestroyOpponent",
-              "use": "Source"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 63013339,
-      "name": "Sky Striker Ace - Camellia",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DARK"
-      ],
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "DARK",
-      "atk": 1500,
-      "linkRating": 2,
-      "linkMarkers": 257,
-      "onceSpecial": true,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 2,
-        "roles": [
-          {
-            "min": 2,
-            "max": 2,
-            "anyOf": [
-              {
-                "effectMonster": true
-              }
-            ]
-          }
-        ]
-      },
-      "abilities": [
-        {
-          "id": "bury",
-          "from": "Monster",
-          "limit": "CopyTurn",
-          "maxSpells": 3,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "tag": "Striker"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "switch",
-          "from": "Graveyard",
-          "timing": "Trigger",
-          "on": "SentToGrave",
-          "eventSelf": true,
-          "target": {
-            "zone": "Monster",
-            "filter": null,
-            "side": "Opponent"
-          },
-          "steps": [
-            {
-              "$type": "Striker",
-              "kind": "Donate",
-              "use": "Source"
-            },
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "ifSuccess": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 56741506,
-      "name": "Sky Striker Ace - Azalea Temperance",
-      "tags": [
-        "Striker",
-        "Ace",
-        "DARK"
-      ],
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "DARK",
-      "atk": 2500,
-      "linkRating": 3,
-      "linkMarkers": 42,
-      "onceSpecial": false,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 3,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
-                "type": "Link Monster"
-              }
-            ]
-          },
-          {
-            "min": 1,
-            "max": 2
-          }
-        ]
-      },
-      "abilities": [
-        {
-          "id": "equip",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "cost": {
-            "zone": "Graveyard",
-            "filter": {
-              "type": "Spell Card"
-            },
-            "also": [
-              "Hand"
-            ]
-          },
-          "payTo": "Banished",
-          "payAs": "Banish",
-          "target": {
-            "zone": "Monster",
-            "filter": null,
-            "side": "Opponent",
-            "faceUp": true,
-            "maxAttack": 2500
-          },
-          "steps": [
-            {
-              "$type": "Striker",
-              "kind": "EquipEnemy",
-              "use": "Target"
-            }
-          ]
-        },
-        {
-          "id": "recover",
-          "from": "Graveyard",
-          "timing": "Trigger",
-          "on": "Destroyed",
-          "eventSelf": true,
-          "battleDestroyed": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Graveyard",
-                "filter": {
-                  "tag": "Striker",
-                  "monster": true
+                "secondTarget": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Opponent"
                 },
-                "also": [
-                  "Hand"
-                ],
-                "excludeSelf": true
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "SecondTarget",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
               }
-            }
-          ]
-        }
-      ]
+            ],
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_2000"
+          },
+          {
+            "id": 75147529,
+            "ocgId": 75147529,
+            "eraocgId": 42004,
+            "category": 8204,
+            "name": "Sky Striker Ace - Zeke",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DARK"
+            ],
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 1500,
+            "linkRating": 2,
+            "linkMarkers": 130,
+            "onceSpecial": true,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Ace"
+                    }
+                  ]
+                },
+                {}
+              ]
+            },
+            "abilities": [
+              {
+                "id": "exile",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "target": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "side": "Either",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "Exile",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "gain",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Mine",
+                  "excludeSelf": true
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "change": "Attack",
+                    "amount": 1000,
+                    "duration": "UntilLeaves",
+                    "use": "Source"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ],
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_2001"
+          },
+          {
+            "id": 98462037,
+            "ocgId": 98462037,
+            "eraocgId": 2003,
+            "category": 11,
+            "eraCharacter": "era_duel_2003",
+            "name": "Sky Striker Ace - Azalea",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DARK",
+              "Azalea"
+            ],
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 1500,
+            "linkRating": 2,
+            "linkMarkers": 68,
+            "onceSpecial": true,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "attribute": "LIGHT",
+                      "alternateAttribute": "DARK"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "break",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Graveyard",
+                    "ifSuccess": true,
+                    "maxGraveSpells": 3
+                  }
+                ]
+              },
+              {
+                "id": "battle",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "timing": "Trigger",
+                "on": "DamageStepStart",
+                "battleParticipant": true,
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "type": "Spell Card"
+                  }
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "DestroyOpponent",
+                    "use": "Source"
+                  }
+                ]
+              }
+            ],
+            "eraGender": "Female"
+          },
+          {
+            "id": 63013339,
+            "ocgId": 63013339,
+            "eraocgId": 2002,
+            "category": 262152,
+            "eraCharacter": "era_duel_2002",
+            "name": "Sky Striker Ace - Camellia",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DARK"
+            ],
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 1500,
+            "linkRating": 2,
+            "linkMarkers": 257,
+            "onceSpecial": true,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "effectMonster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "bury",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "maxSpells": 3,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Striker"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "switch",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "Donate",
+                    "use": "Source"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ],
+            "eraGender": "Female"
+          },
+          {
+            "id": 56741506,
+            "ocgId": 56741506,
+            "eraocgId": 42009,
+            "category": 262144,
+            "name": "Sky Striker Ace - Azalea Temperance",
+            "tags": [
+              "Striker",
+              "Ace",
+              "DARK",
+              "Azalea"
+            ],
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 2500,
+            "linkRating": 3,
+            "linkMarkers": 42,
+            "onceSpecial": false,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "type": "Link Monster"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 2
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "equip",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "type": "Spell Card"
+                  },
+                  "also": [
+                    "Hand"
+                  ]
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "target": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "maxAttack": 2500
+                },
+                "steps": [
+                  {
+                    "$type": "Striker",
+                    "kind": "EquipEnemy",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "battleDestroyed": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Striker",
+                        "monster": true
+                      },
+                      "also": [
+                        "Hand"
+                      ],
+                      "excludeSelf": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_2003"
+          },
+          {
+            "id": 52340444,
+            "ocgId": 52340444,
+            "eraocgId": 62008,
+            "category": 65538,
+            "name": "Sky Striker Mecha - Hornet Drones",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Striker"
+            ],
+            "generatedCards": [
+              52340445
+            ],
+            "abilities": [
+              {
+                "id": "drones",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "timing": "Fast",
+                "absent": {
+                  "zone": "Monster",
+                  "filter": null,
+                  "mainMonster": true
+                },
+                "steps": [
+                  {
+                    "$type": "Token",
+                    "token": 52340445,
+                    "defense": true
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Summoned",
+                    "change": "Attack",
+                    "amount": 1500,
+                    "duration": "UntilLeaves",
+                    "minGraveSpells": 3,
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Summoned",
+                    "change": "Defense",
+                    "amount": 1500,
+                    "duration": "UntilLeaves",
+                    "minGraveSpells": 3,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 52340445,
+            "ocgId": 52340445,
+            "name": "Sky Striker Ace Token",
+            "type": "Token",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "noTribute": true,
+            "abilities": [],
+            "eraGender": "Female",
+            "tags": [
+              "Striker",
+              "Ace"
+            ]
+          },
+          {
+            "id": 12421694,
+            "ocgId": 12421694,
+            "eraocgId": 42003,
+            "eraCharacter": "era_duel_2000",
+            "eraGender": "Female",
+            "category": 8454144,
+            "name": "Sky Striker Ace - Kaina",
+            "archetype": "Striker",
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 1500,
+            "linkRating": 1,
+            "linkMarkers": 4,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "tags": [
+              "Striker",
+              "Ace",
+              "EARTH"
+            ],
+            "desc": "1 non-EARTH \"Sky Striker Ace\" monster\t\nIf this card is Special Summoned: You can target 1 face-up monster your opponent controls; it cannot attack until the end of your opponent's turn. Each time you activate a \"Sky Striker\" Spell Card or effect, gain 100 LP immediately after the card or effect resolves. You can only Special Summon \"Sky Striker Ace - Kaina(s)\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 17217034,
+            "ocgId": 17217034,
+            "eraocgId": 42005,
+            "eraGender": "Female",
+            "category": 2147483650,
+            "name": "Combined Maneuver - Engage Zero!",
+            "archetype": "Striker",
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "linkRating": 2,
+            "linkMarkers": 40,
+            "recipe": {
+              "kind": "Link"
+            },
+            "tags": [
+              "Striker",
+              "Ace",
+              "LIGHT"
+            ],
+            "desc": "2 LIGHT and/or DARK monsters\t\n(This card is always treated as a \"Sky Striker Ace\" card.)\nYou can only Special Summon \"Combined Maneuver - Engage Zero!(s)\" once per turn. Cannot be used as Link Material. If this card is Special Summoned: You can target 1 monster on the field with 2500 or more ATK; negate its effects until the end of this turn. At the start of the Damage Step, if this card attacks, while you have \"Sky Striker Ace - Raye\" and \"Sky Striker Ace - Roze\" in your GY: You can destroy all monsters your opponent controls.",
+            "abilities": []
+          },
+          {
+            "id": 21623008,
+            "ocgId": 21623008,
+            "category": 40,
+            "name": "Sky Striker Maneuver - Vector Blast",
+            "archetype": "Striker",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Striker"
+            ],
+            "desc": "If you control no monsters in your Main Monster Zone: Each player sends the top 2 cards of their Deck to the GY (or as many as possible, if less than 2), then, if you sent at least 1 card to the GY, and have 3 or more Spells in your GY, you can shuffle all your opponent's monsters from the Extra Monster Zones into the Deck.",
+            "abilities": []
+          },
+          {
+            "id": 22790910,
+            "ocgId": 22790910,
+            "category": 2147746816,
+            "name": "Sage of Wisdom - Himmel",
+            "archetype": "Striker",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "level": 5,
+            "atk": 500,
+            "def": 2500,
+            "tags": [
+              "Striker",
+              "EARTH"
+            ],
+            "desc": "(This card is always treated as a \"Sky Striker\" card.)\t\nYou can discard 1 Spell; Special Summon this card from your hand. When your opponent activates a card or effect that targets a Link Monster(s) you control (Quick Effect): You can banish 2 Spells from your GY; negate that effect. If this card is destroyed by battle or card effect and sent to the GY: You can target 1 of your banished \"Sky Striker\" Spells; add it to your hand. You can only use each effect of \"Sage of Wisdom - Himmel\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 23530726,
+            "ocgId": 23530726,
+            "eraocgId": 42006,
+            "category": 2147491843,
+            "name": "Surgical Striker - S.P.E.C.T.R.A.",
+            "archetype": "Striker",
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 3000,
+            "linkRating": 4,
+            "linkMarkers": 170,
+            "recipe": {
+              "kind": "Link"
+            },
+            "tags": [
+              "Striker",
+              "Ace",
+              "DARK"
+            ],
+            "desc": "2+ monsters, including a Link Monster\t\n(This card is always treated as a \"Sky Striker Ace\" card.)\nMust first be Link Summoned. Loses 3000 ATK while you have no Spells in your GY. When your opponent activates a card or effect as Chain Link 2 or higher (Quick Effect): You can banish 2 Spells from your hand and/or GY; negate that effect, then you can destroy 1 card your opponent controls. You can only use this effect of \"Surgical Striker - S.P.E.C.T.R.A.\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 24010609,
+            "ocgId": 24010609,
+            "eraocgId": 62007,
+            "category": 33555464,
+            "name": "Sky Striker Mecha Modules - Multirole",
+            "archetype": "Striker",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Striker"
+            ],
+            "desc": "Once per turn: You can target 1 other card you control; send that card to the GY, also your opponent cannot activate cards or effects in response to your Spell Card activations for the rest of this turn (even if this card leaves the field). (You can only gain the previous effect once per turn.) Once per turn, during the End Phase: You can Set \"Sky Striker\" Spells with different names from your GY, up to the number of \"Sky Striker\" Spell Cards you activated this turn while this card was face-up on your field, but banish them when they leave the field.",
+            "abilities": []
+          },
+          {
+            "id": 25733157,
+            "ocgId": 25733157,
+            "eraocgId": 62005,
+            "category": 50331648,
+            "name": "Sky Striker Mecha - Eagle Booster",
+            "archetype": "Striker",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Striker"
+            ],
+            "desc": "If you control no monsters in your Main Monster Zone: Target 1 face-up monster on the field; that target is unaffected by card effects this turn, except its own, and if you have 3 or more Spells in your GY, it cannot be destroyed by battle this turn.",
+            "abilities": []
+          },
+          {
+            "id": 25955749,
+            "ocgId": 25955749,
+            "eraocgId": 62003,
+            "category": 3,
+            "name": "Sky Striker Maneuver - Jamming Waves!",
+            "archetype": "Striker",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Striker"
+            ],
+            "desc": "If you control no monsters in your Main Monster Zone: Target 1 Set Spell/Trap on the field; destroy it, then, if you have 3 or more Spells in your GY, you can destroy 1 monster on the field.",
+            "abilities": []
+          },
+          {
+            "id": 33331231,
+            "ocgId": 33331231,
+            "category": 262147,
+            "name": "Surgical Striker - H.A.M.P.",
+            "archetype": "Striker",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 2500,
+            "def": 2500,
+            "tags": [
+              "Striker",
+              "DARK"
+            ],
+            "desc": "(This card is always treated as a \"Sky Striker\" card.)\t\nIf you control a \"Sky Striker Ace\" monster, you can Special Summon this card (from your hand) to either field by Tributing 1 monster from that field. You can only Special Summon \"Surgical Striker - H.A.M.P.\" once per turn this way. When this card is destroyed by battle: You can target 1 card your opponent controls; destroy it.",
+            "abilities": []
+          },
+          {
+            "id": 34456146,
+            "ocgId": 34456146,
+            "category": 267264,
+            "name": "Sage of Benevolence - Ciela",
+            "archetype": "Striker",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "WATER",
+            "level": 6,
+            "atk": 2200,
+            "def": 1000,
+            "tags": [
+              "Striker",
+              "WATER"
+            ],
+            "desc": "(This card is always treated as a \"Sky Striker\" card.)\t\nYou can discard 1 Spell; Special Summon this card from your hand. You can banish 1 Spell from your GY; give control of this card to your opponent, and if you do, Special Summon 1 \"Sky Striker Ace\" monster from your GY. If this card is destroyed by battle or card effect and sent to the GY: You can target 1 of your banished \"Sky Striker\" Spells; add it to your hand. You can only use each effect of \"Sage of Benevolence - Ciela\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 46271408,
+            "ocgId": 46271408,
+            "category": 1040,
+            "name": "Sky Striker Maneuver - Scissors Cross",
+            "archetype": "Striker",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Striker"
+            ],
+            "desc": "If you control no monsters in your Main Monster Zone: Target 1 Level 4 \"Sky Striker Ace\" monster in your GY; add it to your hand, or if you have 3 or more Spells in your GY, you can Special Summon it instead.",
+            "abilities": []
+          },
+          {
+            "id": 50005218,
+            "ocgId": 50005218,
+            "eraocgId": 62004,
+            "category": 262664,
+            "name": "Sky Striker Airspace - Area Zero",
+            "archetype": "Striker",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Striker"
+            ],
+            "desc": "You can target 1 other card you control; excavate the top 3 cards of your Deck, and if you do, you can add 1 excavated \"Sky Striker\" card to your hand, also shuffle the rest into the Deck, then, if you excavated a \"Sky Striker\" card, send the targeted card to the GY. If this card in the Field Zone is sent to the GY by a card effect: You can Special Summon 1 \"Sky Striker Ace\" monster from your Deck. You can only use each effect of \"Sky Striker Airspace - Area Zero\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 61151074,
+            "ocgId": 61151074,
+            "category": 8192,
+            "name": "Sky Striker Mecha - Adil Saber",
+            "archetype": "Striker",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "WIND",
+            "level": 7,
+            "atk": 1500,
+            "def": 1500,
+            "tags": [
+              "Striker",
+              "WIND"
+            ],
+            "desc": "During the Battle Phase (Quick Effect): You can discard this card, then target 1 \"Sky Striker\" monster on the field; it gains 1500 ATK until the end of this turn. If a monster(s) is Special Summoned, while this card is in your GY (except during the Damage Step): You can target 1 \"Sky Striker\" Link Monster you control; equip this card to it as an Equip Spell that gives it 1500 ATK. You can only use each effect of \"Sky Striker Mecha - Adil Saber\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 96084564,
+            "ocgId": 96084564,
+            "category": 8200,
+            "name": "Aileron",
+            "archetype": "Striker",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "WIND",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "tags": [
+              "Striker",
+              "WIND"
+            ],
+            "desc": "(This card is always treated as a \"Sky Striker\" card.)\t\nA \"Sky Striker Ace\" monster equipped with this card gains 400 ATK. You can only use 1 of the following effects of \"Aileron\" per turn, and only once that turn. During the Main Phase (Quick Effect): You can target 1 \"Sky Striker Ace\" monster you control; equip this card from your hand or field to it. If this card on the field is destroyed: You can send 1 \"Sky Striker\" Spell from your Deck to the GY.",
+            "abilities": []
+          },
+          {
+            "id": 96795312,
+            "ocgId": 96795312,
+            "category": 17040384,
+            "name": "Sage of Strength - Akash",
+            "archetype": "Striker",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "FIRE",
+            "level": 5,
+            "atk": 2400,
+            "def": 200,
+            "tags": [
+              "Striker",
+              "FIRE"
+            ],
+            "desc": "(This card is always treated as a \"Sky Striker\" card.)\t\nYou can discard 1 Spell; Special Summon this card from your hand. If a Link Monster(s) you control would be destroyed by battle or card effect, you can banish 1 Spell from your GY instead. If this card is destroyed by battle or card effect and sent to the GY: You can target 1 of your banished \"Sky Striker\" Spells; add it to your hand. You can only use each effect of \"Sage of Strength - Akash\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 97616504,
+            "ocgId": 97616504,
+            "category": 34048,
+            "name": "Sky Striker Mecharmory - Hercules Base",
+            "archetype": "Striker",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Striker"
+            ],
+            "desc": "Activate this card only if you control no monsters in your Main Monster Zone. The equipped monster cannot attack directly. It can make a second attack on monsters during each Battle Phase. If the equipped monster destroys a monster by its attack while you have 3 or more Spells in your GY: Draw 1 card. If this card is sent from the field to the GY by a card effect: You can target up to 3 \"Sky Striker\" cards in your GY, except \"Sky Striker Mecharmory - Hercules Base\"; shuffle them into the Deck.",
+            "abilities": []
+          },
+          {
+            "id": 99550630,
+            "ocgId": 99550630,
+            "eraocgId": 62002,
+            "category": 3,
+            "name": "Sky Striker Maneuver - Afterburners!",
+            "archetype": "Striker",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Striker"
+            ],
+            "desc": "If you control no monsters in your Main Monster Zone: Target 1 face-up monster on the field; destroy it, then, if you have 3 or more Spells in your GY, you can destroy 1 Spell/Trap on the field.",
+            "abilities": []
+          }
+        ]
+      }
     }
-  ]
+  }
 }
-}}}

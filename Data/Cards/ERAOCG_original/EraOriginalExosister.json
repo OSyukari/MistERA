@@ -1,0 +1,38 @@
+{
+  "Cards": {
+    "modules": {
+      "EraOriginalExosister": {
+        "order": 405,
+        "data": [
+          {
+            "id": 42104,
+            "eraCharacter": "era_duel_2104",
+            "eraocgId": 42104,
+            "eraLinks": [
+              2104
+            ],
+            "name": "Exosister Lucifar",
+            "type": "XYZ Monster",
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister",
+              "ゲームオリジナル"
+            ],
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 1800,
+            "level": 4,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2 Level 4 monsters\nYou can only use the ① effect of \"Exosister Lucifar\" once per turn. If this card was Xyz Summoned using an \"Exosister\" monster as material, its ① effect becomes a Quick Effect and detaches 1 material instead of 2.\n①: You can detach 2 materials from this card, then target 1 card on your opponent's field or in their GY; banish it.\n②: Cannot be destroyed by battle with a monster Special Summoned from the GY.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

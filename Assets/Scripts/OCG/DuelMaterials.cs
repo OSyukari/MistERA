@@ -13,16 +13,19 @@ namespace MistEra.Duels
         public int min = 1, max = 1;
         public bool? tuner;
         public bool specialThisTurn, distinctNames;
+        public bool equippedMonster;
         public CardZone requiredZone;
         public List<CardFilter> anyOf;
 
-        internal bool Matches(Card card, bool? currentTuner = null, string gender = null, bool checkGender = false)
+        internal bool Matches(Card card, bool? currentTuner = null, string gender = null, bool checkGender = false,
+            string currentRace = null, int? currentBaseAttack = null)
         {
             if (tuner.HasValue && tuner.Value != (currentTuner ?? card.tuner)) return false;
             if (anyOf == null) return true;
             foreach (var filter in anyOf)
                 if ((!checkGender || filter.eraGender == null || CardFilter.MatchesEraGender(filter.eraGender, gender)) &&
-                    filter.Matches(card, false, currentTuner)) return true;
+                    filter.Matches(card, false, currentTuner, currentRace: currentRace, currentBaseAttack: currentBaseAttack))
+                    return true;
             return false;
         }
     }
@@ -36,8 +39,9 @@ namespace MistEra.Duels
         public int min = 2, max = 2;
         public int tunerCount = 1;
         public bool distinctNames;
-        public bool distinctLevels, contact;
+        public bool distinctLevels, contact, contactOnly;
         public bool contactBothFields;
+        public bool contactHand;
         // One fixed material plus one or more interchangeable partners. A legal
         // pair is sufficient to prove availability; resolution rechecks every slot.
         public bool repeatPartners;
@@ -62,6 +66,10 @@ namespace MistEra.Duels
                 || (kind == MaterialKind.Synchro && (source.level < min || tunerCount < 0 || tunerCount > max)))
                 throw new JsonSerializationException(context + "invalid kind, rating, level or count.");
 
+            if (contactOnly && (!contact || kind != MaterialKind.Fusion))
+                throw new JsonSerializationException(context + "contactOnly requires a contact Fusion recipe.");
+            if (contactHand && !contact)
+                throw new JsonSerializationException(context + "contactHand requires a contact recipe.");
             long required = 0, capacity = 0;
             if (repeatPartners && (kind != MaterialKind.Fusion || min != 2 || max != 2 ||
                 roles.Count != 2 || distinctNames || distinctLevels || minPartnerAttack != 0 || maxOutsideHand != 0))
@@ -98,7 +106,8 @@ namespace MistEra.Duels
             CandidateIds = ids.AsReadOnly();
         }
 
-        private bool Eligible(Card card, int? modifiedLevel = null, bool? currentTuner = null)
+        private bool Eligible(Card card, int? modifiedLevel = null, bool? currentTuner = null, string currentRace = null,
+            int? currentBaseAttack = null)
         {
             int level = modifiedLevel ?? card.level;
             if (kind == MaterialKind.Fusion && card.supportRules?.noFusionMaterial == true) return false;
@@ -117,16 +126,20 @@ namespace MistEra.Duels
             }
             if (roles.Count == 0) return true;
             foreach (var role in roles)
-                if (role.Matches(card, currentTuner)) return true;
+                if (role.Matches(card, currentTuner, currentRace: currentRace, currentBaseAttack: currentBaseAttack)) return true;
             return false;
         }
 
         public bool Accepts(Card candidate) => candidates != null && candidates.Contains(candidate);
 
-        internal bool Accepts(Card candidate, int level, bool? currentTuner = null) =>
+        // currentRace / currentBaseAttack: what a face-up monster on the field is treated as
+        // (e.g. a Clockwork Night race change, a swapped base ATK), or null when unchanged.
+        internal bool Accepts(Card candidate, int level, bool? currentTuner = null, string currentRace = null,
+            int? currentBaseAttack = null) =>
             (currentTuner ?? candidate.tuner) == candidate.tuner &&
-            (level == candidate.level || kind != MaterialKind.Synchro && kind != MaterialKind.Xyz)
-                ? Accepts(candidate) : Eligible(candidate, level, currentTuner);
+            (level == candidate.level || kind != MaterialKind.Synchro && kind != MaterialKind.Xyz) &&
+            currentRace == null && currentBaseAttack == null
+                ? Accepts(candidate) : Eligible(candidate, level, currentTuner, currentRace, currentBaseAttack);
 
         public bool Matches(IReadOnlyList<Card> selection)
             => Matches(selection, null, null);
@@ -178,7 +191,8 @@ namespace MistEra.Duels
             {
                 var card = selection[i];
                 int level = state == null ? card.level : state.Level(slots[i]);
-                if (!Accepts(card, level, state?.IsTuner(slots[i]))) return false;
+                if (!Accepts(card, level, state?.IsTuner(slots[i]), state?.MaterialRace(slots[i]),
+                    state?.MaterialBaseAttack(slots[i]))) return false;
                 if (distinctLevels)
                     for (int j = 0; j < i; j++)
                         if ((state == null ? selection[j].level : state.Level(slots[j])) == level) return false;
@@ -236,7 +250,8 @@ namespace MistEra.Duels
             {
                 if (!state.IsRequiredFirstMaterial(materials[i])) continue;
                 if (!state.RoleAllowed(roles[0], materials[i])) continue;
-                if (!roles[0].Matches(cards[i], state.IsTuner(materials[i]), state.EraGender(materials[i]), true))
+                if (!roles[0].Matches(cards[i], state.IsTuner(materials[i]), state.EraGender(materials[i]), true,
+                        state.MaterialRace(materials[i]), state.MaterialBaseAttack(materials[i])))
                     continue;
                 if (MatchRoles(cards, state, materials, i)) return true;
             }
@@ -265,7 +280,8 @@ namespace MistEra.Duels
                 bool Fits(MaterialRole role, int i) =>
                     (state == null || state.RoleAllowed(role, materials[i])) &&
                     role.Matches(cards[i], state?.IsTuner(materials[i]),
-                        state == null ? cards[i].eraGender : state.EraGender(materials[i]), true);
+                        state == null ? cards[i].eraGender : state.EraGender(materials[i]), true,
+                        state?.MaterialRace(materials[i]), state?.MaterialBaseAttack(materials[i]));
             }
             Span<int> assigned = count <= 64 ? stackalloc int[count] : new int[count];
             if (distinctRoles)
@@ -321,7 +337,8 @@ namespace MistEra.Duels
                 if (index == lockedFirst && r != 0 || counts[r] >= role.max ||
                     state != null && !state.RoleAllowed(role, materials[index]) ||
                     !role.Matches(card, state?.IsTuner(materials[index]),
-                        state == null ? card.eraGender : state.EraGender(materials[index]), true)) continue;
+                        state == null ? card.eraGender : state.EraGender(materials[index]), true,
+                        state?.MaterialRace(materials[index]), state?.MaterialBaseAttack(materials[index]))) continue;
                 if (role.distinctNames)
                 {
                     bool duplicate = false;
@@ -348,7 +365,8 @@ namespace MistEra.Duels
                 if (i == lockedFirst) continue;
                 if (state != null && !state.RoleAllowed(roles[role], materials[i])) continue;
                 if (visited[i] || !roles[role].Matches(cards[i], state?.IsTuner(materials[i]),
-                    state == null ? cards[i].eraGender : state.EraGender(materials[i]), true)) continue;
+                    state == null ? cards[i].eraGender : state.EraGender(materials[i]), true,
+                    state?.MaterialRace(materials[i]), state?.MaterialBaseAttack(materials[i]))) continue;
                 visited[i] = true;
                 if (assigned[i] != -1 && !Assign(assigned[i], cards, assigned, visited, state, materials, lockedFirst)) continue;
                 assigned[i] = role;

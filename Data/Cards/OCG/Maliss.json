@@ -5,7 +5,7 @@
         "order": 120,
         "data": [
           {
-            "id": 32061192,
+            "id": 32061192, "ocgId": 32061192, "eraocgId": 2173, "category": 17047556,
             "name": "Maliss <P> Dormouse",
             "type": "Effect Monster",
             "tags": [
@@ -78,7 +78,7 @@
             ]
           },
           {
-            "id": 69272449,
+            "id": 69272449, "ocgId": 69272449, "eraocgId": 2171, "category": 262144,
             "alternateArt": [69272450],
             "name": "Maliss <P> White Rabbit",
             "type": "Effect Monster",
@@ -156,7 +156,7 @@
             ]
           },
           {
-            "id": 96676583,
+            "id": 96676583, "ocgId": 96676583, "eraocgId": 2172, "category": 262404,
             "name": "Maliss <P> Chessy Cat",
             "type": "Effect Monster",
             "tags": [
@@ -234,7 +234,7 @@
             ]
           },
           {
-            "id": 20938824,
+            "id": 20938824, "ocgId": 20938824, "eraocgId": 2177, "category": 33817620,
             "name": "Maliss <P> March Hare",
             "type": "Effect Monster",
             "tags": [
@@ -319,7 +319,7 @@
             ]
           },
           {
-            "id": 68337209,
+            "id": 68337209, "ocgId": 68337209, "eraocgId": 62170, "category": 8196,
             "alternateArt": [68337210],
             "name": "Maliss in Underground",
             "type": "Spell Card",
@@ -379,7 +379,7 @@
             ]
           },
           {
-            "id": 93453053,
+            "id": 93453053, "ocgId": 93453053, "eraocgId": 62174, "category": 2147484164,
             "name": "Maliss in the Mirror",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -468,7 +468,7 @@
             ]
           },
           {
-            "id": 20726052,
+            "id": 20726052, "ocgId": 20726052, "eraocgId": 82171, "category": 8650756,
             "name": "Maliss <C> GWC-06",
             "type": "Trap Card",
             "race": "Normal",
@@ -561,7 +561,7 @@
             ]
           },
           {
-            "id": 94722358,
+            "id": 94722358, "ocgId": 94722358, "eraocgId": 82172, "category": 516,
             "name": "Maliss <C> MTP-07",
             "type": "Trap Card",
             "race": "Normal",
@@ -664,7 +664,7 @@
             ]
           },
           {
-            "id": 57111661,
+            "id": 57111661, "ocgId": 57111661, "eraocgId": 82175, "category": 262148,
             "name": "Maliss <C> TB-11",
             "type": "Trap Card",
             "race": "Normal",
@@ -745,7 +745,7 @@
             ]
           },
           {
-            "id": 68059897,
+            "id": 68059897, "ocgId": 68059897, "eraocgId": 2176, "category": 270868,
             "name": "Maliss <Q> Red Ransom",
             "type": "Link Monster",
             "tags": [
@@ -847,7 +847,7 @@
             ]
           },
           {
-            "id": 95454996,
+            "id": 95454996, "ocgId": 95454996, "eraocgId": 2174, "category": 262404,
             "name": "Maliss <Q> White Binder",
             "type": "Link Monster",
             "tags": [
@@ -948,7 +948,7 @@
             ]
           },
           {
-            "id": 21848500,
+            "id": 21848500, "ocgId": 21848500, "eraocgId": 2175, "category": 270372,
             "name": "Maliss <Q> Hearts Crypter",
             "type": "Link Monster",
             "tags": [

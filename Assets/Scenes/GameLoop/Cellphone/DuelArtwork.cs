@@ -1,115 +1,451 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Networking;
 using Object = UnityEngine.Object;
 
 namespace MistEra.Duels
 {
+    internal enum ArtSource { None, Ocg, Era }
+
     // Prefer enabled mods. Local OCG illustrations are optional and never enter deck data.
+    // An art choice is "" (the card's default), "ocg:<print>" (static), "ocg:<print>:anim" (animated),
+    // "era:<variant>" or "portrait". Deck copies store their own choice. Without one, a card uses its default choice.
     internal sealed class DuelArtwork : IDisposable
     {
         const int MaxCachedSprites = 320;
         const int TrimTargetSprites = 256;
+        const int MaxEraVariants = 32;
+        internal const string PortraitChoice = "portrait";
+        const string OcgPrefix = "ocg:", EraPrefix = "era:", AnimatedSuffix = ":anim";
+        const string EraFolder = "EraCards";
 
-        readonly Dictionary<int, int[]> available = new Dictionary<int, int[]>();
-        static string Preference(int id) => "Duel.Art." + id;
+        // Index counts OCG options or ERA variants. The path is always a still image, shown
+        // under an animated illustration until its first frame is ready.
+        internal readonly struct Resolved
+        {
+            public readonly ArtSource source;
+            public readonly int index;
+            public readonly string path;
+            public readonly bool animated;
+
+            public Resolved(ArtSource source, int index, string path, bool animated = false)
+            {
+                this.source = source;
+                this.index = index;
+                this.path = path;
+                this.animated = animated;
+            }
+        }
+
+        // A print with an MDPro3 video offers the animated illustration first, then the still one.
+        readonly struct OcgOption
+        {
+            public readonly int print;
+            public readonly bool animated;
+
+            public OcgOption(int print, bool animated)
+            {
+                this.print = print;
+                this.animated = animated;
+            }
+        }
+
+        readonly Dictionary<int, int[]> ocgPrints = new Dictionary<int, int[]>();
+        readonly Dictionary<int, OcgOption[]> ocgOptions = new Dictionary<int, OcgOption[]>();
+        readonly Dictionary<int, string[]> eraFiles = new Dictionary<int, string[]>();
+        readonly Dictionary<int, string> defaults = new Dictionary<int, string>();
+        static string Preference(int id) => "Duel.ArtChoice." + id;
+        static string LegacyPreference(int id) => "Duel.Art." + id;
+
+        static string MdproHome() => Environment.GetEnvironmentVariable("MDPRO3_HOME") ?? @"D:\Game\MDPro3";
 
         static string CardPath(int id, bool local = true)
         {
-            string key = id.ToString();
-            string mod = FindMod(key, scr_System_Serializer.current?.Mods);
+            string key = id.ToString(CultureInfo.InvariantCulture);
+            string mod = FindMod("Cards", key, scr_System_Serializer.current?.Mods, Extensions);
             if (mod != null || !local) return mod;
-            string home = Environment.GetEnvironmentVariable("MDPRO3_HOME") ?? @"D:\Game\MDPro3";
-            string file = Path.Combine(home, "Picture", "Art", key + ".jpg");
+            string file = Path.Combine(MdproHome(), "Picture", "Art", key + ".jpg");
             return File.Exists(file) ? file : null;
         }
 
-        int[] Available(CardsDB.CardInfo card)
+        // Probing every mod for every card costs hundreds of disk checks per card, and a filter change shows many
+        // new cards at once. Each folder is listed once instead: file name without extension -> full path.
+        // As with FindMod, a later mod replaces an earlier one, and the first extension in the list wins within a mod.
+        readonly Dictionary<string, Dictionary<string, string>> modFolders =
+            new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+        readonly Dictionary<string, HashSet<string>> localFolders = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+
+        Dictionary<string, string> ModFiles(string folder, string[] extensions)
         {
-            if (card.alternateArt == null) return Array.Empty<int>();
-            int id = card.id;
-            if (!available.TryGetValue(id, out var found))
+            string cacheKey = folder + "|" + string.Join(",", extensions);
+            if (modFolders.TryGetValue(cacheKey, out var found)) return found;
+            var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var ranks = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var mods = scr_System_Serializer.current?.Mods;
+            for (int i = 0; mods != null && i < mods.Count; i++)
             {
-                var prints = new int[card.alternateArt.Length + 1];
-                prints[0] = id;
-                card.alternateArt.CopyTo(prints, 1);
-                available[id] = found = Array.FindAll(prints, print => CardPath(print) != null);
+                var mod = mods[i];
+                if (!mod.enabled || string.IsNullOrEmpty(mod.assetPacksPath)) continue;
+                var dir = new DirectoryInfo(Path.Combine(mod.assetPacksPath, folder));
+                if (!dir.Exists) continue;
+                ranks.Clear();
+                foreach (var file in dir.EnumerateFiles())
+                {
+                    int rank = -1;
+                    for (int e = 0; e < extensions.Length; e++)
+                        if (string.Equals(file.Extension, extensions[e], StringComparison.OrdinalIgnoreCase)) { rank = e; break; }
+                    if (rank < 0 || mod.IsExcluded(file)) continue;
+                    string stem = Path.GetFileNameWithoutExtension(file.Name);
+                    if (ranks.TryGetValue(stem, out int best) && best <= rank) continue;
+                    ranks[stem] = rank;
+                    files[stem] = file.FullName;
+                }
             }
-            return found;
+            return modFolders[cacheKey] = files;
         }
 
-        public bool CanCycle(CardsDB.CardInfo card) => Available(card).Length > 1;
-
-        static int NextPrint(int[] choices, int current, bool wrap)
+        // Local MDPro3 files by name, listed once.
+        HashSet<string> LocalFiles(string folder, string extension)
         {
-            int next = Array.IndexOf(choices, current) + 1;
-            if (next < choices.Length) return choices[next];
-            return wrap && choices.Length != 0 ? choices[0] : 0;
-        }
-
-        int SelectedPrint(CardsDB.CardInfo card)
-        {
-            var choices = Available(card);
-            if (choices.Length == 0) return card.id;
-            int saved = PlayerPrefs.GetInt(Preference(card.id), card.id);
-            return Array.IndexOf(choices, saved) < 0 ? choices[0] : saved;
-        }
-
-        // Replace the cached face only after a successful decode. Callbacks and
-        // pooled tiles always use the original password, even during a switch.
-        public bool Cycle(CardsDB.CardInfo card, bool wrap)
-        {
-            int id = card.id;
-            var choices = Available(card);
-            if (choices.Length < 2) return false;
-            int print = SelectedPrint(card);
-            for (int i = 1; i < choices.Length; i++)
+            string cacheKey = folder + "|" + extension;
+            if (localFolders.TryGetValue(cacheKey, out var found)) return found;
+            var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            try
             {
-                print = NextPrint(choices, print, wrap);
-                if (print == 0) return false;
-                var next = Load(print);
-                if (next == null) continue;
-                if (sprites.TryGetValue(id, out var previous)) Release(previous);
-                sprites[id] = next;
-                lastUsed[id] = ++useTick;
-                PlayerPrefs.SetInt(Preference(id), print);
-                return true;
+                var dir = new DirectoryInfo(Path.Combine(MdproHome(), folder));
+                if (dir.Exists)
+                    foreach (var file in dir.EnumerateFiles("*" + extension))
+                        names.Add(Path.GetFileNameWithoutExtension(file.Name));
             }
-            return false;
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"Card art folder {folder}: {ex.Message}");
+            }
+            return localFolders[cacheKey] = names;
         }
 
-        readonly Dictionary<int, Sprite> sprites = new Dictionary<int, Sprite>();
-        readonly Dictionary<int, long> lastUsed = new Dictionary<int, long>();
+        string PrintImage(int print)
+        {
+            string key = print.ToString(CultureInfo.InvariantCulture);
+            if (ModFiles("Cards", Extensions).TryGetValue(key, out var path)) return path;
+            return LocalFiles(Path.Combine("Picture", "Art"), ".jpg").Contains(key)
+                ? Path.Combine(MdproHome(), "Picture", "Art", key + ".jpg") : null;
+        }
+
+        // MDPro3 animated illustrations are MP4 files named by print.
+        string PrintVideo(int print)
+        {
+            string key = print.ToString(CultureInfo.InvariantCulture);
+            if (ModFiles("Cards", VideoExtensions).TryGetValue(key, out var path)) return path;
+            return LocalFiles(Path.Combine("Video", "Art"), ".mp4").Contains(key)
+                ? Path.Combine(MdproHome(), "Video", "Art", key + ".mp4") : null;
+        }
+
+        static bool IsEra(CardsDB.CardInfo card) => card.tags?.Contains("E.R.A") == true;
+
+        // Every artwork of a card, by password, from Cards/prints.json in the enabled mods.
+        // The importer writes it from MDPro3's cards.cdb, which knows prints the catalog does not name.
+        Dictionary<int, int[]> printList;
+
+        Dictionary<int, int[]> PrintList()
+        {
+            if (printList != null) return printList;
+            printList = new Dictionary<int, int[]>();
+            var mods = scr_System_Serializer.current?.Mods;
+            if (mods == null) return printList;
+            // Later mods take precedence, as with the images themselves.
+            for (int i = 0; i < mods.Count; i++)
+            {
+                var mod = mods[i];
+                if (!mod.enabled || string.IsNullOrEmpty(mod.assetPacksPath)) continue;
+                var file = new FileInfo(Path.Combine(mod.assetPacksPath, "Cards", "prints.json"));
+                if (!file.Exists || mod.IsExcluded(file)) continue;
+                try
+                {
+                    var root = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(file.FullName));
+                    foreach (var property in root.Properties())
+                    {
+                        if (!int.TryParse(property.Name, NumberStyles.None, CultureInfo.InvariantCulture, out int id) ||
+                            !(property.Value is Newtonsoft.Json.Linq.JArray values)) continue;
+                        var prints = new List<int>(values.Count);
+                        foreach (var value in values)
+                            if (value.Type == Newtonsoft.Json.Linq.JTokenType.Integer && (int)value > 0) prints.Add((int)value);
+                        printList[id] = prints.ToArray();
+                    }
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException ||
+                    ex is Newtonsoft.Json.JsonException)
+                {
+                    Debug.LogWarning($"Card print list {file.FullName}: {ex.Message}");
+                }
+            }
+            return printList;
+        }
+
+        // Printed OCG illustrations: the card's own password, its alternate prints from the catalog
+        // and the print list, or its alias. An ERA card has no OCG print of its own.
+        int[] OcgPrints(CardsDB.CardInfo card)
+        {
+            if (ocgPrints.TryGetValue(card.id, out var found)) return found;
+            var prints = new List<int>();
+            if (!IsEra(card))
+            {
+                if (PrintImage(card.id) != null) prints.Add(card.id);
+                if (card.alternateArt != null)
+                    foreach (int print in card.alternateArt)
+                        if (print > 0 && !prints.Contains(print) && PrintImage(print) != null) prints.Add(print);
+                if (PrintList().TryGetValue(card.id, out var listed))
+                    foreach (int print in listed)
+                        if (!prints.Contains(print) && PrintImage(print) != null) prints.Add(print);
+            }
+            if (prints.Count == 0 && card.alias > 0 && PrintImage(card.alias) != null) prints.Add(card.alias);
+            return ocgPrints[card.id] = prints.ToArray();
+        }
+
+        // ERAOCG illustrations: EraCards/<id>, then EraCards/<id>_1, <id>_2 and so on. A card without its own files uses
+        // its eraOCG counterpart's (eraocgId: EraCards holds every eraOCG number's art, OCG cards need no copy).
+        // Before a reimport, ERA card art may still be in the shared Cards folder.
+        string[] EraFiles(CardsDB.CardInfo card)
+        {
+            if (eraFiles.TryGetValue(card.id, out var found)) return found;
+            var files = new List<string>();
+            var era = ModFiles(EraFolder, Extensions);
+            AddEraFiles(era, card.id, files);
+            if (files.Count == 0 && card.eraocgId > 0 && card.eraocgId != card.id) AddEraFiles(era, card.eraocgId, files);
+            string key = card.id.ToString(CultureInfo.InvariantCulture);
+            if (files.Count == 0 && IsEra(card) && ModFiles("Cards", Extensions).TryGetValue(key, out var legacy))
+                files.Add(legacy);
+            return eraFiles[card.id] = files.ToArray();
+        }
+
+        static void AddEraFiles(Dictionary<string, string> era, int id, List<string> files)
+        {
+            string key = id.ToString(CultureInfo.InvariantCulture);
+            if (era.TryGetValue(key, out var first)) files.Add(first);
+            for (int n = 1; n <= MaxEraVariants; n++)
+            {
+                if (!era.TryGetValue(key + "_" + n.ToString(CultureInfo.InvariantCulture), out var variant)) break;
+                files.Add(variant);
+            }
+        }
+
+        OcgOption[] OcgOptions(CardsDB.CardInfo card)
+        {
+            if (ocgOptions.TryGetValue(card.id, out var found)) return found;
+            var options = new List<OcgOption>();
+            foreach (int print in OcgPrints(card))
+            {
+                if (PrintVideo(print) != null) options.Add(new OcgOption(print, true));
+                options.Add(new OcgOption(print, false));
+            }
+            return ocgOptions[card.id] = options.ToArray();
+        }
+
+        public int OcgCount(CardsDB.CardInfo card) => card == null ? 0 : OcgOptions(card).Length;
+        public int EraCount(CardsDB.CardInfo card) => card == null ? 0 : EraFiles(card).Length;
+
+        static bool Parse(string choice, out ArtSource source, out int value, out bool animated)
+        {
+            source = ArtSource.None;
+            value = -1;
+            animated = false;
+            if (string.IsNullOrEmpty(choice)) return false;
+            string number;
+            if (choice.StartsWith(OcgPrefix, StringComparison.Ordinal))
+            {
+                source = ArtSource.Ocg;
+                number = choice.Substring(OcgPrefix.Length);
+                animated = number.EndsWith(AnimatedSuffix, StringComparison.Ordinal);
+                if (animated) number = number.Substring(0, number.Length - AnimatedSuffix.Length);
+            }
+            else if (choice.StartsWith(EraPrefix, StringComparison.Ordinal))
+            {
+                source = ArtSource.Era;
+                number = choice.Substring(EraPrefix.Length);
+            }
+            else return false;
+            if (!int.TryParse(number, NumberStyles.None, CultureInfo.InvariantCulture, out value)) value = -1;
+            return true;
+        }
+
+        internal static string OcgChoice(int print, bool animated = false) =>
+            OcgPrefix + print.ToString(CultureInfo.InvariantCulture) + (animated ? AnimatedSuffix : "");
+        internal static string EraChoice(int variant) => EraPrefix + variant.ToString(CultureInfo.InvariantCulture);
+
+        // The default choice applies to every copy without its own choice, and to cards outside a deck.
+        public string DefaultChoice(CardsDB.CardInfo card)
+        {
+            if (card == null || card.id <= 0) return null;
+            if (defaults.TryGetValue(card.id, out var choice)) return choice;
+            choice = PlayerPrefs.GetString(Preference(card.id), null);
+            if (string.IsNullOrEmpty(choice))
+            {
+                int legacy = PlayerPrefs.GetInt(LegacyPreference(card.id), 0);
+                choice = legacy > 0 ? OcgChoice(legacy) : null;
+            }
+            return defaults[card.id] = choice;
+        }
+
+        public void SetDefaultChoice(CardsDB.CardInfo card, string choice)
+        {
+            if (card == null || card.id <= 0) return;
+            if (string.IsNullOrEmpty(choice)) choice = null;
+            defaults[card.id] = choice;
+            if (choice == null) PlayerPrefs.DeleteKey(Preference(card.id));
+            else PlayerPrefs.SetString(Preference(card.id), choice);
+            PlayerPrefs.DeleteKey(LegacyPreference(card.id));
+        }
+
+        // A copy's own choice wins over the card's default choice.
+        public string EffectiveChoice(CardsDB.CardInfo card, string copyChoice) =>
+            string.IsNullOrEmpty(copyChoice) ? DefaultChoice(card) : copyChoice;
+
+        public bool WantsPortrait(CardsDB.CardInfo card, string copyChoice) =>
+            EffectiveChoice(card, copyChoice) == PortraitChoice;
+
+        // A copy that chose an illustration overrides an inherited actor portrait.
+        internal static bool IsIllustration(string choice) => Parse(choice, out _, out _, out _);
+
+        Resolved OcgResolved(CardsDB.CardInfo card, int index)
+        {
+            var option = OcgOptions(card)[index];
+            return new Resolved(ArtSource.Ocg, index, PrintImage(option.print), option.animated);
+        }
+
+        // An animated choice whose video is gone shows the still image of the same print.
+        bool TryResolve(CardsDB.CardInfo card, string choice, out Resolved resolved)
+        {
+            resolved = default;
+            if (!Parse(choice, out var source, out int value, out bool animated)) return false;
+            if (source == ArtSource.Ocg)
+            {
+                var options = OcgOptions(card);
+                if (options.Length == 0) return false;
+                int index = value > 0 ? -1 : 0;
+                for (int i = 0; i < options.Length && index < 0; i++)
+                    if (options[i].print == value && options[i].animated == animated) index = i;
+                for (int i = 0; i < options.Length && index < 0; i++)
+                    if (options[i].print == value && !options[i].animated) index = i;
+                if (index < 0) return false;
+                resolved = OcgResolved(card, index);
+                return resolved.path != null;
+            }
+            var files = EraFiles(card);
+            if (files.Length == 0) return false;
+            int variant = value < 0 ? 0 : value;
+            if (variant >= files.Length) return false;
+            resolved = new Resolved(ArtSource.Era, variant, files[variant]);
+            return true;
+        }
+
+        // Unavailable choices, such as a print from a disabled mod, fall back to the default.
+        public Resolved Resolve(CardsDB.CardInfo card, string copyChoice)
+        {
+            if (card == null || card.id <= 0) return default;
+            if (TryResolve(card, copyChoice, out var resolved)) return resolved;
+            if (TryResolve(card, DefaultChoice(card), out resolved)) return resolved;
+            var files = EraFiles(card);
+            if (IsEra(card) && files.Length > 0) return new Resolved(ArtSource.Era, 0, files[0]);
+            if (OcgOptions(card).Length > 0) return OcgResolved(card, 0);
+            if (files.Length > 0) return new Resolved(ArtSource.Era, 0, files[0]);
+            return default;
+        }
+
+        // Fixed art for cards outside a deck: ERA art for an ERA card, else the first OCG option, else ERA art.
+        // Ignores the card's default choice. Null when the card has no art.
+        public string FixedChoice(CardsDB.CardInfo card)
+        {
+            if (card == null || card.id <= 0) return null;
+            var files = EraFiles(card);
+            if (IsEra(card) && files.Length > 0) return EraChoice(0);
+            if (OcgOptions(card).Length > 0) return OcgOptionChoice(card, 0);
+            return files.Length > 0 ? EraChoice(0) : null;
+        }
+
+        string OcgOptionChoice(CardsDB.CardInfo card, int index)
+        {
+            var option = OcgOptions(card)[index];
+            return OcgChoice(option.print, option.animated);
+        }
+
+        // The illustration showing now, as an explicit choice.
+        public string IllustrationChoice(CardsDB.CardInfo card, string copyChoice)
+        {
+            var current = Resolve(card, copyChoice);
+            return current.source == ArtSource.Ocg ? OcgOptionChoice(card, current.index)
+                : current.source == ArtSource.Era ? EraChoice(current.index) : null;
+        }
+
+        // The next OCG option, animated or still, or the first one when another source is showing.
+        // Null when none is available.
+        public string NextOcg(CardsDB.CardInfo card, string copyChoice)
+        {
+            int count = OcgOptions(card).Length;
+            if (count == 0) return null;
+            var current = Resolve(card, copyChoice);
+            return OcgOptionChoice(card, current.source == ArtSource.Ocg ? (current.index + 1) % count : 0);
+        }
+
+        public string NextEra(CardsDB.CardInfo card, string copyChoice)
+        {
+            int count = EraFiles(card).Length;
+            if (count == 0) return null;
+            var current = Resolve(card, copyChoice);
+            return EraChoice(current.source == ArtSource.Era ? (current.index + 1) % count : 0);
+        }
+
+        // The OCG print showing now has an animated illustration, whether or not it is playing.
+        public bool HasOcgVideo(CardsDB.CardInfo card, string copyChoice)
+        {
+            var current = Resolve(card, copyChoice);
+            return current.source == ArtSource.Ocg && PrintVideo(OcgOptions(card)[current.index].print) != null;
+        }
+
+        public string Video(CardsDB.CardInfo card, string copyChoice)
+        {
+            var current = Resolve(card, copyChoice);
+            return current.source == ArtSource.Ocg && current.animated
+                ? PrintVideo(OcgOptions(card)[current.index].print) : null;
+        }
+
+        readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
+        readonly Dictionary<string, long> lastUsed = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
         readonly Dictionary<string, Sprite> frames = new Dictionary<string, Sprite>();
         static readonly string[] Extensions = { ".png", ".jpg", ".webp" };
-        readonly HashSet<int> showing = new HashSet<int>();
-        readonly HashSet<int> setupCards = new HashSet<int>();
-        readonly List<int> expired = new List<int>();
-        readonly Dictionary<int, List<Action<int, Sprite>>> pending = new Dictionary<int, List<Action<int, Sprite>>>();
-        readonly HashSet<int> inFlight = new HashSet<int>();
+        static readonly string[] VideoExtensions = { ".mp4" };
+        readonly HashSet<string> showing = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        readonly HashSet<string> setupCards = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        readonly List<string> expired = new List<string>();
+        readonly Dictionary<string, List<(int id, Action<int, Sprite> callback)>> pending =
+            new Dictionary<string, List<(int, Action<int, Sprite>)>>(StringComparer.OrdinalIgnoreCase);
+        readonly HashSet<string> inFlight = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         readonly ConcurrentQueue<LoadedBytes> readyQueue = new ConcurrentQueue<LoadedBytes>();
         Sprite starFace, heartFace;
         long useTick;
         int generation;
 
+        // File bytes, or RGBA32 pixels already decoded on the worker thread (width > 0).
         readonly struct LoadedBytes
         {
-            public readonly int id;
             public readonly int generation;
             public readonly string path;
             public readonly byte[] bytes;
             public readonly string error;
+            public readonly int width, height;
 
-            public LoadedBytes(int id, int generation, string path, byte[] bytes, string error)
+            public LoadedBytes(int generation, string path, byte[] bytes, string error, int width = 0, int height = 0)
             {
-                this.id = id;
                 this.generation = generation;
                 this.path = path;
                 this.bytes = bytes;
                 this.error = error;
+                this.width = width;
+                this.height = height;
             }
         }
 
@@ -128,7 +464,7 @@ namespace MistEra.Duels
         {
             if (sprites.Count <= MaxCachedSprites) return;
             expired.Clear();
-            foreach (var id in sprites.Keys) if (!showing.Contains(id) && !setupCards.Contains(id)) expired.Add(id);
+            foreach (var path in sprites.Keys) if (!showing.Contains(path) && !setupCards.Contains(path)) expired.Add(path);
             expired.Sort((a, b) =>
             {
                 lastUsed.TryGetValue(a, out long ta);
@@ -138,10 +474,10 @@ namespace MistEra.Duels
             int removeCount = Math.Min(expired.Count, sprites.Count - TrimTargetSprites);
             for (int i = 0; i < removeCount; i++)
             {
-                int id = expired[i];
-                Release(sprites[id]);
-                sprites.Remove(id);
-                lastUsed.Remove(id);
+                string path = expired[i];
+                Release(sprites[path]);
+                sprites.Remove(path);
+                lastUsed.Remove(path);
             }
         }
 
@@ -175,19 +511,20 @@ namespace MistEra.Duels
         {
             if (name == null) return null;
             if (frames.TryGetValue(name, out var sprite)) return sprite;
-            return frames[name] = Load(0, name);
+            string path = FindMod("Cards", name, scr_System_Serializer.current?.Mods, Extensions);
+            return frames[name] = path == null ? null : LoadFromPath(name, path);
         }
 
-        static string FindMod(string key, IList<ModInfo> mods)
+        static string FindMod(string folder, string key, IList<ModInfo> mods, string[] extensions)
         {
             if (mods == null) return null;
             for (int i = mods.Count - 1; i >= 0; i--)
             {
                 var mod = mods[i];
                 if (!mod.enabled || string.IsNullOrEmpty(mod.assetPacksPath)) continue;
-                foreach (var extension in Extensions)
+                foreach (var extension in extensions)
                 {
-                    var file = new FileInfo(Path.Combine(mod.assetPacksPath, "Cards", key + extension));
+                    var file = new FileInfo(Path.Combine(mod.assetPacksPath, folder, key + extension));
                     if (file.Exists && !mod.IsExcluded(file)) return file.FullName;
                 }
             }
@@ -198,7 +535,7 @@ namespace MistEra.Duels
         public Sprite Face(CardsDB.CardInfo card, Sprite loaded)
         {
             if (loaded != null || card == null) return loaded;
-            return card.tags?.Contains("E.R.A") == true
+            return IsEra(card)
                 ? Placeholder(ref heartFace, "Duel/HeartFace")
                 : Placeholder(ref starFace, "Duel/StarFace");
         }
@@ -212,28 +549,39 @@ namespace MistEra.Duels
             return sprite;
         }
 
-        public bool TryGetCached(int id, out Sprite sprite)
+        // A thumbnail (CardArtCache) is a separate entry from its full-size image. Small card faces use thumbnails;
+        // the large preview uses the full image.
+        static string Key(string path, bool thumb) => thumb ? path + "|thumb" : path;
+
+        // A card without any art file completes at once with a null sprite.
+        public bool TryGetCached(CardsDB.CardInfo card, string copyChoice, out Sprite sprite, bool thumb = false)
         {
-            showing.Add(id);
-            if (sprites.TryGetValue(id, out sprite))
-            {
-                lastUsed[id] = ++useTick;
-                return true;
-            }
-            return false;
+            sprite = null;
+            string path = Resolve(card, copyChoice).path;
+            if (path == null) return true;
+            return TryGetCachedFile(path, out sprite, thumb);
         }
 
-        public Sprite Get(CardsDB.CardInfo card)
+        // The first OCG print, or the alias art, as used before choices existed.
+        internal static string ResolveCardPath(CardsDB.CardInfo card, int print = 0)
         {
-            int id = card.id;
-            if (TryGetCached(id, out var sprite)) return sprite;
-            sprite = Load(SelectedPrint(card), local: card.tags?.Contains("E.R.A") != true);
-            sprites[id] = sprite;
-            lastUsed[id] = ++useTick;
+            if (card == null) return null;
+            string path = CardPath(print > 0 ? print : card.id, !IsEra(card));
+            if (path == null && card.alias > 0) path = CardPath(card.alias, local: true);
+            return path;
+        }
+
+        public Sprite Get(CardsDB.CardInfo card, string copyChoice)
+        {
+            if (TryGetCached(card, copyChoice, out var sprite)) return sprite;
+            string path = Resolve(card, copyChoice).path;
+            sprite = LoadFromPath(card.id.ToString(CultureInfo.InvariantCulture), path);
+            sprites[path] = sprite;
+            lastUsed[path] = ++useTick;
             return sprite;
         }
 
-        public void RequestAsync(CardsDB.CardInfo card, Action<int, Sprite> onReady)
+        public void RequestAsync(CardsDB.CardInfo card, string copyChoice, Action<int, Sprite> onReady, bool thumb = false)
         {
             int id = card.id;
             if (id <= 0)
@@ -241,37 +589,106 @@ namespace MistEra.Duels
                 onReady?.Invoke(id, null);
                 return;
             }
-            if (TryGetCached(id, out var cached))
+            if (TryGetCached(card, copyChoice, out var cached, thumb))
             {
                 onReady?.Invoke(id, cached);
                 return;
             }
-            if (!pending.TryGetValue(id, out var callbacks))
-                pending[id] = callbacks = new List<Action<int, Sprite>>(2);
-            if (onReady != null) callbacks.Add(onReady);
-            if (!inFlight.Add(id)) return;
+            RequestFile(Resolve(card, copyChoice).path, id, onReady, thumb);
+        }
 
-            string path = CardPath(SelectedPrint(card), card.tags?.Contains("E.R.A") != true);
-            if (path == null)
+        // Any image file shown on a card face, such as a character's still portrait. Shares the card art cache.
+        public bool TryGetCachedFile(string path, out Sprite sprite, bool thumb = false)
+        {
+            sprite = null;
+            if (string.IsNullOrEmpty(path)) return true;
+            string key = Key(path, thumb);
+            showing.Add(key);
+            if (!sprites.TryGetValue(key, out sprite)) return false;
+            lastUsed[key] = ++useTick;
+            return true;
+        }
+
+        public void RequestFile(string path, int id, Action<int, Sprite> onReady, bool thumb = false)
+        {
+            if (TryGetCachedFile(path, out var cached, thumb))
             {
-                inFlight.Remove(id);
-                sprites[id] = null;
-                lastUsed[id] = ++useTick;
-                FlushCallbacks(id, null);
+                onReady?.Invoke(id, cached);
                 return;
             }
+            string key = Key(path, thumb);
+            if (!pending.TryGetValue(key, out var callbacks))
+                pending[key] = callbacks = new List<(int, Action<int, Sprite>)>(2);
+            if (onReady != null) callbacks.Add((id, onReady));
+            if (!inFlight.Add(key)) return;
 
+            if (thumb)
+            {
+                RequestThumbnail(path, key);
+                return;
+            }
+            // JPG and PNG decode on Unity's worker thread. WebP decodes to pixels on this task's thread, and the main
+            // thread only uploads them.
+            if (!CardArtCache.IsWebP(path))
+            {
+                var request = UnityWebRequestTexture.GetTexture(new Uri(path).AbsoluteUri, true);
+                request.SendWebRequest();
+                textureLoads.Add((path, request));
+                return;
+            }
             int gen = generation;
             Task.Run(() =>
             {
                 try
                 {
                     var bytes = File.ReadAllBytes(path);
-                    readyQueue.Enqueue(new LoadedBytes(id, gen, path, bytes, null));
+                    WebP.Texture2DExt.GetWebPDimensions(bytes, out int width, out int height);
+                    var pixels = WebP.Texture2DExt.LoadRGBAFromWebP(bytes, ref width, ref height, false, out var error);
+                    if (error != WebP.Error.Success) throw new InvalidDataException(error.ToString());
+                    readyQueue.Enqueue(new LoadedBytes(gen, path, CardArtCache.WithMipmaps(pixels, width, height), null, width, height));
                 }
                 catch (Exception ex)
                 {
-                    readyQueue.Enqueue(new LoadedBytes(id, gen, path, null, ex.Message));
+                    readyQueue.Enqueue(new LoadedBytes(gen, path, null, ex.Message));
+                }
+            });
+        }
+
+        // A thumbnail is read from CardArtCache on a worker. A miss builds it: a WebP on the same worker, any other
+        // format through pixelLoads (Unity's worker decode, then a pixel copy here, then the build on a worker).
+        void RequestThumbnail(string path, string key)
+        {
+            CardArtCache.Initialize();
+            int gen = generation;
+            Task.Run(() =>
+            {
+                try
+                {
+                    var chain = CardArtCache.Read(path, out int width, out int height);
+                    if (chain == null && CardArtCache.IsWebP(path)) chain = CardArtCache.BuildWebP(path, out width, out height);
+                    if (chain != null) readyQueue.Enqueue(new LoadedBytes(gen, key, chain, null, width, height));
+                    else pixelRequests.Enqueue((gen, key, path));
+                }
+                catch (Exception ex)
+                {
+                    readyQueue.Enqueue(new LoadedBytes(gen, key, null, ex.Message));
+                }
+            });
+        }
+
+        // Builds a thumbnail from decoded pixels on a worker, then hands it to the ready queue.
+        void BuildThumbnail(int gen, string key, string path, byte[] pixels, int width, int height)
+        {
+            Task.Run(() =>
+            {
+                try
+                {
+                    var chain = CardArtCache.Build(path, pixels, width, height, out int thumbWidth, out int thumbHeight);
+                    readyQueue.Enqueue(new LoadedBytes(gen, key, chain, null, thumbWidth, thumbHeight));
+                }
+                catch (Exception ex)
+                {
+                    readyQueue.Enqueue(new LoadedBytes(gen, key, null, ex.Message));
                 }
             });
         }
@@ -281,59 +698,177 @@ namespace MistEra.Duels
             pending.Clear();
         }
 
-        public void PumpAsync(int maxPerFrame = 4)
+        // In-flight worker-thread texture loads, in request order.
+        readonly List<(string path, UnityWebRequest request)> textureLoads = new List<(string, UnityWebRequest)>();
+        // Thumbnail misses of formats only Unity decodes: queued by workers, then decoded readable for their pixels.
+        readonly ConcurrentQueue<(int gen, string key, string path)> pixelRequests = new ConcurrentQueue<(int, string, string)>();
+        readonly List<(string key, string path, UnityWebRequest request)> pixelLoads =
+            new List<(string, string, UnityWebRequest)>();
+
+        // No visible card shows it, or nobody waits for it any more: a later request reads it again.
+        bool Unwanted(string path) =>
+            !sprites.ContainsKey(path) &&
+            (!pending.TryGetValue(path, out var waiting) || waiting.Count == 0 ||
+             (!showing.Contains(path) && !setupCards.Contains(path)));
+
+        void Drop(string path)
+        {
+            inFlight.Remove(path);
+            pending.Remove(path);
+        }
+
+        // Returns how many finished loads were applied this frame. An unwanted load is dropped, and an unwanted
+        // texture load is aborted while in flight.
+        public int PumpAsync(out int skipped, int maxPerFrame = 4)
         {
             int processed = 0;
+            skipped = 0;
+            while (pixelRequests.TryDequeue(out var miss))
+            {
+                if (miss.gen != generation) continue;
+                if (Unwanted(miss.key))
+                {
+                    Drop(miss.key);
+                    skipped++;
+                    continue;
+                }
+                pixelLoads.Add((miss.key, miss.path, CardArtCache.RequestPixels(miss.path)));
+            }
+            for (int i = 0; i < pixelLoads.Count; i++)
+            {
+                var (key, path, request) = pixelLoads[i];
+                bool unwanted = Unwanted(key);
+                if (!unwanted && (!request.isDone || processed >= maxPerFrame)) continue;
+                pixelLoads.RemoveAt(i--);
+                if (unwanted)
+                {
+                    request.Abort();
+                    request.Dispose();
+                    Drop(key);
+                    skipped++;
+                    continue;
+                }
+                processed++;
+                var pixels = CardArtCache.TakePixels(request, path, out int width, out int height);
+                if (pixels != null)
+                {
+                    BuildThumbnail(generation, key, path, pixels, width, height);
+                    continue;
+                }
+                inFlight.Remove(key);
+                sprites[key] = null;
+                lastUsed[key] = ++useTick;
+                FlushCallbacks(key, null);
+            }
+            for (int i = 0; i < textureLoads.Count; i++)
+            {
+                var (path, request) = textureLoads[i];
+                bool unwanted = Unwanted(path);
+                if (!unwanted && (!request.isDone || processed >= maxPerFrame)) continue;
+                textureLoads.RemoveAt(i--);
+                if (unwanted)
+                {
+                    request.Abort();
+                    request.Dispose();
+                    Drop(path);
+                    skipped++;
+                    continue;
+                }
+                processed++;
+                inFlight.Remove(path);
+                Sprite sprite = null;
+                if (!sprites.TryGetValue(path, out sprite))
+                {
+                    if (request.result == UnityWebRequest.Result.Success)
+                    {
+                        var texture = DownloadHandlerTexture.GetContent(request);
+                        if (texture != null)
+                            sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.one * .5f);
+                    }
+                    else Debug.LogWarning($"Card art {path}: {request.error}");
+                    sprites[path] = sprite;
+                }
+                request.Dispose();
+                lastUsed[path] = ++useTick;
+                FlushCallbacks(path, sprite);
+            }
             while (processed < maxPerFrame && readyQueue.TryDequeue(out var item))
             {
                 if (item.generation != generation) continue;
+                inFlight.Remove(item.path);
+                if (Unwanted(item.path))
+                {
+                    pending.Remove(item.path);
+                    skipped++;
+                    continue;
+                }
                 processed++;
-                inFlight.Remove(item.id);
                 Sprite sprite;
-                if (sprites.TryGetValue(item.id, out var existing))
+                if (sprites.TryGetValue(item.path, out var existing))
                 {
                     sprite = existing;
                 }
                 else if (item.error != null || item.bytes == null)
                 {
-                    if (item.error != null) Debug.LogWarning($"Card art {item.id}: {item.error}");
+                    if (item.error != null) Debug.LogWarning($"Card art {item.path}: {item.error}");
                     sprite = null;
-                    sprites[item.id] = null;
+                    sprites[item.path] = null;
                 }
                 else
                 {
-                    sprite = DecodeSprite(item.id.ToString(), item.path, item.bytes);
-                    sprites[item.id] = sprite;
+                    sprite = item.width > 0 ? UploadSprite(item.width, item.height, item.bytes)
+                        : DecodeSprite(Path.GetFileName(item.path), item.path, item.bytes);
+                    sprites[item.path] = sprite;
                 }
-                lastUsed[item.id] = ++useTick;
-                FlushCallbacks(item.id, sprite);
+                lastUsed[item.path] = ++useTick;
+                FlushCallbacks(item.path, sprite);
             }
+            return processed;
         }
 
-        void FlushCallbacks(int id, Sprite sprite)
+        void FlushCallbacks(string path, Sprite sprite)
         {
-            if (!pending.TryGetValue(id, out var callbacks)) return;
-            pending.Remove(id);
+            if (!pending.TryGetValue(path, out var callbacks)) return;
+            pending.Remove(path);
             for (int i = 0; i < callbacks.Count; i++)
-                callbacks[i]?.Invoke(id, sprite);
+                callbacks[i].callback?.Invoke(callbacks[i].id, sprite);
         }
 
-        Sprite Load(int id, string frame = null, bool local = true)
+        static Sprite LoadFromPath(string label, string path)
         {
             try
             {
-                var mods = scr_System_Serializer.current?.Mods;
-                if (frame == null && id <= 0) return null;
-                string path = frame != null ? FindMod(frame, mods) : CardPath(id, local);
-                if (path == null) return null;
                 var bytes = File.ReadAllBytes(path);
-                return DecodeSprite(frame ?? id.ToString(), path, bytes);
+                return DecodeSprite(label, path, bytes);
             }
             catch (Exception ex)
             {
-                Debug.LogWarning($"Card art {frame ?? id.ToString()}: {ex.Message}");
+                Debug.LogWarning($"Card art {label}: {ex.Message}");
                 return null;
             }
+        }
+
+        // RGBA32 pixels decoded on a worker thread, bottom row first, as WebP.Texture2DExt writes them, followed by
+        // their mip levels (CardArtCache.WithMipmaps). Card art is drawn far smaller than its files; without mips it aliases.
+        static Sprite UploadSprite(int width, int height, byte[] pixels)
+        {
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, true);
+            texture.LoadRawTextureData(pixels);
+            texture.Apply(false, true);
+            return Sprite.Create(texture, new Rect(0, 0, width, height), Vector2.one * .5f);
+        }
+
+        // The image files a card can show on a face: its OCG prints and ERA variants. For the boot thumbnail pass
+        // (CardArtCache.BuildCoroutine). Character stills are not included; their thumbnails are built on first draw.
+        public void AddArtFiles(CardsDB.CardInfo card, HashSet<string> files)
+        {
+            if (card == null || card.id <= 0) return;
+            foreach (int print in OcgPrints(card))
+            {
+                string image = PrintImage(print);
+                if (image != null) files.Add(image);
+            }
+            foreach (var image in EraFiles(card)) files.Add(image);
         }
 
         static Sprite DecodeSprite(string label, string path, byte[] bytes)
@@ -374,6 +909,19 @@ namespace MistEra.Duels
             generation++;
             pending.Clear();
             inFlight.Clear();
+            foreach (var load in textureLoads)
+            {
+                load.request.Abort();
+                load.request.Dispose();
+            }
+            textureLoads.Clear();
+            foreach (var load in pixelLoads)
+            {
+                load.request.Abort();
+                load.request.Dispose();
+            }
+            pixelLoads.Clear();
+            while (pixelRequests.TryDequeue(out _)) { }
             while (readyQueue.TryDequeue(out _)) { }
             foreach (var sprite in sprites.Values) Release(sprite);
             foreach (var frame in frames.Values) Release(frame);
@@ -381,7 +929,12 @@ namespace MistEra.Duels
             if (heartFace != null) Object.Destroy(heartFace);
             starFace = heartFace = null;
             frames.Clear();
-            available.Clear();
+            ocgPrints.Clear();
+            ocgOptions.Clear();
+            modFolders.Clear();
+            localFolders.Clear();
+            printList = null;
+            eraFiles.Clear();
             sprites.Clear();
             lastUsed.Clear();
             showing.Clear();

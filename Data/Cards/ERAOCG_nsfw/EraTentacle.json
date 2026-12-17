@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39700,
+            "eraocgId": 39700,
             "name": "Giant Sandworm of the Tentacle Palace",
             "type": "Effect Monster",
             "tags": [
@@ -89,6 +90,7 @@
           },
           {
             "id": 39701,
+            "eraocgId": 39701,
             "name": "Guardian of the Tentacle Palace",
             "type": "Effect Monster",
             "tags": [
@@ -154,6 +156,7 @@
           },
           {
             "id": 39702,
+            "eraocgId": 39702,
             "name": "Stork of the Tentacle Palace",
             "type": "Effect Monster",
             "tags": [
@@ -227,6 +230,7 @@
           },
           {
             "id": 39703,
+            "eraocgId": 39703,
             "name": "White Stork of the Tentacle Palace",
             "type": "Effect Monster",
             "tags": [
@@ -305,6 +309,7 @@
           },
           {
             "id": 39704,
+            "eraocgId": 39704,
             "name": "Tentacle Seedbed Princess",
             "type": "Effect Monster",
             "tags": [
@@ -381,6 +386,7 @@
           },
           {
             "id": 39705,
+            "eraocgId": 39705,
             "name": "Hypno of the Tentacle Palace",
             "type": "Effect Monster",
             "tags": [
@@ -452,6 +458,7 @@
           },
           {
             "id": 39706,
+            "eraocgId": 39706,
             "name": "Larva of the Tentacle Palace",
             "type": "Effect Monster",
             "tags": [
@@ -502,6 +509,7 @@
           },
           {
             "id": 39707,
+            "eraocgId": 39707,
             "name": "Evil Eye of the Tentacle Palace",
             "type": "Effect Monster",
             "tags": [
@@ -578,6 +586,7 @@
           },
           {
             "id": 59700,
+            "eraocgId": 59700,
             "name": "Fallen Seedbed Princess of the Tentacle Palace",
             "type": "XYZ Monster",
             "tags": [
@@ -654,6 +663,7 @@
           },
           {
             "id": 59701,
+            "eraocgId": 59701,
             "name": "Swarm Larva of the Tentacle Palace",
             "type": "XYZ Monster",
             "tags": [
@@ -717,6 +727,7 @@
           },
           {
             "id": 59702,
+            "eraocgId": 59702,
             "name": "Tentacle Palace - Queen",
             "type": "XYZ Monster",
             "tags": [
@@ -787,6 +798,7 @@
           },
           {
             "id": 59704,
+            "eraocgId": 59704,
             "name": "Torture Machine of the Tentacle Palace",
             "type": "XYZ Monster",
             "tags": [
@@ -849,6 +861,7 @@
           },
           {
             "id": 59705,
+            "eraocgId": 59705,
             "name": "Tentacle Nightmare Cage",
             "type": "Link Monster",
             "tags": [
@@ -866,7 +879,7 @@
             "generatedCards": [
               199700
             ],
-            "desc": "2+ monsters with different names, including a 'Tentacle' monster. OPT: Destroy 1 card you control and draw 1 card.",
+            "desc": "2+ monsters with different names, including a 'Tentacle' monster. When your 'Tentacle' monster attacks: Generate 1 'Living Vine' into your GY. OPT: Destroy 1 card you control and draw 1 card.",
             "recipe": {
               "kind": "Link",
               "min": 2,
@@ -896,6 +909,23 @@
             },
             "abilities": [
               {
+                "id": "cageSpawn",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Mine",
+                "eventFilter": {
+                  "tag": "Tentacle"
+                },
+                "steps": [
+                  {
+                    "$type": "GenericEra",
+                    "effect": "GenerateTokenToGY",
+                    "param": 199700
+                  }
+                ]
+              },
+              {
                 "id": "cagePop",
                 "from": "Monster",
                 "limit": "NameTurn",
@@ -924,6 +954,7 @@
           },
           {
             "id": 79770,
+            "eraocgId": 79770,
             "name": "Primordial Tentacle Egg",
             "type": "Spell Card",
             "race": "Normal",
@@ -991,6 +1022,7 @@
           },
           {
             "id": 79771,
+            "eraocgId": 79771,
             "name": "Tentacle Palace Investigation",
             "type": "Spell Card",
             "race": "Normal",
@@ -1057,6 +1089,7 @@
           },
           {
             "id": 99700,
+            "eraocgId": 99700,
             "name": "Tentacle Palace - Vine Palace",
             "type": "Spell Card",
             "race": "Field",
@@ -1106,6 +1139,7 @@
           },
           {
             "id": 99701,
+            "eraocgId": 99701,
             "name": "Aphrodisiac Gas of the Tentacle Palace",
             "type": "Trap Card",
             "race": "Normal",
@@ -1143,12 +1177,14 @@
                       }
                     }
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99702,
+            "eraocgId": 99702,
             "name": "Tentacle Alarm",
             "type": "Trap Card",
             "race": "Normal",
@@ -1182,12 +1218,14 @@
                       }
                     }
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99703,
+            "eraocgId": 99703,
             "name": "Tentacle Fallen Vine",
             "type": "Trap Card",
             "race": "Normal",
@@ -1199,7 +1237,7 @@
             "generatedCards": [
               199700
             ],
-            "desc": "When opponent declares an attack (can be activated from hand): Target 1 face-up opponent's monster; it loses 1000 ATK this turn.",
+            "desc": "When opponent declares an attack (can be activated from hand): Target 1 face-up opponent's monster; it loses 1000 ATK this turn, and Special Summon 1 'Living Vine' Token in Attack Position.",
             "abilities": [
               {
                 "id": "fallenVine",
@@ -1223,13 +1261,20 @@
                     "change": "Attack",
                     "amount": -1000,
                     "duration": "Turn"
+                  },
+                  {
+                    "$type": "GenericEra",
+                    "effect": "GenerateTokenToField",
+                    "param": 199700
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99831,
+            "eraocgId": 99831,
             "name": "Tentacle Wall",
             "type": "Trap Card",
             "race": "Normal",
@@ -1265,7 +1310,8 @@
                     "$type": "Negate",
                     "activation": true
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           }

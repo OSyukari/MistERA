@@ -3,11 +3,12 @@ using MistEra.Duels;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 // The parent tile owns input and character portrait lifetimes.
 public sealed class DuelCardView : MonoBehaviour
 {
-    static DuelCardView template;
+    static prefab_DuelCardView template;
     static readonly Dictionary<string, Color> palette = new Dictionary<string, Color>();
 
     [Header("Card")]
@@ -18,6 +19,12 @@ public sealed class DuelCardView : MonoBehaviour
     [SerializeField] Image sleeve;
     [SerializeField] RawImage defaultSleeve;
     [SerializeField] AspectRatioFitter sleeveFit;
+
+    [Header("Animated art (optional)")]
+    [Tooltip("Child of Art, stretched to fill it. Shows animated illustrations over the still image.")]
+    [SerializeField] RawImage motion;
+    [Tooltip("Plays the animated illustration. Leave empty to show only still images.")]
+    [SerializeField] VideoPlayer motionPlayer;
 
     public enum DisplayMode { Small, Large }
 
@@ -36,6 +43,8 @@ public sealed class DuelCardView : MonoBehaviour
     [SerializeField] RectTransform inscriptions;
     [Header("Large face labels")]
     [SerializeField] scr_HoverableText cardName;
+    [SerializeField] scr_HoverableText cardGender;
+    [SerializeField] GameObject tunerBadge;
     [SerializeField] scr_HoverableText cardType;
     [SerializeField] DuelAttributeBadge attributeBadge;
     [SerializeField] scr_HoverableText attribute;
@@ -45,19 +54,20 @@ public sealed class DuelCardView : MonoBehaviour
     [SerializeField] scr_HoverableText attack;
     [SerializeField] scr_HoverableText defense;
     [SerializeField] scr_HoverableText counters;
+    [SerializeField] GameObject statBackground;
+    [SerializeField] GameObject activationContour;
 
-    [Header("Link markers in controller order")]
-    [SerializeField] GameObject bottomLeft, bottom, bottomRight;
-    [SerializeField] GameObject left, right;
-    [SerializeField] GameObject topLeft, top, topRight;
+    [Header("Prefab root (link arrows)")]
+    [SerializeField] prefab_DuelCardView prefab;
 
     internal RectTransform Rect => (RectTransform)transform;
+    internal prefab_DuelCardView Prefab => prefab;
+    internal GameObject ActivationContour => activationContour;
     internal Image Art => art;
     internal CardsDB.CardInfo BoundCard => boundCard;
     scr_HoverableText ActiveName => mode == DisplayMode.Small ? smallName : cardName;
     internal TextMeshProUGUI NameText => ActiveName.GetComponent<TextMeshProUGUI>();
     CardsDB.CardInfo boundCard;
-    GameObject statBackground;
     string displayName;
     int lastMask = -1;
     string lastCounters = string.Empty;
@@ -68,19 +78,27 @@ public sealed class DuelCardView : MonoBehaviour
     {
         if (template == null)
         {
-            var prefab = Resources.Load<GameObject>("Duel/DuelCardView");
-            template = prefab.GetComponentInChildren<DuelCardView>(true);
+            template = Resources.Load<prefab_DuelCardView>("Duel/DuelCardView");
             palette.Clear();
-            foreach (Transform sample in prefab.transform.Find("Palette"))
+            foreach (Transform sample in template.Palette)
                 palette.Add(sample.name, sample.GetComponent<Image>().color);
         }
     }
 
+    // Instantiates the whole prefab so the root's arrow references stay inside the copy.
+    // The root stretches over the parent, so the view lays out as if parented directly.
     internal static DuelCardView Create(Transform parent, DisplayMode displayMode = DisplayMode.Small)
     {
         EnsureTemplate();
-        var view = Instantiate(template, parent, false);
-        view.name = "DuelCardView(Clone)";
+        var root = Instantiate(template, parent, false);
+        root.name = "DuelCardView(Clone)";
+        var box = (RectTransform)root.transform;
+        box.anchorMin = Vector2.zero;
+        box.anchorMax = Vector2.one;
+        box.offsetMin = box.offsetMax = Vector2.zero;
+        root.Palette.gameObject.SetActive(false);
+        root.gameObject.SetActive(true);
+        var view = root.View;
         view.gameObject.SetActive(true);
         view.SetMode(displayMode);
         return view;
@@ -151,9 +169,83 @@ public sealed class DuelCardView : MonoBehaviour
         SetPortrait(portrait);
     }
 
+    // The still image stays underneath until the first video frame is ready.
+    internal void SetMotion(string path)
+    {
+        if (motion == null || motionPlayer == null) return;
+        if (path == motionPath)
+        {
+            ShowMotion();
+            return;
+        }
+        motionPath = path;
+        motionReady = false;
+        motionPlayer.Stop();
+        motion.texture = null;
+        motion.enabled = false;
+        if (path == null) return;
+        motionPlayer.playOnAwake = false;
+        motionPlayer.isLooping = true;
+        motionPlayer.audioOutputMode = VideoAudioOutputMode.None;
+        motionPlayer.renderMode = VideoRenderMode.APIOnly;
+        motionPlayer.source = VideoSource.Url;
+        motionPlayer.url = path;
+        motionPlayer.prepareCompleted -= OnMotionPrepared;
+        motionPlayer.prepareCompleted += OnMotionPrepared;
+        motionPlayer.errorReceived -= OnMotionError;
+        motionPlayer.errorReceived += OnMotionError;
+        if (isActiveAndEnabled) motionPlayer.Prepare();
+    }
+
+    string motionPath;
+    bool motionReady;
+
+    void OnMotionPrepared(VideoPlayer player)
+    {
+        if (motionPath == null) return;
+        motionReady = true;
+        motion.texture = player.texture;
+        player.Play();
+        ShowMotion();
+    }
+
+    void OnMotionError(VideoPlayer player, string message)
+    {
+        Debug.LogWarning($"Animated card art {motionPath}: {message}");
+        motionPath = null;
+        motionReady = false;
+        motion.enabled = false;
+    }
+
+    void ShowMotion()
+    {
+        if (motion == null) return;
+        motion.enabled = motionReady && art.enabled;
+        // APIOnly can replace the texture once playback starts.
+        if (motion.enabled && motionPlayer.texture != null) motion.texture = motionPlayer.texture;
+    }
+
+    void LateUpdate()
+    {
+        if (motionReady && motion.enabled && motion.texture != motionPlayer.texture) motion.texture = motionPlayer.texture;
+    }
+
+    void OnEnable()
+    {
+        if (motionPlayer == null || motionPath == null) return;
+        if (motionReady) motionPlayer.Play();
+        else motionPlayer.Prepare();
+    }
+
+    void OnDisable()
+    {
+        if (motionPlayer != null && motionPath != null) motionPlayer.Pause();
+    }
+
     internal void SetPortrait(bool portrait)
     {
         art.enabled = !portrait && art.sprite != null;
+        ShowMotion();
         artFit.enabled = art.enabled;
         if (art.enabled) artFit.aspectRatio = art.sprite.rect.width / art.sprite.rect.height;
         else if (portrait)
@@ -181,6 +273,7 @@ public sealed class DuelCardView : MonoBehaviour
             sleeveFit.aspectRatio = (float)fallbackBack.width / fallbackBack.height;
 
         art.sprite = visible ? sprite : null;
+        if (!visible) SetMotion(null);
         SetPortrait(visible && portrait);
         if (!visible) return;
         // A preplaced ace can be bound before the first dynamically created card.
@@ -196,10 +289,13 @@ public sealed class DuelCardView : MonoBehaviour
     void BindDetails(CardsDB.CardInfo card)
     {
         string type = DuelArtwork.FrameName(card);
-        cardType.SetText(DuelFaceLabels.TypeWithGender(card));
-        bool monster = type != "Spell" && type != "Trap";
+        string gender = DuelFaceLabels.Gender(card);
+        cardGender.gameObject.SetActive(!string.IsNullOrEmpty(gender));
+        cardGender.SetText(gender);
+        tunerBadge.SetActive(DuelFaceLabels.IsTuner(card));
+        cardType.SetText(DuelFaceLabels.Type(card));
+        bool monster = card.id != DuelState.MaterialTokenId && type != "Spell" && type != "Trap";
         bool isLink = card.linkRating > 0;
-        if (statBackground == null) statBackground = inscriptions.Find("Footer").gameObject;
         statBackground.SetActive(monster || isLink);
         stars.Bind(monster && !isLink ? card.level : 0, type == "Xyz" || card.type == "XYZ Pendulum Effect Monster");
         link.gameObject.SetActive(isLink);
@@ -229,19 +325,26 @@ public sealed class DuelCardView : MonoBehaviour
         lastCounters = text;
     }
 
+    internal void AlignBoardCounters(Quaternion artRotation)
+    {
+        if (string.IsNullOrEmpty(lastCounters)) return;
+        var upright = Quaternion.Inverse(artRotation);
+        if (counters.transform.localRotation != upright) counters.transform.localRotation = upright;
+    }
+
     internal void SetMarkers(int mask, bool opposite)
     {
         int key = opposite ? ~mask : mask;
         if (key == lastMask) return;
         lastMask = key;
         bool Pointed(int bit) => (mask & (1 << (opposite ? 8 - bit : bit))) != 0;
-        bottomLeft.SetActive(Pointed(0));
-        bottom.SetActive(Pointed(1));
-        bottomRight.SetActive(Pointed(2));
-        left.SetActive(Pointed(3));
-        right.SetActive(Pointed(5));
-        topLeft.SetActive(Pointed(6));
-        top.SetActive(Pointed(7));
-        topRight.SetActive(Pointed(8));
+        prefab.ArrowBL.gameObject.SetActive(Pointed(0));
+        prefab.ArrowB.gameObject.SetActive(Pointed(1));
+        prefab.ArrowBR.gameObject.SetActive(Pointed(2));
+        prefab.ArrowL.gameObject.SetActive(Pointed(3));
+        prefab.ArrowR.gameObject.SetActive(Pointed(5));
+        prefab.ArrowTL.gameObject.SetActive(Pointed(6));
+        prefab.ArrowT.gameObject.SetActive(Pointed(7));
+        prefab.ArrowTR.gameObject.SetActive(Pointed(8));
     }
 }

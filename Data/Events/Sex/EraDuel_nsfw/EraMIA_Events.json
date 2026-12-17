@@ -76,7 +76,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39760_MIA・パワーセル.ERB | 生体パーツ"
@@ -200,7 +200,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59760_MIA・プレデター.ERB | 生体パーツ"
@@ -324,7 +324,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59761_MIA・エイリアン.ERB | 生体パーツ"
@@ -448,7 +448,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59762_MIA・ターミネーター.ERB | 生体パーツ"
@@ -572,7 +572,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "79760_MIA・ナノセル.ERB | 拷問処理"
@@ -696,7 +696,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "79761_メタル・インベージョン・アサルト.ERB | 拷問処理"
@@ -820,7 +820,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99760_MIA・オーバーロード・フォートレス.ERB | 拷問処理"
@@ -944,7 +944,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99761_MIA・スーサイドボム.ERB | 生体パーツ"

@@ -203,6 +203,11 @@ namespace MistEra.Duels
             Library = library;
         }
 
+        // A live decision can reuse the deck graph immediately, even when a
+        // separate calculator owns the training gate for this deck.
+        internal static EraComboComponents Unfiltered(CardsDB deck) =>
+            new EraComboComponents(trained.GetValue(deck, db => new Training(db)), null);
+
         internal static EraComboComponents Train(CardsDB deck, DuelState maskedRoot, CancellationToken token,
             DeckCatalog catalog = null, string knowledgeDirectory = null)
         {

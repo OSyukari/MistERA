@@ -9,24 +9,36 @@ namespace MistEra.Duels
 
         private static string DeckValue(string value) => Label("deck_value_" + value, value);
 
-        public static string TypeWithGender(CardsDB.CardInfo card)
+        public static bool IsTuner(CardsDB.CardInfo card) =>
+            card.tuner || card.typeline?.Contains("Tuner") == true ||
+            card.type?.IndexOf("Tuner", System.StringComparison.OrdinalIgnoreCase) >= 0;
+
+        public static bool IsPersistentToken(CardsDB.CardInfo card) =>
+            card != null && card.type == "Token" && card.typeline?.Contains("Persistent") == true;
+
+        public static string TypeName(CardsDB.CardInfo card) =>
+            IsPersistentToken(card) ? DeckValue("EraToken") : TypeName(card?.type);
+
+        public static string TypeName(string type) => type switch
         {
-            string type = Type(card);
-            if (string.IsNullOrEmpty(card?.eraGender)) return type;
-            string symbol = Label("deck_builder_gender_" + card.eraGender, string.Empty);
-            return string.IsNullOrEmpty(symbol) ? type : symbol + " " + type;
-        }
+            "Effect Monster" => Label("duel_face_effect", type),
+            "Normal Monster" => Label("duel_face_normal", type),
+            _ => DeckValue(type)
+        };
+
+        public static string Gender(CardsDB.CardInfo card) => string.IsNullOrEmpty(card?.eraGender)
+            ? string.Empty : Label("deck_builder_gender_" + card.eraGender, string.Empty);
 
         public static string Type(CardsDB.CardInfo card)
         {
             if (string.IsNullOrEmpty(card?.type)) return string.Empty;
-            if (string.IsNullOrEmpty(card.race)) return DeckValue(card.type);
+            if (string.IsNullOrEmpty(card.race)) return TypeName(card);
             string race = DeckValue(card.race);
             if (card.type == "Spell Card")
                 return string.Format(Label("duel_face_spell", "{0} Spell"), race);
             if (card.type == "Trap Card")
                 return string.Format(Label("duel_face_trap", "{0} Trap"), race);
-            return string.Format(Label("duel_face_monster", "{0}/{1}"), DeckValue(card.type), race);
+            return string.Format(Label("duel_face_monster", "{0}/{1}"), TypeName(card), race);
         }
 
         // Single-character emblems stay the same in every interface language.

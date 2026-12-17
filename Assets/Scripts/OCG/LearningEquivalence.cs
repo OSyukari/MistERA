@@ -78,15 +78,20 @@ namespace MistEra.Duels
                 darkDuelContinued != b.darkDuelContinued || allFutanariDuel != b.allFutanariDuel ||
                 hasEra != b.hasEra || eraSeats != b.eraSeats || eraGenders != b.eraGenders ||
                 eraGenderStrings != b.eraGenderStrings || handMonsterLockMask != b.handMonsterLockMask ||
+                climaxCountdown0 != b.climaxCountdown0 || climaxCountdown1 != b.climaxCountdown1 ||
+                lastClimaxCount != b.lastClimaxCount || lastClimaxParts != b.lastClimaxParts ||
+                lastClimaxStrength != b.lastClimaxStrength ||
                 goblinBattleEnd != b.goblinBattleEnd || machineDamageMask != b.machineDamageMask ||
                 materialRedirectionPresent != b.materialRedirectionPresent ||
                 negateZeroStatPresent != b.negateZeroStatPresent ||
-                activationCostPresent != b.activationCostPresent || patronAttackOnly != b.patronAttackOnly ||
+                activationCostPresent != b.activationCostPresent ||
+                negateAuraPresent != b.negateAuraPresent || patronAttackOnly != b.patronAttackOnly ||
                 patronBoost != b.patronBoost || forestLock != b.forestLock || triLinkLock != b.triLinkLock ||
                 dogmaLock != b.dogmaLock || dogmaPresent != b.dogmaPresent ||
                 openingVictim != b.openingVictim || openingDecided != b.openingDecided ||
                 openingProtected != b.openingProtected || substituteProtected != b.substituteProtected ||
                 castleProtected != b.castleProtected || kingdomProtected != b.kingdomProtected ||
+                detachDecided != b.detachDecided || detachProtected != b.detachProtected ||
                 kingdomPayment != b.kingdomPayment || kingdomProbePlayer != b.kingdomProbePlayer ||
                 bookmarkProtected != b.bookmarkProtected || interruptedChoice != b.interruptedChoice ||
                 interruptedAccept != b.interruptedAccept || secondMain != b.secondMain ||
@@ -204,7 +209,7 @@ namespace MistEra.Duels
             a.eraNoMaterial == b.eraNoMaterial && a.seedSack == b.seedSack &&
             a.eraGenderOverride == b.eraGenderOverride && a.eraCounters == b.eraCounters &&
             a.endBanishTurn == b.endBanishTurn && a.hostageTurn == b.hostageTurn &&
-            a.copiedName == b.copiedName && a.eraOriginal == b.eraOriginal &&
+            a.copiedName == b.copiedName && a.eraOriginal == b.eraOriginal && a.eraActorId == b.eraActorId && a.sensoryOwner == b.sensoryOwner &&
             a.machine.attacks == b.machine.attacks && a.machine.attackTurn == b.machine.attackTurn &&
             a.machine.shieldTurn == b.machine.shieldTurn &&
             a.machine.attractionTurn == b.machine.attractionTurn &&

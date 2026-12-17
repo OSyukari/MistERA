@@ -1,0 +1,370 @@
+{
+  "Cards": {
+    "modules": {
+      "Exosister": {
+        "order": 210,
+        "data": [
+          {
+            "id": 5352328,
+            "eraCharacter": "era_duel_2102",
+            "ocgId": 5352328,
+            "eraocgId": 2102,
+            "category": 1082392832,
+            "eraGender": "Female",
+            "name": "Exosister Sophia",
+            "type": "Effect Monster",
+            "level": 4,
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 100,
+            "def": 800,
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister",
+              "Sophia"
+            ],
+            "desc": "If you control another \"Exosister\" monster: You can draw 1 card, then if you control \"Exosister Irene\", you gain 800 LP. If your opponent moves a card(s) out of either GY (except during the Damage Step): You can Special Summon from your Extra Deck, 1 \"Exosister\" Xyz Monster using this face-up card you control as material. (This is treated as an Xyz Summon.) You can only use each effect of \"Exosister Sophia\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 16474916,
+            "eraCharacter": "era_duel_2100",
+            "ocgId": 16474916,
+            "eraocgId": 2100,
+            "category": 1082392576,
+            "eraGender": "Female",
+            "name": "Exosister Elis",
+            "type": "Effect Monster",
+            "level": 4,
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "def": 800,
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister",
+              "Elis"
+            ],
+            "desc": "If you control an \"Exosister\" monster: You can Special Summon this card from your hand, then if you control \"Exosister Stella\", you gain 800 LP. If your opponent moves a card(s) out of either GY (except during the Damage Step): You can Special Summon from your Extra Deck, 1 \"Exosister\" Xyz Monster using this face-up card you control as material. (This is treated as an Xyz Summon.) You can only use each effect of \"Exosister Elis\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 37343995,
+            "eraCharacter": "era_duel_2104",
+            "ocgId": 37343995,
+            "eraocgId": 2104,
+            "category": 1074003968,
+            "eraGender": "Female",
+            "name": "Exosister Martha",
+            "type": "Effect Monster",
+            "level": 4,
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1600,
+            "def": 800,
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister",
+              "Martha"
+            ],
+            "desc": "If you control no monsters, or only Xyz Monsters: You can Special Summon this card from your hand, and if you do, Special Summon 1 \"Exosister Elis\" from your Deck. You cannot Special Summon the turn you activate this effect, except \"Exosister\" monsters. If a card(s) moves out of either GY (except during the Damage Step): You can Special Summon from your Extra Deck, 1 \"Exosister\" Xyz Monster, using this face-up card you control as material (this is treated as an Xyz Summon). You can only use each effect of \"Exosister Martha\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 43863925,
+            "eraCharacter": "era_duel_2101",
+            "ocgId": 43863925,
+            "eraocgId": 2101,
+            "category": 1082392576,
+            "eraGender": "Female",
+            "name": "Exosister Stella",
+            "type": "Effect Monster",
+            "level": 4,
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 300,
+            "def": 800,
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister",
+              "Stella"
+            ],
+            "desc": "During your Main Phase: You can Special Summon 1 \"Exosister\" monster from your hand, then if you control \"Exosister Elis\", you gain 800 LP. If your opponent moves a card(s) out of either GY (except during the Damage Step): You can Special Summon from your Extra Deck, 1 \"Exosister\" Xyz Monster using this face-up card you control as material. (This is treated as an Xyz Summon.) You can only use each effect of \"Exosister Stella\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 79858629,
+            "eraCharacter": "era_duel_2103",
+            "ocgId": 79858629,
+            "eraocgId": 2103,
+            "category": 1082392832,
+            "eraGender": "Female",
+            "name": "Exosister Irene",
+            "type": "Effect Monster",
+            "level": 4,
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 400,
+            "def": 800,
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister",
+              "Irene"
+            ],
+            "desc": "You can place 1 \"Exosister\" card from your hand on the bottom of the Deck; draw 1 card, then if you control \"Exosister Sophia\", you gain 800 LP. If your opponent moves a card(s) out of either GY (except during the Damage Step): You can Special Summon from your Extra Deck, 1 \"Exosister\" Xyz Monster using this face-up card you control as material. (This is treated as an Xyz Summon.) You can only use each effect of \"Exosister Irene\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 5530780,
+            "ocgId": 5530780,
+            "eraocgId": 42103,
+            "category": 2164269056,
+            "eraGender": "Female",
+            "name": "Exosister Gibrine",
+            "type": "XYZ Monster",
+            "level": 4,
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 1400,
+            "def": 2800,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "2 Level 4 monsters\t\nCannot be destroyed by the activated effects of monsters Special Summoned from the GY. You can only use each of the following effects of \"Exosister Gibrine\" once per turn. If you control this card that was Xyz Summoned this turn by using an \"Exosister\" monster as material (Quick Effect): You can target 1 Effect Monster your opponent controls; negate its effects until the end of this turn. You can detach 1 material from this card; for the rest of this turn, all Xyz Monsters you control will gain 800 ATK.",
+            "abilities": []
+          },
+          {
+            "id": 41524885,
+            "ocgId": 41524885,
+            "eraocgId": 42102,
+            "category": 16777232,
+            "eraGender": "Female",
+            "name": "Exosister Asophiel",
+            "type": "XYZ Monster",
+            "level": 4,
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 2100,
+            "def": 1800,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "2 Level 4 monsters\t\nCannot be destroyed by the activated effects of monsters Special Summoned from the GY. You can only use each of the following effects of \"Exosister Asophiel\" once per turn. If this card is Xyz Summoned using an \"Exosister\" monster as material: Neither player can activate card effects in the GY this turn. You can detach 1 material from this card, then target 1 monster your opponent controls; return it to the hand.",
+            "abilities": []
+          },
+          {
+            "id": 42741437,
+            "ocgId": 42741437,
+            "eraocgId": 42100,
+            "category": 16777732,
+            "eraGender": "Female",
+            "alternateArt": [
+              42741438
+            ],
+            "name": "Exosister Mikailis",
+            "type": "XYZ Monster",
+            "level": 4,
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 1800,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "2 Level 4 monsters\t\nCannot be destroyed by battle with a monster Special Summoned from the GY. You can only use each of the following effects of \"Exosister Mikailis\" once per turn. If you control this card that was Xyz Summoned this turn by using an \"Exosister\" monster as material (Quick Effect): You can target 1 card in your opponent's field or GY; banish it. You can detach 1 material from this card; add 1 \"Exosister\" Spell/Trap from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59242457,
+            "ocgId": 59242457,
+            "eraocgId": 42105,
+            "category": 1074036740,
+            "eraGender": "Female",
+            "alternateArt": [
+              59242458
+            ],
+            "name": "Exosisters Magnifica",
+            "type": "XYZ Monster",
+            "level": 8,
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 2800,
+            "def": 2800,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "2 Rank 4 \"Exosister\" Xyz Monsters\t\nMust be Xyz Summoned with the above materials. Can make a second attack during each Battle Phase. Once per turn (Quick Effect): You can detach 1 material from this card; banish 1 card your opponent controls. When your opponent activates a card or effect (Quick Effect): You can return 1 Xyz Monster you own attached to this card to your Extra Deck, then you can Special Summon that monster from your Extra Deck, by using this card you control as material. (This is treated as an Xyz Summon. Transfer this card's materials to the Summoned monster.)",
+            "abilities": []
+          },
+          {
+            "id": 77675029,
+            "ocgId": 77675029,
+            "eraocgId": 42106,
+            "category": 1040,
+            "eraGender": "Female",
+            "name": "Exosister Karmael",
+            "type": "XYZ Monster",
+            "level": 4,
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 2600,
+            "def": 1800,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "2 Level 4 \"Exosister\" monsters\t\nIf this card is Xyz Summoned: You can activate this effect; during the End Phase of this turn, Set 1 \"Exosister\" Spell/Trap from your Deck, GY, or banishment. When your opponent activates a monster effect, or a Normal Spell/Trap Card (Quick Effect): You can detach all materials from this card, and if you do, the activated effect becomes \"Add 1 card from your opponent's GY to their hand\". You can only use each effect of \"Exosister Karmael\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 78135071,
+            "ocgId": 78135071,
+            "eraocgId": 42101,
+            "category": 16777728,
+            "eraGender": "Female",
+            "name": "Exosister Kaspitell",
+            "type": "XYZ Monster",
+            "level": 4,
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 2300,
+            "def": 800,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "2 Level 4 monsters\t\nCannot be destroyed by battle with a monster Special Summoned from the GY. You can only use each of the following effects of \"Exosister Kaspitell\" once per turn. If this card is Xyz Summoned using an \"Exosister\" monster as material: Neither player can Special Summon monsters from the GYs for the rest of this turn. You can detach 1 material from this card; add 1 \"Exosister\" monster from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 4408198,
+            "ocgId": 4408198,
+            "eraocgId": 62101,
+            "category": 1074003968,
+            "name": "Exosister Arment",
+            "type": "Spell Card",
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "Pay 800 LP, then target 1 \"Exosister\" monster you control; Special Summon 1 \"Exosister\" Xyz Monster from your Extra Deck with a different name than the cards you control, by using that target as material. (This is treated as an Xyz Summon. Transfer its materials to the Summoned monster.) You can only activate 1 \"Exosister Arment\" per turn. You can only activate this card during your opponent's turn, unless your opponent controls a monster Special Summoned from the GY.",
+            "abilities": [],
+            "race": "Quick-Play"
+          },
+          {
+            "id": 30802207,
+            "ocgId": 30802207,
+            "category": 2147483649,
+            "name": "Exosister Carpedivem",
+            "type": "Spell Card",
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "Neither player can target \"Exosister\" monsters you control with effects of monsters that were Special Summoned from the GY. You can only use each of the following effects of \"Exosister Carpedivem\" once per turn. If you Xyz Summon an \"Exosister\" monster: You can declare 1 card name; negate the activated effects and effects on the field of cards with that original name, until the end of this turn. When an attack is declared involving your \"Exosister\" monster: You can target 1 Spell/Trap your opponent controls; destroy it.",
+            "abilities": [],
+            "race": "Continuous"
+          },
+          {
+            "id": 52335937,
+            "ocgId": 52335937,
+            "eraocgId": 62102,
+            "category": 516,
+            "name": "Exosister Betrayal",
+            "type": "Spell Card",
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "When this card is activated: Add 2 \"Exosister\" monsters from your Deck to your hand, then discard 1 card. You can target 1 face-up monster you control; immediately after this effect resolves, Normal Summon 1 \"Exosister\" monster mentioned on that monster. If a monster(s) is sent to your opponent's GY, even during the Damage Step: You can activate this effect; your opponent banishes 1 of them. You can only use each effect of \"Exosister Betrayal\" once per turn.",
+            "abilities": [],
+            "race": "Continuous"
+          },
+          {
+            "id": 77913594,
+            "ocgId": 77913594,
+            "eraocgId": 62100,
+            "name": "Exosister Pax",
+            "type": "Spell Card",
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "During the Main Phase: Pay 800 LP; add 1 \"Exosister\" card from your Deck to your hand, except \"Exosister Pax\", then, if you added a monster by this effect, you can Special Summon it if the other \"Exosister\" monster mentioned on it is on your field or in your GY. You can only activate 1 \"Exosister Pax\" per turn.",
+            "abilities": [],
+            "race": "Quick-Play"
+          },
+          {
+            "id": 197042,
+            "ocgId": 197042,
+            "eraocgId": 82101,
+            "category": 1073741828,
+            "name": "Exosister Returnia",
+            "type": "Trap Card",
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "If all monsters you control are \"Exosister\" monsters (min. 1): Pay 800 LP, then target 1 card your opponent controls or in their GY; banish it, then you can apply 1 of the following effects.\n● Immediately after this effect resolves, Xyz Summon 1 \"Exosister\" Xyz Monster using monsters you control.\n● If you Xyz Summoned this turn, banish 1 card your opponent controls.\t\nYou can only activate 1 \"Exosister Returnia\" per turn.",
+            "abilities": [],
+            "race": "Normal"
+          },
+          {
+            "id": 77891946,
+            "ocgId": 77891946,
+            "eraocgId": 82100,
+            "category": 262144,
+            "name": "Exosister Vadis",
+            "type": "Trap Card",
+            "archetype": "Exosister",
+            "tags": [
+              "Exosister",
+              "Sister"
+            ],
+            "desc": "Pay 800 LP; choose 1 \"Exosister\" monster from your Deck, then take 1 other \"Exosister\" monster from your Deck that is mentioned on that monster, and Special Summon both, but shuffle them into the Deck during the End Phase, also for the rest of this turn after this card resolves, you cannot Special Summon monsters from the Extra Deck, except \"Exosister\" monsters. You can only activate 1 \"Exosister Vadis\" per turn.",
+            "abilities": [],
+            "race": "Normal"
+          }
+        ]
+      }
+    }
+  }
+}

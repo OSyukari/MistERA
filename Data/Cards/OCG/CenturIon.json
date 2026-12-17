@@ -5,13 +5,14 @@
         "order": 190,
         "data": [
           {
-            "id": 15005145,
+            "id": 15005145, "ocgId": 15005145, "eraocgId": 2130, "category": 17039872,
+            "eraCharacter": "era_duel_2130",
             "name": "Centur-Ion Primera",
             "type": "Effect Monster",
             "tags": [
               "CenturIon"
             ],
-            "archetype": "Centur-Ion",
+            "archetype": "CenturIon",
             "race": "Spellcaster",
             "attribute": "LIGHT",
             "atk": 1600,
@@ -62,13 +63,14 @@
             ]
           },
           {
-            "id": 42493140,
+            "id": 42493140, "ocgId": 42493140, "eraocgId": 2131, "category": 262144,
+            "eraCharacter": "era_duel_2131",
             "name": "Centur-Ion Trudea",
             "type": "Effect Monster",
             "tags": [
               "CenturIon"
             ],
-            "archetype": "Centur-Ion",
+            "archetype": "CenturIon",
             "race": "Pyro",
             "attribute": "DARK",
             "atk": 1000,
@@ -132,13 +134,13 @@
             ]
           },
           {
-            "id": 96030710,
+            "id": 96030710, "ocgId": 96030710, "eraocgId": 2132, "category": 262400,
             "name": "Centur-Ion Atrii",
             "type": "Effect Monster",
             "tags": [
               "CenturIon"
             ],
-            "archetype": "Centur-Ion",
+            "archetype": "CenturIon",
             "race": "Dragon",
             "attribute": "DARK",
             "atk": 1800,
@@ -159,6 +161,13 @@
                   "side": "Mine",
                   "filter": {
                     "tag": "CenturIon"
+                  }
+                },
+                "requiresAlso": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Emblema"
                   }
                 },
                 "steps": [
@@ -187,13 +196,14 @@
             ]
           },
           {
-            "id": 78888899,
+            "id": 78888899, "ocgId": 78888899, "eraocgId": 12131, "category": 262144,
+            "eraGender": "Female",
             "name": "Centur-Ion Emeth VI",
             "type": "Effect Monster",
             "tags": [
               "CenturIon"
             ],
-            "archetype": "Centur-Ion",
+            "archetype": "CenturIon",
             "race": "Machine",
             "attribute": "EARTH",
             "atk": 2000,
@@ -250,13 +260,14 @@
             ]
           },
           {
-            "id": 97698279,
+            "id": 97698279, "ocgId": 97698279, "eraocgId": 12132, "category": 262160,
+            "eraGender": "Female",
             "name": "Centur-Ion Gargoyle II",
             "type": "Effect Monster",
             "tags": [
               "CenturIon"
             ],
-            "archetype": "Centur-Ion",
+            "archetype": "CenturIon",
             "race": "Dragon",
             "attribute": "DARK",
             "atk": 2000,
@@ -330,7 +341,7 @@
             ]
           },
           {
-            "id": 41371602,
+            "id": 41371602, "ocgId": 41371602, "eraocgId": 62130, "category": 553910272,
             "alternateArt": [41371603],
             "name": "Stand Up Centur-Ion!",
             "type": "Spell Card",
@@ -338,7 +349,7 @@
             "tags": [
               "CenturIon"
             ],
-            "archetype": "Centur-Ion",
+            "archetype": "CenturIon",
             "abilities": [
               {
                 "id": "open",
@@ -392,12 +403,11 @@
             ]
           },
           {
-            "id": 77765207,
+            "id": 77765207, "ocgId": 77765207, "eraocgId": 62133, "category": 512,
             "name": "Emblema Oath",
             "type": "Spell Card",
             "race": "Quick-Play",
             "tags": [
-              "CenturIon",
               "Emblema"
             ],
             "archetype": "Emblema",
@@ -454,14 +464,14 @@
             ]
           },
           {
-            "id": 15982593,
+            "id": 15982593, "ocgId": 15982593, "eraocgId": 52320, "category": 16777218,
             "name": "Centur-Ion Legatia",
             "type": "Synchro Monster",
             "tags": [
               "CenturIon",
               "Legatia"
             ],
-            "archetype": "Centur-Ion",
+            "archetype": "CenturIon",
             "race": "Machine",
             "attribute": "LIGHT",
             "atk": 3500,
@@ -541,14 +551,14 @@
             ]
           },
           {
-            "id": 71858682,
+            "id": 71858682, "ocgId": 71858682, "eraocgId": 42132, "category": 16777728,
             "name": "Centur-Ion Auxila",
             "type": "Synchro Monster",
             "tags": [
               "CenturIon",
               "Auxila"
             ],
-            "archetype": "Centur-Ion",
+            "archetype": "CenturIon",
             "race": "Dragon",
             "attribute": "DARK",
             "atk": 3000,

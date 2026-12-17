@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using MistEra.Duels;
 using Ruleset = MistEra.Duels.DuelDecks.Ruleset;
 
-public partial class scr_panel_Cellphone
+public abstract partial class scr_Menu_DuelCanvas
 {
     // Null means unrestricted. The named "None" banlist is a specific choice.
     private Ruleset? libraryRule;
@@ -56,17 +56,21 @@ public partial class scr_panel_Cellphone
         void Append(string label) => summary = summary == null ? label : BuilderText("filter", summary, label);
     }
 
+    protected virtual initScript_DuelLibraryFilters LibraryFiltersView => null;
+
     private void DrawLibraryFilters()
     {
-        ClearBoardRows("LibraryToolbar");
-        FixedButton("LibraryToolbar", "OpenLibraryFilters", BuilderText("library_filters"), () =>
+        var view = LibraryFiltersView;
+        if (view == null) return;
+        ClearRows(view.toolbarRow);
+        BindButton(view.toolbarRow, view.openFiltersButton, BuilderText("library_filters"), () =>
         {
             libraryFiltersOpen = true;
             DrawLibraryFilters();
         }, BuilderText("library_filters_hint"));
-        FixedButton("LibraryToolbar", "ClearLibraryFilters", BuilderText("library_clear"),
+        BindButton(view.toolbarRow, view.clearFiltersButton, BuilderText("library_clear"),
             () => SetLibraryFilters(null, null, false), BuilderText("library_clear_hint"));
-        FixedButton("LibraryToolbar", "ReloadDecks", BuilderText("reload"), () =>
+        BindButton(view.toolbarRow, view.reloadDecksButton, BuilderText("reload"), () =>
         {
             if (liveBuilder) ReloadLibrary();
             else
@@ -76,52 +80,52 @@ public partial class scr_panel_Cellphone
                 DrawLibraryFilters();
             }
         }, BuilderText("reload_hint"));
-        Zone("LibraryFilterSummary").GetComponent<scr_HoverableText>().SetText(LibraryFilterSummary());
+        view.filterSummaryLabel.SetText(LibraryFilterSummary());
 
-        const string overlay = "LibraryFilterOverlay";
-        ClearBoardRows(overlay);
-        ClearBoardRows("LibraryBanChoices");
-        Zone(overlay).gameObject.SetActive(libraryFiltersOpen);
+        ClearRows(view.overlayRoot);
+        ClearRows(view.banChoicesContainer);
+        view.overlayRoot.gameObject.SetActive(libraryFiltersOpen);
         if (!libraryFiltersOpen) return;
 
-        Zone("LibraryRuleLabel").GetComponent<scr_HoverableText>().SetText(BuilderText("library_rules"));
-        Zone("LibraryBanLabel").GetComponent<scr_HoverableText>().SetText(BuilderText("library_banlist"));
-        Zone("LibraryEraLabel").GetComponent<scr_HoverableText>().SetText(BuilderText("library_era"));
-        FixedButton(overlay, "EraAllow", BuilderText("library_era_allow"),
+        view.ruleLabel.SetText(BuilderText("library_rules"));
+        view.banLabel.SetText(BuilderText("library_banlist"));
+        view.eraLabel.SetText(BuilderText("library_era"));
+        BindButton(view.overlayRoot, view.eraAllowButton, BuilderText("library_era_allow"),
             () => SetLibraryFilters(libraryRule, libraryBan, false), BuilderText("library_era_allow_hint"), !excludeEra);
-        FixedButton(overlay, "EraExclude", BuilderText("library_era_exclude"),
+        BindButton(view.overlayRoot, view.eraExcludeButton, BuilderText("library_era_exclude"),
             () => SetLibraryFilters(libraryRule, libraryBan, true), BuilderText("library_era_exclude_hint"), excludeEra);
-        Rule("RuleAll", null);
-        Rule("RuleMaster", Ruleset.MasterRule);
-        Rule("RuleNone", Ruleset.NoRules);
-        Ban("BanAll", null);
-        Ban("BanNone", DuelDecks.DefaultBanlist);
 
-        // Retain an active filter after reload even if its last matching deck disappeared.
+        Rule(view.ruleAllButton, null);
+        Rule(view.ruleMasterButton, Ruleset.MasterRule);
+        Rule(view.ruleNoneButton, Ruleset.NoRules);
+        Ban(view.banAllButton, null);
+        Ban(view.banNoneButton, DuelDecks.DefaultBanlist);
+
         var names = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var deck in library)
             if (deck.loadError == null) names.Add(deck.banlist);
         if (libraryBan != null) names.Add(libraryBan);
         names.Remove(DuelDecks.DefaultBanlist);
         foreach (string name in names) Ban(null, name);
-        FixedButton(overlay, "CloseLibraryFilters", liveBuilder ? ExitCaption() : BuilderText("library_done"),
+
+        BindButton(view.overlayRoot, view.closeFiltersButton, liveBuilder ? ExitCaption() : BuilderText("library_done"),
             () => CloseLibraryFilters(), BuilderText("library_done_hint"));
 
-        void Rule(string id, Ruleset? rule)
+        void Rule(scr_SelectableText btn, Ruleset? rule)
         {
             string label = rule.HasValue ? BuilderText("ruleset_" + rule.Value) : BuilderText("any");
             string hint = rule.HasValue ? BuilderText("library_rule_hint", label) : BuilderText("library_rule_all_hint");
-            FixedButton(overlay, id, label, () => SetLibraryFilters(rule, libraryBan, excludeEra), hint, libraryRule == rule);
+            BindButton(view.overlayRoot, btn, label, () => SetLibraryFilters(rule, libraryBan, excludeEra), hint, libraryRule == rule);
         }
 
-        void Ban(string id, string ban)
+        void Ban(scr_SelectableText btn, string ban)
         {
             string label = ban == null ? BuilderText("any") : BanlistLabel(ban);
             string hint = ban == null ? BuilderText("library_ban_all_hint") : BuilderText("library_ban_hint", label);
             void Apply() => SetLibraryFilters(libraryRule, ban, excludeEra);
             bool selected = string.Equals(libraryBan, ban, StringComparison.OrdinalIgnoreCase);
-            if (id == null) BoardRow("LibraryBanChoices", label, Apply, hint, toggled: selected);
-            else FixedButton(overlay, id, label, Apply, hint, selected);
+            if (btn == null) AddRow(view.banChoicesContainer, label, Apply, hint, toggled: selected);
+            else BindButton(view.overlayRoot, btn, label, Apply, hint, selected);
         }
     }
 }

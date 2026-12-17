@@ -159,14 +159,8 @@ public sealed partial class EraDuelHost
                 return count;
             }
         }
-        internal IEnumerable<(int card, int ability)> AvailableEffects
-        {
-            get
-            {
-                foreach (var option in reserved)
-                    yield return (start.EraCard(option.source).id, option.ability);
-            }
-        }
+        internal (int card, int ability)[] AvailableEffects { get; private set; } =
+            Array.Empty<(int, int)>();
 
         // Price remaining options once on the same branch that actually paid
         // for our own effects. No hypothetical activation goes into the replay.

@@ -410,10 +410,18 @@ namespace MistEra.Duels
                 }
             }
 
-            internal static List<ComboHint> Search(DuelState root, CancellationToken token, Goal goal,
+            internal sealed class CalculatorPass
+            {
+                internal int regularLimit;
+                internal ComboReport continuation;
+            }
+
+            internal static List<ComboHint> Search(DuelState root, CancellationToken token, IReadOnlyList<Goal> boards,
                 EraDuelHost host, int journal, CardsDB deck, EraBoardEvaluation evaluator = null, DeckCatalog catalog = null,
                 string knowledgeDirectory = null, OpeningStudy study = null, DisruptionSearch liveObjective = null,
-                Action<string> checkpoint = null)
+                Action<string> checkpoint = null, Action<ComboHint> publish = null,
+                Func<IReadOnlyList<Move>, bool> compatible = null, IReadOnlyList<Goal> guidance = null,
+                CalculatorPass calculator = null)
             {
                 token.ThrowIfCancellationRequested();
                 bool npc = evaluator != null;
@@ -421,22 +429,43 @@ namespace MistEra.Duels
                 var progress = ComboAcceleration.Current;
                 int player = root.ActivePlayer, serial = 0;
                 var result = new List<ComboHint>();
-                if (root.SummonCount(player) > goal?.MaxSummons) return result;
-                evaluator ??= new EraBoardEvaluation(deck, root, playerPolicy: true, targeted: goal != null, opening: catalog != null);
+                bool targeted = boards?.Count > 0;
+                bool perEndboard = targeted && calculator != null;
+                int limit = calculator?.regularLimit ?? ComboTraining.DisplayLimit;
+                evaluator ??= new EraBoardEvaluation(deck, root, playerPolicy: true, targeted: targeted, opening: catalog != null);
                 EraBoardEvaluation.Value Evaluate(Route route) => npc
                     ? evaluator.Evaluate(route.state, route.firstDraw) : evaluator.EvaluatePlayer(route);
                 var best = new Dictionary<string, Route>();
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
                 var objective = liveObjective ?? study?.objective;
                 if (objective != null) evaluator = objective.evaluator;
+                Route leading = null;
+                int improvements = 0;
+                // Only this worker reads the scratch journal, and the prefix
+                // predicate consumes it synchronously without retaining it.
+                var scratch = compatible == null ? null : new List<Move>();
+                bool Compatible(Route route) => compatible == null || compatible(Commands(route, scratch));
+
+                // Publish only a translated, settled command sequence. A preliminary
+                // ranking never shares the final replay's mutable variations or ranks.
+                void Publish(Route route)
+                {
+                    token.ThrowIfCancellationRequested();
+                    var hint = Hint(route, root, null, 0, true);
+                    hint.lab = route.analysis;
+                    hint.damage = route.analysis.damage;
+                    publish(hint);
+                }
 #endif
                 var starts = new List<Route>();
-                int layouts = goal?.Alternatives.Count ?? 0;
-                for (int index = 0; index <= layouts; index++)
+                // Initial routes share the command frontier until exact placements diverge.
+                // Indexes remain stable for the guide even if one cap is already exceeded.
+                int layouts = targeted ? boards.Count : 1;
+                for (int index = 0; index < layouts; index++)
                 {
-                    var board = index == 0 ? goal?.CopyBoard() : goal.Alternatives[index - 1].CopyBoard();
-                    if (board != null) { board.Name = goal.Name; board.MaxSummons = goal.MaxSummons; }
-                    var initial = new Route { state = root, goal = board, layout = layouts == 0 ? 0 : index + 1 };
+                    var board = targeted ? boards[index] : null;
+                    if (root.SummonCount(player) > board?.MaxSummons) continue;
+                    var initial = new Route { state = root, goal = board, layout = layouts == 1 ? 0 : index + 1 };
                     if (board != null && board.Matches(root, player)) Consider(initial);
                     else starts.Add(initial);
                 }
@@ -444,9 +473,15 @@ namespace MistEra.Duels
                 {
                     bool adaptive = !npc && knowledgeDirectory != null;
                     if (adaptive) progress?.Begin(1, 4);
-                    checkpoint?.Invoke("component training");
-                    var training = EraComboComponents.Train(deck, root, token, catalog, adaptive ? knowledgeDirectory : null);
+                    checkpoint?.Invoke(publish == null ? "component training" : "live deck graph");
+                    var training = publish == null
+                        ? EraComboComponents.Train(deck, root, token, catalog, adaptive ? knowledgeDirectory : null)
+                        : EraComboComponents.Unfiltered(deck);
                     if (adaptive) discoveries = new ComponentLibrary(training.Graph);
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                    var goalGuide = targeted || guidance?.Count > 0
+                        ? new GoalGuide(training.Graph, targeted ? boards : guidance, targeted) : null;
+#endif
                     int secondPass = 0;
                     if (root.CurrentPhase == Phase.Battle) Battle(starts);
                     else Main(starts, root.EraSecondMain);
@@ -457,23 +492,49 @@ namespace MistEra.Duels
                         var graph = training.Graph;
                         var origin = graph.ForPlanner(initial[0].state);
                         var combat = new List<Route>();
-                        var planning = new Planning { live = catalog == null, setSpells = goal != null,
+                        var planning = new Planning { live = catalog == null, setSpells = targeted,
                             availableOnly = evaluator.availableOnly };
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
                         planning.objective = objective;
+                        planning.guidance = goalGuide;
+                        // Carry prior actions across the battle / Main 2 boundary.
+                        // Hints are unordered, so walking the journal backwards is safe.
+                        if (second && goalGuide?.HasHints == true)
+                            for (var point = initial[0]; point.previous != null; point = point.previous)
+                            {
+                                var move = point.move;
+                                if (move.kind != Kind.Activate) continue;
+                                planning.priorHints = goalGuide.Advance(planning.priorHints, point.previous.state,
+                                    player, new Activation(move.slot, move.abilityIndex, move.cost, move.target,
+                                        0, move.secondTarget, move.materials, move.targets));
+                            }
                         bool phased = objective?.phased == true && !second && origin.Turn > 1;
+                        // One leader per depth gives the phone a usable continuation
+                        // before the pass completes. Goal routes are already translated
+                        // by ProjectPlay and must satisfy their layout before publication.
+                        if (publish != null && !targeted)
+                            planning.depthLeader = line =>
+                            {
+                                var route = Translate(initial[0], line, token);
+                                if (!CanStop(route) || route.previous == null || !Compatible(route)) return;
+                                route.analysis = new BoardRanking(objective.evaluator, route, line.order,
+                                    player, objective.preset, preliminary: true);
+                                Publish(route);
+                            };
 #endif
-                        if (progress != null && !second && goal == null)
+                        if (progress != null && !second && !targeted)
                             planning.probes = new System.Collections.Concurrent.ConcurrentDictionary<IReadOnlyList<ComboPlay>, BoardResult>();
                         var seen = new HashSet<ComboLine>();
                         var rankedLines = new List<ComboLine>();
-                        var solvedLines = adaptive && goal != null ? new List<ComboLine>() : null;
-                        if (!second && goal == null && (catalog != null || objective != null))
+                        var solvedLines = adaptive && targeted ? new List<ComboLine>() : null;
+                        if (!second && !targeted && (catalog != null || objective != null))
                             planning.examples = new BoardExamples();
-                        bool solved = false;
+                        // One easy endboard must not suppress the unfiltered pass for another.
+                        var unsolved = targeted ? new HashSet<Goal>() : null;
                         List<Route> pending = null;
-                        if (goal != null)
+                        if (targeted)
                         {
+                            foreach (var start in initial) unsolved.Add(start.goal);
                             planning.initialize = line => line.journal = initial;
                             planning.bind = (_, line) => line.journal = pending;
                             planning.project = ProjectPlay;
@@ -494,7 +555,7 @@ namespace MistEra.Duels
                                         study.Remember(study.hand, BoardExamples.Key(EraBoardEvaluation.ProjectEnd(route.state)), line.plays);
                                     if (solvedLines != null && solvedLines.Count < ComboTraining.DisplayLimit &&
                                         !solvedLines.Contains(line)) solvedLines.Add(line);
-                                    solved = true;
+                                    unsolved.Remove(route.goal);
                                     // A completed goal can still trigger an extension.
                                     // Keep it eligible while requiring every final
                                     // candidate to satisfy the goal on its own.
@@ -530,6 +591,7 @@ namespace MistEra.Duels
                                         if (phased) combat.Add(replay);
 #endif
                                         Consider(replay);
+                                        unsolved?.Remove(start.goal);
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
                                         if (winner.hand == study.hand && study.memory.winners.Contains(winner)) reused = true;
 #else
@@ -538,17 +600,23 @@ namespace MistEra.Duels
                                     }
                                 }
                             }
-                            if (study == null || !study.depthFirst && (!study.resumed || !reused))
-                                ComboTraining.RunPasses(ComboTraining.DefaultBudget, goal != null, Run);
+                            // Keep discovery and the 55k targeted fallback off the
+                            // live path. Search the actual hand without an allowlist.
+                            if (publish != null)
+                                Run(Pass.Unfiltered, 12, ComboTraining.DefaultBudget);
+                            else if (study == null || !study.depthFirst && (!study.resumed || !reused || unsolved?.Count > 0))
+                                ComboTraining.RunPasses(ComboTraining.DefaultBudget, targeted, Run);
                             if (study != null)
                             {
                                 progress?.Begin(72, origin.Turn > 1 ? 81 : 96);
-                                var extra = graph.ContinueOpening(origin, study, evaluator.SetupAction, evaluator.ExtendAction,
+                                // Advance the unrestricted learning frontier only once per calculation.
+                                var extra = calculator?.continuation ?? graph.ContinueOpening(origin, study, evaluator.SetupAction, evaluator.ExtendAction,
                                     token, evaluator.availableOnly);
+                                if (calculator != null) calculator.continuation = extra;
                                 foreach (var line in extra.lines)
                                 {
                                     Learn(line);
-                                    if (goal == null) rankedLines.Add(line);
+                                    if (!targeted) rankedLines.Add(line);
                                     else foreach (var start in initial)
                                     {
                                         var match = Translate(start, line, token);
@@ -597,7 +665,7 @@ namespace MistEra.Duels
                                 shown.Add(key);
                                 Consider(route);
                                 study?.Remember(study.hand, BoardExamples.Key(EraBoardEvaluation.ProjectEnd(route.state)), line.plays);
-                                if (shown.Count == ComboTraining.DisplayLimit) break;
+                                if (shown.Count == limit) break;
                             }
                         }
                         if (!second && origin.Turn > 1)
@@ -605,6 +673,7 @@ namespace MistEra.Duels
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
                             if (phased)
                             {
+                                if (compatible != null) combat.RemoveAll(route => !Compatible(route));
                                 var entries = PhasedBattle.Select(combat, root, false, token);
                                 entries.AddRange(initial);
                                 Battle(entries);
@@ -677,13 +746,13 @@ namespace MistEra.Duels
                                 foreach (var line in report.lines) Candidate(line);
                                 foreach (var line in report.depthLeaders) Candidate(line);
                             }
-                            return (report.branches, planning.filtered, solved);
+                            return (report.branches, planning.filtered, unsolved?.Count == 0);
                         }
 
                         void Candidate(ComboLine line)
                         {
                             if (line.plays.Count == 0 || !seen.Add(line)) return;
-                            if (goal != null)
+                            if (targeted)
                             {
                                 if (!second && origin.Turn > 1) combat.AddRange(line.journal);
                                 return;
@@ -759,11 +828,13 @@ namespace MistEra.Duels
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
                         if (objective?.phased == true)
                         {
+                            if (compatible != null) sources.RemoveAll(route => !Compatible(route));
                             checkpoint?.Invoke($"battle sources={sources.Count}");
                             ExplorePhased(sources, follow, Consider, progress, token);
+                            if (compatible != null) follow.RemoveAll(route => !Compatible(route));
                             checkpoint?.Invoke($"select main 2 entries from {follow.Count}");
                             foreach (var entry in PhasedBattle.Select(follow, root, true, token))
-                                Main(new List<Route> { entry }, true);
+                                if (Compatible(entry)) Main(new List<Route> { entry }, true);
                             return;
                         }
 #endif
@@ -815,12 +886,12 @@ namespace MistEra.Duels
                         else
 #endif
                         follow.Sort(RankBoard);
-                        var boards = new HashSet<string>();
+                        var seenBoards = new HashSet<string>();
                         foreach (var candidate in follow)
                         {
-                            if (!boards.Add(Key(candidate))) continue;
+                            if (!seenBoards.Add(Key(candidate))) continue;
                             Main(new List<Route> { candidate }, true);
-                            if (boards.Count >= 4) break;
+                            if (seenBoards.Count >= 4) break;
                         }
                     }
                 }
@@ -829,6 +900,7 @@ namespace MistEra.Duels
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
                 if (objective != null)
                 {
+                    if (compatible != null) ranked.RemoveAll(route => !Compatible(route));
                     checkpoint?.Invoke($"rank boards={ranked.Count}");
                     DisruptionSearch.Rank(ranked);
                     int originalCount = ranked.Count;
@@ -845,7 +917,7 @@ namespace MistEra.Duels
                                 cursor = Replay(cursor, move, token);
                                 if (cursor == null) break;
                             }
-                            if (CanStop(cursor) && cursor.actions < ranked[i].actions &&
+                            if (CanStop(cursor) && Compatible(cursor) && cursor.actions < ranked[i].actions &&
                                 cursor.state.Life(1-player) == original.state.Life(1-player) &&
                                 original.goal?.Matches(cursor.state, player) != false && SameField(original.state, cursor.state))
                             {
@@ -871,7 +943,8 @@ namespace MistEra.Duels
                         }
                     }
                     checkpoint?.Invoke($"opponent replay and grouping candidates={ranked.Count}");
-                    result = DisruptionSearch.Group(ranked, route => Hint(route, root, host, journal, npc), study, token, objective);
+                    result = DisruptionSearch.Group(ranked, route => Hint(route, root, host, journal, npc), study,
+                        token, objective, compatible == null ? null : Compatible, calculator, perEndboard);
                     token.ThrowIfCancellationRequested();
                     if (discoveries != null && discoveries.Count > 0)
                         ComboKnowledge.Store(knowledgeDirectory, discoveries, token);
@@ -896,7 +969,7 @@ namespace MistEra.Duels
 #endif
                 // Preserve the strongest interaction boards, including ties, before
                 // the display limit. Retain the player's order within each group.
-                if (!evaluator.availableOnly && study != null && goal == null && ranked.Count > ComboTraining.DisplayLimit)
+                if (!evaluator.availableOnly && study != null && !targeted && ranked.Count > ComboTraining.DisplayLimit)
                 {
                     var interaction = new EraBoardEvaluation(deck, root, calculator: evaluator.availableOnly);
                     double top = 0;
@@ -920,9 +993,11 @@ namespace MistEra.Duels
                 var labEvaluator = new EraBoardEvaluation(deck, root);
 #endif
                 int attempts = 0;
+                var selected = perEndboard ? new HashSet<int>() : null;
                 foreach (var line in ranked)
                 {
                     token.ThrowIfCancellationRequested();
+                    if (perEndboard && !selected.Add(line.goal.SearchIndex)) continue;
                     var verified = line;
                     if (attempts < 12)
                     {
@@ -949,11 +1024,12 @@ namespace MistEra.Duels
                         }
                     }
                     result.Add(Hint(verified, root, host, journal, npc));
+                    if (calculator != null) result[result.Count - 1].similarityKey = Key(verified, true);
 #if DUEL_BRIDGE
                     result[result.Count - 1].lab = new BoardRanking(labEvaluator, verified, line.order, player);
 #endif
-                    progress?.Report(result.Count, Math.Min(ranked.Count, ComboTraining.DisplayLimit));
-                    if (npc || result.Count == ComboTraining.DisplayLimit) break;
+                    progress?.Report(result.Count, Math.Min(ranked.Count, limit));
+                    if (npc || result.Count == limit) break;
                 }
                 result.Sort((a,b) => {
                     int cmp = b.boardValue.CompareTo(a.boardValue);
@@ -974,7 +1050,7 @@ namespace MistEra.Duels
                     return total;
                 }
 
-                string Key(Route route)
+                string Key(Route route, bool ignoreLayout = false)
                 {
                     var state = EraBoardEvaluation.ProjectEnd(route.state);
                     var cards = new List<(int side, int zone, int card, int facing)>();
@@ -987,7 +1063,7 @@ namespace MistEra.Duels
                             zone == CardZone.Hand ? 0 : !state.FaceUp(i) ? 1 : state.EraDefending(i) ? 2 : 3));
                     }
                     cards.Sort();
-                    return route.layout + ":" + string.Join("/", cards);
+                    return (ignoreLayout ? 0 : route.layout) + ":" + string.Join("/", cards);
                 }
 
                 void Consider(Route candidate)
@@ -995,6 +1071,7 @@ namespace MistEra.Duels
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
                     if (objective != null)
                     {
+                        if (!Compatible(candidate)) return;
                         candidate.order = ++serial;
                         if (objective.phased && candidate.goal != null)
                         {
@@ -1003,6 +1080,16 @@ namespace MistEra.Duels
                                 candidate.firstGoal = Math.Min(candidate.firstGoal, earlier.firstGoal);
                         }
                         candidate.analysis = new BoardRanking(objective.evaluator, candidate, candidate.order, player, objective.preset, preliminary: objective.phased);
+                        // Include battle wins and newly satisfied layouts promptly,
+                        // without streaming thousands of projected goal variants.
+                        if (publish != null && candidate.previous != null &&
+                            (improvements < ComboTraining.DisplayLimit || candidate.analysis.Tier.immediate == 1) &&
+                            (leading == null || !Compatible(leading) || DisruptionSearch.CompareRoutes(candidate, leading) < 0))
+                        {
+                            leading = candidate;
+                            improvements++;
+                            Publish(candidate);
+                        }
                         var field = BoardExamples.Key(EraBoardEvaluation.ProjectEnd(candidate.state));
                         string variant = Key(candidate) + "|" + field + "|" + DisruptionSearch.GroupKey(candidate);
                         // Attacking can leave every card in the same zone.
@@ -1031,9 +1118,10 @@ namespace MistEra.Duels
                 return true;
             }
 
-            static List<Move> Commands(Route line)
+            static List<Move> Commands(Route line, List<Move> moves = null)
             {
-                var moves = new List<Move>();
+                moves ??= new List<Move>();
+                moves.Clear();
                 for (; line.previous != null; line = line.previous) moves.Add(line.move);
                 moves.Reverse();
                 return moves;
@@ -1059,6 +1147,7 @@ namespace MistEra.Duels
                 int player = root.ActivePlayer;
                 var state = EraBoardEvaluation.ProjectEnd(route.state);
                 var hint = new ComboHint { player = player, goal = route.goal, host = host, revision = journal,
+                    endboardIndex = route.goal?.SearchIndex ?? -1,
                     boardValue = route.value, layout = route.layout, actions = route.actions,
                     disruptions = route.value.Disruptions, summons = route.state.SummonCount(player),
                     projectedLife = state.Life(player), damage = root.Life(1-player) - state.Life(1-player) };

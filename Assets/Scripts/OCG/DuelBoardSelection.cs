@@ -63,7 +63,9 @@ namespace MistEra.Duels
             for (int i = 0; i < moves.Count; i++)
             {
                 var move = moves[i];
-                if (move.slot != source || move.kind == Kind.Invalid) continue;
+                // SummonDefense remains a replay and planner command. The board
+                // chooses position only after the destination is selected.
+                if (move.slot != source || move.kind == Kind.Invalid || move.kind == Kind.SummonDefense) continue;
                 bool known = false;
                 foreach (int index in groups)
                     if (SameAction(move, moves[index])) { known = true; break; }

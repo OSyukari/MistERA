@@ -3,7 +3,9 @@
   "order": 100,
   "data": [
     {
-      "id": 21744288,
+      "id": 21744288, "ocgId": 21744288, "eraocgId": 2046, "category": 262156,
+      "eraCharacter": "era_duel_2046",
+      "eraGender": "Female",
       "name": "Witchcrafter Schmietta",
       "type": "Effect Monster",
       "tags": ["Witchcrafter"],
@@ -59,7 +61,8 @@
       ]
     },
     {
-      "id": 95245544,
+      "id": 95245544, "ocgId": 95245544, "eraocgId": 2045, "category": 262412,
+      "eraGender": "Female",
       "name": "Witchcrafter Pittore",
       "type": "Effect Monster",
       "tags": ["Witchcrafter"],
@@ -118,7 +121,8 @@
       ]
     },
     {
-      "id": 59851535,
+      "id": 59851535, "ocgId": 59851535, "eraocgId": 2044, "category": 263188,
+      "eraGender": "Female",
       "name": "Witchcrafter Potterie",
       "type": "Effect Monster",
       "tags": ["Witchcrafter"],
@@ -171,7 +175,8 @@
       ]
     },
     {
-      "id": 64756282,
+      "id": 64756282, "ocgId": 64756282, "eraocgId": 2042, "category": 262148,
+      "eraGender": "Female",
       "name": "Witchcrafter Genni",
       "type": "Effect Monster",
       "tags": ["Witchcrafter"],
@@ -180,6 +185,17 @@
       "atk": 300,
       "def": 500,
       "level": 1,
+      "copySpells": {
+        "spells": { "tag": "Witchcrafter" },
+        "exceptRaces": ["Continuous"],
+        "from": "Graveyard",
+        "cost": { "zone": "Graveyard", "side": "Mine" },
+        "payTo": "Banished",
+        "payAs": "Banish",
+        "selfBanish": true,
+        "limit": "NameTurn",
+        "sharedLimit": "copy"
+      },
       "abilities": [
         {
           "id": "summon",
@@ -208,7 +224,8 @@
       ]
     },
     {
-      "id": 58139997,
+      "id": 58139997, "ocgId": 58139997, "eraocgId": 2047, "category": 262144,
+      "eraGender": "Female",
       "name": "Witchcrafter Edel",
       "type": "Effect Monster",
       "tags": ["Witchcrafter"],
@@ -258,7 +275,9 @@
       ]
     },
     {
-      "id": 84523092,
+      "id": 84523092, "ocgId": 84523092, "eraocgId": 2041, "category": 33554435,
+      "eraCharacter": "era_duel_2041",
+      "eraGender": "Female",
       "name": "Witchcrafter Haine",
       "type": "Effect Monster",
       "tags": ["Witchcrafter"],
@@ -284,7 +303,9 @@
       ]
     },
     {
-      "id": 21522601,
+      "id": 21522601, "ocgId": 21522601, "eraocgId": 2040, "category": 2147491840,
+      "eraCharacter": "era_duel_2040",
+      "eraGender": "Female",
       "alternateArt": [21522602, 21522603],
       "name": "Witchcrafter Madame Verre",
       "type": "Effect Monster",
@@ -321,7 +342,8 @@
       ]
     },
     {
-      "id": 71074418,
+      "id": 71074418, "ocgId": 71074418, "eraocgId": 2043, "category": 263184,
+      "eraGender": "Female",
       "name": "Witchcrafter Golem Aruru",
       "type": "Effect Monster",
       "tags": ["Witchcrafter"],
@@ -359,7 +381,8 @@
       ]
     },
     {
-      "id": 9603252,
+      "id": 9603252, "ocgId": 9603252, "eraocgId": 42041, "category": 1311747,
+      "eraGender": "Female",
       "alternateArt": [9603253],
       "name": "Witchcrafter Vice-Madame",
       "type": "Fusion Monster",
@@ -439,7 +462,7 @@
       ]
     },
     {
-      "id": 57916305,
+      "id": 57916305, "ocgId": 57916305, "eraocgId": 62044, "category": 1552,
       "name": "Witchcrafter Creation",
       "type": "Spell Card",
       "race": "Normal",
@@ -483,7 +506,7 @@
       ]
     },
     {
-      "id": 83301414,
+      "id": 83301414, "ocgId": 83301414, "eraocgId": 62040, "category": 263184,
       "name": "Witchcrafter Holiday",
       "type": "Spell Card",
       "race": "Normal",
@@ -523,7 +546,7 @@
       ]
     },
     {
-      "id": 35098357,
+      "id": 35098357, "ocgId": 35098357, "eraocgId": 62042, "category": 268698624,
       "name": "Witchcrafter Confusion Confession",
       "type": "Spell Card",
       "race": "Normal",
@@ -565,7 +588,7 @@
       ]
     },
     {
-      "id": 56894757,
+      "id": 56894757, "ocgId": 56894757, "eraocgId": 62041, "category": 1040,
       "name": "Witchcrafter Draping",
       "type": "Spell Card",
       "race": "Quick-Play",
@@ -602,7 +625,7 @@
       ]
     },
     {
-      "id": 70226289,
+      "id": 70226289, "ocgId": 70226289, "eraocgId": 62043, "category": 263184,
       "name": "Witchcrafter Unveiling",
       "type": "Spell Card",
       "race": "Quick-Play",
@@ -647,7 +670,7 @@
       ]
     },
     {
-      "id": 83289866,
+      "id": 83289866, "ocgId": 83289866, "eraocgId": 62045, "category": 16778248,
       "name": "Witchcrafter Bystreet",
       "type": "Spell Card",
       "race": "Continuous",
@@ -685,7 +708,7 @@
       ]
     },
     {
-      "id": 19673561,
+      "id": 19673561, "ocgId": 19673561, "eraocgId": 62047, "category": 1288,
       "name": "Witchcrafter Scroll",
       "type": "Spell Card",
       "race": "Continuous",
@@ -730,7 +753,7 @@
       ]
     },
     {
-      "id": 10805153,
+      "id": 10805153, "ocgId": 10805153, "eraocgId": 62046, "category": 33808,
       "name": "Witchcrafter Collaboration",
       "type": "Spell Card",
       "race": "Normal",
@@ -752,7 +775,7 @@
       ]
     },
     {
-      "id": 55072170,
+      "id": 55072170, "ocgId": 55072170, "eraocgId": 82041, "category": 262660,
       "name": "Witchcrafter Masterpiece",
       "type": "Trap Card",
       "race": "Normal",
@@ -780,7 +803,7 @@
       ]
     },
     {
-      "id": 94553671,
+      "id": 94553671, "ocgId": 94553671, "eraocgId": 82040, "category": 1588,
       "name": "Witchcrafter Patronus",
       "type": "Trap Card",
       "race": "Continuous",

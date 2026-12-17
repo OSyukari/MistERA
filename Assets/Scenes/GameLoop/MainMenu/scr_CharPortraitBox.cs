@@ -167,11 +167,35 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
             CheckCharaChange(changedPortrait);
     }
 
+    private bool _pendingRedraw;
+
+    private void OnEnable()
+    {
+        if (!_pendingRedraw || portrait == null) return;
+        _pendingRedraw = false;
+        var cm = scr_System_CampaignManager.current;
+        if (!isCurrentTargetBox && !isCurrentTargetEXBox && cm != null)
+        {
+            var previous = cm.CurrentTargetEXPortrait;
+            try { CheckCharaChange(portrait); }
+            finally { cm.CurrentTargetEXPortrait = previous; }
+        }
+        else
+        {
+            CheckCharaChange(portrait);
+        }
+    }
+
     private void OnDisable()
     {
         if (equipmentRefresh != null) StopCoroutine(equipmentRefresh);
         equipmentRefresh = null;
         equipmentRefreshPortrait = null;
+        if (currentlyRunning != null)
+        {
+            _pendingRedraw = true;
+            currentlyRunning = null;
+        }
     }
 
     private void ReadCurrentLogImage(PortraitManager id, I_hasPortrait handler)
@@ -225,6 +249,14 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         return true;
     }
 
+    /// <summary> Draws a portrait without a character, such as an owner-less preview built from a definition (PortraitManager.InitFromTemplate) </summary>
+    public bool InitializePreview(PortraitManager preview)
+    {
+        if (preview == null) return false;
+        CheckCharaChange(preview);
+        return true;
+    }
+
     public bool InitializeWithArgument(Character_SerializableBase template)
     {
         if (template == null)
@@ -275,6 +307,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         else if (UsePictureFitter(p))
         {
             picture.rectTransform.localScale = Vector3.one;
+            picture.rectTransform.anchoredPosition = Vector2.zero;
             picture_fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
             picture_fitter.aspectRatio = picture.sprite.rect.width / picture.sprite.rect.height;
             picture_fitter.enabled = true;
@@ -310,13 +343,14 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     /// <summary>
     /// Image portraits use the fitter with default offsets or when the containing frame requests it.
-    /// Spine and ImageSprite keep their native offsets and uniform scale.
+    /// Layered sprite portraits (ImageSprite) also use the fitter when envelopeImages is enabled (e.g. card frames),
+    /// while keeping native offsets and uniform scale in standard portrait boxes.
     /// </summary>
     protected bool UsePictureFitter(PortraitManager.CharaPortrait p)
     {
-        if (picture_fitter == null || !(p is PortraitManager.CharaPortrait_Image)) return false;
-        if (picture.sprite == null || picture.sprite.rect.height <= 0) return false;
-        return envelopeImages || HasDefaultOffsets(p);
+        if (picture_fitter == null || picture.sprite == null || picture.sprite.rect.height <= 0) return false;
+        if (p is PortraitManager.CharaPortrait_Image) return envelopeImages || HasDefaultOffsets(p);
+        return envelopeImages && p is PortraitManager.CharaPortrait_ImageSprite;
     }
 
     protected static bool HasDefaultOffsets(PortraitManager.CharaPortrait p)
@@ -324,17 +358,20 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         return Mathf.Approximately(p.portrait_offset_x, 0) && Mathf.Approximately(p.portrait_offset_y, 0) && Mathf.Approximately(p.portrait_offset_size, 0);
     }
 
-    /// <summary>Same layout rules as the picture slot (fitter for image portraits with default offsets, else native size + offsets), on the webp slot.</summary>
+    /// <summary>Same layout rules as the picture slot (fitter for image portraits with default offsets, or image/ImageSprite when envelopeImages is set; else native size + offsets), on the webp slot.</summary>
     protected void UpdateWebpAnchor(PortraitManager.CharaPortrait p)
     {
         // size unknown while the player reloads (eg. box re-enabled): keep the current layout, it is still valid
         if (webpPlayer.Height <= 0) return;
         var rect = WebpRect;
         var fitter = webpPlayer.fitter;
-        // like UsePictureFitter: layered sprite portraits (animated composites) always use native size + offsets
-        if (fitter != null && p is PortraitManager.CharaPortrait_Image && (envelopeImages || HasDefaultOffsets(p)))
+        bool useFitter = fitter != null && (p is PortraitManager.CharaPortrait_Image
+            ? (envelopeImages || HasDefaultOffsets(p))
+            : (envelopeImages && p is PortraitManager.CharaPortrait_ImageSprite));
+        if (useFitter)
         {
             rect.localScale = Vector3.one;
+            rect.anchoredPosition = Vector2.zero;
             fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
             fitter.aspectRatio = (float)webpPlayer.Width / webpPlayer.Height;
             fitter.enabled = true;
@@ -472,7 +509,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     public void SetSpriteOverlays(IList<PortraitOverlayDraw> overlays)
     {
-        if (overlays == null || overlays.Count == 0 || picture == null || picture.transform.parent == null)
+        if (envelopeImages || overlays == null || overlays.Count == 0 || picture == null || picture.transform.parent == null)
         {
             ClearSpriteOverlays();
             return;
@@ -585,6 +622,14 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
             StopCoroutine(currentlyRunning);
             currentlyRunning = null;
         }
+        if (!isActiveAndEnabled)
+        {
+            _pendingRedraw = true;
+            mouseOver = false;
+            updateImage();
+            return;
+        }
+        _pendingRedraw = false;
         _storedPortrait = this.currentPortrait;
         bool finished = false;
         IEnumerator DrawToCompletion()

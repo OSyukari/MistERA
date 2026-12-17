@@ -74,30 +74,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "42501_性獄神の聖女ファインメルト.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1961),MASTER,100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1961),MASTER,100)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "42501_性獄神の聖女ファインメルト.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1961),MASTER,100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1961),MASTER,100)"
               },
               {
                 "option": "command unavailable or refused",
@@ -176,7 +168,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelFieldFemales"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -218,7 +210,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "42502_性獄神の奏者リテラ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1962),MASTER,100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1962),MASTER,100)"
@@ -340,30 +332,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "42503_性獄神の竜機エララ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1967),MASTER,100)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "42503_性獄神の竜機エララ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1967),MASTER,100)"
               },
               {
                 "option": "command unavailable or refused",
@@ -469,13 +453,13 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "doer",
                       "com_sex_P_cowgirl",
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "42504_性獄神の英雄.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -566,7 +550,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelFieldFemales"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -608,7 +592,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "42505_性獄神の歌姫ルキナ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1964),MASTER,100) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1964),MASTER,100)"
@@ -721,30 +705,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_oral_kiss_tongue",
-                "Results": [
+                "option": "execute com_sex_oral_kiss",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_oral_kiss_tongue",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "42506_性獄神の歌姫ディーナ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1965),MASTER,100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1965),MASTER,100)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_kiss",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "42506_性獄神の歌姫ディーナ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1965),MASTER,100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1965),MASTER,100)"
               },
               {
                 "option": "command unavailable or refused",
@@ -865,7 +841,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "42507_性獄神の歌姫フォルトナ.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",NO_TO_CHARANUM(1966),MASTER,100) ; CALL EROTIC_MOVE(\"自発騎乗位\",NO_TO_CHARANUM(1966),MASTER,100)"
@@ -989,7 +965,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "78901_性獄神との邂逅.ERB | (narration / card effect only, no EROTIC_MOVE)"
@@ -1113,7 +1089,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "97003_性獄神の秘儀.ERB | (narration / card effect only, no EROTIC_MOVE)"

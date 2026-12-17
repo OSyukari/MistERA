@@ -65,6 +65,9 @@ namespace MistEra.Duels
 
         public sealed class ComboPlay
         {
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+            internal int hintHistory;
+#endif
 #if DUEL_DIAGNOSTICS
             internal TurnAction turnAction;
 #endif
@@ -185,6 +188,9 @@ namespace MistEra.Duels
 
         public sealed partial class ComboLine
         {
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+            internal int hintHistory;
+#endif
             public IReadOnlyList<ComboPlay> plays { get; internal set; }
             public DuelState position { get; internal set; }
             public BoardResult board { get; internal set; }
@@ -260,6 +266,7 @@ namespace MistEra.Duels
             private readonly StringBuilder key = new StringBuilder();
             private readonly HashSet<int> namedMaterials = new HashSet<int>();
             private int sequence;
+            private bool publishedWin;
             internal bool liveRoutes, early;
             private int player;
 
@@ -299,6 +306,9 @@ namespace MistEra.Duels
                 report.owner = graph;
                 report.origin = opening.Fork();
                 var root = new ComboLine { position = opening, plays = Array.Empty<ComboPlay>() };
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                root.hintHistory = planning?.priorHints ?? 0;
+#endif
                 if (unseen != null)
                     foreach (int slot in unseen)
                     {
@@ -330,7 +340,8 @@ namespace MistEra.Duels
                     {
                         next.Clear();
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
-                        if (acceleration != null && planning?.project == null && !liveRoutes && frontier.Count >= 4)
+                        if (acceleration != null && planning?.project == null && planning?.guidance == null &&
+                            !liveRoutes && frontier.Count >= 4)
                             ExpandParallel(frontier);
                         else
 #endif
@@ -367,6 +378,7 @@ namespace MistEra.Duels
                         }
                         if (leader != null)
                         {
+                            planning?.depthLeader?.Invoke(leader);
                             int index = report.depthLeaders.FindIndex(x => x.plays.Count == leader.plays.Count);
                             if (index < 0) report.depthLeaders.Add(leader);
                             else if (Compare(leader, report.depthLeaders[index]) < 0) report.depthLeaders[index] = leader;
@@ -483,6 +495,9 @@ namespace MistEra.Duels
             {
                 if (components != null && move.kind != PlayKind.Position && !components.Allows(move) &&
                     planning?.requested?.Invoke(masked, move) != true && !(early && planning != null && graph.EarlyTrigger(masked, move))
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                    && planning?.guidance?.Suggests(masked, player, move) != true
+#endif
 #if DUEL_DIAGNOSTICS
                     && observer?.IncludeTrigger(masked, move) != true
 #endif
@@ -495,6 +510,12 @@ namespace MistEra.Duels
                     return;
                 }
                 if (!Spend()) return;
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                if (planning?.guidance?.HasHints == true)
+                    move.hintHistory = move.kind == PlayKind.Activate
+                        ? planning.guidance.Advance(parent.hintHistory, masked, player, move.activation)
+                        : parent.hintHistory;
+#endif
                 if (planning?.project != null)
                 {
                     planning.project(parent, move, Spend, Complete);
@@ -621,6 +642,9 @@ namespace MistEra.Duels
                 var moves = new History(parent.plays, new ComboPlay { kind = move.kind, source = move.source, cardId = move.cardId,
                     activation = move.activation, materials = move.materials, choices = choices });
                 var line = new ComboLine { position = s, plays = moves, order = ++sequence };
+#if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                line.hintHistory = move.hintHistory;
+#endif
                 planning?.bind?.Invoke(parent, line);
                 line.unknown.AddRange(parent.unknown);
                 for (int i = 0; i < parent.position.Count; i++)
@@ -647,6 +671,13 @@ namespace MistEra.Duels
                     {
                         line.key = "terminal";
                         if (planning.continueLine?.Invoke(line) == false) return;
+                        // Terminal lines bypass the next-depth frontier. Give a
+                        // live caller the first direct win as soon as it appears.
+                        if (!publishedWin && planning.depthLeader != null && s.Life(player) > 0)
+                        {
+                            planning.depthLeader(line);
+                            publishedWin = true;
+                        }
                         if (deferred != null) deferred.Add(line);
                         else Evaluate(line);
                         return;
@@ -794,6 +825,8 @@ namespace MistEra.Duels
                         key.Append('/').Append(s.VisibleId(player, i));
                 line.key = key.ToString();
 #if UNITY_5_3_OR_NEWER || DUEL_BRIDGE
+                if (planning?.guidance != null)
+                    reserve += planning.guidance.ScoreWithHistory(s, player, line.hintHistory, line.journal);
                 if (planning?.favorResponses == true)
                 {
                     // Keep material, extension and named recipe potential. Extra

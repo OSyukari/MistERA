@@ -464,7 +464,7 @@ namespace MistEra.Duels
                 }
             }
             else if (deck.data.Exists(c => c.id == KiSikil) && deck.data.Exists(c => c.id == LilLa) &&
-                deck.data.Exists(c => c.id == Engraver && c.tags?.Contains("Smith") == true) &&
+                deck.data.Exists(c => c.id == Engraver && c.tags?.Contains("Fiendsmith") == true) &&
                 deck.data.Exists(c => c.id == Requiem && c.abilities.Count > 0 && c.abilities[0].id == "summon"))
             {
                 SetupAction = Setup;

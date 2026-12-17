@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39750,
+            "eraocgId": 39750,
             "name": "Slime Breeding Egg",
             "type": "Effect Monster",
             "tags": [
@@ -80,6 +81,7 @@
           },
           {
             "id": 39751,
+            "eraocgId": 39751,
             "name": "Slime Breeding Core",
             "type": "Effect Monster",
             "tags": [
@@ -141,6 +143,7 @@
           },
           {
             "id": 39752,
+            "eraocgId": 39752,
             "name": "Breeding Split Slime",
             "type": "Effect Monster",
             "tags": [
@@ -188,6 +191,7 @@
           },
           {
             "id": 39753,
+            "eraocgId": 39753,
             "name": "Breeding Tentacle Slime",
             "type": "Effect Monster",
             "tags": [
@@ -265,6 +269,7 @@
           },
           {
             "id": 39754,
+            "eraocgId": 39754,
             "name": "Breeding Parasite Slime",
             "type": "Effect Monster",
             "tags": [
@@ -342,6 +347,7 @@
           },
           {
             "id": 59750,
+            "eraocgId": 59750,
             "name": "Lewd Slime Girl",
             "type": "Fusion Monster",
             "tags": [
@@ -420,6 +426,7 @@
           },
           {
             "id": 59751,
+            "eraocgId": 59751,
             "name": "Lewd Slime Princess",
             "type": "Fusion Monster",
             "tags": [
@@ -500,6 +507,7 @@
           },
           {
             "id": 59752,
+            "eraocgId": 59752,
             "name": "Lewd Slime Queen",
             "type": "Fusion Monster",
             "tags": [
@@ -606,6 +614,7 @@
           },
           {
             "id": 59753,
+            "eraocgId": 59753,
             "name": "Lewd Slime Goddess",
             "type": "Fusion Monster",
             "tags": [
@@ -718,6 +727,7 @@
           },
           {
             "id": 79750,
+            "eraocgId": 79750,
             "name": "Slime Breeding Seedbed",
             "type": "Spell Card",
             "race": "Continuous",
@@ -783,6 +793,7 @@
           },
           {
             "id": 79751,
+            "eraocgId": 79751,
             "name": "Slime Fusion Rebirth",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -859,6 +870,7 @@
           },
           {
             "id": 99750,
+            "eraocgId": 99750,
             "name": "Slime Breeding Spring",
             "type": "Trap Card",
             "race": "Continuous",
@@ -933,6 +945,7 @@
           },
           {
             "id": 99751,
+            "eraocgId": 99751,
             "name": "Slime Pitfall",
             "type": "Trap Card",
             "race": "Normal",
@@ -978,7 +991,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           }

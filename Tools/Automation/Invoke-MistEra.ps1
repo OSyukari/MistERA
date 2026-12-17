@@ -11,14 +11,23 @@ param(
     [switch]$SleepSpot,
     [switch]$SleepVisitors,
     [switch]$CardDefinitions,
+    [switch]$DuelRoster,
+    [switch]$Indecenturion,
     [switch]$DuelDiagnostics,
+    [switch]$DuelSexRequests,
+    [switch]$DuelBoardResponses,
     [switch]$OcgTextAndEffects,
     [switch]$DeckEditor,
+    [switch]$CardFace,
+    [switch]$DeckPreset,
     [switch]$DeckCopyName,
     [switch]$DeckCopyIme,
     [switch]$DeckCopyOverlay,
+    [switch]$RightClickNavigation,
+    [switch]$EndboardEditor,
     [switch]$ComboParity,
     [switch]$ComboGpu,
+    [switch]$Machina,
     [switch]$DebugRoomPhone
 )
 $ErrorActionPreference = 'Stop'
@@ -34,15 +43,24 @@ if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedAct
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
 if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
+if ($DuelRoster) { $testName = 'EraRosterChecks.SharedBindingsSurviveReload' }
+if ($Indecenturion) { $testName = 'EraRosterChecks.IndecenturionEffects' }
 if ($DuelDiagnostics) { $testName = 'EraPracticeChecks.DuelDiagnostics' }
+if ($DuelSexRequests) { $testName = 'EraEventChecks.DuelSexRequestsIgnoreCoverageAndForceAcceptance' }
+if ($DuelBoardResponses) { $testName = 'EraSaveChecks.DuelBoardResponses' }
 if ($OcgTextAndEffects) { $testName = 'CardDefinitionTests.OcgTextAndEffects' }
 if ($DeckEditor) { $testName = 'CardDefinitionTests.DeckEditorCopyLimitsAndControls' }
+if ($CardFace) { $testName = 'CardDefinitionTests.CardFaceAndArtwork' }
+if ($DeckPreset) { $testName = 'CardDefinitionTests.DeckPresetPersistence' }
 if ($DeckCopyName) { $testName = 'CardDefinitionTests.DeckCopyNameBackspace' }
 if ($DeckCopyIme) { $testName = 'CardDefinitionTests.DeckCopyNameComposition' }
 if ($DeckCopyOverlay) { $testName = 'CardDefinitionTests.DeckCopyOverlay' }
+if ($RightClickNavigation) { $testName = 'CardDefinitionTests.RightClickNavigation' }
+if ($EndboardEditor) { $testName = 'CardDefinitionTests.EndboardEditor' }
 if ($ComboParity) { $testName = 'CardDefinitionTests.DuelLabOpeningParity' }
 if ($DebugRoomPhone) { $testName = 'RemoteCommunicationTests.DebugRoomStart_GrantsOneCellphoneOnlyInDebugRoom' }
 if ($ComboGpu) { $testName = 'CardDefinitionTests.ComboGpuParity' }
+if ($Machina) { $testName = 'CardDefinitionTests.MachinaCards' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
 
 function Assert-PlainPath([string]$Path) {

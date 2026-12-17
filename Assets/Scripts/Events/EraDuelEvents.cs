@@ -55,7 +55,8 @@ public static class EraDuelEvents
     public static bool TryStartTrigger(Character_Trainable selfActor,
         Dictionary<string, List<Character_Trainable>> duelScopes,
         Dictionary<string, List<string>> appendStrings,
-        Action onCompleted = null, Action<string> onLine = null, Action<string> onDebug = null)
+        Action onCompleted = null, Action<string> onLine = null, Action<string> onDebug = null,
+        bool allowSafeMode = false)
     {
         if (selfActor == null || duelScopes == null || appendStrings == null) return false;
 
@@ -63,7 +64,7 @@ public static class EraDuelEvents
         var campaign = scr_System_CampaignManager.current;
         var manager = scr_UpdateHandler.current?.EventHandler;
         var serializer = scr_System_Serializer.current;
-        if (control == null || control.isSafeMode || campaign == null || manager == null ||
+        if (control == null || (!allowSafeMode && control.isSafeMode) || campaign == null || manager == null ||
             serializer == null || serializer.MasterList == null ||
             campaign.FindInstanceByID(selfActor.RefID) != selfActor)
             return false;

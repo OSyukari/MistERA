@@ -413,6 +413,9 @@
                 "z_rotation":0.0,
                 "setPrivateRoomOwner":true,
                 "mainExit": { "roomID": "bridge_captainsroom", "exitCost": 5 },
+                "itemDistributions": [
+                    { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
+                ],
                 "floors":[
                     {
                         "ID":"floor_stockasset_bridge",

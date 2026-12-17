@@ -67,17 +67,32 @@ namespace MistEra.Duels
             return !required;
         }
 
+        bool GoblinDefenseTarget(int slot)
+        {
+            var c = cards[slot];
+            return c.zone == Monster && c.up && c.card.linkRating == 0 && EraGender(slot) == "Female";
+        }
+
+        bool GoblinForcesDefense(int slot) =>
+            (cards[slot].card.id == 59650 || ActiveId(0, 59650) || ActiveId(1, 59650)) && GoblinDefenseTarget(slot);
+
         void GoblinPositions(int moved)
         {
             bool alpha = cards[moved].card.id==59650;
-            if (!alpha && !ActiveId(0,59650) && !ActiveId(1,59650)) return;
-            for (int i=0;i<Count;i++)
+            if (!alpha)
             {
-                var c = cards[i];
-                if ((!alpha && i!=moved) || c.zone!=Monster || !c.up || c.card.linkRating>0 || EraGender(i)!="Female") continue;
-                c.defending=true;
-                cards[i]=c;
+                if (GoblinForcesDefense(moved)) SetGoblinDefense(moved);
+                return;
             }
+            for (int i = 0; i < Count; i++)
+                if (GoblinDefenseTarget(i)) SetGoblinDefense(i);
+        }
+
+        void SetGoblinDefense(int slot)
+        {
+            var c = cards[slot];
+            c.defending = true;
+            cards[slot] = c;
         }
 
         bool GoblinCrown(int p,int summon,int victim,int tribute,int position=-1)
@@ -85,9 +100,10 @@ namespace MistEra.Duels
             int dest = Placement(p,true,false,new[] { victim,tribute },position);
             if (dest<0 || !CanSpecial(p,cards[summon].card,ExtraDeck) || !CanMove(victim,Banished,MoveReason.Banish)) return false;
             if (tribute>=0 && !Move(tribute,Graveyard,MoveReason.Move)) return false;
+            int victimActor = EraActorId(victim);
             if (!Move(victim,Banished,MoveReason.Banish) ||
                 !Move(summon,Monster,MoveReason.Summon,p,procedure:true,position:dest)) return false;
-            var c=cards[summon]; c.copiedName=cards[victim].card.id; cards[summon]=c;
+            var c=cards[summon]; c.copiedName=cards[victim].card.id; c.eraActorId=victimActor; cards[summon]=c;
             return true;
         }
 
@@ -157,6 +173,7 @@ namespace MistEra.Duels
                     if (!Move(i,Graveyard,MoveReason.Move) || !Move(j,Graveyard,MoveReason.Move) ||
                         !Move(s,Monster,MoveReason.Summon,p,procedure:true,position:dest)) return false;
                     GoblinEquip(j,s,p);
+                    EmitEraTrigger(59650, "equip", p, s, new[] { j });
                 }
             }
             procedureUsed.Add((p,id));

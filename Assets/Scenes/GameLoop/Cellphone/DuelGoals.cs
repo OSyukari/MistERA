@@ -6,29 +6,30 @@ using TMPro;
 using UnityEngine;
 using Card = CardsDB.CardInfo;
 using Goal = MistEra.Duels.DuelDecks.Goal;
+using ActionHint = MistEra.Duels.DuelDecks.ActionHint;
 using Condition = MistEra.Duels.DuelDecks.Requirement;
 using Facing = MistEra.Duels.DuelDecks.Position;
 using Callback = System.Action;
 
-public partial class scr_panel_Cellphone
+public abstract partial class scr_Menu_DuelCanvas
 {
     private GameObject goalEditor;
     private TMP_InputField goalName;
-    private Goal draftGoal, activeGoal, originalGoal;
-    // Keep the primary and alternatives flat while editing so removing board one promotes board two.
+    private Goal originalGoal;
+    // A viewer can experiment with a match snapshot or bundled deck without mutating it.
+    private readonly HashSet<Goal> goalOverrides = new HashSet<Goal>();
     private readonly List<Goal> goalBoards = new List<Goal>();
     private int goalBoardIndex;
     private Goal CurrentBoard => goalBoards[goalBoardIndex];
-    private bool placementMode, movingGoalCard;
-    private List<Condition> GoalConditions => placementMode ? CurrentBoard.Placements : CurrentBoard.Requirements;
+    private bool movingGoalCard;
     private readonly HashSet<int> goalChoices = new HashSet<int>();
     private List<Goal> goalLibrary;
     private Condition goalCondition;
     private Card placeCard;
-    private bool goalLive, confirmGoalDelete, pickMaterialHost;
+    private bool goalLive, pickMaterialHost;
     private readonly Dictionary<int, Card> goalCards = new Dictionary<int, Card>();
     // Keep the editor independent of the live board, which trims its own pool on each refresh.
-    private readonly Dictionary<string, TileStrip> goalStrips = new Dictionary<string, TileStrip>();
+    private readonly Dictionary<Transform, TileStrip> goalStrips = new Dictionary<Transform, TileStrip>();
 
     private static string GoalText(string key, params object[] args)
     {
@@ -36,33 +37,52 @@ public partial class scr_panel_Cellphone
         return args.Length == 0 ? text : string.Format(text, args);
     }
 
-    private Goal SelectedGoal(bool live)
+    private bool GoalActive(Goal goal) => goal.Active != goalOverrides.Contains(goal);
+
+    private List<Goal> SelectedGoals(bool live)
     {
-        var selected = live ? activeGoal : draftGoal;
-        if (selected == null) return null;
-        return (live ? duelHost.ViewerGoals : draft.Goals).Contains(selected) ? selected : null;
+        var selected = new List<Goal>();
+        foreach (var goal in live ? duelHost.ViewerGoals : draft.Goals)
+        {
+            if (!GoalActive(goal)) continue;
+            var copy = goal.Copy();
+            copy.Active = true;
+            selected.Add(copy);
+        }
+        return selected;
     }
 
     private void DrawGoalSelector(RectTransform zone, bool live)
     {
-        ClearBoardRows(zone.name);
-        var goal = SelectedGoal(live);
-        string label = goal == null ? GoalText("title") : GoalText("selected", goal.Name);
-        FixedAction(zone.name, "SelectGoal", label, () => OpenGoalEditor(live), GoalText("hint"));
+        ClearRows(zone);
+        zone.gameObject.SetActive(!live && !ReadOnlyDeck);
+        if (zone.gameObject.activeSelf)
+        {
+            var btn = BindButton(zone, CalculatorView.selectGoalButton, GoalText("new"),
+                () => OpenGoalEditor(false, null), GoalText("hint"));
+            btn.transform.SetAsLastSibling();
+        }
+    }
+
+    private void ToggleEndboard(Goal goal)
+    {
+        if (!liveBoard && !ReadOnlyDeck) goal.Active = !goal.Active;
+        else if (!goalOverrides.Remove(goal)) goalOverrides.Add(goal);
+        InvalidateComboRoutes();
     }
 
     private bool GoalWritable => !goalLive && !ReadOnlyDeck;
 
-    private void OpenGoalEditor(bool live)
+    private void OpenGoalEditor(bool live, Goal selected)
     {
+        var g = GoalsView;
         if (goalEditor == null || goalEditor.transform.parent != cardPage.transform)
         {
-            goalEditor = FixedRoot("GoalEditor");
+            goalEditor = g.gameObject;
             goalStrips.Clear();
             var mat = Resources.Load<Texture2D>("Duel/Astrolabe");
-            foreach (var panel in new[] { "GoalFinal", "GoalRoute" })
-                Zone(panel).GetComponent<UnityEngine.UI.RawImage>().texture = mat;
-            goalName = FixedPart<TMP_InputField>("GoalNameInput");
+            g.finalBoardImage.texture = mat;
+            goalName = g.nameInput;
         }
         goalLive = live;
         goalLibrary = live ? duelHost.ViewerGoals : draft.Goals;
@@ -83,7 +103,7 @@ public partial class scr_panel_Cellphone
         // A preset can outlive a mod or a removed card. Retain missing IDs for the fallback label.
         foreach (var card in catalog.AllCards)
             if (goalChoices.Contains(card.id) || known.Contains(card.id)) goalCards[card.id] = card;
-        EditGoal(SelectedGoal(live) ?? goalLibrary.FirstOrDefault());
+        EditGoal(selected);
 
         void AddChoice(int id)
         {
@@ -93,6 +113,11 @@ public partial class scr_panel_Cellphone
 
         void Include(Goal board)
         {
+            foreach (var hint in board.Hints)
+            {
+                known.Add(hint.CardId);
+                known.Add(hint.TargetId);
+            }
             foreach (var condition in board.Requirements.Concat(board.Placements))
             {
                 known.Add(condition.CardId);
@@ -109,6 +134,7 @@ public partial class scr_panel_Cellphone
             goalEditor.SetActive(false);
             foreach (var strip in goalStrips.Values) strip.Trim();
         }
+        ResetGoalFolder();
         goalLibrary = null;
         originalGoal = null;
         goalBoards.Clear();
@@ -119,24 +145,33 @@ public partial class scr_panel_Cellphone
         goalCards.Clear();
     }
 
-    private void ApplyGoal(Goal goal)
+    private void DeleteGoal()
     {
-        if (goalLive) activeGoal = goal;
-        else draftGoal = goal;
+        if (!GoalWritable || originalGoal == null) return;
+        goalLibrary.Remove(originalGoal);
         CloseGoalEditor();
         InvalidateComboRoutes();
     }
 
     private void EditGoal(Goal goal)
     {
+        ResetGoalFolder();
         originalGoal = goal;
         goalBoards.Clear();
         goalBoards.Add(goal?.CopyBoard() ?? new Goal());
         if (goal != null)
-            foreach (var board in goal.Alternatives) goalBoards.Add(board.CopyBoard());
+        {
+            // The editor splits legacy extras on save. Read-only viewers can inspect every layout.
+            foreach (var board in goal.Alternatives)
+            {
+                goalBoards.Add(board.CopyBoard());
+                if (GoalWritable) break;
+            }
+            if (goalBoards.Count > 1) goalBoards[0].Mirror = false;
+        }
         foreach (var board in goalBoards) board.MaxSummons = goal?.MaxSummons;
         goalBoardIndex = 0;
-        placementMode = false;
+        GoalsView.hintsContent.anchoredPosition = Vector2.zero;
         string name = goal?.Name ?? "";
         if (goal == null && GoalWritable)
         {
@@ -153,14 +188,14 @@ public partial class scr_panel_Cellphone
         goalCondition = null;
         movingGoalCard = false;
         placeCard = null;
-        confirmGoalDelete = pickMaterialHost = false;
+        pickMaterialHost = false;
         DrawGoalEditor();
     }
 
-    private void StoreGoal(bool copy)
+    private void StoreGoal()
     {
         string name = CleanDeckText(goalName.text);
-        var replace = copy ? null : originalGoal;
+        var replace = originalGoal;
         if (string.IsNullOrWhiteSpace(name) || goalLibrary.Any(g => g != replace &&
             string.Equals(name, g.Name, StringComparison.OrdinalIgnoreCase)))
         {
@@ -168,19 +203,37 @@ public partial class scr_panel_Cellphone
             goalName.ActivateInputField();
             return;
         }
-        int empty = goalBoards.FindIndex(board => board.Requirements.Count == 0);
+        int empty = goalBoards.FindIndex(0, goalBoards[0].Mirror ? 1 : goalBoards.Count, board => board.Requirements.Count == 0);
         if (empty >= 0)
         {
-            placementMode = false;
             ShowGoalBoard(empty, GoalText("empty", empty + 1));
             return;
         }
-        var editingGoal = goalBoards[0];
-        editingGoal.Name = name;
-        for (int i = 1; i < goalBoards.Count; i++) editingGoal.Alternatives.Add(goalBoards[i]);
-        if (replace == null) goalLibrary.Add(editingGoal);
-        else goalLibrary[goalLibrary.IndexOf(replace)] = editingGoal;
-        ApplyGoal(editingGoal);
+        // Save a snapshot. Further edits stay local until the next explicit Save.
+        var saved = goalBoards[0].CopyBoard();
+        saved.Name = name;
+        if (!saved.Mirror && goalBoards.Count == 2) saved.Alternatives.Add(goalBoards[1].CopyBoard());
+        if (replace == null) goalLibrary.Add(saved);
+        else
+        {
+            goalLibrary[goalLibrary.IndexOf(replace)] = saved;
+            // Old files may have arbitrary extra layouts. Keep them as named endboards.
+            int suffix = 2;
+            foreach (var extra in replace.Alternatives.Skip(1))
+            {
+                var copy = extra.CopyBoard();
+                do { copy.Name = GoalText("splitName", name, ++suffix); }
+                while (goalLibrary.Any(g => string.Equals(g.Name, copy.Name, StringComparison.OrdinalIgnoreCase)));
+                copy.Active = replace.Active;
+                copy.Mirror = false;
+                copy.MaxSummons = replace.MaxSummons;
+                goalLibrary.Add(copy);
+            }
+        }
+        originalGoal = saved;
+        goalName.SetTextWithoutNotify(name);
+        InvalidateComboRoutes();
+        DrawGoalEditor(GoalText("saved"));
     }
 
     private string GoalCardName(int id) => goalCards.TryGetValue(id, out var card)
@@ -203,17 +256,23 @@ public partial class scr_panel_Cellphone
         return column >= 5 ? GoalText("extra", column - 4) : GoalText("front", column + 1);
     }
 
-    private void GoalAction(string zone, string id, string label, Callback click, bool selected = false, string hint = null)
+    private void GoalAction(Transform group, scr_SelectableText button, string label, Callback click,
+        bool selected = false, string hint = null)
     {
-        FixedAction(zone, id, label, click, hint ?? label, selected);
+        BindButton(group, button, label, click, hint ?? label, selected);
+        button.transform.SetAsLastSibling();
     }
 
-    private void GoalListEntry(string zone, string label, Callback click, bool selected = false, string hint = null)
+    private void GoalLabel(Transform group, scr_HoverableText label, string text, string tip = null)
     {
-        var button = Row("Goal" + zone, label, click, hint ?? label);
+        BindLabel(group, label, text, tip);
+        label.transform.SetAsLastSibling();
+    }
+
+    private void GoalListEntry(Transform parent, string label, Callback click, bool selected = false, string hint = null)
+    {
+        var button = AddRow(parent, label, click, hint ?? label, toggled: selected);
         if (button == null) return;
-        button.isButtonToggle = true;
-        button.Toggle(true, selected);
         button.Validate();
         button.SetText(label);
     }
@@ -224,27 +283,29 @@ public partial class scr_panel_Cellphone
         placeCard = null;
         goalCondition = null;
         movingGoalCard = false;
-        pickMaterialHost = confirmGoalDelete = false;
-        ((RectTransform)Zone("GoalRequirements")).anchoredPosition = Vector2.zero;
+        pickMaterialHost = false;
+        ResetGoalFolder();
+        GoalsView.hintsContent.anchoredPosition = Vector2.zero;
         DrawGoalEditor(notice);
     }
 
     private void GoalSummons()
     {
+        var g = GoalsView;
         int? limit = CurrentBoard.MaxSummons;
         string hint = GoalText("summonHint");
         string caption = GoalText("summons", limit?.ToString() ?? GoalText("unlimited"));
         if (!GoalWritable)
         {
-            FixedLabel("GoalSummons", "GoalSummonsLabel", caption, hint);
+            GoalLabel(g.summonsRow, g.summonsLabel, caption, hint);
             return;
         }
-        GoalAction("GoalSummons", "GoalUnlimited", GoalText("unlimited"), () => SetLimit(null), !limit.HasValue, hint);
-        GoalAction("GoalSummons", "GoalFive", GoalText("five"), () => SetLimit(5), limit == 5, hint);
-        if (limit > 0) GoalAction("GoalSummons", "GoalSummonsLess", GoalText("less"), () => SetLimit(limit - 1), false, hint);
-        FixedLabel("GoalSummons", "GoalSummonsLabel", caption, hint);
+        GoalAction(g.summonsRow, g.unlimitedButton, GoalText("unlimited"), () => SetLimit(null), !limit.HasValue, hint);
+        GoalAction(g.summonsRow, g.fiveButton, GoalText("five"), () => SetLimit(5), limit == 5, hint);
+        if (limit > 0) GoalAction(g.summonsRow, g.summonsLessButton, GoalText("less"), () => SetLimit(limit - 1), false, hint);
+        GoalLabel(g.summonsRow, g.summonsLabel, caption, hint);
         if (!limit.HasValue || limit < int.MaxValue)
-            GoalAction("GoalSummons", "GoalSummonsMore", GoalText("more"), () => SetLimit(limit.HasValue ? limit + 1 : 0), false, hint);
+            GoalAction(g.summonsRow, g.summonsMoreButton, GoalText("more"), () => SetLimit(limit.HasValue ? limit + 1 : 0), false, hint);
 
         void SetLimit(int? value)
         {
@@ -255,152 +316,310 @@ public partial class scr_panel_Cellphone
 
     private void GoalNavigation()
     {
-        if (goalBoardIndex > 0)
-            GoalAction("GoalMirror", "GoalPrevious", GoalText("previous"), () => ShowGoalBoard(goalBoardIndex - 1), false, GoalText("previousHint"));
-        FixedLabel("GoalMirror", "GoalBoardLabel", GoalText("board", goalBoardIndex + 1, goalBoards.Count), GoalText("boardHint"));
-        if (goalBoardIndex + 1 < goalBoards.Count)
-            GoalAction("GoalMirror", "GoalNext", GoalText("next"), () => ShowGoalBoard(goalBoardIndex + 1), false, GoalText("nextHint"));
-        if (!GoalWritable) return;
-        GoalAction("GoalMirror", "GoalDuplicateBoard", GoalText("more"), () => {
-            goalBoards.Add(CurrentBoard.CopyBoard());
-            ShowGoalBoard(goalBoards.Count - 1);
-        }, false, GoalText("duplicateHint"));
-        if (goalBoards.Count > 1)
-            GoalAction("GoalMirror", "GoalRemoveBoard", GoalText("less"), () => {
-                goalBoards.RemoveAt(goalBoardIndex);
-                ShowGoalBoard(Math.Min(goalBoardIndex, goalBoards.Count - 1));
-            }, false, GoalText("removeBoardHint"));
-        GoalAction("GoalMirror", "GoalMirrorBoard", GoalText("mirror"), () => {
-            goalBoards[goalBoardIndex] = CurrentBoard.CopyBoard(true);
-            ShowGoalBoard(goalBoardIndex);
-        }, false, GoalText("mirrorHint"));
+        var g = GoalsView;
+        var primary = goalBoards[0];
+        if (!primary.Mirror && (goalBoards.Count > 1 || GoalWritable))
+            GoalAction(g.mirrorRow, g.switchBoardButton, GoalText("switchBoard", goalBoardIndex + 1), () => {
+                if (goalBoards.Count == 1) goalBoards.Add(primary.CopyBoard(true));
+                ShowGoalBoard((goalBoardIndex + 1) % goalBoards.Count);
+            }, goalBoardIndex != 0, GoalText(GoalWritable ? "switchHint" : "nextHint"));
+        if (GoalWritable)
+            GoalAction(g.mirrorRow, g.mirrorBoardButton, GoalText("mirror"), () => {
+                primary.Mirror = !primary.Mirror;
+                ShowGoalBoard(0);
+            }, primary.Mirror, GoalText("mirrorHint"));
     }
 
-    private void DrawGoalEditor(string notice = null, Callback prompt = null)
+    private void ClearGoalRows()
     {
-        foreach (string key in new[] { "Title", "Tools", "PresetsTitle", "Presets", "RequirementsTitle",
-            "Requirements", "Status", "CardsTitle", "ChildrenTitle", "FinalTitle", "RouteTitle",
-            "Position", "Modify", "Actions", "Name", "Mirror", "Summons" }) ClearBoardRows("Goal" + key);
-        FixedLabel("GoalTitle", "GoalTitleLabel", GoalText("title"), GoalText("hint"));
-        FixedLabel("GoalPresetsTitle", "GoalPresetsTitleLabel", GoalText("presets"));
-        GoalNavigation();
-        GoalSummons();
-        FixedLabel("GoalRequirementsTitle", "GoalRequirementsTitleLabel", GoalText("allConditions"));
-        FixedLabel("GoalFinalTitle", "GoalFinalTitleLabel", GoalText("conditions"), GoalText("conditionsHint"));
-        FixedLabel("GoalRouteTitle", "GoalRouteTitleLabel", GoalText("placements"), GoalText("placementsHint"));
-        if (!GoalWritable) FixedLabel("GoalName", "GoalReadOnlyNameLabel", originalGoal?.Name ?? GoalText("none"));
-        GoalAction("GoalTools", "GoalNone", GoalText("none"), () => ApplyGoal(null));
-        if (GoalWritable)
-        {
-            GoalAction("GoalTools", "GoalNew", GoalText("new"), () => EditGoal(null));
-            if (originalGoal != null)
-                GoalAction("GoalTools", "GoalDelete", GoalText(confirmGoalDelete ? "confirm" : "delete"), () => {
-                    if (!confirmGoalDelete) { confirmGoalDelete = true; DrawGoalEditor(); return; }
-                    goalLibrary.Remove(originalGoal);
-                    ApplyGoal(SelectedGoal(false));
-                });
-        }
-        FixedAction("GoalTools", "GoalClose", ExitCaption(), CloseGoalEditor, GoalText("closeHint"));
-        foreach (var g in goalLibrary)
-            GoalListEntry("Presets", g.Name, () => EditGoal(g), g == originalGoal,
-                GoalText("layouts", g.Alternatives.Count + 1) + "\n" + string.Join("\n", g.Requirements.Select(GoalSummary)));
-        DrawConditions(false);
-        DrawConditions(true);
-        void DrawConditions(bool route)
-        {
-            var list = route ? CurrentBoard.Placements : CurrentBoard.Requirements;
-            if (list.Count == 0) return;
-            FixedLabel("GoalRequirements", route ? "GoalPlacementsHeadingLabel" : "GoalConditionsHeadingLabel", GoalText(route ? "placements" : "conditions"));
-            foreach (var r in list)
-                GoalListEntry("Requirements", GoalSummary(r), () => {
-                    placementMode = route;
-                    SelectGoalCard(r);
-                }, r == goalCondition, GoalTip(r.CardId));
-        }
+        var g = GoalsView;
+        ClearRows(g.titleRow);
+        ClearRows(g.toolsRow);
+        ClearRows(g.presetsTitleRow);
+        ClearRows(g.presetsContent);
+        ClearRows(g.requirementsTitleRow);
+        ClearRows(g.requirementsContent);
+        ClearRows(g.statusRow);
+        ClearRows(g.cardsTitleRow);
+        ClearRows(g.childrenTitleRow);
+        ClearRows(g.hintsTitleRow);
+        ClearRows(g.hintsContent);
+        ClearRows(g.positionRow);
+        ClearRows(g.modifyRow);
+        ClearRows(g.hintToolsRow);
+        ClearRows(g.nameRow);
+        ClearRows(g.mirrorRow);
+        ClearRows(g.summonsRow);
+        g.titleLabel.gameObject.SetActive(false);
+        g.readOnlyNameLabel.gameObject.SetActive(false);
+        g.presetsTitleLabel.gameObject.SetActive(false);
+        g.requirementsTitleLabel.gameObject.SetActive(false);
+        g.conditionsHeadingLabel.gameObject.SetActive(false);
+        g.cardsTitleLabel.gameObject.SetActive(false);
+        g.childrenTitleLabel.gameObject.SetActive(false);
+        g.statusLabel.gameObject.SetActive(false);
+        g.hintsHelpLabel.gameObject.SetActive(false);
+        g.quantityLabel.gameObject.SetActive(false);
+        g.summonsLabel.gameObject.SetActive(false);
+        g.hintsTitleLabel.gameObject.SetActive(false);
+        foreach (var btn in new[] {
+            g.activeButton, g.newButton, g.editButton, g.applyButton, g.deleteButton, g.closeButton,
+            g.unlimitedButton, g.fiveButton, g.summonsLessButton, g.summonsMoreButton, g.addHintButton,
+            g.modifyLessButton, g.modifyMoreButton, g.removeButton, g.switchBoardButton, g.mirrorBoardButton,
+            g.ownButton, g.opponentButton, g.attachedButton, g.asMonsterButton, g.anyHostButton,
+            g.chooseHostButton, g.cancelButton, g.backToDeckButton
+        })
+            if (btn != null) btn.gameObject.SetActive(false);
+    }
 
-        DrawGoalField(false);
-        DrawGoalField(true);
+    private void GoalPanels(bool picker = false, bool prompt = false)
+    {
+        var g = GoalsView;
+        bool editing = !picker;
+        g.titleRow.gameObject.SetActive(true);
+        g.toolsRow.gameObject.SetActive(true);
+        g.nameRow.gameObject.SetActive(editing);
+        goalName.gameObject.SetActive(editing && GoalWritable);
+        g.presetsTitleRow.gameObject.SetActive(false);
+        g.presetsPane.gameObject.SetActive(false);
+        g.presetsContent.gameObject.SetActive(false);
+        g.requirementsTitleRow.gameObject.SetActive(picker);
+        g.requirementsPane.gameObject.SetActive(picker);
+        g.requirementsContent.gameObject.SetActive(picker);
+        g.modifyRow.gameObject.SetActive(picker);
+        g.hintsTitleRow.gameObject.SetActive(editing);
+        g.hintsPane.gameObject.SetActive(editing);
+        g.hintsContent.gameObject.SetActive(editing);
+        g.hintToolsRow.gameObject.SetActive(editing && GoalWritable);
+        g.summonsRow.gameObject.SetActive(editing);
+        g.mirrorRow.gameObject.SetActive(editing && !prompt);
+        g.positionRow.gameObject.SetActive(prompt || picker);
+        g.statusRow.gameObject.SetActive(true);
+        g.finalBoardImage.gameObject.SetActive(true);
+        g.targetsRow.gameObject.SetActive(true);
+        g.cardsTitleRow.gameObject.SetActive(true);
+        g.cardsPane.gameObject.SetActive(true);
+        g.cardsContent.gameObject.SetActive(true);
+        g.childrenTitleRow.gameObject.SetActive(true);
+        g.childrenPane.gameObject.SetActive(true);
+        g.childrenContent.gameObject.SetActive(true);
+    }
+
+    private void DrawGoalEditor(string notice = null, Callback prompt = null, bool confirmDelete = false)
+    {
+        var g = GoalsView;
+        ClearGoalRows();
+        bool choosing = prompt != null || (GoalWritable && goalCondition?.Zone == CardZone.Attached);
+        GoalPanels(prompt: choosing);
+        GoalLabel(g.titleRow, g.titleLabel, GoalText("title"), GoalText("instructions"));
+        if (!choosing) GoalNavigation();
+        GoalSummons();
+        if (!GoalWritable) GoalLabel(g.nameRow, g.readOnlyNameLabel, originalGoal.Name);
+        else
+        {
+            var primary = goalBoards[0];
+            GoalAction(g.toolsRow, g.activeButton, GoalText(primary.Active ? "active" : "inactive"), () => {
+                primary.Active = !primary.Active;
+                DrawGoalEditor();
+            }, primary.Active, GoalText("activeHint"));
+            GoalAction(g.toolsRow, g.applyButton, GoalText("save"), StoreGoal, false, GoalText("saveHint"));
+            if (originalGoal != null && !choosing)
+                GoalAction(g.toolsRow, g.deleteButton, GoalText(confirmDelete ? "confirm" : "delete"),
+                    confirmDelete ? (Callback)DeleteGoal : () => DrawGoalEditor(confirmDelete: true));
+        }
+        GoalAction(g.toolsRow, g.closeButton, ExitCaption(), CloseGoalEditor, false, GoalText(GoalWritable ? "closeHint" : "close"));
+        DrawActionHints();
+        DrawGoalField();
         DrawGoalSources();
         foreach (var strip in goalStrips.Values) strip.Trim();
-        FixedLabel("GoalStatus", "GoalStatusLabel", notice ?? (pickMaterialHost ? GoalText("pickHost") :
+        GoalLabel(g.statusRow, g.statusLabel, notice ?? (pickMaterialHost ? GoalText("pickHost") :
             placeCard != null ? GoalText("place", DuelNames.Card(placeCard)) :
-            movingGoalCard ? GoalText("move", GoalCardName(goalCondition.CardId)) :
-            goalCondition != null ? GoalSummary(goalCondition) :
-            GoalText(GoalWritable ? "instructions" : goalLibrary.Count == 0 ? "noPresets" : "choose")));
-        if (!GoalWritable)
-        {
-            if (originalGoal != null) GoalAction("GoalActions", "GoalApply", GoalText("use"), () => ApplyGoal(originalGoal));
-            return;
-        }
+            goalCondition != null ? GoalSummary(goalCondition) : GoalText(GoalWritable ? "controls" : "contents")),
+            GoalText("instructions"));
+        if (!GoalWritable) return;
         if (prompt != null)
         {
             prompt();
-            GoalAction("GoalPosition", "GoalCancel", GoalText("cancel"), () => InspectGoal(null));
+            GoalAction(g.positionRow, g.cancelButton, GoalText("cancel"), () => InspectGoal(null));
             return;
         }
         DrawGoalCondition();
-        GoalAction("GoalActions", "GoalClear", GoalText("clear"), () => {
-            foreach (var pair in LinkedGoalRows(null)) pair.board.Requirements.Clear();
-            InspectGoal(null);
-        });
-        GoalAction("GoalActions", "GoalClearPlacements", GoalText("clearPlacements"), () => {
-            CurrentBoard.Placements.Clear();
-            InspectGoal(null);
-        });
-        if (originalGoal != null)
-            GoalAction("GoalActions", "GoalCopy", GoalText("copy"), () => StoreGoal(true), false, GoalText("copyHint"));
-        GoalAction("GoalActions", "GoalApply", GoalText("save"), () => StoreGoal(false), false, GoalText("saveHint"));
+        GoalAction(g.hintToolsRow, g.addHintButton, GoalText("addHint"), () => EditActionHint(null),
+            false, GoalText("hintHelp"));
+    }
+
+    private void DrawActionHints()
+    {
+        var g = GoalsView;
+        GoalLabel(g.hintsTitleRow, g.hintsTitleLabel, GoalText("actionHints"), GoalText("hintHelp"));
+        if (CurrentBoard.Hints.Count == 0)
+            GoalLabel(g.hintsContent, g.hintsHelpLabel, GoalText("noHints"), GoalText("hintHelp"));
+        foreach (var hint in CurrentBoard.Hints)
+        {
+            string summary = HintSummary(hint);
+            string tip = HintTooltip(hint);
+            if (!GoalWritable) AddRow(g.hintsContent, summary, null, tip);
+            else
+            {
+                var button = AddRow(g.hintsContent, summary, () => EditActionHint(hint), tip);
+                button.GetComponent<RightClickRelay>().localAction = () => {
+                    CurrentBoard.Hints.Remove(hint);
+                    DrawGoalEditor();
+                };
+            }
+        }
     }
 
     private string GoalTip(int id) => goalCards.TryGetValue(id, out var card)
         ? string.Join("\n", CardData(card, goalLive ? null : CardActor(card), null)) : GoalCardName(id);
 
-    // Match independently saved layouts by card, side, zone and state. Older presets could
-    // specify entirely different boards. Leave those unrelated alternatives untouched.
-    private List<(Goal board, Condition row)> LinkedGoalRows(Condition selected)
+    private string HintSummary(ActionHint hint)
     {
-        var matches = new List<(Goal, Condition)>();
-        foreach (var board in goalBoards)
+        int index = goalCards.TryGetValue(hint.CardId, out var card)
+            ? card.abilities.FindIndex(a => a.id == hint.EffectId) : -1;
+        return GoalText("compactHint", GoalCardName(hint.CardId),
+            index < 0 ? hint.EffectId : (index + 1).ToString());
+    }
+
+    // The draft belongs only to this picker. Closing it leaves the layout untouched.
+    private string HintTooltip(ActionHint hint)
+    {
+        if (!goalCards.TryGetValue(hint.CardId, out var card)) return HintSummary(hint);
+        int index = card.abilities.FindIndex(a => a.id == hint.EffectId);
+        if (index < 0) return HintSummary(hint);
+        string tip = DuelNames.EffectTooltip(card, index);
+        return hint.TargetId == 0 ? tip : GoalText("hintWithTarget", tip, GoalCardName(hint.TargetId));
+    }
+
+    private void EditActionHint(ActionHint original)
+    {
+        var hints = CurrentBoard.Hints;
+        var edit = new ActionHint {
+            CardId = original?.CardId ?? placeCard?.id ?? goalCondition?.CardId ?? 0,
+            EffectId = original?.EffectId, TargetId = original?.TargetId ?? 0
+        };
+        if (original == null && goalCards.TryGetValue(edit.CardId, out var preselected) && !HasEffect(preselected))
+            edit.CardId = 0;
+        bool target = false;
+        int page = 0;
+        const int pageSize = 30;
+        var catalog = SortBuilderCards(DuelCatalog.Current.AllCards).ToList();
+        var choices = catalog.Where(c => goalChoices.Contains(c.id)).ToList();
+        var others = catalog.Where(c => !goalChoices.Contains(c.id)).ToList();
+        bool HasEffect(Card c) => draft.Count(c.id) > 0 && c.abilities.Exists(a => !string.IsNullOrWhiteSpace(a.id));
+        var sources = choices.Where(HasEffect).ToList();
+        var g = GoalsView;
+        void ResetScroll()
         {
-            if (board.Requirements.Count != CurrentBoard.Requirements.Count) continue;
-            var remaining = new List<Condition>(board.Requirements);
-            Condition linked = null;
-            foreach (var item in CurrentBoard.Requirements)
+            g.requirementsContent.anchoredPosition = Vector2.zero;
+            g.cardsContent.anchoredPosition = Vector2.zero;
+            g.childrenContent.anchoredPosition = Vector2.zero;
+        }
+        void Close()
+        {
+            ResetScroll();
+            InspectGoal(null);
+        }
+        ResetScroll();
+        Draw();
+
+        void Draw()
+        {
+            ClearGoalRows();
+            GoalPanels(picker: true);
+            GoalLabel(g.titleRow, g.titleLabel, GoalText("hintTitle"), GoalText("hintHelp"));
+            GoalLabel(g.requirementsTitleRow, g.requirementsTitleLabel, GoalText("effects"));
+            GoalLabel(g.cardsTitleRow, g.cardsTitleLabel, GoalText(target ? "hintTarget" : "hintSource"));
+            if (target) GoalLabel(g.childrenTitleRow, g.childrenTitleLabel, GoalText("otherCards"));
+            g.childrenTitleRow.gameObject.SetActive(target);
+            g.childrenPane.gameObject.SetActive(target);
+            DrawGoalField(true);
+            goalCards.TryGetValue(edit.CardId, out var source);
+            var ability = string.IsNullOrWhiteSpace(edit.EffectId) ? null :
+                source?.abilities.Find(a => a.id == edit.EffectId);
+            if (source != null)
             {
-                var row = remaining.Find(other => item.CardId == other.CardId && item.Count == other.Count &&
-                    item.Zone == other.Zone && item.Opponent == other.Opponent && item.Position == other.Position &&
-                    item.HostId == other.HostId);
-                if (row == null) break;
-                remaining.Remove(row);
-                if (item == selected) linked = row;
+                GoalLabel(g.requirementsContent, g.conditionsHeadingLabel, DuelNames.Card(source));
+                for (int i = 0; i < source.abilities.Count; i++)
+                {
+                    var effect = source.abilities[i];
+                    if (string.IsNullOrWhiteSpace(effect.id)) continue;
+                    GoalListEntry(g.requirementsContent, DuelNames.EffectLabel(source, i), () => {
+                        if (edit.EffectId != effect.id) edit.TargetId = 0;
+                        edit.EffectId = effect.id;
+                        target = effect.target != null || effect.secondTarget != null;
+                        page = 0;
+                        ResetScroll();
+                        Draw();
+                    }, effect == ability, DuelNames.EffectTooltip(source, i));
+                }
             }
-            if (remaining.Count == 0) matches.Add((board, linked));
+            // Some effects collect a group of activation targets in card-specific logic.
+            // Offer the optional picker even when there is no declarative target query.
+            if (ability != null)
+            {
+                GoalAction(g.positionRow, g.anyHostButton, GoalText("anyTarget"), () => {
+                    edit.TargetId = 0;
+                    Draw();
+                }, edit.TargetId == 0);
+                GoalAction(g.positionRow, g.chooseHostButton, GoalText(target ? "hintSource" : "hintTarget"), () => {
+                    target = !target;
+                    page = 0;
+                    ResetScroll();
+                    Draw();
+                });
+            }
+            foreach (var card in target ? choices : sources) ShowCard(card, g.cardsContent);
+            if (target)
+                foreach (var card in others.Skip(page * pageSize).Take(pageSize)) ShowCard(card, g.childrenContent);
+            foreach (var strip in goalStrips.Values) strip.Trim();
+            int pages = target ? (others.Count + pageSize - 1) / pageSize : 0;
+            if (pages > 1)
+            {
+                if (page > 0) GoalAction(g.modifyRow, g.modifyLessButton, GoalText("previous"), () => ChangePage(-1));
+                GoalLabel(g.modifyRow, g.quantityLabel, GoalText("catalogPage", page + 1, pages));
+                if (page + 1 < pages) GoalAction(g.modifyRow, g.modifyMoreButton, GoalText("next"), () => ChangePage(1));
+            }
+            if (original != null) GoalAction(g.modifyRow, g.removeButton, GoalText("removeHint"), () => {
+                hints.Remove(original);
+                Close();
+            });
+            bool duplicate = hints.Exists(h => h != original && h.CardId == edit.CardId &&
+                h.EffectId == edit.EffectId && h.TargetId == edit.TargetId);
+            string message = source == null ? GoalText("pickSource") :
+                ability == null ? GoalText("pickEffect", DuelNames.Card(source)) :
+                duplicate ? GoalText("duplicateHintAction") : HintSummary(edit);
+            GoalLabel(g.statusRow, g.statusLabel, message, ability == null ? GoalText("hintHelp") : HintTooltip(edit));
+            if (ability != null && !duplicate)
+                GoalAction(g.toolsRow, g.applyButton, GoalText("keepHint"), () => {
+                    if (original == null) hints.Add(edit);
+                    else hints[hints.IndexOf(original)] = edit;
+                    Close();
+                }, false, GoalText("hintHelp"));
+            GoalAction(g.toolsRow, g.closeButton, ExitCaption(), Close, false, GoalText("cancel"));
         }
-        return matches;
-    }
-
-    private void SelectGoalCard(Condition item)
-    {
-        bool movable = GoalWritable && !placementMode && item != null && item.Count == 1 &&
-            (item.Zone == CardZone.Monster || item.Zone == CardZone.BackRow);
-        InspectGoal(item, movable && !(movingGoalCard && goalCondition == item));
-    }
-
-    private void MoveGoalCard(CardZone zone, int column, bool opponent, Condition occupant)
-    {
-        var item = goalCondition;
-        if (item == occupant) { InspectGoal(item); return; }
-        if (item.Zone != zone || item.Opponent != opponent ||
-            occupant != null && occupant.Opponent != item.Opponent ||
-            !FitsGoalColumn(item.CardId, item.Zone, item.Position, column) ||
-            occupant != null && !FitsGoalColumn(occupant.CardId, occupant.Zone, occupant.Position, item.Column))
+        void ChangePage(int delta)
         {
-            DrawGoalEditor(GoalText("moveInvalid"));
-            return;
+            page += delta;
+            g.childrenContent.anchoredPosition = Vector2.zero;
+            Draw();
         }
-        if (occupant != null) occupant.Column = item.Column;
-        item.Column = column;
-        InspectGoal(item);
+        void ShowCard(Card card, Transform row)
+        {
+            DrawGoalTile(row, card, null, null, null, card.id == (target ? edit.TargetId : edit.CardId),
+                false, () => {
+                    goalCards[card.id] = card;
+                    if (target) edit.TargetId = card.id;
+                    else
+                    {
+                        edit.CardId = card.id;
+                        edit.EffectId = null;
+                        edit.TargetId = 0;
+                        g.requirementsContent.anchoredPosition = Vector2.zero;
+                    }
+                    Draw();
+                }, null, null);
+        }
     }
 
     private bool FitsGoalColumn(int cardId, CardZone zone, Facing position, int column)
@@ -414,26 +633,71 @@ public partial class scr_panel_Cellphone
     {
         goalCondition = requirement;
         movingGoalCard = move;
-        pickMaterialHost = confirmGoalDelete = false;
+        pickMaterialHost = false;
         placeCard = null;
         DrawGoalEditor();
     }
 
+    // A folder is a view of the current layout, never a second copy of its requirements.
+    private (CardZone zone, bool opponent)? goalFolder;
+
+    private void ResetGoalFolder() => goalFolder = null;
+
+    private void OpenGoalFolder(CardZone zone, bool opponent)
+    {
+        goalFolder = (zone, opponent);
+        GoalsView.cardsContent.anchoredPosition = Vector2.zero;
+        InspectGoal(null);
+    }
+
+    private static string GoalFolderName(CardZone zone, bool opponent)
+    {
+        string label = GoalLocation(zone, -1);
+        return zone == CardZone.Monster || zone == CardZone.BackRow
+            ? GoalText(opponent ? "opponentZone" : "ownZone", label) : label;
+    }
+
     private void DrawGoalSources()
     {
-        FixedLabel("GoalCardsTitle", "GoalCardsTitleLabel", GoalText(GoalWritable ? "cards" : "contents"));
-        FixedLabel("GoalChildrenTitle", "GoalChildrenTitleLabel", GoalText("children"));
+        var g = GoalsView;
+        bool inFolder = goalFolder.HasValue && !pickMaterialHost;
+        if (inFolder)
+        {
+            var (zone, opponent) = goalFolder.Value;
+            GoalLabel(g.cardsTitleRow, g.cardsTitleLabel, GoalFolderName(zone, opponent));
+            GoalAction(g.cardsTitleRow, g.backToDeckButton, GoalText("backToDeck"), () => {
+                ResetGoalFolder();
+                g.cardsContent.anchoredPosition = Vector2.zero;
+                InspectGoal(null);
+            });
+            var rows = CurrentBoard.Requirements;
+            for (int i = 0; i < rows.Count; i++)
+            {
+                var item = rows[i];
+                if (item.Zone != zone || item.Opponent != opponent || item.Column >= 0) continue;
+                goalCards.TryGetValue(item.CardId, out var card);
+                string caption = card == null ? GoalCardName(item.CardId) :
+                    item.HostId != 0 ? GoalText("host", GoalCardName(item.HostId)) :
+                    item.Position != Facing.Any ? GoalText(item.Position.ToString()) : null;
+                DrawGoalTile(g.cardsContent, card, caption, null, null, item == goalCondition, opponent,
+                    () => InspectGoal(item), GoalWritable ? "move:" + i : null, null, item.Count,
+                    GoalWritable ? (Callback)(() => RemoveGoalCopy(item)) : null);
+            }
+        }
+        else GoalLabel(g.cardsTitleRow, g.cardsTitleLabel, GoalText(GoalWritable ? "cards" : "contents"));
+        GoalLabel(g.childrenTitleRow, g.childrenTitleLabel, GoalText("children"));
         var ids = GoalWritable ? goalChoices : new HashSet<int>(CurrentBoard.Requirements
             .Concat(CurrentBoard.Placements).Select(r => r.CardId));
         foreach (var card in SortBuilderCards(goalCards.Values.Where(c => ids.Contains(c.id))))
         {
             if (pickMaterialHost && !card.type.Contains("XYZ")) continue;
             int count = goalLive ? duelHost.ViewerDeckCopies(card.id) : draft.Count(card.id);
+            if (inFolder && count > 0) continue;
             void Select()
             {
                 if (pickMaterialHost)
                 {
-                    foreach (var pair in LinkedGoalRows(goalCondition)) pair.row.HostId = card.id;
+                    goalCondition.HostId = card.id;
                     InspectGoal(goalCondition);
                 }
                 else
@@ -444,14 +708,15 @@ public partial class scr_panel_Cellphone
                     DrawGoalEditor();
                 }
             }
-            DrawGoalTile(count > 0 ? "GoalCards" : "GoalChildren", card, null, null, null,
+            DrawGoalTile(count > 0 ? g.cardsContent : g.childrenContent, card, null, null, null,
                 placeCard == card, false, GoalWritable ? (Callback)Select : null,
                 GoalWritable && !pickMaterialHost ? "card:" + card.id : null, null, count);
         }
     }
 
-    private void DrawGoalTile(string row, Card card, string label, string frame, string icon,
-        bool selected, bool opponent, Callback click, string drag, System.Action<string> drop, int count = 0)
+    private void DrawGoalTile(Transform row, Card card, string label, string frame, string icon,
+        bool selected, bool opponent, Callback click, string drag, System.Action<string> drop, int count = 0,
+        Callback right = null)
     {
         if (!goalStrips.TryGetValue(row, out var strip)) goalStrips[row] = strip = new TileStrip();
         var entry = TakeTile(row, strip);
@@ -460,7 +725,7 @@ public partial class scr_panel_Cellphone
             entry.view = DuelCardView.Create(entry.parts["Art"].transform);
             entry.view.Fit();
         }
-        Tile(row, card, card == null ? null : DuelNames.Card(card), click, drag: drag, drop: drop, preplaced: entry);
+        Tile(row, card, card == null ? null : DuelNames.Card(card), click, right, drag: drag, drop: drop, preplaced: entry);
         foreach (var part in tileDecorations) entry.Visible(part, part == frame || card == null && part == icon);
         foreach (var marker in tileOutlines)
         {
@@ -479,15 +744,13 @@ public partial class scr_panel_Cellphone
         if (card != null && card.linkRating > 0) entry.view.SetMarkers(card.linkMarkers, opponent);
     }
 
-    private void DrawGoalField(bool route)
+    private void DrawGoalField(bool preview = false)
     {
-        // Same physical columns as DrawBoard. Only our piles can be final requirements,
-        // and intermediate placements have no pile or unrestricted destinations.
-        string prefix = route ? "GoalRoute" : "GoalFinal";
-        var conditions = route ? CurrentBoard.Placements : CurrentBoard.Requirements;
+        var g = GoalsView;
+        var conditions = CurrentBoard.Requirements;
         Half(true);
         Half(false);
-        string shared = prefix + "Shared";
+        Transform shared = g.finalShared;
         Pile(shared, CardZone.Banished, true);
         for (int i = 0; i < 5; i++)
         {
@@ -495,20 +758,17 @@ public partial class scr_panel_Cellphone
             else DrawGoalTile(shared, null, null, null, null, false, false, null, null, null);
         }
         Pile(shared, CardZone.Banished, false);
-        if (!route)
-        {
-            Slot("GoalTargets", CardZone.Hand, -1, false);
-            Slot("GoalTargets", CardZone.Monster, -1, false);
-            Slot("GoalTargets", CardZone.BackRow, -1, false);
-            Slot("GoalTargets", CardZone.Attached, -1, false);
-            Slot("GoalTargets", CardZone.Monster, -1, true);
-            Slot("GoalTargets", CardZone.BackRow, -1, true);
-        }
+        Slot(g.targetsRow, CardZone.Hand, -1, false);
+        Slot(g.targetsRow, CardZone.Monster, -1, false);
+        Slot(g.targetsRow, CardZone.BackRow, -1, false);
+        Slot(g.targetsRow, CardZone.Attached, -1, false);
+        Slot(g.targetsRow, CardZone.Monster, -1, true);
+        Slot(g.targetsRow, CardZone.BackRow, -1, true);
 
         void Half(bool top)
         {
-            string front = prefix + (top ? "OppFront" : "Front");
-            string back = prefix + (top ? "OppBack" : "Back");
+            Transform front = top ? g.finalOppFront : g.finalFront;
+            Transform back = top ? g.finalOppBack : g.finalBack;
             if (top) Pile(front, CardZone.Graveyard, true);
             else Slot(front, CardZone.BackRow, 5, false);
             Pile(back, top ? CardZone.Deck : CardZone.ExtraDeck, top);
@@ -522,14 +782,14 @@ public partial class scr_panel_Cellphone
             Pile(back, top ? CardZone.ExtraDeck : CardZone.Deck, top);
         }
 
-        void Pile(string row, CardZone zone, bool top)
+        void Pile(Transform row, CardZone zone, bool top)
         {
             string icon = zone == CardZone.Graveyard ? "Grave" : zone == CardZone.Banished ? "Exile" : "Stack";
-            if (route || top) DrawGoalTile(row, null, null, null, icon, false, top, null, null, null);
+            if (top) DrawGoalTile(row, null, null, null, icon, false, top, null, null, null);
             else Slot(row, zone, -1, false, icon);
         }
 
-        void Slot(string row, CardZone zone, int column, bool opponent, string icon = "Seal")
+        void Slot(Transform row, CardZone zone, int column, bool opponent, string icon = "Seal")
         {
             bool emz = zone == CardZone.Monster && column >= 5;
             string frame = emz ? "Extra" : zone == CardZone.Monster ? "Monster" :
@@ -539,25 +799,27 @@ public partial class scr_panel_Cellphone
             var item = matches.Count == 0 ? null : matches[Math.Max(0, selected)];
             Card card = null;
             if (item != null) goalCards.TryGetValue(item.CardId, out card);
-            string label = null;
-            if (column < 0)
-            {
-                label = GoalLocation(zone, -1);
-                if (frame != null) label = GoalText(opponent ? "opponentZone" : "ownZone", label);
-            }
-            else if (column == 5 && zone == CardZone.BackRow && item == null) label = GoalText("field");
-            if (item != null && card == null) label = GoalCardName(item.CardId);
-            else if (item != null && item.Position != Facing.Any && column >= 0) label = GoalText(item.Position.ToString());
+            bool folder = column < 0;
+            string label = folder ? GoalFolderName(zone, opponent) :
+                item != null ? card == null ? GoalCardName(item.CardId) : GoalText(item.Position.ToString()) :
+                column == DuelState.FieldColumn && zone == CardZone.BackRow ? GoalText("field") : null;
 
             void Click()
             {
-                if (GoalWritable && (placeCard != null || movingGoalCard))
+                if (folder) OpenGoalFolder(zone, opponent);
+                else if (item != null)
                 {
-                    ReceiveGoalDrop(route, zone, column, opponent, item, emz);
-                    return;
+                    if (GoalWritable) item.Position = NextGoalPosition(item, card);
+                    InspectGoal(item);
                 }
-                placementMode = route;
-                SelectGoalCard(item == null ? null : matches[(selected + 1) % matches.Count]);
+                else if (GoalWritable && placeCard != null) ReceiveGoalDrop(zone, column, opponent, null, emz);
+                else InspectGoal(null);
+            }
+            void Remove()
+            {
+                if (!folder) { RemoveGoalCopy(item); return; }
+                conditions.RemoveAll(r => r.Zone == zone && r.Column < 0 && r.Opponent == opponent);
+                InspectGoal(null);
             }
             void Drop(string key)
             {
@@ -572,183 +834,131 @@ public partial class scr_panel_Cellphone
                     && index >= 0 && index < CurrentBoard.Requirements.Count)
                 {
                     goalCondition = CurrentBoard.Requirements[index];
-                    placementMode = false;
                     movingGoalCard = true;
                     placeCard = null;
                 }
                 else return;
                 pickMaterialHost = false;
-                ReceiveGoalDrop(route, zone, column, opponent, item, emz);
+                ReceiveGoalDrop(zone, column, opponent, item, emz);
             }
-            bool movable = GoalWritable && !route && frame != null && item?.Count == 1;
-            DrawGoalTile(row, card, label, frame, icon, selected >= 0, item?.Opponent ?? opponent, Click,
-                movable ? "move:" + conditions.IndexOf(item) : null, GoalWritable ? (System.Action<string>)Drop : null,
-                matches.Count > 1 ? matches.Count : item?.Count ?? 0);
+            bool writable = !preview && GoalWritable;
+            bool chosen = folder ? goalFolder == (zone, opponent) : selected >= 0;
+            int copies = matches.Sum(r => r.Count);
+            DrawGoalTile(row, card, label, frame, icon, chosen, item?.Opponent ?? opponent, preview ? null : (Callback)Click,
+                writable && !folder && item != null ? "move:" + conditions.IndexOf(item) : null,
+                writable ? (System.Action<string>)Drop : null, copies, writable && item != null ? (Callback)Remove : null);
         }
     }
 
-    private void ReceiveGoalDrop(bool route, CardZone zone, int column, bool opponent, Condition occupant, bool emz)
+    private static Facing NextGoalPosition(Condition item, Card card)
     {
-        if (movingGoalCard && route)
+        bool monster = item.Zone == CardZone.Monster;
+        bool link = monster && card != null && card.linkRating > 0;
+        switch (item.Position)
         {
-            DrawGoalEditor(GoalText("moveInvalid"));
-            return;
+            case Facing.Any: return Facing.FaceUp;
+            case Facing.FaceUp: return link || card?.type == "Token" ? Facing.Attack : Facing.FaceDown;
+            case Facing.FaceDown: return monster ? Facing.Attack : Facing.Any;
+            case Facing.Attack: return monster && !link ? Facing.Defense : Facing.Any;
+            default: return Facing.Any;
         }
-        placementMode = route;
+    }
+
+    private void RemoveGoalCopy(Condition item)
+    {
+        if (item.Count > 1) item.Count--;
+        else CurrentBoard.Requirements.Remove(item);
+        InspectGoal(null);
+    }
+
+    private void ReceiveGoalDrop(CardZone zone, int column, bool opponent, Condition occupant, bool emz)
+    {
         if (movingGoalCard && occupant == goalCondition) { InspectGoal(goalCondition); return; }
 
-        void Commit(bool top)
-        {
-            if (movingGoalCard) MoveGoalCard(zone, column, top, column >= 0 ? occupant : null);
-            else PlaceGoal(zone, column, top);
-        }
+        void Commit(bool top) => PlaceGoal(zone, column, top, column >= 0 ? occupant : null);
+        var g = GoalsView;
         void PickController()
         {
             if (!emz) { Commit(opponent); return; }
             DrawGoalEditor(GoalText("sideHint"), () => {
-                GoalAction("GoalPosition", "GoalOwn", GoalText("own"), () => Commit(false));
-                GoalAction("GoalPosition", "GoalOpponent", GoalText("opponent"), () => Commit(true));
+                GoalAction(g.positionRow, g.ownButton, GoalText("own"), () => Commit(false));
+                GoalAction(g.positionRow, g.opponentButton, GoalText("opponent"), () => Commit(true));
             });
         }
-        if (!route && column >= 0 && zone == CardZone.Monster && occupant != null && !occupant.Opponent &&
+        if (column >= 0 && zone == CardZone.Monster && occupant != null && !occupant.Opponent &&
             goalCards.TryGetValue(occupant.CardId, out var host) && host.type.Contains("XYZ"))
         {
             DrawGoalEditor(GoalText("attachPrompt", GoalCardName(host.id)), () => {
-                GoalAction("GoalPosition", "GoalAttached", GoalText("Attached"), () => {
-                    if (!movingGoalCard) PlaceGoal(CardZone.Attached, -1, false, host.id);
-                    else
-                    {
-                        foreach (var pair in LinkedGoalRows(goalCondition))
-                        {
-                            pair.row.Zone = CardZone.Attached;
-                            pair.row.HostId = host.id;
-                            pair.row.Column = -1;
-                            pair.row.Opponent = false;
-                            pair.row.Position = Facing.Any;
-                        }
-                        InspectGoal(goalCondition);
-                    }
-                });
-                GoalAction("GoalPosition", "GoalAsMonster", GoalText("asMonster"), PickController);
+                GoalAction(g.positionRow, g.attachedButton, GoalText("Attached"),
+                    () => PlaceGoal(CardZone.Attached, -1, false, null, host.id));
+                GoalAction(g.positionRow, g.asMonsterButton, GoalText("asMonster"), PickController);
             });
         }
         else PickController();
     }
 
-    private void PlaceGoal(CardZone zone, int column, bool opponent, int hostId = 0)
+    private void PlaceGoal(CardZone zone, int column, bool opponent, Condition occupant, int hostId = 0)
     {
-        if (placeCard == null) { DrawGoalEditor(GoalText("instructions")); return; }
-        bool spell = placeCard.type == "Spell Card" || placeCard.type == "Trap Card";
-        if (zone == CardZone.Monster && spell ||
-            zone == CardZone.BackRow && column >= 0 &&
-            (column == DuelState.FieldColumn) != (placeCard.race == "Field"))
+        var source = movingGoalCard ? goalCondition : null;
+        if (source == null && placeCard == null) return;
+        int id = source?.CardId ?? placeCard.id;
+        if (!Fits(id, zone, column) || source != null && occupant != null &&
+            !Fits(occupant.CardId, source.Zone, source.Column))
         {
+            movingGoalCard = false;
             DrawGoalEditor(GoalText("invalid"));
             return;
         }
-        var all = GoalConditions;
-        var previous = column < 0 ? null : all.Find(r => r.Zone == zone && r.Column == column &&
-            (r.Opponent == opponent || !placementMode && zone == CardZone.Monster && column >= 5) &&
-            (!placementMode || r.CardId == placeCard.id));
-        if (previous != null && placementMode) { InspectGoal(previous); return; }
-        var requirement = new Condition { CardId = placeCard.id, Zone = zone, Column = column, Opponent = opponent, HostId = hostId };
-        if (!placementMode && zone == CardZone.BackRow && placeCard.race == "Field" && column >= 0)
-            requirement.Position = Facing.FaceUp;
-        if (placementMode) all.Add(requirement);
-        else
+
+        var rows = CurrentBoard.Requirements;
+        var item = new Condition { CardId = id, Zone = zone, Column = column, Opponent = opponent, HostId = hostId };
+        if (source != null && source.Zone == zone)
         {
-            var layouts = LinkedGoalRows(previous);
-            foreach (var pair in layouts)
+            item.Position = source.Position;
+            if (zone == CardZone.Attached && hostId == 0) item.HostId = source.HostId;
+        }
+        else if (zone == CardZone.BackRow && column == DuelState.FieldColumn) item.Position = Facing.FaceUp;
+
+        // Swap occupied slots on a move. A drop from the deck replaces the target.
+        // Legacy folder entries can represent several copies; move just one.
+        if (source != null)
+        {
+            if (source.Count > 1) source.Count--;
+            else rows.Remove(source);
+            if (occupant != null)
             {
-                int to = pair.row?.Column ?? column;
-                if (to < 0) continue;
-                if (!FitsGoalColumn(requirement.CardId, zone, requirement.Position, to) ||
-                    pair.board.Requirements.Exists(row => row != pair.row && row.Zone == zone && row.Column == to &&
-                        (row.Opponent == opponent || zone == CardZone.Monster && to >= 5)))
-                {
-                    DrawGoalEditor(GoalText("occupied"));
-                    return;
-                }
-            }
-            foreach (var pair in layouts)
-            {
-                var rows = pair.board.Requirements;
-                var added = pair.board == CurrentBoard ? requirement : requirement.Copy();
-                if (pair.row == null) rows.Add(added);
-                else
-                {
-                    added.Column = pair.row.Column;
-                    rows[rows.IndexOf(pair.row)] = added;
-                }
+                if (occupant.Zone != source.Zone) occupant.Position = Facing.Any;
+                occupant.Zone = source.Zone;
+                occupant.Column = source.Column;
+                occupant.Opponent = source.Opponent;
+                occupant.HostId = source.HostId;
             }
         }
-        InspectGoal(requirement);
+        else if (occupant != null) rows.Remove(occupant);
+        rows.Add(item);
+        InspectGoal(item);
+
+        bool Fits(int cardId, CardZone target, int slot)
+        {
+            if (target == CardZone.Monster && goalCards.TryGetValue(cardId, out var card) &&
+                (card.type == "Spell Card" || card.type == "Trap Card")) return false;
+            return FitsGoalColumn(cardId, target, Facing.Any, slot);
+        }
     }
 
     private void DrawGoalCondition()
     {
         var r = goalCondition;
-        if (r == null) return;
-        if (placementMode) FixedLabel("GoalPosition", "GoalPlacementSummaryLabel", GoalSummary(r));
-        else if (r.Zone == CardZone.Attached)
-        {
-            GoalAction("GoalPosition", "GoalAnyHost", GoalText("anyHost"), () => {
-                foreach (var pair in LinkedGoalRows(r)) pair.row.HostId = 0;
-                InspectGoal(r);
-            }, r.HostId == 0);
-            GoalAction("GoalPosition", "GoalChooseHost", GoalText("chooseHost"), () => {
-                pickMaterialHost = !pickMaterialHost;
-                DrawGoalEditor();
-            }, pickMaterialHost);
-        }
-        else if (r.Zone == CardZone.Monster || r.Zone == CardZone.Banished || r.Zone == CardZone.BackRow)
-        {
-            Position(Facing.Any);
-            Position(Facing.FaceUp);
-            bool link = r.Zone == CardZone.Monster && goalCards.TryGetValue(r.CardId, out var monster) && monster.linkRating > 0;
-            if (!link) Position(Facing.FaceDown);
-            if (r.Zone == CardZone.Monster)
-            {
-                Position(Facing.Attack);
-                if (!link) Position(Facing.Defense);
-            }
-        }
-        if (r.Column < 0)
-        {
-            if (r.Count > 1) GoalAction("GoalModify", "GoalModifyLess", GoalText("less"), () => ChangeCount(-1));
-            FixedLabel("GoalModify", "GoalQuantityLabel", GoalText("quantity", r.Count));
-            int available = draft.Count(r.CardId);
-            // Effect-generated pieces have no copies in the deck list.
-            if (available == 0 && goalChoices.Contains(r.CardId))
-                available = r.Zone == CardZone.Monster || r.Zone == CardZone.BackRow ? 5 : int.MaxValue;
-            if (r.Count < available)
-                GoalAction("GoalModify", "GoalModifyMore", GoalText("more"), () => ChangeCount(1));
-        }
-        GoalAction("GoalModify", "GoalRemove", GoalText("remove"), () => {
-            if (placementMode) CurrentBoard.Placements.Remove(r);
-            else foreach (var pair in LinkedGoalRows(r)) pair.board.Requirements.Remove(pair.row);
-            InspectGoal(null);
-        });
-        void ChangeCount(int delta)
-        {
-            var linked = LinkedGoalRows(r);
-            if (delta > 0 && linked.Any(pair => pair.row.Column >= 0))
-            {
-                DrawGoalEditor(GoalText("countFixed"));
-                return;
-            }
-            foreach (var pair in linked) pair.row.Count += delta;
+        if (r == null || r.Zone != CardZone.Attached) return;
+        var g = GoalsView;
+        GoalAction(g.positionRow, g.anyHostButton, GoalText("anyHost"), () => {
+            r.HostId = 0;
             InspectGoal(r);
-        }
-        void Position(Facing value) => GoalAction("GoalPosition", "Goal" + value, GoalText(value.ToString()), () => {
-            var linked = LinkedGoalRows(r);
-            if (linked.Any(pair => !FitsGoalColumn(r.CardId, r.Zone, value, pair.row.Column)))
-            {
-                DrawGoalEditor(GoalText("occupied"));
-                return;
-            }
-            foreach (var pair in linked) pair.row.Position = value;
-            InspectGoal(r);
-        }, r.Position == value);
+        }, r.HostId == 0);
+        GoalAction(g.positionRow, g.chooseHostButton, GoalText("chooseHost"), () => {
+            pickMaterialHost = !pickMaterialHost;
+            g.cardsContent.anchoredPosition = Vector2.zero;
+            DrawGoalEditor();
+        }, pickMaterialHost);
     }
 }

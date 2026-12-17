@@ -5,7 +5,7 @@
         "order": 802,
         "data": [
           {
-            "id": 1041278,
+            "id": 1041278, "ocgId": 1041278, "category": 262144,
             "name": "Branded Expulsion",
             "type": "Trap Card",
             "tags": [
@@ -82,7 +82,7 @@
             }
           },
           {
-            "id": 10065487,
+            "id": 10065487, "ocgId": 10065487,
             "name": "Branded Loss",
             "type": "Spell Card",
             "tags": [
@@ -166,7 +166,7 @@
             }
           },
           {
-            "id": 19271881,
+            "id": 19271881, "ocgId": 19271881, "eraocgId": 91915, "category": 2415919104,
             "name": "Brightest, Blazing, Branded King",
             "type": "Trap Card",
             "tags": [
@@ -224,7 +224,7 @@
             }
           },
           {
-            "id": 34536828,
+            "id": 34536828, "ocgId": 34536828, "category": 2147483650,
             "name": "Branded Disciple",
             "type": "Spell Card",
             "tags": [
@@ -276,7 +276,7 @@
             ]
           },
           {
-            "id": 45675980,
+            "id": 45675980, "ocgId": 45675980, "eraocgId": 91913, "category": 536870916,
             "name": "Etude of the Branded",
             "type": "Trap Card",
             "tags": [
@@ -333,7 +333,7 @@
             ]
           },
           {
-            "id": 60442460,
+            "id": 60442460, "ocgId": 60442460, "eraocgId": 91912, "category": 2147483652,
             "name": "Branded Befallen",
             "type": "Trap Card",
             "tags": [
@@ -391,7 +391,7 @@
             ]
           },
           {
-            "id": 62022479,
+            "id": 62022479, "ocgId": 62022479, "category": 263168,
             "name": "Branded Bond",
             "type": "Spell Card",
             "tags": [
@@ -451,7 +451,7 @@
             }
           },
           {
-            "id": 67100549,
+            "id": 67100549, "ocgId": 67100549, "category": 262144,
             "name": "Screams of the Branded",
             "type": "Trap Card",
             "tags": [
@@ -510,7 +510,7 @@
             }
           },
           {
-            "id": 72554664,
+            "id": 72554664, "ocgId": 72554664, "category": 263200,
             "name": "Light of the Branded",
             "type": "Spell Card",
             "tags": [
@@ -583,7 +583,7 @@
             }
           },
           {
-            "id": 81767888,
+            "id": 81767888, "ocgId": 81767888, "category": 787472,
             "name": "Branded Sword",
             "type": "Trap Card",
             "tags": [
@@ -657,7 +657,7 @@
             }
           },
           {
-            "id": 81767889,
+            "id": 81767889, "ocgId": 81767889,
             "name": "Iceblade Token",
             "type": "Token",
             "race": "Dragon",
@@ -668,7 +668,7 @@
             "abilities": []
           },
           {
-            "id": 93595154,
+            "id": 93595154, "ocgId": 93595154, "category": 2,
             "name": "Judgment of the Branded",
             "type": "Trap Card",
             "tags": [
@@ -724,7 +724,7 @@
             }
           },
           {
-            "id": 90179822,
+            "id": 90179822, "ocgId": 90179822, "category": 2416181248,
             "name": "Despian Comedy",
             "type": "Effect Monster",
             "tags": [

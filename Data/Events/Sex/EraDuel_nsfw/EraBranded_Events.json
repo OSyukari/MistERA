@@ -8,23 +8,43 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39630"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "equip"] }
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39630"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "equip"
+              ]
+            }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": ["doer"],
+            "refKeys": [
+              "doer"
+            ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
+            "extraScopeArguments": [
+              "duelSource"
+            ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
           },
           {
-            "refKeys": ["receiver"],
+            "refKeys": [
+              "receiver"
+            ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -35,7 +55,9 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "eb_39630_equip_0",
-            "UISpec": { "portraitRefKey": "doer" },
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
             "nextEntryLabel": "oral"
           },
           {
@@ -47,16 +69,37 @@
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_sex_oral_P", "1", "false", "false", "none", "full"],
+                    "arguments": [
+                      "doer",
+                      "receiver",
+                      "com_sex_oral_P",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
                     "_comment_eraocg": "39630_赫の聖徒隷エクレシア.ERB | CALL EROTIC_MOVE(\"フェラチオ\",1880,1885,100)"
                   },
-                  { "Type": "JumpToLabel", "arguments": ["", "paizuri"] }
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri"
+                    ]
+                  }
                 ]
               },
               {
                 "option": "fallback",
                 "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "paizuri"] }
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri"
+                    ]
+                  }
                 ]
               }
             ]
@@ -70,16 +113,37 @@
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_sex_breast_P", "1", "false", "false", "none", "full"],
+                    "arguments": [
+                      "doer",
+                      "receiver",
+                      "com_sex_breast_P",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
                     "_comment_eraocg": "39630_赫の聖徒隷エクレシア.ERB | CALL EROTIC_MOVE(\"パイズリ\",1880,1885,100)"
                   },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
                 ]
               },
               {
                 "option": "fallback",
                 "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
                 ]
               }
             ]
@@ -89,7 +153,17 @@
             "label": "completed",
             "line": "",
             "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
             ],
             "isLast": true
           }
@@ -102,23 +176,43 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "59740"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "revive"] }
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59740"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "revive"
+              ]
+            }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": ["doer"],
+            "refKeys": [
+              "doer"
+            ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
+            "extraScopeArguments": [
+              "duelSource"
+            ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
           },
           {
-            "refKeys": ["receiver"],
+            "refKeys": [
+              "receiver"
+            ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelTargets"],
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -129,7 +223,9 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "eb_59740_revive_0",
-            "UISpec": { "portraitRefKey": "receiver" },
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -141,16 +237,37 @@
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_sex_finger_caress_B", "1", "false", "false", "none", "full"],
+                    "arguments": [
+                      "doer",
+                      "receiver",
+                      "com_sex_finger_caress_B",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
                     "_comment_eraocg": "59740_緋劇竜ルベリオン.ERB | CALL EROTIC_MOVE(\"全身愛撫\",saintess,1885,100)"
                   },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
                 ]
               },
               {
                 "option": "fallback",
                 "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
                 ]
               }
             ]
@@ -160,7 +277,17 @@
             "label": "completed",
             "line": "",
             "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
             ],
             "isLast": true
           }
@@ -173,23 +300,43 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39633"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "place"] }
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39633"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "place"
+              ]
+            }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": ["receiver"],
+            "refKeys": [
+              "receiver"
+            ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
+            "extraScopeArguments": [
+              "duelSource"
+            ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
           },
           {
-            "refKeys": ["doer"],
+            "refKeys": [
+              "doer"
+            ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelFieldMales"],
+            "extraScopeArguments": [
+              "duelFieldMales"
+            ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -200,7 +347,9 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "eb_39633_place_0",
-            "UISpec": { "portraitRefKey": "receiver" },
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -208,20 +357,34 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_sex_P_missionary_force", "1", "false", "false", "none", "full"],
-                    "_comment_eraocg": "39633_烙印の隷獣フェリジット.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",1890,,100)"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 60,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "requiredClimax": "doer",
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39633_烙印の隷獣フェリジット.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",1890,,100)"
               },
               {
                 "option": "fallback",
                 "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
                 ]
               }
             ]
@@ -231,7 +394,17 @@
             "label": "completed",
             "line": "",
             "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
             ],
             "isLast": true
           }
@@ -244,23 +417,43 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            { "parameters": ["appendStringEquals", "duelCardId", "39634"] },
-            { "parameters": ["appendStringEquals", "duelTrigger", "seed"] }
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39634"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "seed"
+              ]
+            }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": ["receiver"],
+            "refKeys": [
+              "receiver"
+            ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelSource"],
+            "extraScopeArguments": [
+              "duelSource"
+            ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
           },
           {
-            "refKeys": ["doer"],
+            "refKeys": [
+              "doer"
+            ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": ["duelFieldMales"],
+            "extraScopeArguments": [
+              "duelFieldMales"
+            ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -271,7 +464,9 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "eb_39634_seed_0",
-            "UISpec": { "portraitRefKey": "receiver" },
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -279,20 +474,34 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": ["doer", "receiver", "com_sex_P_missionary_force", "1", "false", "false", "none", "full"],
-                    "_comment_eraocg": "39634_烙印の隷獣キット.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",1891,,100)"
-                  },
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
-                ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 60,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "requiredClimax": "doer",
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39634_烙印の隷獣キット.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",1891,,100)"
               },
               {
                 "option": "fallback",
                 "Results": [
-                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
                 ]
               }
             ]
@@ -302,7 +511,17 @@
             "label": "completed",
             "line": "",
             "Results": [
-              { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
             ],
             "isLast": true
           }

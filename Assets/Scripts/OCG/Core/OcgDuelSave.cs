@@ -1,0 +1,61 @@
+using System;
+using System.Collections.Generic;
+
+namespace MistEra.Duels.Ocg
+{
+    public enum OcgDebugOpKind
+    {
+        MoveCard,
+        SetPosition,
+        ResetUses,
+        SetLP,
+        AddCounter,
+        DetachAll,
+        ShuffleDeck
+    }
+
+    [Serializable]
+    public struct OcgDebugOp
+    {
+        public int atReply;
+        public OcgDebugOpKind kind;
+        public byte srcPlayer, srcLoc, srcSeq;
+        public byte dstPlayer, dstLoc, dstSeq, dstPos;
+        public uint flags;
+        public int value;
+    }
+
+    // A core duel in the campaign save: the starting config plus every reply, enough to rebuild the duel by replay.
+    // The fingerprint checks that the rebuild arrived at the saved board; on a mismatch (core, scripts, card data or
+    // mods changed) the duel is restarted from the config (Docs/OCG/Plan_OcgCoreMigration.md, "Saving a paused duel").
+    [Serializable]
+    public sealed class OcgDuelSave
+    {
+        public const int CurrentFormat = 1;
+        public int format = CurrentFormat;
+
+        // Starting config
+        public uint seed;
+        public uint[][] mains, extras;      // by seat
+        public int firstSeat;
+        public bool[] bots = new bool[2];
+        public OcgBotLevel[] levels;        // bot strength per seat (null in saves without it: Easy)
+        public int lp = 8000, startHand = 5, drawCount = 1;
+        public bool dark;
+        public Dictionary<int, int> genders;    // card code -> gender at duel start (OcgDuelHost.Genders)
+        public int[] duelistCodes;              // duelist card/avatar code per seat (0 = dummy)
+
+        // Replay
+        public List<OcgReply> replies = new List<OcgReply>();
+        public List<OcgDebugOp> debugOps;       // optional debug manipulations recorded at reply boundaries
+        public List<int> eraLog = new List<int>();
+        public ulong fingerprint;
+        public string coreBuild;            // diagnostic only, never blocks loading
+
+        // Table metadata (UI)
+        public bool practice;
+        public int opponentRefId = -1;
+        public string firstModule, secondModule;
+        public Dictionary<int, string> art;
+    }
+}

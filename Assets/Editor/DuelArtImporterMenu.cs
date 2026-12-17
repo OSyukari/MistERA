@@ -60,8 +60,22 @@ namespace MistEra.Editor
                 alwaysPickFolder: true);
         }
 
+        // Editor only: character definitions for the art EraOCGArt installed. The eraOCG2 folder gives the ja-jp names.
+        [MenuItem("Tools/OCG/Generate ERAOCG Duel Characters (from EraOCGArt)", priority = 112)]
+        public static void GenerateEraDuelCharacters()
+        {
+            RunImporter(
+                title: "Generate ERAOCG Duel Characters",
+                scriptRelPath: "Tools/Generate-EraDuelCharacters.ps1",
+                prefKey: PrefEraSource,
+                envVar: "ERAOCG_HOME",
+                defaultDir: @"D:\Era Repository\[本体]eraOCG2",
+                alwaysPickFolder: false,
+                busyText: "Generating duel characters from the installed art...");
+        }
+
         private static void RunImporter(string title, string scriptRelPath, string prefKey,
-            string envVar, string defaultDir, bool alwaysPickFolder)
+            string envVar, string defaultDir, bool alwaysPickFolder, string busyText = null)
         {
             string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
             string scriptPath = Path.Combine(projectRoot, scriptRelPath);
@@ -89,7 +103,7 @@ namespace MistEra.Editor
 
             try
             {
-                EditorUtility.DisplayProgressBar(title, $"Importing card art from {source}...", 0.35f);
+                EditorUtility.DisplayProgressBar(title, busyText ?? $"Importing card art from {source}...", 0.35f);
                 var psi = new ProcessStartInfo
                 {
                     FileName = "pwsh",

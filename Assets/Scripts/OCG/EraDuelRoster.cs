@@ -88,6 +88,17 @@ namespace MistEra.Duels
             return actor == null ? null : actor;
         }
 
+        // Characters standing in for cards in the current duel (practice copies once isolated).
+        public IEnumerable<Character_Trainable> CardActors()
+        {
+            if (automatic != null)
+                foreach (int id in automatic.Values)
+                    if (Find(id) is Character_Trainable actor) yield return actor;
+            if (bindings != null)
+                foreach (int id in bindings.Values)
+                    if (Participant(id) is Character_Trainable actor) yield return actor;
+        }
+
         public Character_Trainable ResolveDuelist(int player)
         {
             if (player == 0) return Participant(firstDuelist);
@@ -105,6 +116,63 @@ namespace MistEra.Duels
 
         internal bool HasBindingTables => owned != null && automatic != null && bindings != null;
         public bool Owns(int refId) => owned?.Contains(refId) == true;
+
+        internal Character_Trainable EventActor(int id, bool reflectExperience)
+        {
+            if (id == DuelState.MaterialTokenId) return null;
+            var actor = id < 0 ? ResolveDuelist(-id-1) : Resolve(id);
+            if (!reflectExperience && (actor == null || !actor.isTemporaryActor || !Owns(actor.RefID))) return null;
+            return actor;
+        }
+
+        // Copies share an actor, but their rule states belong to their individual board slots.
+        [NonSerialized, JsonIgnore] HashSet<Character_Trainable> arousedActors, nextArousedActors;
+        internal void SyncArousal(DuelState state, bool reflectExperience)
+        {
+            if (state.Finished)
+            {
+                ClearArousal();
+                return;
+            }
+            for (int i = 0; i < state.Count; i++)
+            {
+                if (state.Zone(i) != CardZone.Monster || !state.IsAroused(i)) continue;
+                var actor = EventActor(state.EraActorId(i), reflectExperience);
+                if (actor != null) (nextArousedActors ??= new HashSet<Character_Trainable>()).Add(actor);
+            }
+            if (arousedActors != null)
+            {
+                foreach (var actor in arousedActors)
+                    if (actor != null && nextArousedActors?.Contains(actor) != true) actor.Stats.SetDuelArousal(false);
+                arousedActors.Clear();
+            }
+            if (nextArousedActors != null)
+                foreach (var actor in nextArousedActors) actor.Stats.SetDuelArousal(true);
+            (arousedActors, nextArousedActors) = (nextArousedActors, arousedActors);
+        }
+
+        internal void SetOcgArousal(Character_Trainable actor, bool aroused)
+        {
+            if (actor == null) return;
+            if (aroused)
+            {
+                (arousedActors ??= new HashSet<Character_Trainable>()).Add(actor);
+                actor.Stats.SetDuelArousal(true);
+            }
+            else
+            {
+                arousedActors?.Remove(actor);
+                actor.Stats.SetDuelArousal(false);
+            }
+        }
+
+        void ClearArousal()
+        {
+            if (arousedActors == null) return;
+            foreach (var actor in arousedActors)
+                if (actor != null) actor.Stats.SetDuelArousal(false);
+            arousedActors.Clear();
+        }
 
         Character_Trainable Participant(int id)
         {
@@ -137,6 +205,16 @@ namespace MistEra.Duels
         // Campaign reference numbers can be recycled immediately after removal.
         public void Forget(int refId)
         {
+            if (arousedActors != null)
+            {
+                foreach (var actor in arousedActors)
+                    if (actor != null && actor.RefID == refId)
+                    {
+                        actor.Stats.SetDuelArousal(false);
+                        arousedActors.Remove(actor);
+                        break;
+                    }
+            }
             if (firstDuelist == refId) firstDuelist = -1;
             if (secondDuelist == refId) secondDuelist = -1;
             owned?.Remove(refId);
@@ -178,7 +256,8 @@ namespace MistEra.Duels
             {
                 var actor = bound ?? EraDuelActors.FindProjection(key);
                 if (actor != null) yield return (card, actor.FullName, actor.isTemporaryActor);
-                else yield return (card, EraDuelActors.TemporaryName(key, card), true);
+                // A defined character is created as a persistent resident when the duel starts.
+                else yield return (card, EraDuelActors.TemporaryName(key, card), !EraDuelActors.HasResident(key));
             }
         }
 
@@ -202,6 +281,7 @@ namespace MistEra.Duels
 
         public void Release(Action<Character_Trainable> unregister)
         {
+            ClearArousal();
             var retiring = owned;
             owned = new HashSet<int>();
             automatic?.Clear();

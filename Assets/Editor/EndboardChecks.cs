@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using MistEra.Duels;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using UnityEngine.EventSystems;
 using Goal = MistEra.Duels.DuelDecks.Goal;
 using Requirement = MistEra.Duels.DuelDecks.Requirement;
 using Position = MistEra.Duels.DuelDecks.Position;
@@ -22,23 +23,38 @@ static class EndboardChecks
         Assert.IsNotNull(prefab);
         var root = prefab.transform;
         Assert.IsNull(root.Find("GoalSide"));
-        var final = (UnityEngine.RectTransform)root.Find("GoalFinal");
-        var route = (UnityEngine.RectTransform)root.Find("GoalRoute");
-        Assert.LessOrEqual(final.anchorMax.x, route.anchorMin.x);
-        foreach (var panel in new[] { final, route })
+        var left = (UnityEngine.RectTransform)root.Find("GoalLeftColumn");
+        var board = (UnityEngine.RectTransform)root.Find("GoalBoardColumn");
+        var right = (UnityEngine.RectTransform)root.Find("GoalDeckColumn");
+        Assert.LessOrEqual(left.anchorMax.x, board.anchorMin.x);
+        Assert.LessOrEqual(board.anchorMax.x, right.anchorMin.x);
+        var final = (UnityEngine.RectTransform)board.Find("GoalFinal");
+        Assert.IsNull(root.Find("GoalRoute"));
+        var hints = (UnityEngine.RectTransform)left.Find("GoalHintsPane");
+        var summons = (UnityEngine.RectTransform)left.Find("GoalSummons");
+        Assert.LessOrEqual(hints.anchorMax.y, summons.anchorMin.y);
+        Assert.IsNotNull(left.Find("GoalModify"));
+        Assert.IsTrue(hints.gameObject.activeSelf);
+        Assert.IsNotNull(left.Find("GoalHintsTitle/GoalHintsTitleLabel"));
+        var list = hints.Find("GoalHints");
+        Assert.IsNotNull(list.GetComponent<UnityEngine.UI.VerticalLayoutGroup>());
+        Assert.IsNotNull(list.Find("GoalHintsHelpLabel"));
+        var hintScroll = hints.GetComponents<UnityEngine.Component>().Single(c =>
+            c != null && c.GetType().FullName == "UnityEngine.UI.ScrollRect");
+        Assert.AreSame(list, hintScroll.GetType().GetProperty("content").GetValue(hintScroll));
+        Assert.IsTrue(final.gameObject.activeSelf);
+        Assert.IsNotNull(final.GetComponent<UnityEngine.UI.RawImage>());
+        foreach (string suffix in new[] { "OppBack", "OppFront", "Shared", "Front", "Back" })
         {
-            Assert.IsTrue(panel.gameObject.activeSelf);
-            Assert.IsNotNull(panel.GetComponent<UnityEngine.UI.RawImage>());
-            foreach (string suffix in new[] { "OppBack", "OppFront", "Shared", "Front", "Back" })
-            {
-                var row = panel.Find(panel.name + suffix);
-                Assert.IsNotNull(row, suffix);
-                Assert.IsNotNull(row.GetComponent<UnityEngine.UI.HorizontalLayoutGroup>(), suffix);
-            }
+            var row = final.Find(final.name + suffix);
+            Assert.IsNotNull(row, suffix);
+            Assert.IsNotNull(row.GetComponent<UnityEngine.UI.HorizontalLayoutGroup>(), suffix);
         }
-        Assert.IsNotNull(root.Find("GoalTargets").GetComponent<UnityEngine.UI.HorizontalLayoutGroup>());
-        var deck = (UnityEngine.RectTransform)root.Find("GoalCardsPane");
-        var generated = (UnityEngine.RectTransform)root.Find("GoalChildrenPane");
+        var folders = (UnityEngine.RectTransform)board.Find("GoalTargets");
+        Assert.LessOrEqual(final.anchorMax.x, folders.anchorMin.x);
+        Assert.IsNotNull(folders.GetComponent<UnityEngine.UI.VerticalLayoutGroup>());
+        var deck = (UnityEngine.RectTransform)right.Find("GoalCardsPane");
+        var generated = (UnityEngine.RectTransform)right.Find("GoalChildrenPane");
         Assert.GreaterOrEqual(deck.anchorMin.y, generated.anchorMax.y);
         foreach (var pane in new[] { deck, generated })
         {
@@ -51,9 +67,411 @@ static class EndboardChecks
         }
     }
 
+    internal static void CheckActiveGoals(DeckCatalog catalog)
+    {
+        CheckEditorLayout();
+        const BindingFlags flags = BindingFlags.Static | BindingFlags.NonPublic;
+        var expand = typeof(Goal).GetMethod("SearchBoards", flags);
+        List<Goal> Boards(params Goal[] goals) => (List<Goal>)expand.Invoke(null, new object[] { goals });
+        var emz = new Goal { Name = "Link", Requirements =
+        {
+            new Requirement { CardId = Monster, Zone = CardZone.Monster, Column = 5 },
+            new Requirement { CardId = Spell, Zone = CardZone.BackRow, Column = 1 }
+        }};
+        Assert.IsTrue(emz.Active && emz.Mirror);
+        var orientations = Boards(emz);
+        CollectionAssert.AreEquivalent(new[] { 5, 6 }, orientations.Select(b => b.Requirements[0].Column));
+        Assert.AreEqual(3, orientations.Single(b => b.Requirements[0].Column == 6).Requirements[1].Column);
+        Assert.AreEqual(1, emz.Requirements[1].Column);
+        var legacy = DuelDecks.ReadGoals(@"{""goals"":[{""name"":""Legacy"",""requirements"":
+            [{""cardId"":62962630,""zone"":""Monster"",""column"":5}]}]}").Single();
+        Assert.IsTrue(legacy.Active);
+        Assert.IsFalse(legacy.Mirror);
+        Assert.AreEqual(1, Boards(legacy).Count);
+        legacy.Alternatives.Add(legacy.CopyBoard(true));
+        Assert.AreEqual(2, Boards(legacy).Count);
+        legacy.Active = false;
+        Assert.IsEmpty(Boards(legacy));
+
+        // Mutually exclusive destinations in a single opening. The zero-summon
+        // limit on the second goal must not prohibit the first goal's summon.
+        var draft = new DuelDecks.Draft();
+        Assert.IsTrue(draft.Add(catalog.AllCards.Single(c => c.id == Monster)));
+        Assert.IsTrue(draft.Add(catalog.AllCards.Single(c => c.id == Spell)));
+        draft.Goals.Add(new Goal { Name = "Summon", Requirements =
+        {
+            new Requirement { CardId = Monster, Zone = CardZone.Monster, Position = Position.Attack },
+            new Requirement { CardId = Spell, Zone = CardZone.Hand }
+        }});
+        draft.Goals.Add(new Goal { Name = "Set", Requirements =
+        {
+            new Requirement { CardId = Monster, Zone = CardZone.Hand },
+            new Requirement { CardId = Spell, Zone = CardZone.BackRow, Position = Position.FaceDown }
+        }});
+        draft.Goals.Add(legacy);
+        var data = JObject.Parse(draft.Json());
+        data["goals"][0]["maxSummons"] = 1;
+        data["goals"][1]["maxSummons"] = 0;
+        var loaded = catalog.Preview(data.ToString());
+        var goals = DuelDecks.ReadGoals(loaded.Json());
+        Assert.IsTrue(goals[0].Mirror);
+        Assert.IsFalse(goals[2].Copy().Active);
+        Assert.IsFalse(goals[2].Copy().Mirror);
+        Assert.AreEqual(1, goals[2].Alternatives.Count);
+        var search = typeof(EraDuelHost).GetMethod("CalculatePhasedEndboardsOpeningAsync", flags);
+        int Index(object hint) => (int)Field(hint, "endboardIndex");
+        List<object> Read(Task task)
+        {
+            task.GetAwaiter().GetResult();
+            return ((IList)task.GetType().GetProperty("Result").GetValue(task)).Cast<object>().ToList();
+        }
+        List<object> Results(string preset = "standard", int turn = 1) =>
+            Read((Task)search.Invoke(null, new object[] { catalog, loaded, new[] { Monster, Spell },
+                goals, CancellationToken.None, null, null, null, true, preset, turn }));
+        goals[0].Active = goals[1].Active = false;
+        var unrestricted = Results();
+        Assert.IsNotEmpty(unrestricted);
+        foreach (var result in unrestricted)
+        {
+            Assert.IsNull(Field(result, "goal"));
+            Assert.AreEqual(-1, Index(result));
+        }
+        // With only the zero-summon endboard enabled, the regular summon must survive.
+        bool Attack(object hint) => (int)Field(hint, "power") > 0 && (int)Field(hint, "hand") == 1;
+        Assert.IsTrue(unrestricted.Any(Attack));
+        goals[1].Active = true;
+        var mixed = Results();
+        Assert.AreEqual(1, mixed.Count(h => Index(h) == 1));
+        Assert.IsTrue(mixed.Any(h => Index(h) == -1 && Attack(h)));
+
+        // Equivalent named boards both get a slot, multiple layouts of one board get
+        // just one, and the regular duplicate disappears. Skip a disabled index.
+        goals[0].Active = true;
+        var twin = goals[0].Copy();
+        twin.Name = "Twin";
+        twin.Alternatives.Add(twin.CopyBoard());
+        goals.Add(twin);
+        var impossible = new Goal { Name = "Missing", Requirements =
+        {
+            new Requirement { CardId = Spell, Zone = CardZone.Hand, Count = 2 }
+        }};
+        goals.Add(impossible);
+        var results = Results();
+        CollectionAssert.AreEquivalent(new[] { 0, 1, 3 }, results.Select(Index).Where(i => i >= 0));
+        Assert.IsFalse(results.Any(h => Index(h) == -1 && Attack(h)));
+        foreach (var result in results.Where(h => Index(h) >= 0))
+        {
+            var goal = (Goal)Field(result, "goal");
+            Assert.AreEqual(goals[Index(result)].Name, goal.Name);
+            int limit = goal.Name == "Set" ? 0 : 1;
+            Assert.AreEqual(limit, Field(goal, "MaxSummons"));
+            Assert.AreEqual(limit, Field(result, "summons"));
+        }
+
+        goals[0].Active = twin.Active = false;
+        var damage = Results("damage", 2);
+        CollectionAssert.AreEquivalent(new[] { 1 }, damage.Select(Index).Where(i => i >= 0));
+        Assert.IsTrue(damage.Any(h => Index(h) == -1 && (int)Field(h, "damage") > 0));
+        CollectionAssert.AreEquivalent(Enumerable.Range(1, damage.Count),
+            damage.Select(h => (int)Field(Field(h, "lab"), "newRank")));
+
+        // An unreachable endboard must not block live, executable suggestions.
+        var deck = catalog.FromYdk("#main\n36326160\n36326160\n36326160\n73810864\n73810864");
+        var other = catalog.FromYdk("#main\n38814750\n38814750\n38814750\n49036338\n49036338");
+        var host = new EraDuelHost(deck, other, new EraDuelRoster(), "Fixture", "Fixture", false, false, 0);
+        var before = Newtonsoft.Json.JsonConvert.SerializeObject(host.Save);
+        var live = typeof(EraDuelHost).GetMethod("CalculatePhasedEndboardsAsync",
+            BindingFlags.Instance | BindingFlags.NonPublic);
+        var suggestions = Read((Task)live.Invoke(host, new object[] {
+            CancellationToken.None, new[] { impossible }, null, "disruption" }));
+        Assert.IsTrue(suggestions.Any(h => ((IList)Field(h, "moves")).Count > 0));
+        foreach (var hint in suggestions)
+        {
+            Assert.AreEqual(-1, Index(hint));
+            Assert.IsNull(Field(hint, "goal"));
+            Assert.AreSame(host, Field(hint, "host"));
+            Assert.AreEqual(host.Save.moves.Count, Field(hint, "revision"));
+        }
+        Assert.AreEqual(before, Newtonsoft.Json.JsonConvert.SerializeObject(host.Save));
+    }
+
+    internal static void CheckNavigation(scr_Menu_DeckBuilder builder, DuelDecks.Draft draft)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var type = typeof(scr_Menu_DuelCanvas);
+        void Set(string key, object value) => type.GetField(key, flags).SetValue(builder, value);
+        object Call(string key, params object[] args) => type.GetMethod(key, flags).Invoke(builder, args);
+        var goals = builder.goalEditorSection;
+        var calc = builder.testHandSection.calculator;
+        var editor = goals.gameObject;
+        void CheckMode(bool editing)
+        {
+            Assert.AreEqual(editing, editor.activeInHierarchy);
+            if (!editing) return;
+            Assert.AreEqual(false, goals.presetsPane.gameObject.activeInHierarchy);
+            Assert.AreEqual(false, goals.newButton.gameObject.activeInHierarchy);
+            Assert.AreEqual(editing, goals.applyButton.gameObject.activeInHierarchy);
+            Assert.AreEqual(editing, goals.addHintButton.gameObject.activeInHierarchy);
+            Assert.IsTrue(goals.closeButton.gameObject.activeInHierarchy);
+            Assert.IsFalse(goals.requirementsPane.gameObject.activeInHierarchy);
+        }
+        void Click(UnityEngine.GameObject target, bool right = false)
+        {
+            Assert.IsTrue(target.activeInHierarchy, target.name);
+            var pointer = new PointerEventData(null) {
+                pointerId = right ? -2 : -1, rawPointerPress = target,
+                button = right ? PointerEventData.InputButton.Right : PointerEventData.InputButton.Left
+            };
+            Assert.IsTrue(ExecuteEvents.Execute(target, pointer, ExecuteEvents.pointerClickHandler), target.name);
+        }
+        void PressBtn(scr_SelectableText btn, bool right = false)
+        {
+            Assert.IsNotEmpty(btn.GetCustomTooltip(), btn.name);
+            Click(btn.gameObject, right);
+        }
+        scr_SelectableText RowButton(string id, int index = 0) =>
+            calc.linesContent.GetComponentsInChildren<scr_SelectableText>().Where(b => b.name == id).ElementAt(index);
+        void PressRow(string id)
+        {
+            var button = RowButton(id);
+            Assert.IsNotEmpty(button.GetCustomTooltip(), id);
+            Click(button.gameObject);
+        }
+        Assert.IsTrue(draft.Add(DuelCatalog.Current.AllCards.Single(c => c.id == Monster)));
+        Set("builderPage", Enum.Parse(type.GetField("builderPage", flags).FieldType, "Hand"));
+        Call("SelectBuilderPage");
+        calc.gameObject.SetActive(true);
+        // EditMode does not run the tooltip handler's Start. Card clicks dismiss
+        // its popup even when no hover occurred.
+        var handler = builder.GetComponent<scr_Canvas_tooltipHandler>();
+        var popup = UnityEngine.Object.Instantiate(handler.TextPopup_Prefab_01, builder.transform, false);
+        var text = popup.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+        Assert.IsNotNull(text);
+        typeof(scr_Canvas_tooltipHandler).GetField("m_TextPopup_TMPComponent", flags).SetValue(handler, text);
+        popup.gameObject.SetActive(false);
+        Set("cardPage", builder.gameObject);
+        try
+        {
+            Call("DrawGoalSelector", calc.goalsRow, false);
+            foreach (bool initial in new[] { true, false })
+            {
+                editor.SetActive(initial);
+                goals.presetsPane.gameObject.SetActive(initial);
+                PressBtn(calc.selectGoalButton);
+                CheckMode(true);
+                PressBtn(goals.closeButton, right: true);
+                CheckMode(true);
+                PressBtn(goals.closeButton);
+                CheckMode(false);
+                Assert.IsFalse(editor.activeSelf);
+                Assert.IsEmpty(draft.Goals);
+            }
+
+            PressBtn(calc.selectGoalButton);
+            PressBtn(goals.fiveButton);
+            var source = goals.cardsContent.GetChild(0).gameObject;
+            var column = goals.finalFront.GetChild(1).gameObject;
+            Click(source);
+            Click(column);
+            Click(column);
+            PressBtn(goals.addHintButton);
+            Assert.IsTrue(goals.requirementsPane.gameObject.activeInHierarchy);
+            var effect = goals.requirementsContent.GetComponentsInChildren<scr_SelectableText>().First();
+            Assert.IsNotEmpty(effect.GetCustomTooltip());
+            Click(effect.gameObject);
+            PressBtn(goals.applyButton);
+            CheckMode(true);
+            var hint = goals.hintsContent.GetComponentsInChildren<scr_SelectableText>().Single();
+            Assert.IsNotEmpty(hint.GetCustomTooltip());
+            StringAssert.Contains("1", hint.Text.text);
+            PressBtn(goals.applyButton);
+            CheckMode(true);
+            var saved = draft.Goals.Single();
+            Assert.IsTrue(saved.Active && saved.Mirror);
+            Assert.AreEqual(5, Field(saved, "MaxSummons"));
+            Assert.AreEqual(Position.FaceUp, saved.Requirements.Single().Position);
+            Assert.AreEqual(0, saved.Requirements.Single().Column);
+            Assert.AreEqual("search", saved.Hints.Single().EffectId);
+            Click(hint.gameObject, right: true);
+            Assert.IsEmpty(goals.hintsContent.GetComponentsInChildren<scr_SelectableText>());
+            Assert.AreEqual(1, saved.Hints.Count);
+            PressBtn(goals.mirrorBoardButton);
+            PressBtn(goals.switchBoardButton);
+            var second = (Goal)type.GetProperty("CurrentBoard", flags).GetValue(builder);
+            Assert.AreEqual(4, second.Requirements.Single().Column);
+            PressBtn(goals.switchBoardButton);
+            Click(column, right: true);
+            var editing = (Goal)type.GetProperty("CurrentBoard", flags).GetValue(builder);
+            Assert.IsEmpty(editing.Requirements);
+            Assert.AreEqual(1, saved.Requirements.Count, "Edits after Save must remain separate.");
+            Click(goals.targetsRow.GetChild(0).gameObject);
+            PressBtn(goals.backToDeckButton);
+            PressBtn(goals.closeButton);
+            CheckMode(false);
+            CollectionAssert.AreEqual(new[] { saved.Name }, ((List<Goal>)Call("SelectedGoals", false)).Select(g => g.Name));
+            Assert.AreEqual(ButtonValidator_States.Invalid, RowButton("ResultToggle").Validator.State);
+            PressRow("EndboardToggle");
+            Assert.IsEmpty((List<Goal>)Call("SelectedGoals", false));
+            PressRow("EndboardToggle");
+            Assert.IsTrue(saved.Active);
+
+            // Load a pre-redesign endboard with three unrelated layouts. Viewing it
+            // must leave the file unchanged. Saving it must retain every layout.
+            var legacy = new Goal { Name = "Folders", Mirror = false, Requirements =
+            {
+                new Requirement { CardId = Monster, Zone = CardZone.Hand, Count = 2 },
+                new Requirement { CardId = Spell, Zone = CardZone.Hand },
+                new Requirement { CardId = Monster, Zone = CardZone.Graveyard }
+            }};
+            legacy.Alternatives.Add(saved.CopyBoard());
+            legacy.Alternatives.Add(saved.CopyBoard(true));
+            draft.Goals.Insert(0, legacy);
+            var before = draft.Json();
+            Call("InvalidateComboRoutes");
+            PressRow("EndboardEdit");
+            var hand = goals.targetsRow.GetChild(0).gameObject;
+            Click(hand);
+            var contents = goals.cardsContent.Cast<UnityEngine.Transform>().Where(t => t.gameObject.activeInHierarchy).ToList();
+            Assert.AreEqual(2, contents.Count);
+            Click(contents[0].gameObject, right: true);
+            var folders = (Goal)type.GetProperty("CurrentBoard", flags).GetValue(builder);
+            Assert.AreEqual(1, folders.Requirements.Single(r => r.CardId == Monster && r.Zone == CardZone.Hand).Count);
+            Click(hand, right: true);
+            Assert.AreEqual(CardZone.Graveyard, folders.Requirements.Single().Zone);
+            PressBtn(goals.closeButton);
+            Assert.AreEqual(before, draft.Json());
+            PressRow("EndboardEdit");
+            PressBtn(goals.applyButton);
+            PressBtn(goals.applyButton);
+            PressBtn(goals.closeButton);
+            var reloaded = DuelDecks.ReadGoals(draft.Json());
+            Assert.AreEqual(3, reloaded.Count);
+            Assert.AreEqual(3, reloaded.Select(g => g.Name).Distinct().Count());
+            Assert.AreEqual(3, reloaded[0].Requirements.Count);
+            Assert.AreEqual(0, reloaded[0].Alternatives.Single().Requirements.Single().Column);
+            Assert.AreEqual(4, reloaded[2].Requirements.Single().Column);
+            Assert.AreEqual("search", reloaded[2].Hints.Single().EffectId);
+            Assert.AreEqual(3, ((List<Goal>)Call("SelectedGoals", false)).Count);
+            PressRow("EndboardEdit");
+            PressBtn(goals.deleteButton);
+            Assert.AreEqual(3, draft.Goals.Count);
+            PressBtn(goals.closeButton);
+            PressRow("EndboardEdit");
+            PressBtn(goals.deleteButton);
+            Assert.AreEqual(3, draft.Goals.Count);
+            PressBtn(goals.deleteButton);
+            CheckMode(false);
+            Assert.AreEqual(2, draft.Goals.Count);
+            Assert.AreEqual(saved.Name, draft.Goals[0].Name);
+            StringAssert.Contains(saved.Name, RowButton("EndboardToggle").Text.text);
+
+            // The disabled row consumes no solver index. The set route and the
+            // ordinary summon should each expose independent, reusable details.
+            Assert.IsTrue(draft.Add(DuelCatalog.Current.AllCards.Single(c => c.id == Spell)));
+            draft.Goals[0].Active = false;
+            draft.Goals[1] = new Goal { Name = "Set", Requirements = {
+                new Requirement { CardId = Monster, Zone = CardZone.Hand },
+                new Requirement { CardId = Spell, Zone = CardZone.BackRow, Position = Position.FaceDown }
+            }};
+            draft.Goals.Add(new Goal { Name = "Missing", Requirements = {
+                new Requirement { CardId = Spell, Zone = CardZone.Hand, Count = 2 }
+            }});
+            var search = typeof(EraDuelHost).GetMethod("CalculatePhasedEndboardsOpeningAsync",
+                BindingFlags.Static | BindingFlags.NonPublic);
+            var task = (Task)search.Invoke(null, new object[] { DuelCatalog.Current, draft, new[] { Monster, Spell },
+                Call("SelectedGoals", false), CancellationToken.None, null, null, null, true, "standard", 1 });
+            task.GetAwaiter().GetResult();
+            var results = task.GetType().GetProperty("Result").GetValue(task);
+            Call("DrawCalculation", results, "assumptions");
+            Assert.AreEqual(ButtonValidator_States.Invalid, RowButton("ResultToggle").Validator.State);
+            Assert.AreEqual(ButtonValidator_States.Invalid, RowButton("ResultToggle", 2).Validator.State);
+            var fold = RowButton("ResultToggle", 1);
+            Assert.AreEqual(ButtonValidator_States.Valid, fold.Validator.State);
+            Assert.IsNotEmpty(fold.GetCustomTooltip());
+            var row = fold.transform.parent.parent;
+            var steps = row.Find("ResultSteps").gameObject;
+            Assert.IsFalse(steps.activeSelf);
+            Click(fold.gameObject);
+            Assert.IsTrue(steps.activeInHierarchy);
+            Assert.IsTrue(row.Find("ResultField").gameObject.activeInHierarchy);
+            Assert.IsFalse(RowButton("ResultToggle", 3).transform.parent.parent.Find("ResultSteps").gameObject.activeSelf);
+            Call("DrawCalculation", results, "assumptions");
+            Assert.IsFalse(steps.activeSelf);
+            Assert.IsFalse(row.Find("ResultField").gameObject.activeSelf);
+        }
+        finally
+        {
+            Call("ClearCalculator");
+            Set("cardPage", null);
+        }
+    }
+
+    internal static void CheckActionHintText(DeckCatalog catalog)
+    {
+        var abao = catalog.AllCards.Single(c => c.id == 4731783);
+        var dictionary = new Dictionary_Index();
+        foreach (string file in new[] { "dictionary_DuelGoals.json", "dictionary_DuelBuilder.json" })
+        {
+            string path = System.IO.Path.Combine(UnityEngine.Application.dataPath, "..", "Data", "Dictionary_UI", file);
+            dictionary.MergeWith(Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(System.IO.File.ReadAllText(path)).Dictionary);
+        }
+        foreach (string lang in new[] { "zh-cn", "en-us" })
+        {
+            dictionary.cachedLang = lang;
+            var formatter = new DuelEffectText(dictionary);
+            foreach (var card in catalog.AllCards)
+                for (int i = 0; i < card.abilities.Count; i++)
+                {
+                    if (string.IsNullOrWhiteSpace(card.abilities[i].id)) continue;
+                    string source = $"{card.id} / {card.abilities[i].id}";
+                    string label = formatter.EffectLabel(card, i), tip = formatter.EffectTooltip(card, i);
+                    Assert.IsFalse(string.IsNullOrWhiteSpace(label), source);
+                    StringAssert.Contains(label, tip, source);
+                    StringAssert.DoesNotContain("duel_effect_", tip, source);
+                }
+            bool zh = lang == "zh-cn";
+            StringAssert.Contains(zh ? "破坏" : "Destroy", formatter.EffectLabel(abao, 0));
+            string revive = formatter.EffectTooltip(abao, 1);
+            StringAssert.Contains(zh ? "效果 2" : "Effect 2", revive);
+            StringAssert.Contains(zh ? "丢弃" : "Discard", revive);
+            StringAssert.Contains(zh ? "光/暗" : "LIGHT/DARK", revive);
+            StringAssert.Contains(zh ? "结束阶段" : "End Phase", revive);
+            StringAssert.DoesNotContain(zh ? "发动对象" : "Activation target", revive);
+            StringAssert.Contains(zh ? "准备阶段" : "Standby Phase", formatter.EffectTooltip(abao, 2));
+        }
+        var branches = new[] { "destroy", "revive", "exchange" }
+            .Select(id => abao.abilities.FindIndex(a => a.id == id)).ToArray();
+        Assert.IsTrue(branches.All(i => i >= 0));
+        Assert.AreEqual(3, branches.Select(i => DuelNames.EffectLabel(abao, i)).Distinct().Count());
+        Assert.AreEqual(3, branches.Select(i => DuelNames.EffectTooltip(abao, i)).Distinct().Count());
+
+        // Hold the card, ability ID and index constant so numbering alone cannot pass.
+        var move = new ZoneAction { use = Use.Target, to = CardZone.Graveyard, reason = MoveReason.Destroy };
+        var effect = new DuelAbility {
+            id = "fixture", from = CardZone.Monster,
+            target = new CardQuery { zone = CardZone.Monster, side = Side.Opponent },
+            steps = new List<DuelAction> { move }
+        };
+        var fixture = new CardsDB.CardInfo { name = "Fixture", abilities = { effect } };
+        string Label() => DuelNames.EffectLabel(fixture, 0);
+        string Tip() => DuelNames.EffectTooltip(fixture, 0);
+        string destroy = Label(), destroyTip = Tip();
+        move.to = CardZone.Banished;
+        move.reason = MoveReason.Banish;
+        Assert.AreNotEqual(destroy, Label());
+        Assert.AreNotEqual(destroyTip, Tip());
+        string enemy = Tip();
+        effect.target.side = Side.Mine;
+        Assert.AreNotEqual(enemy, Tip());
+        string free = Tip();
+        effect.payLife = 1000;
+        Assert.AreNotEqual(free, Tip());
+    }
+
     internal static void Run(DeckCatalog catalog)
     {
         CheckEditorLayout();
+        CheckActionHintText(catalog);
         var draft = new DuelDecks.Draft();
         Assert.IsTrue(draft.Add(catalog.AllCards.Single(c => c.id == Monster)));
         Assert.IsTrue(draft.Add(catalog.AllCards.Single(c => c.id == Spell)));

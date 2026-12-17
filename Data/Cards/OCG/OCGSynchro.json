@@ -3,7 +3,7 @@
   "order": 80,
   "data": [
     {
-      "id": 30983281, "name": "Accel Synchro Stardust Dragon", "type": "Synchro Monster",
+      "id": 30983281, "ocgId": 30983281, "eraocgId": 50579, "category": 570687488, "name": "Accel Synchro Stardust Dragon", "type": "Synchro Monster",
       "level": 8, "race": "Dragon", "attribute": "WIND", "atk": 2500, "def": 2000, "tags": ["Stardust"],
       "recipe": { "kind": "Synchro", "max": 6 },
       "abilities": [
@@ -26,7 +26,8 @@
       ]
     },
     {
-      "id": 40251688, "name": "Infernoble Knight Captain Roland", "type": "Synchro Monster",
+      "id": 40251688, "ocgId": 40251688, "eraocgId": 51590, "category": 8712, "name": "Infernoble Knight Captain Roland", "type": "Synchro Monster",
+      "eraGender": "Male",
       "level": 5, "race": "Warrior", "attribute": "FIRE", "atk": 2000, "def": 500, "tuner": true,
       "tags": ["Infernoble Knight", "Noble Knight"], "equipment": { "attack": 500 },
       "recipe": { "kind": "Synchro", "max": 5 },
@@ -54,7 +55,7 @@
       ]
     },
     {
-      "id": 72444406, "name": "Enigmaster Packbit", "type": "Synchro Monster",
+      "id": 72444406, "ocgId": 72444406, "eraocgId": 57210, "category": 262144, "name": "Enigmaster Packbit", "type": "Synchro Monster",
       "level": 8, "race": "Cyberse", "attribute": "WATER", "atk": 2900, "def": 2500, "tags": [],
       "recipe": { "kind": "Synchro", "max": 6 },
       "abilities": [
@@ -87,7 +88,8 @@
       ]
     },
     {
-      "id": 84815190, "name": "Baronne de Fleur", "type": "Synchro Monster",
+      "id": 84815190, "ocgId": 84815190, "eraocgId": 51650, "category": 2147745795, "name": "Baronne de Fleur", "type": "Synchro Monster",
+      "eraGender": "Female",
       "level": 10, "race": "Warrior", "attribute": "WIND", "atk": 3000, "def": 2400, "tags": [],
       "recipe": { "kind": "Synchro", "max": 6 },
       "abilities": [
@@ -112,7 +114,8 @@
       ]
     },
     {
-      "id": 44508094, "name": "Stardust Dragon", "type": "Synchro Monster",
+      "id": 44508094, "ocgId": 44508094, "eraocgId": 50555, "category": 2147745795, "name": "Stardust Dragon", "type": "Synchro Monster",
+      "eraGender": "Female",
       "alternateArt": [44508095, 44508096, 44508097],
       "level": 8, "race": "Dragon", "attribute": "WIND", "atk": 2500, "def": 2000, "tags": ["Stardust"],
       "recipe": { "kind": "Synchro", "max": 6 },
@@ -130,7 +133,7 @@
       ]
     },
     {
-      "id": 93125329, "name": "Golden Cloud Beast - Malong", "type": "Synchro Monster",
+      "id": 93125329, "ocgId": 93125329, "eraocgId": 50846, "category": 16, "name": "Golden Cloud Beast - Malong", "type": "Synchro Monster",
       "level": 6, "race": "Dragon", "attribute": "LIGHT", "atk": 2200, "def": 1000, "tags": [], "tuner": true,
       "recipe": { "kind": "Synchro", "max": 6 },
       "abilities": [
@@ -152,8 +155,9 @@
       ]
     },
     {
-      "id": 53971455, "name": "Despian Luluwalilith", "type": "Synchro Monster",
-      "level": 12, "race": "Spellcaster", "attribute": "LIGHT", "atk": 2500, "def": 2500, "tags": ["Despia"],
+      "id": 53971455, "ocgId": 53971455, "eraocgId": 41881, "category": 2147753984, "name": "Despian Luluwalilith", "type": "Synchro Monster",
+      "eraGender": "Female",
+      "level": 12, "race": "Spellcaster", "attribute": "LIGHT", "atk": 2500, "def": 2500, "tags": ["Despia", "Fleurdelis", "VirtuousMaiden"],
       "recipe": { "kind": "Synchro", "max": 6, "roles": [
         { "tuner": true, "anyOf": [{ "minLevel": 4, "maxLevel": 4 }] }, { "tuner": false, "max": 5 }
       ] },
@@ -178,7 +182,8 @@
       ]
     },
     {
-      "id": 50954680, "name": "Crystal Wing Synchro Dragon", "type": "Synchro Monster",
+      "id": 50954680, "ocgId": 50954680, "eraocgId": 50851, "category": 2147491842, "name": "Crystal Wing Synchro Dragon", "type": "Synchro Monster",
+      "eraGender": "Female",
       "level": 8, "race": "Dragon", "attribute": "WIND", "atk": 3000, "def": 2500, "tags": ["Synchro Dragon"],
       "recipe": { "kind": "Synchro", "max": 6, "roles": [
         { "tuner": true }, { "tuner": false, "max": 5, "anyOf": [{ "type": "Synchro Monster" }] }
@@ -196,7 +201,7 @@
       ]
     },
     {
-      "id": 5041348, "name": "Draco Berserker of the Tenyi", "type": "Synchro Monster",
+      "id": 5041348, "ocgId": 5041348, "eraocgId": 50511, "category": 40964, "name": "Draco Berserker of the Tenyi", "type": "Synchro Monster",
       "level": 8, "race": "Wyrm", "attribute": "DARK", "atk": 3000, "def": 0, "tags": ["Tenyi"],
       "recipe": { "kind": "Synchro", "max": 6 },
       "abilities": [
@@ -213,7 +218,7 @@
       ]
     },
     {
-      "id": 60465049, "name": "Psychic End Punisher", "type": "Synchro Monster",
+      "id": 60465049, "ocgId": 60465049, "eraocgId": 56550, "category": 33562628, "name": "Psychic End Punisher", "type": "Synchro Monster",
       "level": 11, "race": "Psychic", "attribute": "LIGHT", "atk": 3500, "def": 3500, "tags": [],
       "recipe": { "kind": "Synchro", "max": 6 },
       "abilities": [
@@ -229,6 +234,27 @@
         {
           "id": "boost", "from": "Monster", "timing": "Trigger", "on": "PhaseStart", "phase": "Battle",
           "steps": [{ "$type": "Rule", "kind": "LifeGapBoost" }]
+        }
+      ]
+    },
+    {
+      "id": 73580471, "ocgId": 73580471, "eraocgId": 50550, "category": 8225, "name": "Black Rose Dragon", "type": "Synchro Monster",
+      "level": 7, "race": "Dragon", "attribute": "FIRE", "atk": 2400, "def": 1800, "tags": [],
+      "alternateArt": [73580472, 73580473],
+      "recipe": { "kind": "Synchro", "max": 7 },
+      "abilities": [
+        {
+          "id": "destroy", "from": "Monster", "timing": "Trigger", "on": "Special", "eventSelf": true,
+          "requireProcedure": true, "exceptDamageStep": true,
+          "steps": [{ "$type": "Move", "use": "All", "to": "Graveyard", "reason": "Destroy",
+            "choice": { "zone": "Monster", "also": ["BackRow"], "side": "Either" } }]
+        },
+        {
+          "id": "position", "from": "Monster", "limit": "CopyTurn",
+          "cost": { "zone": "Graveyard", "side": "Mine", "canBanish": true, "filter": { "race": "Plant", "monster": true } },
+          "payTo": "Banished", "payAs": "Banish",
+          "target": { "zone": "Monster", "side": "Opponent", "defensePosition": true },
+          "steps": [{ "$type": "Position", "use": "Target", "finalAttack": 0 }]
         }
       ]
     }

@@ -123,7 +123,23 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
                 activePanel = SubPanel.SexCom;
                 forceShown = true;
             }
+            if (panel_Phone != null && scr_panel_Cellphone.HasDuelRequest && isActiveAndEnabled) StartCoroutine(OpenRequestedDuel());
         }
+        ApplyVisibility();
+    }
+
+    // StartDuel event result: wait out the update lock, then open the duel menu from the room view (as scr_panel_Cellphone.ResumeCardPage).
+    private IEnumerator OpenRequestedDuel()
+    {
+        yield return null;
+        var campaign = scr_System_CampaignManager.current;
+        while (campaign.CurrentViewMode == ViewMode.View_Room && scr_UpdateHandler.current.Lock) yield return null;
+        // a live duel page may already have resumed View_Duel; the request then opens over it
+        var view = campaign.CurrentViewMode;
+        if ((view != ViewMode.View_Room && view != ViewMode.View_Duel) || !scr_panel_Cellphone.HasDuelRequest) yield break;
+        // the duel canvas loads under the phone's canvas: activate once so the phone has run Awake even if never opened
+        SetActive(panel_Phone, true);
+        panel_Phone.OpenRequestedDuel();
         ApplyVisibility();
     }
 

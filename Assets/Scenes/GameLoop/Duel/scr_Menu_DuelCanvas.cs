@@ -1,0 +1,280 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using DuelPage = DuelSession.Page;
+
+// Shared control script of the duel canvases. Each canvas root carries one subclass, which owns that canvas.
+// The partial files in Cellphone/ (DuelCanvas, DuelBoardPage, DuelBuilderPhone, ...) hold the shared page logic.
+public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandler
+{
+    [Header("Duel canvases")]
+    [Tooltip("The canvases this one can switch to. Wire the same prefabs on every duel canvas.")]
+    [SerializeField] protected scr_Menu_DuelSetup prefab_Setup;
+    [SerializeField] protected scr_Menu_DuelBoard prefab_Board;
+    [SerializeField] protected scr_Menu_DeckBuilder prefab_Builder;
+
+    // The setup canvas's wired references, for the shared setup pages.
+    private scr_Menu_DuelSetup SetupCanvas => (scr_Menu_DuelSetup)this;
+    private scr_Menu_DuelBoard BoardCanvas => (scr_Menu_DuelBoard)this;
+    private scr_Menu_DeckBuilder BuilderCanvas => (scr_Menu_DeckBuilder)this;
+
+    // Session state that outlives any single canvas instance.
+    public static DuelSession Session => DuelSession.Current;
+
+    // Shared subsection hooks overridden by subclasses that carry these prefabs/panels.
+    protected virtual initScript_DuelCalculator CalculatorView => null;
+    protected virtual initScript_DuelGoals GoalsView => null;
+    protected virtual DuelCardDetails ActiveCardDetails => null;
+    protected virtual DuelRelatedPanel ActiveRelatedPanel => null;
+
+    // Practice duels play the CPU with stasis copies. Set by the caller that opened this canvas.
+    protected bool practice;
+    // The menu that opened the duel. Stepping away closes its side panel.
+    protected scr_Menu opener;
+
+    public sealed class DuelSetupConfig
+    {
+        public bool practice;
+        // Preselected first deck, or null for the last deck used.
+        public string playerDeck;
+        // Preselected duelist 2. Ignored in practice.
+        public Character_Trainable opponent;
+    }
+
+    protected override void Awake()
+    {
+        // The prefab root does not list background images.
+        background_solid ??= new List<Image>();
+        background_transparent ??= new List<Image>();
+        if (m_Canvas == null) m_Canvas = GetComponent<Canvas>();
+        base.Awake();
+        button_alwaysValid = new ButtonValidator_AlwaysTrue(this);
+    }
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        // Register all persistent buttons authored with explicit optionIDs on this canvas.
+        foreach (var button in GetComponentsInChildren<scr_SelectableText>(true))
+        {
+            if (button.optionID <= 0) continue;
+            RegisterPersistentButton(button);
+        }
+    }
+
+    protected void RegisterPersistentButton(scr_SelectableText button)
+    {
+        if (button == null || button.Validator != null) return;
+        int id = button.optionID;
+        if (id <= 0)
+        {
+            RegisterDynamicButton(button, new FixedDuelButton(this, button), pageButtons);
+            button.Hover.UseButtonBounds = true;
+            return;
+        }
+        if (buttonsByID.ContainsKey(id))
+        {
+            Debug.LogError($"{GetType().Name}: duplicate optionID {id} on {button.name}");
+            return;
+        }
+        var validator = new FixedDuelButton(this, button);
+        button.Initialize(this, validator);
+        button.Hover.UseButtonBounds = true;
+        buttonsByID.Add(id, button);
+        validatorsByID.Add(id, validator);
+        var relay = button.GetComponent<RightClickRelay>();
+        if (relay == null) relay = button.gameObject.AddComponent<RightClickRelay>();
+        relay.owner = this;
+    }
+
+    protected void Open(scr_Menu from, bool practiceMode)
+    {
+        opener = from;
+        practice = practiceMode;
+        // A global close removes the canvas from the stack. It is still a normal close.
+        onSelfExit = () => closing = true;
+        if (!initialized) Initialize();
+        Refresh();
+    }
+
+    // Opens the duel for any caller: the live board of this mode when one is running, else the setup.
+    public static void OpenDuel(scr_Menu from, scr_Menu_DuelSetup setupPrefab, DuelSetupConfig config)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null || !MistEra.Duels.EraDuelHost.Available) return;
+        PrepareSession(campaign.Player, config);
+        bool live = duelPage == DuelPage.Match && duelHost != null && duelHost.Save.practice == config.practice;
+        if (live) OpenBoard(from, setupPrefab.prefab_Board, config.practice);
+        else OpenSetup(from, setupPrefab, config.practice);
+    }
+
+    public static void OpenBuilder(scr_Menu from, scr_Menu_DeckBuilder builderPrefab)
+    {
+        var builder = scr_System_SceneManager.current.LoadCanvasIntoScene(from, builderPrefab)
+            .GetComponent<scr_Menu_DeckBuilder>();
+        builder.Open(from, false);
+    }
+
+    private static void OpenSetup(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode)
+    {
+        var setup = scr_System_SceneManager.current.LoadCanvasIntoScene(from, setupPrefab)
+            .GetComponent<scr_Menu_DuelSetup>();
+        setup.Open(from, practiceMode);
+    }
+
+    private static void OpenBoard(scr_Menu from, scr_Menu_DuelBoard boardPrefab, bool practiceMode)
+    {
+        // Like the other duel canvases, the board fills the opener's parent anchor.
+        var board = scr_System_SceneManager.current.LoadCanvasIntoScene(from, boardPrefab)
+            .GetComponent<scr_Menu_DuelBoard>();
+        board.Open(from, practiceMode);
+    }
+
+    // The setup and the board replace each other as the duel starts and ends. The duel view stays.
+    protected void SwitchToBoard()
+    {
+        var from = opener;
+        HandOver();
+        OpenBoard(from, prefab_Board, practice);
+    }
+
+    protected void SwitchToSetup()
+    {
+        var from = opener;
+        HandOver();
+        OpenSetup(from, prefab_Setup, practice);
+    }
+
+    protected void SwitchDuelMode(bool practiceMode)
+    {
+        var from = opener;
+        HandOver();
+        OpenDuel(from, prefab_Setup, new DuelSetupConfig { practice = practiceMode });
+    }
+
+    private void HandOver()
+    {
+        handingOver = true;
+        Close();
+    }
+
+    private bool handingOver;
+
+    // The builder hands over to a practice duel with the chosen deck.
+    protected void OpenPractice(string deckKey)
+    {
+        var from = opener;
+        HandOver();
+        OpenDuel(from, prefab_Setup, new DuelSetupConfig { practice = true, playerDeck = deckKey });
+    }
+
+    // Removes this canvas. OnDestroy releases its pages.
+    protected void Close()
+    {
+        if (closing) return;
+        closing = true;
+        var scenes = scr_System_SceneManager.current;
+        if (scenes == null) Destroy(gameObject);
+        else scenes.UnloadLastCanvasFromScene(GetType());
+    }
+
+    private bool closing;
+
+    // Scene teardown destroys the canvas without a close, and must not change the view.
+    protected override void OnDestroy()
+    {
+        CloseCardPage(returnToRoom: closing && !handingOver);
+        base.OnDestroy();
+    }
+
+    public override void Notify(int optionID)
+    {
+        if (validatorsByID == null || !validatorsByID.TryGetValue(optionID, out var validator)) return;
+        if (validator is I_ButtonClickable clickable) clickable.OnClickButton();
+        // Duel rows validate before SetText. Do not parse the finished labels again.
+        if (!(validator is DuelButton)) ValidateAll();
+    }
+
+    public void OnPointerClick(PointerEventData eventData) => HandleRightClick(eventData);
+
+    // Editors and matches allow local dismissals only. The setup steps back, then closes.
+    internal void HandleRightClick(PointerEventData eventData)
+    {
+        if (eventData == null || eventData.button != PointerEventData.InputButton.Right) return;
+        if (!UtilityEX.isClickBelowDragThreshold(eventData)) return;
+        if (liveBuilder && builderPage != BuilderPage.Library)
+        {
+            if (goalEditor != null && goalEditor.activeSelf) return;
+            if (CloseInfo()) return;
+            if (CopyNameOpen) CloseCopyName();
+            else CloseCardFilters();
+            return;
+        }
+        if (liveBoard)
+        {
+            if (goalEditor == null || !goalEditor.activeSelf) CancelBoardInput();
+            return;
+        }
+        GoBack();
+    }
+
+    // Back steps out of the open dialog or page, and closes the canvas when nothing is left.
+    protected void GoBack()
+    {
+        if (CloseInfo()) return;
+        if (liveBuilder ? GoBackInBuilder() : GoBackInDuel()) return;
+        Close();
+    }
+
+    private void RegisterDynamicButton(scr_SelectableText button, ButtonValidator validator, List<scr_SelectableText> tracker)
+    {
+        int optionID = AssertUniqueHash(button.GetHashCode());
+        if (buttonsByID.ContainsKey(optionID))
+        {
+            Debug.LogError($"{GetType().Name}: RegisterDynamicButton hash collision on {optionID}");
+            return;
+        }
+        button.Initialize(this, validator);
+        button.optionID = optionID;
+        buttonsByID.Add(optionID, button);
+        validatorsByID.Add(optionID, button.Validator);
+        tracker.Add(button);
+        var relay = button.GetComponent<RightClickRelay>();
+        if (relay == null) relay = button.gameObject.AddComponent<RightClickRelay>();
+        relay.owner = this;
+    }
+
+    private void ClearDynamicList(List<scr_SelectableText> buttons, List<GameObject> objects)
+    {
+        for (int i = 0; i < buttons.Count; i++)
+        {
+            var button = buttons[i];
+            if (button == null) continue;
+            if (validatorsByID != null && validatorsByID.TryGetValue(button.optionID, out var validator))
+            {
+                validator?.Destroy();
+                validatorsByID.Remove(button.optionID);
+            }
+            buttonsByID?.Remove(button.optionID);
+        }
+        buttons.Clear();
+        for (int i = 0; i < objects.Count; i++)
+            if (objects[i] != null) Destroy(objects[i]);
+        objects.Clear();
+    }
+
+    // Selectable controls relay right-click to the canvas unless a row supplies its own action.
+    private sealed class RightClickRelay : MonoBehaviour, IPointerClickHandler
+    {
+        public scr_Menu_DuelCanvas owner;
+        public System.Action localAction;
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData == null || eventData.button != PointerEventData.InputButton.Right) return;
+            if (localAction == null) owner?.HandleRightClick(eventData);
+            else if (!eventData.dragging && UtilityEX.isClickBelowDragThreshold(eventData)) localAction();
+        }
+    }
+}

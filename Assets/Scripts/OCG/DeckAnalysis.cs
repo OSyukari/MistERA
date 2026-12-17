@@ -180,6 +180,7 @@ namespace MistEra.Duels
             else if (step is FusionAction) node.roles |= PieceRole.Summon;
             else if (step is TributeTokenAction || step is LinkWithTargetAction)
                 node.roles |= PieceRole.Summon | PieceRole.Remove;
+            else if (step is TokenAction) node.roles |= PieceRole.Summon;
             else if (step is LifeAction { opponent: true, amount: < 0 }) node.roles |= PieceRole.Damage;
             else if (step is RuleAction rule)
             {

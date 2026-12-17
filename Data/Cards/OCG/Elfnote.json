@@ -5,7 +5,7 @@
         "order": 91,
         "data": [
           {
-            "id": 12375297,
+            "id": 12375297, "ocgId": 12375297, "eraocgId": 28029, "category": 537133568,
             "name": "Elfnote Power Patron",
             "type": "Effect Monster",
             "tags": [
@@ -83,7 +83,8 @@
             ]
           },
           {
-            "id": 85976588,
+            "id": 85976588, "ocgId": 85976588, "eraocgId": 1966, "category": 262160,
+            "eraGender": "Female",
             "name": "Elfnote Fortuna",
             "type": "Effect Monster",
             "tags": [
@@ -163,7 +164,8 @@
             ]
           },
           {
-            "id": 13597785,
+            "id": 13597785, "ocgId": 13597785, "eraocgId": 1964, "category": 262672,
+            "eraGender": "Female",
             "name": "Elfnote Lucina",
             "type": "Effect Monster",
             "tags": [
@@ -242,7 +244,8 @@
             ]
           },
           {
-            "id": 59581480,
+            "id": 59581480, "ocgId": 59581480, "eraocgId": 1965, "category": 262148,
+            "eraGender": "Female",
             "name": "Elfnote Tinia",
             "type": "Effect Monster",
             "tags": [
@@ -313,7 +316,8 @@
             ]
           },
           {
-            "id": 56651978,
+            "id": 56651978, "ocgId": 56651978, "eraocgId": 11962, "category": 263184,
+            "eraGender": "Female",
             "name": "Elfnote Regina",
             "type": "Effect Monster",
             "tags": [
@@ -396,7 +400,7 @@
             ]
           },
           {
-            "id": 64491754,
+            "id": 64491754, "ocgId": 64491754, "eraocgId": 61964, "category": 17039360,
             "name": "Elfnotes: Welcome Home",
             "type": "Spell Card",
             "race": "Continuous",
@@ -469,7 +473,7 @@
             ]
           },
           {
-            "id": 24092792,
+            "id": 24092792, "ocgId": 24092792, "eraocgId": 81965, "category": 2147811328,
             "name": "Elfnotes: Rhapsodia of Madness",
             "type": "Trap Card",
             "race": "Continuous",
@@ -543,7 +547,7 @@
             ]
           },
           {
-            "id": 42302563,
+            "id": 42302563, "ocgId": 42302563, "eraocgId": 56001, "category": 270336,
             "name": "Elfnote Seraphim Strelitzia",
             "type": "Synchro Monster",
             "tags": [
@@ -622,7 +626,8 @@
             ]
           },
           {
-            "id": 97556336,
+            "id": 97556336, "ocgId": 97556336, "eraocgId": 1960, "category": 262688,
+            "eraGender": "Male",
             "name": "Medius the Pure",
             "type": "Effect Monster",
             "tags": [
@@ -695,7 +700,7 @@
             ]
           },
           {
-            "id": 66532962,
+            "id": 66532962, "ocgId": 66532962, "eraocgId": 50126, "category": 8208,
             "name": "Magistus Chorozo",
             "type": "Fusion Monster",
             "level": 4,
@@ -718,9 +723,6 @@
                     },
                     {
                       "type": "XYZ Monster"
-                    },
-                    {
-                      "type": "Xyz Monster"
                     },
                     {
                       "type": "Link Monster"
@@ -766,7 +768,7 @@
             ]
           },
           {
-            "id": 72336818,
+            "id": 72336818, "ocgId": 72336818, "eraocgId": 57117, "category": 16384,
             "name": "Pentestag",
             "type": "Link Monster",
             "race": "Cyberse",
@@ -790,7 +792,7 @@
             }
           },
           {
-            "id": 84271823,
+            "id": 84271823, "ocgId": 84271823, "category": 2,
             "name": "Puzzlomino, the Drop-n-Deleter",
             "type": "Link Monster",
             "race": "Spellcaster",
@@ -979,7 +981,7 @@
             ]
           },
           {
-            "id": 25661743,
+            "id": 25661743, "ocgId": 25661743, "eraocgId": 71241, "category": 66060,
             "name": "Prohibited Power Patron Portal - Terminus",
             "type": "Spell Card",
             "race": "Normal",
@@ -1049,7 +1051,8 @@
             ]
           },
           {
-            "id": 70488851,
+            "id": 70488851, "ocgId": 70488851, "eraocgId": 16960, "category": 33825285,
+            "eraGender": "Male",
             "name": "Vidolium the Unstable Power Patron of Unity",
             "type": "Pendulum Effect Monster",
             "race": "Fairy",

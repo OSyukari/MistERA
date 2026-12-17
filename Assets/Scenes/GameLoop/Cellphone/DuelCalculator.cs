@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using Card = CardsDB.CardInfo;
 using Hint = MistEra.Duels.EraDuelHost.ComboHint;
 
-public partial class scr_panel_Cellphone
+public abstract partial class scr_Menu_DuelCanvas
 {
     private EraDuelHost calculatorHost;
     private int calculatorRevision, calculatorViewer, calculatorStep;
@@ -33,7 +33,7 @@ public partial class scr_panel_Cellphone
         internal RectTransform root;
         internal Transform header, field, steps;
         internal scr_HoverableText title, summary;
-        internal scr_SelectableText toggle, execute;
+        internal scr_SelectableText toggle, execute, endboard, edit;
         internal readonly List<ComboOperation> rows = new List<ComboOperation>();
         internal int used;
     }
@@ -53,9 +53,13 @@ public partial class scr_panel_Cellphone
         calculatorHost = null;
         calculatorRoute = null;
         calculatorBound = false;
-        ClearBoardRows("CalcHeader");
-        ClearBoardRows("CalculatorGoals");
-        ClearBoardRows("CalcLines");
+        var calc = CalculatorView;
+        if (calc != null)
+        {
+            ClearRows(calc.headerRow);
+            ClearRows(calc.goalsRow);
+            ClearRows(calc.linesContent);
+        }
         ClearOperations();
     }
 
@@ -66,6 +70,8 @@ public partial class scr_panel_Cellphone
             var result = comboOperations[i];
             ((DuelButton)result.toggle.Validator).Bind(null, null);
             ((DuelButton)result.execute.Validator).Bind(null, null);
+            ((DuelButton)result.endboard.Validator).Bind(null, null);
+            ((DuelButton)result.edit.Validator).Bind(null, null);
             for (int n = 0; n < result.used; n++)
             {
                 var row = result.rows[n];
@@ -88,7 +94,6 @@ public partial class scr_panel_Cellphone
 
     private void RefreshCalculator()
     {
-        if (liveBoard) Zone("ComboCalculator").gameObject.SetActive(true);
         var host = liveBoard ? duelHost : null;
         var running = host?.RunningCombo;
         bool ready = !liveBoard || (running == null && host.CanCalculateCombo);
@@ -99,6 +104,9 @@ public partial class scr_panel_Cellphone
             calculatorViewer == viewer && calculatorReady == ready && calculatorRoute == running &&
             calculatorStep == step && calculatorStatus == host?.ComboStatus) return;
         ClearCalculator();
+        // Keep matching results and running searches across tab changes. Defer rebuilding
+        // a stale route until its viewport is active so the current step can scroll into view.
+        if (liveBoard && !showingCombo) return;
         calculatorBound = true;
         calculatorHost = host;
         calculatorRevision = revision;
@@ -115,7 +123,7 @@ public partial class scr_panel_Cellphone
     {
         if (!calculatorReady || calculating != null || learningDeck != null) return;
         var host = calculatorHost;
-        var goal = SelectedGoal(liveBoard);
+        var goals = SelectedGoals(liveBoard);
         if (!liveBoard) CancelCoverageRead();
         OpeningProgress coverage = null;
         using var request = new CancellationTokenSource();
@@ -132,9 +140,9 @@ public partial class scr_panel_Cellphone
         {
             // Both solvers take a snapshot before dispatching work. Keep localization on Unity's thread.
             hints = liveBoard
-                ? await host.CalculatePhasedGoalAsync(request.Token, goal, ReportProgress, calculatorPreset)
-                : await EraDuelHost.CalculatePhasedOpeningAsync(DuelCatalog.Current, draft,
-                    sampleHand.Select(card => card.id).ToArray(), goal, request.Token, ReportProgress,
+                ? await host.CalculatePhasedEndboardsAsync(request.Token, goals, ReportProgress, calculatorPreset)
+                : await EraDuelHost.CalculatePhasedEndboardsOpeningAsync(DuelCatalog.Current, draft,
+                    sampleHand.Select(card => card.id).ToArray(), goals, request.Token, ReportProgress,
                     LearningIdentity, value => coverage = value, UnsavedLearningDeck,
                     calculatorPreset, calculatorOpeningTurn);
         }
@@ -177,32 +185,61 @@ public partial class scr_panel_Cellphone
 
     private void DrawCalculation(List<Hint> hints, string status)
     {
+        var calc = CalculatorView;
         runOpening = null;
-        ClearBoardRows("CalcHeader");
-        ClearBoardRows("CalcLines");
+        ClearRows(calc.headerRow);
+        ClearRows(calc.linesContent);
         ClearOperations();
-        var lines = (RectTransform)Zone("CalcLines");
-        lines.anchoredPosition = Vector2.zero;
+        calc.linesContent.anchoredPosition = Vector2.zero;
         string assumptions = calculatorPreset != "standard" ? "phasedAssumptions" :
             liveBoard ? "assumptions" : "openingAssumptions";
-        FixedLabel("CalcHeader", "CalcTitle", CalcText("title"));
-        calculationButton = PrepareFixedButton("CalcHeader", "CalcAction");
-        canvasControls.PlaceRow(calculationButton.transform);
+        if (!liveBoard)
+        {
+            BindLabel(calc.headerRow, calc.titleLabel, CalcText("title"));
+            calc.titleLabel.transform.SetAsLastSibling();
+        }
+        else calc.titleLabel.gameObject.SetActive(false);
+        calculationButton = calc.actionButton;
+        RegisterPersistentButton(calculationButton);
+        calculationButton.gameObject.SetActive(true);
+        calculationButton.transform.SetAsLastSibling();
         ((FixedDuelButton)calculationButton.Validator).ShowCalculation(hints != null, assumptions);
         if (calculatorReady)
         {
-            DrawGoalSelector((RectTransform)Zone("CalculatorGoals"), liveBoard);
+            DrawGoalSelector(calc.goalsRow, liveBoard);
             if (liveBoard)
-                FixedAction("CalcLines", "CalcPreset", CalcText(calculatorPreset),
+            {
+                calc.openingPresetDropdown.gameObject.SetActive(false);
+                calc.learnButton.gameObject.SetActive(false);
+                BindButton(calc.linesContent, calc.presetButton, CalcText(calculatorPreset),
                     calculating == null ? CycleCalculatorPreset : null, CalcText("presetHint"));
-            else DrawLearningControls();
+                calc.presetButton.transform.SetAsLastSibling();
+            }
+            else
+            {
+                calc.presetButton.gameObject.SetActive(false);
+                DrawLearningControls();
+            }
             string turn = string.Format(CalcText("turn"), liveBoard ? calculatorHost.BoardTurn : calculatorOpeningTurn);
-            FixedAction("CalcLines", "CalcTurn", turn, !liveBoard && calculating == null ? ToggleCalculatorTurn : null,
+            BindButton(calc.linesContent, calc.turnButton, turn, !liveBoard && calculating == null ? ToggleCalculatorTurn : null,
                 liveBoard ? null : CalcText("turnHint"));
+            calc.turnButton.transform.SetAsLastSibling();
         }
-        FixedLabel("CalcLines", "CalcStatus", CalcText(status == "assumptions" ? assumptions : status));
+        else
+        {
+            calc.openingPresetDropdown.gameObject.SetActive(false);
+            calc.learnButton.gameObject.SetActive(false);
+            calc.presetButton.gameObject.SetActive(false);
+            calc.turnButton.gameObject.SetActive(false);
+        }
+        BindLabel(calc.linesContent, calc.statusLabel, CalcText(status == "assumptions" ? assumptions : status));
+        calc.statusLabel.transform.SetAsLastSibling();
         if (status == "interrupted" && calculatorHost?.ComboReason != null)
-            FixedLabel("CalcLines", "CalcReason", CalcText(calculatorHost.ComboReason));
+        {
+            BindLabel(calc.linesContent, calc.reasonLabel, CalcText(calculatorHost.ComboReason));
+            calc.reasonLabel.transform.SetAsLastSibling();
+        }
+        else calc.reasonLabel.gameObject.SetActive(false);
 
         if (calculatorRoute != null)
         {
@@ -211,8 +248,20 @@ public partial class scr_panel_Cellphone
                 DrawComboResult(calculatorRoute, 0, calculatorStep);
             return;
         }
+        if (!calculatorReady) return;
+        // The solver indexes the active snapshot, which excludes disabled rows.
+        int selected = 0;
+        foreach (var goal in liveBoard ? duelHost.ViewerGoals : draft.Goals)
+        {
+            bool enabled = GoalActive(goal);
+            var match = enabled ? hints?.Find(h => h.endboardIndex == selected) : null;
+            DrawComboResult(match, 0, -1, goal, enabled && hints != null);
+            if (enabled) selected++;
+        }
         if (hints == null) return;
-        for (int i = 0; i < hints.Count; i++) DrawComboResult(hints[i], i + 1, -1);
+        int number = 0;
+        foreach (var hint in hints)
+            if (hint.endboardIndex < 0) DrawComboResult(hint, ++number, -1);
     }
 
     private scr_SelectableText RegisterComboButton(Transform parent, string name)
@@ -230,16 +279,19 @@ public partial class scr_panel_Cellphone
         button.SetText(text);
     }
 
-    private void DrawComboResult(Hint hint, int index, int active)
+    private void DrawComboResult(Hint hint, int index, int active, DuelDecks.Goal goal = null,
+        bool searched = false)
     {
         if (usedOperations == comboOperations.Count)
         {
-            var root = (RectTransform)Instantiate(CardPrefab("ComboResult"), Zone("CalcLines"), false).transform;
+            var root = (RectTransform)Instantiate(CardPrefab("ComboResult"), CalculatorView.linesContent, false).transform;
             var header = root.Find("ResultHeader");
             comboOperations.Add(new ComboResult {
                 root = root, header = header,
                 title = header.Find("ResultTitle").GetComponent<scr_HoverableText>(),
                 summary = root.Find("ResultSummary").GetComponent<scr_HoverableText>(),
+                endboard = RegisterComboButton(header, "EndboardToggle"),
+                edit = RegisterComboButton(header, "EndboardEdit"),
                 toggle = RegisterComboButton(header, "ResultToggle"),
                 execute = RegisterComboButton(header, "ResultExecute"),
                 field = root.Find("ResultField"),
@@ -248,9 +300,30 @@ public partial class scr_panel_Cellphone
         }
         var result = comboOperations[usedOperations++];
         result.root.gameObject.SetActive(true);
-        canvasControls.PlaceRow(result.root);
+        result.root.SetAsLastSibling();
         result.header.gameObject.SetActive(active < 0);
-        result.summary.gameObject.SetActive(active < 0);
+        result.summary.gameObject.SetActive(active < 0 && (hint != null || searched));
+        result.title.gameObject.SetActive(goal == null);
+        result.endboard.gameObject.SetActive(goal != null);
+        result.edit.gameObject.SetActive(goal != null);
+        if (goal != null)
+        {
+            bool writable = !liveBoard && !ReadOnlyDeck;
+            BindComboButton(result.endboard, GoalText("entry", goal.Name,
+                GoalText(GoalActive(goal) ? "active" : "inactive")), () => ToggleEndboard(goal),
+                GoalText(writable ? "activeHint" : "temporaryHint"));
+            BindComboButton(result.edit, GoalText(writable ? "edit" : "view"), () => OpenGoalEditor(liveBoard, goal));
+            if (hint == null)
+            {
+                result.field.gameObject.SetActive(false);
+                result.steps.gameObject.SetActive(false);
+                result.execute.gameObject.SetActive(false);
+                result.toggle.gameObject.SetActive(true);
+                BindComboButton(result.toggle, CalcText("expandRoute"), null);
+                if (searched) result.summary.SetText(GoalText("unreachable"));
+                return;
+            }
+        }
         if (active >= 0)
         {
             result.field.gameObject.SetActive(false);
@@ -261,9 +334,11 @@ public partial class scr_panel_Cellphone
 
         bool hasSteps = hint.steps.Count != 0;
         var plan = hint.lab?.opponentTurn;
-        result.title.SetText(hasSteps || plan != null
-            ? string.Format(CalcText(hint.layout > 0 ? "layout" : "result"), index, hint.layout)
-            : CalcText("satisfied"));
+        string goalName = hint.goal?.Name;
+        result.title.SetText(!hasSteps && plan == null ? CalcText("satisfied") :
+            string.IsNullOrEmpty(goalName) ? string.Format(CalcText("result"), index) :
+            GoalText("result", index, goalName));
+        result.title.SetExternalTooltip(goalName);
         if (plan == null)
             result.summary.SetText(string.Format(CalcText("summary"), hint.monsters, hint.hand, hint.grave,
                 hint.disruptions, hint.damage, hint.summons, hint.actions, hint.power));
@@ -277,9 +352,10 @@ public partial class scr_panel_Cellphone
 
         // Live play keeps the field in view. A builder route starts with just its
         // summary, and creates both the evaluation and action rows on first open.
-        bool live = liveBoard;
+        bool live = liveBoard && goal == null;
         bool hasField = plan != null || hint.field.Count > 0;
-        bool hasActions = hasSteps || plan != null;
+        bool satisfied = goal != null && !hasSteps && plan == null;
+        bool hasActions = hasSteps || plan != null || satisfied;
         if (live && hasField) DrawComboField(result, hint);
         bool expanded = false, populated = false;
         void Toggle()
@@ -289,7 +365,8 @@ public partial class scr_panel_Cellphone
             if (!populated)
             {
                 if (!live && hasField) DrawComboField(result, hint);
-                if (hasActions) DrawComboSteps(result, hint, -1);
+                if (satisfied) OperationLine(result, result.steps, CalcText("satisfied"), null, null, false);
+                else if (hasActions) DrawComboSteps(result, hint, -1);
                 populated = true;
             }
         }
@@ -368,7 +445,7 @@ public partial class scr_panel_Cellphone
         // Keep the hypothetical response out of the live auto-play step index.
         if (preview) DrawProjectedTurn(result, hint);
         if (current == null) return;
-        var content = (RectTransform)Zone("CalcLines");
+        var content = CalculatorView.linesContent;
         LayoutRebuilder.ForceRebuildLayoutImmediate(content);
         float viewport = ((RectTransform)content.parent).rect.height;
         var edge = current.TransformPoint(Vector3.up * current.rect.yMax);
@@ -474,7 +551,7 @@ public partial class scr_panel_Cellphone
         var row = result.rows[result.used++];
         if (row.root.parent != parent) row.root.SetParent(parent, false);
         row.root.gameObject.SetActive(true);
-        canvasControls.PlaceRow(row.root);
+        row.root.SetAsLastSibling();
         row.highlight.SetActive(active);
         if (first?.id == 0) label += " " + (liveBoard ? EraDuelHost.BoardText("Hidden") : CalcText("anyCard"));
         if (second?.id == 0) label += " " + (liveBoard ? EraDuelHost.BoardText("Hidden") : CalcText("anyCard"));
@@ -489,14 +566,13 @@ public partial class scr_panel_Cellphone
         bool known = card != null && card.id != 0;
         button.gameObject.SetActive(known);
         if (!known) return;
-        string tip = string.Join("\n", CardData(card, CardActor(card), null));
+        string tip = liveBoard ? Description(card) : string.Join("\n", CardData(card, CardActor(card), null));
         BindComboButton(button, DuelNames.Card(card), () => {
             if (liveBuilder)
             {
                 showingDeckInfo = false;
                 selectedCard = card;
             }
-            else Zone("CardInfo").gameObject.SetActive(true);
             Preview(card);
         }, tip);
     }

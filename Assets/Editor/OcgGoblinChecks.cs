@@ -1,0 +1,760 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using MistEra.Duels.Ocg;
+using NUnit.Framework;
+
+// Per-card automated tests for all 13 ERA Goblin Lua scripts (Data/OcgScriptsEra/c*.lua).
+// Verifies Master Rule mechanics, Xyz Material Tokens (100050), persistent slave monsters (100051-100067),
+// stored character persistence, and StageNotify ("duel:<cardId>:<trigger>") doer/receiver payloads.
+public static class OcgGoblinChecks
+{
+    struct TriggerHit
+    {
+        public string Id;
+        public int Seat;
+        public int Doer;
+        public int Counters;
+        public int TargetCount;
+        public int FirstTarget;
+    }
+
+    static readonly List<string> scriptErrors = new List<string>();
+    static int serial;
+
+    static void Init()
+    {
+        string data = Path.Combine(Directory.GetParent(UnityEngine.Application.dataPath).FullName, "Data");
+        OcgLibrary.InitializeDefault(data);
+        string eraDir = Path.Combine(data, "Cards", "ERAOCG_nsfw");
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraGoblin.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraSlaveTokens.json")));
+        OcgLibrary.ScriptError -= OnScriptError;
+        OcgLibrary.ScriptError += OnScriptError;
+        scriptErrors.Clear();
+    }
+
+    static void OnScriptError(IntPtr duel, string text) { lock (scriptErrors) scriptErrors.Add(text); }
+
+    // Runs a scripted scenario, answering prompts with `decide` and collecting all Stage.Notify("duel:...") hits.
+    static (OcgBoard board, List<TriggerHit> hits) RunScenario(string setupLua, Func<OcgPrompt, int, OcgReply?> decide, int maxSteps = 80)
+    {
+        Init();
+        string name = "ocggoblinchecks_" + System.Threading.Interlocked.Increment(ref serial) + ".lua";
+        OcgLibrary.SetVirtualScript(name, setupLua);
+        var hits = new List<TriggerHit>();
+        var board = new OcgBoard();
+        using (var duel = OcgDuel.Create(1000 + (uint)serial))
+        {
+            Assert.IsTrue(duel.LoadScript("./script/era.lua"), "load era.lua");
+            Assert.IsTrue(duel.LoadScript(name), "load scenario " + name);
+            duel.Start();
+            var vals = new List<int>();
+            var prompt = new OcgPrompt();
+            int promptIndex = 0;
+            for (int step = 0; step < maxSteps; step++)
+            {
+                duel.Process();
+                var b = duel.Buffer;
+                bool stopped = false;
+                for (int o = 0; o < duel.Length;)
+                {
+                    int len = OcgMsg.Length(b, o);
+                    if (len <= 0) break;
+                    if (b[o] == OcgMsg.StageNotify)
+                    {
+                        string text = OcgStage.ReadNotify(b, o, out int player, vals);
+                        hits.Add(new TriggerHit
+                        {
+                            Id = text,
+                            Seat = player,
+                            Doer = vals.Count > 0 ? vals[0] : 0,
+                            Counters = vals.Count > 1 ? vals[1] : 0,
+                            TargetCount = vals.Count > 2 ? vals[2] : 0,
+                            FirstTarget = vals.Count > 4 ? vals[4] : 0
+                        });
+                    }
+                    else if (OcgPrompt.IsPrompt(b[o]))
+                    {
+                        prompt.Parse(b, o);
+                        var reply = decide(prompt, promptIndex++);
+                        if (!reply.HasValue) { stopped = true; break; }
+                        duel.Respond(reply.Value);
+                    }
+                    o += len;
+                }
+                if (stopped || duel.Ended) break;
+            }
+            board.Read(duel, true);
+        }
+        OcgLibrary.RemoveVirtualScript(name);
+        Assert.IsEmpty(scriptErrors, string.Join("\n", scriptErrors));
+        foreach (var h in hits)
+            EraEventChecks.AssertDuelNotifyMatchesComPolarity(h.Id, h.Doer, h.FirstTarget);
+        return (board, hits);
+    }
+
+    static bool HasHit(List<TriggerHit> hits, string id, out TriggerHit found)
+    {
+        foreach (var h in hits) if (h.Id == id) { found = h; return true; }
+        found = default;
+        return false;
+    }
+
+    static int FindAct(OcgPrompt p, uint code)
+    {
+        for (int i = 0; i < p.Activatable.Count; i++) if (p.Activatable[i].Card.Code == code) return i;
+        return -1;
+    }
+
+    static int FindCard(OcgPrompt p, uint code)
+    {
+        for (int i = 0; i < p.Cards.Count; i++) if (p.Cards[i].Card.Code == code) return i;
+        return -1;
+    }
+
+    static int CountMZone(OcgPlayerBoard pb, uint code)
+    {
+        int n = 0;
+        foreach (var c in pb.MZone) if (c != null && c.Code == code) n++;
+        return n;
+    }
+
+    static OcgCardInfo FindMZone(OcgPlayerBoard pb, uint code)
+    {
+        foreach (var c in pb.MZone) if (c != null && c.Code == code) return c;
+        return null;
+    }
+
+    static OcgCardInfo FindInList(List<OcgCardInfo> list, uint code)
+    {
+        foreach (var c in list) if (c != null && c.Code == code) return c;
+        return null;
+    }
+
+    static OcgReply DefaultSelect(OcgPrompt p)
+    {
+        if (p.Kind == OcgPromptKind.SelectPosition)
+        {
+            byte pos = 1;
+            for (byte bit = 1; bit <= 8; bit <<= 1) if ((p.Mask & bit) != 0) { pos = bit; break; }
+            return p.Position(pos);
+        }
+        if (p.Kind == OcgPromptKind.SelectPlace)
+        {
+            var places = new List<OcgPlace>();
+            p.AvailablePlaces(places);
+            return p.Place(new[] { places[0] });
+        }
+        if (p.Kind == OcgPromptKind.SelectCard || p.Kind == OcgPromptKind.SelectTribute)
+        {
+            var idx = new List<int>();
+            for (int i = 0; i < Math.Max(1, p.Min); i++) idx.Add(i);
+            return p.Select(idx);
+        }
+        if (p.Kind == OcgPromptKind.EffectYesNo || p.Kind == OcgPromptKind.YesNo) return p.Yes();
+        if (p.Kind == OcgPromptKind.Option) return p.Choose(0);
+        if (p.Kind == OcgPromptKind.SelectChain) return p.Activatable.Count > 0 ? p.Chain(0) : p.Pass();
+        return p.Pass();
+    }
+
+    const string GenderHeader = "EraGenderTable={[39650]=2,[39651]=2,[39652]=2,[39653]=2,[59650]=2,[59651]=2,[59652]=1,[59655]=1,[66676]=1,[14558127]=1,[72270339]=1}\n";
+
+    [Test]
+    public static void Goblin_39650_AmbushSquad()
+    {
+        // ① Quick SS from hand when opp controls female; ② destroyed -> SS other Goblin + weaken opp female
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39650,0,0,LOCATION_HAND,0,POS_FACEDOWN)
+Debug.AddCard(39651,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(39652,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(53129443,0,0,LOCATION_HAND,0,POS_FACEDOWN) -- Dark Hole
+Debug.AddCard(14558127,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39651,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool summoned = false, holed = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!summoned) { int i = FindAct(p, 39650); Assert.GreaterOrEqual(i, 0, "39650 hand Quick SS offered"); summoned = true; return p.Activate(i); }
+                if (!holed) { int i = FindAct(p, 53129443); Assert.GreaterOrEqual(i, 0, "Dark Hole offered"); holed = true; return p.Activate(i); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                if (!holed) return p.Pass();
+                int i = FindAct(p, 39650);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(summoned && holed, "39650 summoned then destroyed");
+        Assert.IsNotNull(FindMZone(board.Players[0], 39651) ?? FindMZone(board.Players[0], 39652), "39650 ② summoned another Goblin from Deck");
+    }
+
+    [Test]
+    public static void Goblin_39651_HypnosisSquad()
+    {
+        // ① On Normal Summon SS Goblin from GY; ② End Phase steals opp female (ATK <= Goblin total) + capture event
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39651,0,0,LOCATION_HAND,0,POS_FACEDOWN)
+Debug.AddCard(39650,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(39652,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(14558127,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39652,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool ns = false, ended = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!ns) { ns = true; return p.Summon(0); }
+                if (!ended) { ended = true; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 39651);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsNotNull(FindMZone(board.Players[0], 39650), "39651 ① revived 39650 from GY");
+        Assert.IsNotNull(FindMZone(board.Players[0], 14558127), "39651 ② stole opp female at End Phase");
+        Assert.IsTrue(HasHit(hits, "duel:39651:capture", out var h), "duel:39651:capture fired");
+        Assert.AreEqual(39651, h.Doer);
+        Assert.AreEqual(14558127, h.FirstTarget);
+    }
+
+    [Test]
+    public static void Goblin_39652_TrainingSquad()
+    {
+        // ① Steal opp female + equip self + train event; ③ return to hand -> transform into persistent slave + search Goblin + transform event
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39652,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(66676,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        int acts = 0;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                int i = FindAct(p, 39652);
+                if (i >= 0 && acts < 2) { acts++; return p.Activate(i); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        Assert.AreEqual(2, acts, "39652 ① train then ③ transform both activated");
+        var slave = FindMZone(board.Players[0], 100051);
+        Assert.IsNotNull(slave, "66676 Spellcaster transformed into 100051 slave");
+        Assert.AreEqual(66676u, slave.CurrentCode, "slave displays stored character 66676");
+        Assert.IsNotNull(FindInList(board.Players[0].Hand, 39652), "39652 returned to hand");
+        Assert.IsNotNull(FindInList(board.Players[0].Hand, 39650), "39652 ③ searched 39650");
+        Assert.IsTrue(HasHit(hits, "duel:39652:train", out var t1) && t1.Doer == 39652 && t1.FirstTarget == 66676, "train event");
+        Assert.IsTrue(HasHit(hits, "duel:39652:transform", out var t2) && t2.Doer == 39652 && t2.FirstTarget == 66676, "transform event");
+    }
+
+    [Test]
+    public static void Goblin_39653_PickpocketSquad()
+    {
+        // ① Reveal in hand -> send to GY + search Goblin card; ② battle female -> negate attack + disable + stop event
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39653,0,0,LOCATION_HAND,0,POS_FACEDOWN)
+Debug.AddCard(39653,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(79651,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(14558127,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool searched = false, enteredBp = false, attacked = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!searched) { int i = FindAct(p, 39653); Assert.GreaterOrEqual(i, 0, "39653 ① hand search"); searched = true; return p.Activate(i); }
+                if (!enteredBp) { enteredBp = true; return p.BattlePhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (!attacked && p.Attackers.Count > 0) { attacked = true; return p.Attack(0); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 39653);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsNotNull(FindInList(board.Players[0].Hand, 79651), "39653 ① searched 79651");
+        Assert.IsNotNull(FindInList(board.Players[0].Grave, 39653), "39653 ① sent self to GY");
+        Assert.IsTrue(HasHit(hits, "duel:39653:stop", out var h) && h.Doer == 39653 && h.FirstTarget == 14558127, "39653 ② stop event");
+    }
+
+    [Test]
+    public static void Goblin_59650_GoblinAlpha()
+    {
+        // ① Battle Phase Quick SS from Extra Deck + equip opp female + equip event; ② forces female DEF + burn on DEF attack
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39650,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39651,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(59650,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(39652,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(14558127,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(66676,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool bp = false, summoned = false, attacked = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!bp) { bp = true; return p.BattlePhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (!summoned) { int i = FindAct(p, 59650); Assert.GreaterOrEqual(i, 0, "59650 Battle Phase SS offered"); summoned = true; return p.Activate(i); }
+                if (!attacked && p.Attackers.Count > 0) { attacked = true; return p.Attack(0); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        Assert.IsNotNull(FindMZone(board.Players[0], 59650), "59650 summoned to MZone");
+        Assert.IsTrue(HasHit(hits, "duel:59650:equip", out var eq) && eq.Doer == 59650 && eq.FirstTarget == 14558127, "59650 equip event");
+        Assert.Less(board.Players[1].LP, 8000, "59650 ② inflicted battle damage on DEF attack");
+        Assert.IsTrue(HasHit(hits, "duel:59650:attack", out _), "59650 ② attack event");
+    }
+
+    [Test]
+    public static void Goblin_59651_GoblinsCrowd()
+    {
+        // ① SS 2 Lv<=4 Goblins from GY; ③ End Phase equip opp female + copy ATK + equip event
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(59651,0,0,LOCATION_MZONE,5,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(39651,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(39652,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(72270339,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK) -- Diabellstar 2500 ATK
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool revived = false, ended = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!revived) { int i = FindAct(p, 59651); Assert.GreaterOrEqual(i, 0, "59651 ① revive 2 offered"); revived = true; return p.Activate(i); }
+                if (!ended) { ended = true; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 59651);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsNotNull(FindMZone(board.Players[0], 39650), "59651 ① revived 39650");
+        Assert.IsNotNull(FindMZone(board.Players[0], 39651), "59651 ① revived 39651");
+        var crowd = FindMZone(board.Players[0], 59651);
+        Assert.AreEqual(2500, crowd.Attack, "59651 ③ ATK became equipped Diabellstar's 2500");
+        Assert.IsTrue(HasHit(hits, "duel:59651:equip", out var eq) && eq.Doer == 59651 && eq.FirstTarget == 72270339, "59651 ③ equip event");
+    }
+
+    [Test]
+    public static void Goblin_59652_PrincessGoblin()
+    {
+        // Alt-summon + ① detach 100050 (vanishes!) search + ② BP destroy opp Male +1 token + ③ EP +1 token & +300 ATK
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39650,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39651,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(59652,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(39652,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(14558127,1,1,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(39653,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK) -- opp Male
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool summoned = false, searched = false, bp = false, ep = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!summoned) { int i = FindAct(p, 59652); Assert.GreaterOrEqual(i, 0, "59652 alt-summon offered"); summoned = true; return p.Activate(i); }
+                if (!searched) { int i = FindAct(p, 59652); Assert.GreaterOrEqual(i, 0, "59652 ① detach search offered"); searched = true; return p.Activate(i); }
+                if (!bp) { bp = true; return p.BattlePhase(); }
+                if (!ep) { ep = true; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand) return p.Main2();
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 59652);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        var pr = FindMZone(board.Players[0], 59652);
+        Assert.IsNotNull(pr, "59652 on field");
+        Assert.AreEqual(14558127u, pr.CurrentCode, "59652 stored 14558127");
+        Assert.AreEqual(2, pr.Overlay.Count, "1 detached (vanished), +1 from BP attach, +1 from EP boost = 2");
+        Assert.IsNull(FindInList(board.Players[0].Grave, 100050), "detached 100050 vanished, not in GY");
+        Assert.AreEqual(2400, pr.Attack, "59652 gained +300 ATK at End Phase");
+        Assert.IsTrue(HasHit(hits, "duel:59652:birth", out _), "birth event");
+        Assert.IsTrue(HasHit(hits, "duel:59652:attach", out var att) && att.Doer == 39653 && att.FirstTarget == 14558127, "attach event: opp Male -> stored female");
+        Assert.IsTrue(HasHit(hits, "duel:59652:boost", out var bst) && bst.Doer == 39651 && bst.FirstTarget == 14558127, "boost event: Male Goblin -> stored female");
+    }
+
+    [Test]
+    public static void Goblin_59655_DiabellGoblinRiders()
+    {
+        // Alt-summon over Diabellstar (72270339) + ② EP send Sinful Spoils (79653) & attach 100050
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39650,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(59655,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(79653,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(72270339,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK) -- opp Diabellstar
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool summoned = false, ended = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!summoned) { int i = FindAct(p, 59655); Assert.GreaterOrEqual(i, 0, "59655 alt-summon over opp Diabellstar"); summoned = true; return p.Activate(i); }
+                if (!ended) { ended = true; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 59655);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        var riders = FindMZone(board.Players[0], 59655);
+        Assert.IsNotNull(riders, "59655 summoned");
+        Assert.AreEqual(72270339u, riders.CurrentCode, "59655 stored Diabellstar");
+        Assert.AreEqual(2, riders.Overlay.Count, "1 from alt-summon + 1 from EP Sinful Spoils send");
+        Assert.IsNotNull(FindInList(board.Players[0].Grave, 79653), "79653 sent from Deck to GY");
+        Assert.IsTrue(HasHit(hits, "duel:59655:attach", out var att) && att.Doer == 39650 && att.FirstTarget == 72270339, "59655 attach event: Male Goblin -> Diabellstar");
+    }
+
+    [Test]
+    public static void Goblin_66676_GoblinAstellar()
+    {
+        // ① Normal Summon -> search Goblin; ② send Spellcaster from Deck to GY, become Level 2 + levelTwo event
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(66676,0,0,LOCATION_HAND,0,POS_FACEDOWN)
+Debug.AddCard(39650,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(72270339,0,0,LOCATION_DECK,0,POS_FACEDOWN) -- Spellcaster
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool ns = false, lv2 = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!ns) { ns = true; return p.Summon(0); }
+                if (!lv2) { int i = FindAct(p, 66676); Assert.GreaterOrEqual(i, 0, "66676 ② level-2 offered"); lv2 = true; return p.Activate(i); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 66676);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        var ast = FindMZone(board.Players[0], 66676);
+        Assert.IsNotNull(ast, "66676 on field");
+        Assert.AreEqual(2u, ast.Level, "66676 became Level 2");
+        Assert.IsNotNull(FindInList(board.Players[0].Hand, 39650), "66676 ① searched 39650");
+        Assert.IsNotNull(FindInList(board.Players[0].Grave, 72270339), "66676 ② sent Spellcaster to GY");
+        Assert.IsTrue(HasHit(hits, "duel:66676:levelTwo", out _), "levelTwo event fired");
+    }
+
+    [Test]
+    public static void Goblin_79651_GoblinsDen()
+    {
+        // Activate Field Spell -> ① recover Goblin from GY -> ② Male Goblin attacks directly past opp monster + den event
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(79651,0,0,LOCATION_HAND,0,POS_FACEDOWN)
+Debug.AddCard(39650,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39651,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(39652,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(14558127,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        int denActs = 0;
+        bool bp = false, attacked = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                int i = FindAct(p, 79651);
+                if (i >= 0 && denActs < 2) { denActs++; return p.Activate(i); }
+                if (!bp) { bp = true; return p.BattlePhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (!attacked && p.Attackers.Count > 0) { attacked = true; return p.Attack(0); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.YesNo) return p.Yes(); // direct attack yes/no
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        Assert.IsNotNull(FindInList(board.Players[0].Hand, 39651), "79651 ① recovered 39651 from GY");
+        Assert.AreEqual(7000, board.Players[1].LP, "79651 ② direct attack dealt 1000 damage");
+        Assert.IsTrue(HasHit(hits, "duel:79651:den", out var den) && den.Doer == 39650 && den.Counters == 1000, "79651 den event");
+    }
+
+    [Test]
+    public static void Goblin_79652_RUMCoronation()
+    {
+        // Banishes opp female -> Xyz Summons 59652 (even if 59652 previously stored someone else!) + 100050 + crown event
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(79652,0,0,LOCATION_HAND,0,POS_FACEDOWN)
+Debug.AddCard(39650,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+local pr=Debug.AddCard(59652,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(39651,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(14558127,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Era.SetStoredCharacter(pr,pr,66676,1)
+Debug.ReloadFieldEnd()";
+        bool activated = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!activated) { int i = FindAct(p, 79652); Assert.GreaterOrEqual(i, 0, "79652 offered even with stored char on 59652"); activated = true; return p.Activate(i); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        var pr = FindMZone(board.Players[0], 59652);
+        Assert.IsNotNull(pr, "59652 summoned by RUM");
+        Assert.AreEqual(14558127u, pr.CurrentCode, "59652 overwrote stored char with 14558127");
+        Assert.AreEqual(1, pr.Overlay.Count, "59652 received 1 Xyz Material Token");
+        Assert.IsTrue(HasHit(hits, "duel:79652:crown", out var cr) && cr.Doer == 39650 && cr.FirstTarget == 14558127, "crown event");
+    }
+
+    [Test]
+    public static void Goblin_79653_SinfulSpoilsReins()
+    {
+        // ① Send Goblin from Deck & equip to female Xyz + rope event; ② detach 1 to protect Goblin from Dark Hole; ③ GY detach 1 to return to hand
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(79653,0,0,LOCATION_HAND,0,POS_FACEDOWN)
+Debug.AddCard(79653,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(53129443,0,0,LOCATION_HAND,0,POS_FACEDOWN) -- Dark Hole
+local pr=Debug.AddCard(59652,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(39651,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()
+local e=Effect.GlobalEffect()
+e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e:SetCode(EVENT_ADJUST)
+e:SetOperation(function(e,tp) e:Reset() Era.AddXyzMaterial(pr,0,2) end)
+Duel.RegisterEffect(e,0)";
+        bool equipped = false, holed = false, recovered = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!equipped)
+                {
+                    for (int i = 0; i < p.Activatable.Count; i++)
+                        if (p.Activatable[i].Card.Code == 79653 && p.Activatable[i].Card.Location == OcgLocation.Hand)
+                        { equipped = true; return p.Activate(i); }
+                }
+                if (!holed) { int i = FindAct(p, 53129443); holed = true; return p.Activate(i); }
+                if (!recovered)
+                {
+                    for (int i = 0; i < p.Activatable.Count; i++)
+                        if (p.Activatable[i].Card.Code == 79653 && p.Activatable[i].Card.Location == OcgLocation.Grave)
+                        { recovered = true; return p.Activate(i); }
+                }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        var pr = FindMZone(board.Players[0], 59652);
+        Assert.IsNotNull(pr, "59652 survived Dark Hole via 79653 ② replacement");
+        Assert.AreEqual(0, pr.Overlay.Count, "1 detached for ② protection, 1 detached for ③ GY recovery");
+        Assert.IsNotNull(FindInList(board.Players[0].Hand, 79653), "79653 ③ returned to hand from GY");
+        Assert.IsTrue(HasHit(hits, "duel:79653:rope", out var rp) && rp.FirstTarget == 59652, "rope event");
+    }
+
+    [Test]
+    public static void Goblin_99651_HostageCrisis()
+    {
+        // ① Opp Battle Phase: SS opp GY female (negated) & skip BP + rescue event; ② End Phase: banish from GY & steal opp hand + takeHand event
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39650,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39651,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(39652,0,0,LOCATION_HAND,0,POS_FACEDOWN) -- will be stolen by P1's 99651
+Debug.AddCard(39650,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(99651,1,1,LOCATION_SZONE,0,POS_FACEDOWN)
+Debug.AddCard(14558127,0,0,LOCATION_GRAVE,0,POS_FACEUP) -- P0's GY female
+Debug.AddCard(39651,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool bp = false, ended = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!bp) { bp = true; return p.BattlePhase(); }
+                if (!ended) { ended = true; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand) return p.Main2();
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 99651);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsNotNull(FindMZone(board.Players[1], 14558127), "99651 ① summoned opp GY female to P1's field");
+        Assert.IsNotNull(FindInList(board.Players[1].Removed, 99651), "99651 ② banished itself from GY");
+        Assert.IsNotNull(FindInList(board.Players[1].Hand, 39652), "99651 ② stole card from opp hand");
+        Assert.IsTrue(HasHit(hits, "duel:99651:rescue", out var rs) && rs.Doer == 39650 && rs.FirstTarget == 14558127, "rescue event");
+        Assert.IsTrue(HasHit(hits, "duel:99651:takeHand", out _), "takeHand event");
+    }
+
+    [Test]
+    public static void GoblinBiker_InteropWithEraGoblins()
+    {
+        Init();
+        uint[] bikers = { 24079759, 27868563, 51473858, 64257161, 55320758, 90711610, 29111045, 64327901, 90946420, 15094540, 50311058, 34001672, 44241999, 46014517, 71100270 };
+        foreach (uint id in bikers)
+            Assert.IsTrue(OcgDuelHost.Supports(id), "Goblin Biker supported: " + id);
+
+        // 1) Official 90711610 (Grand Entrance) searches ERA Goblin 39650 from Deck;
+        // 2) ERA 39653 (Pickpocket) searches official Goblin Biker 24079759 from Deck;
+        // 3) ERA 39650 (Ambush Squad) Special Summons from hand because opp controls female Goblin Biker 64257161 (Mean Merciless).
+        string lua = @"
+EraGenderTable={[39650]=2,[39653]=2,[24079759]=2,[64257161]=1}
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(90711610,0,0,LOCATION_HAND,0,POS_FACEDOWN) -- Goblin Biker Grand Entrance
+Debug.AddCard(39653,0,0,LOCATION_HAND,0,POS_FACEDOWN)    -- ERA Goblin Pickpocket
+Debug.AddCard(39650,0,0,LOCATION_DECK,0,POS_FACEDOWN)    -- ERA Goblin Ambush (only Goblin monster for Grand Entrance if we pick it)
+Debug.AddCard(24079759,0,0,LOCATION_DECK,0,POS_FACEDOWN) -- Goblin Biker Dugg Charger
+Debug.AddCard(64257161,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK) -- Female Goblin Biker Mean Merciless
+Debug.AddCard(24079759,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool entrance = false, pickpocket = false, ambush = false;
+        var (board, _) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!entrance) { int i = FindAct(p, 90711610); Assert.GreaterOrEqual(i, 0, "Grand Entrance offered"); entrance = true; return p.Activate(i); }
+                if (!pickpocket) { int i = FindAct(p, 39653); Assert.GreaterOrEqual(i, 0, "ERA 39653 offered"); pickpocket = true; return p.Activate(i); }
+                if (!ambush) { int i = FindAct(p, 39650); Assert.GreaterOrEqual(i, 0, "ERA 39650 hand Quick SS offered off female Mean Merciless"); ambush = true; return p.Activate(i); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectCard)
+            {
+                // For Grand Entrance, pick ERA Goblin 39650; for Pickpocket, pick Goblin Biker 24079759
+                int idx = entrance && !pickpocket ? FindCard(p, 39650) : FindCard(p, 24079759);
+                return p.Select(new[] { idx >= 0 ? idx : 0 });
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(entrance && pickpocket && ambush, "all three interop steps executed");
+        Assert.IsNotNull(FindMZone(board.Players[0], 39650), "ERA 39650 searched by Grand Entrance and SS'd off Mean Merciless");
+        Assert.IsNotNull(FindInList(board.Players[0].Hand, 24079759), "Goblin Biker 24079759 searched by ERA 39653");
+    }
+
+    [Test]
+    public static void GoblinBiker_PresetDeckPlayout()
+    {
+        Init();
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        var gb = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "Presets", "Decks", "OCG", "GoblinBiker.json")));
+        var era = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "Presets", "Decks", "ERAOCG", "EraGoblin.json")));
+        void ReadDeck(Newtonsoft.Json.Linq.JObject obj, out uint[] main, out uint[] extra)
+        {
+            var m = new List<uint>(); var e = new List<uint>();
+            foreach (var x in (Newtonsoft.Json.Linq.JArray)obj["main"])
+            {
+                uint id = (uint)x["id"]; int n = (int)x["copies"];
+                Assert.IsTrue(OcgDuelHost.Supports(id), "Unsupported main card: " + id);
+                for (int i = 0; i < n; i++) m.Add(id);
+            }
+            foreach (var x in (Newtonsoft.Json.Linq.JArray)obj["extra"])
+            {
+                uint id = (uint)x["id"]; int n = (int)x["copies"];
+                Assert.IsTrue(OcgDuelHost.Supports(id), "Unsupported extra card: " + id);
+                for (int i = 0; i < n; i++) e.Add(id);
+            }
+            Assert.AreEqual(40, m.Count, "40 main");
+            Assert.AreEqual(15, e.Count, "15 extra");
+            main = m.ToArray(); extra = e.ToArray();
+        }
+        ReadDeck(gb, out var gbMain, out var gbExtra);
+        ReadDeck(era, out var eraMain, out var eraExtra);
+        var all = new List<uint>(gbMain); all.AddRange(gbExtra); all.AddRange(eraMain); all.AddRange(eraExtra);
+        var genders = OcgDuelHost.GenderTable(all, null);
+        using (var host = new OcgDuelHost(99, new[] { gbMain, eraMain }, new[] { gbExtra, eraExtra }, 0, true, true, genders: genders))
+        {
+            host.Level[0] = OcgBotLevel.Simple;
+            host.Level[1] = OcgBotLevel.Simple;
+            for (int i = 0; i < 200 && !host.Finished; i++) host.Step();
+            Assert.IsNull(host.Error, "host error: " + host.Error);
+        }
+        Assert.IsEmpty(scriptErrors, string.Join("\n", scriptErrors));
+    }
+}

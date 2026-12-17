@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using MistEra.Duels;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -18,11 +20,15 @@ public static class DuelNameChecks
             Path.Combine(root, "OCG", "Localization", "duel_cards_loc.json"))).Dictionary;
         var eraTranslation = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(
             Path.Combine(root, "ERAOCG_nsfw", "Localization", "duel_cards_nsfw_loc.json"))).Dictionary;
+        var originalTranslation = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(
+            Path.Combine(root, "ERAOCG_original", "Localization", "duel_cards_original_loc.json"))).Dictionary;
         var translation = new Dictionary_Index();
         translation.MergeWith(ocgTranslation);
         translation.MergeWith(eraTranslation);
+        translation.MergeWith(originalTranslation);
         ocgTranslation.cachedLang = "zh-cn";
         eraTranslation.cachedLang = "zh-cn";
+        originalTranslation.cachedLang = "zh-cn";
         translation.cachedLang = "zh-cn";
         Assert.IsTrue(eraTranslation.HasKey("duel_card_100051"), "ERA token in ERA loc");
         Assert.IsFalse(ocgTranslation.HasKey("duel_card_100051"), "ERA token not in OCG loc");
@@ -30,9 +36,46 @@ public static class DuelNameChecks
         {
             string key = "duel_card_" + card.id.ToString(CultureInfo.InvariantCulture);
             bool isEra = card.tags?.Contains("E.R.A") == true;
-            Assert.AreEqual(!isEra, ocgTranslation.HasKey(key), "OCG loc " + key);
+            bool isOriginal = catalog.Module(card.id).StartsWith("BlueArchive") ||
+                catalog.Module(card.id).StartsWith("EraOriginal");
+            Assert.AreEqual(!isEra && !isOriginal, ocgTranslation.HasKey(key), "OCG loc " + key);
             Assert.AreEqual(isEra, eraTranslation.HasKey(key), "ERA loc " + key);
+            Assert.AreEqual(isOriginal, originalTranslation.HasKey(key), "Original loc " + key);
         }
+        // Every archetype shown on a card and every searchable field must have a Simplified Chinese label.
+        // Labels may live in any merged dictionary file, so collect them the way the runtime does.
+        var labels = new HashSet<string>();
+        // One field has one key (Docs/OCG/DuelFieldRegistry.md). Two deck_value_ keys with the same
+        // label usually mean a second spelling of an existing field was added.
+        var fieldOwners = new Dictionary<string, Dictionary<string, string>>
+        {
+            ["zh-cn"] = new Dictionary<string, string>(),
+            ["en-us"] = new Dictionary<string, string>()
+        };
+        string data = Path.Combine(Application.dataPath, "..", "Data");
+        foreach (string file in Directory.GetFiles(Path.Combine(data, "Dictionary_UI"), "*.json")
+                     .Concat(Directory.GetFiles(data, "*.json", SearchOption.AllDirectories)).Distinct())
+        {
+            var languages = JObject.Parse(File.ReadAllText(file))?["Dictionary"]?["Entries"] as JObject;
+            if (languages == null) continue;
+            foreach (var owners in fieldOwners)
+            {
+                if (!(languages[owners.Key] is JObject entries)) continue;
+                foreach (var property in entries.Properties())
+                {
+                    if (!(property.Value.Type == JTokenType.String && (string)property.Value is string text) ||
+                        string.IsNullOrWhiteSpace(text)) continue;
+                    if (owners.Key == "zh-cn") labels.Add(property.Name);
+                    if (!property.Name.StartsWith("deck_value_")) continue;
+                    if (owners.Value.TryGetValue(text, out string other) && other != property.Name)
+                        Assert.Fail($"{owners.Key} label \"{text}\" is used by both {other} and {property.Name}; merge them into one field key.");
+                    owners.Value[text] = property.Name;
+                }
+            }
+        }
+        foreach (string value in catalog.AllCards.Select(card => card.archetype)
+                     .Concat(catalog.Fields.Keys).Where(key => !string.IsNullOrEmpty(key) && key[0] != '#').Distinct())
+            Assert.IsTrue(labels.Contains("deck_value_" + value), "deck_value_" + value);
         string Description(int id)
         {
             string key = "duel_card_desc_" + id.ToString(CultureInfo.InvariantCulture);
@@ -52,9 +95,16 @@ public static class DuelNameChecks
         StringAssert.Contains("卡组最下面", Description(26847978));
         StringAssert.Contains("连接素材", Description(56196385));
         Assert.AreEqual("(1) a (2) b", DuelNames.Description(new CardsDB.CardInfo { desc = "① a ② b" }));
-        int eraCount = 0, officialCount = 0;
+        int eraCount = 0, officialCount = 0, originalCount = 0;
         foreach (var card in cards)
         {
+            if (catalog.Module(card.id).StartsWith("BlueArchive") || catalog.Module(card.id).StartsWith("EraOriginal"))
+            {
+                originalCount++;
+                string description = Description(card.id);
+                if (card.type != "Token") StringAssert.Contains("①：", description, card.name);
+                continue;
+            }
             if (card.tags?.Contains("E.R.A") != true)
             {
                 if (card.id == 27204312)
@@ -70,11 +120,12 @@ public static class DuelNameChecks
                 continue;
             }
             eraCount++;
-            string description = Description(card.id);
-            if (card.type != "Token") StringAssert.Contains("①：", description, card.name);
+            string eraDesc = Description(card.id);
+            if (card.type != "Token") StringAssert.Contains("①：", eraDesc, card.name);
         }
-        Assert.AreEqual(276, eraCount);
-        Assert.AreEqual(301, officialCount);
+        Assert.AreEqual(297, eraCount);
+        Assert.AreEqual(384, officialCount);
+        Assert.AreEqual(51, originalCount);
         Assert.AreEqual("公主•哥布林", translation.QueryThenParse("duel_card_59652"));
         Assert.AreEqual("淫教导的天使", translation.QueryThenParse("duel_card_39770"));
         Assert.AreEqual("淫教导之欲 衍生物", translation.QueryThenParse("duel_card_159773"));
@@ -120,6 +171,32 @@ public static class DuelNameChecks
         CheckOcgCard(64116319, "Toon Harpie Lady", "卡通鹰身女郎");
         CheckOcgCard(31733941, "Red-Eyes Toon Dragon", "真红眼卡通龙");
         CheckOcgCard(42386471, "Toon Gemini Elf", "卡通双生精灵");
+        CheckOcgCard(2511, "Labrynth Cooclock", "白银之城的狂时钟");
+        CheckOcgCard(1225009, "Arianna the Labrynth Servant", "白银之城的召使 阿里安娜");
+        CheckOcgCard(2347656, "Lovely Labrynth of the Silver Castle", "白银之城的拉比林斯");
+        CheckOcgCard(5380979, "Welcome Labrynth", "拉比林斯迷宫欢迎");
+        CheckOcgCard(33407125, "Labrynth Labyrinth", "白银之迷宫城");
+        CheckOcgCard(68779682, "Labrynth Barrage", "拉比林斯迷宫连环阵");
+        CheckOcgCard(73602965, "Arias the Labrynth Butler", "白银之城的执事 阿里亚斯");
+        CheckOcgCard(81497285, "Lady Labrynth of the Silver Castle", "迷宫城的白银姬");
+        CheckOcgCard(92714517, "Big Welcome Labrynth", "拉比林斯迷宫欢迎欢迎大欢迎");
+        CheckOcgCard(87074380, "Machina Citadel", "机甲上校");
+        CheckOcgCard(45674286, "Machina Unclaspare", "机甲未分类备用兵");
+        CheckOcgCard(84797028, "Clockwork Night", "机械驱动之夜");
+        CheckOcgCard(41739381, "Clockwork Knight", "机械驱动的骑士");
+        CheckOcgCard(52340444, "Sky Striker Mecha - Hornet Drones", "闪刀机-大黄蜂浮游单元");
+        CheckOcgCard(52340445, "Sky Striker Ace Token", "闪刀姬衍生物");
+        CheckOcgCard(73580471, "Black Rose Dragon", "黑蔷薇龙");
+        CheckOcgCard(65475294, "The Unfriendly Amazon", "杀戮同伴的女骑士");
+        CheckOcgCard(72656408, "Bystial Baldrake", "深渊之兽 巴尔德鸟龙兽");
+        CheckOcgCard(70369116, "Predaplant Verte Anaconda", "捕食植物 食虫粉衣凤梨森蚺");
+        CheckOcgCard(46986414, "Dark Magician", "黑魔术师");
+        CheckOcgCard(74677422, "Red-Eyes Black Dragon", "真红眼黑龙");
+        CheckOcgCard(59400890, "Dark Magician of Destruction", "毁灭之黑魔术师");
+        CheckOcgCard(22283204, "The Gaze of Timaeus", "蒂迈欧之眼光");
+        CheckOcgCard(37818794, "Red-Eyes Dark Dragoon", "超魔导龙骑士-真红眼龙骑士");
+        CheckOcgCard(52947044, "Fusion Destiny", "融合命运");
+        CheckOcgCard(60461804, "Destiny HERO - Destroyer Phoenix Enforcer", "命运英雄 毁灭凤凰人");
         StringAssert.Contains("灵摆效果", Description(70488851));
         StringAssert.Contains("卡组最上方", Description(59652));
         StringAssert.Contains("墓地", Description(59652));

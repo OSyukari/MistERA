@@ -908,6 +908,22 @@ public class StatsManager : I_StatsManager
     protected List<Stat_Modifier> modifiers_temporary = new List<Stat_Modifier>();
     [JsonIgnore] public List<Stat_Modifier> Modifiers_Temporary { get { return this.modifiers_temporary; } }
 
+    // Rebuilt from the committed duel on load. Ordinary stat refreshes rebuild both modifier lists.
+    [NonSerialized, JsonIgnore] Stat_Modifier duelArousal;
+    internal void SetDuelArousal(bool active)
+    {
+        if (active == (duelArousal != null)) return;
+        const string id = "chara_status_lust";
+        duelArousal = active ? new Stat_Modifier("duel_arousal", 3)
+        {
+            statID = id,
+            type = Stat_Modifier.StatMod_Type.addBase,
+            DisplayName = LocalizeDictionary.HasKey("phone_duel_aroused")
+                ? LocalizeDictionary.QueryThenParse("phone_duel_aroused") : "Aroused"
+        } : null;
+        MarkStatDirty(id);
+    }
+
     [JsonIgnore] private readonly Dictionary<string, (Stat_Modifier addBase, Stat_Modifier setMult)> _lubricationStimulationMods = new Dictionary<string, (Stat_Modifier addBase, Stat_Modifier setMult)>();
 
     public void GetModifiers(List<Stat_Modifier> results, Stats_Derived_Base obj, string statID, List<string> contexts = null, bool forbidStatus = false)
@@ -974,6 +990,7 @@ public class StatsManager : I_StatsManager
     public void GetModifiers(List<Stat_Modifier> results, StatusEx_Instance obj, string statID, List<string> contexts = null)
     {
         GetModifiers(results, statID, contexts, true, MemoryManager.IsMemoryStatID(statID), obj.BaseRef.constant && obj.BaseRef.capModded && obj.BaseRef.noDisplay);
+        if (duelArousal != null && duelArousal.statID == statID) results.Add(duelArousal);
     }
 
     /// <summary>

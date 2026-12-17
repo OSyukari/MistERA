@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39222,
+            "eraocgId": 39222,
             "name": "Hermaphrodite God An=gy",
             "type": "Effect Monster",
             "tags": [
@@ -38,6 +39,7 @@
           },
           {
             "id": 39490,
+            "eraocgId": 39490,
             "name": "Lust-Carving Succubus",
             "type": "Effect Monster",
             "tags": [
@@ -106,6 +108,7 @@
           },
           {
             "id": 39599,
+            "eraocgId": 39599,
             "name": "Outsider Scientist",
             "type": "Effect Monster",
             "tags": [
@@ -162,6 +165,7 @@
           },
           {
             "id": 39600,
+            "eraocgId": 39600,
             "name": "Twin-Headed Torture Machine",
             "type": "Effect Monster",
             "tags": [
@@ -216,6 +220,7 @@
           },
           {
             "id": 39610,
+            "eraocgId": 39610,
             "name": "Hypnotic Pendulum",
             "type": "Effect Monster",
             "tags": [
@@ -293,6 +298,7 @@
           },
           {
             "id": 39611,
+            "eraocgId": 39611,
             "name": "Alluring Mirror",
             "type": "Effect Monster",
             "tags": [
@@ -370,6 +376,7 @@
           },
           {
             "id": 39612,
+            "eraocgId": 39612,
             "name": "Copy Love Doll",
             "type": "Effect Monster",
             "tags": [
@@ -414,6 +421,7 @@
           },
           {
             "id": 39613,
+            "eraocgId": 39613,
             "name": "Twin Dosukebe Ecchi Kaiser",
             "type": "Effect Monster",
             "tags": [
@@ -471,6 +479,7 @@
           },
           {
             "id": 39614,
+            "eraocgId": 39614,
             "name": "Parasidote Wasp",
             "type": "Effect Monster",
             "tags": [
@@ -573,6 +582,7 @@
           },
           {
             "id": 39660,
+            "eraocgId": 39660,
             "name": "Tempting Kunoichi",
             "type": "Effect Monster",
             "tags": [
@@ -640,6 +650,7 @@
           },
           {
             "id": 39669,
+            "eraocgId": 39669,
             "name": "Parasite Device Mailfactor",
             "type": "Effect Monster",
             "tags": [
@@ -734,6 +745,7 @@
           },
           {
             "id": 39670,
+            "eraocgId": 39670,
             "name": "Alluring Vampire Lady",
             "type": "Effect Monster",
             "tags": [
@@ -815,6 +827,7 @@
           },
           {
             "id": 59539,
+            "eraocgId": 59539,
             "name": "E.R.ANSOM Maliss <P> Burble Dropper",
             "type": "Link Monster",
             "tags": [
@@ -922,6 +935,7 @@
           },
           {
             "id": 59880,
+            "eraocgId": 59880,
             "name": "Nightmare Trainer",
             "type": "Link Monster",
             "tags": [
@@ -972,6 +986,7 @@
           },
           {
             "id": 59890,
+            "eraocgId": 59890,
             "name": "Alluring Songstress Mermaid",
             "type": "Link Monster",
             "tags": [
@@ -1057,10 +1072,12 @@
           },
           {
             "id": 59891,
+            "eraocgId": 59891,
             "name": "Alluring Imp Goblin",
             "type": "Link Monster",
             "tags": [
-              "E.R.A"
+              "E.R.A",
+              "ゴブリン"
             ],
             "race": "Fiend",
             "attribute": "WIND",
@@ -1127,6 +1144,7 @@
           },
           {
             "id": 59892,
+            "eraocgId": 59892,
             "name": "Alluring Dark Beast Bicorn",
             "type": "Link Monster",
             "tags": [
@@ -1220,6 +1238,7 @@
           },
           {
             "id": 59920,
+            "eraocgId": 59920,
             "name": "Brain Pod",
             "type": "Link Monster",
             "tags": [
@@ -1277,6 +1296,7 @@
           },
           {
             "id": 79490,
+            "eraocgId": 79490,
             "name": "Contract of Lust-Carving",
             "type": "Spell Card",
             "race": "Normal",
@@ -1323,6 +1343,7 @@
           },
           {
             "id": 79491,
+            "eraocgId": 79491,
             "name": "Nightmare Training Whip",
             "type": "Spell Card",
             "race": "Normal",
@@ -1375,6 +1396,7 @@
           },
           {
             "id": 79520,
+            "eraocgId": 79520,
             "name": "MAPPO.U Unscrupulous Body Check",
             "type": "Spell Card",
             "race": "Normal",
@@ -1423,6 +1445,7 @@
           },
           {
             "id": 79549,
+            "eraocgId": 79549,
             "name": "Called by the Anus",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -1458,6 +1481,7 @@
           },
           {
             "id": 79600,
+            "eraocgId": 79600,
             "name": "Corrupted Orbs - Unholy Beads",
             "type": "Spell Card",
             "race": "Equip",
@@ -1500,6 +1524,7 @@
           },
           {
             "id": 79601,
+            "eraocgId": 79601,
             "name": "Blessing of the Hermaphrodite God",
             "type": "Spell Card",
             "race": "Equip",
@@ -1542,6 +1567,7 @@
           },
           {
             "id": 79602,
+            "eraocgId": 79602,
             "name": "Kiss of the Succubus",
             "type": "Spell Card",
             "race": "Equip",
@@ -1590,6 +1616,7 @@
           },
           {
             "id": 79603,
+            "eraocgId": 79603,
             "name": "Blessing of the Lust God",
             "type": "Spell Card",
             "race": "Equip",
@@ -1661,6 +1688,7 @@
           },
           {
             "id": 79604,
+            "eraocgId": 79604,
             "name": "Updraft",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -1694,6 +1722,7 @@
           },
           {
             "id": 79605,
+            "eraocgId": 79605,
             "name": "Oviposition",
             "type": "Spell Card",
             "race": "Normal",
@@ -1733,13 +1762,14 @@
           },
           {
             "id": 79606,
+            "eraocgId": 79606,
             "name": "Countdown to Climax",
             "type": "Spell Card",
             "race": "Normal",
             "tags": [
               "E.R.A"
             ],
-            "desc": "Pay 2000 LP: Inflict 500 damage to your opponent and trigger the Countdown to Climax event.",
+            "desc": "Pay 2000 LP: After 20 turns pass, your opponent's LP becomes 0.",
             "abilities": [
               {
                 "id": "countdown",
@@ -1751,9 +1781,8 @@
                 "payLife": 2000,
                 "steps": [
                   {
-                    "$type": "Life",
-                    "amount": -500,
-                    "opponent": true
+                    "$type": "GenericEra",
+                    "effect": "ClimaxCountdownStart"
                   }
                 ]
               }
@@ -1761,6 +1790,7 @@
           },
           {
             "id": 79607,
+            "eraocgId": 79607,
             "name": "Revenge Sacrifice",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -1813,6 +1843,7 @@
           },
           {
             "id": 79608,
+            "eraocgId": 79608,
             "name": "Nightmare Training Room",
             "type": "Spell Card",
             "race": "Continuous",
@@ -1850,6 +1881,7 @@
           },
           {
             "id": 79609,
+            "eraocgId": 79609,
             "name": "Interrogation of Change of Heart",
             "type": "Spell Card",
             "race": "Normal",
@@ -1915,6 +1947,7 @@
           },
           {
             "id": 79610,
+            "eraocgId": 79610,
             "name": "Change of Heart (ERA)",
             "type": "Spell Card",
             "race": "Normal",
@@ -1952,6 +1985,7 @@
           },
           {
             "id": 79611,
+            "eraocgId": 79611,
             "name": "Three Horn-Shaving Tools",
             "type": "Spell Card",
             "race": "Normal",
@@ -1994,6 +2028,7 @@
           },
           {
             "id": 79612,
+            "eraocgId": 79612,
             "name": "Immovable Vessel",
             "type": "Spell Card",
             "race": "Normal",
@@ -2027,6 +2062,7 @@
           },
           {
             "id": 79613,
+            "eraocgId": 79613,
             "name": "Edging Race",
             "type": "Spell Card",
             "race": "Field",
@@ -2047,7 +2083,8 @@
                     "use": "Source",
                     "to": "BackRow"
                   }
-                ]
+                ],
+                "displayNumber": 0
               },
               {
                 "id": "edgeDraw",
@@ -2061,7 +2098,8 @@
                     "effect": "EdgeRaceAction",
                     "param": 0
                   }
-                ]
+                ],
+                "displayNumber": 1
               },
               {
                 "id": "edgePush",
@@ -2075,12 +2113,14 @@
                     "effect": "EdgeRaceAction",
                     "param": 1
                   }
-                ]
+                ],
+                "displayNumber": 1
               }
             ]
           },
           {
             "id": 79614,
+            "eraocgId": 79614,
             "name": "Forced Feminization",
             "type": "Spell Card",
             "race": "Normal",
@@ -2116,6 +2156,7 @@
           },
           {
             "id": 79615,
+            "eraocgId": 79615,
             "name": "Soul Exchange!?",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -2152,6 +2193,7 @@
           },
           {
             "id": 79616,
+            "eraocgId": 79616,
             "name": "Desecration of the Dead",
             "type": "Spell Card",
             "race": "Normal",
@@ -2195,6 +2237,7 @@
           },
           {
             "id": 79618,
+            "eraocgId": 79618,
             "name": "Lustful Sentry",
             "type": "Spell Card",
             "race": "Normal",
@@ -2221,6 +2264,7 @@
           },
           {
             "id": 79619,
+            "eraocgId": 79619,
             "name": "Sexual Arena",
             "type": "Spell Card",
             "race": "Field",
@@ -2248,6 +2292,7 @@
           },
           {
             "id": 79620,
+            "eraocgId": 79620,
             "name": "Submissive Honey Pot",
             "type": "Spell Card",
             "race": "Normal",
@@ -2291,13 +2336,14 @@
           },
           {
             "id": 79621,
+            "eraocgId": 79621,
             "name": "Pot of Lust",
             "type": "Spell Card",
             "race": "Normal",
             "tags": [
               "E.R.A"
             ],
-            "desc": "Trigger the timed touch-only Pot of Lust event on your opponent and draw 2 cards.",
+            "desc": "Trigger the timed touch-only Pot of Lust event on your opponent; draw 2 cards if they climax, otherwise banish up to 3 cards from your Extra Deck.",
             "abilities": [
               {
                 "id": "lustPot",
@@ -2318,6 +2364,7 @@
           },
           {
             "id": 79622,
+            "eraocgId": 79622,
             "name": "Dark Slave Market",
             "type": "Spell Card",
             "race": "Normal",
@@ -2372,6 +2419,7 @@
           },
           {
             "id": 79623,
+            "eraocgId": 79623,
             "name": "Hostage Negotiation",
             "type": "Spell Card",
             "race": "Normal",
@@ -2404,6 +2452,7 @@
           },
           {
             "id": 79624,
+            "eraocgId": 79624,
             "name": "Girls Slot",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -2448,6 +2497,7 @@
           },
           {
             "id": 79630,
+            "eraocgId": 79630,
             "name": "WARNING!! No Underwear Zone",
             "type": "Spell Card",
             "race": "Continuous",
@@ -2491,6 +2541,7 @@
           },
           {
             "id": 79631,
+            "eraocgId": 79631,
             "name": "WARNING!! Forced Dance Zone",
             "type": "Spell Card",
             "race": "Continuous",
@@ -2534,6 +2585,7 @@
           },
           {
             "id": 79637,
+            "eraocgId": 79637,
             "name": "Honey Trap",
             "type": "Spell Card",
             "race": "Normal",
@@ -2583,6 +2635,7 @@
           },
           {
             "id": 79650,
+            "eraocgId": 79650,
             "name": "Glass Dress",
             "type": "Spell Card",
             "race": "Equip",
@@ -2625,6 +2678,7 @@
           },
           {
             "id": 79655,
+            "eraocgId": 79655,
             "name": "Brainwash Alteration",
             "type": "Spell Card",
             "race": "Continuous",
@@ -2661,6 +2715,7 @@
           },
           {
             "id": 79667,
+            "eraocgId": 79667,
             "name": "Spirit Seller",
             "type": "Spell Card",
             "race": "Normal",
@@ -2700,6 +2755,7 @@
           },
           {
             "id": 79668,
+            "eraocgId": 79668,
             "name": "Misguided Preparation",
             "type": "Spell Card",
             "race": "Normal",
@@ -2744,6 +2800,7 @@
           },
           {
             "id": 79669,
+            "eraocgId": 79669,
             "name": "E.R.A Rule Event",
             "type": "Spell Card",
             "race": "Normal",
@@ -2806,6 +2863,7 @@
           },
           {
             "id": 79670,
+            "eraocgId": 79670,
             "name": "Emergency Rescue Request",
             "type": "Spell Card",
             "race": "Normal",
@@ -2856,6 +2914,7 @@
           },
           {
             "id": 79671,
+            "eraocgId": 79671,
             "name": "Porno Toon World",
             "type": "Spell Card",
             "race": "Field",
@@ -2878,7 +2937,8 @@
                     "use": "Source",
                     "to": "BackRow"
                   }
-                ]
+                ],
+                "displayNumber": 0
               },
               {
                 "id": "genComicHand",
@@ -2892,7 +2952,8 @@
                     "effect": "PornToonGenerate",
                     "param": 0
                   }
-                ]
+                ],
+                "displayNumber": 1
               },
               {
                 "id": "genBookmarkWife",
@@ -2906,7 +2967,8 @@
                     "effect": "PornToonGenerate",
                     "param": 1
                   }
-                ]
+                ],
+                "displayNumber": 1
               },
               {
                 "id": "genBookmarkBitch",
@@ -2920,7 +2982,8 @@
                     "effect": "PornToonGenerate",
                     "param": 2
                   }
-                ]
+                ],
+                "displayNumber": 1
               },
               {
                 "id": "genBookmarkChain",
@@ -2934,7 +2997,8 @@
                     "effect": "PornToonGenerate",
                     "param": 3
                   }
-                ]
+                ],
+                "displayNumber": 1
               }
             ],
             "generatedCards": [
@@ -3135,6 +3199,7 @@
           },
           {
             "id": 79672,
+            "eraocgId": 79672,
             "name": "Forcible Penetration",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -3169,6 +3234,7 @@
           },
           {
             "id": 79673,
+            "eraocgId": 79673,
             "name": "Yin-Yang Union Stone",
             "type": "Spell Card",
             "race": "Continuous",
@@ -3217,6 +3283,7 @@
           },
           {
             "id": 99586,
+            "eraocgId": 99586,
             "name": "Parasite Violation",
             "type": "Trap Card",
             "race": "Normal",
@@ -3251,7 +3318,8 @@
                     "to": "Monster",
                     "optional": true
                   }
-                ]
+                ],
+                "play": true
               },
               {
                 "id": "gyBounce",
@@ -3277,6 +3345,7 @@
           },
           {
             "id": 99600,
+            "eraocgId": 99600,
             "name": "Compulsory Strip Device",
             "type": "Trap Card",
             "race": "Normal",
@@ -3307,12 +3376,14 @@
                     "change": "Silence",
                     "duration": "UntilLeaves"
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99601,
+            "eraocgId": 99601,
             "name": "Hypno Force",
             "type": "Trap Card",
             "race": "Normal",
@@ -3345,12 +3416,14 @@
                       }
                     }
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99602,
+            "eraocgId": 99602,
             "name": "Time Stop Switch (T.S.P)",
             "type": "Trap Card",
             "race": "Normal",
@@ -3384,7 +3457,8 @@
                     "$type": "GenericEra",
                     "effect": "TimeStopLock"
                   }
-                ]
+                ],
+                "play": true
               }
             ],
             "generatedCards": [
@@ -3429,6 +3503,7 @@
           },
           {
             "id": 99603,
+            "eraocgId": 99603,
             "name": "DNA Enhancement Surgery",
             "type": "Trap Card",
             "race": "Continuous",
@@ -3449,7 +3524,9 @@
                     "effect": "DnaSurgeryApply",
                     "param": 0
                   }
-                ]
+                ],
+                "play": true,
+                "displayNumber": 1
               },
               {
                 "id": "surgeryTarget",
@@ -3463,12 +3540,15 @@
                     "effect": "DnaSurgeryApply",
                     "param": 1
                   }
-                ]
+                ],
+                "play": true,
+                "displayNumber": 1
               }
             ]
           },
           {
             "id": 99604,
+            "eraocgId": 99604,
             "name": "Strip Bare",
             "type": "Trap Card",
             "race": "Normal",
@@ -3491,12 +3571,14 @@
                     "$type": "Negate",
                     "activation": true
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99605,
+            "eraocgId": 99605,
             "name": "E.R.A Trap Factory",
             "type": "Trap Card",
             "race": "Continuous",
@@ -3517,7 +3599,8 @@
                     "amount": -800,
                     "opponent": true
                   }
-                ]
+                ],
+                "play": true
               },
               {
                 "id": "factorySet",
@@ -3548,6 +3631,7 @@
           },
           {
             "id": 99606,
+            "eraocgId": 99606,
             "name": "Gender-Swap Cannon Daruma Karma",
             "type": "Trap Card",
             "race": "Normal",
@@ -3567,12 +3651,14 @@
                     "$type": "GenericEra",
                     "effect": "GenderSwapKarma"
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99607,
+            "eraocgId": 99607,
             "name": "Stamina Enhancer Super Z",
             "type": "Trap Card",
             "race": "Normal",
@@ -3592,12 +3678,14 @@
                     "$type": "GenericEra",
                     "effect": "SuperZCycle"
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99608,
+            "eraocgId": 99608,
             "name": "Cramped Torture Room",
             "type": "Trap Card",
             "race": "Normal",
@@ -3623,12 +3711,14 @@
                     "to": "Banished",
                     "reason": "Banish"
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99610,
+            "eraocgId": 99610,
             "name": "Magic Onahole",
             "type": "Trap Card",
             "race": "Normal",
@@ -3656,12 +3746,14 @@
                     "amount": -1500,
                     "opponent": true
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99611,
+            "eraocgId": 99611,
             "name": "Behind Onahole",
             "type": "Trap Card",
             "race": "Normal",
@@ -3693,12 +3785,14 @@
                       }
                     }
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99620,
+            "eraocgId": 99620,
             "name": "Moth-Light Trap - Feminization Lure",
             "type": "Trap Card",
             "race": "Normal",
@@ -3740,7 +3834,8 @@
                     "$type": "GenericEra",
                     "effect": "MothTrapFem"
                   }
-                ]
+                ],
+                "play": true
               },
               {
                 "id": "gyRecover",
@@ -3768,6 +3863,7 @@
           },
           {
             "id": 99650,
+            "eraocgId": 99650,
             "name": "Sensory Deprivation Trap Hole",
             "type": "Trap Card",
             "race": "Normal",
@@ -3802,80 +3898,66 @@
                     "$type": "GenericEra",
                     "effect": "SensoryDeprivationTick"
                   }
-                ]
+                ],
+                "play": true
               }
             ]
           },
           {
             "id": 99655,
+            "eraocgId": 99655,
             "name": "Welcome Labrynth Hole",
             "type": "Trap Card",
-            "race": "Continuous",
+            "race": "Normal",
+            "archetype": "Labrynth",
             "tags": [
+              "Labrynth",
+              "Welcome Labrynth",
+              "E.R.A",
+              "MistEraOriginal"
+            ],
+            "desc": "You can only activate 1 \"Welcome Labrynth Hole\" per turn. Send 1 Female \"Labrynth\" monster from your hand, Deck, or face-up Monster Zone to the GY; Set 1 \"Labrynth Onahole\" (Normal Trap) directly to your field storing that monster and its original DEF (it can be activated the turn it was Set if you control a Fiend monster).",
+            "generatedCards": [
+              199655
+            ],
+            "abilities": []
+          },
+          {
+            "id": 199655,
+            "name": "Labrynth Onahole",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth",
+              "E.R.A",
+              "MistEraOriginal"
+            ],
+            "desc": "Normal Trap generated by \"Welcome Labrynth Hole\" (vanishes when it leaves the field). Target 1 face-up monster your opponent controls; if it is Genderless it becomes Male, if Female it becomes Futanari, and it loses ATK equal to the stored \"Labrynth\" monster's original DEF, then if its ATK becomes 0, destroy it and inflict damage to your opponent equal to its original ATK.",
+            "abilities": []
+          },
+          {
+            "id": 39823,
+            "eraocgId": 39823,
+            "eraCharacter": "era_duel_2000",
+            "eraLinks": [
+              2000
+            ],
+            "name": "SSA-Raye.zin",
+            "type": "Effect Monster",
+            "archetype": "DotZin",
+            "tags": [
+              "DotZin",
               "E.R.A"
             ],
-            "desc": "Continuous Trap. Opponent's Genderless monsters become Male and Female monsters become Futanari. Opponent's Battle Phase: Place your Female monsters in S&T Zone as 'Onahole'. On attack declaration: Send 1 S&T monster to GY to drain attacker's ATK by its DEF (destroy & burn if 0).",
-            "abilities": [
-              {
-                "id": "activate",
-                "eraEvent": "place_hole",
-                "from": "BackRow",
-                "continuous": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 100
-                  }
-                ]
-              },
-              {
-                "id": "placeHole",
-                "eraEvent": "place_hole",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "timing": "Fast",
-                "opponentTurn": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Mine",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "LabrynthHolePlace"
-                  }
-                ]
-              },
-              {
-                "id": "drainHole",
-                "eraEvent": "drain",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "timing": "Trigger",
-                "on": "Attack",
-                "eventSide": "Opponent",
-                "cost": {
-                  "zone": "BackRow",
-                  "filter": {
-                    "eraGender": "Female"
-                  }
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "LabrynthHoleDrain"
-                  }
-                ]
-              }
-            ]
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1500,
+            "def": 1500,
+            "eraGender": "Female",
+            "desc": "You can only use the (1) effect of this card's name once per turn. (1) During your Main Phase, if this card is in your hand: You can return 1 \".zin\" monster on the field to the hand; Special Summon this card to your opponent's field in Attack Position, then add 1 \".zin\" Spell/Trap from your Deck to your hand. (2) Cannot change its battle position, and cannot be destroyed by battle with an \"E.R.A\" monster.",
+            "abilities": []
           }
         ]
       }

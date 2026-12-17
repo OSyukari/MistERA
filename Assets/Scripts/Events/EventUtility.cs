@@ -1060,6 +1060,9 @@ public static class EventUtility
                 var shopMemberType = shop.GetMemberType(c);
                 return shopMemberType != null && shopMemberType.workModule != null && shopMemberType.workModule.workCommands.Count > 0;
             }
+            case "canDuel":
+                // canDuel -- the duel system is loaded and c can sit at the duel menu (temporary actors cannot be picked as duelists)
+                return MistEra.Duels.EraDuelHost.Available && !c.isTemporaryActor;
             case "roomHasValidCOM":
             {
                 // roomHasValidCOM [comTag] -- c's room has a furniture COM tagged comTag that Job_Furniture.ValidateActor accepts for c
@@ -2268,6 +2271,8 @@ public static class EventUtility
             ap.SkipPermissions = OptionAPPermissions(op, preview) == PermissionModeSkip;
             ap.AllowAutoUndress = preview.autoUndress;
             ap.IgnoreRequireExisting = preview.ignoreRequireExisting;
+            // Validate the option as ExecuteAPOnSingleChara will run it: a duel's projected pair acts from different rooms.
+            if (op.RunsAP && IsDuelEvent(owner)) ConfigureEventRequest(owner, ap, preview.forceAccept);
         }
         return ap;
     }
@@ -2880,11 +2885,22 @@ public static class EventUtility
         return true;
     }
 
+    static bool IsDuelEvent(EventInstance owner) =>
+        owner.CurrentEventID == EraDuelEvents.EventId || owner.CurrentEventTrigger == EventTrigger.OnDuelEffect;
+
+    static void ConfigureEventRequest(EventInstance owner, ActionPackage ap, bool forceAccept)
+    {
+        bool duel = IsDuelEvent(owner);
+        if (duel) ap.SourceEvent = owner; // Needed for remote pair validation before injection.
+        bool duelSex = duel && ap is ActionPackage_Sex;
+        ap.ForceAccept = duelSex || forceAccept;
+        ap.IgnoreCoverage = duelSex || EquipmentEventUtility.IsEquipEvent(owner);
+    }
+
     /// <param name="requesterRefOverride">option APs: the requester EventAPPreview.requester resolved to (else event self / -1)</param>
     static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false, int? requesterRefOverride = null, bool optionalStatCost = false, Action<string> onFailure = null, bool autoUndress = false, bool ignoreRequireExisting = false, bool allowUpgrade = false)
     {
-        // A duel runs the normal request and refusal path. Its event flushes the outcome on its own branch.
-        bool duel = owner.CurrentEventID == EraDuelEvents.EventId || owner.CurrentEventTrigger == EventTrigger.OnDuelEffect;
+        bool duel = IsDuelEvent(owner);
         if (duel) resolveInEvent = true;
         bool untilClimax = exec.Type == Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax;
         List<Character_Trainable> doers = null, receivers = null;
@@ -3134,13 +3150,11 @@ public static class EventUtility
                 // and follow-up iterations (iteration > 0) treat ST/EN as optional: skip Validate affordability check,
                 // still deduct whatever ST/EN is available in ApplyCost.
                 ap.OptionalStatCost = !ignoreStatCost && (!resolveInEvent || optionalStatCost || iteration > 0);
-                ap.ForceAccept = forceAccept || (resolveInEvent && iteration > 0);
+                bool acceptRound = forceAccept || (resolveInEvent && iteration > 0);
                 // set before Validate: every evaluation of this package (validation, ForceExecute1, execution) skips the rules
                 ap.SkipPermissions = permissionMode == PermissionModeSkip;
                 ap.AllowAutoUndress = autoUndress;
                 if (iterIgnoreRequireExisting) ap.IgnoreRequireExisting = true;
-                // a fit event's insertion act: the device is already in the organ, under whatever is worn over it
-                ap.IgnoreCoverage = EquipmentEventUtility.IsEquipEvent(owner);
                 // asked in ForceExecute1 (inside InjectPackageAndExecute), its kojo into this collector
                 ap.RequestPermissions = permissionMode == PermissionModeRequest && (!resolveInEvent || iteration == 0);
                 ap.ResolveInEvent = firstEventRound;
@@ -3169,9 +3183,7 @@ public static class EventUtility
                     ap.devicePulseOrgan = EquipmentEventUtility.GetEventEquipmentOrgan(owner);
                     ap.IgnoreRequireExisting = true;
                 }
-                // Scope the room exception to this event's validation and injection. Discarded packages
-                // never enter job history. Injected packages clear SourceEvent in the finally below.
-                if (duel) ap.SourceEvent = owner;
+                ConfigureEventRequest(owner, ap, acceptRound);
                 if (!ap.Validate())
                 {
                     if (iterCom != com)
@@ -3181,14 +3193,13 @@ public static class EventUtility
                         if (ap == null) return Fail("package null", untilClimax);
                         ap.IgnoreStatCost = ignoreStatCost;
                         ap.OptionalStatCost = !ignoreStatCost && (!resolveInEvent || optionalStatCost || iteration > 0);
-                        ap.ForceAccept = forceAccept || (resolveInEvent && iteration > 0);
                         ap.SkipPermissions = permissionMode == PermissionModeSkip;
                         ap.AllowAutoUndress = autoUndress;
                         if (ignoreRequireExisting) ap.IgnoreRequireExisting = true;
-                        ap.IgnoreCoverage = EquipmentEventUtility.IsEquipEvent(owner);
                         ap.RequestPermissions = permissionMode == PermissionModeRequest && (!resolveInEvent || iteration == 0);
                         ap.ResolveInEvent = firstEventRound;
                         ap.AuthoredSexSceneEntry = sceneEntry;
+                        ConfigureEventRequest(owner, ap, acceptRound);
                         if (!ap.Validate()) return Fail("validation failed: " + (ap.tooltip == null ? "<null tooltip>" : string.Join(" | ", ap.tooltip)), true);
                     }
                     else
@@ -3250,6 +3261,7 @@ public static class EventUtility
                     ap.IgnoreStatCost = false;
                     ap.OptionalStatCost = false;
                     ap.ForceAccept = false;
+                    ap.IgnoreCoverage = false;
                     ap.SkipPermissions = false;
                     ap.RequestPermissions = false;
                     ap.ResolveInEvent = false;
@@ -5694,6 +5706,18 @@ public static class EventUtility
                 else
                     scr_System_CampaignManager.current.StartRetailExchange(trader, payer, shop);
                 return true;
+            }
+            case Event.EventEntry.ExecutionType.StartDuel:
+            {
+                if (exec.arguments.Count < 2 || !MistEra.Duels.EraDuelHost.Available) return false;
+                if (!TryResolveExecTargets(owner, exec.arguments[0], out var duelist1) || duelist1.Count < 1 || duelist1[0] == null) return false;
+                if (!TryResolveExecTargets(owner, exec.arguments[1], out var duelist2) || duelist2.Count < 1 || duelist2[0] == null) return false;
+                if (duelist1[0] != scr_System_CampaignManager.current.Player)
+                {
+                    Debug.LogError($"StartDuel: duelist 1 [{duelist1[0].CallName}] is not the player");
+                    return false;
+                }
+                return scr_panel_Cellphone.RequestDuel(duelist1[0], duelist2[0]);
             }
             case Event.EventEntry.ExecutionType.StartEvent:
                 if (exec.arguments.Count >= 4)

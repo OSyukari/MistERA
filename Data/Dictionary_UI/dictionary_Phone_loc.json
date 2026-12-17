@@ -1,0 +1,29 @@
+{
+    "Dictionary": {
+        "Entries": {
+            "en-us": {
+                "phone_duel_use_ocg_art": "Use OCG art",
+                "phone_duel_ocg_art": "OCG art",
+                "phone_duel_next_ocg_art": "Next OCG art ({0}/{1})",
+                "phone_duel_ocg_art_hint": "Show the OCG artwork. While it is showing, click to switch to the next OCG artwork. Cards with animated artwork show the animated and the still version in turn.",
+                "phone_duel_ocg_art_animated": " · Animated",
+                "phone_duel_ocg_art_static": " · Still",
+                "phone_duel_ocg_art_none": "No OCG artwork is available for this card.",
+                "phone_duel_ocg_art_only": "This card has only one OCG artwork, and it is already in use.",
+                "phone_duel_use_era_art": "Use ERA art",
+                "phone_duel_era_art": "ERA art",
+                "phone_duel_next_era_art": "Next ERA art ({0}/{1})",
+                "phone_duel_era_art_hint": "Show the ERAOCG artwork. While it is showing, click to switch to the next ERA artwork.",
+                "phone_duel_era_art_none": "No ERA artwork is available for this card.",
+                "phone_duel_era_art_only": "This card has only one ERA artwork, and it is already in use.",
+                "phone_duel_use_portrait": "Use character portrait",
+                "phone_duel_portrait_hint": "Show the portrait of the character linked to this card.",
+                "phone_duel_portrait_none": "This card has no linked character portrait.",
+                "phone_duel_portrait_active": "The character portrait is already showing.",
+                "phone_duel_art_scope_copy": "Changes only this copy in the deck. Save the deck to keep it.",
+                "phone_duel_art_scope_default": "Changes this card's default art. Copies in a deck with their own art are not affected.",
+                "phone_duel_art_locked": "Art in a preset deck cannot be changed. Copy the deck to set art for each card."
+            }
+        }
+    }
+}

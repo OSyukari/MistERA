@@ -6,7 +6,7 @@ public static class CalculatorFoldTests
 {
     public static void RouteDetailsFoldTogetherAndResetOnReuse()
     {
-        var update = typeof(scr_panel_Cellphone).GetMethod("SetRoutePanels",
+        var update = typeof(scr_Menu_DuelCanvas).GetMethod("SetRoutePanels",
             BindingFlags.Static | BindingFlags.NonPublic);
         Assert.IsNotNull(update);
         var prefab = Resources.Load<GameObject>("Duel/ComboResult");

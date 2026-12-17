@@ -22,14 +22,26 @@ public static class DuelDeckChecks
 
     static void CheckCardSearch(DeckCatalog catalog)
     {
-        var search = typeof(scr_panel_Cellphone).GetMethod("SearchableCards",
+        // Representative MDPro3 ByType order, including ties on stats, category and ID.
+        var expected = new[] {
+            81767889, 22073844, 27204311, 99456344, 71074418, 73355772, 69680031, 60145298, 23151193,
+            18666161, 51522296, 15982593, 90448279, 70488851, 93672138,
+            56787189, 32548318, 44362883, 31002402, 60921537, 93595154
+        };
+        CollectionAssert.AreEqual(expected, catalog.AllCards.Select(c => c.id).Where(id => expected.Contains(id)));
+        CollectionAssert.IsOrdered(catalog.AllCards.Select(c => c.tags?.Contains("E.R.A") == true ? 1 : 0).ToArray());
+        var search = typeof(scr_Menu_DuelCanvas).GetMethod("FilteredCatalog",
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
         Assert.IsNotNull(search);
+        var conditionType = search.GetParameters()[3].ParameterType;
+        var conditions = (System.Collections.IDictionary)Activator.CreateInstance(conditionType);
         int[] Results(Func<CardsDB.CardInfo, bool> matches)
         {
-            var cards = (IEnumerable<CardsDB.CardInfo>)search.Invoke(null, new object[] { catalog, matches });
+            var cards = (IEnumerable<CardsDB.CardInfo>)search.Invoke(null, new object[] { catalog, matches, null, conditions });
             var ids = cards.Select(c => c.id).ToArray();
             CollectionAssert.AllItemsAreUnique(ids);
+            var found = new HashSet<int>(ids);
+            CollectionAssert.AreEqual(catalog.AllCards.Select(c => c.id).Where(found.Contains), ids);
             return ids;
         }
 
@@ -70,15 +82,20 @@ public static class DuelDeckChecks
         CollectionAssert.AreEquivalent(new[] { 39760, 39761 }, fields.ChildCards(99760));
         CollectionAssert.AreEquivalent(new[] { 39760 }, Results(c => c.id == 39760));
         CollectionAssert.DoesNotContain(fields.ChildCards(44362883), 68468459, "A named reference is not a generated card");
-        CollectionAssert.AreEquivalent(catalog.AllCards.Where(DuelDecks.Deckable).Select(c => c.id), Results(_ => true));
+        CollectionAssert.AreEqual(catalog.AllCards.Where(DuelDecks.Deckable).Select(c => c.id), Results(_ => true));
         Assert.IsEmpty(Results(_ => false));
+
+        var types = new HashSet<string> { "Spell Card", "Trap Card" };
+        conditions.Add(Enum.Parse(conditionType.GetGenericArguments()[0], "Type"), types);
+        CollectionAssert.AreEqual(catalog.AllCards.Where(c => DuelDecks.Deckable(c) && types.Contains(c.type))
+            .Select(c => c.id), Results(_ => true));
     }
 
     static void CheckProbability(DeckCatalog catalog)
     {
         var first = catalog.AllCards.First(c => DuelDecks.Deckable(c) && c.recipe == null);
         var cards = DistinctMain(catalog, first).Take(14).ToArray();
-        var extra = catalog.AllCards.First(c => DuelDecks.Deckable(c) && c.recipe != null);
+        var extra = catalog.AllCards.First(c => DuelDecks.Deckable(c) && c.recipe != null && !cards.Any(m => m.name == c.name));
         var deck = new DuelDecks.Draft { Ruleset = DuelDecks.Ruleset.NoRules };
         Assert.IsNull(JObject.Parse(deck.Json())["probability"]);
         Assert.AreEqual(5, deck.HandSize);
@@ -198,6 +215,47 @@ public static class DuelDeckChecks
         deck.Banlist = DuelDecks.DefaultBanlist;
         Assert.IsTrue(deck.Add(alternate));
         Assert.IsFalse(deck.Add(original));
+    }
+
+    // Each copy keeps its own art through removal, moves, undo and a save round trip.
+    static void CheckCopyArt(DeckCatalog catalog)
+    {
+        var card = catalog.AllCards.First(c => DuelDecks.Deckable(c) && c.recipe == null);
+        var draft = new DuelDecks.Draft();
+        for (int i = 0; i < 3; i++) Assert.IsTrue(draft.Add(card));
+        draft.SetArt(card.id, 0, false, "ocg:1");
+        draft.SetArt(card.id, 2, false, "portrait");
+        draft.SetArt(card.id, 3, false, "era:0");
+        Assert.IsNull(draft.Art(card.id, 3, false), "No art for a copy that does not exist");
+        Assert.IsNull(draft.Art(card.id, 1, false));
+
+        var json = draft.Json();
+        var copies = (JArray)JObject.Parse(json)["art"]["main"][card.id.ToString()];
+        CollectionAssert.AreEqual(new[] { "ocg:1", "", "portrait" }, copies.Values<string>());
+        var reloaded = catalog.Preview(json);
+        Assert.AreEqual(json, reloaded.Json());
+        Assert.AreEqual(json, new DuelDecks.Draft(catalog.FromJson(json), json).Json());
+
+        Assert.IsTrue(reloaded.Remove(card.id, 0));
+        Assert.AreEqual(null, reloaded.Art(card.id, 0, false));
+        Assert.AreEqual("portrait", reloaded.Art(card.id, 1, false));
+        Assert.IsTrue(reloaded.Move(card, true, 1));
+        Assert.AreEqual("portrait", reloaded.Art(card.id, 0, true), "A moved copy keeps its art");
+        Assert.IsNull(reloaded.Art(card.id, 0, false));
+        Assert.IsTrue(reloaded.RemoveSide(card.id));
+        Assert.IsNull(JObject.Parse(reloaded.Json())["art"]);
+        Assert.IsTrue(reloaded.AddSide(card));
+        Assert.IsNull(reloaded.Art(card.id, 0, true), "A new copy uses the default art");
+        reloaded.SetArt(card.id, 0, true, "era:1");
+        Assert.AreEqual("era:1", reloaded.Art(card.id, 0, true));
+
+        // Art is cosmetic: an unreadable entry falls back to the default instead of rejecting the deck.
+        var broken = JObject.Parse(json);
+        broken["art"]["main"][card.id.ToString()] = new JArray(5, "ocg:1");
+        broken["art"]["side"] = "x";
+        var lenient = catalog.Preview(broken.ToString());
+        Assert.IsNull(lenient.Art(card.id, 0, false));
+        Assert.AreEqual("ocg:1", lenient.Art(card.id, 1, false));
     }
 
     static void CheckDraftLimits(DeckCatalog catalog, CardsDB.CardInfo sample)
@@ -349,6 +407,7 @@ public static class DuelDeckChecks
         var catalog = DuelCatalog.Current;
         CheckCardSearch(catalog);
         CheckProbability(catalog);
+        CheckCopyArt(catalog);
         EndboardChecks.Run(catalog);
         var library = DuelDecks.List();
         CheckPickerErrors(catalog, library.Single(entry => entry.key == "Default/EraGoblin").json);

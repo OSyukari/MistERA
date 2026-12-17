@@ -6,14 +6,18 @@
         "data": [
           {
             "id": 39770,
-            "references": {"cards": [79775]},
+            "eraocgId": 39770,
+            "references": {
+              "cards": [
+                79775
+              ]
+            },
             "name": "パーピヤス・ドラグマーラ",
             "type": "Ritual Monster",
             "race": "Spellcaster",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "E.R.A",
               "Dogmatika"
             ],
@@ -46,7 +50,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "displayNumber": 1
               },
               {
                 "id": "reclaimEnd",
@@ -71,7 +76,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "displayNumber": 1
               },
               {
                 "id": "discard",
@@ -97,20 +103,25 @@
                       }
                     }
                   }
-                ]
+                ],
+                "displayNumber": 3
               }
             ]
           },
           {
             "id": 39771,
-            "references": {"cards": [79775]},
+            "eraocgId": 39771,
+            "references": {
+              "cards": [
+                79775
+              ]
+            },
             "name": "アナンダ・ドラグマーラ",
             "type": "Ritual Monster",
             "race": "Spellcaster",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "E.R.A",
               "Dogmatika"
             ],
@@ -179,20 +190,25 @@
                       }
                     }
                   }
-                ]
+                ],
+                "displayNumber": 4
               }
             ]
           },
           {
             "id": 39772,
-            "references": {"cards": [79775]},
+            "eraocgId": 39772,
+            "references": {
+              "cards": [
+                79775
+              ]
+            },
             "name": "ザ・キーラー・ドラグマーラ",
             "type": "Ritual Monster",
             "race": "Spellcaster",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "E.R.A",
               "Dogmatika"
             ],
@@ -262,14 +278,15 @@
           },
           {
             "id": 39773,
+            "eraocgId": 39773,
             "name": "ドラグマーラのカーマ・クエム",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
-              "烙印の聖女",
+              "VirtuousMaiden",
+              "Quem",
               "E.R.A",
               "Dogmatika"
             ],
@@ -358,15 +375,15 @@
           },
           {
             "id": 39774,
+            "eraocgId": 39774,
             "name": "ドラグマーラのパールヴァティ・エクレシア",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
-              "エクレシア",
-              "烙印の聖女",
+              "Ecclesia",
+              "VirtuousMaiden",
               "E.R.A",
               "Dogmatika"
             ],
@@ -449,15 +466,15 @@
           },
           {
             "id": 39775,
+            "eraocgId": 39775,
             "name": "ドラグマーラのドゥルガー・フルルドリス",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
-              "フルルドリス",
-              "烙印の聖女",
+              "Fleurdelis",
+              "VirtuousMaiden",
               "E.R.A",
               "Dogmatika"
             ],
@@ -505,7 +522,7 @@
                       "filter": {
                         "minLevel": 4,
                         "maxLevel": 4,
-                        "tag": "烙印の聖女"
+                        "tag": "VirtuousMaiden"
                       }
                     }
                   },
@@ -520,15 +537,21 @@
           },
           {
             "id": 39776,
-            "references": {"tags": ["Fallen of Albaz"], "cards": [68468459]},
+            "eraocgId": 39776,
+            "references": {
+              "tags": [
+                "Fallen of Albaz"
+              ],
+              "cards": [
+                68468459
+              ]
+            },
             "name": "ドラグマーラのヴァーハナ・アルバス",
             "type": "Effect Monster",
             "race": "Dragon",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "アルバス",
-              "アルバスの落胤",
               "E.R.A",
               "Albaz",
               "Fallen of Albaz",
@@ -569,20 +592,25 @@
                       }
                     }
                   }
-                ]
+                ],
+                "displayNumber": 2
               }
             ]
           },
           {
             "id": 59773,
-            "references": {"cards": [159773]},
+            "eraocgId": 59773,
+            "references": {
+              "cards": [
+                159773
+              ]
+            },
             "name": "マカラ・ドラグマーラ",
             "type": "Fusion Monster",
             "race": "Spellcaster",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "E.R.A",
               "Dogmatika"
             ],
@@ -693,7 +721,6 @@
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "E.R.A",
               "Dogmatika"
             ],
@@ -711,14 +738,14 @@
           },
           {
             "id": 59774,
+            "eraocgId": 59774,
             "name": "サラスヴァティー・ドラグマーラ",
             "type": "Fusion Monster",
             "race": "Spellcaster",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
-              "烙印の聖女",
+              "VirtuousMaiden",
               "E.R.A",
               "Dogmatika"
             ],
@@ -785,22 +812,26 @@
                     },
                     "ifSuccess": true
                   }
-                ]
+                ],
+                "displayNumber": 3
               }
             ]
           },
           {
             "id": 59775,
-            "references": {"cards": [68468459]},
+            "eraocgId": 59775,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "The Warden & The Pet",
             "type": "Fusion Monster",
             "race": "Dragon",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
-              "エクレシア",
-              "アルバス",
+              "Ecclesia",
               "E.R.A",
               "Dogmatika",
               "Albaz",
@@ -829,7 +860,7 @@
                 {
                   "anyOf": [
                     {
-                      "tag": "エクレシア"
+                      "tag": "Ecclesia"
                     }
                   ]
                 }
@@ -867,7 +898,8 @@
                     "activation": true,
                     "destroy": true
                   }
-                ]
+                ],
+                "displayNumber": 2
               },
               {
                 "id": "recover",
@@ -888,23 +920,24 @@
                       "filter": {
                         "minLevel": 4,
                         "maxLevel": 4,
-                        "tag": "エクレシア"
+                        "tag": "Ecclesia"
                       }
                     }
                   }
-                ]
+                ],
+                "displayNumber": 3
               }
             ]
           },
           {
             "id": 79775,
+            "eraocgId": 79775,
             "name": "ドラグマーラ・サバト",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "儀式魔法",
               "E.R.A",
               "パーピヤス・ドラグマーラ",
@@ -984,15 +1017,18 @@
           },
           {
             "id": 79776,
-            "references": {"cards": [179776]},
+            "eraocgId": 79776,
+            "references": {
+              "cards": [
+                179776
+              ]
+            },
             "name": "ドラグマーラの烙印",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
-              "烙印",
               "E.R.A",
               "Dogmatika",
               "Branded"
@@ -1072,7 +1108,6 @@
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "E.R.A",
               "Dogmatika"
             ],
@@ -1085,13 +1120,13 @@
           },
           {
             "id": 79777,
+            "eraocgId": 79777,
             "name": "ドラグマーラの教育施設",
             "type": "Spell Card",
             "race": "Continuous",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "E.R.A",
               "Dogmatika"
             ],
@@ -1175,13 +1210,13 @@
           },
           {
             "id": 99770,
+            "eraocgId": 99770,
             "name": "グローリーホール・ドラグマーラ",
             "type": "Trap Card",
             "race": "Continuous",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "E.R.A",
               "Dogmatika"
             ],
@@ -1240,13 +1275,13 @@
           },
           {
             "id": 99771,
+            "eraocgId": 99771,
             "name": "ドラグマーラの尋問",
             "type": "Trap Card",
             "race": "Normal",
             "archetype": "ドラグマーラ",
             "tags": [
               "ドラグマーラ",
-              "ドラグマ",
               "E.R.A",
               "Dogmatika"
             ],

@@ -1,0 +1,68 @@
+{"Cards":{"modules":{"Necroquip":
+{
+  "order": 127,
+  "data": [
+    {
+      "id": 93860227, "ocgId": 93860227, "category": 256,
+      "name": "Necroquip Princess",
+      "type": "Fusion Monster",
+      "tags": [],
+      "desc": "1 monster equipped with a Monster Card + 1 Fiend Monster Card\nMust be Special Summoned (from your Extra Deck) by sending the above cards from your hand and/or field to the GY. You can only control 1 \"Necroquip Princess\". If a monster(s) is sent from the hand to the GY to activate a card or effect: You can activate 1 of these effects;\n● Equip 1 of those monsters to this card as an Equip Spell that gives it 500 ATK.\n● Draw 1 card.\nYou can only use this effect of \"Necroquip Princess\" once per turn.",
+      "race": "Fiend",
+      "attribute": "DARK",
+      "atk": 2000,
+      "def": 2000,
+      "level": 6,
+      "supportRules": { "requireProcedure": true, "extraOnly": true, "uniqueControl": true },
+      "recipe": {
+        "kind": "Fusion",
+        "min": 2,
+        "max": 2,
+        "contact": true,
+        "contactOnly": true,
+        "contactHand": true,
+        "roles": [
+          { "min": 1, "max": 1, "equippedMonster": true, "anyOf": [ { "monster": true } ] },
+          { "min": 1, "max": 1, "anyOf": [ { "monster": true, "race": "Fiend" } ] }
+        ]
+      },
+      "abilities": [
+        {
+          "id": "equip",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "sharedLimit": "princess",
+          "displayNumber": 2,
+          "timing": "Trigger",
+          "on": "SentToGrave",
+          "eventFromHand": true,
+          "eventAsCost": true,
+          "eventFilter": { "monster": true },
+          "steps": [
+            {
+              "$type": "EquipMonster",
+              "use": "Choose",
+              "attack": 500,
+              "choice": { "zone": "Graveyard", "fromEventGroup": true }
+            }
+          ]
+        },
+        {
+          "id": "draw",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "sharedLimit": "princess",
+          "displayNumber": 2,
+          "timing": "Trigger",
+          "on": "SentToGrave",
+          "eventFromHand": true,
+          "eventAsCost": true,
+          "eventFilter": { "monster": true },
+          "requires": { "zone": "Deck", "side": "Mine" },
+          "steps": [ { "$type": "Draw" } ]
+        }
+      ]
+    }
+  ]
+}
+}}}

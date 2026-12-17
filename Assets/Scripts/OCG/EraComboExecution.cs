@@ -170,7 +170,7 @@ namespace MistEra.Duels
             int actor = state.PendingChoice ? state.ChoosingPlayer : inspectingSeat ?? state.ActivePlayer;
             if (actor != hint.player) return false;
             BoardOptions(out var offers);
-            if (Save.practice && automaticMove.kind != Kind.Invalid) return false;
+            if (BotSeat && automaticMove.kind != Kind.Invalid) return false;
             var expected = hint.beforeMoves[comboMove];
             var planned = hint.moves[comboMove];
             Move match = default, review = default, resolve = default;
@@ -183,7 +183,7 @@ namespace MistEra.Duels
                 if (offer.kind == Kind.Activate) response = true;
                 if (planned.MatchesOffer(offer)) match = offer;
             }
-            if (!Save.practice && review.kind == Kind.Review &&
+            if (!BotSeat && review.kind == Kind.Review &&
                 (offers.Count == 1 || OtherSeatCanRespond(actor)))
             {
                 Commit(review);

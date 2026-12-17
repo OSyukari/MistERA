@@ -182,6 +182,8 @@ public class PortraitManager
         /// eg. dress + fallback naked = dress U naked
         /// </summary>
         public string fallback = "";
+        /// <summary> the entry is skipped (assets assigned, no matching condition yet, eg. an outfit folder whose garment tag does not exist) </summary>
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public bool disabled = false;
 
         internal string EquipmentKey(int index) => EquipmentKeyPrefix + path + ":" + index;
     }
@@ -210,6 +212,35 @@ public class PortraitManager
     static readonly List<GlobalHandlerEntry> _noGlobalHandler = new List<GlobalHandlerEntry>();
 
     /// <summary>
+    /// Character template data only: the icon of every handler generated from useGlobalHandler, used when the character's own
+    /// neutral handler has none (eg. an eraOCG face). Ignored until that image exists, so a missing import changes nothing.
+    /// Instances read it from their portrait template and never store it.
+    /// </summary>
+    [JsonIgnore] public string globalHandlerIcon = null;
+
+    /// <summary> Read-only JSON hook for globalHandlerIcon, never written (never in save files) </summary>
+    [JsonProperty("globalHandlerIcon")] protected string GlobalHandlerIconJson
+    {
+        set { globalHandlerIcon = value; }
+    }
+
+    /// <summary>
+    /// Instance: its portrait template (portraitBaseIDOverride, else Owner's BaseID, else baseTemplateID).
+    /// An owner-less preview (InitFromTemplate) uses portraitBaseIDOverride. A template itself has none.
+    /// </summary>
+    PortraitManager TemplatePortrait()
+    {
+        var bases = scr_System_Serializer.current?.MasterList?.Character_Bases;
+        if (bases == null) return null;
+        Character_SerializableBase template = null;
+        if (!string.IsNullOrEmpty(portraitBaseIDOverride)) template = bases.GetByID(portraitBaseIDOverride);
+        if (template == null && Owner != null) template = bases.GetByID(Owner.BaseID);
+        if (template == null && Owner != null && !string.IsNullOrEmpty(Owner.baseTemplateID)) template = bases.GetByID(Owner.baseTemplateID);
+        var portrait = template?.Portrait;
+        return portrait == this ? null : portrait;
+    }
+
+    /// <summary>
     /// Template (no Owner): its own useGlobalHandler. Instance: always its portrait template's (portraitBaseIDOverride, else Owner's BaseID)
     /// </summary>
     [JsonIgnore] public List<GlobalHandlerEntry> GlobalHandlerEntries
@@ -217,15 +248,17 @@ public class PortraitManager
         get
         {
             if (Owner == null) return useGlobalHandler ?? _noGlobalHandler;
-            var bases = scr_System_Serializer.current?.MasterList?.Character_Bases;
-            if (bases == null) return _noGlobalHandler;
-            Character_SerializableBase template = null;
-            if (!string.IsNullOrEmpty(portraitBaseIDOverride)) template = bases.GetByID(portraitBaseIDOverride);
-            if (template == null && Owner != null) template = bases.GetByID(Owner.BaseID);
-            if (template == null && Owner != null && !string.IsNullOrEmpty(Owner.baseTemplateID)) template = bases.GetByID(Owner.baseTemplateID);
-            if (template == null || template.Portrait == null || template.Portrait.useGlobalHandler == null) return _noGlobalHandler;
-            return template.Portrait.useGlobalHandler;
+            return TemplatePortrait()?.useGlobalHandler ?? _noGlobalHandler;
         }
+    }
+
+    /// <summary> The icon of a generated handler: the neutral handler's, else globalHandlerIcon when that image exists, else "" </summary>
+    string GeneratedIcon()
+    {
+        string icon = IconPathOf(NeutralHandler);
+        if (!string.IsNullOrEmpty(icon)) return icon;
+        string shared = (TemplatePortrait() ?? this).globalHandlerIcon;
+        return !string.IsNullOrEmpty(shared) && scr_System_Serializer.current?.ImageFileExists(shared) == true ? shared : "";
     }
 
     /// <summary>
@@ -614,7 +647,7 @@ public class PortraitManager
                 // Generated handlers borrow their icon from the original handler. If that handler is
                 // landscape-only, continue the normal priority search for a usable icon instead.
                 if (forIcon && IsLandscapeOnly(iconSource)) continue;
-                icon = i.isGenerated ? IconPathOf(iconSource) : i.IconPath(keywords);
+                icon = i.isGenerated ? GeneratedIcon() : i.IconPath(keywords);
                 if (string.IsNullOrEmpty(icon))
                 {
                     icon = portrait;
@@ -676,7 +709,7 @@ public class PortraitManager
         portrait = handler is CharaPortrait_Image image
             ? image.PortraitPath(keywords, box, handler.isGenerated ? Owner : image.Owner?.Owner, false, out _, out isFallback)
             : handler.PortraitPath(keywords, box);
-        icon = handler.isGenerated ? IconPathOf(NeutralHandler) : handler.IconPath(keywords);
+        icon = handler.isGenerated ? GeneratedIcon() : handler.IconPath(keywords);
         if (string.IsNullOrEmpty(icon)) icon = portrait;
     }
 
@@ -774,6 +807,20 @@ public class PortraitManager
             _cache_NeutralPortrait_path = path;
             _cache_NeutralPortrait_icon = icon;
         }
+    }
+
+    /// <summary>
+    /// One still image for the neutral portrait, without drawing: the neutral handler's image when it is a plain image
+    /// handler (including generated ones), else an image from the last handler's random_portrait_folder (the still
+    /// fallback of an animated or layered portrait). "" if there is none. For views that show many portraits at once.
+    /// Each call may pick another random image, so callers cache the result.
+    /// </summary>
+    public string StillPortraitPath()
+    {
+        var none = new List<string>();
+        GetValidPortraitInner(none, none, out var handler, out var path, out _, null, true);
+        if (handler is CharaPortrait_Image && !string.IsNullOrEmpty(path)) return path;
+        return TryPickTemplateRandomPortrait(out _, out path, out _) ? path : "";
     }
 
     bool TryPickTemplateRandomPortrait(out CharaPortrait handler, out string path, out string icon)

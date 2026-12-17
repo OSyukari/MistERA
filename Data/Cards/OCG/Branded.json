@@ -5,7 +5,9 @@
         "order": 140,
         "data": [
           {
-            "id": 68468459,
+            "id": 68468459, "ocgId": 68468459, "eraocgId": 1884, "category": 268435464,
+            "eraLinks": [1884],
+            "eraCharacter": "era_duel_1884",
             "alternateArt": [68468460, 68468461],
             "name": "Fallen of Albaz",
             "type": "Effect Monster",
@@ -53,7 +55,8 @@
             ]
           },
           {
-            "id": 62962630,
+            "id": 62962630, "ocgId": 62962630, "eraocgId": 1885, "category": 2147746304,
+            "eraLinks": [1885],
             "alternateArt": [
               62962631
             ],
@@ -134,7 +137,8 @@
             ]
           },
           {
-            "id": 95515789,
+            "id": 95515789, "ocgId": 95515789, "eraocgId": 1882, "category": 268698624,
+            "eraCharacter": "era_duel_1882",
             "alternateArt": [95515790],
             "references": {"cards": [68468459]},
             "name": "Blazing Cartesia, the Virtuous",
@@ -142,7 +146,7 @@
             "tags": [
               "Mentions Albaz",
               "Cartesia",
-              "烙印の聖女"
+              "VirtuousMaiden"
             ],
             "race": "Spellcaster",
             "attribute": "LIGHT",
@@ -219,16 +223,18 @@
             ]
           },
           {
-            "id": 45883110,
+            "id": 45883110, "ocgId": 45883110, "eraocgId": 1883, "category": 262152,
+            "eraLinks": [1883],
+            "eraCharacter": "era_duel_1883",
             "references": {"cards": [68468459]},
             "name": "Guiding Quem, the Virtuous",
             "type": "Effect Monster",
             "tags": [
               "Despia",
               "Dogmatika",
-              "ドラグマ",
               "Mentions Albaz",
-              "烙印の聖女"
+              "Quem",
+              "VirtuousMaiden"
             ],
             "race": "Spellcaster",
             "attribute": "LIGHT",
@@ -297,7 +303,8 @@
             ]
           },
           {
-            "id": 25451383,
+            "id": 25451383, "ocgId": 25451383, "eraocgId": 16884, "category": 2147746080,
+            "eraGender": "Male",
             "references": {"cards": [68468459]},
             "name": "Albion the Shrouded Dragon",
             "supportRules": { "fieldGraveName": 68468459, "nameTags": ["Albaz", "Fallen of Albaz"] },
@@ -368,7 +375,7 @@
             ]
           },
           {
-            "id": 36577931,
+            "id": 36577931, "ocgId": 36577931, "eraocgId": 29882, "category": 1536,
             "name": "Despian Tragedy",
             "type": "Effect Monster",
             "tags": [
@@ -433,7 +440,7 @@
             ]
           },
           {
-            "id": 45484331,
+            "id": 45484331, "ocgId": 45484331, "eraocgId": 11891, "category": 268436000,
             "references": {"cards": [68468459]},
             "name": "Springans Kitt",
             "type": "Effect Monster",
@@ -515,7 +522,7 @@
             ]
           },
           {
-            "id": 19096726,
+            "id": 19096726, "ocgId": 19096726, "eraocgId": 26893, "category": 2147484160,
             "references": {"cards": [68468459]},
             "name": "Tri-Brigade Mercourier",
             "type": "Effect Monster",
@@ -593,7 +600,8 @@
             ]
           },
           {
-            "id": 32731036,
+            "id": 32731036, "ocgId": 32731036, "eraocgId": 21090, "category": 512,
+            "eraGender": "Male",
             "name": "The Bystial Lubellion",
             "type": "Effect Monster",
             "tags": [
@@ -684,7 +692,8 @@
             ]
           },
           {
-            "id": 33854624,
+            "id": 33854624, "ocgId": 33854624, "eraocgId": 21091, "category": 263684,
+            "eraGender": "Male",
             "name": "Bystial Magnamhut",
             "type": "Effect Monster",
             "tags": [
@@ -774,7 +783,8 @@
             ]
           },
           {
-            "id": 6637331,
+            "id": 6637331, "ocgId": 6637331, "eraocgId": 21093, "category": 262156,
+            "eraGender": "Male",
             "name": "Bystial Druiswurm",
             "type": "Effect Monster",
             "tags": [
@@ -842,7 +852,8 @@
             ]
           },
           {
-            "id": 60242223,
+            "id": 60242223, "ocgId": 60242223, "eraocgId": 21092, "category": 262156,
+            "eraGender": "Male",
             "name": "Bystial Saronir",
             "type": "Effect Monster",
             "tags": [
@@ -914,7 +925,181 @@
             ]
           },
           {
-            "id": 44362883,
+            "id": 72656408, "ocgId": 72656408, "eraocgId": 21094, "category": 262148,
+            "eraGender": "Male",
+            "name": "Bystial Baldrake",
+            "type": "Effect Monster",
+            "tags": [
+              "Bystial"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 6,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "fastRequires": { "zone": "Monster", "side": "Opponent" },
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "attribute": "LIGHT",
+                    "alternateAttribute": "DARK",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "banish",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "exceptDamageStep": true,
+                "eventSide": "Opponent",
+                "targetEventCard": true,
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "excludeSelf": true,
+                  "filter": {
+                    "attribute": "LIGHT",
+                    "alternateAttribute": "DARK",
+                    "monster": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "filter": {
+                    "anyType": [
+                      "Ritual Monster",
+                      "Fusion Monster",
+                      "Synchro Monster",
+                      "Xyz Monster",
+                      "Link Monster"
+                    ]
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 69120785, "ocgId": 69120785, "eraocgId": 50617, "category": 2147483652,
+            "eraGender": "Male",
+            "name": "The Bystial Alba Los",
+            "type": "Effect Monster",
+            "tags": [
+              "Bystial"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 3500,
+            "def": 3500,
+            "level": 12,
+            "specialOnly": true,
+            "ownEffectOnly": true,
+            "auras": [
+              {
+                "kind": "NegateEffects",
+                "requireProcedure": true,
+                "targetSide": "Either",
+                "targetFilter": {
+                  "anyType": [
+                    "Ritual Monster",
+                    "Fusion Monster",
+                    "Synchro Monster",
+                    "XYZ Monster",
+                    "Link Monster"
+                  ]
+                }
+              }
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "inherent": true,
+                "properProcedure": true,
+                "costCount": 2,
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Bystial",
+                    "monster": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "banishExtra",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "alternateFrom": "Banished",
+                "alsoFrom": [
+                  "Hand"
+                ],
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSelf": true,
+                "onFieldBefore": true,
+                "eventSide": "Mine",
+                "eventFaceUp": true,
+                "eventOpponentEffect": true,
+                "steps": [
+                  {
+                    "$type": "Temporary",
+                    "use": "Source",
+                    "allFaceDownExtra": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 44362883, "ocgId": 44362883, "eraocgId": 62902, "category": 268697600,
             "references": {
               "cards": [
                 68468459
@@ -966,7 +1151,7 @@
             ]
           },
           {
-            "id": 36637374,
+            "id": 36637374, "ocgId": 36637374, "eraocgId": 71911, "category": 17039872,
             "name": "Branded Opening",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -1035,7 +1220,7 @@
             ]
           },
           {
-            "id": 82738008,
+            "id": 82738008, "ocgId": 82738008, "eraocgId": 61884, "category": 268698624,
             "references": {"cards": [68468459]},
             "name": "Branded in Red",
             "type": "Spell Card",
@@ -1094,7 +1279,7 @@
             ]
           },
           {
-            "id": 29948294,
+            "id": 29948294, "ocgId": 29948294, "eraocgId": 71914, "category": 268436992,
             "references": {
               "cards": [
                 68468459
@@ -1212,7 +1397,7 @@
             ]
           },
           {
-            "id": 18973184,
+            "id": 18973184, "ocgId": 18973184, "eraocgId": 71913, "category": 268435968,
             "references": {"cards": [68468459]},
             "name": "Branded Lost",
             "type": "Spell Card",
@@ -1270,7 +1455,7 @@
             ]
           },
           {
-            "id": 34090915,
+            "id": 34090915, "ocgId": 34090915, "eraocgId": 71912, "category": 263456,
             "name": "Branded Regained",
             "type": "Spell Card",
             "race": "Continuous",
@@ -1364,7 +1549,7 @@
             ]
           },
           {
-            "id": 32756828,
+            "id": 32756828, "ocgId": 32756828, "eraocgId": 91911, "category": 1027,
             "name": "Branded Beast",
             "type": "Trap Card",
             "race": "Continuous",
@@ -1454,7 +1639,7 @@
             ]
           },
           {
-            "id": 17751597,
+            "id": 17751597, "ocgId": 17751597, "eraocgId": 91914, "category": 2415920128,
             "references": {
               "cards": [
                 68468459
@@ -1545,7 +1730,7 @@
             ]
           },
           {
-            "id": 6763530,
+            "id": 6763530, "ocgId": 6763530, "eraocgId": 91910, "category": 268697600,
             "name": "Branded Banishment",
             "type": "Trap Card",
             "race": "Normal",
@@ -1596,7 +1781,8 @@
             ]
           },
           {
-            "id": 70534340,
+            "id": 70534340, "ocgId": 70534340, "eraocgId": 50604, "category": 268435456,
+            "eraGender": "Male",
             "references": {"cards": [68468459]},
             "name": "Lubellion the Searing Dragon",
             "type": "Fusion Monster",
@@ -1683,7 +1869,7 @@
             ]
           },
           {
-            "id": 44146295,
+            "id": 44146295, "ocgId": 44146295, "eraocgId": 50602, "category": 6,
             "alternateArt": [44146296],
             "references": {"cards": [68468459]},
             "name": "Mirrorjade the Iceblade Dragon",
@@ -1805,7 +1991,8 @@
             ]
           },
           {
-            "id": 24915933,
+            "id": 24915933, "ocgId": 24915933, "eraocgId": 41882, "category": 262152,
+            "eraGender": "Female",
             "references": {"cards": [95515789]},
             "name": "Granguignol the Dusk Dragon",
             "type": "Fusion Monster",
@@ -1908,7 +2095,8 @@
             ]
           },
           {
-            "id": 51409648,
+            "id": 51409648, "ocgId": 51409648, "eraocgId": 53110, "category": 2147745812,
+            "eraGender": "Male",
             "references": {"cards": [68468459]},
             "name": "Rindbrumm the Striking Dragon",
             "supportRules": { "respondToExtraOnly": true },
@@ -2003,7 +2191,8 @@
             ]
           },
           {
-            "id": 41373230,
+            "id": 41373230, "ocgId": 41373230, "eraocgId": 50600, "category": 33825280,
+            "eraGender": "Male",
             "references": {"cards": [68468459]},
             "name": "Titaniklad the Ash Dragon",
             "supportRules": { "attackPerMaterialLevel": 100, "immuneToExtraOnSummon": true },
@@ -2081,7 +2270,8 @@
             ]
           },
           {
-            "id": 38811586,
+            "id": 38811586, "ocgId": 38811586, "eraocgId": 50603, "category": 33816576,
+            "eraGender": "Male",
             "references": {"cards": [68468459]},
             "name": "Albion the Sanctifire Dragon",
             "supportRules": { "noFusionMaterial": true },
@@ -2176,7 +2366,7 @@
             ]
           },
           {
-            "id": 72272462,
+            "id": 72272462, "ocgId": 72272462, "eraocgId": 54151, "category": 270848,
             "references": {"cards": [68468459]},
             "name": "Despian Quaeritis",
             "type": "Fusion Monster",
@@ -2262,7 +2452,8 @@
             ]
           },
           {
-            "id": 27572350,
+            "id": 27572350, "ocgId": 27572350, "eraocgId": 50616, "category": 2147745826,
+            "eraGender": "Male",
             "name": "Bystial Dis Pater",
             "type": "Synchro Monster",
             "tags": [
@@ -2349,7 +2540,7 @@
             ]
           },
           {
-            "id": 45005708,
+            "id": 45005708, "ocgId": 45005708, "eraocgId": 11885, "category": 266240,
             "references": { "cards": [68468459] },
             "name": "The Bystial Aluber",
             "supportRules": { "fieldGraveName": 68468459, "nameTags": ["Albaz", "Fallen of Albaz"] },
@@ -2451,15 +2642,14 @@
             ]
           },
           {
-            "id": 55273560,
+            "id": 55273560, "ocgId": 55273560, "eraocgId": 11880, "category": 263184,
             "alternateArt": [55273561, 55273562],
             "references": { "cards": [68468459] },
             "name": "Incredible Ecclesia, the Virtuous",
             "type": "Effect Monster",
             "tags": [
               "Ecclesia",
-              "エクレシア",
-              "烙印の聖女",
+              "VirtuousMaiden",
               "Mentions Albaz"
             ],
             "race": "Spellcaster",
@@ -2532,7 +2722,7 @@
             ]
           },
           {
-            "id": 99456344,
+            "id": 99456344, "ocgId": 99456344, "eraocgId": 29881, "category": 2147745792,
             "name": "Dramaturge of Despia",
             "type": "Effect Monster",
             "tags": [
@@ -2593,7 +2783,7 @@
             ]
           },
           {
-            "id": 81555617,
+            "id": 81555617, "ocgId": 81555617, "eraocgId": 29880, "category": 268705792,
             "name": "Ad Libitum of Despia",
             "type": "Effect Monster",
             "tags": [
@@ -2674,7 +2864,7 @@
             ]
           },
           {
-            "id": 99543666,
+            "id": 99543666, "ocgId": 99543666, "eraocgId": 71910, "category": 268697600,
             "name": "Despia, Theater of the Branded",
             "type": "Spell Card",
             "race": "Field",
@@ -2753,7 +2943,8 @@
             ]
           },
           {
-            "id": 6855503,
+            "id": 6855503, "ocgId": 6855503, "eraocgId": 54152, "category": 262144,
+            "eraGender": "Male",
             "name": "Masquerade the Blazing Dragon",
             "type": "Fusion Monster",
             "race": "Fiend",
@@ -2816,7 +3007,7 @@
             ]
           },
           {
-            "id": 18666161,
+            "id": 18666161, "ocgId": 18666161, "eraocgId": 54150, "category": 4456448,
             "name": "Despian Proskenion",
             "type": "Fusion Monster",
             "tags": [
@@ -2900,7 +3091,7 @@
             ]
           },
           {
-            "id": 34995106,
+            "id": 34995106, "ocgId": 34995106, "category": 268697604,
             "references": { "cards": [68468459] },
             "name": "Branded in White",
             "type": "Spell Card",
@@ -2943,7 +3134,7 @@
             ]
           },
           {
-            "id": 56196385,
+            "id": 56196385, "ocgId": 56196385, "eraocgId": 1891, "category": 262156,
             "alternateArt": [56196386],
             "name": "Tri-Brigade Kitt",
             "type": "Effect Monster",
@@ -2954,6 +3145,8 @@
             "def": 1000,
             "level": 2,
             "eraGender": "Female",
+            "eraLinks": [1891],
+            "eraCharacter": "era_duel_1891",
             "abilities": [
               {
                 "id": "mill",
@@ -3008,7 +3201,9 @@
             ]
           },
           {
-            "id": 26847978,
+            "id": 26847978, "ocgId": 26847978, "eraocgId": 1890, "category": 262432,
+            "eraLinks": [1890],
+            "eraCharacter": "era_duel_1890",
             "name": "Tri-Brigade Ferrijit the Barren Blossom",
             "type": "Link Monster",
             "tags": ["Tri-Brigade", "Tri-Brigade Ferrijit"],

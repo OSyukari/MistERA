@@ -518,6 +518,10 @@ public class scr_System_Serializer : MonoBehaviour
         yield return null;
         yield return CacheImageSpriteSources();
 
+        Observer_LoadProgress?.Invoke(0.92f, "Caching card art...");
+        yield return null;
+        yield return CacheCardArt();
+
 #if UNITY_EDITOR
         Observer_LoadProgress?.Invoke(0.95f, "Writing debug dumps...");
         yield return null;
@@ -563,7 +567,38 @@ public class scr_System_Serializer : MonoBehaviour
         Observer_LoadProgress?.Invoke(0.60f + t * 0.25f, description);
     }
 
-    // Sprite source cache phase occupies [0.85, 0.95): every ImageSprite source of every character template gets its .texcache
+    // Card art phase occupies [0.92, 0.95): every OCG and ERA image of the card catalog gets its thumbnail (CardArtCache),
+    // so no card tile decodes its source. Current thumbnails are only header-checked. Each step reports progress and logs
+    // its time: finding the card images, checking the cache, building the missing thumbnails. Character stills are shown far
+    // less often; their thumbnails are built on first draw (DuelArtwork.RequestThumbnail) and read from the cache after.
+    private IEnumerator CacheCardArt()
+    {
+        var cards = MasterList?.Cards?.Catalog?.AllCards;
+        if (cards == null) yield break;
+        var files = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        float lastYield = Time.realtimeSinceStartup;
+        using (var artwork = new MistEra.Duels.DuelArtwork())
+        {
+            for (int i = 0; i < cards.Count; i++)
+            {
+                artwork.AddArtFiles(cards[i], files);
+                if (Time.realtimeSinceStartup - lastYield < 0.05f) continue;
+                Observer_LoadProgress?.Invoke(0.92f + 0.01f * i / cards.Count, $"Finding card art... {i}/{cards.Count}");
+                yield return null;
+                lastYield = Time.realtimeSinceStartup;
+            }
+        }
+        Debug.Log($"Card art cache: {files.Count} card images found in {watch.ElapsedMilliseconds} ms");
+
+        yield return MistEra.Duels.CardArtCache.BuildCoroutine(files,
+            (done, total) => Observer_LoadProgress?.Invoke(0.93f + 0.005f * done / Mathf.Max(total, 1),
+                $"Checking card art cache... {done}/{total}"),
+            (done, total) => Observer_LoadProgress?.Invoke(0.935f + 0.015f * done / Mathf.Max(total, 1),
+                $"Caching card art... {done}/{total}"));
+    }
+
+    // Sprite source cache phase occupies [0.85, 0.92): every ImageSprite source of every character template gets its .texcache
     // now, so no portrait draw decodes a PNG. Current sidecars are only header-checked.
     private IEnumerator CacheImageSpriteSources()
     {
@@ -582,7 +617,7 @@ public class scr_System_Serializer : MonoBehaviour
             if (portrait.CharaBanner is PortraitManager.CharaPortrait_ImageSprite banner) banner.CollectSourceImages(images);
         }
         yield return AssetsLoader.BuildCompositeSourceCachesCoroutine(images, (done, total) =>
-            Observer_LoadProgress?.Invoke(0.85f + 0.10f * done / Mathf.Max(total, 1), $"Caching sprite images... {done}/{total}"));
+            Observer_LoadProgress?.Invoke(0.85f + 0.07f * done / Mathf.Max(total, 1), $"Caching sprite images... {done}/{total}"));
     }
 
 
@@ -874,7 +909,7 @@ public class scr_System_Serializer : MonoBehaviour
         {
             foreach (var file in new DirectoryInfo(DataPath).GetFiles("*.json", SearchOption.AllDirectories))
             {
-                if (IsInXMetaFolder(file)) continue;
+                if (IsInNonDefFolder(file)) continue;
                 results.Add((file, ModLoader.RelativePath(DataPath, file), null));
             }
         }
@@ -884,7 +919,7 @@ public class scr_System_Serializer : MonoBehaviour
             foreach (var file in new DirectoryInfo(mod.folderPath).GetFiles("*.json", SearchOption.AllDirectories))
             {
                 // json inside the mod's Assetpacks/ is never loaded (art only there)
-                if (!mod.IsDataFile(file) || mod.IsInAssetPacks(file) || IsInXMetaFolder(file)) continue;
+                if (!mod.IsDataFile(file) || mod.IsInAssetPacks(file) || IsInNonDefFolder(file)) continue;
                 results.Add((file, ModLoader.RelativePath(mod.folderPath, file), mod));
             }
         }
@@ -892,13 +927,16 @@ public class scr_System_Serializer : MonoBehaviour
     }
 
     /// <summary>
-    /// True if any folder on the file's path is named "x_meta" (image metadata of unpacked character cards, never defs).
+    /// True if any folder on the file's path is never a MasterList def folder:
+    /// "x_meta" (image metadata of unpacked character cards) or "OcgCards" (ygopro-core card/setcode tables loaded by OcgLibrary).
     /// </summary>
-    private static bool IsInXMetaFolder(FileInfo file)
+    private static bool IsInNonDefFolder(FileInfo file)
     {
         string path = file.FullName;
         return path.Contains("\\x_meta\\", StringComparison.OrdinalIgnoreCase)
-            || path.Contains("/x_meta/", StringComparison.OrdinalIgnoreCase);
+            || path.Contains("/x_meta/", StringComparison.OrdinalIgnoreCase)
+            || path.Contains("\\OcgCards\\", StringComparison.OrdinalIgnoreCase)
+            || path.Contains("/OcgCards/", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>

@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 59790,
+            "eraocgId": 59790,
             "name": "Shadow-Fiend Almirabbit",
             "type": "Synchro Monster",
             "tags": [
@@ -13,14 +14,14 @@
               "CenturIon",
               "E.R.A"
             ],
-            "archetype": "インディセンチュリオン",
-            "race": "Fiend",
-            "attribute": "DARK",
+            "archetype": "Indecenturion",
+            "race": "Beast",
+            "attribute": "EARTH",
             "atk": 0,
             "def": 0,
             "level": 12,
             "specialOnly": true,
-            "desc": "Special Summoned by \"Magic Knight Trudea\". When Special Summoned: Special Summon 1 \"Centur-Ion Legatia\" from either GY or Banished.",
+            "desc": "Can only be Special Summoned from the Extra Deck by a card effect. You can only use each effect of \"Shadow-Fiend Almirabbit\" once per turn.\n① If this card is Special Summoned: You can Special Summon 1 \"Centur-Ion Legatia\" from either GY or banishment to your field. It becomes aroused.\n② You can banish this card from your GY; choose 1 non-aroused \"Beast Knight Primera\" you control. It becomes aroused until the end of this turn and gains 2 Xyz Materials.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
@@ -64,29 +65,65 @@
                         "cardId": 15982593
                       }
                     }
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Summoned",
+                    "change": "Arousal",
+                    "duration": "UntilLeaves",
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "arousePrimera",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Choose",
+                    "change": "Arousal",
+                    "duration": "Turn",
+                    "addMaterials": 2,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine",
+                      "faceUp": true,
+                      "filter": {
+                        "cardId": 59791,
+                        "aroused": false
+                      }
+                    }
                   }
                 ]
               }
-            ]
+            ],
+            "supportRules": {
+              "effectOnlyFromExtra": true
+            }
           },
           {
             "id": 59791,
+            "eraocgId": 59791,
             "name": "Beast Knight Primera",
+            "eraLinks": [15005145],
             "type": "XYZ Monster",
             "tags": [
               "Indecenturion",
               "CenturIon",
               "E.R.A"
             ],
-            "archetype": "インディセンチュリオン",
-            "race": "Beast-Warrior",
-            "attribute": "LIGHT",
+            "archetype": "Indecenturion",
+            "race": "Beast",
+            "attribute": "EARTH",
             "atk": 0,
             "def": 3500,
             "level": 12,
             "eraGender": "Female",
             "onceSpecial": true,
-            "desc": "2 Level 12 \"Centur-Ion\" monsters. Main Phase (Quick Effect): detach 2 materials; destroy 1 monster opponent controls and inflict 1500 damage.",
+            "desc": "2 Level 12 \"Centur-Ion\" monsters\nYou can only Special Summon \"Beast Knight Primera\" once per turn.\n① While your opponent controls a face-up male monster, this card is aroused.\n② During either Main Phase (Quick Effect): You can detach 2 materials from this card; destroy 1 monster your opponent controls. If this card was aroused when resolving this effect and you destroyed that monster, inflict damage to your opponent equal to its original ATK and give this card 2 Xyz Materials, even if that ATK was 0.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -127,30 +164,43 @@
                     "choice": {
                       "zone": "Monster",
                       "side": "Opponent"
-                    }
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -1500,
-                    "opponent": true,
-                    "ifSuccess": true
+                    },
+                    "arousedRefund": true
                   }
-                ]
+                ],
+                "displayNumber": 2
               }
-            ]
+            ],
+            "supportRules": {
+              "aroused": true,
+              "condition": {
+                "zone": "Monster",
+                "side": "Opponent",
+                "faceUp": true,
+                "filter": {
+                  "eraGender": "Male"
+                }
+              }
+            }
           },
           {
             "id": 59792,
-            "references": {"cards": [79693]},
+            "eraocgId": 59792,
+            "references": {
+              "cards": [
+                79693
+              ]
+            },
             "name": "Magic Knight Trudea",
+            "eraLinks": [42493140],
             "type": "Link Monster",
             "tags": [
               "Indecenturion",
               "CenturIon",
               "E.R.A"
             ],
-            "archetype": "インディセンチュリオン",
-            "race": "Pyro",
+            "archetype": "Indecenturion",
+            "race": "Fiend",
             "attribute": "DARK",
             "atk": 1000,
             "def": 0,
@@ -158,7 +208,7 @@
             "linkMarkers": 2,
             "eraGender": "Female",
             "onceSpecial": true,
-            "desc": "1 \"Centur-Ion Legatia\". If Link Summoned: add 1 \"Emblema of Enslavement\" or \"Indecenturion\" Spell/Trap from Deck to hand. Tribute this card: Special Summon 1 \"Shadow-Fiend Almirabbit\" from Extra Deck.",
+            "desc": "1 \"Centur-Ion Legatia\"\nYou can only Special Summon \"Magic Knight Trudea\" once per turn. You can only use each of its ① and ② effects once per turn.\n① If this card is Link Summoned: You can add 1 \"Emblema of Enslavement\" or 1 \"Indecenturion\" Spell/Trap from your Deck to your hand.\n② You can Tribute this card; Special Summon 1 \"Shadow-Fiend Almirabbit\" from your Extra Deck.\n③ This card is aroused while face-up in the Monster Zone.",
             "recipe": {
               "kind": "Link",
               "min": 1,
@@ -200,7 +250,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "requireProcedure": true
               },
               {
                 "id": "callRabbit",
@@ -223,10 +274,14 @@
                   }
                 ]
               }
-            ]
+            ],
+            "supportRules": {
+              "aroused": true
+            }
           },
           {
             "id": 59793,
+            "eraocgId": 59793,
             "name": "Shadow-Fiend Wyvern",
             "type": "Synchro Monster",
             "tags": [
@@ -234,14 +289,14 @@
               "CenturIon",
               "E.R.A"
             ],
-            "archetype": "インディセンチュリオン",
-            "race": "Fiend",
-            "attribute": "DARK",
+            "archetype": "Indecenturion",
+            "race": "Scaled Beast",
+            "attribute": "WIND",
             "atk": 0,
             "def": 0,
             "level": 12,
             "specialOnly": true,
-            "desc": "Special Summoned by \"Magic Knight Chimerea\". Can be used as Level 12 \"Centur-Ion\" Xyz Material.",
+            "desc": "Can only be Special Summoned from the Extra Deck by a card effect. You can only use each effect of \"Shadow-Fiend Wyvern\" once per turn.\n① If this card becomes Xyz Material: You can Special Summon 1 \"Shadow-Fiend Token\" (Fiend/DARK/Level 12/ATK 0/DEF 0) to your opponent's field in Attack Position.\n② You can banish this card from your GY; choose 1 non-aroused \"Beast Knight Atriisade\" you control. It becomes aroused until the end of this turn and gains 2 Xyz Materials.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
@@ -262,28 +317,51 @@
             },
             "abilities": [
               {
+                "id": "wyvernToken",
+                "from": "Attached",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "GenericEra",
+                    "effect": "GenerateTokenToOppField",
+                    "param": 159793
+                  }
+                ]
+              },
+              {
                 "id": "boost",
                 "from": "Graveyard",
                 "limit": "NameTurn",
                 "selfBanish": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Mine",
-                  "faceUp": true,
-                  "filter": {
-                    "cardId": 59794
-                  }
-                },
                 "steps": [
                   {
                     "$type": "Modify",
-                    "use": "Target",
-                    "change": "Attack",
-                    "amount": 1500
+                    "use": "Choose",
+                    "change": "Arousal",
+                    "duration": "Turn",
+                    "addMaterials": 2,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine",
+                      "faceUp": true,
+                      "filter": {
+                        "cardId": 59794,
+                        "aroused": false
+                      }
+                    }
                   }
                 ]
               }
-            ]
+            ],
+            "generatedCards": [
+              159793
+            ],
+            "supportRules": {
+              "effectOnlyFromExtra": true
+            }
           },
           {
             "id": 159793,
@@ -293,7 +371,7 @@
               "Indecenturion",
               "E.R.A"
             ],
-            "archetype": "インディセンチュリオン",
+            "archetype": "Indecenturion",
             "race": "Fiend",
             "attribute": "DARK",
             "atk": 0,
@@ -303,22 +381,24 @@
           },
           {
             "id": 59794,
+            "eraocgId": 59794,
             "name": "Beast Knight Atriisade",
+            "eraLinks": [96030710],
             "type": "XYZ Monster",
             "tags": [
               "Indecenturion",
               "CenturIon",
               "E.R.A"
             ],
-            "archetype": "インディセンチュリオン",
-            "race": "Dragon",
-            "attribute": "DARK",
+            "archetype": "Indecenturion",
+            "race": "Scaled Beast",
+            "attribute": "WIND",
             "atk": 3000,
             "def": 0,
             "level": 12,
             "eraGender": "Female",
             "onceSpecial": true,
-            "desc": "2 Level 12 \"Centur-Ion\" monsters. Start of your Battle Phase: double this card's ATK (+3000) until End Phase.",
+            "desc": "2 Level 12 \"Centur-Ion\" monsters\nYou can only Special Summon \"Beast Knight Atriisade\" once per turn.\n① While your opponent controls a face-up male monster, this card is aroused.\n② At the start of your Battle Phase, if this card is aroused: You can double its ATK and give it 1 additional attack for each material it has, until the end of this turn.\n③ If this card would be destroyed, you can detach 1 material from it instead.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -349,26 +429,40 @@
                 "ownTurn": true,
                 "steps": [
                   {
-                    "$type": "Modify",
-                    "use": "Source",
-                    "change": "Attack",
-                    "amount": 3000
+                    "$type": "Rule",
+                    "kind": "DoubleAndAttackPerMaterial"
                   }
-                ]
+                ],
+                "displayNumber": 2,
+                "requireAroused": true
               }
-            ]
+            ],
+            "supportRules": {
+              "aroused": true,
+              "condition": {
+                "zone": "Monster",
+                "side": "Opponent",
+                "faceUp": true,
+                "filter": {
+                  "eraGender": "Male"
+                }
+              },
+              "detachSelfToPreventDestruction": true
+            }
           },
           {
             "id": 59795,
+            "eraocgId": 59795,
             "name": "Magic Knight Chimerea",
+            "eraLinks": [81696879],
             "type": "Link Monster",
             "tags": [
               "Indecenturion",
               "CenturIon",
               "E.R.A"
             ],
-            "archetype": "インディセンチュリオン",
-            "race": "Dragon",
+            "archetype": "Indecenturion",
+            "race": "Fiend",
             "attribute": "DARK",
             "atk": 1400,
             "def": 0,
@@ -376,7 +470,7 @@
             "linkMarkers": 2,
             "eraGender": "Female",
             "onceSpecial": true,
-            "desc": "1 \"Centur-Ion Auxila\". If Link Summoned: Special Summon 1 \"Centur-Ion Auxila\" from either GY or Banished. Tribute this card: Special Summon 1 \"Shadow-Fiend Wyvern\" from Extra Deck.",
+            "desc": "1 \"Centur-Ion Auxila\"\nYou can only Special Summon \"Magic Knight Chimerea\" once per turn. You can only use each of its ① and ② effects once per turn.\n① If this card is Link Summoned: You can Special Summon 1 \"Centur-Ion Auxila\" from either GY or banishment to your field. It becomes aroused.\n② You can Tribute this card; Special Summon 1 \"Shadow-Fiend Wyvern\" from your Extra Deck.\n③ This card is aroused while face-up in the Monster Zone.",
             "recipe": {
               "kind": "Link",
               "min": 1,
@@ -418,8 +512,16 @@
                         "cardId": 71858682
                       }
                     }
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Summoned",
+                    "change": "Arousal",
+                    "duration": "UntilLeaves",
+                    "ifSuccess": true
                   }
-                ]
+                ],
+                "requireProcedure": true
               },
               {
                 "id": "callWyvern",
@@ -442,20 +544,24 @@
                   }
                 ]
               }
-            ]
+            ],
+            "supportRules": {
+              "aroused": true
+            }
           },
           {
             "id": 79693,
+            "eraocgId": 79693,
             "name": "Emblema of Enslavement",
             "type": "Spell Card",
             "race": "Normal",
             "tags": [
+              "Emblema",
               "EraEmblema",
-              "Indecenturion",
               "E.R.A"
             ],
-            "archetype": "エンブレーマ",
-            "desc": "Target 1 opponent's face-up female monster; negate its effects and draw 2 cards. Main Phase from GY: banish 1 face-up female monster in either S&T Zone; add this card to hand.",
+            "archetype": "Emblema",
+            "desc": "You can only use effect ② of \"Emblema of Enslavement\" once per turn.\n① Choose 1 face-up, non-aroused female monster on either field. It becomes aroused until the end of this turn. If it was your opponent's monster, draw 2 cards.\n② During your Main Phase, if this card is in your GY: You can banish 1 face-up female card from either Spell & Trap Zone, and if you do, add this card to your hand.",
             "abilities": [
               {
                 "id": "brand",
@@ -464,24 +570,27 @@
                 "alternateFrom": "BackRow",
                 "play": true,
                 "dispose": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female"
-                  }
-                },
                 "steps": [
                   {
                     "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence"
+                    "use": "Choose",
+                    "change": "Arousal",
+                    "duration": "Turn",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either",
+                      "faceUp": true,
+                      "filter": {
+                        "eraGender": "Female",
+                        "aroused": false
+                      }
+                    }
                   },
                   {
                     "$type": "Draw",
                     "count": 2,
-                    "ifSuccess": true
+                    "ifSuccess": true,
+                    "ifOpponentTarget": true
                   }
                 ]
               },
@@ -516,6 +625,7 @@
           },
           {
             "id": 99693,
+            "eraocgId": 99693,
             "name": "Indecenturion Temptation",
             "type": "Trap Card",
             "race": "Continuous",
@@ -524,31 +634,30 @@
               "CenturIon",
               "E.R.A"
             ],
-            "archetype": "インディセンチュリオン",
-            "desc": "When opponent activates a monster effect while you control an \"Indecenturion\" monster: negate the activation and destroy it, then gain 1500 LP. Banish from GY: return 1 \"Indecenturion\" Xyz from GY to Extra Deck and Special Summon 1 banished \"Indecenturion\" Synchro.",
+            "archetype": "Indecenturion",
+            "desc": "You can only use effect ② of \"Indecenturion Temptation\" once per turn.\n① While this card is already face-up, when your opponent activates a male monster's effect while you control a face-up \"Indecenturion\" monster: You can detach 1 Xyz Material from either field; negate the activation, and if you do, destroy that monster, then gain LP equal to its original ATK.\n② You can banish this face-up card from your Spell & Trap Zone or this card from your GY; return 1 \"Indecenturion\" Xyz Monster from your GY to the Extra Deck, and if you do, Special Summon 1 of your banished \"Indecenturion\" Synchro Monsters.",
             "abilities": [
               {
                 "id": "open",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
+                "from": "BackRow",
                 "play": true,
                 "continuous": true,
                 "steps": [
                   {
                     "$type": "Life",
-                    "amount": 500
+                    "amount": 0
                   }
-                ]
+                ],
+                "timing": "Fast",
+                "displayNumber": 0
               },
               {
                 "id": "temptNegate",
                 "eraEvent": "tempt",
                 "from": "BackRow",
-                "requireFaceUp": true,
                 "timing": "Response",
                 "opponentResponse": true,
                 "response": "Monster",
-                "limit": "CopyTurn",
                 "requires": {
                   "zone": "Monster",
                   "side": "Mine",
@@ -561,18 +670,26 @@
                   {
                     "$type": "Negate",
                     "activation": true,
-                    "destroy": true
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": 1500,
-                    "ifSuccess": true
+                    "destroy": true,
+                    "recoverDestroyedAttack": true
                   }
-                ]
+                ],
+                "displayNumber": 1,
+                "responseGender": "Male",
+                "cost": {
+                  "zone": "Attached",
+                  "side": "Either"
+                },
+                "payTo": "Graveyard",
+                "detach": 1,
+                "requireFaceUp": true,
+                "continuous": true
               },
               {
                 "id": "recycle",
                 "from": "Graveyard",
+                "alternateFrom": "BackRow",
+                "requireFaceUp": true,
                 "limit": "NameTurn",
                 "selfBanish": true,
                 "steps": [
@@ -602,7 +719,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "displayNumber": 2
               }
             ]
           }

@@ -23,7 +23,7 @@ namespace MistEra.Duels
 
     public sealed partial class DuelState
     {
-        private const string MachineTag = "狂逝の機械";
+        private const string MachineTag = "MadMachine";
         private struct MachineState
         {
             internal int attacks, attackTurn, shieldTurn, attractionTurn, noMaterialTurn, forcedTurn;
@@ -142,9 +142,8 @@ namespace MistEra.Duels
             if (recycle) { Shuffle(0); Shuffle(1); }
             else procedureUsed.Add((player, id));
             moveBatch++;
-            if (!Move(summon, Z.Monster, MoveReason.Summon, procedure: true, position: destination)) return false;
-            if (id == 39908) MachinePosition(summon, true);
-            return true;
+            return Move(summon, Z.Monster, MoveReason.Summon, procedure: true, position: destination,
+                forcedDefense: id == 39908 ? true : (bool?)null);
         }
 
         private void MachinePosition(int slot, bool defense)
@@ -317,9 +316,20 @@ namespace MistEra.Duels
                 Has(castle) && cards[castle].card.id == 79893 && Zone(castle) == Z.BackRow &&
                 Controller(slot) == Controller(castle) && cards[castle].eraCounters > 0 && ActiveEquipment(castle);
 
+        private bool MayDetachToProtect(int slot) =>
+            Zone(slot) == Z.Monster && cards[slot].up &&
+            cards[slot].card.supportRules?.detachSelfToPreventDestruction == true &&
+            !HasChange(slot, Change.Silence);
+
+        private bool DetachProtects(int slot, int candidate) =>
+            Has(candidate) && Zone(candidate) == Z.Attached && AttachedTo(candidate) == slot &&
+            MayDetachToProtect(slot) && CanMove(candidate, Z.Graveyard, MoveReason.Move);
+
         private bool DestructionChoice(int slot, int candidate) =>
+            DetachProtects(slot, candidate) ||
             ToonReplacement(slot, candidate) || SubstituteSource(slot, candidate) >= 0 ||
-            CastleProtects(slot, candidate) || chain.Count != 0 && OpeningProtects(slot, candidate);
+            CastleProtects(slot, candidate) || EraReplacement(Controller(slot), slot, candidate) ||
+            chain.Count != 0 && OpeningProtects(slot, candidate);
 
         private bool PauseForCastleBattle(int slot)
         {
@@ -327,8 +337,8 @@ namespace MistEra.Duels
             bool canUseCastle = EraMachine(slot) && !cards[slot].machine.onceShield &&
                 (!MachineDefends(slot) || cards[slot].machine.shieldTurn == Turn);
             for (int i = 0; i < Count; i++)
-                if (canUseCastle && CastleProtects(slot, i) || SubstituteSource(slot, i) >= 0 ||
-                    ToonReplacement(slot, i))
+                if (DetachProtects(slot, i) || canUseCastle && CastleProtects(slot, i) || SubstituteSource(slot, i) >= 0 ||
+                    ToonReplacement(slot, i) || EraReplacement(Controller(slot), slot, i))
                 {
                     openingVictim = slot;
                     PendingChoice = true;
@@ -434,6 +444,8 @@ namespace MistEra.Duels
         internal bool ApplyMachine(MachineEffect effect, int player, int source, int slot)
         {
             List<int> affected = null;
+            // Call hands the summoned machine the banished victim's actor; the trigger's doer is still the machine itself.
+            int callerActor = effect == MachineEffect.Call ? EraActorId(source) : 0;
             bool ok = ApplyMachineCore(effect, player, source, slot, ref affected);
             if (ok && eraTriggerSink != null && effect != MachineEffect.Penalty && effect != MachineEffect.Generate)
             {
@@ -442,7 +454,9 @@ namespace MistEra.Duels
                 IReadOnlyList<int> targets = affected != null && affected.Count > 0
                     ? (IReadOnlyList<int>)affected
                     : (slot >= 0 && slot < Count && slot != source ? new[] { slot } : null);
-                EmitEraTrigger(id, effect.ToString().ToLowerInvariant(), player, source, targets, counters);
+                int doerSlot = Has(source) && !string.IsNullOrEmpty(EraGender(source)) ? source : -1;
+                EmitEraTrigger(id, effect.ToString().ToLowerInvariant(), player, doerSlot, targets, counters,
+                    sourceActorOverride: doerSlot >= 0 ? callerActor : 0);
             }
             return ok;
         }
@@ -456,9 +470,12 @@ namespace MistEra.Duels
             switch (effect)
             {
                 case MachineEffect.Call:
+                    int callActor = EraActorId(slot);
                     if (!Move(slot, Z.Banished, MoveReason.Banish)) return false;
                     ApplyRule(machineLock, player, source);
-                    return StillHere(source, link.sourceVersion) && MachineSummon(player, source);
+                    if (!StillHere(source, link.sourceVersion) || !MachineSummon(player, source)) return false;
+                    if (callActor != 0) { var called = cards[source]; called.eraActorId = callActor; cards[source] = called; }
+                    return true;
                 case MachineEffect.Revive:
                     if (Zone(slot) != Z.Graveyard || !MachineSummon(other, slot)) return false;
                     MachineCounter(slot);
@@ -472,6 +489,12 @@ namespace MistEra.Duels
                 case MachineEffect.Restore:
                     return MachineSummon(player, slot);
                 case MachineEffect.Upgrade:
+                {
+                    int upgActor = Has(link.paidSlot) ? EraActorId(link.paidSlot) : 0;
+                    if (!MachineSummon(player, slot)) return false;
+                    if (upgActor != 0) { var upg = cards[slot]; upg.eraActorId = upgActor; cards[slot] = upg; }
+                    return true;
+                }
                 case MachineEffect.Extend: return MachineSummon(player, slot);
                 case MachineEffect.Discharge: return Move(slot, Z.Graveyard, MoveReason.Destroy);
                 case MachineEffect.Counter:
@@ -553,9 +576,11 @@ namespace MistEra.Duels
                     MachineCounter(slot);
                     return true;
                 case MachineEffect.Release:
+                    int crossActor = EraActorId(link.paidSlot);
                     if (!MachineSummon(player, slot)) return false;
                     c = cards[slot];
                     c.copiedName = cards[link.paidSlot].card.id;
+                    c.eraActorId = crossActor;
                     cards[slot] = c;
                     return true;
                 case MachineEffect.Mill:

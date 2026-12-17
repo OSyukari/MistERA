@@ -3,7 +3,8 @@
   "order": 30,
   "data": [
     {
-      "id": 97651498,
+      "id": 97651498, "ocgId": 97651498, "eraocgId": 28201, "category": 262144,
+      "eraGender": "Male",
       "alternateArt": [97651499],
       "name": "Fabled Lurrie",
       "type": "Effect Monster",

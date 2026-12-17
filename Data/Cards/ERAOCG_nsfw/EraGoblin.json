@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39650,
+            "eraocgId": 39650,
             "name": "ゴブリン奇襲部隊",
             "type": "Effect Monster",
             "race": "Warrior",
@@ -19,12 +20,13 @@
             "def": 0,
             "level": 4,
             "eraGender": "Male",
-            "desc": "①：自分・相手ターンに、相手フィールドに牝性モンスターが存在する場合に発動できる。\nこのカードを手札から特殊召喚する。\n②：フィールドのこのカードが墓地に送られた場合に発動できる。\n手札・デッキから「ゴブリン奇襲部隊」以外の「ゴブリン」モンスター１体を特殊召喚する。\nその後、相手フィールドに牝性モンスターが存在する場合、相手の牝性モンスター１体の攻撃力・守備力を１０００ダウンする。\n③：相手フィールドのモンスターが戦闘によって墓地に送られた場合に発動できる。\n墓地のこのカードを攻撃表示で特殊召喚する。",
+            "desc": "①：自分・相手ターンに、相手フィールドに牝性モンスターが存在する場合に発動できる（同一チェーン上では１度しか発動できない）。\nこのカードを手札から特殊召喚する。\n②：フィールドのこのカードが墓地に送られた場合に発動できる。\n手札・デッキから「ゴブリン奇襲部隊」以外の「ゴブリン」モンスター１体を特殊召喚する。\nその後、相手フィールドに牝性モンスターが存在する場合、相手の牝性モンスター１体の攻撃力・守備力を１０００ダウンする。\n③：相手フィールドのモンスターが戦闘によって墓地に送られた場合に発動できる。\n墓地のこのカードを攻撃表示で特殊召喚する。",
             "abilities": [
               {
                 "id": "Ambush",
                 "from": "Hand",
                 "timing": "Fast",
+                "limit": "CopyChain",
                 "requires": {
                   "zone": "Monster",
                   "side": "Opponent",
@@ -86,6 +88,7 @@
               },
               {
                 "id": "Regroup",
+                "eraEvent": "regroup",
                 "from": "Graveyard",
                 "timing": "Trigger",
                 "on": "Destroyed",
@@ -103,6 +106,7 @@
           },
           {
             "id": 39651,
+            "eraocgId": 39651,
             "name": "ゴブリン催眠部隊",
             "type": "Effect Monster",
             "race": "Warrior",
@@ -197,6 +201,7 @@
           },
           {
             "id": 39652,
+            "eraocgId": 39652,
             "name": "ゴブリン調教部隊",
             "type": "Effect Monster",
             "race": "Warrior",
@@ -235,6 +240,7 @@
               },
               {
                 "id": "Transform",
+                "displayNumber": 3,
                 "from": "BackRow",
                 "requireFaceUp": true,
                 "limit": "NameTurn",
@@ -266,10 +272,29 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              100051,
+              100052,
+              100053,
+              100054,
+              100055,
+              100056,
+              100057,
+              100058,
+              100059,
+              100060,
+              100061,
+              100062,
+              100063,
+              100064,
+              100065,
+              100067
             ]
           },
           {
             "id": 39653,
+            "eraocgId": 39653,
             "name": "ゴブリン窃盗部隊",
             "type": "Effect Monster",
             "race": "Warrior",
@@ -328,6 +353,7 @@
           },
           {
             "id": 59650,
+            "eraocgId": 59650,
             "name": "ゴブリン・アルファ",
             "type": "Fusion Monster",
             "race": "Warrior",
@@ -365,6 +391,7 @@
             "abilities": [
               {
                 "id": "Resupply",
+                "displayNumber": 3,
                 "from": "Monster",
                 "timing": "Trigger",
                 "phase": "End",
@@ -405,6 +432,7 @@
           },
           {
             "id": 59651,
+            "eraocgId": 59651,
             "name": "ゴブリンズ・クラウド",
             "type": "Link Monster",
             "race": "Warrior",
@@ -494,6 +522,7 @@
               },
               {
                 "id": "Absorb",
+                "displayNumber": 3,
                 "from": "Monster",
                 "timing": "Trigger",
                 "phase": "End",
@@ -523,6 +552,7 @@
           },
           {
             "id": 59652,
+            "eraocgId": 59652,
             "name": "プリンセス・ゴブリン",
             "type": "XYZ Monster",
             "race": "Warrior",
@@ -555,8 +585,10 @@
             "abilities": [
               {
                 "id": "Recruit",
+                "eraEvent": "birth",
                 "from": "Monster",
                 "limit": "NameTurn",
+                "detach": 1,
                 "cost": {
                   "zone": "Attached",
                   "attachedToSelf": true
@@ -637,11 +669,22 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              100050
             ]
           },
           {
             "id": 59655,
-            "references": {"tags": ["Diabell"], "exclusions": ["ゴブリン"]},
+            "eraocgId": 59655,
+            "references": {
+              "tags": [
+                "Diabell"
+              ],
+              "exclusions": [
+                "ゴブリン"
+              ]
+            },
             "name": "ディアベルズ・アス・ゴブリンライダーズ",
             "type": "XYZ Monster",
             "race": "Warrior",
@@ -649,7 +692,6 @@
             "tags": [
               "ゴブリンライダー",
               "ゴブリン",
-              "ディアベル",
               "E.R.A",
               "Diabell"
             ],
@@ -708,17 +750,20 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              100050
             ]
           },
           {
             "id": 66676,
+            "eraocgId": 66676,
             "name": "ゴブリン・アステーリャ",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "archetype": "ゴブリン",
             "tags": [
               "ゴブリン",
-              "白き森",
               "E.R.A",
               "WhiteForest"
             ],
@@ -804,6 +849,7 @@
           },
           {
             "id": 79651,
+            "eraocgId": 79651,
             "name": "ゴブリンの巣穴",
             "type": "Spell Card",
             "race": "Field",
@@ -816,6 +862,7 @@
             "abilities": [
               {
                 "id": "Open den",
+                "displayNumber": 0,
                 "from": "Hand",
                 "play": true,
                 "continuous": true,
@@ -829,6 +876,7 @@
               },
               {
                 "id": "Retrieve",
+                "displayNumber": 1,
                 "from": "BackRow",
                 "requireFaceUp": true,
                 "limit": "NameTurn",
@@ -852,6 +900,7 @@
           },
           {
             "id": 79652,
+            "eraocgId": 79652,
             "name": "RUM－ゴブリンズ・コロネーション",
             "type": "Spell Card",
             "race": "Normal",
@@ -895,10 +944,14 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              100050
             ]
           },
           {
             "id": 79653,
+            "eraocgId": 79653,
             "name": "ゴブリンライダーズ・レインズ",
             "type": "Spell Card",
             "race": "Equip",
@@ -906,7 +959,6 @@
             "tags": [
               "ゴブリンライダー",
               "ゴブリン",
-              "罪宝",
               "E.R.A",
               "SinfulSpoils"
             ],
@@ -948,9 +1000,11 @@
               },
               {
                 "id": "Recover rope",
+                "displayNumber": 3,
                 "from": "Graveyard",
                 "activationLimit": true,
                 "limit": "NameTurn",
+                "detach": 1,
                 "cost": {
                   "zone": "Attached",
                   "side": "Either"
@@ -967,6 +1021,7 @@
           },
           {
             "id": 99651,
+            "eraocgId": 99651,
             "name": "ゴブリンの人質",
             "type": "Trap Card",
             "race": "Normal",

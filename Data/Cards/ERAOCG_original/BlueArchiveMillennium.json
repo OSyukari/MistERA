@@ -1,0 +1,761 @@
+{
+  "Cards": {
+    "modules": {
+      "BlueArchiveMillennium": {
+        "order": 401,
+        "data": [
+          {
+            "id": 6000,
+            "eraocgId": 6000,
+            "name": "C&C Callsign 01 Asuna",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 2000,
+            "def": 1200,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "CC"],
+            "eraGender": "Female",
+            "desc": "①: If you control no monsters, or control a \"Millennium Science School\" Monster Card: You can Special Summon this card from your hand. ②: If this card is Normal or Special Summoned: You can send 1 \"C&C\" monster from your Deck to the GY. ③: During your Main Phase: You can Special Summon this card from your Spell & Trap Zone. You can only use each effect of \"C&C Callsign 01 Asuna\" once per turn.",
+            "abilities": [
+              {
+                "id": "ssNoMonster",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "sharedLimit": "asuna_ss",
+                "absent": { "zone": "Monster", "side": "Mine" },
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              },
+              {
+                "id": "ssWithMillennium",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "sharedLimit": "asuna_ss",
+                "requires": { "zone": "Monster", "also": ["BackRow"], "side": "Mine", "faceUp": true, "filter": { "tag": "Millennium", "monster": true } },
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              },
+              {
+                "id": "foolish",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "asuna_mill",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "CC", "monster": true } } }
+                ]
+              },
+              {
+                "id": "foolishSpecial",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "asuna_mill",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "CC", "monster": true } } }
+                ]
+              },
+              {
+                "id": "deployFromBackRow",
+                "displayNumber": 3,
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6001,
+            "eraocgId": 6001,
+            "name": "C&C Callsign 02 Karin",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 1200,
+            "def": 2000,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "CC"],
+            "eraGender": "Female",
+            "desc": "①: If you control a \"C&C\" Monster Card: You can discard 1 other card from your hand; place this card from your hand or GY face-up in your Spell & Trap Zone. ②: If this card is Normal or Special Summoned: You can add 1 \"Millennium Science School\" Spell/Trap from your Deck to your hand, also you cannot Special Summon monsters for the rest of this turn, except \"Millennium Science School\" monsters. ③: During your Main Phase: You can Special Summon this card from your Spell & Trap Zone. You can only use each effect of \"C&C Callsign 02 Karin\" once per turn.",
+            "abilities": [
+              {
+                "id": "placeSelf",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "requires": { "zone": "Monster", "also": ["BackRow"], "side": "Mine", "faceUp": true, "filter": { "tag": "CC", "monster": true } },
+                "cost": { "zone": "Hand", "side": "Mine", "excludeSelf": true },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "BackRow" }
+                ]
+              },
+              {
+                "id": "searchST",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "karin_search",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "Millennium", "spellTrap": true } } },
+                  { "$type": "BlueArchive", "kind": "KarinLock" }
+                ]
+              },
+              {
+                "id": "searchSTSpecial",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "karin_search",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "Millennium", "spellTrap": true } } },
+                  { "$type": "BlueArchive", "kind": "KarinLock" }
+                ]
+              },
+              {
+                "id": "deployFromBackRow",
+                "displayNumber": 3,
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6002,
+            "eraocgId": 6002,
+            "name": "C&C Callsign 03 Akane",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 1800,
+            "def": 1400,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "CC"],
+            "eraGender": "Female",
+            "desc": "①: You can discard this card; place 1 \"C&C\" monster from your Deck face-up in your Spell & Trap Zone, except \"C&C Callsign 03 Akane\". ②: If this card is Special Summoned: Destroy 1 Spell/Trap your opponent controls, or if they control none, inflict 800 damage to your opponent. ③: During your Main Phase: You can Special Summon this card from your Spell & Trap Zone. You can only use each effect of \"C&C Callsign 03 Akane\" once per turn.",
+            "abilities": [
+              {
+                "id": "placeCC",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "cost": { "zone": "Hand", "side": "Mine", "self": true },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "CC", "monster": true, "exceptId": 6002 } } }
+                ]
+              },
+              {
+                "id": "destroyOrBurn",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "AkaneDestroyOrBurn" }
+                ]
+              },
+              {
+                "id": "deployFromBackRow",
+                "displayNumber": 3,
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6003,
+            "eraocgId": 6003,
+            "name": "C&C Callsign 04 Toki",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 1400,
+            "def": 1800,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "CC"],
+            "eraGender": "Female",
+            "desc": "①: If you control a \"Millennium Science School\" Link Monster Card: You can place this card from your GY face-up in your Spell & Trap Zone, then if you control a Link-4 or higher monster, you can Special Summon it. ②: If this card is Normal or Special Summoned: You can place 1 \"Millennium Science School\" monster from your hand or GY face-up in your Spell & Trap Zone. ③: During your Main Phase: You can Special Summon this card from your Spell & Trap Zone. You can only use each effect of \"C&C Callsign 04 Toki\" once per turn.",
+            "abilities": [
+              {
+                "id": "gravePlace",
+                "displayNumber": 1,
+                "from": "Graveyard",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "requires": { "zone": "Monster", "also": ["BackRow"], "side": "Mine", "faceUp": true, "filter": { "tag": "Millennium", "type": "Link Monster" } },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "TokiPlaceOrSummon" }
+                ]
+              },
+              {
+                "id": "placeMillennium",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "toki_place",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Hand", "also": ["Graveyard"], "side": "Mine", "filter": { "tag": "Millennium", "monster": true } } }
+                ]
+              },
+              {
+                "id": "placeMillenniumSpecial",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "toki_place",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Hand", "also": ["Graveyard"], "side": "Mine", "filter": { "tag": "Millennium", "monster": true } } }
+                ]
+              },
+              {
+                "id": "deployFromBackRow",
+                "displayNumber": 3,
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6004,
+            "eraocgId": 6004,
+            "name": "C&C Callsign 00 Neru",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "level": 10,
+            "atk": 2500,
+            "def": 2500,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "CC"],
+            "eraGender": "Female",
+            "desc": "①: During the Main Phase (Quick Effect), if there are 5 cards in your Spell & Trap Zone: You can Special Summon this card from your hand, GY, or Spell & Trap Zone. ②: If this card is Normal or Special Summoned: You can have this card gain 1000 ATK until the End Phase, then if this card was Special Summoned from the Spell & Trap Zone, you can negate the effects of 1 face-up monster your opponent controls until the End Phase (ignoring immunities). ③: During your Main Phase: You can destroy cards your opponent controls up to the number of \"C&C\" Monster Cards you control. You can only use each effect of \"C&C Callsign 00 Neru\" once per turn.",
+            "abilities": [
+              {
+                "id": "summonFromFive",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "sharedLimit": "neru_ss",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              },
+              {
+                "id": "summonFromFiveBackRow",
+                "displayNumber": 1,
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "sharedLimit": "neru_ss",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              },
+              {
+                "id": "boostAndNegate",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "neru_boost",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "NeruBoostAndNegate" }
+                ]
+              },
+              {
+                "id": "boostAndNegateSpecial",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "neru_boost",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "NeruBoostAndNegate" }
+                ]
+              },
+              {
+                "id": "destroyUpToCC",
+                "displayNumber": 3,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "requires": { "zone": "Monster", "also": ["BackRow"], "side": "Opponent" },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "NeruDestroyUpToCC" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6005,
+            "eraocgId": 6005,
+            "name": "Seminar's White Rabbit Koyuki",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 1000,
+            "def": 0,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "Seminar"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                { "min": 1, "max": 1, "anyOf": [{ "tag": "Millennium", "monster": true }] },
+                { "min": 1, "max": 1 }
+              ]
+            },
+            "desc": "2 monsters, including a \"Millennium Science School\" monster. ①: If this card is Special Summoned: Place 1 monster from your hand or GY face-up in your Spell & Trap Zone. ②: If this card is used as Link Material, or destroyed by battle or card effect: You can place 1 \"Seminar's White Rabbit Koyuki\" from your GY face-up in your Spell & Trap Zone (each trigger once per turn). ③: During your Main Phase: You can Special Summon this card from your Spell & Trap Zone to your opponent's field with its effects negated, and it cannot be used as material for a Special Summon. You can only use the ① and ③ effects of \"Seminar's White Rabbit Koyuki\" once per turn.",
+            "abilities": [
+              {
+                "id": "mandatoryPlace",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Hand", "also": ["Graveyard"], "side": "Mine", "filter": { "monster": true } } }
+                ]
+              },
+              {
+                "id": "linkMaterialPlace",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Graveyard", "side": "Mine", "filter": { "cardId": 6005 } } }
+                ]
+              },
+              {
+                "id": "destroyedPlace",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Graveyard", "side": "Mine", "filter": { "cardId": 6005 } } }
+                ]
+              },
+              {
+                "id": "summonToOpponent",
+                "displayNumber": 3,
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "KoyukiSummonToOpponent" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6006,
+            "eraocgId": 6006,
+            "name": "Seminar Secretary Noa",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 2000,
+            "def": 0,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "Seminar"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3,
+              "roles": [
+                { "min": 1, "max": 1, "anyOf": [{ "tag": "Millennium", "monster": true }] },
+                { "min": 1, "max": 2 }
+              ]
+            },
+            "desc": "2+ monsters, including a \"Millennium Science School\" monster. You can only use 1 of the ① and ② effects of \"Seminar Secretary Noa\" per turn, and only once that turn. ①: If this card is Special Summoned: You can add 1 \"Millennium Science School\" monster from your Deck, Spell & Trap Zone, or GY to your hand. ②: While this card is in your Monster Zone or Spell & Trap Zone: You can discard 1 card; place 1 \"Millennium Science School\" monster from your Deck or GY face-up in your Spell & Trap Zone. ③: If this card is used as Link Material: You can place 1 \"Seminar Secretary Noa\" from your GY face-up in your Spell & Trap Zone.",
+            "abilities": [
+              {
+                "id": "searchOrRecover",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "noa_12",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "choice": { "zone": "Deck", "also": ["BackRow", "Graveyard"], "side": "Mine", "filter": { "tag": "Millennium", "monster": true } } }
+                ]
+              },
+              {
+                "id": "discardToPlace",
+                "displayNumber": 2,
+                "from": "Monster",
+                "alternateFrom": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "sharedLimit": "noa_12",
+                "cost": { "zone": "Hand", "side": "Mine" },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Deck", "also": ["Graveyard"], "side": "Mine", "filter": { "tag": "Millennium", "monster": true } } }
+                ]
+              },
+              {
+                "id": "linkMaterialPlace",
+                "displayNumber": 3,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Graveyard", "side": "Mine", "filter": { "cardId": 6006 } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6007,
+            "eraocgId": 6007,
+            "eraCharacter": "Campaign1_Char_Yuuka",
+            "name": "Seminar Treasurer Yuuka",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 1500,
+            "def": 0,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "Seminar"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3,
+              "roles": [
+                { "min": 1, "max": 1, "anyOf": [{ "tag": "Millennium", "monster": true }] },
+                { "min": 1, "max": 2 }
+              ]
+            },
+            "desc": "2+ monsters, including a \"Millennium Science School\" monster. You can only use each of the ① and ② effects of \"Seminar Treasurer Yuuka\" once per turn. ①: If this card is Special Summoned: You can target 1 Monster Card on the field; destroy it. ②: If a \"Millennium Science School\" monster(s) is destroyed by battle or card effect while this card is in your Monster Zone or Spell & Trap Zone: You can Set 1 \"Millennium Science School\" Spell/Trap directly from your Deck. ③: If this card is used as Link Material: You can place 1 \"Seminar Treasurer Yuuka\" from your GY face-up in your Spell & Trap Zone.",
+            "abilities": [
+              {
+                "id": "popMonsterCard",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "target": { "zone": "Monster", "also": ["BackRow"], "side": "Either", "filter": { "monster": true } },
+                "steps": [
+                  { "$type": "Move", "use": "Target", "to": "Graveyard", "reason": "Destroy" }
+                ]
+              },
+              {
+                "id": "setOnDestroy",
+                "displayNumber": 2,
+                "from": "Monster",
+                "alternateFrom": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventFilter": { "tag": "Millennium", "monster": true },
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "reason": "Set", "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "Millennium", "spellTrap": true } } }
+                ]
+              },
+              {
+                "id": "linkMaterialPlace",
+                "displayNumber": 3,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Graveyard", "side": "Mine", "filter": { "cardId": 6007 } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6008,
+            "eraocgId": 6008,
+            "name": "Seminar President \"Big Sister\" Rio",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 1000,
+            "def": 0,
+            "linkRating": 4,
+            "linkMarkers": 45,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "Seminar"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 4,
+              "roles": [
+                { "min": 1, "max": 1, "anyOf": [{ "tag": "Millennium", "monster": true }] },
+                { "min": 1, "max": 3 }
+              ]
+            },
+            "desc": "2+ monsters, including a \"Millennium Science School\" monster. You can only use each of the ① and ② effects of \"Seminar President \\\"Big Sister\\\" Rio\" once per turn. ①: If this card is Special Summoned: You can destroy all cards in your opponent's Spell & Trap Zone. ②: (Quick Effect): While this card is in your Monster Zone or Spell & Trap Zone, you can target 1 Monster Card in your Spell & Trap Zone; Special Summon it (its Level/Rank/Link Rating is reduced by 1), then place 1 other monster you control face-up in your Spell & Trap Zone. ③: If this card is used as Link Material: You can place 1 \"Seminar President \\\"Big Sister\\\" Rio\" from your GY face-up in your Spell & Trap Zone.",
+            "abilities": [
+              {
+                "id": "featherDuster",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "requires": { "zone": "BackRow", "side": "Opponent" },
+                "steps": [
+                  { "$type": "Move", "use": "All", "to": "Graveyard", "reason": "Destroy", "choice": { "zone": "BackRow", "side": "Opponent" } }
+                ]
+              },
+              {
+                "id": "rioSwap",
+                "displayNumber": 2,
+                "from": "Monster",
+                "alternateFrom": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "target": { "zone": "BackRow", "side": "Mine", "faceUp": true, "filter": { "monster": true } },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "RioSwap" }
+                ]
+              },
+              {
+                "id": "linkMaterialPlace",
+                "displayNumber": 3,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Graveyard", "side": "Mine", "filter": { "cardId": 6008 } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 16003,
+            "eraocgId": 16003,
+            "name": "System: Abi-Eshuh Toki",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "EARTH",
+            "atk": 3000,
+            "def": 0,
+            "linkRating": 4,
+            "linkMarkers": 45,
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "CC"],
+            "eraGender": "Female",
+            "eraLinks": [6003],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 4,
+              "roles": [
+                { "min": 1, "max": 1, "anyOf": [{ "cardId": 6003 }] },
+                { "min": 1, "max": 3 }
+              ]
+            },
+            "desc": "2+ monsters, including \"C&C Callsign 04 Toki\" that was Special Summoned from the Spell & Trap Zone. ①: While this card is face-up in your Monster Zone or Spell & Trap Zone, neither player can target it with card effects, and Monster Cards in your Spell & Trap Zone cannot be destroyed. ②: Gains 400 ATK for each other \"Millennium Science School\" Monster Card you control. ③: (Quick Effect): If this card is in your Monster Zone, you can place it face-up in your Spell & Trap Zone; if this card is in your Spell & Trap Zone, you can Special Summon it, and if you do, it inflicts piercing battle damage this turn. You can only use the ③ effect of \"System: Abi-Eshuh Toki\" once per turn.",
+            "abilities": [
+              {
+                "id": "toggleZone",
+                "displayNumber": 3,
+                "from": "Monster",
+                "alternateFrom": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "AbiEshuhToggle" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65900,
+            "eraocgId": 65900,
+            "name": "Rapid Action, Report Later",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium"],
+            "desc": "①: Place 1 \"Millennium Science School\" monster from your Deck, face-up Monster Zone, or GY face-up in your Spell & Trap Zone (or up to 2 if your opponent controls a card). You can only activate 1 \"Rapid Action, Report Later\" per turn.",
+            "abilities": [
+              {
+                "id": "placeMillennium",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "RapidActionPlace" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65901,
+            "eraocgId": 65901,
+            "name": "The Liberalist Runs Swiftly",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium"],
+            "desc": "①: Target 1 \"Millennium Science School\" Monster Card in your Spell & Trap Zone or GY; Special Summon it. ②: If you control 3 or more \"Millennium Science School\" Link Monster Cards: You can banish this card from your GY; place 1 Level 10 Fairy monster from your Deck face-up in your Spell & Trap Zone. You can only use each effect of \"The Liberalist Runs Swiftly\" once per turn.",
+            "abilities": [
+              {
+                "id": "summonTarget",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "target": { "zone": "BackRow", "also": ["Graveyard"], "side": "Mine", "filter": { "tag": "Millennium", "monster": true } },
+                "steps": [
+                  { "$type": "Move", "use": "Target", "to": "Monster", "reason": "Summon" }
+                ]
+              },
+              {
+                "id": "placeLv10Fairy",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "minimum": 3,
+                "requires": { "zone": "Monster", "also": ["BackRow"], "side": "Mine", "faceUp": true, "filter": { "tag": "Millennium", "type": "Link Monster" } },
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "BackRow", "choice": { "zone": "Deck", "side": "Mine", "filter": { "race": "Fairy", "monster": true, "minLevel": 10, "maxLevel": 10 } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 85900,
+            "eraocgId": 85900,
+            "name": "Thus Spoke the Rationalist",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "Millennium",
+            "tags": ["BlueArchive", "Millennium", "Seminar"],
+            "desc": "If you control a \"Seminar\" Link Monster Card in your Spell & Trap Zone, you can activate this card from your hand. ①: When your opponent activates a card or effect: Tribute 1 \"Millennium Science School\" Monster Card you control; negate that effect, and if you do, destroy it. You can only activate 1 \"Thus Spoke the Rationalist\" per turn.",
+            "abilities": [
+              {
+                "id": "negateAndDestroy",
+                "displayNumber": 1,
+                "from": "BackRow",
+                "alternateFrom": "Hand",
+                "play": true,
+                "timing": "Response",
+                "opponentResponse": true,
+                "limit": "NameTurn",
+                "cost": { "zone": "Monster", "also": ["BackRow"], "side": "Mine", "faceUp": true, "filter": { "tag": "Millennium", "monster": true } },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  { "$type": "Negate", "activation": false, "destroy": true }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

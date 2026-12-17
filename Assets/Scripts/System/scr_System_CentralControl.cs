@@ -819,7 +819,7 @@ public class scr_System_CentralControl : MonoBehaviour
         for (int index = 0; index < entries.Count; index++)
         {
             var entry = entries[index];
-            if (entry == null || string.IsNullOrEmpty(entry.path)) continue;
+            if (entry == null || entry.disabled || string.IsNullOrEmpty(entry.path)) continue;
             // set.Key = the entry's handlers for one state (merged with entry.fallback when given), set.Value = the state gate
             foreach (var set in GlobalPortraitTemplate.GetEntrySets(entry.path, entry.fallback))
             {

@@ -1,0 +1,95 @@
+{
+  "Cards": {
+    "modules": {
+      "EraOriginalBranded": {
+        "order": 404,
+        "data": [
+          {
+            "id": 50617,
+            "ocgId": 69120785,
+            "eraocgId": 50617,
+            "alias": 69120785,
+            "name": "The Bystial Alba Los",
+            "type": "Fusion Monster",
+            "archetype": "Bystial",
+            "tags": [
+              "Bystial",
+              "ゲームオリジナル"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 3500,
+            "def": 3500,
+            "level": 12,
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "contact": true,
+              "contactOnly": true,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "Bystial"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "supportRules": {
+              "requireProcedure": true,
+              "extraOnly": true
+            },
+            "auras": [
+              {
+                "kind": "NegateEffects",
+                "targetSide": "Opponent",
+                "targetFilter": {
+                  "anyType": [
+                    "Ritual Monster",
+                    "Fusion Monster",
+                    "Synchro Monster",
+                    "XYZ Monster",
+                    "Link Monster"
+                  ]
+                }
+              }
+            ],
+            "desc": "Must be Special Summoned (from your Extra Deck) by sending 2 monsters you control (including a \"Bystial\" monster) to the GY. You can only use the ② effect of \"The Bystial Alba Los\" once per turn. ①: While this card is in the Monster Zone, negate the effects of all face-up Ritual, Fusion, Synchro, Xyz, and Link Monsters your opponent controls. ②: If this card leaves the field: You can activate this effect; your opponent cannot Special Summon monsters from the Extra Deck for the rest of this turn.",
+            "abilities": [
+              {
+                "id": "lockExtra",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "alternateFrom": "Banished",
+                "timing": "Trigger",
+                "limit": "NameTurn",
+                "on": "Moved",
+                "eventSelf": true,
+                "onFieldBefore": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "blockAll": true,
+                    "opponent": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

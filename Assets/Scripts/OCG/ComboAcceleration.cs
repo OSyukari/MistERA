@@ -183,6 +183,13 @@ namespace MistEra.Duels
         bool inFlight, retired;
 #endif
         int percent, start, finish;
+        int passOffset, passScale = 1;
+
+        internal void BeginCalculatorPass(int index)
+        {
+            passOffset = index * 100;
+            passScale = 2;
+        }
 
         ComboAcceleration(CancellationToken token, Action<int> progress)
         {
@@ -241,7 +248,7 @@ namespace MistEra.Duels
 
         internal void Report(int done, int total)
         {
-            int value = start + (finish - start) * done / total;
+            int value = (passOffset + start + (finish - start) * done / total) / passScale;
             if (value <= percent) return;
             percent = value;
 #if DUEL_BRIDGE

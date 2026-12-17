@@ -18,6 +18,7 @@ namespace MistEra.Duels
         public DuelDecks.Ruleset ruleset;
         public string banlist = DuelDecks.DefaultBanlist;
         public int firstSeat;
+        public int firstTiming, secondTiming;
         public List<DuelLogEntry> log = new List<DuelLogEntry>();
         public EraDuelRoster roster;
         public uint seed;
@@ -33,7 +34,7 @@ namespace MistEra.Duels
         public enum Kind
         {
             Invalid, Review, Activate, Resolve, Accept, Decline, Damage, Normal, Summon,
-            SummonDefense, Protect, Position, Set, Attack, Phase, NextTurn
+            SummonDefense, Protect, Position, Set, Attack, Phase, NextTurn, ClimaxOutcome
         }
 
         [Serializable]
@@ -47,7 +48,12 @@ namespace MistEra.Duels
             public int? column;
             // Complete ordered destination list for commands with multiple arrivals.
             public int[] columns;
+            // Parallel to columns. Null preserves legacy and automated summon behavior.
+            public bool[] defenses;
             public bool choosePartners;
+            // Optional UI intent on Review only. A phase change must still be
+            // independently offered after both passes. Any denotes next turn.
+            public Phase? requestedPhase;
             public bool setSearch;
             [NonSerialized] internal int boardRevision;
             [NonSerialized] internal int boardCardId;

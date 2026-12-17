@@ -25,6 +25,18 @@ public class CardDefinitionTests
         ToonProtectionChecks.Run(db);
         ToonCombatChecks.Run(db);
         CheckToonEffects(db);
+        LabrynthChecks.Run(db);
+        BlueArchiveChecks.Run(db);
+        OcgPackageChecks.Run(db);
+        NecroquipChecks.Run(db);
+        MachinaChecks.Run(db);
+    }
+
+    [Test]
+    public void MachinaCards()
+    {
+        MachinaChecks.Run(DeckCatalog.Load(Path.Combine(Application.dataPath, "..", "Data", "Cards"))
+            .FromJson(@"{""main"":[],""extra"":[]}"));
     }
 
     private static void CheckToonEffects(CardsDB db)
@@ -145,35 +157,59 @@ public class CardDefinitionTests
         public override string compositionString => "ju";
     }
 
-    private static DuelCanvasControls CreateCopyScreen(Transform parent)
+    private static scr_Menu_DeckBuilder CreateCopyScreen(Transform parent)
     {
         var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
             "Assets/Scenes/GameLoop/Duel/Canvas_DeckBuilder.prefab");
-        var controls = Object.Instantiate(prefab, parent, false).GetComponent<DuelCanvasControls>();
-        controls.gameObject.SetActive(false);
-        controls.Initialize();
-        controls.PrepareBuilderLayout();
-        controls.gameObject.SetActive(true);
-        Assert.AreEqual("NameMenu", controls.CopyName.transform.parent.name);
-        Assert.AreSame(controls.CopyName, controls.CopyName.GetComponent<scr_inputFieldLink>().self_inputfield);
-        Assert.Zero(controls.CopyName.onValueChanged.GetPersistentEventCount());
-        Assert.AreEqual("", controls.CopyName.text);
-        Assert.IsFalse(controls.transform.Find("NamePane").gameObject.activeSelf);
-        return controls;
+        var builder = Object.Instantiate(prefab, parent, false).GetComponent<scr_Menu_DeckBuilder>();
+        builder.gameObject.SetActive(false);
+        builder.PrepareInitialVisibility();
+        builder.gameObject.SetActive(true);
+        var copyName = builder.infoSection.copyNameInput;
+        Assert.AreEqual("NameMenu", copyName.transform.parent.name);
+        Assert.AreSame(copyName, copyName.GetComponent<scr_inputFieldLink>().self_inputfield);
+        Assert.Zero(copyName.onValueChanged.GetPersistentEventCount());
+        Assert.AreEqual("", copyName.text);
+        Assert.IsFalse(builder.infoSection.namePaneRoot.gameObject.activeSelf);
+        return builder;
     }
+
+    [Test]
+    public void CardFaceAndArtwork() => RunDeckScreen((builder, draft) =>
+    {
+        Assert.IsTrue(LocalizeDictionary.HasKey("deck_builder_gender_Female"));
+        EraSaveChecks.CheckArtwork();
+    });
 
     [Test]
     public void DeckEditorCopyLimitsAndControls()
     {
+        new DuelCanvasPrefabChecks().DuelPrefabsHaveCleanScriptsWiredFieldsAndUniqueOptionIds();
+        EraSaveChecks.CheckBuilderPages();
         DeckLearningChecks.Run();
         CalculatorFoldTests.RouteDetailsFoldTogetherAndResetOnReuse();
         DuelDeckChecks.Run();
         EraSaveChecks.CheckArtwork();
-        EraSaveChecks.CheckBuilderPages();
     }
 
     [Test]
     public void DeckCopyOverlay()
+    {
+        EraSaveChecks.CheckCardImageSpritePortrait();
+        RunDeckScreen();
+    }
+
+    [Test]
+    public void RightClickNavigation() => RunDeckScreen(CheckRightClickNavigation);
+
+    [Test]
+    public void EndboardEditor()
+    {
+        EndboardChecks.CheckActiveGoals(DuelCatalog.Current);
+        RunDeckScreen(EndboardChecks.CheckNavigation);
+    }
+
+    private static void RunDeckScreen(System.Action<scr_Menu_DeckBuilder, DuelDecks.Draft> check = null)
     {
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
         var host = new GameObject("Deck copy overlay", typeof(Canvas));
@@ -188,42 +224,46 @@ public class CardDefinitionTests
             var dictionary = host.AddComponent<LocalizeDictionary>();
             dictionary.Index = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(Path.Combine(
                 Application.dataPath, "..", "Data", "Dictionary_UI", "dictionary_DuelBuilder.json"))).Dictionary;
+            dictionary.Index.MergeWith(JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(Path.Combine(
+                Application.dataPath, "..", "Data", "Dictionary_UI", "dictionary_DuelGoals.json"))).Dictionary);
             dictionary.Index.cachedLang = "zh-cn";
             language.SetValue(null, dictionary);
             cache.SetValue(null, new Dictionary<string, string>());
-            var controls = CreateCopyScreen(host.transform);
-            var phone = host.AddComponent<scr_panel_Cellphone>();
-            phone.background_solid = new List<UnityEngine.UI.Image>();
-            phone.background_transparent = new List<UnityEngine.UI.Image>();
-            var type = typeof(scr_panel_Cellphone);
-            void Set(string key, object value) => type.GetField(key, flags).SetValue(phone, value);
-            object Call(string key) => type.GetMethod(key, flags).Invoke(phone, null);
-            Call("Awake");
-            var zones = (Dictionary<string, Transform>)type.GetField("cardZones", flags).GetValue(phone);
-            controls.IndexZones(zones);
+            var builder = CreateCopyScreen(host.transform);
+            var type = typeof(scr_Menu_DuelCanvas);
+            void Set(string key, object value) => type.GetField(key, flags).SetValue(builder, value);
+            object Call(string key) => type.GetMethod(key, flags).Invoke(builder, null);
+            typeof(scr_Menu_DeckBuilder).GetMethod("Awake", flags).Invoke(builder, null);
+            builder.Initialize();
             var draft = new DuelDecks.Draft { Name = "Original" };
             Set("draft", draft);
-            Set("canvasControls", controls);
-            Set("liveBuilder", true);
-            var authored = controls.GetComponentsInChildren<scr_SelectableText>(true);
+            if (check != null)
+            {
+                check(builder, draft);
+                return;
+            }
+            var authored = builder.GetComponentsInChildren<scr_SelectableText>(true);
+            var hand = builder.testHandSection;
+            var calc = hand.calculator;
+            var inf = builder.infoSection;
             Set("builderPage", System.Enum.Parse(type.GetField("builderPage", flags).FieldType, "Hand"));
             Call("SelectBuilderPage");
-            zones["ComboCalculator"].gameObject.SetActive(true);
+            calc.gameObject.SetActive(true);
             var draw = type.GetMethod("DrawCalculation", flags);
-            var action = controls["CalcAction"];
+            var action = calc.actionButton;
             void Draw(object results = null)
             {
-                draw.Invoke(phone, new object[] { results, "opening" });
+                draw.Invoke(builder, new object[] { results, "opening" });
                 Assert.IsTrue(action.gameObject.activeInHierarchy);
-                Assert.AreEqual(2, zones["CalcHeader"].childCount);
-                Assert.AreSame(action.transform, zones["CalcHeader"].GetChild(1));
+                Assert.AreEqual(2, calc.headerRow.childCount);
+                Assert.AreSame(action.transform, calc.headerRow.GetChild(1));
             }
             Draw();
             var validator = action.Validator;
             Assert.AreEqual(ButtonValidator_States.Invalid, validator.State);
             var run = action.Text.text;
             Set("calculatorReady", true);
-            var sample = (List<CardsDB.CardInfo>)type.GetField("sampleHand", flags).GetValue(phone);
+            var sample = (List<CardsDB.CardInfo>)type.GetField("sampleHand", flags).GetValue(builder);
             sample.Add(new CardsDB.CardInfo());
             Draw();
             Assert.AreEqual(ButtonValidator_States.Valid, validator.State);
@@ -234,38 +274,38 @@ public class CardDefinitionTests
                 Draw();
                 Assert.AreSame(validator, action.Validator);
                 StringAssert.Contains("0%", action.Text.text);
-                Assert.AreEqual(ButtonValidator_States.Invalid, controls["CalcTurn"].Validator.State);
+                Assert.AreEqual(ButtonValidator_States.Invalid, calc.turnButton.Validator.State);
                 Set("calculating", null);
             }
             Draw(System.Activator.CreateInstance(draw.GetParameters()[0].ParameterType));
             Assert.AreNotEqual(run, action.Text.text);
             StringAssert.DoesNotContain("0%", action.Text.text);
-            Assert.AreEqual(ButtonValidator_States.Valid, controls["CalcTurn"].Validator.State);
+            Assert.AreEqual(ButtonValidator_States.Valid, calc.turnButton.Validator.State);
             sample.Clear();
             Draw();
             Assert.AreSame(validator, action.Validator);
             Assert.AreEqual(ButtonValidator_States.Invalid, validator.State);
-            CollectionAssert.AreEquivalent(authored, controls.GetComponentsInChildren<scr_SelectableText>(true));
+            CollectionAssert.AreEquivalent(authored, builder.GetComponentsInChildren<scr_SelectableText>(true));
             Call("ClearCalculator");
-            zones["ComboCalculator"].gameObject.SetActive(false);
-            zones["HandCalculatorPane"].gameObject.SetActive(true);
+            calc.gameObject.SetActive(false);
+            hand.handCalculatorPane.gameObject.SetActive(true);
             var category = new DeckProbability.Category();
             scr_SelectableText pooledCategory = null;
             for (int pass = 0; pass < 2; pass++)
             {
                 Call("DrawCategoryList");
-                Assert.IsTrue(controls["AddCategory"].gameObject.activeInHierarchy);
-                Assert.IsFalse(controls["RemoveCategory"].gameObject.activeSelf);
-                Assert.IsTrue(controls.Part("CategoriesTitle").activeInHierarchy);
+                Assert.IsTrue(hand.addCategory.gameObject.activeInHierarchy);
+                Assert.IsFalse(hand.removeCategory.gameObject.activeSelf);
+                Assert.IsTrue(hand.categoriesTitleLabel.gameObject.activeInHierarchy);
                 if (pooledCategory != null) Assert.IsFalse(pooledCategory.gameObject.activeSelf);
-                else CollectionAssert.AreEquivalent(authored, controls.GetComponentsInChildren<scr_SelectableText>(true));
+                else CollectionAssert.AreEquivalent(authored, builder.GetComponentsInChildren<scr_SelectableText>(true));
                 draft.Categories.Add(category);
                 Set("selectedCategory", category);
                 Call("DrawCategoryList");
-                Assert.IsTrue(controls["RemoveCategory"].gameObject.activeInHierarchy);
-                Assert.IsNotEmpty(controls["RemoveCategory"].GetCustomTooltip());
-                var row = controls.GetComponentsInChildren<scr_SelectableText>(true).Except(authored).Single();
-                Assert.AreSame(zones["CategoriesList"], row.transform.parent);
+                Assert.IsTrue(hand.removeCategory.gameObject.activeInHierarchy);
+                Assert.IsNotEmpty(hand.removeCategory.GetCustomTooltip());
+                var row = builder.GetComponentsInChildren<scr_SelectableText>(true).Except(authored).Single();
+                Assert.AreSame(hand.categoriesListContent, row.transform.parent);
                 Assert.IsTrue(row.gameObject.activeInHierarchy);
                 if (pass == 0) pooledCategory = row;
                 else Assert.AreSame(pooledCategory, row);
@@ -274,20 +314,19 @@ public class CardDefinitionTests
             }
             Call("DrawCategoryList");
             Set("builderPage", System.Enum.Parse(type.GetField("builderPage", flags).FieldType, "Deck"));
-            controls.CopyName.onValueChanged.AddListener(value => Set("builderInput", value));
-            var pane = zones["NamePane"].gameObject;
-            var dialog = (RectTransform)zones["NameDialog"];
+            inf.copyNameInput.onValueChanged.AddListener(value => Set("builderInput", value));
+            var pane = inf.namePaneRoot.gameObject;
+            var dialog = (RectTransform)pane.transform.Find("NameDialog");
             Assert.IsTrue(pane.GetComponent<UnityEngine.UI.Image>().raycastTarget);
             Assert.AreEqual(Vector2.zero, ((RectTransform)pane.transform).anchorMin);
             Assert.AreEqual(Vector2.one, ((RectTransform)pane.transform).anchorMax);
             Assert.AreEqual(Vector2.zero, dialog.anchoredPosition);
             Assert.AreEqual(Vector2.one * 0.5f, dialog.anchorMin);
             Assert.AreEqual(dialog.anchorMin, dialog.anchorMax);
-            void Click(string id)
+            void Click(scr_SelectableText button)
             {
-                var button = controls[id];
-                Assert.IsTrue(button.gameObject.activeInHierarchy, id);
-                Assert.IsNotEmpty(button.GetCustomTooltip(), id);
+                Assert.IsTrue(button.gameObject.activeInHierarchy, button.name);
+                Assert.IsNotEmpty(button.GetCustomTooltip(), button.name);
                 button.OnPointerClick(new PointerEventData(null) { pointerId = -1 });
             }
             foreach (bool info in new[] { false, true })
@@ -297,15 +336,15 @@ public class CardDefinitionTests
                 Call("OpenCopyName");
                 Assert.IsTrue(pane.activeInHierarchy);
                 Assert.AreEqual(pane.transform.parent.childCount - 1, pane.transform.GetSiblingIndex());
-                Assert.IsTrue(zones["EditorPage"].gameObject.activeInHierarchy);
-                Assert.AreEqual(info, zones["InfoPane"].gameObject.activeInHierarchy);
-                Assert.IsTrue(zones["NameHeaderTitle"].gameObject.activeInHierarchy);
-                Assert.AreEqual("Original的副本", controls.CopyName.text);
+                Assert.IsTrue(builder.editorSection.editorPageRoot.gameObject.activeInHierarchy);
+                Assert.AreEqual(info, inf.infoPaneRoot.gameObject.activeInHierarchy);
+                Assert.IsTrue(inf.nameHeaderTitle.gameObject.activeInHierarchy);
+                Assert.AreEqual("Original的副本", inf.copyNameInput.text);
                 UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(dialog);
                 Bounds BoundsOf(Transform child) => RectTransformUtility.CalculateRelativeRectTransformBounds(dialog, child);
-                var input = BoundsOf(controls.CopyName.transform);
-                var confirm = BoundsOf(controls["ConfirmName"].transform);
-                var close = BoundsOf(controls["CloseName"].transform);
+                var input = BoundsOf(inf.copyNameInput.transform);
+                var confirm = BoundsOf(inf.confirmNameButton.transform);
+                var close = BoundsOf(inf.closeNameButton.transform);
                 Assert.Greater(input.size.x, confirm.size.x);
                 Assert.Greater(confirm.size.x, 0);
                 Assert.Greater(input.size.y, 0);
@@ -313,16 +352,16 @@ public class CardDefinitionTests
                 Assert.AreEqual(input.center.y, confirm.center.y, 0.1f);
                 Assert.Greater(close.center.x, confirm.center.x);
                 Assert.Greater(close.min.y, input.max.y);
-                controls.CopyName.text = "  ";
-                Click("ConfirmName");
+                inf.copyNameInput.text = "  ";
+                Click(inf.confirmNameButton);
                 Assert.IsTrue(pane.activeSelf);
-                Assert.AreEqual("  ", controls.CopyName.text);
+                Assert.AreEqual("  ", inf.copyNameInput.text);
                 Assert.AreEqual(LocalizeDictionary.QueryThenParse("deck_builder_invalid"),
-                    zones["NameNotice"].GetComponent<scr_HoverableText>().replaceText);
+                    inf.nameNoticeLabel.replaceText);
                 if (info) Assert.AreEqual(true, Call("GoBackInBuilder"));
-                else Click("CloseName");
+                else Click(inf.closeNameButton);
                 Assert.IsFalse(pane.activeSelf);
-                Assert.AreEqual(info, zones["InfoPane"].gameObject.activeInHierarchy);
+                Assert.AreEqual(info, inf.infoPaneRoot.gameObject.activeInHierarchy);
                 Assert.AreEqual("Original", draft.Name);
             }
             if (Application.isBatchMode && Application.companyName == "MistEraAutomation" &&
@@ -335,6 +374,69 @@ public class CardDefinitionTests
             scr_System_CentralControl.current = previousControl;
             Object.DestroyImmediate(host);
         }
+    }
+
+    private static void CheckRightClickNavigation(scr_Menu_DeckBuilder builder, DuelDecks.Draft draft)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var type = typeof(scr_Menu_DuelCanvas);
+        void Set(string key, object value) => type.GetField(key, flags).SetValue(builder, value);
+        object Get(string key) => type.GetField(key, flags).GetValue(builder);
+        void SetPage(string page)
+        {
+            Set("builderPage", System.Enum.Parse(type.GetField("builderPage", flags).FieldType, page));
+            type.GetMethod("SelectBuilderPage", flags).Invoke(builder, null);
+        }
+        void RightClick(GameObject target)
+        {
+            var pointer = new PointerEventData(null) {
+                pointerId = -2, button = PointerEventData.InputButton.Right, rawPointerPress = target
+            };
+            Assert.IsTrue(UtilityEX.isClickBelowDragThreshold(pointer));
+            Assert.IsTrue(ExecuteEvents.Execute(target, pointer, ExecuteEvents.pointerClickHandler), target.name);
+        }
+        void CheckButton(scr_SelectableText button)
+        {
+            var page = Get("builderPage");
+            Assert.Greater(button.GetComponents<IPointerClickHandler>().Length, 1, button.name);
+            RightClick(button.gameObject);
+            Assert.AreSame(draft, Get("draft"), button.name);
+            Assert.AreEqual(page, Get("builderPage"), button.name);
+        }
+
+        var editor = builder.goalEditorSection.gameObject;
+        Set("goalEditor", editor);
+        editor.SetActive(false);
+        Set("cardFiltersOpen", true);
+        SetPage("Deck");
+        Assert.IsTrue(builder.filtersSection.overlayRoot.gameObject.activeSelf);
+        RightClick(builder.gameObject);
+        Assert.IsFalse(builder.filtersSection.overlayRoot.gameObject.activeSelf);
+        CheckButton(builder.exitBuilder);
+        CheckButton(builder.editorSection.saveDeckButton);
+        SetPage("Hand");
+        builder.testHandSection.handCalculatorPane.gameObject.SetActive(true);
+        CheckButton(builder.testHandSection.addCategory);
+        builder.testHandSection.calculator.gameObject.SetActive(true);
+        CheckButton(builder.testHandSection.calculator.actionButton);
+        editor.SetActive(true);
+        CheckButton(builder.goalEditorSection.closeButton);
+        Assert.IsTrue(editor.activeSelf);
+        editor.SetActive(false);
+
+        var previous = scr_System_SceneManager.current;
+        try
+        {
+            var manager = builder.gameObject.AddComponent<scr_System_SceneManager>();
+            scr_System_SceneManager.current = manager;
+            var wardrobe = new GameObject("Wardrobe background", typeof(RectTransform), typeof(scr_WardrobeEditor));
+            wardrobe.transform.SetParent(builder.transform);
+            var stack = new List<RectTransform> { (RectTransform)wardrobe.transform };
+            typeof(scr_System_SceneManager).GetField("canvasList", flags).SetValue(manager, stack);
+            RightClick(wardrobe);
+            Assert.AreEqual(1, stack.Count);
+        }
+        finally { scr_System_SceneManager.current = previous; }
     }
 
     [Test]
@@ -352,11 +454,11 @@ public class CardDefinitionTests
             module.inputOverride = canvas.AddComponent<DeckCompositionInput>();
             typeof(EventSystem).GetField("m_CurrentInputModule", flags).SetValue(events, module);
             Assert.AreEqual("ju", EventSystem.current.currentInputModule.input.compositionString);
-            var controls = CreateCopyScreen(canvas.transform);
-            var field = controls.CopyName;
+            var builder = CreateCopyScreen(canvas.transform);
+            var field = builder.infoSection.copyNameInput;
             const string name = "淫教导的副本";
-            controls.SetCopyName(name);
-            controls.transform.Find("NamePane").gameObject.SetActive(true);
+            builder.infoSection.SetCopyName(name);
+            builder.infoSection.namePaneRoot.gameObject.SetActive(true);
             field.textComponent.ForceMeshUpdate();
             Assert.IsFalse(field.isFocused);
             Assert.AreEqual(name, field.text);
@@ -388,17 +490,17 @@ public class CardDefinitionTests
         var canvas = new GameObject("Deck name test", typeof(Canvas));
         try
         {
-            var controls = CreateCopyScreen(canvas.transform);
-            var compact = controls.Part("SearchBarInput").GetComponent<scr_inputFieldLink>();
+            var builder = CreateCopyScreen(canvas.transform);
+            var compact = builder.editorSection.searchBarInput;
             Assert.AreSame(compact.gameObject, compact.self_inputfield.gameObject);
-            var field = controls.CopyName;
-            var panel = controls.transform.Find("NamePane");
+            var field = builder.infoSection.copyNameInput;
+            var panel = builder.infoSection.namePaneRoot;
             string changed = null;
             field.onValueChanged.AddListener(value => changed = value);
             var backspace = new UnityEngine.Event { type = EventType.KeyDown, keyCode = KeyCode.Backspace };
             void Prefill(string name)
             {
-                controls.SetCopyName(name);
+                builder.infoSection.SetCopyName(name);
                 panel.gameObject.SetActive(true);
                 Assert.AreEqual(name, changed);
                 field.textComponent.ForceMeshUpdate();
@@ -424,7 +526,7 @@ public class CardDefinitionTests
                 CheckCopyPersistence(changed);
 
             Prefill("ABC");
-            controls.SetCopyName("AB");
+            builder.infoSection.SetCopyName("AB");
             // Simulate a valid string position while the rendered caret is one step ahead.
             field.selectionStringAnchorPosition = field.selectionStringFocusPosition = 2;
             Assert.AreEqual(3, field.caretPosition);
@@ -432,6 +534,107 @@ public class CardDefinitionTests
             Assert.AreEqual("A", field.text);
         }
         finally { Object.DestroyImmediate(canvas); }
+    }
+
+    [Test]
+    public void DeckPresetPersistence()
+    {
+        if (!Application.isBatchMode || Application.companyName != "MistEraAutomation" ||
+            Application.productName != "Phase2") Assert.Ignore("Requires isolated preset storage.");
+        string project = System.Environment.GetEnvironmentVariable("MISTERA_PROJECT");
+        Assert.AreEqual(Path.GetFullPath(Path.Combine(project, "Presets", "Decks")),
+            Path.GetFullPath(DuelCatalog.PresetRoot));
+        RunDeckScreen(CheckPresetPersistence);
+    }
+
+    private static void CheckPresetPersistence(scr_Menu_DeckBuilder builder, DuelDecks.Draft draft)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var type = typeof(scr_Menu_DuelCanvas);
+        bool ReadOnly(DuelDecks.Entry entry)
+        {
+            type.GetField("selectedDeck", flags).SetValue(builder, entry);
+            return (bool)type.GetProperty("ReadOnlyDeck", flags).GetValue(builder);
+        }
+
+        string stem = "EditorPreset" + System.Guid.NewGuid().ToString("N");
+        string folder = Path.Combine(DuelCatalog.PresetRoot, stem);
+        string path = Path.Combine(folder, stem + ".json");
+        string ydk = Path.Combine(folder, stem + ".ydk");
+        const string source = "#main\n49036338\n#extra\n!side\n";
+        string nested = Path.Combine(folder, "Z");
+        string duplicate = Path.Combine(nested, stem + ".json");
+        Directory.CreateDirectory(nested);
+        try
+        {
+            File.WriteAllText(path, draft.Json());
+            File.WriteAllText(duplicate, draft.Json());
+            File.WriteAllText(ydk, source);
+            var rows = DuelDecks.List().Where(row => row.fileName == stem).ToList();
+            var preset = rows.Single(row => row.key == "Default/" + stem);
+            var imported = rows.Single(row => row.key.EndsWith(".ydk"));
+            var other = rows.Single(row => row.key.EndsWith(".json"));
+            Assert.IsTrue(ReadOnly(imported));
+            Assert.Throws<System.InvalidOperationException>(() => DuelDecks.Save(stem, draft, imported));
+            Assert.IsFalse(ReadOnly(preset));
+            Assert.Throws<System.InvalidOperationException>(() => DuelDecks.Delete(preset));
+            Assert.Throws<System.InvalidOperationException>(() => DuelDecks.Rename(preset, stem + "2"));
+            var page = type.GetField("builderPage", flags);
+            page.SetValue(builder, System.Enum.Parse(page.FieldType, "Deck"));
+            type.GetField("showingDeckInfo", flags).SetValue(builder, true);
+            type.GetMethod("SelectBuilderPage", flags).Invoke(builder, null);
+            var draw = type.GetMethod("DrawBuilderDeck", flags);
+            draw.Invoke(builder, null);
+            var save = builder.editorSection.saveDeckButton;
+            var nameInput = builder.infoSection.deckNameInput.inputField;
+            var notice = type.GetField("builderNotice", flags);
+            foreach (string name in new[] { "First edit", "Edited" })
+            {
+                Assert.IsTrue(save.gameObject.activeInHierarchy);
+                StringAssert.Contains("保存", save.Text.text);
+                StringAssert.DoesNotContain("退出", save.Text.text);
+                StringAssert.Contains("继续编辑", save.GetCustomTooltip());
+                nameInput.text = name;
+                Assert.IsNull(notice.GetValue(builder));
+                save.OnPointerClick(new PointerEventData(null) { pointerId = -1 });
+                Assert.IsNotNull(notice.GetValue(builder));
+                Assert.AreEqual(name, (string)JObject.Parse(File.ReadAllText(path))["name"]);
+                Assert.AreEqual("Deck", page.GetValue(builder).ToString());
+                Assert.AreSame(draft, type.GetField("draft", flags).GetValue(builder));
+            }
+            var saved = (DuelDecks.Entry)type.GetField("selectedDeck", flags).GetValue(builder);
+            Assert.IsFalse(saved.custom);
+            Assert.AreEqual(preset.key, saved.key);
+            Assert.IsFalse(ReadOnly(saved));
+            Assert.AreEqual("Original", (string)JObject.Parse(File.ReadAllText(duplicate))["name"]);
+            draft.Name = "Second";
+            Assert.AreEqual(other.key, DuelDecks.Save(stem, draft, other).key);
+            Assert.AreEqual("Second", (string)JObject.Parse(File.ReadAllText(duplicate))["name"]);
+            Assert.Throws<IOException>(() => DuelDecks.Save(stem, draft, preset));
+            Assert.AreEqual("Edited", DuelDecks.List().Single(row => row.key == saved.key).customName);
+            Assert.AreEqual(source, File.ReadAllText(ydk));
+            Assert.IsFalse(File.Exists(Path.Combine(DuelCatalog.PresetRoot, "Custom", stem + ".json")));
+            var copy = DuelDecks.Save(stem, DuelCatalog.Current.Preview(imported.json));
+            try
+            {
+                Assert.IsTrue(copy.custom);
+                Assert.IsFalse(ReadOnly(copy));
+                draw.Invoke(builder, null);
+                StringAssert.Contains("保存", save.Text.text);
+                StringAssert.DoesNotContain("退出", save.Text.text);
+                Assert.AreEqual(1, copy.main);
+                Assert.AreEqual(source, File.ReadAllText(ydk));
+            }
+            finally { DuelDecks.Delete(copy); }
+        }
+        finally
+        {
+            File.Delete(path);
+            File.Delete(ydk);
+            File.Delete(duplicate);
+            Directory.Delete(nested);
+            Directory.Delete(folder);
+        }
     }
 
     private static void CheckCopyPersistence(string name)
@@ -493,8 +696,8 @@ public class CardDefinitionTests
         foreach (var db in new[] { original, CardsDB.LoadJson(original.ToJson()) })
         {
             var fields = db.Fields;
-            CollectionAssert.AreEquivalent(new[] { "Moonlight", "#2", "Absent" }, fields.Keys);
-            CollectionAssert.AreEquivalent(new[] { "Moonlight", "#2" }, fields.Members(2));
+            CollectionAssert.AreEquivalent(new[] { "Moonlight", "Unused", "#2", "Absent" }, fields.Keys);
+            CollectionAssert.AreEquivalent(new[] { "Moonlight", "Unused", "#2" }, fields.Members(2));
             CollectionAssert.AreEquivalent(new[] { "Moonlight", "Absent", "#2" }, fields.References(3));
             CollectionAssert.AreEqual(new[] { "Moonlight" }, fields.Exclusions(4));
             Assert.IsFalse(fields.Matches(4, "Moonlight", FieldMode.Reference));
@@ -1045,6 +1248,9 @@ public class CardDefinitionTests
         EraCatalogChecks.Run();
         EraPracticeChecks.Run();
         EraRosterChecks.Run();
+        var indecenturion = EraDuelHost.LoadDeck("EraGoblin");
+        EraRosterChecks.CheckIndecenturion(indecenturion);
+        DuelMaterialChecks.CheckGeneratedMaterials(indecenturion);
         EraActorChecks.Run();
         EraSaveChecks.Run();
         EraDuelChecks.Run();
@@ -1060,9 +1266,11 @@ public class CardDefinitionTests
         SkyStrikerChecks.Run(ocg);
         DamageStepChecks.Run(ocg);
         ToonCombatChecks.Run(ocg);
+        LabrynthChecks.Run(ocg);
         WitchcrafterEffectChecks.Run(ocg);
         DracotailEffectChecks.Run(ocg);
         MalissEffectChecks.Run(ocg);
+        MachinaChecks.Run(tournament.FromJson(@"{""main"":[],""extra"":[]}"));
         ForestEffectChecks.Run(ocg);
         var live = CardsDB.LoadJson(Read("LiveTwin.json"));
         DuelEquipmentChecks.Run(live);

@@ -7,13 +7,12 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using Card = CardsDB.CardInfo;
 
-public partial class scr_panel_Cellphone
+public abstract partial class scr_Menu_DuelCanvas
 {
     // An absent section is unrestricted. An explicitly empty section matches nothing.
     private readonly Dictionary<CardFilter, HashSet<string>> conditions = new Dictionary<CardFilter, HashSet<string>>();
     private readonly Dictionary<CardFilter, string[]> filterChoices = new Dictionary<CardFilter, string[]>();
     private Dictionary<string, (string localized, string english)> fieldNames;
-    private HashSet<string> placedOptions;
     private TMP_InputField fieldQueryInput;
     private readonly Dictionary<CardFilter, (TMP_InputField lower, TMP_InputField upper)> rangeInputs =
         new Dictionary<CardFilter, (TMP_InputField lower, TMP_InputField upper)>();
@@ -49,11 +48,11 @@ public partial class scr_panel_Cellphone
             english?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
-    // Selectable buttons already relay right-click to GoBackInBuilder. Tiles handle
+    // Selectable buttons already relay right-click to HandleRightClick. Tiles handle
     // both buttons in DrawBuilderTile. These handlers cover backgrounds and text inputs.
     private sealed class FilterDismissal : MonoBehaviour, IPointerClickHandler
     {
-        internal scr_panel_Cellphone owner;
+        internal scr_Menu_DuelCanvas owner;
         internal bool left, right;
         public void OnPointerClick(PointerEventData e)
         {
@@ -78,11 +77,12 @@ public partial class scr_panel_Cellphone
 
     private void BindFilterDismissal()
     {
+        var b = BuilderCanvas;
         BindSearchClick(cardPage);
-        BindSearchClick(Zone("CatalogPane").gameObject);
-        BindSearchClick(Zone("FilterOverlay").gameObject, left: false);
+        BindSearchClick(b.editorSection.catalogPane.gameObject);
+        BindSearchClick(b.filtersSection.overlayRoot.gameObject, left: false);
         // Even a disabled clear button is part of the exposed search panel.
-        BindSearchClick(canvasControls["ClearSearch"].gameObject, right: false);
+        BindSearchClick(b.editorSection.clearSearchButton.gameObject, right: false);
     }
 
     private void ReleaseCardFilters()
@@ -91,25 +91,27 @@ public partial class scr_panel_Cellphone
         fieldQueryInput = null;
         rangeInputs.Clear();
         fieldNames = null;
-        placedOptions = null;
         filterChoices.Clear();
     }
 
     private bool CloseCardFilters()
     {
         if (!cardFiltersOpen) return false;
+        var b = BuilderCanvas;
         cardFiltersOpen = false;
-        Zone("FilterOverlay").gameObject.SetActive(false);
-        Zone("DeckHeader").gameObject.SetActive(true);
-        Zone("BuilderExit").gameObject.SetActive(true);
+        b.filtersSection.overlayRoot.gameObject.SetActive(false);
+        b.editorSection.deckHeaderRow.gameObject.SetActive(true);
+        b.builderExitRow.gameObject.SetActive(true);
         return true;
     }
 
     private void ClearCardFilters()
     {
+        long start = BuilderClock();
         CloseCardFilters();
         ResetCardFilters();
         RefreshFilteredCards();
+        BuilderLog("ClearCardFilters", start);
     }
 
     private void ResetCardFilters()
@@ -126,50 +128,56 @@ public partial class scr_panel_Cellphone
 
     private void RefreshFilteredCards()
     {
+        long start = BuilderClock();
         catalogDirty = true;
         DrawBuilderCatalog();
         TrimBuilderArtwork();
+        BuilderLog("RefreshFilteredCards", start);
     }
 
     private void ToggleCardFilters()
     {
         if (CloseCardFilters()) return;
+        long start = BuilderClock();
+        var b = BuilderCanvas;
+        var f = b.filtersSection;
         cardFiltersOpen = true;
-        Zone("DeckHeader").gameObject.SetActive(false);
-        Zone("BuilderExit").gameObject.SetActive(false);
-        Zone("FilterOverlay").gameObject.SetActive(true);
-        BuilderLabel("FilterOverlayTitle", BuilderText("page_Filters"), BuilderText("section_hint"));
-        FixedButton("FilterOverlay", "CloseFilters", ExitCaption(),
+        b.editorSection.deckHeaderRow.gameObject.SetActive(false);
+        b.builderExitRow.gameObject.SetActive(false);
+        f.overlayRoot.gameObject.SetActive(true);
+        SetBuilderLabel(f.overlayTitleLabel, BuilderText("page_Filters"), BuilderText("section_hint"));
+        BindButton(f.overlayRoot, f.closeFiltersButton, ExitCaption(),
             () => CloseCardFilters(), BuilderText("filter_close_hint"));
         if (fieldQueryInput == null)
         {
-            fieldQueryInput = BindFilterInput("FilterSeriesSearchInput");
+            fieldQueryInput = BindFilterInput(f.seriesSearchInput);
             fieldQueryInput.onValueChanged.AddListener(_ => {
-                ((RectTransform)Zone("FilterSeriesOptions")).anchoredPosition = Vector2.zero;
+                if (f.TryGetSection("Series", out var seriesSec) && seriesSec.optionsContainer != null)
+                    seriesSec.optionsContainer.anchoredPosition = Vector2.zero;
                 DrawFilterOptions(CardFilter.Series);
             });
         }
         ((TMP_Text)fieldQueryInput.placeholder).SetText(BuilderText("field_query"));
         var catalog = DuelCatalog.Current;
+        long step = BuilderClock();
         fieldNames = BuilderSearchNames(catalog);
-        placedOptions ??= new HashSet<string>(canvasControls.Controls.Select(c => c.id));
+        BuilderLog("Filters BuilderSearchNames", step, null, fieldNames.Count);
         foreach (CardFilter section in Enum.GetValues(typeof(CardFilter)))
         {
-            string prefix = "Filter" + section;
-            string optionPrefix = prefix + "Option:";
-            // Authored choices remain visible even when no installed card matches.
+            step = BuilderClock();
+            string key = section.ToString();
+            if (!f.TryGetSection(key, out var sec)) continue;
             IEnumerable<string> options = section == CardFilter.Series ? catalog.Fields.Keys :
-                placedOptions.Where(id => id.StartsWith(optionPrefix, StringComparison.Ordinal))
-                    .Select(id => id.Substring(optionPrefix.Length))
-                    .Concat(catalog.AllCards.SelectMany(card => FilterValues(card, section)));
-            filterChoices[section] = options.Where(key => !string.IsNullOrEmpty(key)).Distinct()
-                .OrderBy(key => int.TryParse(key, out int n) ? n : int.MaxValue)
-                .ThenBy(key => FilterLabel(section, key)).ToArray();
-            FixedButton("FilterOverlay", prefix + "Reset", BuilderText("filter_reset"),
+                catalog.AllCards.SelectMany(card => FilterValues(card, section));
+            filterChoices[section] = options.Where(v => !string.IsNullOrEmpty(v)).Distinct()
+                .OrderBy(v => int.TryParse(v, out int n) ? n : int.MaxValue)
+                .ThenBy(v => FilterLabel(section, v)).ToArray();
+            BuilderLog("Filters choices", step, "Filter" + key, filterChoices[section].Length);
+            BindButton(f.overlayRoot, sec.resetButton, BuilderText("filter_reset"),
                 () => ResetSection(section), BuilderText("filter_reset_hint"));
             if (section == CardFilter.Attack || section == CardFilter.Defense)
             {
-                BindRangeInputs(section, prefix);
+                BindRangeInputs(section, sec);
                 continue;
             }
             if (section == CardFilter.Series)
@@ -177,17 +185,17 @@ public partial class scr_panel_Cellphone
                 DrawFilterOptions(section);
                 continue;
             }
-            FixedButton("FilterOverlay", prefix + "All", BuilderText("filter_all"),
+            BindButton(f.overlayRoot, sec.allButton, BuilderText("filter_all"),
                 () => SetCardFilter(section, new HashSet<string>(filterChoices[section])), BuilderText("filter_all_hint"));
-            FixedButton("FilterOverlay", prefix + "None", BuilderText("filter_none"),
+            BindButton(f.overlayRoot, sec.noneButton, BuilderText("filter_none"),
                 () => SetCardFilter(section, new HashSet<string>()), BuilderText("filter_none_hint"));
             DrawFilterOptions(section);
         }
+        BuilderLog("Filters open total", start);
     }
 
-    private TMP_InputField BindFilterInput(string id)
+    private TMP_InputField BindFilterInput(scr_inputFieldLink link)
     {
-        var link = FixedPart<scr_inputFieldLink>(id);
         link.gameObject.SetActive(true);
         var input = link.self_inputfield;
         input.lineType = TMP_InputField.LineType.SingleLine;
@@ -196,15 +204,17 @@ public partial class scr_panel_Cellphone
         return input;
     }
 
-    private void BindRangeInputs(CardFilter section, string prefix)
+    private void BindRangeInputs(CardFilter section, initScript_DeckBuilderFilters.Section sec)
     {
+        var f = BuilderCanvas.filtersSection;
         string hint = BuilderText("range_hint");
-        BuilderLabel(prefix + "Title", BuilderText(section.ToString()), hint);
-        BuilderLabel(prefix + "LowerLabel", BuilderText("lower"), hint);
-        BuilderLabel(prefix + "UpperLabel", BuilderText("upper"), hint);
+        SetBuilderLabel(sec.titleLabel, BuilderText(section.ToString()), hint);
+        bool atk = section == CardFilter.Attack;
+        SetBuilderLabel(atk ? f.attackLowerLabel : f.defenseLowerLabel, BuilderText("lower"), hint);
+        SetBuilderLabel(atk ? f.attackUpperLabel : f.defenseUpperLabel, BuilderText("upper"), hint);
         if (rangeInputs.ContainsKey(section)) return;
-        var lower = BindFilterInput(prefix + "LowerInput");
-        var upper = BindFilterInput(prefix + "UpperInput");
+        var lower = BindFilterInput(atk ? f.attackLowerInput : f.defenseLowerInput);
+        var upper = BindFilterInput(atk ? f.attackUpperInput : f.defenseUpperInput);
         rangeInputs.Add(section, (lower, upper));
         foreach (var input in new[] { lower, upper })
         {
@@ -237,7 +247,8 @@ public partial class scr_panel_Cellphone
         if (section == CardFilter.Series)
         {
             fieldQueryInput.SetTextWithoutNotify("");
-            ((RectTransform)Zone("FilterSeriesOptions")).anchoredPosition = Vector2.zero;
+            if (BuilderCanvas.filtersSection.TryGetSection("Series", out var seriesSec) && seriesSec.optionsContainer != null)
+                seriesSec.optionsContainer.anchoredPosition = Vector2.zero;
         }
         SetCardFilter(section, null);
     }
@@ -259,29 +270,33 @@ public partial class scr_panel_Cellphone
 
     private void SetCardFilter(CardFilter section, HashSet<string> selected)
     {
+        long start = BuilderClock();
         if (selected == null) conditions.Remove(section);
         else conditions[section] = selected;
         if (cardFiltersOpen && !rangeInputs.ContainsKey(section)) DrawFilterOptions(section);
         RefreshFilteredCards();
+        BuilderLog("SetCardFilter total", start, section.ToString(), selected?.Count ?? -1);
     }
 
     private void DrawFilterOptions(CardFilter section)
     {
         if (!cardFiltersOpen) return;
-        string prefix = "Filter" + section;
-        string grid = prefix + (section == CardFilter.Gender ? "Header" : "Options");
+        var f = BuilderCanvas.filtersSection;
+        if (!f.TryGetSection(section.ToString(), out var sec) || sec.optionsContainer == null) return;
+        long start = BuilderClock();
+        int drawn = 0;
         string title = BuilderText(section.ToString());
         bool fields = section == CardFilter.Series;
         if (conditions.TryGetValue(section, out var selected) && !fields)
             title = BuilderText("filter_count", title, selected.Count);
-        BuilderLabel(prefix + "Title", title, BuilderText(fields ? "field_query_hint" :
+        SetBuilderLabel(sec.titleLabel, title, BuilderText(fields ? "field_query_hint" :
             section == CardFilter.Arrow ? "arrow_hint" : "section_hint"));
         if (fields)
         {
             string chosen = selected == null ? BuilderText("field_none") : FilterLabel(section, selected.Single());
-            BuilderLabel("SeriesSelected", chosen, chosen + "\n" + BuilderText("field_select_hint"));
+            SetBuilderLabel(f.seriesSelectedLabel, chosen, chosen + "\n" + BuilderText("field_select_hint"));
         }
-        ClearBoardRows(grid);
+        ClearRows(sec.optionsContainer);
         string query = fields ? fieldQueryInput.text.Trim() : null;
         bool any = false;
         foreach (string key in filterChoices[section])
@@ -293,27 +308,21 @@ public partial class scr_panel_Cellphone
                 if (!MatchesFieldQuery(query, label, names.english)) continue;
             }
             any = true;
+            drawn++;
             bool on = selected != null && selected.Contains(key);
             string hint = BuilderText(fields ? "field_hint" : "option_hint", label);
-            string id = prefix + "Option:" + key;
             void Select() => ToggleCardFilter(section, key);
-            if (!fields && placedOptions.Contains(id))
-                FixedButton(grid, id, label, Select, hint, on);
-            else
-            {
-                // Fields and any additional values supplied by external catalogs.
-                var button = Row(grid, label, Select, hint);
-                button.isButtonToggle = true;
-                button.useDisabledColorWhenUntoggled = true;
-                button.Toggle(true, on);
-                button.Validate();
-                button.SetText(label);
-            }
+            var button = AddRow(sec.optionsContainer, label, Select, hint, toggled: on);
+            button.useDisabledColorWhenUntoggled = true;
+            button.Toggle(true, on);
+            button.Validate();
+            button.SetText(label);
         }
         if (fields)
         {
-            Zone("SeriesEmpty").gameObject.SetActive(!any);
-            if (!any) BuilderLabel("SeriesEmpty", BuilderText("field_empty"), BuilderText("field_query_hint"));
+            f.seriesEmptyLabel.gameObject.SetActive(!any);
+            if (!any) SetBuilderLabel(f.seriesEmptyLabel, BuilderText("field_empty"), BuilderText("field_query_hint"));
         }
+        BuilderLog("DrawFilterOptions", start, "Filter" + section, drawn);
     }
 }

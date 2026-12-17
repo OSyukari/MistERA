@@ -1,0 +1,898 @@
+{
+  "Cards": {
+    "modules": {
+      "Labrynth": {
+        "order": 126,
+        "data": [
+          {
+            "id": 2511, "ocgId": 2511, "eraocgId": 28550, "category": 263184,
+            "name": "Labrynth Cooclock",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "(Quick Effect): You can discard this card; this turn, you can activate 1 Normal Trap Card that was Set this turn, if you control a \"Labrynth\" monster. If a card(s) is sent from your hand to the GY to activate your Normal Trap Card or your \"Labrynth\" card or effect, except \"Labrynth Cooclock\", while this card is in your GY (except during the Damage Step): You can add this card to your hand, or Special Summon it. You can only use each effect of \"Labrynth Cooclock\" once per turn.",
+            "abilities": [
+              {
+                "id": "setTurnTrap",
+                "from": "Hand",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "CooclockSetTurn"
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSide": "Mine",
+                "alreadyPresent": true,
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "CooclockRecover"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 1225009, "ocgId": 1225009, "eraocgId": 2111, "category": 262912,
+            "eraCharacter": "era_duel_2111",
+            "eraGender": "Female",
+            "name": "Arianna the Labrynth Servant",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1600,
+            "def": 2100,
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "If this card is Normal or Special Summoned: You can add 1 \"Labrynth\" card from your Deck to your hand, except \"Arianna the Labrynth Servant\". If another monster(s) leaves the field by your Normal Trap effect (except during the Damage Step): You can draw 1 card, then you can apply this effect.\n● From your hand, either Special Summon 1 Fiend monster, or Set 1 Spell/Trap.\nYou can only use 1 \"Arianna the Labrynth Servant\" effect per turn, and only once that turn.",
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "arianna",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Labrynth",
+                        "exceptId": 1225009
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "drawFollowUp",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Either",
+                "eventNormalTrapLeave": true,
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "sharedLimit": "arianna",
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "ServantFollowUp"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 2347656, "ocgId": 2347656, "eraocgId": 2110, "category": 1091,
+            "eraCharacter": "era_duel_2110",
+            "eraGender": "Female",
+            "alternateArt": [
+              2347657,
+              2347658
+            ],
+            "name": "Lovely Labrynth of the Silver Castle",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 2900,
+            "def": 1900,
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "Your opponent cannot activate monster effects in response to the activation of your Normal Trap Cards. You can only use each of the following effects of \"Lovely Labrynth of the Silver Castle\" once per turn. You can target 1 Normal Trap in your GY; Set it to your field, but it cannot be activated unless you control a Fiend monster. If another monster(s) leaves the field by your Normal Trap effect (except during the Damage Step): You can destroy 1 card in your opponent's hand (at random) or their field.",
+            "abilities": [
+              {
+                "id": "setFromGrave",
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "type": "Trap Card",
+                    "race": "Normal"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "LovelySet"
+                  }
+                ]
+              },
+              {
+                "id": "popHandOrField",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Either",
+                "eventNormalTrapLeave": true,
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "LovelyDestroy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 5380979, "ocgId": 5380979, "eraocgId": 82110, "category": 262144,
+            "name": "Welcome Labrynth",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth",
+              "Welcome Labrynth"
+            ],
+            "desc": "Special Summon 1 \"Labrynth\" monster from your Deck, also until the end of the next turn after this card resolves, you cannot Special Summon from the Deck or Extra Deck, except Fiend monsters. If a monster leaves the field by your Normal Trap effect, while this card is in your GY, except the turn it was sent there: You can Set this card. You can only use each effect of \"Welcome Labrynth\" once per turn.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "BackRow",
+                "play": true,
+                "dispose": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Labrynth",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Labrynth",
+                    "kind": "WelcomeLabyrinthBonus"
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "allow": {
+                      "race": "Fiend"
+                    },
+                    "deckOrExtra": true,
+                    "throughNextTurn": true
+                  }
+                ]
+              },
+              {
+                "id": "reset",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Either",
+                "eventNormalTrapLeave": true,
+                "alreadyPresent": true,
+                "notSentThisTurn": true,
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 32785578, "ocgId": 32785578, "eraocgId": 82112, "category": 515,
+            "name": "Farewelcome Labrynth",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth",
+              "Welcome Labrynth"
+            ],
+            "desc": "When a monster declares an attack, while you control a Fiend monster: Target 1 card on the field; negate the attack, and if you do, destroy that targeted card, then, you can Set 1 non-\"Labrynth\" Normal Trap from your hand or Deck.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "BackRow",
+                "play": true,
+                "dispose": true,
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Either",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "race": "Fiend",
+                    "monster": true
+                  }
+                },
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either",
+                  "excludeSelf": true
+                },
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "StopAttack"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "ifSuccess": true,
+                    "optional": true,
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Deck"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Trap Card",
+                        "race": "Normal",
+                        "withoutTag": "Labrynth"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Labrynth",
+                    "kind": "WelcomeLabyrinthBonus"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 33407125, "ocgId": 33407125, "eraocgId": 62110, "category": 262147,
+            "name": "Labrynth Labyrinth",
+            "type": "Spell Card",
+            "race": "Field",
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "If you activate a Set \"Welcome Labrynth\" Normal Trap, you can add this additional effect to that card's effect at resolution.\n● Also after that, destroy 1 card on the field.\nIf you activate a non-\"Labrynth\" Normal Trap Card (except during the Damage Step): You can Special Summon 1 Fiend monster from your hand or GY. You can only use each effect of \"Labrynth Labyrinth\" once per turn.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              },
+              {
+                "id": "summonFiend",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "on": "EffectActivated",
+                "eventSide": "Mine",
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "race": "Fiend",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 37629703, "ocgId": 37629703, "eraocgId": 28551, "category": 1552,
+            "name": "Labrynth Chandraglier",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 3,
+            "atk": 1500,
+            "def": 0,
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "(Quick Effect): You can send this card from your hand or field to the GY and discard 1 card; Set 1 \"Labrynth\" Spell/Trap from your hand or Deck. If a monster(s) leaves the field by your Normal Trap effect, while this card is in your GY (except during the Damage Step): You can add this card to your hand. You can only use each effect of \"Labrynth Chandraglier\" once per turn.",
+            "abilities": [
+              {
+                "id": "setLabrynth",
+                "from": "Hand",
+                "alternateFrom": "Monster",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "selfToGrave": true,
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine",
+                  "excludeSelf": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Deck"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Labrynth",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Either",
+                "eventNormalTrapLeave": true,
+                "alreadyPresent": true,
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 48745395, "ocgId": 48745395, "eraocgId": 28553, "category": 336384,
+            "name": "Labrynth Archfiend",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 7,
+            "atk": 2000,
+            "def": 2800,
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth",
+              "Archfiend"
+            ],
+            "desc": "Gains 400 ATK for each Normal Trap with a different name in your GY. Your opponent's monsters cannot target Fiend monsters for attacks, except \"Labrynth Archfiend\". You can only use each of the following effects of \"Labrynth Archfiend\" once per turn. If a Trap Card is activated (except during the Damage Step): You can Special Summon this card from your hand. If this card is Special Summoned: You can Set 1 Normal Trap from your Deck that can only be activated when an attack is declared.",
+            "abilities": [
+              {
+                "id": "summonHand",
+                "from": "Hand",
+                "timing": "Trigger",
+                "on": "EffectActivated",
+                "eventSide": "Either",
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "setAttackTrap",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "attackOnlyTrap": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 68779682, "ocgId": 68779682,
+            "name": "Labrynth Barrage",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "When you activate a Set Normal Trap Card, except \"Labrynth Barrage\": This effect becomes that Normal Trap's effect when that card is activated, also until the end of your opponent's next turn after this card resolves, your opponent takes no effect damage from your card effects.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "BackRow",
+                "play": true,
+                "dispose": true,
+                "timing": "Response",
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "BarrageCopy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 69895264, "ocgId": 69895264, "eraocgId": 62111, "category": 1568,
+            "name": "Labrynth Set-Up",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "Target 2 of your \"Labrynth\" Spells/Traps that are banished or in your GY, except \"Labrynth Set-Up\"; shuffle them into the Deck, then if you control a Fiend monster, you can Set non-\"Labrynth\" Normal Traps with different names directly from your Deck equal to the number shuffled. You can only activate 1 \"Labrynth Set-Up\" per turn.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "SetUpRecycle"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 73602965, "ocgId": 73602965, "eraocgId": 2113, "category": 262144,
+            "eraGender": "Female",
+            "name": "Arias the Labrynth Butler",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 1500,
+            "def": 2500,
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "During the Main Phase (Quick Effect): You can send this card from your hand or field to the GY; Special Summon 1 \"Labrynth\" monster, or Set 1 Normal Trap, from your hand. The Set Normal Trap can be activated this turn. When your opponent activates a card or effect in response to your card or effect activation of a Normal Trap or a \"Labrynth\" card, except \"Arias the Labrynth Butler\" (Quick Effect): You can activate this effect in the GY; Special Summon this card. You can only use each effect of \"Arias the Labrynth Butler\" once per turn.",
+            "abilities": [
+              {
+                "id": "deploy",
+                "from": "Hand",
+                "alternateFrom": "Monster",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "selfToGrave": true,
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "AriasDeploy"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "timing": "Response",
+                "opponentResponse": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 74018812, "ocgId": 74018812, "eraocgId": 28552, "category": 262656,
+            "name": "Labrynth Stovie Torbie",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 0,
+            "def": 2000,
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "(Quick Effect): You can send this card from your hand or field to the GY and discard 1 card; Set 1 \"Labrynth\" Spell/Trap from your hand or Deck. If a monster(s) leaves the field by your Normal Trap effect, while this card is in your GY (except during the Damage Step): You can Special Summon this card. You can only use each effect of \"Labrynth Stovie Torbie\" once per turn.",
+            "abilities": [
+              {
+                "id": "setLabrynth",
+                "from": "Hand",
+                "alternateFrom": "Monster",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "selfToGrave": true,
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine",
+                  "excludeSelf": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Deck"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Labrynth",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Either",
+                "eventNormalTrapLeave": true,
+                "alreadyPresent": true,
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 75730490, "ocgId": 75730490, "eraocgId": 2112, "category": 262400,
+            "eraCharacter": "era_duel_2112",
+            "eraGender": "Female",
+            "name": "Ariane the Labrynth Servant",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1800,
+            "def": 1100,
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "You can send 1 Normal Trap from your hand or that's Set on your field to the GY; Special Summon 1 Level 4 or lower Fiend monster from your Deck in Defense Position, except \"Ariane the Labrynth Servant\". If another monster(s) leaves the field by your Normal Trap effect (except during the Damage Step): You can draw 1 card, then you can apply this effect.\n● From your hand, either Special Summon 1 Fiend monster, or Set 1 Spell/Trap.\nYou can only use each effect of \"Ariane the Labrynth Servant\" once per turn.",
+            "abilities": [
+              {
+                "id": "summonFiend",
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Mine",
+                  "faceDownOnField": true,
+                  "filter": {
+                    "type": "Trap Card",
+                    "race": "Normal"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "defense": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "race": "Fiend",
+                        "monster": true,
+                        "maxLevel": 4,
+                        "exceptId": 75730490
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "drawFollowUp",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Either",
+                "eventNormalTrapLeave": true,
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "ServantFollowUp"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 81497285, "ocgId": 81497285, "eraocgId": 12110, "category": 33817088,
+            "eraCharacter": "era_duel_2110",
+            "eraGender": "Female",
+            "alternateArt": [
+              81497286
+            ],
+            "name": "Lady Labrynth of the Silver Castle",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 3000,
+            "def": 2900,
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth"
+            ],
+            "desc": "While you control a Set card, your opponent cannot target this card with card effects, also it cannot be destroyed by your opponent's card effects. You can only use each of the following effects of \"Lady Labrynth of the Silver Castle\" once per turn. If a \"Labrynth\" card or effect or a Normal Trap Card was activated this turn, except \"Lady Labrynth of the Silver Castle\" (Quick Effect): You can Special Summon this card from your hand in Defense Position. When a Normal Trap Card is activated (Quick Effect): You can Set 1 Normal Trap with a different name directly from your Deck.",
+            "abilities": [
+              {
+                "id": "summonHand",
+                "from": "Hand",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "defense": true
+                  }
+                ]
+              },
+              {
+                "id": "setTrap",
+                "from": "Monster",
+                "timing": "Response",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "LadySet"
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "PreventOpponentTarget",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetSelf": true,
+                "requireOwnSetCard": true
+              },
+              {
+                "kind": "ProtectOpponentEffectDestroy",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetSelf": true,
+                "requireOwnSetCard": true
+              }
+            ]
+          },
+          {
+            "id": 92714517, "ocgId": 92714517, "eraocgId": 82111, "category": 262160,
+            "name": "Big Welcome Labrynth",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "Labrynth",
+            "tags": [
+              "Labrynth",
+              "Welcome Labrynth"
+            ],
+            "desc": "Special Summon 1 \"Labrynth\" monster from your hand, Deck, or GY, then return 1 monster you control to the hand. You can banish this card from your GY, then target 1 Fiend monster you control, or, if you control a Level 8 or higher Fiend monster, you can target 1 card your opponent controls instead; return that card to the hand. You can only use 1 \"Big Welcome Labrynth\" effect per turn, and only once that turn.",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "BackRow",
+                "play": true,
+                "dispose": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "sharedLimit": "bigWelcome",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Deck",
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Labrynth",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine"
+                    }
+                  },
+                  {
+                    "$type": "Labrynth",
+                    "kind": "WelcomeLabyrinthBonus"
+                  }
+                ]
+              },
+              {
+                "id": "bounce",
+                "from": "Graveyard",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "sharedLimit": "bigWelcome",
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Labrynth",
+                    "kind": "BigWelcomeBounce"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

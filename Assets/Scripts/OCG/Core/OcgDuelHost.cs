@@ -1,0 +1,711 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+namespace MistEra.Duels.Ocg
+{
+    public enum OcgBotLevel { Simple, Easy, Medium }
+
+    // A logged duel event. Seat is the table seat (0 = the human's side), not the core player. Text: Stage.Notify id.
+    public struct OcgLogEntry
+    {
+        public byte Kind;           // OcgMsg id
+        public int Seat;            // -1 when not tied to a seat
+        public uint Code;           // card involved, 0 when none
+        public int Value;           // amount / count / phase / reason
+        public string Text;
+        public int Turn;
+    }
+
+    // Runs one core duel for the table: processes messages, answers bot seats with OcgSimpleBot, and stops at prompts
+    // for human seats. Seats are table seats; the seat that moves first plays as core player 0.
+    public sealed class OcgDuelHost : IDisposable
+    {
+        public readonly OcgDuel Duel;
+        public readonly OcgBoard Board = new OcgBoard();
+        public readonly OcgPrompt Prompt = new OcgPrompt();
+        public readonly List<OcgLogEntry> Log = new List<OcgLogEntry>();
+        public readonly List<OcgReply> Replies = new List<OcgReply>();    // every reply sent, in order (replay log)
+        public readonly List<OcgDebugOp> DebugOps = new List<OcgDebugOp>();
+        public int DebugVersion { get; private set; }
+        public readonly bool[] Bot = new bool[2];
+        public readonly int FirstSeat;
+
+        public bool Finished { get; private set; }
+        public int Winner { get; private set; } = -1;     // seat, 2 = draw, -1 = none yet
+        public int WinReason { get; private set; }
+        public string Error { get; private set; }         // set when the duel had to stop (stuck bot, engine error)
+        public int Retries { get; private set; }          // core rejections of the current prompt
+
+        public bool HasPrompt { get; private set; }
+        public byte[] PromptBytes => promptBytes;     // raw message of the current prompt (do not modify)
+        public int PromptSeat => CoreToSeat(Prompt.Player);
+        public bool AwaitingHuman => !Finished && HasPrompt && !Bot[PromptSeat];
+
+        public event Action Changed;
+        public event Action<OcgLogEntry> Logged;
+        // Fired on committed moves for Stage.Notify (text, table seat, raw int params). Not invoked during bot previews.
+        public event Action<string, int, int[]> StageNotified;
+
+        // Table metadata carried into saves (set by the table that starts the duel).
+        public bool Practice;
+        public int OpponentRefId = -1;
+        public string FirstModule, SecondModule;
+        public Dictionary<int, string> Art;
+
+        // Restore: the save this host was rebuilt from, and whether the rebuild failed to reach the saved board.
+        public OcgDuelSave RestoredFrom { get; private set; }
+        public bool RestoreFailed { get; private set; }
+
+        const int MaxRetries = 300;
+        readonly List<uint> announceCodes = new List<uint>();
+        readonly uint seed;
+        readonly uint[][] mains, extras;
+        readonly int lp, startHand, drawCount;
+        List<OcgReply> replay;
+        int replayPos;
+        List<OcgDebugOp> replayDebug;
+        int replayDebugPos;
+        readonly List<int> notifyValues = new List<int>();
+        byte[] promptBytes = new byte[0];
+        int actionsThisTurn, actionTurn;
+
+        // A card can run on the core when its stats exist and it has a script (Normal non-Pendulum monsters need none).
+        public static bool Supports(uint code)
+        {
+            if (!OcgLibrary.TryGetCard(code, out var row)) return false;
+            const uint TypeNormal = 0x10, TypePendulum = 0x1000000;
+            if ((row.type & TypeNormal) != 0 && (row.type & TypePendulum) == 0) return true;
+            // Alternate artworks (alias within 20 of the code) run the original card's script, like the core does.
+            uint script = row.alias != 0 && Math.Abs((long)code - row.alias) <= 20 ? row.alias : code;
+            return OcgLibrary.ScriptExists(script);
+        }
+
+        public static bool Supports(IEnumerable<uint> codes, List<uint> unsupported = null)
+        {
+            bool all = true;
+            foreach (var code in codes)
+                if (!Supports(code)) { all = false; unsupported?.Add(code); }
+            return all;
+        }
+
+        // Card genders for this duel (card code -> OcgEraCards.Gender*), read from the linked characters at duel start
+        // (catalog gender when none is linked). Fixed for the duel; card effects change gender on top (era.lua).
+        public const int DuelistAvatarSeat0 = 100068, DuelistAvatarSeat1 = 100069;
+        public readonly Dictionary<int, int> Genders;
+        public readonly int[] DuelistCodes;
+        public readonly bool Dark;
+        static int genderScriptSerial;
+
+        // mains / extras are indexed by seat. Decks are shuffled here with the seed (the core does not shuffle on start).
+        public OcgDuelHost(uint seed, uint[][] mains, uint[][] extras, int firstSeat, bool bot0, bool bot1,
+            int lp = 8000, int startHand = 5, int drawCount = 1, Dictionary<int, int> genders = null, bool dark = false,
+            int[] duelistCodes = null)
+        {
+            Genders = genders ?? new Dictionary<int, int>();
+            DuelistCodes = duelistCodes != null && duelistCodes.Length >= 2 ? new[] { duelistCodes[0], duelistCodes[1] } : new int[2];
+            Dark = dark;
+            FirstSeat = firstSeat;
+            Bot[0] = bot0;
+            Bot[1] = bot1;
+            this.seed = seed;
+            this.mains = mains;
+            this.extras = extras;
+            this.lp = lp;
+            this.startHand = startHand;
+            this.drawCount = drawCount;
+            Duel = OcgDuel.Create(seed);
+            var rng = new Random((int)seed);
+            for (int seat = 0; seat < 2; seat++)
+            {
+                int player = SeatToCore(seat);
+                Duel.SetPlayer(player, lp, startHand, drawCount);
+                var main = (uint[])mains[seat].Clone();
+                for (int i = main.Length - 1; i > 0; i--) { int j = rng.Next(i + 1); uint t = main[i]; main[i] = main[j]; main[j] = t; }
+                Duel.AddDeck(player, main, extras[seat]);
+                foreach (var c in mains[seat]) announceCodes.Add(c);
+            }
+            Duel.Start();
+            LoadGenders();
+            if (Dark) LoadDarkMode();
+        }
+
+        void LoadDarkMode()
+        {
+            const string name = "era_dark_duel_intercept.lua";
+            OcgLibrary.SetVirtualScript(name, "Duel.SetWinIntercept(true)");
+            Duel.LoadScript(name);
+        }
+
+        // Serves the gender table, ERA card table, and global material-event hook to era.lua before the first step.
+        void LoadGenders()
+        {
+            var sb = new System.Text.StringBuilder("EraGenderTable={");
+            foreach (var kv in Genders) sb.Append('[').Append(kv.Key).Append("]=").Append(kv.Value).Append(',');
+            sb.Append("}\nEraCardTable={");
+            var seen = new HashSet<uint>();
+            for (int seat = 0; seat < 2; seat++)
+            {
+                foreach (var c in mains[seat])
+                    if (seen.Add(c) && OcgLibrary.IsEraCard((int)c))
+                        sb.Append('[').Append(c).Append("]=true,");
+                foreach (var c in extras[seat])
+                    if (seen.Add(c) && OcgLibrary.IsEraCard((int)c))
+                        sb.Append('[').Append(c).Append("]=true,");
+            }
+            sb.Append("}\nEraCharacterTable={");
+            foreach (var cid in OcgLibrary.AllCharacterCardIds())
+                sb.Append('[').Append(cid).Append("]=true,");
+            sb.Append("}\nEraDuelistCode={[0]=").Append(DuelistCodes[CoreToSeat(0)])
+              .Append(",[1]=").Append(DuelistCodes[CoreToSeat(1)])
+              .Append("}\nif Era and Era.InstallMaterialEvents then Era.InstallMaterialEvents() end");
+            string name = "era_genders_" + System.Threading.Interlocked.Increment(ref genderScriptSerial) + ".lua";
+            OcgLibrary.SetVirtualScript(name, sb.ToString());
+            Duel.LoadScript(name);
+            OcgLibrary.RemoveVirtualScript(name);
+        }
+
+        // Builds a gender table for the given decks: `linked` (card id -> character gender string, e.g. the roster's
+        // SnapshotGenderStrings) first, then the catalog gender. Codes with no gender are left out.
+        public static Dictionary<int, int> GenderTable(IEnumerable<uint> codes, IDictionary<int, string> linked)
+        {
+            var table = new Dictionary<int, int>();
+            foreach (var code in codes)
+            {
+                int id = (int)code;
+                if (table.ContainsKey(id)) continue;
+                int g = linked != null && linked.TryGetValue(id, out var s) ? OcgEraCards.GenderCode(s) : OcgLibrary.CatalogGender(id);
+                if (g != OcgEraCards.GenderNone) table[id] = g;
+            }
+            return table;
+        }
+
+        // ---- save / restore ----
+
+        public OcgDuelSave CreateSave()
+        {
+            if (RestoreFailed) return RestoredFrom;     // keep the original until the player restarts
+            var board = new OcgBoard();
+            board.Read(Duel, true);
+            return new OcgDuelSave
+            {
+                seed = seed, mains = mains, extras = extras, firstSeat = FirstSeat, bots = new[] { Bot[0], Bot[1] },
+                levels = new[] { Level[0], Level[1] },
+                lp = lp, startHand = startHand, drawCount = drawCount, dark = Dark, genders = new Dictionary<int, int>(Genders),
+                duelistCodes = new[] { DuelistCodes[0], DuelistCodes[1] },
+                replies = new List<OcgReply>(Replies),
+                debugOps = DebugOps.Count > 0 ? new List<OcgDebugOp>(DebugOps) : null,
+                eraLog = new List<int>(Duel.EraLog),
+                fingerprint = Finished ? 0 : board.Fingerprint(), coreBuild = OcgNative.BuildId,
+                practice = Practice, opponentRefId = OpponentRefId, firstModule = FirstModule, secondModule = SecondModule, art = Art
+            };
+        }
+
+        // Rebuilds the duel by replaying every reply. RestoreFailed is set when the replay errors, is rejected, or
+        // ends on a different board than the save recorded.
+        public static OcgDuelHost Restore(OcgDuelSave save, Func<string, int, uint, int> eraSource = null)
+        {
+            var host = new OcgDuelHost(save.seed, save.mains, save.extras, save.firstSeat, save.bots[0], save.bots[1],
+                save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes) { RestoredFrom = save };
+            host.CopyMeta(save);
+            host.Duel.EraSource = eraSource;
+            host.Duel.ReplayEra(save.eraLog ?? new List<int>());
+            host.replay = save.replies ?? new List<OcgReply>();
+            host.replayDebug = save.debugOps;
+            host.replayDebugPos = 0;
+            host.RunToPrompt();
+            bool consumed = host.replayPos == host.replay.Count &&
+                (host.replayDebug == null || host.replayDebugPos == host.replayDebug.Count);
+            host.replay = null;
+            host.replayDebug = null;
+            bool same = host.Finished ? save.fingerprint == 0 : save.fingerprint == host.FingerprintNow();
+            if (host.Error != null || !consumed || !same)
+            {
+                host.RestoreFailed = true;
+                host.Finish(-1, 0, "restore");
+            }
+            host.Refresh();
+            return host;
+        }
+
+        // A fresh duel from the same config (new seed): the restart after a failed restore.
+        public static OcgDuelHost Restart(OcgDuelSave save, uint newSeed)
+        {
+            var host = new OcgDuelHost(newSeed, save.mains, save.extras, save.firstSeat, save.bots[0], save.bots[1],
+                save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes);
+            host.CopyMeta(save);
+            host.Step();
+            return host;
+        }
+
+        void CopyMeta(OcgDuelSave save)
+        {
+            if (save.levels != null && save.levels.Length == 2) { Level[0] = save.levels[0]; Level[1] = save.levels[1]; }
+            Practice = save.practice;
+            OpponentRefId = save.opponentRefId;
+            FirstModule = save.firstModule;
+            SecondModule = save.secondModule;
+            Art = save.art;
+        }
+
+        ulong FingerprintNow()
+        {
+            var board = new OcgBoard();
+            board.Read(Duel, true);
+            return board.Fingerprint();
+        }
+
+        public int SeatToCore(int seat) => seat ^ FirstSeat;
+        public int CoreToSeat(int player) => player > 1 ? player : player ^ FirstSeat;
+
+        // Bot strength per seat. Simple: play what it can (dark duels). Easy: one-ply lookahead (OcgPlanner).
+        // Medium: turn search (falls back to Easy until it is built).
+        public readonly OcgBotLevel[] Level = { OcgBotLevel.Easy, OcgBotLevel.Easy };
+        public readonly OcgPlanner Planner = new OcgPlanner();
+
+        OcgReply BotReply()
+        {
+            // A board the bot has already reached three times this turn means it is looping (a repeatable effect
+            // that changes nothing): treat the turn's action budget as spent so only phase moves remain.
+            int actions = Looping ? OcgSimpleBot.ActionsPerTurn : actionsThisTurn;
+            switch (Level[PromptSeat])
+            {
+                case OcgBotLevel.Simple: return OcgSimpleBot.Choose(Prompt, Retries, actions, announceCodes);
+                case OcgBotLevel.Medium: if (!Looping && Retries == 0 && TryPlanned(out var planned)) return planned; break;
+            }
+            return Planner.Choose(Duel, Prompt, Retries, actions, announceCodes);
+        }
+
+        // ---- Medium: turn search ----
+
+        public readonly OcgTurnSearch TurnSearch = new OcgTurnSearch();
+        public long PlanTimeMs = 4000;           // background plan (the board waits for it)
+        public long ReplanTimeMs = 1000;         // in-line re-plan after the duel left the plan
+        public int PlansMade { get; private set; }
+        OcgTurnPlan plan;
+        int planPos;
+        System.Threading.Tasks.Task<OcgTurnPlan> planTask;
+
+        public bool PlanPending => planTask != null && !planTask.IsCompleted;
+
+        bool PlanMatches()
+        {
+            if (plan == null || planPos >= plan.Replies.Count) return false;
+            var expected = plan.Prompts[planPos];
+            if (expected.Length != promptBytes.Length) return false;
+            for (int i = 0; i < expected.Length; i++) if (expected[i] != promptBytes[i]) return false;
+            return true;
+        }
+
+        // Starts the turn search on a worker thread when a Medium bot is about to act without a matching plan.
+        // Boards that pace the bot call this, wait while PlanPending, then Step().
+        public void BeginPlanning()
+        {
+            if (Finished || !HasPrompt || !Bot[PromptSeat] || Level[PromptSeat] != OcgBotLevel.Medium) return;
+            if (planTask != null || PlanMatches()) return;
+            var save = CreateSave();
+            var codes = new List<uint>(announceCodes);
+            long limit = PlanTimeMs;
+            var search = new OcgTurnSearch { Width = TurnSearch.Width, NodeBudget = TurnSearch.NodeBudget, MaxDepth = TurnSearch.MaxDepth };
+            planTask = System.Threading.Tasks.Task.Run(() => search.Search(save, codes, limit));
+        }
+
+        bool TryPlanned(out OcgReply reply)
+        {
+            reply = default;
+            if (planTask != null)
+            {
+                var task = planTask;
+                planTask = null;
+                try { plan = task.Result; } catch { plan = null; }
+                planPos = 0;
+                if (plan != null) PlansMade++;
+            }
+            if (PlanMatches())
+            {
+                reply = plan.Replies[planPos++];
+                return true;
+            }
+            // Plans come from a masked copy: card selections there list the same cards in a different order (own deck
+            // shuffled). Follow the planned pick by card code; anything else that differs means the plan is stale.
+            if (plan != null && planPos < plan.Replies.Count && TryRemapPick(plan.Prompts[planPos], plan.Replies[planPos], out reply))
+            {
+                planPos++;
+                return true;
+            }
+            plan = TurnSearch.Search(CreateSave(), announceCodes, ReplanTimeMs);
+            planPos = 0;
+            if (plan != null) PlansMade++;
+            if (!PlanMatches()) return false;
+            reply = plan.Replies[planPos++];
+            return true;
+        }
+
+        readonly OcgPrompt plannedPrompt = new OcgPrompt();
+
+        bool TryRemapPick(byte[] plannedBytes, OcgReply planned, out OcgReply reply)
+        {
+            reply = default;
+            if (!planned.IsBytes || planned.Bytes.Length < 1 || !plannedPrompt.Parse(plannedBytes, 0)) return false;
+            var k = Prompt.Kind;
+            if (plannedPrompt.Kind != k || (k != OcgPromptKind.SelectCard && k != OcgPromptKind.SelectTribute)) return false;
+            int count = planned.Bytes[0];
+            var picks = new List<int>(count);
+            for (int i = 0; i < count; i++)
+            {
+                int index = planned.Bytes[1 + i];
+                if (index >= plannedPrompt.Cards.Count) return false;
+                uint code = plannedPrompt.Cards[index].Card.Code;
+                int found = -1;
+                for (int j = 0; j < Prompt.Cards.Count && found < 0; j++)
+                    if (Prompt.Cards[j].Card.Code == code && !picks.Contains(j)) found = j;
+                if (found < 0) return false;
+                picks.Add(found);
+            }
+            reply = Prompt.Select(picks);
+            return true;
+        }
+
+        readonly Dictionary<ulong, int> turnBoards = new Dictionary<ulong, int>();
+        readonly OcgBoard loopBoard = new OcgBoard();
+        bool Looping;
+
+        // Called at each bot main action: counts how often this exact board was reached this turn.
+        void TrackLoop()
+        {
+            loopBoard.Read(Duel);
+            ulong fp = loopBoard.Fingerprint();
+            turnBoards.TryGetValue(fp, out int seen);
+            turnBoards[fp] = ++seen;
+            Looping = seen >= 3;
+        }
+
+        // Chain prompts with nothing to activate are passed automatically (YGOPro clients do the same).
+        public bool AutoPassEmptyChains = true;
+
+        // The bot owes a main action (idle / battle command). Hosts that pace the bot call Step() after a pause.
+        public bool BotTurn => !Finished && HasPrompt && Bot[PromptSeat];
+
+        // Runs to the next stop without pacing: every bot action, until a human prompt or the end.
+        public void Advance()
+        {
+            RunToPrompt();
+            while (BotTurn) AnswerBot();
+            Refresh();
+        }
+
+        // Paced play: answers one pending bot main action, runs to the next stop, refreshes Board.
+        // Returns true while the bot still owes an action.
+        public bool Step()
+        {
+            if (BotTurn) AnswerBot();
+            else RunToPrompt();
+            Refresh();
+            return BotTurn;
+        }
+
+        // Answer the current human prompt and run to the next stop (a bot action stays pending for Step).
+        public void Reply(OcgReply reply)
+        {
+            if (!AwaitingHuman) return;
+            Send(reply);
+            RunToPrompt();
+            Refresh();
+        }
+
+        // What the simple bot would answer to the current prompt (for prompts the player UI does not cover yet).
+        public OcgReply SuggestReply() => OcgSimpleBot.Choose(Prompt, Retries, actionsThisTurn, announceCodes);
+
+        void AnswerBot()
+        {
+            if (Prompt.Kind == OcgPromptKind.IdleCommand || Prompt.Kind == OcgPromptKind.BattleCommand) CountAction();
+            Send(BotReply());
+            RunToPrompt();
+        }
+
+        // Processes until a human prompt, a bot main action (idle / battle command) or the end. Bot sub-choices
+        // (targets, chains, zones...) and empty human chain prompts are answered on the way.
+        void RunToPrompt()
+        {
+            for (int step = 0; step < 200000 && !Finished; step++)
+            {
+                if (HasPrompt)
+                {
+                    if (replay != null)
+                    {
+                        if (replayDebug != null && replayDebugPos < replayDebug.Count && replayDebug[replayDebugPos].atReply == Replies.Count)
+                        {
+                            var dop = replayDebug[replayDebugPos++];
+                            if (!ExecuteDebugOpRaw(dop)) { Finish(-1, 0, "debug replay"); return; }
+                            DebugOps.Add(dop);
+                            DebugVersion++;
+                            if (OcgNative.debug_refresh_prompt(Duel.Handle) != 0)
+                                HasPrompt = false;
+                            continue;
+                        }
+                        // Restoring: every prompt (human, bot, auto-pass) is answered from the saved replies.
+                        if (replayPos >= replay.Count) return;
+                        Send(replay[replayPos++]);
+                        continue;
+                    }
+                    bool bot = Bot[PromptSeat];
+                    if (!bot && AutoPassEmptyChains && Prompt.Kind == OcgPromptKind.SelectChain && Prompt.Activatable.Count == 0)
+                    {
+                        Send(Prompt.Pass());
+                        continue;
+                    }
+                    if (!bot || Prompt.Kind == OcgPromptKind.IdleCommand || Prompt.Kind == OcgPromptKind.BattleCommand) return;
+                    Send(BotReply());
+                    continue;
+                }
+                Duel.Process();
+                ReadMessages();
+                if (Duel.Ended && !HasPrompt) Finish(-1, 0, null);
+            }
+        }
+
+        void Refresh()
+        {
+            // Include the deck: the pile count comes from it, and search prompts pick deck cards by board slot.
+            if (!Finished) Board.Read(Duel, true);
+            Changed?.Invoke();
+        }
+
+        void Send(OcgReply reply)
+        {
+            Replies.Add(reply);
+            Duel.Respond(reply);
+            HasPrompt = false;
+        }
+
+        void CountAction()
+        {
+            if (Duel.Turn != actionTurn) { actionTurn = Duel.Turn; actionsThisTurn = 0; turnBoards.Clear(); }
+            actionsThisTurn++;
+            TrackLoop();
+        }
+
+        void ReadMessages()
+        {
+            byte[] b = Duel.Buffer;
+            int o = 0;
+            while (o < Duel.Length)
+            {
+                int len = OcgMsg.Length(b, o);
+                if (len <= 0) { Finish(-1, 0, "unknown core message " + b[o]); return; }
+                byte id = b[o];
+                if (id == OcgMsg.Retry)
+                {
+                    // The core rejected the last reply and re-asks the same prompt.
+                    if (++Retries > MaxRetries) { Finish(-1, 0, "no accepted reply for " + Prompt.Kind); return; }
+                    HasPrompt = true;
+                    Prompt.Parse(promptBytes, 0);
+                }
+                else if (OcgMsg.IsPrompt(id))
+                {
+                    if (promptBytes.Length != len) promptBytes = new byte[len];
+                    Array.Copy(b, o, promptBytes, 0, len);
+                    Prompt.Parse(promptBytes, 0);
+                    Retries = 0;
+                    HasPrompt = true;
+                }
+                else LogMessage(b, o, id);
+                o += len;
+            }
+        }
+
+        void LogMessage(byte[] b, int o, byte id)
+        {
+            switch (id)
+            {
+                case OcgMsg.NewTurn: Add(id, CoreToSeat(b[o + 1]), 0, 0); break;
+                case OcgMsg.NewPhase: Add(id, -1, 0, b[o + 1] | (b[o + 2] << 8)); break;
+                case OcgMsg.Summoning:
+                case OcgMsg.SpSummoning:
+                case OcgMsg.FlipSummoning:
+                    Add(id, CoreToSeat(b[o + 5]), U32(b, o + 1), 0); break;
+                case OcgMsg.Set: Add(id, CoreToSeat(b[o + 5]), U32(b, o + 1), 0); break;
+                case OcgMsg.Chaining: Add(id, CoreToSeat(b[o + 9]), U32(b, o + 1), b[o + 16]); break;
+                case OcgMsg.ChainNegated:
+                case OcgMsg.ChainDisabled:
+                    Add(id, -1, 0, b[o + 1]); break;
+                case OcgMsg.Draw: Add(id, CoreToSeat(b[o + 1]), 0, b[o + 2]); break;
+                case OcgMsg.Damage:
+                case OcgMsg.Recover:
+                case OcgMsg.PayLpCost:
+                    Add(id, CoreToSeat(b[o + 1]), 0, (int)U32(b, o + 2)); break;
+                case OcgMsg.Attack: Add(id, CoreToSeat(b[o + 1]), 0, 0); break;
+                case OcgMsg.WinIntercepted: Add(id, CoreToSeat(b[o + 1]), 0, b[o + 2]); break;
+                case OcgMsg.StageNotify:
+                {
+                    string text = OcgStage.ReadNotify(b, o, out int player, notifyValues);
+                    var e = new OcgLogEntry { Kind = id, Seat = player > 1 ? -1 : CoreToSeat(player), Text = text, Turn = Duel.Turn,
+                        Value = notifyValues.Count > 0 ? notifyValues[0] : 0 };
+                    Log.Add(e);
+                    Logged?.Invoke(e);
+                    if (StageNotified != null && replay == null)
+                        StageNotified.Invoke(text, e.Seat, notifyValues.Count > 0 ? notifyValues.ToArray() : Array.Empty<int>());
+                    break;
+                }
+                case OcgMsg.Win: Finish(CoreToSeat(b[o + 1]), b[o + 2], null); break;
+            }
+        }
+
+        void Add(byte kind, int seat, uint code, int value)
+        {
+            var e = new OcgLogEntry { Kind = kind, Seat = seat, Code = code, Value = value, Turn = Duel.Turn };
+            Log.Add(e);
+            Logged?.Invoke(e);
+        }
+
+        void Finish(int winner, int reason, string error)
+        {
+            if (Finished) return;
+            Finished = true;
+            Winner = winner;
+            WinReason = reason;
+            Error = error;
+            HasPrompt = false;
+            Add(OcgMsg.Win, winner, 0, reason);
+        }
+
+        static uint U32(byte[] b, int o) => (uint)(b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24));
+
+        public void Dispose() => Duel.Dispose();
+
+        // ---- live debug manipulation ----
+
+        bool ExecuteDebugOpRaw(OcgDebugOp op)
+        {
+            switch (op.kind)
+            {
+                case OcgDebugOpKind.MoveCard:
+                    return OcgNative.debug_move_card(Duel.Handle, op.srcPlayer, op.srcLoc, op.srcSeq,
+                        op.dstPlayer, op.dstLoc, op.dstSeq, op.dstPos, op.flags) != 0;
+                case OcgDebugOpKind.SetPosition:
+                    return OcgNative.debug_set_position(Duel.Handle, op.srcPlayer, op.srcLoc, op.srcSeq, op.dstPos) != 0;
+                case OcgDebugOpKind.ResetUses:
+                    return OcgNative.debug_reset_uses(Duel.Handle, (byte)op.flags, op.srcPlayer, op.srcLoc, op.srcSeq) != 0;
+                case OcgDebugOpKind.SetLP:
+                    return OcgNative.debug_set_lp(Duel.Handle, op.srcPlayer, op.value) != 0;
+                case OcgDebugOpKind.AddCounter:
+                    return OcgNative.debug_add_counter(Duel.Handle, op.srcPlayer, op.srcLoc, op.srcSeq, (ushort)op.flags, op.value) != 0;
+                case OcgDebugOpKind.DetachAll:
+                    return OcgNative.debug_detach_all(Duel.Handle, op.srcPlayer, op.srcLoc, op.srcSeq) != 0;
+                case OcgDebugOpKind.ShuffleDeck:
+                    return OcgNative.debug_shuffle_deck(Duel.Handle, op.srcPlayer) != 0;
+                default:
+                    return false;
+            }
+        }
+
+        public bool ApplyDebugOp(OcgDebugOp op)
+        {
+            if (Finished) return false;
+            op.atReply = Replies.Count;
+            if (!ExecuteDebugOpRaw(op)) return false;
+            DebugOps.Add(op);
+            DebugVersion++;
+            plan = null;
+            planTask = null;
+            if (HasPrompt && OcgNative.debug_refresh_prompt(Duel.Handle) != 0)
+            {
+                HasPrompt = false;
+                RunToPrompt();
+            }
+            Refresh();
+            return true;
+        }
+
+        public bool DebugMoveCard(int srcSeat, byte srcLoc, int srcSeq, int dstSeat, byte dstLoc, int dstSeq, byte dstPos, bool specialSummon = false)
+            => ApplyDebugOp(new OcgDebugOp
+            {
+                kind = OcgDebugOpKind.MoveCard,
+                srcPlayer = (byte)SeatToCore(srcSeat),
+                srcLoc = srcLoc,
+                srcSeq = (byte)srcSeq,
+                dstPlayer = (byte)SeatToCore(dstSeat),
+                dstLoc = dstLoc,
+                dstSeq = (byte)dstSeq,
+                dstPos = dstPos,
+                flags = specialSummon ? 1u : 0u
+            });
+
+        public bool DebugSetPosition(int seat, byte loc, int seq, byte pos)
+            => ApplyDebugOp(new OcgDebugOp
+            {
+                kind = OcgDebugOpKind.SetPosition,
+                srcPlayer = (byte)SeatToCore(seat),
+                srcLoc = loc,
+                srcSeq = (byte)seq,
+                dstPos = pos
+            });
+
+        public bool DebugResetCardUses(int seat, byte loc, int seq)
+            => ApplyDebugOp(new OcgDebugOp
+            {
+                kind = OcgDebugOpKind.ResetUses,
+                srcPlayer = (byte)SeatToCore(seat),
+                srcLoc = loc,
+                srcSeq = (byte)seq,
+                flags = 0u
+            });
+
+        public bool DebugResetPlayerUses(int seat)
+            => ApplyDebugOp(new OcgDebugOp
+            {
+                kind = OcgDebugOpKind.ResetUses,
+                srcPlayer = (byte)SeatToCore(seat),
+                flags = 1u
+            });
+
+        public bool DebugSetLP(int seat, int lp)
+            => ApplyDebugOp(new OcgDebugOp
+            {
+                kind = OcgDebugOpKind.SetLP,
+                srcPlayer = (byte)SeatToCore(seat),
+                value = lp
+            });
+
+        public bool DebugAddCounter(int seat, byte loc, int seq, int delta, ushort counterType = 0)
+            => ApplyDebugOp(new OcgDebugOp
+            {
+                kind = OcgDebugOpKind.AddCounter,
+                srcPlayer = (byte)SeatToCore(seat),
+                srcLoc = loc,
+                srcSeq = (byte)seq,
+                flags = counterType,
+                value = delta
+            });
+
+        public bool DebugDetachAll(int seat, byte loc, int seq)
+            => ApplyDebugOp(new OcgDebugOp
+            {
+                kind = OcgDebugOpKind.DetachAll,
+                srcPlayer = (byte)SeatToCore(seat),
+                srcLoc = loc,
+                srcSeq = (byte)seq
+            });
+
+        public bool DebugShuffleDeck(int seat)
+            => ApplyDebugOp(new OcgDebugOp
+            {
+                kind = OcgDebugOpKind.ShuffleDeck,
+                srcPlayer = (byte)SeatToCore(seat)
+            });
+
+        public bool DebugDraw(int seat)
+        {
+            int count = Board.Players[SeatToCore(seat)].Deck.Count;
+            if (count <= 0) return false;
+            return DebugMoveCard(seat, OcgLocation.Deck, count - 1, seat, OcgLocation.Hand, 0, OcgPosition.FaceUp);
+        }
+
+        public bool DebugMill(int seat)
+        {
+            int count = Board.Players[SeatToCore(seat)].Deck.Count;
+            if (count <= 0) return false;
+            return DebugMoveCard(seat, OcgLocation.Deck, count - 1, seat, OcgLocation.Grave, 0, OcgPosition.FaceUp);
+        }
+    }
+}

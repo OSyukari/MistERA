@@ -66,6 +66,25 @@ public static class EraPracticeChecks
         return copy;
     }
 
+    static bool[] PositionChoices(EraDuelHost host, Move move)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        object plan = typeof(EraDuelHost).GetMethod("BoardPlan", flags).Invoke(host, new object[] { move });
+        var steps = (System.Collections.IEnumerable)plan.GetType().GetField("steps", flags).GetValue(plan);
+        return steps.Cast<object>().Select(step =>
+            (bool)step.GetType().GetField("choosePosition", flags).GetValue(step)).ToArray();
+    }
+
+    static bool Defending(EraDuelHost host, int slot)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var board = (System.Array)typeof(EraDuelHost).GetMethod("ReadBoard", flags)
+            .Invoke(host, new object[] { System.Array.Empty<Move>() });
+        object card = board.GetValue(slot);
+        Assert.AreEqual(CardZone.Monster, card.GetType().GetField("zone", flags).GetValue(card));
+        return (bool)card.GetType().GetField("defending", flags).GetValue(card);
+    }
+
     static void CheckPlacement()
     {
         // Seed 2 leaves one Machine in the deck to pay Customize's cost.
@@ -85,6 +104,7 @@ public static class EraPracticeChecks
         }
 
         var normal = Offers().First(x => x.kind == Kind.Normal);
+        CollectionAssert.AreEqual(new[] { false }, PositionChoices(host, normal));
         CollectionAssert.AreEqual(new[] { 0,1,2,3,4 }, (int[])Call("BoardPlacements", normal));
         Assert.AreEqual(false, Call("BoardBackRow", normal));
         Assert.AreEqual(0, Call("BoardSeat", normal));
@@ -124,11 +144,47 @@ public static class EraPracticeChecks
         var ace = Offers().First(x => x.kind == Kind.Normal);
         Call("PlaceOnBoard", ace, 0);
         var link = Offers().First(x => x.kind == Kind.Summon);
+        CollectionAssert.AreEqual(new[] { false }, PositionChoices(host, link));
         CollectionAssert.AreEqual(new[] { 5,6 }, (int[])Call("BoardPlacements", link));
+        link.columns = new[] { 6 };
+        link.defenses = new[] { true };
+        Assert.AreEqual(false, Call("CommitPlacements", link), "Link monsters cannot defend.");
+        link.defenses = null;
         Call("PlaceOnBoard", link, 6);
         host = Reload(host);
         Assert.AreEqual(6, State().MonsterPosition(link.slot));
+        Assert.IsFalse(Defending(host, link.slot));
         Assert.AreEqual(CardZone.Graveyard, State().Zone(ace.slot));
+
+        var centerDeck = DuelCatalog.Current.FromYdk("#main\n85976588\n85976588\n85976588\n36326160\n36326160");
+        host = new EraDuelHost(centerDeck, centerDeck, new EraDuelRoster(), "Fixture", "Fixture");
+        var center = Offers().First(x => x.kind == Kind.Activate && x.ability == "center");
+        CollectionAssert.AreEqual(new[] { 2 }, (int[])Call("BoardPlacements", center));
+        CollectionAssert.AreEqual(new[] { true }, PositionChoices(host, center));
+        center.columns = new[] { 2 };
+        center.defenses = new[] { true };
+        Assert.AreEqual(true, Call("CommitPlacements", center));
+        host = Reload(host);
+        Assert.AreEqual(2, State().MonsterPosition(center.slot));
+        Assert.IsTrue(Defending(host, center.slot));
+
+        // Same contact materials, but only 39908 mandates defense.
+        var machines = DuelCatalog.Current.FromYdk("#main\n39903\n39903\n39903\n39905\n39905\n#extra\n39908\n39909");
+        foreach (int id in new[] { 39908, 39909 })
+        {
+            host = new EraDuelHost(machines, machines, new EraDuelRoster(), "Fixture", "Fixture");
+            State().Add(39903, 0, CardZone.Monster);
+            State().Add(39905, 0, CardZone.Monster);
+            var choices = Offers();
+            var summon = choices.First(x => x.kind == Kind.Summon && State().VisibleId(0, x.slot) == id);
+            CollectionAssert.AreEqual(new[] { Kind.Summon }, DuelBoardSelection.Groups(choices, summon.slot)
+                .Select(i => choices[i].kind).Where(kind => kind == Kind.Summon || kind == Kind.SummonDefense));
+            CollectionAssert.AreEqual(new[] { id == 39909 }, PositionChoices(host, summon));
+            summon.columns = new[] { 3 };
+            summon.defenses = new[] { id == 39909 };
+            Assert.AreEqual(true, Call("CommitPlacements", summon));
+            Assert.IsTrue(Defending(host, summon.slot));
+        }
     }
 
     // Resolve Gamma in response to Ki-sikil. Driver and Gamma are summoned
@@ -161,6 +217,7 @@ public static class EraPracticeChecks
         Offer(Kind.Resolve);
         Assert.IsTrue(State().PendingChoice);
         var pair = Offer(Kind.Accept, driver);
+        CollectionAssert.AreEqual(new[] { true, true }, PositionChoices(host, pair));
         // Driver has two destinations. Its first choice blocks Gamma. A third,
         // optional placement reserves the other column but never arrives.
         var layout = new DuelDecks.Goal();
@@ -194,21 +251,39 @@ public static class EraPracticeChecks
         Assert.AreEqual(CardZone.Hand, State().Zone(response.slot));
 
         pair.columns = new[] { 4, 0 };
+        pair.defenses = new[] { true };
+        Assert.AreEqual(false, Call("CommitPlacements", pair), "Missing second battle position");
+        pair.defenses = new[] { true, false };
         Assert.AreEqual(true, Call("CommitPlacements", pair));
         Assert.AreEqual(false, Call("CommitPlacements", pair), "Stale offer");
         Assert.AreEqual(before + 1, host.Save.moves.Count);
         CollectionAssert.AreEqual(pair.columns, host.Save.moves.Last().columns);
+        CollectionAssert.AreEqual(pair.defenses, host.Save.moves.Last().defenses);
+        pair.defenses[0] = false;
+        Assert.IsTrue(host.Save.moves.Last().defenses[0], "The journal must own its battle positions.");
         pair.columns[1] = 4;
         Assert.AreEqual(0, host.Save.moves.Last().columns[1], "The journal must own its column list.");
         Assert.AreEqual(4, State().MonsterPosition(pair.slot));
         Assert.AreEqual(0, State().MonsterPosition(response.slot));
+        Assert.IsTrue(Defending(host, pair.slot));
+        Assert.IsFalse(Defending(host, response.slot));
         host = Reload(host);
         Assert.AreEqual(4, State().MonsterPosition(pair.slot));
         Assert.AreEqual(0, State().MonsterPosition(response.slot));
+        Assert.IsTrue(Defending(host, pair.slot));
+        Assert.IsFalse(Defending(host, response.slot));
         Assert.IsTrue(State().TopActivationNegated);
 
         var saved = JsonConvert.DeserializeObject<EraDuelSave>(JsonConvert.SerializeObject(host.Save));
         var last = saved.moves.Last();
+        last.defenses = new[] { false };
+        saved.moves[before] = last;
+        Assert.Throws<InvalidDataException>(() => EraDuelHost.Restore(saved));
+        last.defenses = null;
+        saved.moves[before] = last;
+        var legacy = EraDuelHost.Restore(saved);
+        Assert.IsFalse(Defending(legacy, pair.slot));
+        Assert.IsFalse(Defending(legacy, response.slot));
         last.columns = new[] { 4 };
         saved.moves[before] = last;
         Assert.Throws<System.IO.InvalidDataException>(() => EraDuelHost.Restore(saved));
@@ -380,6 +455,8 @@ public static class EraPracticeChecks
             // Exercise the phone's asynchronous poll path with a full second-turn hand.
             var twins = DuelCatalog.Current.FromJson(File.ReadAllText(
                 DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EvilTwin.json")));
+            CheckActionHints(twins);
+            EndboardChecks.CheckActionHintText(DuelCatalog.Current);
             var opening = new EraDuelHost(EraDuelHost.LoadDeck("EraGoblin"), twins,
                 new EraDuelRoster(), "EraGoblin", "EvilTwin", true, false).Save;
             opening.seed = 1;
@@ -392,42 +469,208 @@ public static class EraPracticeChecks
                 Assert.IsTrue(live.StepBot(), live.Status);
             Assert.AreEqual(Phase.Main, ((DuelState)stateField.GetValue(live)).CurrentPhase);
             Open(live);
-            var poll = typeof(EraDuelHost).GetMethod("PreparingPracticePlan", BindingFlags.NonPublic | BindingFlags.Instance);
-            int before = live.Save.moves.Count;
-            bool Waiting() => (bool)poll.Invoke(live, null);
-            bool waiting = Waiting();
-            var file = (string)typeof(EraDuelHost).GetField("diagnosticPath", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(live);
-            StringAssert.Contains("AI queued", File.ReadAllText(file));
-            var elapsed = System.Diagnostics.Stopwatch.StartNew();
-            // Make the first heartbeat due without imposing a minimum search time.
-            var progress = typeof(EraDuelHost).GetField("planProgress", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(live);
-            progress.GetType().GetField("nextPoll", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(progress, 0L);
-            bool checkedHeartbeat = false;
-            while (waiting)
+            const BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
+            var poll = typeof(EraDuelHost).GetMethod("PollPracticeMove", instance);
+            var stop = typeof(EraDuelHost).GetMethod("StopPracticePlanning", instance);
+            var file = (string)typeof(EraDuelHost).GetField("diagnosticPath", instance).GetValue(live);
+            string Timeline() => string.Join("\n", File.ReadLines(file).Where(line => line.StartsWith("AI ")));
+            bool Waiting(double now) => (bool)poll.Invoke(live, new object[] { now });
+            int openingCount = live.Save.moves.Count;
+            var times = new List<string>();
+            try
             {
-                System.Threading.Thread.Sleep(16);
-                waiting = Waiting();
-                if (waiting && !checkedHeartbeat)
+                // Reopening the same revision must neither keep an expired timer
+                // nor let the old worker publish into the replacement plan.
+                Assert.IsTrue(Waiting(-10));
+                var planField = typeof(EraDuelHost).GetField("livePlan", instance);
+                var abandoned = planField.GetValue(live);
+                stop.Invoke(live, null);
+                Assert.IsNull(planField.GetValue(live));
+                var prefix = new Move(Kind.Summon, 1, materials: new[] { 2, 3 }) { columns = new[] { 0 } };
+                abandoned.GetType().GetMethod("Advance", instance).Invoke(abandoned, new object[] { prefix });
+                bool Compatible(Move move) => (bool)abandoned.GetType().GetMethod("Compatible", instance)
+                    .Invoke(abandoned, new object[] { new[] { move } });
+                Assert.IsTrue(Compatible(prefix));
+                var different = prefix;
+                different.columns = new[] { 1 };
+                Assert.IsFalse(Compatible(different), "Retained a different board layout.");
+                different = prefix;
+                different.materials = new[] { 3, 2 };
+                Assert.IsFalse(Compatible(different), "Retained different material order.");
+                var elapsed = System.Diagnostics.Stopwatch.StartNew();
+                Assert.IsTrue(Waiting(0));
+                Assert.AreNotSame(abandoned, planField.GetValue(live));
+                Assert.AreEqual(openingCount, live.Save.moves.Count);
+                StringAssert.Contains("AI queued", Timeline());
+                int strategic = 0;
+                double previousPlay = 0;
+                bool heartbeat = false;
+                while (strategic < 3)
                 {
-                    StringAssert.Contains("AI waiting", File.ReadAllText(file));
-                    checkedHeartbeat = true;
+                    System.Threading.Thread.Sleep(16);
+                    double now = elapsed.Elapsed.TotalSeconds;
+                    if (now > 20) Assert.Fail($"Timed out at {live.Status}\n{Timeline()}");
+                    int count = live.Save.moves.Count;
+                    bool waiting = Waiting(now);
+                    double returned = elapsed.Elapsed.TotalSeconds;
+                    if (count == openingCount)
+                    {
+                        Assert.LessOrEqual(returned, 5.5, "First command missed its deadline.");
+                        if (now < 5) Assert.IsTrue(waiting, "First decision ended early.");
+                        if (waiting && !heartbeat && now >= 2.5)
+                        {
+                            string progress = Timeline();
+                            Assert.IsTrue(progress.Contains("AI waiting") || progress.Contains("AI RanToCompletion"), progress);
+                            heartbeat = true;
+                        }
+                    }
+                    if (waiting)
+                    {
+                        Assert.AreEqual(count, live.Save.moves.Count, "Polling committed a move while waiting.");
+                        continue;
+                    }
+                    if (count == live.Save.moves.Count)
+                    {
+                        var pass = live.Options().SingleOrDefault(x => x.label == "Pass");
+                        Assert.IsNotNull(pass.run, live.Status);
+                        pass.run();
+                        continue;
+                    }
+                    Assert.AreEqual(count + 1, live.Save.moves.Count, "More than one command per frame.");
+                    Kind kind = live.Save.moves.Last().kind;
+                    times.Add($"{returned:F3}s {kind}");
+                    switch (kind)
+                    {
+                        case Kind.Normal:
+                        case Kind.Summon:
+                        case Kind.SummonDefense:
+                        case Kind.Activate:
+                        case Kind.Position:
+                        case Kind.Set:
+                        case Kind.Attack:
+                            Assert.GreaterOrEqual(now - previousPlay, strategic == 0 ? 5 : 1, $"Unpaced {kind}");
+                            if (strategic > 0) Assert.Less(now - previousPlay, 3, "Continuation waited for a fresh opening.");
+                            previousPlay = now;
+                            strategic++;
+                            break;
+                    }
                 }
-                if (elapsed.Elapsed.TotalSeconds > 120)
-                    Assert.Fail(string.Join("\n", File.ReadLines(file).Where(line => line.StartsWith("AI "))));
+                Assert.IsTrue(heartbeat, "No checkpoint observed before the first command.");
+                string timeline = Timeline();
+                StringAssert.Contains("AI live step", timeline);
+                StringAssert.Contains("first executable route", timeline);
+                Assert.IsTrue(timeline.Split('\n').Any(line => line.StartsWith("AI reused") &&
+                    line.Contains("strategic=True")), timeline);
+                StringAssert.DoesNotContain("AI Faulted", timeline);
+                StringAssert.DoesNotContain("component training", timeline);
+                StringAssert.DoesNotContain("budget=55000", timeline);
+                StringAssert.DoesNotContain("AI queued", JsonConvert.SerializeObject(live.Save));
             }
-            Assert.AreEqual(before, live.Save.moves.Count);
-            Assert.IsTrue(live.StepBot());
-            Assert.AreEqual(before + 1, live.Save.moves.Count);
-            var checkpoints = File.ReadLines(file).Where(line => line.StartsWith("AI ")).ToArray();
-            string timeline = string.Join("\n", checkpoints);
-            UnityEngine.Debug.Log(timeline);
-            StringAssert.Contains("search damage", timeline);
-            StringAssert.Contains("battle sources=", timeline);
-            StringAssert.Contains("opponent replay and grouping", timeline);
-            StringAssert.Contains("AI RanToCompletion", timeline);
-            StringAssert.DoesNotContain("AI queued", JsonConvert.SerializeObject(live.Save));
+            finally
+            {
+                stop.Invoke(live, null);
+                UnityEngine.Debug.Log(string.Join("\n", times) + "\n" + Timeline());
+            }
         }
         finally { Directory.Delete(root, true); }
+    }
+
+    static void CheckActionHints(CardsDB deck)
+    {
+        const int sequence = 49867899, desirae = 82135803, engraver = 60764609, tract = 98567237;
+        var target = new DuelDecks.Goal { Name = "Guidance", Requirements = {
+            new DuelDecks.Requirement { CardId = sequence, Zone = CardZone.BackRow }
+        } };
+        string SaveGoal() => JsonConvert.SerializeObject(new { goals = DuelDecks.WriteGoals(new List<DuelDecks.Goal> { target }) });
+        var legacy = SaveGoal();
+        StringAssert.DoesNotContain("actionHints", legacy);
+        Assert.IsEmpty(DuelDecks.ReadGoals(legacy).Single().Hints);
+        target.Hints.Add(new DuelDecks.ActionHint { CardId = sequence, EffectId = "equip", TargetId = desirae });
+        var mirror = target.CopyBoard(true);
+        target.Hints.Add(new DuelDecks.ActionHint { CardId = engraver, EffectId = "find" });
+        target.Alternatives.Add(mirror);
+        var goal = DuelDecks.ReadGoals(SaveGoal()).Single();
+        Assert.AreEqual(2, goal.Hints.Count);
+        Assert.AreEqual("equip", goal.Hints[0].EffectId);
+        Assert.AreEqual(desirae, goal.Hints[0].TargetId);
+        Assert.AreEqual(0, goal.Hints[1].TargetId);
+        Assert.AreEqual(1, goal.Alternatives.Single().Hints.Count);
+        var copy = goal.Copy();
+        copy.Hints[0].TargetId = engraver;
+        Assert.AreEqual(desirae, goal.Hints[0].TargetId);
+        Assert.AreEqual(desirae, copy.Alternatives.Single().Hints.Single().TargetId);
+
+        var board = new DuelState(deck);
+        board.BeginPhase(Phase.Main);
+        int host = board.Add(desirae, 0, CardZone.Monster);
+        int other = board.Add(engraver, 0, CardZone.Monster);
+        var ready = board.Fork();
+        int source = ready.Add(sequence, 0, CardZone.Graveyard);
+        var offers = new List<Activation>();
+        ready.CollectActivations(0, offers);
+        Activation Equip(int slot) => offers.Single(a => a.source == source && a.abilityIndex == 1 && a.target == slot);
+        var chosen = Equip(host);
+        var different = Equip(other);
+        Assert.IsFalse(goal.Matches(ready, 0));
+        foreach (var activation in new[] { chosen, different })
+        {
+            var end = ready.Fork();
+            Assert.IsTrue(end.TryActivate(0, activation) && end.ResolveTop());
+            Assert.IsTrue(goal.Matches(end, 0), "Only the final back-row requirement determines completion.");
+        }
+        var noActivation = board.Fork();
+        noActivation.Add(sequence, 0, CardZone.BackRow);
+        Assert.IsTrue(goal.Matches(noActivation, 0), "An activation hint must never become a required action.");
+
+        // Exercise the same priority calculation used for targeted and general practice search.
+        const BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
+        var type = typeof(DeckAnalysis).GetNestedType("GoalGuide", BindingFlags.NonPublic);
+        var plannerDeck = DuelCatalog.Current.FromJson(File.ReadAllText(
+            DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EvilTwin.json")));
+        var graph = new DeckAnalysis(plannerDeck);
+        var preference = new DuelDecks.Goal();
+        preference.Hints.AddRange(goal.Hints);
+        foreach (bool targeted in new[] { true, false })
+        {
+            var guide = System.Activator.CreateInstance(type, instance, null, new object[] {
+                graph, targeted ? preference : null, targeted ? null : new[] { preference }
+            }, null);
+            int Score(DuelState state, int history = 0) => (int)type.GetMethod("ScoreWithHistory", instance)
+                .Invoke(guide, new object[] { state, 0, history, null });
+            int Advance(DuelState state, Activation offer, int history = 0) => (int)type.GetMethod("Advance", instance)
+                .Invoke(guide, new object[] { history, state, 0, offer });
+            int hit = Advance(ready, chosen);
+            Assert.AreNotEqual(0, hit);
+            Assert.AreEqual(0, Advance(ready, different));
+            Assert.Greater(Score(ready), Score(board));
+            Assert.Greater(Score(board, hit), Score(board), "The hint rewards activation without observing resolution.");
+            Assert.AreEqual(Score(board, hit), Score(board, Advance(ready, chosen, hit)));
+            var hand = new DuelState(deck);
+            hand.BeginPhase(Phase.Main);
+            int starter = hand.Add(engraver, 0, CardZone.Hand);
+            hand.Add(tract, 0, CardZone.Deck);
+            var plays = new List<Activation>();
+            hand.CollectActivations(0, plays);
+            var find = plays.First(a => a.source == starter && a.abilityIndex == 0);
+            int both = Advance(hand, find, hit);
+            Assert.Greater(Score(board, both), Score(board, hit), "Untargeted effects can guide the same search.");
+            Assert.AreEqual(Score(board, both), Score(board, Advance(ready, chosen, Advance(hand, find))));
+        }
+
+        // No available effect matches this hint. The final board is still reachable.
+        var impossible = target.CopyBoard();
+        impossible.Hints.Clear();
+        impossible.Hints.Add(new DuelDecks.ActionHint { CardId = sequence, EffectId = "missing" });
+        var search = typeof(EraDuelHost).GetMethod("SearchLivePhased", BindingFlags.NonPublic | BindingFlags.Static);
+        foreach (var objective in new[] { goal, impossible })
+        {
+            var lines = (System.Collections.IList)search.Invoke(null, new object[] {
+                ready, plannerDeck, objective, "disruption", System.Threading.CancellationToken.None, null,
+                (System.Action<object>)(_ => { }), null, new[] { objective }
+            });
+            Assert.IsNotEmpty(lines, "Both available and missing hints must allow legal solutions.");
+        }
+        Assert.AreEqual(CardZone.Graveyard, ready.Zone(source), "Search changed the original position.");
     }
 
     static void CheckBoardPlanning()

@@ -3,7 +3,9 @@
   "order": 50,
   "data": [
     {
-      "id": 97268402,
+      "id": 97268402, "ocgId": 97268402, "eraocgId": 1095, "category": 2147483656,
+      "eraCharacter": "era_duel_1095",
+      "eraGender": "Female",
       "alternateArt": [97268403],
       "name": "Effect Veiler",
       "type": "Effect Monster",
@@ -22,7 +24,9 @@
       ]
     },
     {
-      "id": 59438930,
+      "id": 59438930, "ocgId": 59438930, "eraocgId": 1260, "category": 3,
+      "eraCharacter": "era_duel_1260",
+      "eraGender": "Female",
       "alternateArt": [59438931, 59438932],
       "name": "Ghost Ogre & Snow Rabbit",
       "type": "Effect Monster",
@@ -40,7 +44,7 @@
       ]
     },
     {
-      "id": 35726888,
+      "id": 35726888, "ocgId": 35726888, "eraocgId": 70017, "category": 8,
       "name": "Foolish Burial Goods",
       "type": "Spell Card", "race": "Normal", "tags": [],
       "abilities": [
@@ -57,7 +61,7 @@
       ]
     },
     {
-      "id": 94145021,
+      "id": 94145021, "ocgId": 94145021,
       "alternateArt": [94145022],
       "name": "Droll & Lock Bird",
       "type": "Effect Monster",
@@ -73,13 +77,14 @@
       ]
     },
     {
-      "id": 49036338,
+      "id": 49036338, "ocgId": 49036338, "eraocgId": 33100,
+      "eraGender": "Male",
       "name": "PSY-Frame Driver",
       "type": "Normal Monster", "race": "Psychic", "attribute": "LIGHT",
       "level": 6, "atk": 2500, "def": 0, "tags": ["PSY-Frame"]
     },
     {
-      "id": 38814750,
+      "id": 38814750, "ocgId": 38814750, "eraocgId": 33104, "category": 2147745794,
       "name": "PSY-Framegear Gamma",
       "type": "Effect Monster", "race": "Psychic", "attribute": "LIGHT",
       "level": 2, "atk": 1000, "def": 0, "tags": ["PSY-Frame", "PSY-Framegear"],

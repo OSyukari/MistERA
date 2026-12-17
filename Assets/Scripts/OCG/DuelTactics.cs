@@ -26,9 +26,10 @@ namespace MistEra.Duels
         private int monsterActions, mainMonsterActions;
         private bool Crowned(int slot) => Has(slot) && cards[slot].crownedTurn == Turn;
         private bool ImmuneToActivation(int slot, int source) => Has(slot) && Zone(slot) == CardZone.Monster &&
-            slot != source && Has(source) &&
+            slot != source && Has(source) && !baBypassImmunity &&
             (DogmaImmunity(slot, source) ||
-             ContinuousImmunity(slot, source) || Crowned(slot) || SynchroImmune(slot, source) || VidoliumImmune(slot, source));
+             ContinuousImmunity(slot, source) || Crowned(slot) || SynchroImmune(slot, source) || VidoliumImmune(slot, source) ||
+             BlueArchiveImmune(slot, source));
 
         private int OriginalType(int slot) => cards[slot].card.type switch
         {

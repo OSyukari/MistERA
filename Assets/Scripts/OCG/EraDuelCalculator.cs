@@ -92,9 +92,12 @@ namespace MistEra.Duels
 
         internal void MaskCalculatorCard(int slot)
         {
+            // Spent material slots carry no private information. Masking one would change
+            // the next generated slot index and make a planned payment diverge from replay.
+            if (cards.Read(slot).card == materialToken) return;
             IgnoreBoardDraw(Controller(slot), slot);
             var copy = cards[slot];
-            copy.originalAttack = copy.originalDefense = copy.copiedName = 0;
+            copy.originalAttack = copy.originalDefense = copy.copiedName = copy.eraActorId = 0;
             copy.eraOriginal = null;
             cards[slot] = copy;
         }
@@ -119,6 +122,8 @@ namespace MistEra.Duels
             internal long revision;
             internal int player;
             internal DuelDecks.Goal goal;
+            internal int endboardIndex = -1;
+            internal string similarityKey;
             internal bool HasTarget => goal != null;
             internal EraBoardEvaluation.Value boardValue;
             internal bool TargetMatches(DuelState state) => goal == null || goal.Matches(state, player);
@@ -156,6 +161,8 @@ namespace MistEra.Duels
             return after != null;
         }
 
+        static DuelDecks.Goal[] SingleGoal(DuelDecks.Goal goal) => goal == null ? null : new[] { goal };
+
 #if !DUEL_BRIDGE
         internal Task<List<ComboHint>> CalculateComboAsync(CancellationToken cancellation) =>
             CalculateGoalAsync(cancellation, null);
@@ -176,18 +183,27 @@ namespace MistEra.Duels
 
         internal Task<List<ComboHint>> CalculatePhasedGoalAsync(CancellationToken token, DuelDecks.Goal goal,
             Action<int> progress, string preset)
+            => CalculateLiveAsync(token, SingleGoal(goal), progress, preset, false);
+
+        internal Task<List<ComboHint>> CalculatePhasedEndboardsAsync(CancellationToken token,
+            IReadOnlyList<DuelDecks.Goal> goals, Action<int> progress, string preset)
+            => CalculateLiveAsync(token, goals, progress, preset, true);
+
+        Task<List<ComboHint>> CalculateLiveAsync(CancellationToken token,
+            IReadOnlyList<DuelDecks.Goal> goals, Action<int> progress, string preset, bool includeRegular)
         {
-            if (preset == "standard") return CalculateGoalWithProgressAsync(token, goal, progress);
             if (!CanCalculateCombo) throw new InvalidOperationException("Not an open duel decision.");
             var root = state.CalculatorSample();
             var deck = plannerDecks[root.ActivePlayer];
-            var target = goal?.Copy();
+            var boards = DuelDecks.Goal.SearchBoards(goals);
             int revision = Save.moves.Count;
+            string directory = preset == "standard" ? PlayerKnowledge(progress) : null;
             return ComboAcceleration.Run(() =>
             {
-                var objective = new DisruptionSearch(deck, root, preset, phased: true, calculator: true);
-                var hints = ComboProjection.Search(root, token, target, this, revision, deck, liveObjective: objective);
-                BoardRanking.Assign(hints);
+                var objective = preset == "standard" ? null : new DisruptionSearch(deck, root, preset, phased: true, calculator: true);
+                var hints = SearchCalculator(root, token, boards, this, revision, deck, includeRegular,
+                    knowledgeDirectory: directory, objective: objective);
+                if (objective != null) BoardRanking.Assign(hints);
                 return hints;
             }, token, progress);
         }
@@ -196,14 +212,24 @@ namespace MistEra.Duels
         // or scripted response steps are included in the executable journal.
         internal static List<ComboHint> SearchPhased(DuelState root, CardsDB deck, DuelDecks.Goal goal,
             string preset, CancellationToken token)
-            => SearchPhasedCore(root, deck, goal, preset, token, null);
+            => SearchLivePhased(root, deck, goal, preset, token, null, null);
 
-        static List<ComboHint> SearchPhasedCore(DuelState root, CardsDB deck, DuelDecks.Goal goal,
-            string preset, CancellationToken token, Action<string> checkpoint)
+        // Only practice supplies an incremental consumer. Reference searches
+        // retain the original training, passes and deterministic ranking.
+        internal static List<ComboHint> SearchLivePhased(DuelState root, CardsDB deck, DuelDecks.Goal goal,
+            string preset, CancellationToken token, Action<string> checkpoint, Action<ComboHint> publish,
+            Func<IReadOnlyList<Move>, bool> compatible = null, IReadOnlyList<DuelDecks.Goal> guidance = null)
+            => SearchLiveBoards(root, deck, DuelDecks.Goal.SearchBoards(SingleGoal(goal)), preset, token,
+                checkpoint, publish, compatible, DuelDecks.Goal.SearchBoards(guidance));
+
+        static List<ComboHint> SearchLiveBoards(DuelState root, CardsDB deck, IReadOnlyList<DuelDecks.Goal> boards,
+            string preset, CancellationToken token, Action<string> checkpoint, Action<ComboHint> publish,
+            Func<IReadOnlyList<Move>, bool> compatible, IReadOnlyList<DuelDecks.Goal> guidance)
         {
+            token.ThrowIfCancellationRequested();
             var objective = new DisruptionSearch(deck, root, preset, phased: true);
-            var hints = ComboProjection.Search(root, token, goal, null, 0, deck, objective.evaluator,
-                liveObjective: objective, checkpoint: checkpoint);
+            var hints = ComboProjection.Search(root, token, boards, null, 0, deck, objective.evaluator,
+                liveObjective: objective, checkpoint: checkpoint, publish: publish, compatible: compatible, guidance: guidance);
             checkpoint?.Invoke("assign rankings");
             BoardRanking.Assign(hints);
             return hints;
@@ -214,17 +240,7 @@ namespace MistEra.Duels
 
         internal Task<List<ComboHint>> CalculateGoalWithProgressAsync(CancellationToken cancellation,
             DuelDecks.Goal goal, Action<int> progress)
-        {
-            if (!CanCalculateCombo) throw new InvalidOperationException("Not an open duel decision.");
-            var sample = state.CalculatorSample();
-            var deck = plannerDecks[sample.ActivePlayer];
-            var target = goal?.Copy();
-            int journal = Save.moves.Count;
-            string directory = PlayerKnowledge(progress);
-            return ComboAcceleration.Run(() => ComboProjection.Search(sample, cancellation, target, this, journal, deck,
-                knowledgeDirectory: directory),
-                cancellation, progress);
-        }
+            => CalculatePhasedGoalAsync(cancellation, goal, progress, "standard");
 
 #endif
         internal static Task<List<ComboHint>> CalculateOpeningAsync(DeckCatalog catalog, DuelDecks.Draft draft,
@@ -305,12 +321,24 @@ namespace MistEra.Duels
             });
         }
 
-        internal static async Task<List<ComboHint>> CalculatePhasedOpeningAsync(DeckCatalog catalog, DuelDecks.Draft draft,
+        internal static Task<List<ComboHint>> CalculatePhasedOpeningAsync(DeckCatalog catalog, DuelDecks.Draft draft,
             IReadOnlyList<int> hand, DuelDecks.Goal goal, CancellationToken cancellation, Action<int> progress,
             string identity, Action<OpeningProgress> coverage, bool unsaved, string preset, int turn)
+            => CalculateRankedOpeningAsync(catalog, draft, hand, SingleGoal(goal), cancellation, progress,
+                identity, coverage, unsaved, preset, turn, false);
+
+        internal static Task<List<ComboHint>> CalculatePhasedEndboardsOpeningAsync(DeckCatalog catalog, DuelDecks.Draft draft,
+            IReadOnlyList<int> hand, IReadOnlyList<DuelDecks.Goal> goals, CancellationToken cancellation, Action<int> progress,
+            string identity, Action<OpeningProgress> coverage, bool unsaved, string preset, int turn)
+            => CalculateRankedOpeningAsync(catalog, draft, hand, goals, cancellation, progress,
+                identity, coverage, unsaved, preset, turn, true);
+
+        static async Task<List<ComboHint>> CalculateRankedOpeningAsync(DeckCatalog catalog, DuelDecks.Draft draft,
+            IReadOnlyList<int> hand, IReadOnlyList<DuelDecks.Goal> goals, CancellationToken cancellation, Action<int> progress,
+            string identity, Action<OpeningProgress> coverage, bool unsaved, string preset, int turn, bool includeRegular)
         {
-            var hints = await CalculateTrackedOpeningAsync(catalog, draft, hand, goal, cancellation, progress,
-                identity, coverage, unsaved, preset, turn, preset != "standard").ConfigureAwait(false);
+            var hints = await SearchOpeningAsync(catalog, draft, draft.Json(), hand, goals, cancellation, progress,
+                identity, coverage, unsaved, preset, turn, preset != "standard", null, includeRegular: includeRegular).ConfigureAwait(false);
             if (preset != "standard") BoardRanking.Assign(hints);
             return hints;
         }
@@ -319,16 +347,16 @@ namespace MistEra.Duels
             IReadOnlyList<int> hand, DuelDecks.Goal goal, CancellationToken cancellation, Action<int> progress,
             string identity, Action<OpeningProgress> coverage, bool unsaved = false,
             string preset = "standard", int turn = 1, bool phased = false)
-            => SearchOpeningAsync(catalog, draft, draft.Json(), hand, goal, cancellation, progress,
+            => SearchOpeningAsync(catalog, draft, draft.Json(), hand, SingleGoal(goal), cancellation, progress,
                 identity, coverage, unsaved, preset, turn, phased, null);
 
         static Task<List<ComboHint>> SearchOpeningAsync(DeckCatalog catalog, DuelDecks.Draft draft, string json,
-            IReadOnlyList<int> hand, DuelDecks.Goal goal, CancellationToken cancellation, Action<int> progress,
+            IReadOnlyList<int> hand, IReadOnlyList<DuelDecks.Goal> goals, CancellationToken cancellation, Action<int> progress,
             string identity, Action<OpeningProgress> coverage, bool unsaved,
             string preset, int turn, bool phased, Action<OpeningStudy, OpeningProgress> afterSearch,
-            int deferred = 0)
+            int deferred = 0, bool includeRegular = false)
         {
-            var target = goal?.Copy();
+            var target = DuelDecks.Goal.SearchBoards(goals);
             var opening = new List<int>(hand);
             opening.Sort();
             var handKey = string.Join(",", opening);
@@ -347,11 +375,11 @@ namespace MistEra.Duels
                 for (int i = 0; i < any; i++) sample.AddAnyCard();
                 cancellation.ThrowIfCancellationRequested();
                 if (focused && string.IsNullOrEmpty(directory))
-                    return ComboProjection.Search(sample, cancellation, target, null, 0, deck, catalog: catalog,
+                    return SearchCalculator(sample, cancellation, target, null, 0, deck, includeRegular, catalog: catalog,
                         study: new OpeningStudy(OpeningMemory.Load(null, deck, cancellation), handKey)
                             { objective = new DisruptionSearch(deck, sample, preset, phased, calculator: true) }, knowledgeDirectory: "");
                 if (string.IsNullOrEmpty(directory))
-                    return ComboProjection.Search(sample, cancellation, target, null, 0, deck, catalog: catalog,
+                    return SearchCalculator(sample, cancellation, target, null, 0, deck, includeRegular, catalog: catalog,
                         knowledgeDirectory: directory);
                 openingWriter.Wait(cancellation);
                 try
@@ -379,7 +407,7 @@ namespace MistEra.Duels
                             if (version.fingerprint != memory.fingerprint)
                                 ComboProjection.Migrate(study, version, deck, cancellation, turn);
                     }
-                    var hints = ComboProjection.Search(sample, cancellation, target, null, 0, deck, catalog: catalog,
+                    var hints = SearchCalculator(sample, cancellation, target, null, 0, deck, includeRegular, catalog: catalog,
                         knowledgeDirectory: directory, study: study);
                     cancellation.ThrowIfCancellationRequested();
 #if UNITY_5_3_OR_NEWER
@@ -404,6 +432,55 @@ namespace MistEra.Duels
                 }
                 finally { openingWriter.Release(); }
             }, cancellation, progress);
+        }
+
+        // Keep the unrestricted search first so a saved goal's witnesses cannot
+        // suppress ordinary exploration. Both passes use the same masked state,
+        // opening transaction and cancellation token, but independent objectives.
+        static List<ComboHint> SearchCalculator(DuelState root, CancellationToken token,
+            List<DuelDecks.Goal> boards, EraDuelHost host, int revision, CardsDB deck, bool includeRegular,
+            DeckCatalog catalog = null, string knowledgeDirectory = null, OpeningStudy study = null,
+            DisruptionSearch objective = null)
+        {
+            List<ComboHint> Search(List<DuelDecks.Goal> targets, ComboProjection.CalculatorPass pass) =>
+                ComboProjection.Search(root, token, targets, host, revision, deck, catalog: catalog,
+                    knowledgeDirectory: knowledgeDirectory, study: study, liveObjective: objective, calculator: pass);
+
+            if (!includeRegular || boards.Count == 0) return Search(boards, null);
+
+            var pass = new ComboProjection.CalculatorPass { regularLimit = ComboTraining.DisplayLimit + boards.Count };
+            ComboAcceleration.Current?.BeginCalculatorPass(0);
+            var regular = Search(null, pass);
+            token.ThrowIfCancellationRequested();
+            ComboAcceleration.Current?.BeginCalculatorPass(1);
+            objective ??= study?.objective;
+            if (objective != null)
+                objective = new DisruptionSearch(deck, root, objective.preset, objective.phased, calculator: true);
+            var results = Search(boards, pass);
+            token.ThrowIfCancellationRequested();
+
+            var represented = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var hint in results)
+                if (hint.similarityKey != null) represented.Add(hint.similarityKey);
+            int remaining = ComboTraining.DisplayLimit;
+            foreach (var hint in regular)
+            {
+                if (represented.Contains(hint.similarityKey)) continue;
+                results.Add(hint);
+                if (--remaining == 0) break;
+            }
+            if (objective?.Advantage == true)
+            {
+                // Compare both sets against one peak per outcome. Using each
+                // search's own tolerance here would make rank comparisons asymmetric.
+                var peaks = new Dictionary<(int, int), double>();
+                foreach (var hint in results)
+                    if (hint.lab.disruptionPeak is double peak)
+                        peaks[hint.lab.Tier] = Math.Max(peaks.GetValueOrDefault(hint.lab.Tier), peak);
+                foreach (var hint in results)
+                    if (peaks.TryGetValue(hint.lab.Tier, out double peak)) hint.lab.disruptionPeak = peak;
+            }
+            return results;
         }
 
         static partial class ComboProjection
@@ -643,7 +720,7 @@ namespace MistEra.Duels
                     case Kind.Set: step.action = "Set"; break;
                     case Kind.Activate:
                         step.action = "Activate";
-                        step.effect = move.abilityIndex + 1;
+                        step.effect = DuelAbility.DisplayNumber(move.slot >= 0 ? s.EraCard(move.slot) : null, move.abilityIndex);
                         Add(step.payment, move.materials, move.cost);
                         Add(step.targets, move.targets, move.target);
                         if (move.targets == null && move.secondTarget >= 0) Add(step.targets, null, move.secondTarget);

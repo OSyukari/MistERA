@@ -3,7 +3,7 @@
   "order": 81,
   "data": [
     {
-      "id": 6195332, "name": "Exstellarknight Constellar Ptolemy Ω7", "type": "XYZ Monster",
+      "id": 6195332, "ocgId": 6195332, "category": 33562656, "name": "Exstellarknight Constellar Ptolemy Ω7", "type": "XYZ Monster",
       "references": {"tags": ["tellarknight", "Constellar"]},
       "level": 7, "race": "Machine", "attribute": "LIGHT", "atk": 2700, "def": 2700,
       "tags": ["tellarknight", "Constellar"], "recipe": { "kind": "Xyz", "min": 3, "max": 3 },
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "id": 64626565, "name": "Dark Ceruvim Irisfil", "type": "XYZ Monster",
+      "id": 64626565, "ocgId": 64626565, "eraocgId": 54563, "category": 1090527232, "name": "Dark Ceruvim Irisfil", "type": "XYZ Monster",
       "level": 8, "race": "Fairy", "attribute": "LIGHT", "atk": 800, "def": 2500, "tags": [],
       "recipe": { "kind": "Xyz" },
       "abilities": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": 28331069, "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling", "type": "XYZ Monster",
+      "id": 28331069, "ocgId": 28331069, "eraocgId": 50544, "category": 2147745792, "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling", "type": "XYZ Monster",
       "alternateArt": [28331070],
       "level": 8, "race": "Dragon", "attribute": "LIGHT", "atk": 4500, "def": 3000, "tags": ["Photon", "Galaxy-Eyes"],
       "recipe": { "kind": "Xyz", "min": 3, "max": 3 },
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "id": 90448279, "name": "Divine Arsenal AA-ZEUS - Sky Thunder", "type": "XYZ Monster",
+      "id": 90448279, "ocgId": 90448279, "category": 1073741832, "name": "Divine Arsenal AA-ZEUS - Sky Thunder", "type": "XYZ Monster",
       "alternateArt": [90448280, 90448281, 90448282],
       "level": 12, "race": "Machine", "attribute": "LIGHT", "atk": 3000, "def": 3000, "tags": [],
       "recipe": { "kind": "Xyz" },

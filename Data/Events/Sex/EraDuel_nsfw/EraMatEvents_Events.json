@@ -1,0 +1,743 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraMat_Sfw_exo_elis",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_exo_elis"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_exo_elis_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_exo_elis_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_exo_stella",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_exo_stella"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_exo_stella_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_exo_stella_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_exo_sophia",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_exo_sophia"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_exo_sophia_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_exo_sophia_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_exo_irene",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_exo_irene"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_exo_irene_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_exo_irene_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_exo_martha",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_exo_martha"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_exo_martha_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_exo_martha_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_cry_elis",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_cry_elis"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_cry_elis_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_cry_elis_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_cry_stella",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_cry_stella"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_cry_stella_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_cry_stella_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_cry_sophia",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_cry_sophia"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_cry_sophia_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_cry_sophia_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_cry_irene",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_cry_irene"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_cry_irene_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_cry_irene_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_albaz_ecclesia",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_albaz_ecclesia"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_albaz_ecclesia_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_albaz_ecclesia_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_aluber_ecclesia",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_aluber_ecclesia"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_ecclesia_0", "UISpec": { "portraitRefKey": "actor" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_ecclesia_1", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_fiendsmith_crysister",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_fiendsmith_crysister"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_fiendsmith_crysister_0", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_Sfw_vaalmonica_lascivia",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_vaalmonica_lascivia"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["actor"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelAll"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_vaalmonica_lascivia_0", "UISpec": { "portraitRefKey": "actor" }, "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_aluber_ecclesia_slave_0",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_aluber_ecclesia_slave"] },
+            { "parameters": ["appendStringEquals", "duelRandom3", "0"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_slave_intro", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_slave_0", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "com_sex_P_missionary", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_aluber_ecclesia_slave_1",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_aluber_ecclesia_slave"] },
+            { "parameters": ["appendStringEquals", "duelRandom3", "1"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_slave_intro", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_slave_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["receiver", "doer", "com_sex_P_cowgirl", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_aluber_ecclesia_slave_2",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_aluber_ecclesia_slave"] },
+            { "parameters": ["appendStringEquals", "duelRandom3", "2"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_slave_intro", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "line_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_slave_2", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["receiver", "doer", "com_sex_oral_P", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_catharsister_elistella",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_catharsister_elistella"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_catharsister_elistella_0", "UISpec": { "portraitRefKey": "doer" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_tribadism",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "com_sex_tribadism", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "line_end"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "line_end"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_end", "line": "emat_catharsister_elistella_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_catharsister_sophirene",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_catharsister_sophirene"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_catharsister_sophirene_0", "UISpec": { "portraitRefKey": "doer" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_tribadism",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "com_sex_tribadism", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "line_end"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "line_end"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_end", "line": "emat_catharsister_sophirene_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_catharsister_marfas",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_catharsister_marfas"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_catharsister_marfas_0", "UISpec": { "portraitRefKey": "doer" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "com_sex_finger_caress_B", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_generic_mf_0",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_generic_mf"] },
+            { "parameters": ["appendStringEquals", "duelRandom3", "0"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mf_0", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "com_sex_P_missionary", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_generic_mf_1",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_generic_mf"] },
+            { "parameters": ["appendStringEquals", "duelRandom3", "1"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mf_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["receiver", "doer", "com_sex_P_cowgirl", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_generic_mf_2",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_generic_mf"] },
+            { "parameters": ["appendStringEquals", "duelRandom3", "2"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mf_2", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["receiver", "doer", "com_sex_oral_P", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_generic_ff_0",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_generic_ff"] },
+            { "parameters": ["appendStringEquals", "duelRandom3", "0"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_ff_0", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_tribadism",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "com_sex_tribadism", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_generic_ff_1",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_generic_ff"] },
+            { "parameters": ["appendStringEquals", "duelRandom3", "1"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_ff_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_V",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "com_sex_oral_V", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_generic_ff_2",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_generic_ff"] },
+            { "parameters": ["appendStringEquals", "duelRandom3", "2"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_ff_2", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "com_sex_finger_caress_B", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_generic_mm_0",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_generic_mm"] },
+            { "parameters": ["appendStringEquals", "duelRandom2", "0"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mm_0", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["receiver", "doer", "com_sex_oral_P", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraMat_generic_mm_1",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "0"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "mat_generic_mm"] },
+            { "parameters": ["appendStringEquals", "duelRandom2", "1"] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": ["doer"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelSource"], "minTargetCount": 1, "maxTargetCount": 1 },
+          { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mm_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy_A",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "com_sex_P_doggy_A", "1", "false", "false", "skip", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              { "option": "fallback", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
+        ]
+      }
+    ]
+  }
+}

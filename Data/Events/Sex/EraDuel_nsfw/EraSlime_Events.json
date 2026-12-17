@@ -76,7 +76,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39750_スライム繁殖卵.ERB | 疑似出産"
@@ -200,7 +200,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39751_スライム繁殖核.ERB | 苗床捕縛"
@@ -324,7 +324,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39752_繁殖分裂スライム.ERB | 苗床捕縛"
@@ -448,7 +448,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39753_繁殖触手スライム.ERB | 苗床捕縛"
@@ -572,7 +572,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39754_繁殖する寄生スライム.ERB | 苗床捕縛"
@@ -696,7 +696,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59751_淫靡なスライムプリンセス.ERB | 苗床捕縛"
@@ -820,7 +820,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59752_淫靡なスライムクイーン.ERB | 苗床捕縛"
@@ -944,7 +944,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59753_淫靡なスライムゴッデス.ERB | 疑似出産/苗床捕縛"
@@ -1068,7 +1068,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "79750_スライム繁殖苗床.ERB | 苗床捕縛"
@@ -1192,7 +1192,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99750_スライム繁殖の泉.ERB | 苗床捕縛"
@@ -1316,7 +1316,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99751_スライム溜まりの落とし穴.ERB | 苗床捕縛"

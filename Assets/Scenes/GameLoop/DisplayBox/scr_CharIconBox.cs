@@ -16,6 +16,7 @@ public class scr_CharIconBox : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public RectTransform pictureBox;
     // Card thumbnails only need the actor's icon handler, never room stats or observers.
     [SerializeField] private AspectRatioFitter cardIconFitter;
+    [SerializeField] private bool preserveIconPlacement;
 
     public TextMeshProUGUI nameBox;
     private RectTransform aaBox;
@@ -339,25 +340,34 @@ public class scr_CharIconBox : MonoBehaviour, IPointerEnterHandler, IPointerExit
         currentlyRunning = StartCoroutine(cardIconFitter != null ? DrawCardIcon(routine) : routine);
     }
 
-    public void BindCardIcon(Character_Trainable actor)
+    public void BindCardIcon(Character_Trainable actor) => BindCardIcon(actor.PortraitManager);
+
+    // A card can also show a character that does not exist yet: an owner-less portrait from its definition.
+    PortraitManager cardPortrait;
+
+    public void BindCardIcon(PortraitManager portrait)
     {
-        chara = actor;
+        chara = portrait.Owner;
+        cardPortrait = portrait;
         currentHandler = null;
         picture.enabled = false;
         cardIconFitter.enabled = false;
-        if (isActiveAndEnabled) actor.PortraitManager.DrawIcon(this);
+        if (isActiveAndEnabled) portrait.DrawIcon(this);
     }
 
     private IEnumerator DrawCardIcon(IEnumerator draw)
     {
         yield return draw;
-        // Icon handlers apply the room's native size and offsets as they finish loading.
-        // The card's own fitter takes over only after that work has completed.
         var sprite = picture.sprite;
         if (sprite == null || sprite.rect.height <= 0) yield break;
-        picture.rectTransform.localScale = Vector3.one;
-        cardIconFitter.aspectRatio = sprite.rect.width / sprite.rect.height;
-        cardIconFitter.enabled = true;
+        // Fixed duel seats use the room icon viewport and the handler's native offsets.
+        // Only card thumbnails need to refit the sprite to a different frame.
+        if (!preserveIconPlacement)
+        {
+            picture.rectTransform.localScale = Vector3.one;
+            cardIconFitter.aspectRatio = sprite.rect.width / sprite.rect.height;
+            cardIconFitter.enabled = true;
+        }
         picture.enabled = true;
     }
 
@@ -366,7 +376,7 @@ public class scr_CharIconBox : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (cardIconFitter != null)
         {
             // Deactivating a pooled tile interrupts an in-flight icon load.
-            if (chara != null && !picture.enabled) BindCardIcon(chara);
+            if (cardPortrait != null && !picture.enabled) BindCardIcon(cardPortrait);
             return;
         }
         if (this.currentIcon != "")

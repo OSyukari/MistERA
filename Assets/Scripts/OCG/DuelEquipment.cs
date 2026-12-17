@@ -29,19 +29,36 @@ namespace MistEra.Duels
     }
 
     [Serializable]
-    public sealed class TemporaryAction : CardAction
+    public sealed class EquipMonsterAction : CardAction
     {
-        public bool pair;
+        public int attack;
         internal override void Validate(DuelAbility ability, List<CardsDB.CardInfo> data,
             Dictionary<int, CardsDB.CardInfo> index)
         {
             base.Validate(ability, data, index);
-            if (pair && (use != Use.Target || ability.secondTarget == null))
+            if (use != Use.Choose || attack < 0)
+                throw new JsonSerializationException("Equipping a monster requires a choice and a non-negative bonus in " + ability.id);
+        }
+        internal override bool Run(DuelState state, int player, int slot, int source)
+            => state.EquipMonster(slot, source, attack);
+    }
+
+    [Serializable]
+    public sealed class TemporaryAction : CardAction
+    {
+        public bool pair;
+        public bool allFaceDownExtra;
+        internal override void Validate(DuelAbility ability, List<CardsDB.CardInfo> data,
+            Dictionary<int, CardsDB.CardInfo> index)
+        {
+            base.Validate(ability, data, index);
+            if (pair && (use != Use.Target || ability.secondTarget == null) ||
+                allFaceDownExtra && (pair || use != Use.Source))
                 throw new JsonSerializationException("Paired temporary removal requires a target.");
         }
 
         internal override bool Run(DuelState state, int player, int slot, int source)
-            => state.TemporarilyBanish(slot, pair);
+            => allFaceDownExtra ? state.TemporarilyBanishAllFaceDownExtra(player) : state.TemporarilyBanish(slot, pair);
     }
 
     [Serializable]
@@ -65,8 +82,9 @@ namespace MistEra.Duels
     public sealed partial class DuelState
     {
         private readonly List<(int equip, int host)> equipment = new List<(int, int)>();
-        private readonly List<(int slot, int revision, int player, bool special)> returning =
-            new List<(int, int, int, bool)>();
+        private readonly List<(int equip, int attack)> equipGrants = new List<(int, int)>();
+        private readonly List<(int slot, int revision, int player, bool special, CardZone returnZone, int untilPlayer)> returning =
+            new List<(int, int, int, bool, CardZone, int)>();
         private readonly List<int> columns = new List<int>();
         private int mutedColumns, directBlocks;
         private static readonly ModifyAction turnSilence = new ModifyAction { change = Change.Silence };
@@ -74,6 +92,7 @@ namespace MistEra.Duels
         private void CopyEquipment(DuelState other)
         {
             equipment.AddRange(other.equipment);
+            equipGrants.AddRange(other.equipGrants);
             returning.AddRange(other.returning);
             columns.AddRange(other.columns);
             mutedColumns = other.mutedColumns;
@@ -130,6 +149,8 @@ namespace MistEra.Duels
             columns[slot] = BackRowColumn(slot);
             if (from == CardZone.BackRow)
             {
+                for (int i = equipGrants.Count - 1; i >= 0; i--)
+                    if (equipGrants[i].equip == slot) equipGrants.RemoveAt(i);
                 for (int i = equipment.Count - 1; i >= 0; i--)
                     if (equipment[i].equip == slot)
                     {
@@ -184,6 +205,26 @@ namespace MistEra.Duels
             return true;
         }
 
+        internal bool EquipMonster(int card, int host, int attack)
+        {
+            var link = chain[chain.Count - 1];
+            if (!Has(card) || !Has(host) || card == host || !HasBackRowSpace(link.player) ||
+                !StillHere(host, link.sourceVersion) || Zone(host) != CardZone.Monster ||
+                Controller(host) != link.player || !cards[host].up || IsEquip(card) ||
+                !cards[card].card.type.Contains("Monster") ||
+                !Move(card, CardZone.BackRow, MoveReason.Move, link.player)) return false;
+            equipment.Add((card, host));
+            equipGrants.Add((card, attack));
+            return true;
+        }
+
+        private bool HasMonsterEquip(int host)
+        {
+            foreach (var binding in equipment)
+                if (binding.host == host && cards[binding.equip].card.type.Contains("Monster")) return true;
+            return false;
+        }
+
         private int EquippedRating(int slot)
         {
             int result = 0;
@@ -214,6 +255,8 @@ namespace MistEra.Duels
             foreach (var binding in equipment)
             {
                 if (binding.host != slot || !ActiveEquipment(binding.equip)) continue;
+                foreach (var grant in equipGrants)
+                    if (grant.equip == binding.equip) value += grant.attack;
                 var effect = cards[binding.equip].card.equipment;
                 if (effect == null) continue;
                 if (effect.levelTag != null) value += DogmaEquipValue(binding.equip, slot, effect);
@@ -227,6 +270,7 @@ namespace MistEra.Duels
         {
             if (Has(slot) && ActiveId(Controller(slot), 39775) && EraGender(slot) == "Female") return true;
             if (Has(slot) && HasAura(slot, AuraKind.Piercing)) return true;
+            if (BlueArchivePierces(slot)) return true;
             if (Has(slot) && Zone(slot) == CardZone.Monster &&
                 CenterEffect(Controller(slot), Pentestag, CardZone.Monster) && Linked(slot)) return true;
             foreach (var binding in equipment)
@@ -237,7 +281,8 @@ namespace MistEra.Duels
 
         private bool CanTarget(int player, int slot)
         {
-            if (HasAura(slot, AuraKind.PreventOpponentTarget, 1 - player)) return false;
+            if (HasTargetingProtection(player, slot)) return false;
+            if (BlueArchiveCannotTarget(player, slot)) return false;
             if (Controller(slot) == player && (Field(Zone(slot)) || Zone(slot) == CardZone.Graveyard ||
                 Zone(slot) == CardZone.Banished) && ActiveId(1 - player, 85065943)) return false;
             if (Controller(slot) == player) return true;
@@ -321,7 +366,32 @@ namespace MistEra.Duels
             int controller = Controller(slot);
             bool special = cards[slot].special;
             if (Move(slot, CardZone.Banished, MoveReason.Banish) && Zone(slot) == CardZone.Banished)
-                returning.Add((slot, cards[slot].revision, controller, special));
+                returning.Add((slot, cards[slot].revision, controller, special, CardZone.Monster, -1));
+        }
+
+        private bool HasFaceDownExtraToBanish()
+        {
+            for (int i = 0; i < Count; i++)
+                if (Zone(i) == CardZone.ExtraDeck && !cards[i].up && CanMove(i, CardZone.Banished, MoveReason.Banish))
+                    return true;
+            return false;
+        }
+
+        internal bool TemporarilyBanishAllFaceDownExtra(int player)
+        {
+            bool moved = false;
+            int untilPlayer = 1 - player;
+            for (int i = 0; i < Count; i++)
+            {
+                if (Zone(i) != CardZone.ExtraDeck || cards[i].up || !CanMove(i, CardZone.Banished, MoveReason.Banish))
+                    continue;
+                if (Move(i, CardZone.Banished, MoveReason.Banish) && Zone(i) == CardZone.Banished)
+                {
+                    moved = true;
+                    returning.Add((i, cards[i].revision, cards[i].owner, false, CardZone.ExtraDeck, untilPlayer));
+                }
+            }
+            return moved;
         }
 
         internal bool TemporarilyBanish(int slot, bool pair)
@@ -342,9 +412,20 @@ namespace MistEra.Duels
         {
             if (CurrentPhase == Phase.End || nextTurn)
             {
-                foreach (var entry in returning)
+                for (int i = returning.Count - 1; i >= 0; i--)
                 {
+                    var entry = returning[i];
+                    bool due = entry.untilPlayer < 0 ||
+                        (CurrentPhase == Phase.End && ActivePlayer == entry.untilPlayer) ||
+                        (nextTurn && 1 - ActivePlayer == entry.untilPlayer);
+                    if (!due) continue;
+                    returning.RemoveAt(i);
                     if (!StillHere(entry.slot, entry.revision) || Zone(entry.slot) != CardZone.Banished) continue;
+                    if (entry.returnZone == CardZone.ExtraDeck)
+                    {
+                        Move(entry.slot, CardZone.ExtraDeck, MoveReason.Move);
+                        continue;
+                    }
                     if (!Move(entry.slot, CardZone.Monster, MoveReason.Move, entry.player))
                     {
                         Move(entry.slot, CardZone.Graveyard, MoveReason.Move);
@@ -354,7 +435,6 @@ namespace MistEra.Duels
                     copy.special = entry.special;
                     cards[entry.slot] = copy;
                 }
-                returning.Clear();
             }
             if (nextTurn) mutedColumns = directBlocks = 0;
         }

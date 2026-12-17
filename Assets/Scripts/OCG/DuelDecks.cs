@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json;
@@ -86,6 +87,12 @@ namespace MistEra.Duels
             public Breakdown details { get; }
             public Breakdown sideDetails { get; }
             public bool custom { get; }
+#if UNITY_EDITOR
+            internal readonly string presetPath;
+            public bool editable => custom || presetPath != null;
+#else
+            public bool editable => custom;
+#endif
             public string json { get; }
             public string loadError { get; }
             public bool legal { get; }
@@ -130,8 +137,14 @@ namespace MistEra.Duels
                 signatures = Array.Empty<int>();
             }
 
-            internal Entry(string stem, bool isCustom, string text, Draft deck, string relative = null)
+            internal Entry(string stem, bool isCustom, string text, Draft deck, string relative = null,
+                string file = null)
             {
+#if UNITY_EDITOR
+                // Library keys can omit the directory and extension, even for YDK files.
+                if (!isCustom && file != null && file.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                    presetPath = file;
+#endif
                 custom = isCustom;
                 fileName = stem;
                 key = relative == null ? (custom ? "Custom/" : "Default/") + stem : "Preset/" + relative;
@@ -164,7 +177,7 @@ namespace MistEra.Duels
         }
 
         public static bool Deckable(Card card) =>
-            card.type != "Token" && (card.id < 79840 || card.id > 79848);
+            card.type != "Token" && card.id != 199655 && (card.id < 79840 || card.id > 79848);
 
         internal static bool IsEraCard(Card card) =>
             card.tags?.Contains("E.R.A") == true;
@@ -244,18 +257,17 @@ namespace MistEra.Duels
 
             public int Controller(int player) => Opponent ? 1 - player : player;
 
+            int MirroredColumn => Column < 0 ? Column : Column < 5 ? 4 - Column :
+                Zone == CardZone.Monster ? 11 - Column : Column;
+
             internal Requirement Copy(bool mirror = false)
             {
                 var result = (Requirement)MemberwiseClone();
-                if (mirror && Column >= 0)
-                {
-                    if (Column < 5) result.Column = 4 - Column;
-                    else if (Zone == CardZone.Monster) result.Column = Column == 5 ? 6 : 5;
-                }
+                if (mirror) result.Column = MirroredColumn;
                 return result;
             }
 
-            internal bool Accepts(DuelState state, int player, int slot)
+            internal bool Accepts(DuelState state, int player, int slot, bool mirror = false)
             {
                 if (state.Zone(slot) != Zone || CardId <= 0) return false;
                 if (Opponent)
@@ -279,7 +291,7 @@ namespace MistEra.Duels
                 if (Column != -1)
                 {
                     int location = Zone == CardZone.Monster ? state.MonsterPosition(slot) : state.Column(slot);
-                    if (Column != location) return false;
+                    if ((mirror ? MirroredColumn : Column) != location) return false;
                 }
                 return Position switch
                 {
@@ -293,14 +305,34 @@ namespace MistEra.Duels
             }
         }
 
+        // Per-layout search preferences. Stable ability IDs survive reordering
+        // in the catalog. Zero leaves the activation target unrestricted.
+        public sealed class ActionHint
+        {
+            public int CardId;
+            public string EffectId;
+            public int TargetId;
+
+            internal void Validate()
+            {
+                if (CardId <= 0 || string.IsNullOrWhiteSpace(EffectId) || TargetId < 0)
+                    throw new JsonSerializationException("Invalid endboard action hint.");
+            }
+        }
+
         public sealed class Goal
         {
             public string Name = "";
+            public bool Active = true;
+            public bool Mirror = true;
             internal int? MaxSummons;
+            // Only assigned on search snapshots. Mirrors and alternatives belong to one UI row.
+            internal int SearchIndex = -1;
             public readonly List<Requirement> Requirements = new List<Requirement>();
             // Alternative legal destinations for intermediate plays. These cards
             // need not remain on the final board or be played at all.
             public readonly List<Requirement> Placements = new List<Requirement>();
+            public readonly List<ActionHint> Hints = new List<ActionHint>();
             public readonly List<Goal> Alternatives = new List<Goal>();
 
             public Goal Copy()
@@ -317,10 +349,47 @@ namespace MistEra.Duels
 
             public Goal CopyBoard(bool mirror = false)
             {
-                var result = new Goal { Name = Name, MaxSummons = MaxSummons };
+                var result = new Goal { Name = Name, Active = Active, Mirror = Mirror, MaxSummons = MaxSummons };
                 foreach (var requirement in Requirements) result.Requirements.Add(requirement.Copy(mirror));
                 foreach (var placement in Placements) result.Placements.Add(placement.Copy(mirror));
+                foreach (var hint in Hints)
+                    result.Hints.Add(new ActionHint { CardId = hint.CardId, EffectId = hint.EffectId, TargetId = hint.TargetId });
                 return result;
+            }
+
+            // Explicit alternatives include legacy decks with unrelated configurations.
+            // Only synthesize another layout for automatic Extra Monster Zone placement.
+            bool MirrorExtraZone => Mirror && Alternatives.Count == 0 &&
+                (Requirements.Exists(InExtraZone) || Placements.Exists(InExtraZone));
+
+            static bool InExtraZone(Requirement item) => item.Zone == CardZone.Monster && item.Column >= 5;
+
+            // Snapshot independent endboards before handing a shared frontier to a worker.
+            // Each route must complete one whole layout with its own cap and action hints.
+            internal static List<Goal> SearchBoards(IReadOnlyList<Goal> goals)
+            {
+                var boards = new List<Goal>();
+                if (goals == null) return boards;
+                for (int index = 0; index < goals.Count; index++)
+                {
+                    var goal = goals[index];
+                    if (goal == null || !goal.Active) continue;
+                    Add(goal, false);
+                    if (goal.MirrorExtraZone) Add(goal, true);
+                    foreach (var alternative in goal.Alternatives) Add(alternative, false);
+
+                    void Add(Goal source, bool mirror)
+                    {
+                        var board = source.CopyBoard(mirror);
+                        board.Active = true;
+                        board.Mirror = false;
+                        board.Name = goal.Name;
+                        board.SearchIndex = index;
+                        board.MaxSummons = goal.MaxSummons;
+                        boards.Add(board);
+                    }
+                }
+                return boards;
             }
 
             public bool Matches(DuelState state, int player)
@@ -329,6 +398,11 @@ namespace MistEra.Duels
                     MaxSummons.HasValue && state.SummonCount(player) > MaxSummons.Value) return false;
                 Progress(state, player, out bool complete);
                 if (complete) return true;
+                if (MirrorExtraZone)
+                {
+                    Progress(state, player, out complete, true);
+                    return complete;
+                }
                 foreach (var alternative in Alternatives)
                 {
                     alternative.Progress(state, player, out complete);
@@ -339,7 +413,7 @@ namespace MistEra.Duels
 
             // An unconstrained requirement and an exact one may compete for the same
             // physical copy. Reassign earlier matches along an augmenting path.
-            internal int Progress(DuelState state, int player, out bool complete)
+            internal int Progress(DuelState state, int player, out bool complete, bool mirror = false)
             {
                 if (MaxSummons.HasValue && state.SummonCount(player) > MaxSummons.Value)
                 {
@@ -365,7 +439,7 @@ namespace MistEra.Duels
                 {
                     for (int slot = 0; slot < state.Count; slot++)
                     {
-                        if (seen[slot] == attempt || !Requirements[index].Accepts(state, player, slot)) continue;
+                        if (seen[slot] == attempt || !Requirements[index].Accepts(state, player, slot, mirror)) continue;
                         seen[slot] = attempt;
                         if (assigned[slot] != 0 && !Assign(assigned[slot] - 1)) continue;
                         assigned[slot] = index + 1;
@@ -381,7 +455,7 @@ namespace MistEra.Duels
             var output = new JArray();
             foreach (var goal in goals)
             {
-                var entry = new JObject { ["name"] = goal.Name };
+                var entry = new JObject { ["name"] = goal.Name, ["active"] = goal.Active, ["mirror"] = goal.Mirror };
                 if (goal.MaxSummons.HasValue)
                 {
                     if (goal.MaxSummons.Value < 0) throw new JsonSerializationException("Invalid endboard maxSummons.");
@@ -409,6 +483,16 @@ namespace MistEra.Duels
             {
                 entry["requirements"] = WriteRows(goal.Requirements);
                 if (goal.Placements.Count != 0) entry["placements"] = WriteRows(goal.Placements);
+                if (goal.Hints.Count == 0) return;
+                var hints = new JArray();
+                foreach (var hint in goal.Hints)
+                {
+                    hint.Validate();
+                    var row = new JObject { ["cardId"] = hint.CardId, ["effectId"] = hint.EffectId };
+                    if (hint.TargetId != 0) row["targetId"] = hint.TargetId;
+                    hints.Add(row);
+                }
+                entry["actionHints"] = hints;
             }
 
             static JArray WriteRows(List<Requirement> items)
@@ -442,6 +526,9 @@ namespace MistEra.Duels
                     throw new JsonSerializationException("Invalid endboard goal.");
                 var goal = ReadBoard(obj);
                 goal.Name = (string)obj["name"];
+                // Older decks searched every named goal at exactly the saved columns.
+                goal.Active = Flag(obj, "active", true);
+                goal.Mirror = Flag(obj, "mirror", false);
                 if (obj["maxSummons"] != null)
                 {
                     int limit = Number(obj, "maxSummons", -1);
@@ -458,12 +545,22 @@ namespace MistEra.Duels
                             throw new JsonSerializationException("Invalid endboard alternative.");
                         var alternative = ReadBoard(board);
                         alternative.MaxSummons = goal.MaxSummons;
+                        alternative.Active = goal.Active;
+                        alternative.Mirror = false;
                         goal.Alternatives.Add(alternative);
                     }
                 }
                 result.Add(goal);
             }
             return result;
+
+            static bool Flag(JObject obj, string key, bool fallback)
+            {
+                if (obj[key] == null) return fallback;
+                if (obj[key].Type != JTokenType.Boolean)
+                    throw new JsonSerializationException($"Invalid endboard {key}.");
+                return (bool)obj[key];
+            }
 
             static Goal ReadBoard(JObject obj)
             {
@@ -476,6 +573,22 @@ namespace MistEra.Duels
                     if (!(obj["placements"] is JArray placements))
                         throw new JsonSerializationException("Expected placements array.");
                     ReadRows(placements, goal.Placements, true);
+                }
+                if (obj["actionHints"] != null)
+                {
+                    if (!(obj["actionHints"] is JArray hints))
+                        throw new JsonSerializationException("Expected actionHints array.");
+                    foreach (var value in hints)
+                    {
+                        if (!(value is JObject row) || row["effectId"]?.Type != JTokenType.String)
+                            throw new JsonSerializationException("Expected action hint with an effect ID.");
+                        var hint = new ActionHint {
+                            CardId = Number(row, "cardId", 0), EffectId = (string)row["effectId"],
+                            TargetId = Number(row, "targetId", 0)
+                        };
+                        hint.Validate();
+                        goal.Hints.Add(hint);
+                    }
                 }
                 return goal;
             }
@@ -517,6 +630,10 @@ namespace MistEra.Duels
             readonly Dictionary<int, (Card card, int count)> slots = new Dictionary<int, (Card, int)>();
             Dictionary<int, (Card card, int count)> sideSlots = new Dictionary<int, (Card, int)>();
             readonly List<int> signatures = new List<int>(MaxSignatures);
+            // Per-copy art choices by card ID. Main and Extra share one map. A missing or
+            // empty entry uses the card's default art. Copy order follows the deck slot order.
+            readonly Dictionary<int, List<string>> art = new Dictionary<int, List<string>>();
+            readonly Dictionary<int, List<string>> sideArt = new Dictionary<int, List<string>>();
             public string Name { get; set; } = "";
             public string Description { get; set; } = "";
             public Ruleset Ruleset { get; set; } = Ruleset.MasterRule;
@@ -650,6 +767,25 @@ namespace MistEra.Duels
                     }
                     TrimSignatures();
                 }
+                // Art is cosmetic. An unreadable entry falls back to the default art instead of rejecting the deck.
+                if (meta["art"] is JObject choices)
+                {
+                    ReadArt(choices["main"], false);
+                    ReadArt(choices["side"], true);
+                }
+
+                void ReadArt(JToken section, bool side)
+                {
+                    if (!(section is JObject ids)) return;
+                    foreach (var property in ids.Properties())
+                    {
+                        if (!int.TryParse(property.Name, NumberStyles.Integer, CultureInfo.InvariantCulture, out int id) ||
+                            !(property.Value is JArray copies)) continue;
+                        int count = side ? SideCount(id) : Count(id);
+                        for (int i = 0; i < copies.Count && i < count; i++)
+                            if (copies[i].Type == JTokenType.String) SetArt(id, i, side, (string)copies[i]);
+                    }
+                }
 
                 static int ReadNumber(JToken token, int fallback) =>
                     token?.Type == JTokenType.Integer && int.TryParse(token.ToString(), out int value) && value >= 0
@@ -698,29 +834,67 @@ namespace MistEra.Duels
                 Side++;
             }
 
-            public bool RemoveSide(int id)
+            public bool RemoveSide(int id) => RemoveSide(id, -1);
+
+            // A negative copy removes the last one.
+            public bool RemoveSide(int id, int copy)
             {
                 if (!sideSlots.TryGetValue(id, out var slot)) return false;
                 if (slot.count == 1) sideSlots.Remove(id);
                 else sideSlots[id] = (slot.card, slot.count - 1);
                 Side--;
+                DropArt(sideArt, id, copy, slot.count - 1);
                 return true;
             }
 
-            public bool Move(Card card, bool toSide)
+            public bool Move(Card card, bool toSide) => Move(card, toSide, -1);
+
+            // The moved copy keeps its art and becomes the last copy in its new section.
+            public bool Move(Card card, bool toSide, int copy)
             {
                 if (!Deckable(card)) return false;
+                int count = toSide ? Count(card.id) : SideCount(card.id);
+                string choice = Art(card.id, copy < 0 ? count - 1 : copy, !toSide);
                 // Moving a copy preserves the total, even while repairing an over-limit draft.
-                if (!(toSide ? Remove(card.id) : RemoveSide(card.id))) return false;
-                RestoreRemovedCopy(card, toSide);
+                if (!(toSide ? Remove(card.id, copy) : RemoveSide(card.id, copy))) return false;
+                RestoreRemovedCopy(card, toSide, choice);
                 return true;
             }
 
             // Only for transfers and undoing a removal, including from a legacy draft.
-            internal void RestoreRemovedCopy(Card card, bool side)
+            internal void RestoreRemovedCopy(Card card, bool side, string choice = null)
             {
                 if (side) InsertSide(card);
                 else Insert(card);
+                SetArt(card.id, (side ? SideCount(card.id) : Count(card.id)) - 1, side, choice);
+            }
+
+            public string Art(int id, int copy, bool side) =>
+                (side ? sideArt : art).TryGetValue(id, out var list) && (uint)copy < (uint)list.Count ? list[copy] : null;
+
+            public void SetArt(int id, int copy, bool side, string choice)
+            {
+                var map = side ? sideArt : art;
+                if (copy < 0 || copy >= (side ? SideCount(id) : Count(id))) return;
+                if (string.IsNullOrEmpty(choice)) choice = null;
+                if (!map.TryGetValue(id, out var list))
+                {
+                    if (choice == null) return;
+                    map[id] = list = new List<string>();
+                }
+                while (list.Count <= copy) list.Add(null);
+                list[copy] = choice;
+                while (list.Count > 0 && list[list.Count - 1] == null) list.RemoveAt(list.Count - 1);
+                if (list.Count == 0) map.Remove(id);
+            }
+
+            static void DropArt(Dictionary<int, List<string>> map, int id, int copy, int remaining)
+            {
+                if (!map.TryGetValue(id, out var list)) return;
+                if ((uint)copy < (uint)list.Count) list.RemoveAt(copy);
+                if (list.Count > remaining) list.RemoveRange(remaining, list.Count - remaining);
+                while (list.Count > 0 && list[list.Count - 1] == null) list.RemoveAt(list.Count - 1);
+                if (list.Count == 0) map.Remove(id);
             }
 
             public bool Add(Card card)
@@ -737,9 +911,13 @@ namespace MistEra.Duels
                 else Extra++;
             }
 
-            public bool Remove(int id)
+            public bool Remove(int id) => Remove(id, -1);
+
+            // A negative copy removes the last one.
+            public bool Remove(int id, int copy)
             {
                 if (!slots.TryGetValue(id, out var slot)) return false;
+                DropArt(art, id, copy, slot.count - 1);
                 if (slot.count == 1)
                 {
                     slots.Remove(id);
@@ -855,7 +1033,26 @@ namespace MistEra.Duels
                 if (Side > 0)
                     root["side"] = new JArray(sideSlots.Values.OrderBy(s => s.card.id)
                         .Select(s => new JObject { ["id"] = s.card.id, ["copies"] = s.count }));
+                if (art.Count > 0 || sideArt.Count > 0)
+                {
+                    var choices = new JObject();
+                    if (art.Count > 0) choices["main"] = WriteArt(art);
+                    if (sideArt.Count > 0) choices["side"] = WriteArt(sideArt);
+                    root["art"] = choices;
+                }
                 return root.ToString(Formatting.Indented);
+
+                static JObject WriteArt(Dictionary<int, List<string>> map)
+                {
+                    var section = new JObject();
+                    foreach (int id in map.Keys.OrderBy(id => id))
+                    {
+                        var copies = new JArray();
+                        foreach (string choice in map[id]) copies.Add(choice ?? "");
+                        section[id.ToString(CultureInfo.InvariantCulture)] = copies;
+                    }
+                    return section;
+                }
             }
         }
 
@@ -920,7 +1117,7 @@ namespace MistEra.Duels
                         StringComparison.OrdinalIgnoreCase);
                     string relative = privatePreset || !keys.Add((custom ? "Custom/" : "Default/") + name)
                         ? Path.GetRelativePath(root, file).Replace('\\', '/') : null;
-                    result.Add(new Entry(name, custom, source, deck, relative));
+                    result.Add(new Entry(name, custom, source, deck, relative, privatePreset ? null : file));
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is JsonException)
                 {
@@ -989,19 +1186,49 @@ namespace MistEra.Duels
             return path;
         }
 
+#if UNITY_EDITOR
+        static string UnchangedPreset(Entry original)
+        {
+            string path = original.presetPath;
+            // Recheck membership before writing, including links in nested directories.
+            if (!DeckCatalog.PresetFiles(DuelCatalog.PresetRoot).Contains(path, StringComparer.Ordinal) ||
+                File.ReadAllText(path) != original.source)
+                throw new IOException("Preset changed on disk.");
+            return path;
+        }
+#endif
+
         public static Entry Save(string fileName, Draft draft, Entry original = null)
         {
-            if (original != null && !original.custom) throw new InvalidOperationException("Expected custom deck.");
+            if (original != null && !original.editable) throw new InvalidOperationException("Read-only deck.");
             string stem = original != null ? original.fileName : fileName;
             if (original != null && !string.Equals(original.fileName, fileName, StringComparison.Ordinal))
                 throw new ArgumentException(nameof(fileName));
-            string path = CustomPath(stem);
+            string path;
+#if UNITY_EDITOR
+            if (original?.presetPath != null) path = UnchangedPreset(original);
+            else
+#endif
+            {
+                path = CustomPath(stem);
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+            }
             string text = draft.Json();
-            Directory.CreateDirectory(Path.GetDirectoryName(path));
             string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
             {
                 File.WriteAllText(temp, text);
+#if UNITY_EDITOR
+                if (original?.presetPath != null)
+                {
+                    const string prefix = "Preset/";
+                    string relative = original.key.StartsWith(prefix, StringComparison.Ordinal)
+                        ? original.key.Substring(prefix.Length) : null;
+                    var saved = new Entry(stem, false, text, draft, relative, path);
+                    File.Replace(temp, UnchangedPreset(original), null);
+                    return saved;
+                }
+#endif
                 if (original == null) File.Move(temp, path);
                 else File.Replace(temp, Unchanged(original), null);
                 return new Entry(stem, true, text, draft);

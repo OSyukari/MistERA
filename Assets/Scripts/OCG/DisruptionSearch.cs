@@ -201,19 +201,23 @@ internal sealed class DisruptionSearch
         return order != 0 ? order : a.order.CompareTo(b.order);
     }
 
-    internal static string GroupKey(Route route)
+    internal static string GroupKey(Route route) => LayoutKey(route, route.layout);
+
+    static string LayoutKey(Route route, int layout)
     {
         var profile = route.analysis.profile;
         if (route.analysis.damageMode)
-            return route.layout + "/" + route.value.LabOutcome + "/" + route.analysis.damage + "/" +
+            return layout + "/" + route.value.LabOutcome + "/" + route.analysis.damage + "/" +
                 route.analysis.opponentLife + "/" + route.value.EffectiveDisruption + "/" + route.analysis.opponentTurn?.damage +
                 (route.analysis.opponentTurn?.phased == true ? "/" + profile.key : "");
         // An incomplete probe cannot establish that two routes are equivalent.
         if (profile.incomplete) return "partial/" + route.order;
-        return route.layout + "/" + route.value.LabOutcome + "/" + route.value.EffectiveDisruption + "/" + profile.key;
+        return layout + "/" + route.value.LabOutcome + "/" + route.value.EffectiveDisruption + "/" + profile.key;
     }
 
-    internal static List<Hint> Group(List<Route> routes, Func<Route, Hint> describe, OpeningStudy study, CancellationToken token, DisruptionSearch objective)
+    internal static List<Hint> Group(List<Route> routes, Func<Route, Hint> describe, OpeningStudy study,
+        CancellationToken token, DisruptionSearch objective, Func<Route, bool> compatible = null,
+        EraDuelHost.ComboProjection.CalculatorPass calculator = null, bool perEndboard = false)
     {
         if (objective.phased)
         {
@@ -222,14 +226,20 @@ internal sealed class DisruptionSearch
             Rank(routes);
             const int limit = 24;
             var seen = new HashSet<(string, string, int)>();
-            var shortlist = routes.Where(r => seen.Add((string.Join(",", r.analysis.zones.spells),
-                string.Join(",", r.analysis.zones.monsters), r.analysis.damage)))
-                .Take(limit).ToList();
+            var fields = routes.Where(r => seen.Add((string.Join(",", r.analysis.zones.spells),
+                string.Join(",", r.analysis.zones.monsters), r.analysis.damage)));
+            // Reserve a replay for every solved endboard, even when several
+            // saved rows deliberately request exactly the same position.
+            var shortlist = perEndboard
+                ? routes.GroupBy(r => r.goal.SearchIndex).Select(g => g.First()).ToList()
+                : fields.Take(limit).ToList();
+            if (perEndboard && shortlist.Count < limit) shortlist = shortlist.Concat(fields).Distinct().Take(limit).ToList();
             if (shortlist.Count < limit) shortlist = shortlist.Concat(routes).Distinct().Take(limit).ToList();
             routes.Clear();
             foreach (var route in shortlist)
             {
                 token.ThrowIfCancellationRequested();
+                if (compatible != null && !compatible(route)) continue;
                 route.analysis = new BoardRanking(objective.evaluator, route, route.order,
                     route.state.ActivePlayer, objective.preset, phased: true, token: token);
                 if (route.analysis.opponentTurn.completed) routes.Add(route);
@@ -241,16 +251,20 @@ internal sealed class DisruptionSearch
             var hint = describe(route);
             hint.lab = route.analysis;
             hint.damage = route.analysis.damage;
+            if (calculator != null && !route.analysis.profile.incomplete && route.analysis.opponentTurn?.partial != true)
+                hint.similarityKey = LayoutKey(route, 0);
             return hint;
         }
         var results = new List<Hint>();
         var groups = new Dictionary<string, Hint>(StringComparer.Ordinal);
+        var selected = perEndboard ? new HashSet<int>() : null;
         foreach (var route in routes)
         {
+            if (perEndboard && !selected.Add(route.goal.SearchIndex)) continue;
             var key = GroupKey(route);
             if (!groups.TryGetValue(key, out var leader))
             {
-                if (results.Count == ComboTraining.DisplayLimit) continue;
+                if (results.Count == (calculator?.regularLimit ?? ComboTraining.DisplayLimit)) continue;
                 leader = Describe(route);
                 leader.lab.variations = new List<Hint>();
                 groups.Add(key, leader);

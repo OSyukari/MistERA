@@ -8,7 +8,7 @@ using UnityEngine;
 using Callback = System.Action;
 using Card = CardsDB.CardInfo;
 
-public partial class scr_panel_Cellphone
+public abstract partial class scr_Menu_DuelCanvas
 {
     private enum BuilderPage { Library, Deck, Hand }
     private static readonly BuilderPage[] BuilderPages = (BuilderPage[])Enum.GetValues(typeof(BuilderPage));
@@ -29,13 +29,14 @@ public partial class scr_panel_Cellphone
     private bool deckListBound;
     private readonly List<scr_SelectableText> libraryButtons = new List<scr_SelectableText>();
     private readonly List<GameObject> libraryRows = new List<GameObject>();
-    private readonly Dictionary<DuelDecks.Entry, List<(Card card, bool side)>> libraryCards = new Dictionary<DuelDecks.Entry, List<(Card card, bool side)>>();
+    private readonly Dictionary<DuelDecks.Entry, List<(Card card, bool side, string art)>> libraryCards =
+        new Dictionary<DuelDecks.Entry, List<(Card card, bool side, string art)>>();
     private scr_menu_inputField deckNameInput, deckCommentInput;
     private TMP_Dropdown rulesetDropdown, banlistDropdown;
     private readonly List<string> builderBanlists = new List<string>();
     private bool showingDeckInfo;
-    private bool CopyNameOpen => liveBuilder && canvasControls != null && Zone("NamePane").gameObject.activeSelf;
-    private bool ReadOnlyDeck => selectedDeck != null && !selectedDeck.custom;
+    private bool CopyNameOpen => liveBuilder && BuilderCanvas.infoSection.namePaneRoot.gameObject.activeSelf;
+    private bool ReadOnlyDeck => selectedDeck != null && !selectedDeck.editable;
 
     private static string BuilderText(string key, params object[] args)
     {
@@ -54,6 +55,7 @@ public partial class scr_panel_Cellphone
 
     private void ShowBuilder(BuilderPage page, string notice = null)
     {
+        long start = BuilderClock();
         if (builderPage == BuilderPage.Hand && page != BuilderPage.Hand)
         {
             CancelProbability();
@@ -68,6 +70,7 @@ public partial class scr_panel_Cellphone
         builderNotice = notice;
         if (page == BuilderPage.Library)
         {
+            goalOverrides.Clear();
             selectedDeck = null;
             draft = null;
             deckEdits.Clear();
@@ -75,7 +78,8 @@ public partial class scr_panel_Cellphone
             sampleHand.Clear();
             ResetBuilderSearch();
         }
-        RefreshPhone();
+        Refresh();
+        BuilderLog("ShowBuilder", start, page.ToString());
     }
 
     private void ResetBuilderSearch()
@@ -110,14 +114,17 @@ public partial class scr_panel_Cellphone
 
     private void EditDeck(DuelDecks.Entry entry)
     {
+        long start = BuilderClock();
         selectedCategory = null;
         selectedDeck = entry;
         deckEdits.Clear();
         draft = entry == null ? new DuelDecks.Draft() : DuelCatalog.Current.Preview(entry.json);
+        BuilderLog("EditDeck parse", start, entry?.name);
         showingDeckInfo = true;
         selectedCard = null;
-        ((RectTransform)Zone("InfoMenu")).anchoredPosition = Vector2.zero;
+        BuilderCanvas.infoSection.infoMenuContent.anchoredPosition = Vector2.zero;
         ShowBuilder(BuilderPage.Deck);
+        BuilderLog("EditDeck total", start, entry?.name);
     }
 
     private string CurrentDeckTitle() =>
@@ -135,26 +142,34 @@ public partial class scr_panel_Cellphone
     // resets dialogs. Refreshing the same page must preserve an open dialog.
     private void SelectBuilderPage()
     {
+        var b = BuilderCanvas;
+        var lib = b.librarySection;
+        var ed = b.editorSection;
+        var filt = b.filtersSection;
+        var side = b.sidebarSection;
+        var inf = b.infoSection;
+        var hand = b.testHandSection;
         bool libraryOpen = builderPage == BuilderPage.Library;
-        foreach (var page in BuilderPages)
-            Zone(page + "Header").gameObject.SetActive(page == builderPage);
         bool editing = builderPage == BuilderPage.Deck;
-        Zone("LibraryFilterOverlay").gameObject.SetActive(libraryOpen && libraryFiltersOpen);
-        Zone("BuilderExit").gameObject.SetActive(!editing || !cardFiltersOpen);
-        Zone("LibraryDetailsPane").gameObject.SetActive(libraryOpen);
-        Zone("FilterOverlay").gameObject.SetActive(editing && cardFiltersOpen);
-        if (editing && cardFiltersOpen) Zone("DeckHeader").gameObject.SetActive(false);
+        bool handOpen = builderPage == BuilderPage.Hand;
+        lib.libraryHeaderRow.gameObject.SetActive(libraryOpen);
+        ed.deckHeaderRow.gameObject.SetActive(editing && !cardFiltersOpen);
+        hand.handHeaderRow.gameObject.SetActive(handOpen);
+        lib.libraryFilters.overlayRoot.gameObject.SetActive(libraryOpen && libraryFiltersOpen);
+        b.builderExitRow.gameObject.SetActive(!editing || !cardFiltersOpen);
+        side.libraryDetailsPane.gameObject.SetActive(libraryOpen);
+        filt.overlayRoot.gameObject.SetActive(editing && cardFiltersOpen);
         bool info = editing && showingDeckInfo;
-        Zone("InfoPane").gameObject.SetActive(info);
-        Zone("Signatures").gameObject.SetActive(libraryOpen || info);
+        inf.infoPaneRoot.gameObject.SetActive(info);
+        side.signaturesRoot.gameObject.SetActive(libraryOpen || info);
         if (!libraryOpen) CloseLibraryFilters();
-        Zone("LibraryPage").gameObject.SetActive(libraryOpen);
-        Zone("EditorPage").gameObject.SetActive(builderPage == BuilderPage.Deck);
-        Zone("TestHandPage").gameObject.SetActive(builderPage == BuilderPage.Hand);
+        lib.libraryPageRoot.gameObject.SetActive(libraryOpen);
+        ed.editorPageRoot.gameObject.SetActive(editing);
+        hand.testHandPageRoot.gameObject.SetActive(handOpen);
         bool showDetails = !libraryOpen && !info;
-        Zone("BuilderDisplay").gameObject.SetActive(showDetails);
-        Zone("BuilderSwitch").gameObject.SetActive(editing && !info);
-        Zone("BuilderDetailsPane").gameObject.SetActive(showDetails);
+        side.builderDisplay.gameObject.SetActive(showDetails);
+        side.builderSwitch.gameObject.SetActive(editing && !info);
+        side.builderDetailsPane.gameObject.SetActive(showDetails);
         if (!editing && CopyNameOpen) CloseCopyName();
     }
 
@@ -169,7 +184,8 @@ public partial class scr_panel_Cellphone
 
     private void ClearLibraryRows()
     {
-        ClearBoardRows("DeckList");
+        // The setup and board canvases share the page teardown but have no builder library.
+        if (liveBuilder) ClearRows(BuilderCanvas.librarySection.deckListContent);
         foreach (var row in libraryRows)
             if (row != null) row.SetActive(false);
         ClearDynamicList(libraryButtons, libraryRows);
@@ -189,23 +205,30 @@ public partial class scr_panel_Cellphone
         librarySelection = library.Find(deck => deck.key == librarySelectionKey && MatchesLibraryDeck(deck))
             ?? library.Find(MatchesLibraryDeck);
         if (librarySelection != null) librarySelectionKey = librarySelection.key;
-        ((RectTransform)Zone("DeckList")).anchoredPosition = Vector2.zero;
+        BuilderCanvas.librarySection.deckListContent.anchoredPosition = Vector2.zero;
+        long step = BuilderClock();
         DrawLibraryRows();
+        BuilderLog("Library DrawLibraryRows", step, null, libraryRows.Count);
         deckListBound = true;
+        step = BuilderClock();
         DrawLibraryDeckInfo(librarySelection);
+        BuilderLog("Library DrawLibraryDeckInfo", step, librarySelection?.name);
     }
 
     private void SetBuilderTitle()
     {
+        var b = BuilderCanvas;
         if (builderPage == BuilderPage.Deck)
         {
             string label = BuilderText("title", CurrentDeckTitle(), draft.Main, draft.Extra, draft.Side);
             string rules = BuilderText(draft.Ruleset == DuelDecks.Ruleset.NoRules ? "rules_none" : "rules");
-            FixedButton("Header", "DeckInfo", label, ToggleDeckInfo,
+            BindButton(b.editorSection.deckHeaderRow, b.editorSection.deckInfoButton, label, ToggleDeckInfo,
                 BuilderText("show_info_hint") + "\n" + rules, toggled: showingDeckInfo);
             return;
         }
-        var title = Zone(builderPage + "HeaderTitle").GetComponent<scr_HoverableText>();
+        var title = builderPage == BuilderPage.Library
+            ? b.librarySection.libraryHeaderTitle
+            : b.testHandSection.handHeaderTitle;
         title.gameObject.SetActive(true);
         string text = BuilderText("page_" + builderPage);
         if (builderPage != BuilderPage.Library) text = BuilderText("filter", text, CurrentDeckTitle());
@@ -216,31 +239,47 @@ public partial class scr_panel_Cellphone
     {
         var catalog = DuelCatalog.Current;
         if (catalog == null) return;
+        var b = BuilderCanvas;
+        long start = BuilderClock();
         SelectBuilderPage();
         SetBuilderTitle();
         string exitHint = builderPage == BuilderPage.Library ? "exit_hint" :
             builderPage == BuilderPage.Deck && !ReadOnlyDeck ? "cancel_exit_hint" : "back_hint";
-        FixedButton("Header", "ExitBuilder", ExitCaption(), GoBack, BuilderText(exitHint));
+        BindButton(b.builderExitRow, b.exitBuilder, ExitCaption(), GoBack, BuilderText(exitHint));
         if (builderPage == BuilderPage.Library)
         {
             previewCard = null;
             previewActor = null;
             previewName = null;
-            library ??= DuelDecks.List();
-            if (!string.IsNullOrEmpty(builderNotice)) FixedLabel("LibraryHeader", "LibraryNotice", builderNotice);
+            long step = BuilderClock();
+            if (library == null)
+            {
+                library = DuelDecks.List();
+                BuilderLog("Library DuelDecks.List", step, null, library.Count);
+            }
+            if (!string.IsNullOrEmpty(builderNotice))
+                BindLabel(b.librarySection.libraryHeaderRow, b.librarySection.libraryNoticeLabel, builderNotice);
+            else
+                b.librarySection.libraryNoticeLabel.gameObject.SetActive(false);
+            step = BuilderClock();
             DrawLibraryFilters();
-            if (deckListBound) DrawLibraryIcons(librarySelection);
+            BuilderLog("Library DrawLibraryFilters", step);
+            step = BuilderClock();
+            bool bound = deckListBound;
+            if (bound) DrawLibraryIcons(librarySelection);
             else RefreshLibrarySelection();
+            BuilderLog(bound ? "Library DrawLibraryIcons" : "Library RefreshLibrarySelection", step);
         }
         else
         {
             if (selectedCard == null)
             {
-                Zone("BuilderDetails").gameObject.SetActive(false);
-                Zone("CardSignature").gameObject.SetActive(false);
-                Zone("SignatureTitle").gameObject.SetActive(false);
+                var side = b.sidebarSection;
+                side.builderDetailsContent.gameObject.SetActive(false);
+                side.signatureTitleLabel.gameObject.SetActive(false);
+                for (int i = 0; i < side.signatureCards.Count; i++) side.signatureCards[i].gameObject.SetActive(false);
                 if (sidebarView != null) sidebarView.gameObject.SetActive(false);
-                if (builderArtSwitch != null) builderArtSwitch.gameObject.SetActive(false);
+                HideArtButtons();
             }
             if (selectedCard != null)
             {
@@ -249,24 +288,29 @@ public partial class scr_panel_Cellphone
                     if (previewActions.editing != (builderPage == BuilderPage.Deck) ||
                         previewActions.readOnly != ReadOnlyDeck) DrawBuilderDetails();
                     else if (previewActions != BuilderActions(selectedCard)) DrawSignatureAction(selectedCard);
-                    if (!artwork.TryGetCached(selectedCard.id, out _)) DrawPreviewImage();
+                    if (!artwork.TryGetCached(selectedCard, PreviewArt, out _)) DrawPreviewImage();
                 }
+                else if (selectedArt.card == selectedCard)
+                    Preview(selectedCard, CardActor(selectedCard), null, -1, selectedArt.key, selectedArt.read, selectedArt.write);
                 else Preview(selectedCard);
             }
             if (builderPage == BuilderPage.Deck) DrawBuilderDeck();
             else if (builderPage == BuilderPage.Hand)
             {
-                FixedButton("HandTools", "DrawAgain", BuilderText("draw_again"), SampleOpeningHand, BuilderText("draw_again_hint"));
-                FixedLabel("HandTitle", "HandCaption", BuilderText("test_hand"), BuilderText("test_hand_hint"));
+                var hand = b.testHandSection;
+                BindButton(hand.testHandPageRoot, hand.drawAgain, BuilderText("draw_again"), SampleOpeningHand, BuilderText("draw_again_hint"));
+                BindLabel(hand.testHandPageRoot, hand.handCaptionLabel, BuilderText("test_hand"), BuilderText("test_hand_hint"));
                 for (int i = 0; i < sampleHand.Count; ++i) DrawSampleCard(i);
                 DrawProbability();
             }
         }
         if (builderPage == BuilderPage.Deck) DrawBuilderCatalog();
+        BuilderLog("RebuildBuilder", start, builderPage.ToString());
     }
 
     private void DrawLibraryRows()
     {
+        var lib = BuilderCanvas.librarySection;
         void Bind(scr_SelectableText button, string label, Callback action, string hint)
         {
             button.gameObject.SetActive(true);
@@ -276,14 +320,19 @@ public partial class scr_panel_Cellphone
             button.SetText(label);
         }
 
-        var heading = Zone("DeckHeading").Find("Title");
+        var heading = lib.deckHeadingRow.Find("Title");
         heading.gameObject.SetActive(true);
         heading.GetComponent<scr_HoverableText>().SetText(BuilderText("custom"));
-        FixedButton("DeckList", "NewDeck", BuilderText("new"), () => EditDeck(null), BuilderText("new_hint"));
+        BindButton(lib.deckListContent, lib.newDeckButton, BuilderText("new"), () => EditDeck(null), BuilderText("new_hint"));
         if (librarySelection == null)
-            FixedLabel("DeckList", "LibraryEmpty", BuilderText("library_empty"));
+        {
+            BindLabel(lib.deckListContent, lib.libraryEmptyLabel, BuilderText("library_empty"));
+            lib.libraryEmptyLabel.transform.SetAsLastSibling();
+        }
+        else lib.libraryEmptyLabel.gameObject.SetActive(false);
         AddEntries(true);
-        FixedLabel("DeckList", "DefaultHeading", BuilderText("default"));
+        BindLabel(lib.deckListContent, lib.defaultHeadingLabel, BuilderText("default"));
+        lib.defaultHeadingLabel.transform.SetAsLastSibling();
         AddEntries(false);
 
         void AddEntries(bool custom)
@@ -291,7 +340,7 @@ public partial class scr_panel_Cellphone
             foreach (var deck in library)
             {
                 if (deck.custom != custom || !MatchesLibraryDeck(deck)) continue;
-                var root = Instantiate(CardPrefab("DeckEntry"), Zone("DeckList"), false);
+                var root = Instantiate(CardPrefab("DeckEntry"), lib.deckListContent, false);
                 libraryRows.Add(root);
                 root.SetActive(true);
                 var entry = root.transform;
@@ -299,18 +348,20 @@ public partial class scr_panel_Cellphone
                 select.isButtonToggle = true;
                 Bind(select, BuilderText(deck.legal ? "ready" : "draft", deck.name, deck.main, deck.extra, deck.side),
                     () => SelectLibraryDeck(deck, select),
-                    DeckTooltip(deck, BuilderText(custom ? "edit_hint" : "select_preset_hint")));
+                    DeckTooltip(deck, BuilderText(deck.editable ? "edit_hint" : "select_preset_hint")));
                 select.Toggle(true, deck == librarySelection);
                 if (deck == librarySelection) selectedDeckRow = select;
                 Bind(entry.Find("Edit").GetComponent<scr_SelectableText>(), BuilderText("edit"),
-                    () => EditDeck(deck), BuilderText(custom ? "edit_custom_hint" : "edit_selected_hint", deck.name));
+                    () => EditDeck(deck), BuilderText(custom ? "edit_custom_hint" :
+                        deck.editable ? "edit_preset_hint" : "edit_selected_hint", deck.name));
                 Bind(entry.Find("Delete").GetComponent<scr_SelectableText>(), BuilderText("delete_short"),
                     custom ? () => PersistDeck(() => {
                         DuelDecks.Delete(deck);
                         InvalidateDeckList();
                         ShowBuilder(BuilderPage.Library, BuilderText("deleted"));
                     }) : null,
-                    custom ? BuilderText("delete_hint", deck.name) : BuilderText("preset_hint"));
+                    custom ? BuilderText("delete_hint", deck.name) :
+                        deck.editable ? BuilderText("preset_delete_hint") : BuilderText("preset_hint"));
             }
         }
     }
@@ -331,20 +382,17 @@ public partial class scr_panel_Cellphone
         DrawLibraryDeckInfo(deck);
     }
 
-    private static readonly string[] SignatureZones = { "SignatureLeft", "SignatureMiddle", "SignatureRight" };
-    private static readonly string[] SignatureButtons = { "SignatureL", "SignatureM", "SignatureR" };
-
-    private List<(Card card, bool side)> DeckPreviewCards(DuelDecks.Entry deck)
+    private List<(Card card, bool side, string art)> DeckPreviewCards(DuelDecks.Entry deck)
     {
         if (!libraryCards.TryGetValue(deck, out var cards))
         {
             var contents = DuelCatalog.Current.Preview(deck.json);
-            cards = new List<(Card, bool)>(deck.main + deck.extra + deck.side);
+            cards = new List<(Card, bool, string)>(deck.main + deck.extra + deck.side);
             foreach (var card in SortBuilderCards(DuelCatalog.Current.AllCards.Where(c =>
                 contents.Count(c.id) > 0 || contents.SideCount(c.id) > 0)))
             {
-                for (int i = 0; i < contents.Count(card.id); i++) cards.Add((card, false));
-                for (int i = 0; i < contents.SideCount(card.id); i++) cards.Add((card, true));
+                for (int i = 0; i < contents.Count(card.id); i++) cards.Add((card, false, contents.Art(card.id, i, false)));
+                for (int i = 0; i < contents.SideCount(card.id); i++) cards.Add((card, true, contents.Art(card.id, i, true)));
             }
             libraryCards.Add(deck, cards);
         }
@@ -353,70 +401,100 @@ public partial class scr_panel_Cellphone
 
     private void DrawLibraryIcons(DuelDecks.Entry deck)
     {
+        var lib = BuilderCanvas.librarySection;
         if (deck != null)
         {
-            foreach (var (card, sideCard) in DeckPreviewCards(deck))
-                DrawBuilderTile(sideCard ? "PreviewSide" : card.recipe == null ? "PreviewMain" : "PreviewExtra", card, false);
+            foreach (var (card, sideCard, art) in DeckPreviewCards(deck))
+                DrawBuilderTile(sideCard ? lib.previewSideCards : card.recipe == null ? lib.previewMainCards : lib.previewExtraCards,
+                    card, false, previewArt: art);
         }
-        if (boardStrips.TryGetValue("PreviewMain", out var main)) main.Trim();
-        if (boardStrips.TryGetValue("PreviewExtra", out var extra)) extra.Trim();
-        if (boardStrips.TryGetValue("PreviewSide", out var side)) side.Trim();
+        TrimStrip(lib.previewMainCards);
+        TrimStrip(lib.previewExtraCards);
+        TrimStrip(lib.previewSideCards);
         DrawSignaturePreview(deck?.signatures);
     }
 
     private void DrawSignaturePreview(IReadOnlyList<int> signatures)
     {
         var catalog = DuelCatalog.Current.AllCards;
-        for (int slot = 0; slot < SignatureZones.Length; slot++)
+        for (int slot = 0; slot < 3; slot++)
         {
-            string zone = SignatureZones[slot];
             int id = signatures != null && slot < signatures.Count ? signatures[slot] : 0;
-            var root = Zone(zone).gameObject;
+            GameObject root;
+            if (!liveBuilder)
+            {
+                var p = SetupCanvas.picker;
+                root = (slot == 0 ? p.signatureLeft : slot == 1 ? p.signatureMiddle : p.signatureRight).gameObject;
+            }
+            else
+            {
+                var s = BuilderCanvas.sidebarSection;
+                root = (slot == 0 ? s.signatureLeft : slot == 1 ? s.signatureMiddle : s.signatureRight).gameObject;
+            }
             var card = id == 0 ? null : catalog.FirstOrDefault(c => c.id == id);
             if (!boardTiles.TryGetValue(root, out var entry))
             {
                 entry = new BoardTile {
                     root = root,
-                    view = root.GetComponentInChildren<DuelCardView>(true),
+                    view = root.GetComponentInChildren<prefab_DuelCardView>(true).View,
                     input = root.AddComponent<CardPointer>()
                 };
                 boardTiles.Add(root, entry);
             }
-            Tile(zone, card, card == null ? null : DuelNames.Card(card), concealed: card == null, preplaced: entry);
+            Tile((Transform)null, card, card == null ? null : DuelNames.Card(card), concealed: card == null, preplaced: entry);
         }
     }
 
     private void DrawLibraryDeckInfo(DuelDecks.Entry deck)
     {
+        var lib = BuilderCanvas.librarySection;
+        var side = BuilderCanvas.sidebarSection;
         artwork.CancelPending();
         artwork.BeginPage();
         DrawLibraryIcons(deck);
         artwork.Trim();
-        ClearBoardRows("LibraryDetails");
-        ClearBoardRows("PreviewMainTitle");
-        ClearBoardRows("PreviewExtraTitle");
-        ClearBoardRows("PreviewSideTitle");
+        ClearRows(side.libraryDetailsContent);
+        side.libraryNameLabel.gameObject.SetActive(false);
+        side.libraryStatusLabel.gameObject.SetActive(false);
+        side.libraryRulesLabel.gameObject.SetActive(false);
+        side.libraryBanlistLabel.gameObject.SetActive(false);
+        side.librarySignaturesLabel.gameObject.SetActive(false);
+        side.libraryDescriptionLabel.gameObject.SetActive(false);
+        side.libraryLine0Label.gameObject.SetActive(false);
+        side.libraryLine1Label.gameObject.SetActive(false);
+        side.libraryLine2Label.gameObject.SetActive(false);
+        lib.previewMainTitleLabel.gameObject.SetActive(deck != null);
+        lib.previewExtraTitleLabel.gameObject.SetActive(deck != null);
+        lib.previewSideTitleLabel.gameObject.SetActive(deck != null);
         if (deck == null) return;
-        FixedLabel("PreviewMainTitle", "PreviewMainTitleLabel", BuilderText("main", deck.main));
-        FixedLabel("PreviewExtraTitle", "PreviewExtraTitleLabel", BuilderText("extra", deck.extra));
-        FixedLabel("PreviewSideTitle", "PreviewSideTitleLabel", BuilderText("side", deck.side));
+        SetBuilderLabel(lib.previewMainTitleLabel, BuilderText("main", deck.main), null);
+        SetBuilderLabel(lib.previewExtraTitleLabel, BuilderText("extra", deck.extra), null);
+        SetBuilderLabel(lib.previewSideTitleLabel, BuilderText("side", deck.side), null);
         DrawDeckDetails(deck);
     }
 
     private void DrawDeckDetails(DuelDecks.Entry deck)
     {
-        void Detail(string id, string text)
+        var side = liveBuilder ? BuilderCanvas.sidebarSection : null;
+        void Detail(scr_HoverableText label, string text)
         {
-            if (liveBuilder) FixedLabel("LibraryDetails", id, text);
-            else Row("LibraryDetails", text);
+            if (liveBuilder)
+            {
+                if (label != null)
+                {
+                    BindLabel(side.libraryDetailsContent, label, text);
+                    label.transform.SetAsLastSibling();
+                }
+            }
+            else AddRow(SetupCanvas.picker.libraryDetails, text);
         }
 
         var catalog = DuelCatalog.Current;
-        Detail("LibraryName", deck.name);
-        Detail("LibraryStatus", BuilderText(deck.custom ? "custom" : "default") + " · " +
+        Detail(side?.libraryNameLabel, deck.name);
+        Detail(side?.libraryStatusLabel, BuilderText(deck.custom ? "custom" : "default") + " · " +
             (liveBuilder ? DeckStatus(deck.issue) : DuelDeckStatus(deck)));
-        Detail("LibraryRulesLabel", BuilderText("info_ruleset", BuilderText("ruleset_" + deck.ruleset)));
-        Detail("LibraryBanlist", BuilderText("info_banlist", BanlistLabel(deck.banlist)));
+        Detail(side?.libraryRulesLabel, BuilderText("info_ruleset", BuilderText("ruleset_" + deck.ruleset)));
+        Detail(side?.libraryBanlistLabel, BuilderText("info_banlist", BanlistLabel(deck.banlist)));
         if (deck.signatures != null && deck.signatures.Count > 0)
         {
             var names = new List<string>(deck.signatures.Count);
@@ -427,19 +505,20 @@ public partial class scr_panel_Cellphone
                 if (card != null) names.Add(DuelNames.Card(card));
             }
             if (names.Count > 0)
-                Detail("LibrarySignatures", BuilderText("info_signatures_list", string.Join(" · ", names)));
+                Detail(side?.librarySignaturesLabel, BuilderText("info_signatures_list", string.Join(" · ", names)));
         }
         int lineIndex = 0;
         foreach (string line in DeckBreakdownLines(deck.details))
-            Detail("LibraryLine" + lineIndex++, line);
+            Detail(side?.LibraryLine(lineIndex++), line);
         if (!liveBuilder)
         {
-            Row("LibraryDetails", DuelDeckSection(deck, "side"));
-            Row("LibraryDetails", BuilderText(deck.hasEraCards ? "contains_era_yes" : "contains_era_no"));
+            AddRow(SetupCanvas.picker.libraryDetails, DuelDeckSection(deck, "side"));
+            AddRow(SetupCanvas.picker.libraryDetails, BuilderText(deck.hasEraCards ? "contains_era_yes" : "contains_era_no"));
         }
         if (!string.IsNullOrWhiteSpace(deck.description))
-            Detail("LibraryDescription", deck.description);
-        ((RectTransform)Zone("LibraryDetails")).anchoredPosition = Vector2.zero;
+            Detail(side?.libraryDescriptionLabel, deck.description);
+        var detailsRect = liveBuilder ? side.libraryDetailsContent : SetupCanvas.picker.libraryDetails;
+        detailsRect.anchoredPosition = Vector2.zero;
     }
 
     private static string DeckStatus(DuelDecks.DeckIssue issue) => issue == DuelDecks.DeckIssue.None
@@ -484,25 +563,27 @@ public partial class scr_panel_Cellphone
 
     private void OpenCopyName()
     {
+        var inf = BuilderCanvas.infoSection;
         builderInput = BuilderText("copy_name", CurrentDeckTitle());
-        canvasControls.SetCopyName(builderInput);
-        var pane = Zone("NamePane");
+        inf.SetCopyName(builderInput);
+        var pane = inf.namePaneRoot;
         pane.SetAsLastSibling();
         pane.gameObject.SetActive(true);
-        BuilderLabel("NameHeaderTitle", BuilderText("copy_title"), null);
+        SetBuilderLabel(inf.nameHeaderTitle, BuilderText("copy_title"), null);
         string prompt = BuilderText("name");
-        BuilderLabel("NamePrompt", prompt, null);
-        BuilderLabel("NameNotice", "", null);
-        ((TMP_Text)canvasControls.CopyName.placeholder).SetText(prompt);
-        FixedButton("NamePane", "CloseName", ExitCaption(), CloseCopyName, BuilderText("copy_close_hint"));
-        FixedButton("NamePane", "ConfirmName", BuilderText("confirm"), ConfirmCopyName, BuilderText("confirm_create_hint"));
+        SetBuilderLabel(inf.namePromptLabel, prompt, null);
+        SetBuilderLabel(inf.nameNoticeLabel, "", null);
+        ((TMP_Text)inf.copyNameInput.placeholder).SetText(prompt);
+        BindButton(pane, inf.closeNameButton, ExitCaption(), CloseCopyName, BuilderText("copy_close_hint"));
+        BindButton(pane, inf.confirmNameButton, BuilderText("confirm"), ConfirmCopyName, BuilderText("confirm_create_hint"));
     }
 
     private void CloseCopyName()
     {
-        canvasControls.CopyName.DeactivateInputField();
-        ClearBoardRows("NamePane");
-        Zone("NamePane").gameObject.SetActive(false);
+        var inf = BuilderCanvas.infoSection;
+        inf.copyNameInput.DeactivateInputField();
+        ClearRows(inf.namePaneRoot);
+        inf.namePaneRoot.gameObject.SetActive(false);
     }
 
     private void ConfirmCopyName()
@@ -510,13 +591,13 @@ public partial class scr_panel_Cellphone
         string name = CleanDeckText(builderInput);
         if (string.IsNullOrWhiteSpace(name))
         {
-            BuilderLabel("NameNotice", BuilderText("invalid"), null);
+            SetBuilderLabel(BuilderCanvas.infoSection.nameNoticeLabel, BuilderText("invalid"), null);
             return;
         }
         PersistDeck(() => {
             string previous = draft.Name;
             draft.Name = name;
-            try { SaveBuilderDeck(null, false); }
+            try { SaveBuilderDeck(null, copy: true); }
             catch { draft.Name = previous; throw; }
         });
     }
@@ -524,18 +605,18 @@ public partial class scr_panel_Cellphone
     private static string CleanDeckText(string value) =>
         (value ?? "").Replace("<", "").Replace(">", "").Trim();
 
-    private void DrawDeckInput(ref scr_menu_inputField panel, string id, string label, string value,
+    private void DrawDeckInput(ref scr_menu_inputField panel, scr_menu_inputField target, string label, string value,
         UnityEngine.Events.UnityAction<string> changed, string placeholder = null)
     {
         if (panel == null)
         {
-            panel = FixedPart<scr_menu_inputField>(id);
+            panel = target;
             panel.Grid.gameObject.SetActive(false);
             panel.inputField.onValueChanged.AddListener(changed);
         }
         panel.gameObject.SetActive(true);
         panel.inputField.gameObject.SetActive(true);
-        canvasControls.PlaceRow(panel.transform);
+        panel.transform.SetAsLastSibling();
         string prompt = BuilderText(label);
         panel.Text.SetText(prompt);
         ((TMP_Text)panel.inputField.placeholder).SetText(placeholder ?? prompt);
@@ -544,11 +625,12 @@ public partial class scr_panel_Cellphone
 
     private void DrawDeckDropdowns()
     {
-        const string zone = "InfoMenu";
+        var inf = BuilderCanvas.infoSection;
+        var menu = inf.infoMenuContent;
         if (rulesetDropdown == null)
         {
-            rulesetDropdown = Zone("RulesetDropdown").GetComponent<TMP_Dropdown>();
-            banlistDropdown = Zone("BanlistDropdown").GetComponent<TMP_Dropdown>();
+            rulesetDropdown = inf.rulesetDropdown;
+            banlistDropdown = inf.banlistDropdown;
             rulesetDropdown.onValueChanged.AddListener(index => {
                 if (draft == null || ReadOnlyDeck) return;
                 draft.Ruleset = (DuelDecks.Ruleset)index;
@@ -564,16 +646,20 @@ public partial class scr_panel_Cellphone
         banlistDropdown.gameObject.SetActive(!ReadOnlyDeck);
         if (ReadOnlyDeck)
         {
-            FixedLabel(zone, "InfoRules", BuilderText("info_ruleset", BuilderText("ruleset_" + draft.Ruleset)));
-            FixedLabel(zone, "InfoBanlist", BuilderText("info_banlist", BanlistLabel(draft.Banlist)));
+            BindLabel(menu, inf.infoRulesLabel, BuilderText("info_ruleset", BuilderText("ruleset_" + draft.Ruleset)));
+            inf.infoRulesLabel.transform.SetAsLastSibling();
+            BindLabel(menu, inf.infoBanlistLabel, BuilderText("info_banlist", BanlistLabel(draft.Banlist)));
+            inf.infoBanlistLabel.transform.SetAsLastSibling();
             return;
         }
 
-        FixedLabel(zone, "InfoRules", BuilderText("library_rules"), BuilderText("ruleset_hint"));
-        canvasControls.PlaceRow(rulesetDropdown.transform);
+        BindLabel(menu, inf.infoRulesLabel, BuilderText("library_rules"), BuilderText("ruleset_hint"));
+        inf.infoRulesLabel.transform.SetAsLastSibling();
+        rulesetDropdown.transform.SetAsLastSibling();
         SetRuleOptions(draft.Ruleset);
-        FixedLabel(zone, "InfoBanlist", BuilderText("library_banlist"), BuilderText("banlist_hint"));
-        canvasControls.PlaceRow(banlistDropdown.transform);
+        BindLabel(menu, inf.infoBanlistLabel, BuilderText("library_banlist"), BuilderText("banlist_hint"));
+        inf.infoBanlistLabel.transform.SetAsLastSibling();
+        banlistDropdown.transform.SetAsLastSibling();
         SetBanlistOptions(draft.Banlist, library ??= DuelDecks.List());
     }
 
@@ -604,34 +690,46 @@ public partial class scr_panel_Cellphone
 
     private void DrawBuilderInfo()
     {
-        const string zone = "InfoMenu";
+        var inf = BuilderCanvas.infoSection;
+        var menu = inf.infoMenuContent;
         DrawSignaturePreview(draft.Signatures);
-        ClearBoardRows(zone);
+        ClearRows(menu);
+        inf.infoNameLabel.gameObject.SetActive(false);
+        inf.infoDescriptionLabel.gameObject.SetActive(false);
+        inf.infoLine0Label.gameObject.SetActive(false);
+        inf.infoLine1Label.gameObject.SetActive(false);
+        inf.infoLine2Label.gameObject.SetActive(false);
         if (ReadOnlyDeck)
         {
-            FixedRoot("DeckNameInput").SetActive(false);
-            FixedRoot("DeckCommentInput").SetActive(false);
-            FixedLabel(zone, "InfoName", BuilderText("info_name", CurrentDeckTitle()));
-            FixedLabel(zone, "InfoDescription", string.IsNullOrWhiteSpace(draft.Description)
+            inf.deckNameInput.gameObject.SetActive(false);
+            inf.deckCommentInput.gameObject.SetActive(false);
+            BindLabel(menu, inf.infoNameLabel, BuilderText("info_name", CurrentDeckTitle()));
+            inf.infoNameLabel.transform.SetAsLastSibling();
+            BindLabel(menu, inf.infoDescriptionLabel, string.IsNullOrWhiteSpace(draft.Description)
                 ? BuilderText("info_description_empty") : BuilderText("info_description", draft.Description));
+            inf.infoDescriptionLabel.transform.SetAsLastSibling();
         }
         else
         {
-            DrawDeckInput(ref deckNameInput, "DeckNameInput", "name_label", draft.Name, value => {
+            DrawDeckInput(ref deckNameInput, inf.deckNameInput, "name_label", draft.Name, value => {
                 draft.Name = CleanDeckText(value);
+                ClearSaveNotice();
                 SetBuilderTitle();
             }, string.IsNullOrWhiteSpace(selectedDeck?.customName) ? selectedDeck?.name : null);
-            DrawDeckInput(ref deckCommentInput, "DeckCommentInput", "description_label", draft.Description,
-                value => draft.Description = CleanDeckText(value));
+            DrawDeckInput(ref deckCommentInput, inf.deckCommentInput, "description_label", draft.Description, value => {
+                draft.Description = CleanDeckText(value);
+                ClearSaveNotice();
+            });
         }
 
         DrawDeckDropdowns();
-        FixedLabel(zone, "InfoSignatures", BuilderText("info_signatures", draft.SignatureCount, DuelDecks.MaxSignatures),
+        BindLabel(menu, inf.infoSignaturesLabel, BuilderText("info_signatures", draft.SignatureCount, DuelDecks.MaxSignatures),
             BuilderText("signature_hint"));
-        const string names = "SignatureNames";
-        ClearBoardRows(names);
-        Zone(names).gameObject.SetActive(true);
-        canvasControls.PlaceRow(Zone(names));
+        inf.infoSignaturesLabel.transform.SetAsLastSibling();
+        var namesRow = inf.signatureNamesRow;
+        ClearRows(namesRow);
+        namesRow.gameObject.SetActive(true);
+        namesRow.SetAsLastSibling();
         var catalog = DuelCatalog.Current;
         for (int slot = 0; slot < DuelDecks.MaxSignatures; slot++)
         {
@@ -639,32 +737,46 @@ public partial class scr_panel_Cellphone
             var card = id == 0 ? null : catalog.AllCards.FirstOrDefault(c => c.id == id);
             string name = card == null ? BuilderText("empty_slot") : DuelNames.Card(card);
             string hint = card == null ? BuilderText("empty_slot_hint") : null;
-            BuilderLabel("SignatureName" + slot, name, hint);
+            SetBuilderLabel(inf.SignatureNameLabel(slot), name, hint);
             Callback remove = null;
             if (card != null && !ReadOnlyDeck)
                 remove = () => {
                     if (draft.ToggleSignature(id)) ShowBuilder(BuilderPage.Deck);
                 };
-            FixedButton(names, "ClearSignature" + slot, BuilderText("clear_ace"), remove,
+            BindButton(namesRow, inf.ClearSignatureButton(slot), BuilderText("clear_ace"), remove,
                 remove == null ? hint : BuilderText("clear_ace_hint", name));
         }
 
         int lineIndex = 0;
         foreach (string line in DeckBreakdownLines(draft.GetBreakdown()))
-            FixedLabel(zone, "InfoLine" + lineIndex++, line);
+        {
+            var lbl = inf.InfoLine(lineIndex++);
+            if (lbl != null)
+            {
+                BindLabel(menu, lbl, line);
+                lbl.transform.SetAsLastSibling();
+            }
+        }
     }
 
-    private void SaveAndExit()
+    private void ClearSaveNotice()
+    {
+        if (builderNotice == null || selectedDeck == null) return;
+        builderNotice = null;
+        SetBuilderLabel(BuilderCanvas.editorSection.editorNoticeLabel, BuilderText("controls"), null);
+    }
+
+    private void SaveCurrentDeck()
     {
         if (string.IsNullOrWhiteSpace(draft.Name) && (selectedDeck == null || !string.IsNullOrWhiteSpace(selectedDeck.customName)))
         {
             showingDeckInfo = true;
             ShowBuilder(BuilderPage.Deck, BuilderText("name_required"));
-            ((RectTransform)Zone("InfoMenu")).anchoredPosition = Vector2.zero;
+            BuilderCanvas.infoSection.infoMenuContent.anchoredPosition = Vector2.zero;
             deckNameInput.inputField.ActivateInputField();
             return;
         }
-        PersistDeck(() => SaveBuilderDeck(selectedDeck, true));
+        PersistDeck(() => SaveBuilderDeck(selectedDeck));
     }
 
     private void PersistDeck(System.Action operation)
@@ -673,19 +785,30 @@ public partial class scr_panel_Cellphone
         catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
         {
             Debug.LogWarning("Deck preset write failed: " + ex.Message);
-            if (CopyNameOpen) BuilderLabel("NameNotice", BuilderText("failed"), null);
+            if (CopyNameOpen) SetBuilderLabel(BuilderCanvas.infoSection.nameNoticeLabel, BuilderText("failed"), null);
             else ShowBuilder(builderPage, BuilderText("failed"));
         }
     }
 
-    private void SaveBuilderDeck(DuelDecks.Entry original, bool exit)
+    private void SaveBuilderDeck(DuelDecks.Entry original, bool copy = false)
     {
         string fileName = original?.fileName ?? DuelDecks.DeriveFileName(draft.Name, library ??= DuelDecks.List());
         selectedDeck = DuelDecks.Save(fileName, draft, original);
+        // Temporary calculator choices from a bundled deck do not belong to its writable copy.
+        goalOverrides.Clear();
         if (CopyNameOpen) CloseCopyName();
         CommitOpeningLearning(draft, selectedDeck.key);
         InvalidateDeckList();
-        ShowBuilder(exit ? BuilderPage.Library : BuilderPage.Deck, BuilderText(draft.Legal ? "saved" : "saved_draft"));
+        string notice = BuilderText(draft.Legal ? "saved" : "saved_draft");
+        if (original != null && !copy)
+        {
+            // Keep the deck's current selection, scroll position and undo history.
+            builderNotice = notice;
+            SetBuilderLabel(BuilderCanvas.editorSection.editorNoticeLabel, notice, null);
+            return;
+        }
+        // A new deck or copy changes the selected entry, so redraw the editor header.
+        ShowBuilder(BuilderPage.Deck, notice);
     }
 
     private static async void CommitOpeningLearning(DuelDecks.Draft saved, string key)
@@ -696,8 +819,8 @@ public partial class scr_panel_Cellphone
 
     private void DrawRelatedButton()
     {
-        ClearBoardRows("RelatedAction");
-        FixedButton("RelatedAction", "RelatedCards", BuilderText("related"), selectedCard == null ? null : () => {
+        var side = BuilderCanvas.sidebarSection;
+        BindButton(side.builderSwitch, side.relatedCards, BuilderText("related"), selectedCard == null ? null : () => {
             ResetBuilderSearch();
             relatedTo = selectedCard;
             ShowBuilder(BuilderPage.Deck);
@@ -708,27 +831,36 @@ public partial class scr_panel_Cellphone
     {
         showingDeckInfo = selectedCard == null || !showingDeckInfo;
         ShowBuilder(BuilderPage.Deck);
-        if (showingDeckInfo) ((RectTransform)Zone("InfoMenu")).anchoredPosition = Vector2.zero;
+        if (showingDeckInfo) BuilderCanvas.infoSection.infoMenuContent.anchoredPosition = Vector2.zero;
     }
 
     private void DrawBuilderDeck()
     {
+        var ed = BuilderCanvas.editorSection;
+        long start = BuilderClock();
         if (selectedDeck != null)
-            FixedButton("Header", "CopyDeck", BuilderText(ReadOnlyDeck ? "copy" : "duplicate"),
+            BindButton(ed.deckHeaderRow, ed.copyDeckButton, BuilderText(ReadOnlyDeck ? "copy" : "duplicate"),
                 OpenCopyName, BuilderText("copy_hint"));
+        else ed.copyDeckButton.gameObject.SetActive(false);
         if (!ReadOnlyDeck)
         {
-            FixedButton("Header", "SaveDeck", BuilderText("save_exit"), SaveAndExit, BuilderText("save_exit_hint"));
-            DropZone("Main", DropIntoDeck);
-            DropZone("Extra", DropIntoDeck);
-            DropZone("Side", DropIntoSide);
-            DropZone("Catalog", DropIntoCatalog);
+            string saveKey = selectedDeck?.custom == false ? "save_preset" : "save";
+            BindButton(ed.deckHeaderRow, ed.saveDeckButton, BuilderText(saveKey), SaveCurrentDeck, BuilderText(saveKey + "_hint"));
+            DropZone(ed.mainCards, DropIntoDeck);
+            DropZone(ed.extraCards, DropIntoDeck);
+            DropZone(ed.sideCards, DropIntoSide);
+            DropZone(ed.catalogContent, DropIntoCatalog);
         }
+        else ed.saveDeckButton.gameObject.SetActive(false);
         if (showingDeckInfo) DrawBuilderInfo();
         if (draft.Main > 0)
-            FixedButton("Header", "TestHand", BuilderText("probability"), SampleOpeningHand, BuilderText("probability_hint"));
+            BindButton(ed.deckHeaderRow, ed.testHandButton, BuilderText("probability"), SampleOpeningHand, BuilderText("probability_hint"));
+        else ed.testHandButton.gameObject.SetActive(false);
         DrawRelatedButton();
 
+        BuilderLog("DrawBuilderDeck header", start, showingDeckInfo ? "info" : null);
+        long tiles = BuilderClock();
+        ResetTileSteps();
         int spells = 0, traps = 0;
         foreach (var card in SortBuilderCards(DuelCatalog.Current.AllCards.Where(c => draft.Count(c.id) > 0 || draft.SideCount(c.id) > 0)))
         {
@@ -736,19 +868,23 @@ public partial class scr_panel_Cellphone
             if (card.type == "Spell Card") spells += count;
             if (card.type == "Trap Card") traps += count;
             for (int i = 0; i < count; ++i)
-                DrawBuilderTile(card.recipe == null ? "Main" : "Extra", card, !ReadOnlyDeck);
+                DrawBuilderTile(card.recipe == null ? ed.mainCards : ed.extraCards, card, !ReadOnlyDeck, i);
             for (int i = 0; i < draft.SideCount(card.id); ++i)
-                DrawBuilderTile("Side", card, !ReadOnlyDeck);
+                DrawBuilderTile(ed.sideCards, card, !ReadOnlyDeck, i);
         }
-        FixedLabel("MainTitle", "MainCount", BuilderText("main", draft.Main),
+        LogTileSteps("deck");
+        BuilderLog("DrawBuilderDeck tiles", tiles, null, draft.Main + draft.Extra + draft.Side);
+        SetBuilderLabel(ed.mainCountLabel, BuilderText("main", draft.Main),
             BuilderText(draft.Ruleset == DuelDecks.Ruleset.NoRules ? "rules_none" : "rules"));
-        FixedLabel("MainTitle", "MainStats", BuilderText("stats", draft.Main - spells - traps, spells, traps));
-        FixedLabel("ExtraTitle", "ExtraCount", BuilderText("extra", draft.Extra));
-        FixedLabel("ExtraTitle", "EditorNotice", builderNotice ?? BuilderText(ReadOnlyDeck ? "preset_hint" : "controls"));
-        FixedLabel("SideTitle", "SideCount", BuilderText("side", draft.Side));
-        FixedLabel("SideTitle", "DeckStatus", DeckStatus(draft.Issue));
+        SetBuilderLabel(ed.mainStatsLabel, BuilderText("stats", draft.Main - spells - traps, spells, traps), null);
+        SetBuilderLabel(ed.extraCountLabel, BuilderText("extra", draft.Extra), null);
+        SetBuilderLabel(ed.editorNoticeLabel, builderNotice ?? BuilderText(ReadOnlyDeck ? "preset_hint" : "controls"), null);
+        SetBuilderLabel(ed.sideCountLabel, BuilderText("side", draft.Side), null);
+        SetBuilderLabel(ed.deckStatusLabel, DeckStatus(draft.Issue), null);
         if (!ReadOnlyDeck && deckEdits.Count > 0)
-            FixedAction("SideTitle", "UndoEdit", BuilderText("undo"), UndoDeckEdit, BuilderText("undo_hint"));
+            BindButton(ed.editorPageRoot, ed.undoEditButton, BuilderText("undo"), UndoDeckEdit, BuilderText("undo_hint"));
+        else ed.undoEditButton.gameObject.SetActive(false);
+        BuilderLog("DrawBuilderDeck total", start);
     }
 
     private IEnumerable<Card> SortBuilderCards(IEnumerable<Card> cards)
@@ -780,8 +916,8 @@ public partial class scr_panel_Cellphone
             sampleHand.RemoveAt(index);
             RefreshEditedHand();
         }
-        Tile("Sample", card.id == 0 ? null : card,
-            card.id == 0 ? BuilderText("hand_any") : DuelNames.Card(card), Select, Inspect);
+        Tile(BuilderCanvas.testHandSection.sampleCards, card.id == 0 ? null : card,
+            card.id == 0 ? BuilderText("hand_any") : DuelNames.Card(card), Select, Inspect, isSample: true);
     }
 
     private void RefreshEditedHand()
@@ -813,35 +949,40 @@ public partial class scr_panel_Cellphone
     private void HideHandPicker()
     {
         if (handPickerInput != null) handPickerInput.gameObject.SetActive(false);
-        if (!cardZones.TryGetValue(HandPool, out var pool)) return;
-        if (pool.gameObject.activeSelf) ((RectTransform)Zone("HandResults")).anchoredPosition = Vector2.zero;
-        pool.gameObject.SetActive(false);
+        if (!liveBuilder) return;
+        var hand = BuilderCanvas.testHandSection;
+        if (hand.handPoolRoot == null) return;
+        if (hand.handPoolRoot.gameObject.activeSelf) hand.handResultsContent.anchoredPosition = Vector2.zero;
+        hand.handPoolRoot.gameObject.SetActive(false);
     }
 
     private void DrawHandPicker()
     {
-        const string zone = "HandResults";
-        var pool = Zone(HandPool);
-        if (!pool.gameObject.activeSelf) ((RectTransform)Zone(zone)).anchoredPosition = Vector2.zero;
-        ClearBoardRows(zone);
-        FixedLabel(zone, "HandEdit", BuilderText("hand_edit", sampleHand.Count), BuilderText("hand_edit_hint"));
-        FixedAction(zone, "HandClear", BuilderText("hand_clear"), sampleHand.Count == 0 ? (Callback)null : () => {
+        var hand = BuilderCanvas.testHandSection;
+        var results = hand.handResultsContent;
+        var pool = hand.handPoolRoot;
+        if (!pool.gameObject.activeSelf) results.anchoredPosition = Vector2.zero;
+        ClearRows(results);
+        BindLabel(results, hand.handEditLabel, BuilderText("hand_edit", sampleHand.Count), BuilderText("hand_edit_hint"));
+        hand.handEditLabel.transform.SetAsLastSibling();
+        BindButton(results, hand.handClear, BuilderText("hand_clear"), sampleHand.Count == 0 ? (Callback)null : () => {
             sampleHand.Clear();
             RefreshEditedHand();
-        }, BuilderText("hand_clear_hint"));
-        FixedAction(zone, "HandAddAny", BuilderText("hand_add_any"), sampleHand.Count >= draft.Main ? (Callback)null :
-            () => AddSample(AnyOpeningCard), BuilderText("hand_any_hint"));
-        DrawDeckInput(ref handPickerInput, "HandPickerInput", "hand_filter", handPickerFilter, value => {
+        }, BuilderText("hand_clear_hint")).transform.SetAsLastSibling();
+        BindButton(results, hand.handAddAny, BuilderText("hand_add_any"), sampleHand.Count >= draft.Main ? (Callback)null :
+            () => AddSample(AnyOpeningCard), BuilderText("hand_any_hint")).transform.SetAsLastSibling();
+        DrawDeckInput(ref handPickerInput, hand.handPickerInput, "hand_filter", handPickerFilter, value => {
             handPickerFilter = value;
             if (showingCombo && builderPage == BuilderPage.Hand) DrawHandPool();
         });
         pool.gameObject.SetActive(true);
-        canvasControls.PlaceRow(pool);
+        pool.SetAsLastSibling();
         DrawHandPool();
     }
 
     private void DrawHandPool()
     {
+        var pool = BuilderCanvas.testHandSection.handPoolContent;
         string query = handPickerFilter.Trim();
         foreach (var card in SortBuilderCards(DuelCatalog.Current.AllCards.Where(c => draft.MainCopies(c.id) > 0)))
         {
@@ -851,10 +992,10 @@ public partial class scr_panel_Cellphone
                 !card.id.ToString().Contains(query)) continue;
             int left = SampleRemaining(card.id);
             string caption = name + " " + BuilderText("hand_copies", left, draft.MainCopies(card.id));
-            Tile(HandPool, card, caption, left > 0 && sampleHand.Count < draft.Main ?
+            Tile(pool, card, caption, left > 0 && sampleHand.Count < draft.Main ?
                 () => AddSample(card) : (Callback)null, () => { selectedCard = card; Preview(card); });
         }
-        if (boardStrips.TryGetValue(HandPool, out var strip)) strip.Trim();
+        TrimStrip(pool);
     }
 
     private void SampleOpeningHand()
@@ -862,8 +1003,9 @@ public partial class scr_panel_Cellphone
         ClearCalculator();
         if (builderPage != BuilderPage.Hand)
         {
-            ((RectTransform)Zone("HandCalculator")).anchoredPosition = Vector2.zero;
-            ((RectTransform)Zone("HandResults")).anchoredPosition = Vector2.zero;
+            var hand = BuilderCanvas.testHandSection;
+            hand.handCalculatorContent.anchoredPosition = Vector2.zero;
+            hand.handResultsContent.anchoredPosition = Vector2.zero;
         }
         // Use a private random stream and a pool of copies, leaving campaign and duel RNG untouched.
         var pool = new List<Card>(draft.Main);
@@ -899,104 +1041,46 @@ public partial class scr_panel_Cellphone
     {
         var card = previewCard;
         if (card == null) return;
-        var details = (RectTransform)Zone("BuilderDetails");
+        var details = BuilderCanvas.sidebarSection.builderDetailsContent;
         details.gameObject.SetActive(true);
-        SetSlot("CardTitle", CardTitle(card, previewName));
         DrawCopyActions(card);
-        SetSlot("CardTypeData", CardTypeData(card));
-        SetSlot("CardStats", CardStats(card));
-        SetSlot("CardActorName", previewActor?.FullName);
-        SetSlot("CardDescription", Description(card));
-        var fields = DuelCatalog.Current.Fields;
-        var parents = fields.ParentCards(card.id);
-        var children = fields.ChildCards(card.id);
-        Links("MemberFields", "members_title", fields.Members(card.id));
-        Links("ReferenceFields", "references_title", fields.References(card.id).Where(key =>
-            !key.StartsWith("#", StringComparison.Ordinal) || !int.TryParse(key.Substring(1), out int id) ||
-            (!children.Contains(id) && !parents.Contains(id))));
-        Links("ExclusionFields", "exclusions_title", fields.Exclusions(card.id));
-        Family("ParentCards", "parents_title", parents);
-        Family("ChildCards", "children_title", children);
+        DrawCardSlots(card, relative => {
+            selectedCard = relative;
+            Preview(relative);
+        }, builderPage != BuilderPage.Deck ? (System.Action<string>)null : key => ToggleCardFilter(CardFilter.Series, key));
         DrawSignatureAction(card);
         details.anchoredPosition = Vector2.zero;
-
-        void Family(string slot, string heading, IReadOnlyList<int> ids)
-        {
-            ClearBoardRows(slot);
-            Zone(slot).gameObject.SetActive(ids.Count > 0);
-            if (ids.Count == 0) return;
-            FixedLabel(slot, slot + "Label", BuilderText(heading));
-            foreach (int id in ids)
-            {
-                var relative = DuelCatalog.Current.Definition(id);
-                string name = DuelNames.Card(relative);
-                Row(slot, name, () => {
-                    selectedCard = relative;
-                    Preview(relative);
-                }, BuilderText("preview_relative", name));
-            }
-        }
-
-        void SetSlot(string slot, string value)
-        {
-            bool show = !string.IsNullOrWhiteSpace(value);
-            Zone(slot).gameObject.SetActive(show);
-            if (show) FixedLabel(slot, slot + "Label", value);
-        }
-
-        void Links(string slot, string heading, IEnumerable<string> keys)
-        {
-            ClearBoardRows(slot);
-            var container = Zone(slot).gameObject;
-            bool populated = false;
-            foreach (var key in keys.OrderBy(fields.Label))
-            {
-                if (!populated)
-                {
-                    container.SetActive(true);
-                    FixedLabel(slot, slot + "Label", BuilderText(heading));
-                    populated = true;
-                }
-                string label = fields.Label(key);
-                string link = BuilderText("field_link", label);
-                if (builderPage != BuilderPage.Deck) Row(slot, link);
-                else Row(slot, link, () => {
-                    ToggleCardFilter(CardFilter.Series, key);
-                }, BuilderText("field_hint", label));
-            }
-            if (!populated) container.SetActive(false);
-        }
     }
 
     private void DrawCopyActions(Card card)
     {
-        const string zone = "CardCopyActions";
-        ClearBoardRows(zone);
+        var side = BuilderCanvas.sidebarSection;
+        var actions = side.cardCopyActions;
+        ClearRows(actions);
         bool editable = builderPage == BuilderPage.Deck && !ReadOnlyDeck;
-        Zone(zone).gameObject.SetActive(editable);
+        actions.gameObject.SetActive(editable);
         if (!editable) return;
         string name = DuelNames.Card(card);
-        FixedAction(zone, "AddCopy", BuilderText("copy_add"), () => ChangeDraft(card, DeckArea.Catalog, DeckArea.Active),
-            BuilderText("copy_add_hint", name));
-        FixedAction(zone, "RemoveCopy", BuilderText("copy_remove"), () => {
+        BindButton(actions, side.addCopy, BuilderText("copy_add"), () => ChangeDraft(card, DeckArea.Catalog, DeckArea.Active),
+            BuilderText("copy_add_hint", name)).transform.SetAsLastSibling();
+        BindButton(actions, side.removeCopy, BuilderText("copy_remove"), () => {
             if (draft.Count(card.id) > 0) ChangeDraft(card, DeckArea.Active, DeckArea.Catalog);
             else if (draft.SideCount(card.id) > 0) ChangeDraft(card, DeckArea.Side, DeckArea.Catalog);
-        }, BuilderText("copy_remove_hint", name));
+        }, BuilderText("copy_remove_hint", name)).transform.SetAsLastSibling();
     }
 
     private void DrawSignatureAction(Card card)
     {
-        const string zone = "CardSignature";
+        var side = BuilderCanvas.sidebarSection;
         previewActions = BuilderActions(card);
-        ClearBoardRows(zone);
-        ClearBoardRows("SignatureTitle");
         bool visible = previewActions.editing && !previewActions.readOnly && previewActions.owned;
-        Zone(zone).gameObject.SetActive(visible);
-        Zone("SignatureTitle").gameObject.SetActive(visible);
+        var buttons = side.signatureCards;
+        side.signatureTitleLabel.gameObject.SetActive(visible);
+        for (int i = 0; i < buttons.Count; i++) buttons[i].gameObject.SetActive(visible);
         if (!visible) return;
-        FixedLabel("SignatureTitle", "SignatureTitleLabel", BuilderText("signature_title"), BuilderText("signature_hint"));
+        SetBuilderLabel(side.signatureTitleLabel, BuilderText("signature_title"), BuilderText("signature_hint"));
         string name = DuelNames.Card(card);
-        for (int index = 0; index < SignatureButtons.Length; index++)
+        for (int index = 0; index < buttons.Count; index++)
         {
             int slot = index;
             string label = slot.ToString();
@@ -1005,23 +1089,45 @@ public partial class scr_panel_Cellphone
                 : previous == 0 ? BuilderText("signature_slot_set", label, name)
                 : BuilderText("signature_slot_replace", label, name,
                     DuelNames.Card(DuelCatalog.Current.AllCards.First(c => c.id == previous)));
-            FixedButton(zone, SignatureButtons[slot], label, () => {
+            BindButton(side.builderSwitch, buttons[slot], label, () => {
                 if (draft.ToggleSignature(card.id, slot)) ShowBuilder(BuilderPage.Deck);
             }, hint, toggled: previous == card.id);
         }
     }
 
-    private void DrawBuilderTile(string zone, Card card, bool editable)
+    // The deck copy selected for the art buttons, kept across redraws of the builder.
+    private (Card card, string key, Func<string> read, System.Action<string> write) selectedArt;
+
+    // A copy is the n-th tile of its card in Main/Extra or Side. A preview copy carries a fixed art choice.
+    private void DrawBuilderTile(Transform parent, Card card, bool editable, int copy = -1, string previewArt = null)
     {
-        bool catalog = zone == "Catalog";
+        var b = BuilderCanvas;
+        bool catalog = parent == b.editorSection.catalogContent;
+        bool isSide = parent == b.editorSection.sideCards;
+        bool isPreview = parent == b.librarySection.previewMainCards ||
+            parent == b.librarySection.previewExtraCards || parent == b.librarySection.previewSideCards;
         bool browsingLibrary = builderPage == BuilderPage.Library;
         string label = DuelNames.Card(card);
-        var source = catalog ? DeckArea.Catalog : zone == "Side" ? DeckArea.Side : DeckArea.Active;
+        var source = catalog ? DeckArea.Catalog : isSide ? DeckArea.Side : DeckArea.Active;
         int copies = catalog && draft != null ? draft.TotalCopies(card) : 0;
+        bool sideCopy = source == DeckArea.Side;
+        var ownDraft = draft;
+        Func<string> readArt = null;
+        System.Action<string> writeArt = null;
+        string artKey = null;
+        if (isPreview) readArt = () => previewArt;
+        else if (!catalog && copy >= 0 && ownDraft != null)
+        {
+            artKey = parent.name + ":" + card.id + ":" + copy;
+            readArt = () => ownDraft.Art(card.id, copy, sideCopy);
+            // A preset is saved only after copying it, so its copies keep their art.
+            if (editable) writeArt = choice => ownDraft.SetArt(card.id, copy, sideCopy, choice);
+        }
         void SelectCard()
         {
             if (catalog) CloseCardFilters();
             if (builderPage == BuilderPage.Hand) showingDeckInfo = false;
+            selectedArt = (card, artKey, artKey == null ? null : readArt, writeArt);
             if (showingDeckInfo && builderPage == BuilderPage.Deck)
             {
                 showingDeckInfo = false;
@@ -1031,7 +1137,7 @@ public partial class scr_panel_Cellphone
             }
             bool first = selectedCard == null;
             selectedCard = card;
-            Preview(card);
+            Preview(card, CardActor(card), null, -1, artKey, artKey == null ? null : readArt, writeArt);
             if (first && builderPage == BuilderPage.Deck) DrawRelatedButton();
         }
         Callback rightClick = null;
@@ -1039,8 +1145,8 @@ public partial class scr_panel_Cellphone
         System.Action<string> drop = null;
         if (editable)
         {
-            if (!catalog) rightClick = () => ChangeDraft(card, source, DeckArea.Catalog);
-            drag = source + ":" + card.id;
+            if (!catalog) rightClick = () => ChangeDraft(card, source, DeckArea.Catalog, copy);
+            drag = source + ":" + card.id + (catalog || copy < 0 ? "" : ":" + copy);
             if (catalog) drop = DropIntoCatalog;
             else if (source == DeckArea.Side) drop = DropIntoSide;
             else drop = DropIntoDeck;
@@ -1049,8 +1155,9 @@ public partial class scr_panel_Cellphone
             CloseCardFilters();
             if (editable) ChangeDraft(card, DeckArea.Catalog, DeckArea.Active);
         };
-        Tile(zone, card, label, browsingLibrary ? null : (Callback)SelectCard, rightClick, null, drag, drop,
-            deckCopies: copies, copiesMaxed: copies > 0 && copies >= draft.CopyLimit(card));
+        Tile(parent, card, label, browsingLibrary ? null : (Callback)SelectCard, rightClick, null, drag, drop,
+            deckCopies: copies, copiesMaxed: copies > 0 && copies >= draft.CopyLimit(card), readArt: readArt,
+            fixedArt: catalog);
     }
 
     private enum DeckArea { Catalog, Active, Side }
@@ -1062,23 +1169,32 @@ public partial class scr_panel_Cellphone
 
     private void DropBuilderCard(string payload, DeckArea destination)
     {
-        int split = payload?.IndexOf(':') ?? -1;
-        if (split <= 0 || !Enum.TryParse(payload.Substring(0, split), out DeckArea source) ||
-            !int.TryParse(payload.Substring(split + 1), out int id)) return;
+        // Area:id, or Area:id:copy for a deck copy.
+        var parts = payload?.Split(':');
+        if (parts == null || parts.Length < 2 || !Enum.TryParse(parts[0], out DeckArea source) ||
+            !int.TryParse(parts[1], out int id)) return;
+        int copy = parts.Length > 2 && int.TryParse(parts[2], out int n) ? n : -1;
         var card = DuelCatalog.Current.AllCards.FirstOrDefault(c => c.id == id);
-        if (card != null) ChangeDraft(card, source, destination);
+        if (card != null) ChangeDraft(card, source, destination, copy);
     }
 
-    private bool TransferCard(Card card, DeckArea from, DeckArea to)
+    // A negative copy is the last one. A moved copy keeps its art.
+    private bool TransferCard(Card card, DeckArea from, DeckArea to, int copy = -1)
     {
         if (from == DeckArea.Catalog) return to == DeckArea.Side ? draft.AddSide(card) : draft.Add(card);
-        if (to == DeckArea.Catalog) return from == DeckArea.Side ? draft.RemoveSide(card.id) : draft.Remove(card.id);
-        return draft.Move(card, to == DeckArea.Side);
+        if (to == DeckArea.Catalog) return from == DeckArea.Side ? draft.RemoveSide(card.id, copy) : draft.Remove(card.id, copy);
+        return draft.Move(card, to == DeckArea.Side, copy);
     }
 
-    private void ChangeDraft(Card card, DeckArea from, DeckArea to)
+    private void ChangeDraft(Card card, DeckArea from, DeckArea to, int copy = -1)
     {
         if (builderPage != BuilderPage.Deck || ReadOnlyDeck || from == to) return;
+        long start = BuilderClock();
+        // The removed copy's art returns with an undo.
+        string removedArt = to == DeckArea.Catalog && from != DeckArea.Catalog
+            ? draft.Art(card.id, copy >= 0 ? copy : (from == DeckArea.Side ? draft.SideCount(card.id) : draft.Count(card.id)) - 1,
+                from == DeckArea.Side)
+            : null;
         // Removing the last active copy also clears the ace slot and hand categories.
         int ace = -1;
         List<DeckProbability.Category> categories = null;
@@ -1088,14 +1204,17 @@ public partial class scr_panel_Cellphone
                 if (draft.Signatures[i] == card.id) ace = i;
             categories = draft.Categories.Where(c => c.CardIds.Contains(card.id)).ToList();
         }
-        if (!TransferCard(card, from, to))
+        if (!TransferCard(card, from, to, copy))
         {
             if (from == DeckArea.Catalog)
                 ShowBuilder(BuilderPage.Deck, BuilderText(DuelDecks.Deckable(card) ? "copy_limit" : "generated"));
             return;
         }
+        // Copy indexes shift after a change, so the art buttons fall back to the card's default.
+        if (selectedArt.card == card) selectedArt = default;
+        if (previewCard == card && previewArtKey != null) Preview(card);
         deckEdits.Push(() => {
-            if (to == DeckArea.Catalog) draft.RestoreRemovedCopy(card, from == DeckArea.Side);
+            if (to == DeckArea.Catalog) draft.RestoreRemovedCopy(card, from == DeckArea.Side, removedArt);
             else if (!TransferCard(card, to, from)) return;
             if (ace >= 0 && SignatureAt(ace) == 0) draft.ToggleSignature(card.id, ace);
             if (categories != null)
@@ -1104,18 +1223,21 @@ public partial class scr_panel_Cellphone
                         category.CardIds.Add(card.id);
         });
         ShowBuilder(BuilderPage.Deck);
+        BuilderLog("ChangeDraft", start, from + "->" + to);
     }
 
     private void UndoDeckEdit()
     {
         if (ReadOnlyDeck || deckEdits.Count == 0) return;
         deckEdits.Pop().Invoke();
+        selectedArt = default;
+        if (previewCard != null && previewArtKey != null) Preview(previewCard);
         ShowBuilder(BuilderPage.Deck);
     }
 
-    private void BuilderLabel(string zone, string text, string hint)
+    private static void SetBuilderLabel(scr_HoverableText label, string text, string hint)
     {
-        var label = Zone(zone).GetComponent<scr_HoverableText>();
+        if (label == null) return;
         label.gameObject.SetActive(true);
         label.SetText(text);
         label.SetExternalTooltip(hint);
@@ -1123,33 +1245,43 @@ public partial class scr_panel_Cellphone
 
     private void DrawBuilderCatalog()
     {
+        var ed = BuilderCanvas.editorSection;
+        long start = BuilderClock();
         BindBuilderSearch();
-        BuilderLabel("SearchLabel", BuilderText("search_label"), BuilderText("search_hint"));
-        FixedButton("Search", "Filters", BuilderText("filters", conditions.Count),
+        SetBuilderLabel(ed.searchSummaryLabel, BuilderText("search_label"), BuilderText("search_hint"));
+        BindButton(ed.editorPageRoot, ed.filtersButton, BuilderText("filters", conditions.Count),
             ToggleCardFilters, BuilderText("filters_hint"));
         Callback clear = conditions.Count > 0 || relatedTo != null ? ClearCardFilters : (Callback)null;
-        FixedButton("Search", "ClearSearch", BuilderText("clear"), clear, BuilderText("reset"));
+        BindButton(ed.editorPageRoot, ed.clearSearchButton, BuilderText("clear"), clear, BuilderText("reset"));
         bool resetScroll = catalogDirty || cachedCatalog == null;
         if (resetScroll)
         {
-            var catalog = DuelCatalog.Current;
-            var matches = SearchableCards(catalog, MatchesBuilderText).Where(card =>
-                (relatedTo == null || RelatedCards(card, relatedTo)) && MatchesCardFilters(card, catalog, conditions));
-            cachedCatalog = SortBuilderCards(matches).ToList();
+            long step = BuilderClock();
+            cachedCatalog = FilteredCatalog(DuelCatalog.Current, MatchesBuilderText, relatedTo, conditions);
             catalogDirty = false;
+            BuilderLog("FilteredCatalog", step, "filters=" + conditions.Count, cachedCatalog.Count);
         }
         var results = cachedCatalog;
         string count = BuilderText("result_count", results.Count);
         if (relatedTo != null) count = BuilderText("related_count", DuelNames.Card(relatedTo), count);
         else if (!string.IsNullOrEmpty(builderSearch)) count = BuilderText("query_count", builderSearch, count);
-        BuilderLabel("SearchTitle", relatedTo == null ? BuilderText("search_title", results.Count)
+        SetBuilderLabel(ed.searchTitleLabel, relatedTo == null ? BuilderText("search_title", results.Count)
             : BuilderText("related_title", DuelNames.Card(relatedTo)), count);
         BindBuilderGrid(results, !ReadOnlyDeck, resetScroll);
+        BuilderLog("DrawBuilderCatalog", start, resetScroll ? "refiltered" : "cached", results.Count);
+    }
+
+    private static List<Card> FilteredCatalog(DeckCatalog catalog, Func<Card, bool> matchesText,
+        Card relatedTo, Dictionary<CardFilter, HashSet<string>> conditions)
+    {
+        return SearchableCards(catalog, matchesText).Where(card =>
+            (relatedTo == null || RelatedCards(card, relatedTo)) && MatchesCardFilters(card, catalog, conditions)).ToList();
     }
 
     private static bool RelatedCards(Card card, Card other)
     {
-        if (card.id == other.id) return false;
+        // The selected card stays in its own related list.
+        if (card.id == other.id) return true;
         if (card.name == other.name || (card.alias > 0 ? card.alias : card.id) ==
             (other.alias > 0 ? other.alias : other.id)) return true;
         return DuelCatalog.Current.Fields.Related(card.id, other.id);
@@ -1163,13 +1295,18 @@ public partial class scr_panel_Cellphone
         {
             case CardFilter.Type: yield return card.type; break;
             case CardFilter.Race:
-                if (!spellTrap) yield return card.race;
+                if (card.race == MistEra.Duels.CardFilter.ScaledBeast)
+                {
+                    yield return "Reptile";
+                    yield return "Dinosaur";
+                }
+                else if (!spellTrap) yield return card.race;
                 break;
             case CardFilter.SpellTrap:
                 if (spellTrap) yield return card.race;
                 break;
             case CardFilter.Ability:
-                if (card.tuner || HasTrait("Tuner")) yield return "Tuner";
+                if (DuelFaceLabels.IsTuner(card)) yield return "Tuner";
                 if (card.specialOnly || HasTrait("Special Summon")) yield return "SpecialOnly";
                 if (HasTrait("Pendulum")) yield return "Pendulum";
                 if (HasTrait("Flip")) yield return "Flip";

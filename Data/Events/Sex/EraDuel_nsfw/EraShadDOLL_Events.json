@@ -85,7 +85,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59530_EraShadDOLLミドラーシュ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
@@ -207,30 +207,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59532_EraShadDOLLネフィリム.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 300) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 600) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 1200) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 1500) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 3000)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "59532_EraShadDOLLネフィリム.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 300) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 600) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 1200) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 1500) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 3000)"
               },
               {
                 "option": "command unavailable or refused",
@@ -340,30 +332,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_oral_kiss_tongue",
-                "Results": [
+                "option": "execute com_sex_oral_kiss",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_oral_kiss_tongue",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_kiss",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
               },
               {
                 "option": "command unavailable or refused",
@@ -384,30 +368,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
               },
               {
                 "option": "command unavailable or refused",
@@ -517,30 +493,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_B_force",
-                "Results": [
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79530_Era影牢の呪縛.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, RESULT:1) ; CALL EROTIC_MOVE(\"亀甲縛り\", 調教対象, -1, 50) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, 500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "79530_Era影牢の呪縛.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, RESULT:1) ; CALL EROTIC_MOVE(\"亀甲縛り\", 調教対象, -1, 50) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, 500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -561,30 +529,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79530_Era影牢の呪縛.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, RESULT:1) ; CALL EROTIC_MOVE(\"亀甲縛り\", 調教対象, -1, 50) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, 500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79530_Era影牢の呪縛.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, RESULT:1) ; CALL EROTIC_MOVE(\"亀甲縛り\", 調教対象, -1, 50) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, 500)"
               },
               {
                 "option": "command unavailable or refused",

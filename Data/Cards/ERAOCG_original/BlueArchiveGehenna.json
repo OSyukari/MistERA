@@ -1,0 +1,695 @@
+{
+  "Cards": {
+    "modules": {
+      "BlueArchiveGehenna": {
+        "order": 403,
+        "data": [
+          {
+            "id": 6025,
+            "eraocgId": 6025,
+            "name": "Gourmet Research Society Akari",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1800,
+            "def": 1000,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "GourmetResearch"],
+            "eraGender": "Female",
+            "desc": "①: During your Main Phase: You can destroy 1 \"Gehenna Academy\" monster in your Deck, then increase this card's Level by 2. ②: During your turn, if this card is destroyed by battle or card effect: You can Special Summon 1 \"Gourmet Research Society Akari\" from your GY, and if you do, its ATK/DEF become 0. You can only use each effect of \"Gourmet Research Society Akari\" once per turn.",
+            "abilities": [
+              {
+                "id": "destroyDeckBoost",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Destroy", "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "Gehenna", "monster": true } } },
+                  { "$type": "Modify", "use": "Source", "change": "Level", "amount": 2, "duration": "UntilLeaves", "ifSuccess": true }
+                ]
+              },
+              {
+                "id": "reviveZero",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "ownTurn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "GourmetSelfReviveZero" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6026,
+            "eraocgId": 6026,
+            "name": "Gourmet Research Society Junko",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1800,
+            "def": 1000,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "GourmetResearch"],
+            "eraGender": "Female",
+            "desc": "①: During your Main Phase: You can add 1 \"Gourmet Research Society\" monster from your Deck to your hand, destroy 1 card in your hand or on your field, then increase this card's Level by 2. ②: During your turn, if this card is destroyed by battle or card effect: You can Special Summon 1 \"Gourmet Research Society Junko\" from your GY, and if you do, its ATK/DEF become 0. You can only use each effect of \"Gourmet Research Society Junko\" once per turn.",
+            "abilities": [
+              {
+                "id": "searchPopBoost",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "GourmetResearch", "monster": true } } },
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Destroy", "ifSuccess": true, "choice": { "zone": "Hand", "also": ["Monster", "BackRow"], "side": "Mine" } },
+                  { "$type": "Modify", "use": "Source", "change": "Level", "amount": 2, "duration": "UntilLeaves", "ifSuccess": true }
+                ]
+              },
+              {
+                "id": "reviveZero",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "ownTurn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "GourmetSelfReviveZero" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6027,
+            "eraocgId": 6027,
+            "name": "Gourmet Research Society Izumi",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1800,
+            "def": 1000,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "GourmetResearch"],
+            "eraGender": "Female",
+            "desc": "①: During your Main Phase: You can add 1 \"Gehenna Academy\" card from your GY to your hand, destroy 1 card in your hand or on your field, then increase this card's Level by 2. ②: During your turn, if this card is destroyed by battle or card effect: You can Special Summon 1 \"Gourmet Research Society Izumi\" from your GY, and if you do, its ATK/DEF become 0. You can only use each effect of \"Gourmet Research Society Izumi\" once per turn.",
+            "abilities": [
+              {
+                "id": "recoverPopBoost",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "choice": { "zone": "Graveyard", "side": "Mine", "filter": { "tag": "Gehenna" } } },
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Destroy", "ifSuccess": true, "choice": { "zone": "Hand", "also": ["Monster", "BackRow"], "side": "Mine" } },
+                  { "$type": "Modify", "use": "Source", "change": "Level", "amount": 2, "duration": "UntilLeaves", "ifSuccess": true }
+                ]
+              },
+              {
+                "id": "reviveZero",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "ownTurn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "GourmetSelfReviveZero" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6028,
+            "eraocgId": 6028,
+            "name": "Gourmet Research Society President Haruna",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2400,
+            "def": 1000,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "GourmetResearch"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                { "min": 2, "max": 2, "anyOf": [{ "race": "Fiend", "monster": true }] }
+              ]
+            },
+            "desc": "2 Level 6 Fiend monsters. ①: If this card is Xyz Summoned: You can destroy 1 card in your hand or on your field, and if you do, your opponent destroys the monster with the highest ATK in their hand or on their field. ②: During your opponent's turn, when a monster effect is activated (Quick Effect): You can detach 1 material from this card, then target 1 card on the field; negate that activation and destroy the targeted card, then if the destroyed card was a monster whose ATK, DEF, or Level/Rank/Link differed from its original value, you can Special Summon 1 \"Gourmet Research Society\" monster from your GY and have it gain ATK equal to the destroyed monster's ATK. You can only use each effect of \"Gourmet Research Society President Haruna\" once per turn.",
+            "abilities": [
+              {
+                "id": "xyzPop",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HarunaXyzPop" }
+                ]
+              },
+              {
+                "id": "negateAndPop",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Response",
+                "response": "Monster",
+                "opponentTurn": true,
+                "limit": "NameTurn",
+                "detach": 1,
+                "cost": { "zone": "Attached", "attachedToSelf": true },
+                "payTo": "Graveyard",
+                "target": { "zone": "Monster", "also": ["BackRow"], "side": "Either" },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HarunaNegateDestroyRevive" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6029,
+            "eraocgId": 6029,
+            "name": "Hot Springs Development Dept. Megu",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1800,
+            "def": 1000,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "HotSpringsDept"],
+            "eraGender": "Female",
+            "desc": "You can only use each of the ① and ③ effects of \"Hot Springs Development Dept. Megu\" once per turn. ①: If this card is Normal or Special Summoned: You can Set 1 \"Gehenna Academy\" Spell/Trap directly from your Deck, but it cannot be activated while Set by this effect. ②: While you control a \"Hot Springs Development Dept.\" Spell/Trap, increase this card's Level by 2. ③: You can target 1 card in either player's Spell & Trap Zone; destroy it.",
+            "abilities": [
+              {
+                "id": "setLocked",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "megu_set",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "MeguSetLocked" }
+                ]
+              },
+              {
+                "id": "setLockedSpecial",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "megu_set",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "MeguSetLocked" }
+                ]
+              },
+              {
+                "id": "popST",
+                "displayNumber": 3,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "target": { "zone": "BackRow", "side": "Either" },
+                "steps": [
+                  { "$type": "Move", "use": "Target", "to": "Graveyard", "reason": "Destroy" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6030,
+            "eraocgId": 6030,
+            "name": "Hot Springs Development Dept. Head Kasumi",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 1000,
+            "def": 2400,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "HotSpringsDept"],
+            "eraGender": "Female",
+            "generatedCards": [106030],
+            "recipe": {
+              "kind": "Xyz",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                { "min": 2, "max": 2, "anyOf": [{ "race": "Fiend", "monster": true }] }
+              ]
+            },
+            "desc": "2 Level 6 Fiend monsters. Once per turn, if a \"Hot Springs Development Dept.\" Spell/Trap is on the field, you can also Xyz Summon \"Hot Springs Development Dept. Head Kasumi\" using 1 Level 6 Fiend monster you control as material. ①: You can target 1 card in either player's Spell & Trap Zone; destroy it, and place 1 \"Hot Spring Token\" face-up in its controller's Spell & Trap Zone. ②: When a Spell/Trap effect is activated (Quick Effect): You can detach 1 material from this card; negate the activation, destroy it, and place 1 \"Hot Spring Token\" face-up in its controller's Spell & Trap Zone. You can only use each effect of \"Hot Springs Development Dept. Head Kasumi\" once per turn.",
+            "abilities": [
+              {
+                "id": "popPlaceHotSpring",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "target": { "zone": "BackRow", "side": "Either" },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "KasumiPopHotSpring" }
+                ]
+              },
+              {
+                "id": "negateSpellHotSpring",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Response",
+                "respondsToType": "Spell Card",
+                "limit": "NameTurn",
+                "sharedLimit": "kasumi_negate",
+                "detach": 1,
+                "cost": { "zone": "Attached", "attachedToSelf": true },
+                "payTo": "Graveyard",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "KasumiNegateHotSpring" }
+                ]
+              },
+              {
+                "id": "negateTrapHotSpring",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Response",
+                "respondsToType": "Trap Card",
+                "limit": "NameTurn",
+                "sharedLimit": "kasumi_negate",
+                "detach": 1,
+                "cost": { "zone": "Attached", "attachedToSelf": true },
+                "payTo": "Graveyard",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "KasumiNegateHotSpring" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 106030,
+            "name": "Hot Spring Token",
+            "type": "Token",
+            "race": "Continuous",
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "HotSpringsDept"],
+            "desc": "Continuous Spell Token placed in the Spell & Trap Zone. Vanishes when it leaves the field. ①: Monsters you control gain 100 ATK. ②: During your opponent's End Phase, this card vanishes.",
+            "abilities": []
+          },
+          {
+            "id": 6031,
+            "eraocgId": 6031,
+            "name": "Prefect Team Chinatsu",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 1600,
+            "def": 2200,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "PrefectTeam"],
+            "eraGender": "Female",
+            "desc": "①: You can discard this card; add 1 \"Gehenna Prefect Team\" monster from your Deck to your hand, except \"Prefect Team Chinatsu\". ②: During your turn, if a monster(s) you control is destroyed: You can discard 1 card; Special Summon this card and 1 monster with the same name as that destroyed monster from your GY (they become Level 6, their ATK/DEF become 0, and their effects are negated), also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Xyz Monsters. You can only use each effect of \"Prefect Team Chinatsu\" once per turn.",
+            "abilities": [
+              {
+                "id": "discardSearch",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "cost": { "zone": "Hand", "side": "Mine", "self": true },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "PrefectTeam", "monster": true, "exceptId": 6031 } } }
+                ]
+              },
+              {
+                "id": "revivePair",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Mine",
+                "eventFilter": { "monster": true },
+                "ownTurn": true,
+                "limit": "NameTurn",
+                "cost": { "zone": "Hand", "side": "Mine" },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "ChinatsuRevivePair" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6032,
+            "eraocgId": 6032,
+            "name": "Prefect Team Iori",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2200,
+            "def": 1600,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "PrefectTeam"],
+            "eraGender": "Female",
+            "desc": "①: If you control no monsters, or control a \"Gehenna Academy\" Xyz Monster: You can Special Summon this card from your hand, then destroy 1 card in your hand or on your field. ②: You can target 1 monster your opponent controls; destroy it, and if you do, destroy 1 card in your hand or on your field. You can only use each effect of \"Prefect Team Iori\" once per turn.",
+            "abilities": [
+              {
+                "id": "ssNoMonster",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "sharedLimit": "iori_ss",
+                "absent": { "zone": "Monster", "side": "Mine" },
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" },
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Destroy", "ifSuccess": true, "choice": { "zone": "Hand", "also": ["Monster", "BackRow"], "side": "Mine" } }
+                ]
+              },
+              {
+                "id": "ssWithGehennaXyz",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "sharedLimit": "iori_ss",
+                "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Gehenna", "type": "XYZ Monster" } },
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" },
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Destroy", "ifSuccess": true, "choice": { "zone": "Hand", "also": ["Monster", "BackRow"], "side": "Mine" } }
+                ]
+              },
+              {
+                "id": "popOppAndSelf",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "target": { "zone": "Monster", "side": "Opponent" },
+                "steps": [
+                  { "$type": "Move", "use": "Target", "to": "Graveyard", "reason": "Destroy" },
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Destroy", "ifSuccess": true, "choice": { "zone": "Hand", "also": ["Monster", "BackRow"], "side": "Mine" } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6033,
+            "eraocgId": 6033,
+            "eraCharacter": "Campaign1_Char_Ako",
+            "name": "Prefect Team Ako",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 6,
+            "atk": 2000,
+            "def": 2000,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "PrefectTeam"],
+            "eraGender": "Female",
+            "recipe": { "kind": "Xyz", "min": 2, "max": 2 },
+            "desc": "2 Level 6 monsters. ①: You can detach 1 material from this card; add 1 \"Gehenna Academy\" Spell/Trap from your Deck to your hand. ②: If \"Prefect Team Head Hina\" is Special Summoned to your field: You can attach the top card of your Deck to this card as Xyz Material, and this card becomes Awakened. ③: When a monster(s) is Special Summoned to your opponent's field: You can detach 1 material from this card; that monster cannot be used as material for a Special Summon, also if this card is Awakened, negate its effects. You can only use each effect of \"Prefect Team Ako\" once per turn.",
+            "abilities": [
+              {
+                "id": "searchGehennaST",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "detach": 1,
+                "cost": { "zone": "Attached", "attachedToSelf": true },
+                "payTo": "Graveyard",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "Gehenna", "spellTrap": true } } }
+                ]
+              },
+              {
+                "id": "awaken",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Mine",
+                "eventFilter": { "cardId": 6034 },
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "AkoAwaken" }
+                ]
+              },
+              {
+                "id": "lockSummon",
+                "displayNumber": 3,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Opponent",
+                "limit": "NameTurn",
+                "detach": 1,
+                "cost": { "zone": "Attached", "attachedToSelf": true },
+                "payTo": "Graveyard",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "AkoLockSummon" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6034,
+            "eraocgId": 6034,
+            "name": "Prefect Team Head Hina",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 10,
+            "atk": 3000,
+            "def": 3000,
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "PrefectTeam"],
+            "eraGender": "Female",
+            "supportRules": { "uniqueControl": true },
+            "recipe": {
+              "kind": "Xyz",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                { "min": 2, "max": 2, "anyOf": [{ "race": "Fiend", "monster": true }] }
+              ]
+            },
+            "desc": "2 Level 10 Fiend monsters. Once per turn, if 5 or more cards were destroyed this turn, you can also Xyz Summon this card by destroying 1 or more non-\"Gehenna Prefect Team\" \"Gehenna Academy\" cards you control. You can only control 1 \"Prefect Team Head Hina\". You can only use each of the ① and ③ effects of \"Prefect Team Head Hina\" once per turn. ①: If this card is Xyz Summoned: You can attach cards from your GY (or top of your Deck) as Xyz Material up to the number of cards destroyed this turn, then this card gains 500 ATK for each of its Xyz Materials, and is banished during the End Phase. ②: Cannot be destroyed by battle or card effects, inflicts piercing battle damage, and while you control this face-up card, only this card can declare attacks. ③: If this card leaves the field or is banished: You can return 1 \"Prefect Team Head Hina\" from your GY or Banished to the Extra Deck; Special Summon 2 differently-named Rank 6 or lower \"Gehenna Academy\" Xyz Monsters (whose names you do not control) from your Extra Deck or GY, and attach the top card of your Deck to each as Xyz Material.",
+            "abilities": [
+              {
+                "id": "powerUp",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HinaXyzPowerUp" }
+                ]
+              },
+              {
+                "id": "floatGrave",
+                "displayNumber": 3,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "eventFrom": "Monster",
+                "limit": "NameTurn",
+                "sharedLimit": "hina_float",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HinaFloat" }
+                ]
+              },
+              {
+                "id": "floatBanished",
+                "displayNumber": 3,
+                "from": "Banished",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "hina_float",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HinaFloat" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65915,
+            "eraocgId": 65915,
+            "name": "Even at the Cost of Life for That Taste",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "GourmetResearch"],
+            "desc": "You can only activate 1 \"Even at the Cost of Life for That Taste\" per turn, and you can only use its ③ effect once per turn. ①: When this card is activated: Destroy 1 \"Gourmet Research Society\" monster in your Deck. ②: \"Gourmet Research Society\" monsters you control whose ATK, DEF, or Level/Rank/Link differ from their original values are unaffected by Spell/Trap effects. ③: If this card is destroyed: You can Special Summon 1 \"Gehenna Academy\" monster from your GY.",
+            "abilities": [
+              {
+                "id": "openDestroy",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Destroy", "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "GourmetResearch", "monster": true } } }
+                ]
+              },
+              {
+                "id": "reviveOnDestroy",
+                "displayNumber": 3,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Monster", "reason": "Summon", "choice": { "zone": "Graveyard", "side": "Mine", "filter": { "tag": "Gehenna", "monster": true } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65916,
+            "eraocgId": 65916,
+            "name": "Starting a Hot Spring Begins with Explosions!",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "HotSpringsDept"],
+            "generatedCards": [106030],
+            "desc": "You can only activate 1 \"Starting a Hot Spring Begins with Explosions!\" per turn, and you can only use its ③ effect once per turn. ①: When this card is activated: Special Summon 1 \"Hot Springs Development Dept.\" monster from your Deck (or any \"Gehenna Academy\" monster if a \"Hot Spring Token\" is in either Spell & Trap Zone), and its ATK/DEF become 0. ②: \"Hot Springs Development Dept.\" monsters on the field gain 200 ATK/DEF for each card destroyed this turn. ③: If this card is destroyed: Place 1 \"Hot Spring Token\" face-up in your Spell & Trap Zone, and place 1 \"Starting a Hot Spring Begins with Explosions!\" from either GY face-up in your opponent's Spell & Trap Zone (its owner becomes your opponent for the rest of this Duel).",
+            "abilities": [
+              {
+                "id": "openSummon",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HotSpringOpen" }
+                ]
+              },
+              {
+                "id": "onDestroyed",
+                "displayNumber": 3,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HotSpringDestroyed" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65917,
+            "eraocgId": 65917,
+            "name": "Wings of Accumulated Effort",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "PrefectTeam"],
+            "desc": "①: Add 1 \"Gehenna Prefect Team\" monster from your Deck or GY to your hand, or if a card was destroyed this turn, you can Special Summon it instead (destroy it during the End Phase). ②: During your Main Phase: You can destroy 1 card in your hand or on your field; Set this card from your GY, but it cannot be activated this turn. You can only use each effect of \"Wings of Accumulated Effort\" once per turn.",
+            "abilities": [
+              {
+                "id": "searchOrSummon",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "WingsResolve" }
+                ]
+              },
+              {
+                "id": "resetFromGrave",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "cost": { "zone": "Hand", "also": ["Monster", "BackRow"], "side": "Mine" },
+                "payTo": "Graveyard",
+                "payAs": "Destroy",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "BackRow", "reason": "Set" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 85905,
+            "eraocgId": 85905,
+            "name": "Finale: Destroyer",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "Gehenna",
+            "tags": ["BlueArchive", "Gehenna", "PrefectTeam"],
+            "desc": "You can only use the ① effect of \"Finale: Destroyer\" once per turn, and the ② effect once per Duel. ①: If a card(s) is destroyed: Xyz Summon 1 \"Prefect Team Head Hina\" from your Extra Deck using 1 \"Gehenna Academy\" monster you control as material (banish it during the End Phase), then if you activated this card during your opponent's turn, you can destroy 1 card your opponent controls. ②: During your Main Phase: You can shuffle 5 \"Gehenna Academy\" cards from your GY into the Deck; Set this card from your GY.",
+            "abilities": [
+              {
+                "id": "summonHina",
+                "displayNumber": 1,
+                "from": "BackRow",
+                "play": true,
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "DestroyerSummonHina" }
+                ]
+              },
+              {
+                "id": "resetOncePerDuel",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Main",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "DestroyerReset" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

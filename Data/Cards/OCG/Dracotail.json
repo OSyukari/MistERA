@@ -5,7 +5,8 @@
         "order": 110,
         "data": [
           {
-            "id": 75003700,
+            "id": 75003700, "ocgId": 75003700, "eraocgId": 2235, "category": 512,
+            "eraGender": "Male",
             "name": "Dracotail Lukias",
             "type": "Effect Monster",
             "tags": [
@@ -70,7 +71,8 @@
             ]
           },
           {
-            "id": 1498449,
+            "id": 1498449, "ocgId": 1498449, "eraocgId": 2236, "category": 268697600,
+            "eraGender": "Female",
             "name": "Dracotail Faimena",
             "type": "Effect Monster",
             "tags": [
@@ -138,7 +140,7 @@
             ]
           },
           {
-            "id": 7375867,
+            "id": 7375867, "ocgId": 7375867, "eraocgId": 21177, "category": 2415919104,
             "name": "Dracotail Mululu",
             "type": "Effect Monster",
             "tags": [
@@ -220,7 +222,7 @@
             ]
           },
           {
-            "id": 44482554,
+            "id": 44482554, "ocgId": 44482554, "eraocgId": 21175, "category": 262178,
             "name": "Dracotail Pan",
             "type": "Effect Monster",
             "tags": [
@@ -317,7 +319,8 @@
             ]
           },
           {
-            "id": 84477320,
+            "id": 84477320, "ocgId": 84477320, "eraocgId": 2237, "category": 262160,
+            "eraGender": "Female",
             "name": "Dracotail Phryxul",
             "type": "Effect Monster",
             "tags": [
@@ -394,7 +397,7 @@
             ]
           },
           {
-            "id": 70871153,
+            "id": 70871153, "ocgId": 70871153, "eraocgId": 21176, "category": 1073,
             "name": "Dracotail Urgula",
             "type": "Effect Monster",
             "tags": [
@@ -476,7 +479,7 @@
             ]
           },
           {
-            "id": 6153210,
+            "id": 6153210, "ocgId": 6153210, "category": 268435968,
             "name": "Ketu Dracotail",
             "type": "Spell Card",
             "race": "Normal",
@@ -526,7 +529,7 @@
             ]
           },
           {
-            "id": 32548318,
+            "id": 32548318, "ocgId": 32548318, "category": 268697600,
             "name": "Rahu Dracotail",
             "type": "Spell Card",
             "race": "Normal",
@@ -569,7 +572,7 @@
             ]
           },
           {
-            "id": 5431722,
+            "id": 5431722, "ocgId": 5431722, "category": 2147483936,
             "name": "Dracotail Flame",
             "type": "Trap Card",
             "race": "Normal",
@@ -628,7 +631,7 @@
             ]
           },
           {
-            "id": 69932023,
+            "id": 69932023, "ocgId": 69932023, "category": 304,
             "name": "Dracotail Horn",
             "type": "Trap Card",
             "race": "Normal",
@@ -685,7 +688,7 @@
             ]
           },
           {
-            "id": 80208225,
+            "id": 80208225, "ocgId": 80208225, "category": 2147483936,
             "name": "Dracotail Sting",
             "type": "Trap Card",
             "race": "Normal",
@@ -740,7 +743,8 @@
             ]
           },
           {
-            "id": 33760966,
+            "id": 33760966, "ocgId": 33760966, "eraocgId": 42235, "category": 262160,
+            "eraGender": "Male",
             "name": "Dracotail Arthalion",
             "type": "Fusion Monster",
             "tags": [
@@ -826,7 +830,8 @@
             ]
           },
           {
-            "id": 79755671,
+            "id": 79755671, "ocgId": 79755671, "eraocgId": 42236, "category": 262147,
+            "eraGender": "Female",
             "name": "Dracotail Gulamel",
             "type": "Fusion Monster",
             "tags": [
@@ -905,7 +910,7 @@
             ]
           },
           {
-            "id": 42125140,
+            "id": 42125140, "ocgId": 42125140, "eraocgId": 42237, "category": 263200,
             "name": "Dracotail Shaulas",
             "type": "Fusion Monster",
             "tags": [

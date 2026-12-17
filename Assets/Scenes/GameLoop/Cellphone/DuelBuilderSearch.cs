@@ -7,7 +7,7 @@ using TMPro;
 using UnityEngine;
 using Card = CardsDB.CardInfo;
 
-public partial class scr_panel_Cellphone
+public abstract partial class scr_Menu_DuelCanvas
 {
     private TMP_InputField builderSearchInput;
     private Coroutine builderSearchDelay;
@@ -19,7 +19,7 @@ public partial class scr_panel_Cellphone
     {
         if (builderSearchInput == null)
         {
-            var link = FixedPart<scr_inputFieldLink>("SearchBarInput");
+            var link = BuilderCanvas.editorSection.searchBarInput;
             link.gameObject.SetActive(true);
             builderSearchInput = link.self_inputfield;
             BindSearchClick(builderSearchInput.gameObject);
@@ -52,7 +52,7 @@ public partial class scr_panel_Cellphone
         if (query == builderSearch) yield break;
         builderSearch = query;
         catalogDirty = true;
-        if (builderPage == BuilderPage.Deck) RefreshPhone();
+        if (builderPage == BuilderPage.Deck) Refresh();
     }
 
     private void CancelBuilderSearchDelay()
@@ -92,7 +92,12 @@ public partial class scr_panel_Cellphone
     private bool MatchesBuilderText(Card card)
     {
         if (string.IsNullOrEmpty(builderSearch)) return true;
-        builderSearchTerms ??= BuildBuilderSearchTerms(builderSearchCatalog ?? DuelCatalog.Current);
+        if (builderSearchTerms == null)
+        {
+            long start = BuilderClock();
+            builderSearchTerms = BuildBuilderSearchTerms(builderSearchCatalog ?? DuelCatalog.Current);
+            BuilderLog("BuildBuilderSearchTerms", start, null, builderSearchTerms.Count);
+        }
         if (!builderSearchTerms.TryGetValue(card.id, out var terms)) return false;
         foreach (string term in terms)
             if (term.IndexOf(builderSearch, StringComparison.OrdinalIgnoreCase) >= 0) return true;

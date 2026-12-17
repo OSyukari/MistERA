@@ -1,0 +1,375 @@
+{
+  "Cards": {
+    "modules": {
+      "EraSlaveTokens": {
+        "order": 899,
+        "data": [
+          {
+            "id": 100050,
+            "name": "Xyz Material Token",
+            "type": "Token",
+            "typeline": [
+              "Overlay"
+            ],
+            "tags": [
+              "E.R.A"
+            ],
+            "desc": "Pure Xyz Material Token. Exists only as Xyz Material; can be transferred between Xyz Monsters and vanishes when detached."
+          },
+          {
+            "id": 100051,
+            "eraocgId": 100051,
+            "name": "学帽の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100052,
+            "eraocgId": 100052,
+            "name": "折角の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100053,
+            "eraocgId": 100053,
+            "name": "死臭の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100054,
+            "eraocgId": 100054,
+            "name": "屈辱の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100055,
+            "eraocgId": 100055,
+            "name": "珪素の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Machine",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100056,
+            "eraocgId": 100056,
+            "name": "躾獣の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Beast",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100057,
+            "eraocgId": 100057,
+            "name": "嬌声の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100058,
+            "eraocgId": 100058,
+            "name": "牙折の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Scaled Beast",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100059,
+            "eraocgId": 100059,
+            "name": "淫婦の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100060,
+            "eraocgId": 100060,
+            "name": "癒暖の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100061,
+            "eraocgId": 100061,
+            "name": "蠱惑の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Insect",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100062,
+            "eraocgId": 100062,
+            "name": "精愛の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Elemental",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100063,
+            "eraocgId": 100063,
+            "name": "咲香の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Plant",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100064,
+            "eraocgId": 100064,
+            "name": "思繋の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Psychic",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100065,
+            "eraocgId": 100065,
+            "name": "電想の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          },
+          {
+            "id": 100067,
+            "eraocgId": 100067,
+            "name": "遠界の雌奴隶",
+            "type": "Token",
+            "typeline": [
+              "Normal",
+              "Persistent"
+            ],
+            "tags": [
+              "Slave",
+              "E.R.A"
+            ],
+            "archetype": "Slave",
+            "race": "Unconfirmed",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 50,
+            "eraGender": "Female",
+            "desc": "Persistent Normal Monster slave created by TOKEN_TRANSFORM."
+          }
+        ]
+      }
+    }
+  }
+}

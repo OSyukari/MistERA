@@ -303,7 +303,11 @@ namespace MistEra.Duels
                         link.bounces > 2 && !Move(link.secondTarget, Graveyard, MoveReason.Tribute) ||
                         !Move(slot, Graveyard, MoveReason.Tribute)) break;
                     link.previous = Move(link.firstPick, Monster, MoveReason.Summon, player, procedure: true);
-                    if (link.previous) EmitEraTrigger(id, "ritual", player, source, new[] { slot });
+                    if (link.previous)
+                    {
+                        int ritualDoer = Has(link.firstPick) && !string.IsNullOrEmpty(EraGender(link.firstPick)) ? link.firstPick : -1;
+                        EmitEraTrigger(id, "ritual", player, ritualDoer, new[] { slot });
+                    }
                     break;
                 case Tokens:
                     var token = catalog.GetDefinition(id == 59773 ? 159773 : 179776);
@@ -311,10 +315,7 @@ namespace MistEra.Duels
                         CanSpecial(player, token, CardZone.None); i++)
                     {
                         int copy = EraGenerate(token, player);
-                        if (!Move(copy, Monster, MoveReason.Summon, 1 - player)) break;
-                        var generated = cards[copy];
-                        generated.defending = false;
-                        cards[copy] = generated;
+                        if (!Move(copy, Monster, MoveReason.Summon, 1 - player, forcedDefense: false)) break;
                         link.previous = true;
                     }
                     break;
@@ -350,7 +351,9 @@ namespace MistEra.Duels
                             cards[slot] = c;
                         }
                         if (search) Shuffle(recipient);
-                        EmitEraTrigger(id, step.kind.ToString().ToLowerInvariant(), player, source, new[] { slot });
+                        string trig = step.kind == DogmarraKind.Convert ? "reclaim" : step.kind.ToString().ToLowerInvariant();
+                        int doerSlot = Has(source) && !string.IsNullOrEmpty(EraGender(source)) ? source : -1;
+                        EmitEraTrigger(id, trig, player, doerSlot, new[] { slot });
                     }
                     break;
                 case Purge:
@@ -401,7 +404,7 @@ namespace MistEra.Duels
                     acquired.owner = acquired.player = player;
                     acquired.position = Placement(player, false, false);
                     cards[slot] = acquired;
-                    EmitEraTrigger(id, "transfer", player, source, new[] { slot });
+                    EmitEraTrigger(id, "transfer", player, -1, new[] { slot });
                     break;
                 case Inspect:
                     var stolen = cards[slot];
@@ -410,7 +413,7 @@ namespace MistEra.Duels
                     for (int i = 0; i < Count; i++)
                         if (Controller(i) == player && (Field(Zone(i)) || Zone(i) == Graveyard) &&
                             cards[i].card.name == stolen.card.name) link.bounces++;
-                    EmitEraTrigger(id, "inspect", player, source, new[] { slot });
+                    EmitEraTrigger(id, "inspect", player, -1, new[] { slot });
                     break;
                 case InspectDeck:
                     if (!accept.HasValue) return false;

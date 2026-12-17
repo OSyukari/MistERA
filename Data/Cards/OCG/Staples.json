@@ -3,7 +3,9 @@
   "order": 40,
   "data": [
     {
-      "id": 14558128,
+      "id": 14558128, "ocgId": 14558128, "eraocgId": 1263, "category": 2147483648,
+      "eraCharacter": "era_duel_1263",
+      "eraGender": "Female",
       "name": "Ash Blossom & Joyous Spring",
       "type": "Effect Monster",
       "tags": [],
@@ -37,7 +39,7 @@
       "tuner": true
     },
     {
-      "id": 10045474,
+      "id": 10045474, "ocgId": 10045474, "eraocgId": 90100, "category": 2147483648,
       "alternateArt": [10045475],
       "name": "Infinite Impermanence",
       "type": "Trap Card",

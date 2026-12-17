@@ -33,6 +33,8 @@ namespace MistEra.Duels
         HostageNegotiation,
         GirlsSlotSummon,
         SpiritSellerDraw,
+        MiaConvertPowerCell,
+        ClimaxCountdownStart,
         PornToonGenerate,
         // Batch 3 — Traps
         TimeStopLock,
@@ -43,7 +45,12 @@ namespace MistEra.Duels
         MothTrapFem,
         SensoryDeprivationTick,
         LabrynthHolePlace,
-        LabrynthHoleDrain
+        LabrynthHoleDrain,
+        // Shared generic token/card generation (param = token cardId)
+        GenerateTokenToField,
+        GenerateTokenToOppField,
+        GenerateTokenToGY,
+        GenerateTokenToOppBanished
     }
 
     [Serializable]
@@ -462,33 +469,42 @@ namespace MistEra.Duels
                 case GenericEraEffect.SubmissiveHoneyPot:
                 {
                     if (!Has(target)) return false;
-                    if (NextEraRandom(2) == 0)
+                    if (eraTriggerSink == null)
                     {
-                        Move(target, Z.Monster, MoveReason.Move, player);
-                    }
-                    else
-                    {
-                        int halfAtk = cards[target].originalAttack / 2;
-                        Move(target, Z.Graveyard, MoveReason.Destroy);
-                        for (int i = 0; i < Count; i++)
+                        if (NextEraRandom(2) == 0)
                         {
-                            if (Controller(i) == player && Zone(i) == Z.Monster && cards[i].up && IsEraFemale(i))
+                            Move(target, Z.Monster, MoveReason.Move, player);
+                        }
+                        else
+                        {
+                            int halfAtk = cards[target].originalAttack / 2;
+                            Move(target, Z.Graveyard, MoveReason.Destroy);
+                            for (int i = 0; i < Count; i++)
                             {
-                                Modify(i, source, new ModifyAction { change = Change.Attack, amount = halfAtk, duration = Duration.UntilLeaves });
-                                break;
+                                if (Controller(i) == player && Zone(i) == Z.Monster && cards[i].up && IsEraFemale(i))
+                                {
+                                    Modify(i, source, new ModifyAction { change = Change.Attack, amount = halfAtk, duration = Duration.UntilLeaves });
+                                    break;
+                                }
                             }
                         }
                     }
-                    EmitEraTrigger(79620, "honeypot", player, source, new[] { target });
+                    else
+                    {
+                        EmitEraTrigger(79620, "honeypot", player, source, new[] { target });
+                    }
                     return true;
                 }
 
                 case GenericEraEffect.PotOfLust:
                 {
-                    // 79621 强欲的淫壶: Touch-only sex event; climax result determines draw 2 vs banish 3 from EX.
-                    // In rule engine resolution, deterministic draw 2 (event narrates touch-only climax check).
-                    Draw(player, 2);
-                    EmitEraTrigger(79621, "lust_pot", player, source);
+                    // 79621 强欲的淫壶: Touch-only sex event; real climax outcome (via Kind.ClimaxOutcome)
+                    // draws 2 if a climax occurred, otherwise banishes up to 3 from player's Extra Deck.
+                    // In rule-only forks/bot search (eraTriggerSink == null), assume optimistic draw 2.
+                    if (eraTriggerSink == null)
+                        Draw(player, 2);
+                    else
+                        EmitEraTrigger(79621, "lust_pot", player, source);
                     return true;
                 }
 
@@ -518,10 +534,9 @@ namespace MistEra.Duels
                     if (pool.Count == 0) return false;
                     var picked = pool[NextEraRandom(pool.Count)];
                     int spawned = EraGenerate(picked, opp);
-                    if (Move(spawned, Z.Monster, MoveReason.Summon, opp, summonedBy: player))
+                    if (Move(spawned, Z.Monster, MoveReason.Summon, opp, summonedBy: player, forcedDefense: true))
                     {
                         var cp = cards[spawned];
-                        cp.defending = true;
                         cp.battleProof = true;
                         cards[spawned] = cp;
                         EmitEraTrigger(79624, "slot", player, source, new[] { spawned });
@@ -646,12 +661,13 @@ namespace MistEra.Duels
                     var cp = cards[target];
                     cp.defending = true;
                     cp.eraNoMaterial = true;
+                    cp.sensoryOwner = (sbyte)(player + 1);
                     cp.eraCounters++;
                     cards[target] = cp;
                     Modify(target, source, new ModifyAction { change = Change.Silence, duration = Duration.UntilLeaves });
                     Adjust(player, 1000);
                     if (cp.eraCounters >= 5) Move(target, Z.Graveyard, MoveReason.Destroy);
-                    EmitEraTrigger(99650, "sensory", player, source, new[] { target }, cp.eraCounters);
+                    EmitEraTrigger(99650, "sensory", player, -1, new[] { target }, cp.eraCounters);
                     return true;
                 }
 
@@ -681,8 +697,294 @@ namespace MistEra.Duels
                     return true;
                 }
 
+                case GenericEraEffect.MiaConvertPowerCell:
+                {
+                    var cellDef = catalog.GetDefinition(39760);
+                    if (cellDef == null) return false;
+                    int victim = Has(target) && Zone(target) == Z.Banished ? target : -1;
+                    if (victim < 0)
+                    {
+                        for (int i = 0; i < Count; i++)
+                        {
+                            if (Zone(i) == Z.Banished && Controller(i) == opp &&
+                                cards[i].card.id != 39760 && EraGender(i) == "Female")
+                            {
+                                victim = i;
+                                break;
+                            }
+                        }
+                    }
+                    if (victim < 0 || cards[victim].card.id == 39760) return true;
+                    var converted = cards[victim];
+                    converted.eraActorId = EraActorId(victim);
+                    if (converted.eraOriginal == null) converted.eraOriginal = converted.card;
+                    converted.card = cellDef;
+                    converted.originalAttack = cellDef.atk;
+                    converted.originalDefense = cellDef.def;
+                    cards[victim] = converted;
+                    return true;
+                }
+
+                case GenericEraEffect.ClimaxCountdownStart:
+                {
+                    // 79606 高潮的倒计时: After 20 turns, opponent LP becomes 0.
+                    if (player == 0 && climaxCountdown0 == 0) climaxCountdown0 = 20;
+                    else if (player == 1 && climaxCountdown1 == 0) climaxCountdown1 = 20;
+                    return true;
+                }
+
+                case GenericEraEffect.GenerateTokenToField:
+                case GenericEraEffect.GenerateTokenToOppField:
+                {
+                    int destSeat = effect == GenericEraEffect.GenerateTokenToOppField ? opp : player;
+                    var tokDef = catalog.GetDefinition(param);
+                    if (tokDef == null || Placement(destSeat, false, tokDef.linkRating != 0) < 0) return true;
+                    int tok = EraGenerate(tokDef, destSeat);
+                    if (Move(tok, Z.Monster, MoveReason.Summon, destSeat, summonedBy: player))
+                    {
+                        var cp = cards[tok];
+                        cp.special = true;
+                        cp.defending = false;
+                        cards[tok] = cp;
+                    }
+                    return true;
+                }
+
+                case GenericEraEffect.GenerateTokenToGY:
+                {
+                    var tokDef = catalog.GetDefinition(param);
+                    if (tokDef == null) return true;
+                    int tok = EraGenerate(tokDef, player);
+                    Move(tok, Z.Graveyard, MoveReason.Move, player);
+                    return true;
+                }
+
+                case GenericEraEffect.GenerateTokenToOppBanished:
+                {
+                    var tokDef = catalog.GetDefinition(param);
+                    if (tokDef == null) return true;
+                    int tok = EraGenerate(tokDef, opp);
+                    if (Has(target))
+                    {
+                        var cp = cards[tok];
+                        cp.eraActorId = EraActorId(target);
+                        cards[tok] = cp;
+                    }
+                    Move(tok, Z.Banished, MoveReason.Banish, opp);
+                    return true;
+                }
+
                 default:
                     return true;
+            }
+        }
+
+        internal void EraCrestsTick(Phase phase, bool nextTurn)
+        {
+            if (Finished) return;
+            if (nextTurn)
+            {
+                if (climaxCountdown0 > 0 && --climaxCountdown0 == 0 && !Finished) Adjust(1, -life[1]);
+                if (climaxCountdown1 > 0 && --climaxCountdown1 == 0 && !Finished) Adjust(0, -life[0]);
+            }
+            if (Finished) return;
+            if (phase == Phase.Standby && (handMonsterLockMask & (1 << ActivePlayer)) != 0)
+            {
+                int p = ActivePlayer;
+                AddDuelistCounter(p, 1);
+                int incubus = -1;
+                bool hasMonster = false;
+                for (int i = 0; i < Count; i++)
+                {
+                    if (Controller(i) == p && Zone(i) == Z.Monster)
+                    {
+                        hasMonster = true;
+                        if (cards[i].card.id == 39490 && cards[i].up) incubus = i;
+                    }
+                }
+                if (!hasMonster)
+                {
+                    for (int i = 0; i < Count; i++)
+                    {
+                        var z = Zone(i);
+                        if (Controller(i) == p && cards[i].card.id == 39490 &&
+                            (z == Z.Deck || z == Z.Graveyard || z == Z.Hand) && CanSpecial(p, cards[i].card, z))
+                        {
+                            Move(i, Z.Monster, MoveReason.Summon, p);
+                            if (z == Z.Deck) Shuffle(p);
+                            break;
+                        }
+                    }
+                }
+                else if (incubus >= 0)
+                {
+                    Modify(incubus, incubus, new ModifyAction { change = Change.Attack, amount = 500, duration = Duration.UntilLeaves });
+                    Modify(incubus, incubus, new ModifyAction { change = Change.Defense, amount = 500, duration = Duration.UntilLeaves });
+                }
+                EmitEraTrigger(79490, "contract", p, -1);
+            }
+            if (phase == Phase.Main && !secondMain)
+            {
+                for (int i = 0; i < Count; i++)
+                {
+                    var cp = cards[i];
+                    if (cp.zone != Z.Monster || !cp.up || cp.sensoryOwner <= 0) continue;
+                    int owner = cp.sensoryOwner - 1;
+                    cp.eraCounters++;
+                    cards[i] = cp;
+                    Adjust(owner, 1000);
+                    if (cp.eraCounters >= 5) Move(i, Z.Graveyard, MoveReason.Destroy);
+                    EmitEraTrigger(99650, "sensory", owner, -1, new[] { i }, cp.eraCounters);
+                }
+            }
+        }
+
+        internal void ApplyClimaxOutcome(int player, int cardId, int count, int parts, int strength, string trigger)
+        {
+            lastClimaxCount = count;
+            lastClimaxParts = parts;
+            lastClimaxStrength = strength;
+            if ((uint)player > 1) return;
+            int opp = 1 - player;
+            switch (cardId)
+            {
+                case 79621:
+                {
+                    // Pot of Lust: climax -> draw 2; no climax -> banish up to 3 from player's Extra Deck.
+                    if (count > 0)
+                    {
+                        Draw(player, 2);
+                    }
+                    else
+                    {
+                        int banished = 0;
+                        for (int i = 0; i < Count && banished < 3; i++)
+                        {
+                            if (Controller(i) == player && Zone(i) == Z.ExtraDeck)
+                            {
+                                Move(i, Z.Banished, MoveReason.Banish, player);
+                                banished++;
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 79620:
+                {
+                    // Submissive Honey Pot: strong/multi-climax -> destroy opp Male & boost own Female; else steal opp Male.
+                    int oppMale = -1;
+                    for (int i = 0; i < Count; i++)
+                    {
+                        if (Controller(i) == opp && Zone(i) == Z.Monster && cards[i].up && HasEraPenis(i))
+                        {
+                            oppMale = i;
+                            break;
+                        }
+                    }
+                    if (oppMale < 0) break;
+                    bool strongClimax = count > 0 && (parts >= 2 || strength >= 120);
+                    if (strongClimax)
+                    {
+                        int halfAtk = cards[oppMale].originalAttack / 2;
+                        Move(oppMale, Z.Graveyard, MoveReason.Destroy);
+                        for (int i = 0; i < Count; i++)
+                        {
+                            if (Controller(i) == player && Zone(i) == Z.Monster && cards[i].up && IsEraFemale(i))
+                            {
+                                Modify(i, i, new ModifyAction { change = Change.Attack, amount = halfAtk, duration = Duration.UntilLeaves });
+                                break;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        Move(oppMale, Z.Monster, MoveReason.Move, player);
+                    }
+                    break;
+                }
+                case 79613:
+                {
+                    // Edge Race: real climax breaks the edge streak -> send 79613 to GY and clear counters.
+                    if (count > 0 && trigger == "edge")
+                    {
+                        ClearDuelistCounters(player);
+                        for (int i = 0; i < Count; i++)
+                        {
+                            if (Controller(i) == player && Zone(i) == Z.BackRow && cards[i].up && cards[i].card.id == 79613)
+                            {
+                                Move(i, Z.Graveyard, MoveReason.Move);
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 79610:
+                {
+                    // Change of Heart: strong/multi-climax permanently rewrites stolen Female's owner to player.
+                    if (count > 0 && (parts >= 2 || strength >= 100))
+                    {
+                        for (int i = 0; i < Count; i++)
+                        {
+                            var cp = cards[i];
+                            if (cp.player == player && cp.owner != player && cp.zone == Z.Monster && cp.up && IsEraFemale(i))
+                            {
+                                cp.owner = player;
+                                cards[i] = cp;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 79530:
+                {
+                    // E.R.A Shaddoll Shadow-Prison Pulsation: climax adds +1 counter (cap 30).
+                    if (count > 0)
+                    {
+                        for (int i = 0; i < Count; i++)
+                        {
+                            var cp = cards[i];
+                            if (cp.player == player && cp.zone == Z.BackRow && cp.up && cp.card.id == 79530)
+                            {
+                                if (cp.eraCounters < 30)
+                                {
+                                    cp.eraCounters++;
+                                    cards[i] = cp;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 39912:
+                {
+                    // Aphrodisiac Cultivation Box: climax adds +1 counter; at 3+ reset to 0 and draw 1.
+                    if (count > 0)
+                    {
+                        for (int i = 0; i < Count; i++)
+                        {
+                            var cp = cards[i];
+                            if (cp.player == player && cp.zone == Z.Monster && cp.up && cp.card.id == 39912)
+                            {
+                                cp.eraCounters++;
+                                if (cp.eraCounters >= 3)
+                                {
+                                    cp.eraCounters = 0;
+                                    cards[i] = cp;
+                                    Draw(player, 1);
+                                }
+                                else
+                                {
+                                    cards[i] = cp;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
             }
         }
 

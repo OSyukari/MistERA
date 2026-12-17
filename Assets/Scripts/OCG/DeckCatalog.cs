@@ -70,9 +70,48 @@ namespace MistEra.Duels
             this.definitions = definitions;
             this.modules = modules;
             catalog = CardsDB.LoadJson(definitions);
-            AllCards = catalog.data.AsReadOnly();
+            // Keep the simulation's definition order intact for seeded shuffles.
+            AllCards = Array.AsReadOnly(catalog.data.OrderBy(DuelDecks.IsEraCard)
+                .ThenBy(card => card.type == "Spell Card" ? 1 : card.type == "Trap Card" ? 2 : 0)
+                .ThenBy(CollectionSubtype)
+                .ThenByDescending(card => card.linkRating > 0 ? card.linkRating : card.level)
+                .ThenByDescending(card => card.atk)
+                .ThenBy(card => Array.IndexOf(AttributeOrder, card.attribute))
+                .ThenBy(card => Array.IndexOf(RaceOrder, card.race))
+                .ThenBy(card => card.category)
+                .ThenBy(card => card.id).ToArray());
             Fields = catalog.Fields;
+            EraDuelActors.Configure(AllCards);
         }
+
+        // MDPro3 ByType uses numeric flags, not localized names or MistERA enum ordinals.
+        private static readonly CardAttribute[] AttributeOrder =
+        {
+            CardAttribute.EARTH, CardAttribute.WATER, CardAttribute.FIRE, CardAttribute.WIND,
+            CardAttribute.LIGHT, CardAttribute.DARK, CardAttribute.DIVINE
+        };
+
+        private static readonly string[] RaceOrder =
+        {
+            "Warrior", "Spellcaster", "Fairy", "Fiend", "Zombie", "Machine", "Aqua", "Pyro", "Rock",
+            "Winged Beast", "Plant", "Insect", "Thunder", "Dragon", "Beast", "Beast-Warrior",
+            "Dinosaur", "Fish", "Sea Serpent", "Reptile", "Psychic", "Divine-Beast", "Creator-God",
+            "Wyrm", "Cyberse", "Illusion", CardFilter.ScaledBeast
+        };
+
+        private static int CollectionSubtype(CardsDB.CardInfo card) => card.type switch
+        {
+            "Normal Monster" or "Token" => 0x10,
+            "Effect Monster" => 0x20,
+            "Fusion Monster" => 0x60,
+            "Ritual Monster" => 0xA0,
+            "Synchro Monster" => 0x2020,
+            "XYZ Monster" => 0x800020,
+            "Pendulum Effect Monster" => 0x1000020,
+            "Link Monster" => 0x4000020,
+            "Spell Card" when card.ritualSpell => 0x80,
+            _ => 0
+        };
 
         public string Module(int id) => modules[id];
 
@@ -145,7 +184,7 @@ namespace MistEra.Duels
 
         private static readonly HashSet<string> DeckKeys = new HashSet<string>(StringComparer.Ordinal)
         {
-            "main", "extra", "side", "name", "description", "ruleset", "banlist", "signatures", "probability", "goals"
+            "main", "extra", "side", "name", "description", "ruleset", "banlist", "signatures", "probability", "goals", "art"
         };
 
         public CardsDB FromJson(string deckJson)

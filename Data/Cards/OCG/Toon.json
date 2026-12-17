@@ -5,7 +5,7 @@
         "order": 125,
         "data": [
           {
-            "id": 15259703,
+            "id": 15259703, "ocgId": 15259703,
             "alternateArt": [15259704],
             "name": "Toon World",
             "type": "Spell Card",
@@ -36,7 +36,7 @@
             ]
           },
           {
-            "id": 43175858,
+            "id": 43175858, "ocgId": 43175858, "eraocgId": 78300, "category": 50331652,
             "name": "Toon Kingdom",
             "type": "Spell Card",
             "race": "Field",
@@ -75,7 +75,7 @@
             ]
           },
           {
-            "id": 89997728,
+            "id": 89997728, "ocgId": 89997728, "category": 512,
             "name": "Toon Table of Contents",
             "type": "Spell Card",
             "race": "Normal",
@@ -109,7 +109,7 @@
             ]
           },
           {
-            "id": 91500017,
+            "id": 91500017, "ocgId": 91500017, "eraocgId": 78301, "category": 16777728,
             "name": "Toon Bookmark",
             "type": "Spell Card",
             "race": "Normal",
@@ -146,7 +146,7 @@
             ]
           },
           {
-            "id": 27699122,
+            "id": 27699122, "ocgId": 27699122, "category": 262144,
             "name": "Toon Page-Flip",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -192,7 +192,7 @@
             ]
           },
           {
-            "id": 33453260,
+            "id": 33453260, "ocgId": 33453260, "eraocgId": 78303, "category": 135168,
             "name": "Comic Hand",
             "type": "Spell Card",
             "race": "Equip",
@@ -230,7 +230,7 @@
             ]
           },
           {
-            "id": 5832914,
+            "id": 5832914, "ocgId": 5832914, "eraocgId": 98300, "category": 32,
             "name": "Toon Briefcase",
             "type": "Trap Card",
             "race": "Normal",
@@ -267,7 +267,7 @@
             ]
           },
           {
-            "id": 53094821,
+            "id": 53094821, "ocgId": 53094821, "eraocgId": 98301, "category": 2147483651,
             "name": "Toon Terror",
             "type": "Trap Card",
             "race": "Counter",
@@ -313,7 +313,7 @@
             ]
           },
           {
-            "id": 28711704,
+            "id": 28711704, "ocgId": 28711704, "category": 393220,
             "name": "Toon Black Luster Soldier",
             "type": "Effect Monster",
             "specialOnly": true,
@@ -386,7 +386,7 @@
             ]
           },
           {
-            "id": 21296502,
+            "id": 21296502, "ocgId": 21296502, "eraocgId": 38303, "category": 459264,
             "name": "Toon Dark Magician",
             "type": "Effect Monster",
             "tags": [
@@ -464,7 +464,8 @@
             ]
           },
           {
-            "id": 90960358,
+            "id": 90960358, "ocgId": 90960358, "eraocgId": 1002, "category": 401408,
+            "eraCharacter": "era_duel_1002",
             "alternateArt": [90960359],
             "name": "Toon Dark Magician Girl",
             "type": "Effect Monster",
@@ -510,7 +511,7 @@
             ]
           },
           {
-            "id": 64116319,
+            "id": 64116319, "ocgId": 64116319, "eraocgId": 1058, "category": 393217,
             "name": "Toon Harpie Lady",
             "type": "Effect Monster",
             "tags": [
@@ -562,7 +563,7 @@
             ]
           },
           {
-            "id": 65458948,
+            "id": 65458948, "ocgId": 65458948, "eraocgId": 38302, "category": 393216,
             "name": "Toon Mermaid",
             "type": "Effect Monster",
             "specialOnly": true,
@@ -602,7 +603,7 @@
             ]
           },
           {
-            "id": 83629030,
+            "id": 83629030, "ocgId": 83629030, "category": 196608,
             "name": "Toon Cyber Dragon",
             "type": "Effect Monster",
             "tags": [
@@ -635,7 +636,7 @@
             ]
           },
           {
-            "id": 31733941,
+            "id": 31733941, "ocgId": 31733941, "eraocgId": 38301, "category": 458752,
             "name": "Red-Eyes Toon Dragon",
             "type": "Effect Monster",
             "tags": [
@@ -674,7 +675,7 @@
             ]
           },
           {
-            "id": 53183600,
+            "id": 53183600, "ocgId": 53183600, "eraocgId": 38300, "category": 393216,
             "alternateArt": [53183601],
             "name": "Blue-Eyes Toon Dragon",
             "type": "Effect Monster",
@@ -720,7 +721,7 @@
             ]
           },
           {
-            "id": 42386471,
+            "id": 42386471, "ocgId": 42386471, "category": 131136,
             "name": "Toon Gemini Elf",
             "type": "Effect Monster",
             "tags": [
@@ -758,7 +759,7 @@
             ]
           },
           {
-            "id": 79875176,
+            "id": 79875176, "ocgId": 79875176, "category": 4325888,
             "name": "Toon Cannon Soldier",
             "type": "Effect Monster",
             "tags": [

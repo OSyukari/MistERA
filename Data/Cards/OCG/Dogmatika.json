@@ -5,7 +5,9 @@
         "order": 141,
         "data": [
           {
-            "id": 60303688,
+            "id": 60303688, "ocgId": 60303688, "eraocgId": 1880, "category": 17039872,
+            "eraLinks": [1880],
+            "eraCharacter": "era_duel_1880",
             "alternateArt": [
               60303689
             ],
@@ -13,10 +15,8 @@
             "type": "Effect Monster",
             "tags": [
               "Dogmatika",
-              "ドラグマ",
               "Ecclesia",
-              "エクレシア",
-              "烙印の聖女"
+              "VirtuousMaiden"
             ],
             "race": "Spellcaster",
             "attribute": "LIGHT",
@@ -74,7 +74,9 @@
             "battleProofVsExtra": true
           },
           {
-            "id": 69680031,
+            "id": 69680031, "ocgId": 69680031, "eraocgId": 1881, "category": 2147753984,
+            "eraLinks": [1881],
+            "eraCharacter": "era_duel_1881",
             "alternateArt": [
               69680032
             ],
@@ -82,10 +84,8 @@
             "type": "Effect Monster",
             "tags": [
               "Dogmatika",
-              "ドラグマ",
               "Fleurdelis",
-              "フルルドリス",
-              "烙印の聖女"
+              "VirtuousMaiden"
             ],
             "race": "Spellcaster",
             "attribute": "LIGHT",
@@ -167,12 +167,11 @@
             ]
           },
           {
-            "id": 95679145,
+            "id": 95679145, "ocgId": 95679145, "eraocgId": 26881, "category": 262156,
             "name": "Dogmatika Maximus",
             "type": "Effect Monster",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "race": "Spellcaster",
             "attribute": "LIGHT",
@@ -237,7 +236,7 @@
             ]
           },
           {
-            "id": 1984618,
+            "id": 1984618, "ocgId": 1984618, "eraocgId": 61880, "category": 520,
             "references": {
               "cards": [
                 68468459
@@ -297,13 +296,12 @@
             ]
           },
           {
-            "id": 82956214,
+            "id": 82956214, "ocgId": 82956214, "eraocgId": 81881, "category": 10,
             "name": "Dogmatika Punishment",
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "abilities": [
               {
@@ -345,13 +343,14 @@
             ]
           },
           {
-            "id": 48654323,
+            "id": 48654323, "ocgId": 48654323, "eraocgId": 1888, "category": 16785408,
+            "eraLinks": [1888],
+            "eraCharacter": "era_duel_1888",
             "name": "White Relic of Dogmatika",
             "type": "Ritual Monster",
             "tags": [
               "Dogmatika",
-              "ドラグマ",
-              "烙印の聖女"
+              "VirtuousMaiden"
             ],
             "race": "Spellcaster",
             "attribute": "LIGHT",
@@ -428,12 +427,12 @@
             ]
           },
           {
-            "id": 51522296,
+            "id": 51522296, "ocgId": 51522296, "eraocgId": 50150, "category": 33554592,
+            "eraGender": "Male",
             "name": "Dogmatika Alba Zoa",
             "type": "Ritual Monster",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "race": "Spellcaster",
             "attribute": "LIGHT",
@@ -474,13 +473,12 @@
             ]
           },
           {
-            "id": 35569555,
+            "id": 35569555, "ocgId": 35569555, "eraocgId": 61883, "category": 648,
             "name": "Dogmatikamatrix",
             "type": "Spell Card",
             "race": "Continuous",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "abilities": [
               {
@@ -558,13 +556,12 @@
             ]
           },
           {
-            "id": 31002402,
+            "id": 31002402, "ocgId": 31002402, "eraocgId": 61882, "category": 262152, "ritualSpell": true,
             "name": "Dogmatikalamity",
             "type": "Spell Card",
             "race": "Normal",
             "tags": [
               "Dogmatika",
-              "ドラグマ",
               "儀式魔法"
             ],
             "abilities": [
@@ -616,13 +613,12 @@
             ]
           },
           {
-            "id": 60921537,
+            "id": 60921537, "ocgId": 60921537, "eraocgId": 61881, "category": 262152, "ritualSpell": true,
             "name": "Dogmatikamacabre",
             "type": "Spell Card",
             "race": "Normal",
             "tags": [
               "Dogmatika",
-              "ドラグマ",
               "儀式魔法"
             ],
             "abilities": [

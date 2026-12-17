@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using MistEra.Duels;
@@ -18,7 +19,7 @@ public static class EraCatalogChecks
         CardsDB Load(string deck) => catalog.FromJson(
             File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deck + ".json")));
 
-        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19) })
+        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12) })
         {
             var deck = Load(module);
             Assert.AreEqual(40, deck.data.Where(c => c.recipe == null).Sum(c => c.copies), module);
@@ -42,9 +43,10 @@ public static class EraCatalogChecks
 
         var legacy = Load("EvilTwin");
         var era = legacy.data.Where(c => c.tags?.Contains("E.R.A") == true).ToArray();
-        Assert.AreEqual(276, era.Length);
+        Assert.AreEqual(297, era.Length);
         Assert.IsTrue(era.All(c => c.copies == 0));
-        CollectionAssert.AreEquivalent(new[] { 159773, 179776, 139907, 139911, 159647, 666, 159793, 179530, 139614, 199700, 179680, 139714 },
+        CollectionAssert.AreEquivalent(new[] { 159773, 179776, 139907, 139911, 159647, 666, 159793, 179530, 139614, 199700, 179680, 139714,
+                100050, 100051, 100052, 100053, 100054, 100055, 100056, 100057, 100058, 100059, 100060, 100061, 100062, 100063, 100064, 100065, 100067 },
             era.Where(c => c.type == "Token").Select(c => c.id));
         CollectionAssert.AreEquivalent(Enumerable.Range(79840, 9),
             era.Where(c => catalog.Module(c.id) == "EraMindControl").Select(c => c.id));
@@ -78,5 +80,27 @@ public static class EraCatalogChecks
         Assert.IsTrue(Card(18666161).recipe.Matches(new[] { Card(99456344), Card(60303688), Card(68468459) }));
         Assert.IsTrue(Card(26847978).recipe.Matches(new[] { Card(56196385), Card(39633) }));
         CollectionAssert.Contains(Card(79778).generatedCards, 68468459);
+        // Story OCG cards: eraLinks keeps the identity number, eraCharacter names the duelist character.
+        var ocgLinks = new Dictionary<int, int[]>
+        {
+            [60303688] = new[] { 1880 }, [69680031] = new[] { 1881 }, [45883110] = new[] { 1883 },
+            [68468459] = new[] { 1884 }, [62962630] = new[] { 1885 }, [48654323] = new[] { 1888 },
+            [26847978] = new[] { 1890 }, [56196385] = new[] { 1891 }, [25592142] = new[] { 1930 }
+        };
+        foreach (var pair in ocgLinks)
+        {
+            CollectionAssert.AreEqual(pair.Value, Card(pair.Key).eraLinks, Card(pair.Key).name);
+            if (pair.Value[0] == 1885)
+                Assert.IsNull(Card(pair.Key).eraCharacter, Card(pair.Key).name);
+            else
+                Assert.AreEqual("era_duel_" + pair.Value[0], Card(pair.Key).eraCharacter, Card(pair.Key).name);
+        }
+        CardsDB.CardInfo Find(int id) => catalog.AllCards.First(c => c.id == id);
+        foreach (int id in new[] { 6000, 6001, 6002, 6003, 6004, 6005, 6006, 6008, 6010, 6011, 6012, 6013, 6014,
+            6015, 6016, 6017, 6018, 6019, 6020, 6021, 6022, 6025, 6026, 6027, 6028, 6029, 6030, 6031, 6032, 6034 })
+            Assert.IsNull(Find(id).eraCharacter, Find(id).name);
+        Assert.AreEqual("Campaign1_Char_Ako", Find(6033).eraCharacter);
+        Assert.AreEqual("Campaign1_Char_Yuuka", Find(6007).eraCharacter);
+        Assert.IsNull(Find(6033).eraLinks);
     }
 }

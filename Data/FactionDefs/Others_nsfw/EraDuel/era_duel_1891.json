@@ -1,0 +1,164 @@
+{
+    "baseID": "era_duel_1891",
+    "firstName": "era_duel_1891_name",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_human",
+    "raceTemplate": "humanRaceAddon_standard",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_default"
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false,
+                    "requireAction": false,
+                    "clothingRequirement": "None",
+                    "requireUndressedTags": [
+                        "lower",
+                        "torso"
+                    ],
+                    "minRevealingScore": 1,
+                    "requireStatusValue": [
+                        {
+                            "statusID": "chara_status_lust",
+                            "checkSeverityIndex": true,
+                            "operand": "gte",
+                            "value": 3
+                        }
+                    ]
+                },
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1891_portrait/1891_nude_aroused_[0-9]+[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1891/eraocg_1891_icon.webp"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false,
+                    "requireAction": false,
+                    "clothingRequirement": "None",
+                    "requireUndressedTags": [
+                        "lower",
+                        "torso"
+                    ],
+                    "minRevealingScore": 1
+                },
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1891_portrait/1891_nude_[0-9]+[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1891/eraocg_1891_icon.webp"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false,
+                    "requireAction": false,
+                    "clothingRequirement": "None",
+                    "requireStatusValue": [
+                        {
+                            "statusID": "chara_status_lust",
+                            "checkSeverityIndex": true,
+                            "operand": "gte",
+                            "value": 3
+                        }
+                    ]
+                },
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1891_portrait/1891_body_aroused_[0-9]+[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1891/eraocg_1891_icon.webp"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1891_portrait/1891_body_[0-9]+[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1891/eraocg_1891_icon.webp"
+            }
+        ],
+        "useGlobalHandler": [
+            {
+                "path": "eraocg_1891/eraocg_1891_sex"
+            },
+            {
+                "path": "eraocg_1891/eraocg_1891_maid",
+                "outfitTags": [
+                    "clothing_maid_uniform",
+                    "clothing_otaku_maid_dress",
+                    "clothing_jp_inner_maid_uniform"
+                ]
+            },
+            {
+                "path": "eraocg_1891/eraocg_1891_buny",
+                "outfitTags": [
+                    "clothing_bunnygirl",
+                    "clothing_jp_bunny_leotard"
+                ]
+            },
+            {
+                "path": "eraocg_1891/eraocg_1891_swim",
+                "outfitTags": [
+                    "swimwear"
+                ]
+            },
+            {
+                "path": "eraocg_1891/eraocg_1891_cowb",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1891/eraocg_1891_unif",
+                "disabled": true
+            },
+            {
+                "path": "eraocg_1891/eraocg_1891_amsk",
+                "disabled": true
+            }
+        ],
+        "globalHandlerIcon": "eraocg_1891/eraocg_1891_icon.webp"
+    }
+}

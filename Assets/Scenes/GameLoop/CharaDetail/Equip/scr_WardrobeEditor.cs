@@ -1165,8 +1165,8 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if ((eventData.button == PointerEventData.InputButton.Right && UtilityEX.isClickBelowDragThreshold(eventData))
-            || (eventData.rawPointerPress != null && eventData.rawPointerPress.GetComponent<scr_Menu_CharaDetail>() != null)) Close();
+        if (eventData.button == PointerEventData.InputButton.Right) return;
+        if (eventData.rawPointerPress != null && eventData.rawPointerPress.GetComponent<scr_Menu_CharaDetail>() != null) Close();
     }
 
     protected override void OnDestroy()

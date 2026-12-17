@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 42501,
+            "eraocgId": 42501,
             "name": "Sex-Patron Saintess Finemelt",
             "type": "Fusion Monster",
             "tags": [
@@ -13,7 +14,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "race": "Spellcaster",
             "attribute": "DARK",
             "atk": 2400,
@@ -71,6 +72,7 @@
           },
           {
             "id": 42502,
+            "eraocgId": 42502,
             "name": "Sex-Patron Player Litera",
             "type": "Fusion Monster",
             "tags": [
@@ -79,7 +81,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "race": "Spellcaster",
             "attribute": "LIGHT",
             "atk": 2500,
@@ -166,6 +168,7 @@
           },
           {
             "id": 42503,
+            "eraocgId": 42503,
             "name": "Sex-Patron Dragon-Mech Elara",
             "type": "XYZ Monster",
             "tags": [
@@ -173,7 +176,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "race": "Machine",
             "attribute": "DARK",
             "atk": 1400,
@@ -271,6 +274,7 @@
           },
           {
             "id": 42504,
+            "eraocgId": 42504,
             "name": "Sex-Patron Hero Duelist",
             "type": "Fusion Monster",
             "tags": [
@@ -279,7 +283,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "race": "Warrior",
             "attribute": "DARK",
             "atk": 4000,
@@ -361,6 +365,7 @@
           },
           {
             "id": 42505,
+            "eraocgId": 42505,
             "name": "Sex-Patron Diva Lucina",
             "type": "Synchro Monster",
             "tags": [
@@ -369,7 +374,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "race": "Spellcaster",
             "attribute": "FIRE",
             "atk": 2500,
@@ -458,6 +463,7 @@
           },
           {
             "id": 42506,
+            "eraocgId": 42506,
             "name": "Sex-Patron Diva Dina",
             "type": "Synchro Monster",
             "tags": [
@@ -466,7 +472,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "race": "Spellcaster",
             "attribute": "WATER",
             "atk": 2400,
@@ -554,6 +560,7 @@
           },
           {
             "id": 42507,
+            "eraocgId": 42507,
             "name": "Sex-Patron Diva Fortna",
             "type": "Synchro Monster",
             "tags": [
@@ -562,7 +569,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "race": "Spellcaster",
             "attribute": "EARTH",
             "atk": 2200,
@@ -635,6 +642,7 @@
           },
           {
             "id": 42508,
+            "eraocgId": 42508,
             "name": "Sex-Patron Shrine Maiden",
             "type": "Effect Monster",
             "tags": [
@@ -643,7 +651,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "race": "Spellcaster",
             "attribute": "LIGHT",
             "atk": 500,
@@ -709,6 +717,7 @@
           },
           {
             "id": 78901,
+            "eraocgId": 78901,
             "name": "Encounter with the Sex-Patron",
             "type": "Spell Card",
             "race": "Normal",
@@ -718,14 +727,14 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "attribute": "DARK",
             "atk": 2000,
             "def": 2000,
             "level": 4,
             "tuner": true,
             "eraGender": "Male",
-            "desc": "If you control no \"Sex-Patron Duelist\": Special Summon this card as a Level 4 DARK Tuner (ATK 2000/DEF 2000), then Set 1 other \"Sex-Patron\" Spell/Trap from your Deck. Banish this card from GY: Special Summon 1 female monster from your hand.",
+            "desc": "If you control no \"Sex-Patron Duelist\": Special Summon 1 \"Sex-Patron Duelist\" Token (Level 4 DARK Tuner ATK 2000/DEF 2000), then Set 1 other \"Sex-Patron\" Spell/Trap from your Deck. Banish this card from GY: Special Summon 1 female monster from your hand.",
             "abilities": [
               {
                 "id": "encounter",
@@ -744,10 +753,9 @@
                 },
                 "steps": [
                   {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Monster",
-                    "reason": "Summon"
+                    "$type": "GenericEra",
+                    "effect": "GenerateTokenToField",
+                    "param": 666
                   },
                   {
                     "$type": "Move",
@@ -765,7 +773,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "dispose": true
               },
               {
                 "id": "callHand",
@@ -788,6 +797,9 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              666
             ]
           },
           {
@@ -800,7 +812,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "race": "Warrior",
             "attribute": "DARK",
             "atk": 2000,
@@ -812,6 +824,7 @@
           },
           {
             "id": 78902,
+            "eraocgId": 78902,
             "name": "Awakening of the Sex-Patron",
             "type": "Spell Card",
             "race": "Normal",
@@ -820,7 +833,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "desc": "Discard 1 card: add 1 other \"Sex-Patron\" card and 1 \"Elfnote\" monster from Deck to hand; you can only Special Summon \"Sex-Patron\" monsters from Extra Deck this turn. Banish from GY: Fusion Summon 1 \"Sex-Patron\" Fusion Monster using monsters from field or GY.",
             "abilities": [
               {
@@ -898,6 +911,7 @@
           },
           {
             "id": 78903,
+            "eraocgId": 78903,
             "name": "Sex-Patron Domain - Sagitta",
             "type": "Spell Card",
             "race": "Field",
@@ -906,7 +920,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "desc": "When activated: add 1 \"Sex-Patron\" Spell from Deck to hand. Discard 1 card: Special Summon 1 \"Elfnote\" or \"Sex-Patron\" monster from Deck. Your \"Sex-Patron Duelist\" cannot be destroyed by card effects or targeted by opponent's effects.",
             "auras": [
               {
@@ -985,6 +999,7 @@
           },
           {
             "id": 97001,
+            "eraocgId": 97001,
             "name": "Arrow of the Sex-Patron",
             "type": "Trap Card",
             "race": "Normal",
@@ -993,7 +1008,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "desc": "Target 1 face-up monster opponent controls; negate its effects until End Phase. Banish from GY: return up to 3 \"Sex-Patron\" monsters from GY/Banished to Deck/Extra Deck and draw 1.",
             "abilities": [
               {
@@ -1049,6 +1064,7 @@
           },
           {
             "id": 97002,
+            "eraocgId": 97002,
             "name": "Blessing of the Sex-Patron",
             "type": "Trap Card",
             "race": "Normal",
@@ -1057,7 +1073,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "desc": "Target 1 card opponent controls; destroy it. Banish from GY: target 1 \"Sex-Patron\" monster you control; increase its Level by 2 until End Phase.",
             "abilities": [
               {
@@ -1109,6 +1125,7 @@
           },
           {
             "id": 97003,
+            "eraocgId": 97003,
             "name": "Secret Rite of the Sex-Patron",
             "type": "Trap Card",
             "race": "Normal",
@@ -1117,7 +1134,7 @@
               "Power Patron",
               "E.R.A"
             ],
-            "archetype": "性獄神",
+            "archetype": "SexPatron",
             "desc": "If you have a Fusion, Synchro, or Xyz \"Sex-Patron\" monster on field or in GY: banish all cards your opponent controls.",
             "abilities": [
               {

@@ -363,7 +363,7 @@ namespace MistEra.Duels
                     {
                         equipment.Add((source, slot));
                     }
-                    restrictions.Add((player, source, cards[source].revision, new RuleAction
+                    restrictions.Add((player, source, cards[source].revision, Turn, new RuleAction
                     {
                         kind = RuleKind.Restrict,
                         extraOnly = true,

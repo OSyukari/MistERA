@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39780,
+            "eraocgId": 39780,
             "name": "Crysister Elis",
             "type": "Effect Monster",
             "tags": [
@@ -14,14 +15,14 @@
               "Elis",
               "E.R.A"
             ],
-            "archetype": "クライシスター",
+            "archetype": "Crysisters",
             "race": "Spellcaster",
             "attribute": "LIGHT",
             "atk": 800,
             "def": 500,
             "level": 4,
             "eraGender": "Female",
-            "desc": "If Normal or Special Summoned: add 1 \"Crysister\" or \"Evil Spirit\" Spell from your Deck or GY to hand, then if \"Evil Spirit of Asmodeus\" is in your GY, inflict 800 damage. If sent to GY as Synchro Material: return 1 card your opponent controls to Deck.",
+            "desc": "You can only use each of the ①② effects of \"Crysister Elis\" once per turn.\n①: If this card is Normal or Special Summoned: You can add 1 \"Sister\" or \"Evil Spirit\" Spell from your Deck or GY to your hand, then if \"Evil Spirit of Asmodeus\" is in your GY, inflict 800 damage to your opponent.\n②: If this card is used as Synchro or Xyz Material: You can shuffle 1 card your opponent controls into the Deck, or if your opponent controls no cards, send 1 monster from your opponent's Deck to the GY (its effects cannot be activated this turn).",
             "abilities": [
               {
                 "id": "search",
@@ -87,6 +88,7 @@
           },
           {
             "id": 39781,
+            "eraocgId": 39781,
             "name": "Crysister Stella",
             "type": "Effect Monster",
             "tags": [
@@ -95,14 +97,14 @@
               "Stella",
               "E.R.A"
             ],
-            "archetype": "クライシスター",
+            "archetype": "Crysisters",
             "race": "Spellcaster",
             "attribute": "LIGHT",
             "atk": 800,
             "def": 300,
             "level": 4,
             "eraGender": "Female",
-            "desc": "If Normal or Special Summoned: discard 1 card; Special Summon 1 \"Elis\" monster from your Deck or GY. If sent to GY as Synchro Material: Special Summon 1 \"Sophia\" monster from your Deck or GY.",
+            "desc": "You can only use each of the ①② effects of \"Crysister Stella\" once per turn.\n①: If this card is Normal or Special Summoned: You can discard 1 card; Special Summon 1 \"Sister Elis\" monster from your Deck or GY in Defense Position, then if \"Evil Spirit of Asmodeus\" is in your GY, inflict 800 damage to your opponent.\n②: If this card is used as Synchro or Xyz Material: You can Special Summon 1 \"Sister Sophia\" monster from your Deck or GY in Defense Position.",
             "abilities": [
               {
                 "id": "summonElis",
@@ -167,6 +169,7 @@
           },
           {
             "id": 39782,
+            "eraocgId": 39782,
             "name": "Crysister Sophia",
             "type": "Effect Monster",
             "tags": [
@@ -175,14 +178,14 @@
               "Sophia",
               "E.R.A"
             ],
-            "archetype": "クライシスター",
+            "archetype": "Crysisters",
             "race": "Spellcaster",
             "attribute": "LIGHT",
             "atk": 800,
             "def": 100,
             "level": 4,
             "eraGender": "Female",
-            "desc": "If Normal or Special Summoned: Special Summon 1 \"Irene\" monster from your Deck or GY. If sent to GY as Synchro Material: return 1 monster from your opponent's GY to Deck.",
+            "desc": "You can only use each of the ①② effects of \"Crysister Sophia\" once per turn.\n①: If this card is Normal or Special Summoned: You can discard 1 card; Special Summon 1 \"Sister Irene\" monster from your Deck or GY in Defense Position, then if \"Evil Spirit of Marchosias\" is in your GY, inflict 800 damage to your opponent.\n②: If this card is used as Synchro or Xyz Material: You can shuffle 1 monster from your opponent's GY into the Deck, or if they have no monsters in their GY, look at your opponent's hand and shuffle 1 monster from it into the Deck.",
             "abilities": [
               {
                 "id": "summonIrene",
@@ -238,6 +241,7 @@
           },
           {
             "id": 39783,
+            "eraocgId": 39783,
             "name": "Crysister Irene",
             "type": "Effect Monster",
             "tags": [
@@ -246,14 +250,14 @@
               "Irene",
               "E.R.A"
             ],
-            "archetype": "クライシスター",
+            "archetype": "Crysisters",
             "race": "Spellcaster",
             "attribute": "LIGHT",
             "atk": 800,
             "def": 400,
             "level": 4,
             "eraGender": "Female",
-            "desc": "If Normal or Special Summoned: Set 1 \"Evil Spirit\" Trap from your Deck or GY. If sent to GY as Synchro Material: add 1 \"Elis\" monster from your Deck or GY to hand.",
+            "desc": "You can only use each of the ①② effects of \"Crysister Irene\" once per turn.\n①: If this card is Normal or Special Summoned: You can Set 1 \"Evil Spirit\" Trap from your Deck or GY (it can be activated this turn), then if \"Evil Spirit of Marchosias\" is in your GY, inflict 800 damage to your opponent.\n②: If this card is used as Synchro or Xyz Material: You can add 1 \"Sister Elis\" monster from your Deck or GY to your hand.",
             "abilities": [
               {
                 "id": "setTrap",
@@ -312,6 +316,7 @@
           },
           {
             "id": 59780,
+            "eraocgId": 59780,
             "name": "Crysister Martha",
             "type": "Synchro Monster",
             "tags": [
@@ -321,15 +326,15 @@
               "EvilSpirit",
               "E.R.A"
             ],
-            "archetype": "クライシスター",
-            "race": "Spellcaster",
+            "archetype": "Crysisters",
+            "race": "Fiend",
             "attribute": "LIGHT",
             "atk": 2600,
             "def": 1800,
             "level": 8,
             "tuner": true,
             "eraGender": "Female",
-            "desc": "1 LIGHT Fiend Tuner + 1+ non-Tuner LIGHT Spellcaster monsters. Treated as an \"Evil Spirit\" Tuner. If Synchro Summoned: Special Summon 1 \"Elis\" monster from Deck or GY. During opponent's Main Phase (Quick Effect): Synchro Summon 1 \"Catharsister\" monster. If you control 2+ \"Catharsister\" Synchro Monsters: Special Summon this card from GY.",
+            "desc": "1 LIGHT or DARK Tuner + 1+ non-Tuner LIGHT Spellcaster monsters\nThis card can be treated as an \"Evil Spirit\" Tuner as Synchro Material. You can only use each of the ①②③ effects of \"Crysister Martha\" once per turn.\n①: If this card is Synchro Summoned: You can Special Summon 1 \"Sister Elis\" monster from your Deck or GY in Defense Position.\n②: During your opponent's Main Phase (Quick Effect): You can immediately after this effect resolves, Synchro Summon 1 \"Catharsister\" Synchro Monster using monsters you control.\n③: If you have 2 or more \"Catharsister\" Synchro Monsters on your field and/or in your GY: You can Special Summon this card from your GY.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
@@ -436,21 +441,23 @@
           },
           {
             "id": 59781,
+            "eraocgId": 59781,
             "name": "Catharsister Elistella",
             "type": "Synchro Monster",
             "tags": [
               "Catharsisters",
               "Crysisters",
-              "E.R.A"
+              "E.R.A",
+              "Sister"
             ],
-            "archetype": "カタルシスター",
-            "race": "Spellcaster",
+            "archetype": "Catharsisters",
+            "race": "Fiend",
             "attribute": "LIGHT",
             "atk": 3000,
             "def": 2500,
             "level": 12,
             "eraGender": "Female",
-            "desc": "1 \"Evil Spirit\" Tuner + 1+ non-Tuner LIGHT Spellcaster monsters. If Synchro Summoned or during your Main Phase: place 1 \"Evil Spirit\" S/T from your GY or 1 monster from opponent's GY face-up in your S&T Zone. When opponent activates an effect: send 1 \"Evil Spirit\" or monster card from your S&T Zone to GY; return 1 opponent's field card and 1 GY card to Deck.",
+            "desc": "\"Evil Spirit of Asmodeus\" + 1+ non-Tuner LIGHT Spellcaster monsters\nYou can only use each of the ①② effects of \"Catharsister Elistella\" once per turn.\n①: If this card is Synchro Summoned, or during your Main Phase: You can place 1 monster-summoning \"Evil Spirit\" Spell/Trap from your GY or 1 monster from your opponent's GY face-up in your Spell & Trap Zone as a Continuous Spell/Trap.\n②: When your opponent activates a card or effect (Quick Effect): You can send 1 face-up \"Evil Spirit\" card or Monster Card from your Spell & Trap Zone to the GY; shuffle up to 1 card from your opponent's field and up to 1 card from their GY into the Deck.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
@@ -543,21 +550,23 @@
           },
           {
             "id": 59782,
+            "eraocgId": 59782,
             "name": "Catharsister Sophirene",
             "type": "Synchro Monster",
             "tags": [
               "Catharsisters",
               "Crysisters",
-              "E.R.A"
+              "E.R.A",
+              "Sister"
             ],
-            "archetype": "カタルシスター",
-            "race": "Spellcaster",
+            "archetype": "Catharsisters",
+            "race": "Fiend",
             "attribute": "LIGHT",
             "atk": 2500,
             "def": 3000,
             "level": 12,
             "eraGender": "Female",
-            "desc": "1 \"Evil Spirit\" Tuner + 1+ non-Tuner LIGHT Spellcaster monsters. During Main Phase (Quick Effect): place 1 opponent's monster face-up in your S&T Zone. When opponent activates an effect: send 1 card from your S&T Zone to GY; negate the activation and return it to Deck.",
+            "desc": "\"Evil Spirit of Marchosias\" + 1+ non-Tuner LIGHT Spellcaster monsters\nYou can only use each of the ①② effects of \"Catharsister Sophirene\" once per turn.\n①: If this card is Synchro Summoned, or during your opponent's Main Phase (Quick Effect): You can place 1 monster-summoning \"Evil Spirit\" Spell/Trap from your GY or 1 face-up monster your opponent controls face-up in your Spell & Trap Zone as a Continuous Spell/Trap.\n②: When your opponent activates a card or effect (Quick Effect): You can send 1 face-up \"Evil Spirit\" card or Monster Card from your Spell & Trap Zone to the GY; negate the activation, and if you do, shuffle it into the Deck.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
@@ -634,21 +643,23 @@
           },
           {
             "id": 59783,
+            "eraocgId": 59783,
             "name": "Catharsister Marfas",
             "type": "XYZ Monster",
             "tags": [
               "Catharsisters",
               "Crysisters",
-              "E.R.A"
+              "E.R.A",
+              "Sister"
             ],
-            "archetype": "カタルシスター",
-            "race": "Spellcaster",
+            "archetype": "Catharsisters",
+            "race": "Fiend",
             "attribute": "LIGHT",
             "atk": 3600,
             "def": 2600,
             "level": 12,
             "eraGender": "Female",
-            "desc": "2 Level 12 \"Catharsister\" monsters. Quick Effect: detach 1 material; banish 1 card on opponent's field or GY. At the end of the Battle Phase: return this card to Extra Deck and Special Summon 2 \"Catharsister\" Synchro Monsters from your GY.",
+            "desc": "2 Level 12 monsters\nYou can also Xyz Summon this card by returning 2 \"Catharsister\" Synchro Monsters from your field and/or GY to the Extra Deck, using 1 \"Crysister Martha\" or \"Exosister Karmael\" you control as material (attaching 2 Xyz Material Tokens). Your opponent cannot activate cards or effects in response to this card's effect activations.\n①: Once per turn: You can detach 1 material from this card; banish 1 card from your opponent's field or GY face-down (ignoring immunities).\n②: This card can make extra attacks during each Battle Phase, up to the number of monster-summoning \"Evil Spirit\" cards in your Spell & Trap Zone and GY.\n③: At the end of the Battle Phase: You can return this card to the Extra Deck, and if you do, Special Summon up to 2 \"Catharsister\" Synchro Monsters from your Extra Deck and/or GY in Defense Position, ignoring their Summoning conditions.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -748,10 +759,14 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              100050
             ]
           },
           {
             "id": 79780,
+            "eraocgId": 79780,
             "name": "Evil Spirit of Asmodeus",
             "type": "Spell Card",
             "race": "Normal",
@@ -760,14 +775,14 @@
               "Crysisters",
               "E.R.A"
             ],
-            "archetype": "悪霊",
+            "archetype": "EvilSpirit",
             "attribute": "LIGHT",
             "atk": 900,
             "def": 900,
             "level": 4,
             "tuner": true,
             "eraGender": "Male",
-            "desc": "Special Summon this card as a Level 4 LIGHT Fiend Tuner (ATK 900/DEF 900), your opponent gains 800 LP, then you can return 1 LIGHT Spellcaster from hand to Deck and draw 2 cards. You can only Special Summon LIGHT monsters from Extra Deck this turn.",
+            "desc": "You can only activate 1 \"Evil Spirit of Asmodeus\" per turn.\n①: Special Summon this card in Defense Position as a Normal Tuner Monster (Fiend/LIGHT/Level 4/ATK 900/DEF 900/Male), and your opponent gains 800 LP, then you can place 1 LIGHT Spellcaster monster from your hand on the bottom of the Deck, and if you do, draw 2 cards. For the rest of this turn, you cannot Special Summon monsters from the Extra Deck, except LIGHT or DARK monsters.\n②: While this card is face-up in the Spell & Trap Zone, \"Catharsister\" Synchro Monsters you control are unaffected by your opponent's monster effects.",
             "abilities": [
               {
                 "id": "manifest",
@@ -821,15 +836,18 @@
           },
           {
             "id": 79781,
+            "eraocgId": 79781,
             "name": "Exosister Luxuria",
             "type": "Spell Card",
             "race": "Quick-Play",
             "tags": [
+              "Exosister",
               "Crysisters",
-              "E.R.A"
+              "E.R.A",
+              "Sister"
             ],
-            "archetype": "クライシスター",
-            "desc": "Pay 800 LP: send 1 \"Martha\" monster from Extra Deck to GY; Special Summon 1 Level 4 LIGHT Spellcaster \"Crysister\" monster from your Deck.",
+            "archetype": "Crysisters",
+            "desc": "You can only use 1 \"Exosister Crime\" effect per turn, and only once that turn.\n①: During the Main Phase: Pay 800 LP; send 1 \"Sister Martha\" monster from your hand, Deck, or Extra Deck to the GY, and if you do, Special Summon 1 Female LIGHT Spellcaster monster from your Deck, except \"Exosister Martha\", and it is also treated as a \"Crysister\" monster.\n②: During your Main Phase: You can pay 800 LP and shuffle this card from your GY into the Deck; shuffle 5 cards from your GY and/or banishment (LIGHT Spellcaster \"Sister\" monsters and/or \"Evil Spirit\" cards) into the Deck, then you can add 1 \"Crysister\" monster from your Deck to your hand.",
             "abilities": [
               {
                 "id": "corrupt",
@@ -871,15 +889,18 @@
           },
           {
             "id": 79782,
+            "eraocgId": 79782,
             "name": "Exosister Pollute",
             "type": "Spell Card",
             "race": "Quick-Play",
             "tags": [
+              "Exosister",
               "Crysisters",
-              "E.R.A"
+              "E.R.A",
+              "Sister"
             ],
-            "archetype": "クライシスター",
-            "desc": "Pay 800 LP: return 2 \"Crysister\" monsters from your GY to Deck; Special Summon 1 \"Catharsister\" Synchro Monster from your Extra Deck. You can only Special Summon LIGHT monsters from Extra Deck this turn.",
+            "archetype": "Crysisters",
+            "desc": "You can only use 1 \"Exosister Pollution\" effect per turn, and only once that turn. For the rest of the turn after either effect resolves, you cannot Special Summon monsters from the Extra Deck, except LIGHT or DARK monsters.\n①: During the Main Phase: Pay 800 LP; shuffle 2 Level 4 \"Crysister\" monsters from your GY into the Deck, and if you do, Special Summon 1 Rank 4 \"Exosister\" Xyz Monster from your Extra Deck (this is treated as an Xyz Summon, it becomes Awakened, is also treated as a \"Catharsister\" monster, and attaches 1 Xyz Material Token).\n②: During your Main Phase: You can pay 800 LP and shuffle this card from your GY into the Deck; shuffle 2 Rank 4 \"Exosister\" Xyz Monsters with different names and 1 monster-summoning \"Evil Spirit\" Spell/Trap from your GY into the Deck, and if you do, Special Summon 1 \"Catharsister\" Synchro Monster from your Extra Deck (this is treated as a Synchro Summon).",
             "abilities": [
               {
                 "id": "pollute",
@@ -952,10 +973,14 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              100050
             ]
           },
           {
             "id": 99780,
+            "eraocgId": 99780,
             "name": "Evil Spirit of Malphas",
             "type": "Trap Card",
             "race": "Normal",
@@ -964,14 +989,14 @@
               "Crysisters",
               "E.R.A"
             ],
-            "archetype": "悪霊",
+            "archetype": "EvilSpirit",
             "attribute": "LIGHT",
             "atk": 900,
             "def": 900,
             "level": 4,
             "tuner": true,
             "eraGender": "Male",
-            "desc": "Special Summon this card as a Level 4 LIGHT Fiend Tuner (ATK 900/DEF 900), opponent gains 800 LP, then you can Synchro Summon 1 \"Catharsister\" monster.",
+            "desc": "You can only activate 1 \"Evil Spirit of Marchosias\" per turn.\n①: Special Summon this card in Defense Position as a Normal Tuner Monster (Fiend/LIGHT/Level 4/ATK 900/DEF 900/Male), and your opponent gains 800 LP, then immediately after this effect resolves, you can Synchro Summon 1 \"Catharsister\" Synchro Monster using monsters you control.\n②: While this card is face-up in the Spell & Trap Zone, neither player can banish your cards.",
             "abilities": [
               {
                 "id": "manifest",
@@ -1011,6 +1036,7 @@
           },
           {
             "id": 99781,
+            "eraocgId": 99781,
             "name": "Evil Spirit Feedback",
             "type": "Trap Card",
             "race": "Normal",
@@ -1019,8 +1045,8 @@
               "Crysisters",
               "E.R.A"
             ],
-            "archetype": "悪霊",
-            "desc": "Place 1 \"Evil Spirit\" S/T from your GY face-up in your S&T Zone, then return 1 card your opponent controls to Deck. During your Main Phase: banish this card from GY; Special Summon 1 face-up \"Evil Spirit\" S/T from your S&T Zone as a Tuner.",
+            "archetype": "EvilSpirit",
+            "desc": "You can only use each of the ①② effects of \"Evil Spirit Return\" once per turn.\n①: Place 1 monster-summoning \"Evil Spirit\" Spell/Trap from your GY face-up in your Spell & Trap Zone as a Continuous Spell/Trap, and if you do, shuffle 1 card your opponent controls into the Deck.\n②: During your Main Phase: You can banish this card from your GY; Special Summon 1 face-up monster-summoning \"Evil Spirit\" Spell/Trap from your Spell & Trap Zone as a Normal Tuner Monster (Fiend/LIGHT/Level 4/ATK 900/DEF 900/Male) in Defense Position.",
             "abilities": [
               {
                 "id": "feedback",
@@ -1086,6 +1112,30 @@
                 ]
               }
             ]
+          },
+          {
+            "id": 59784,
+            "eraocgId": 59784,
+            "name": "Fiendsmith Crysister",
+            "type": "XYZ Monster",
+            "tags": [
+              "Crysisters",
+              "Fiendsmith",
+              "E.R.A",
+              "Sister"
+            ],
+            "archetype": "Crysisters",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 2600,
+            "def": 1800,
+            "level": 6,
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "2 Level 6 LIGHT monsters\nIf this card is Xyz Summoned using \"Fiendsmith Engraver\" as material, it becomes Awakened. You can only use each of the ①② effects of \"Fiendsmith Crysister\" once per turn.\n①: You can detach 1 material from this card; Special Summon 1 \"Exosister\" or \"Crysister\" monster from your Deck in Defense Position, then if this card is Awakened, you can banish 1 card your opponent controls.\n②: If this card is sent from the field to the GY: You can Special Summon 1 monster-summoning \"Evil Spirit\" Spell/Trap from your Deck or GY as a Normal Tuner Monster (Fiend/LIGHT/Level 4/ATK 900/DEF 900/Male) in Defense Position.",
+            "abilities": []
           }
         ]
       }

@@ -5,7 +5,8 @@
         "order": 803,
         "data": [
           {
-            "id": 1906812,
+            "id": 1906812, "ocgId": 1906812, "eraocgId": 52415, "category": 262656,
+            "eraGender": "Male",
             "name": "Sprind the Irondash Dragon",
             "type": "Fusion Monster",
             "race": "Machine",
@@ -95,7 +96,8 @@
             }
           },
           {
-            "id": 3410461,
+            "id": 3410461, "ocgId": 3410461, "eraocgId": 50606, "category": 33280,
+            "eraGender": "Male",
             "name": "Alba-Lenatus the Abyss Dragon",
             "type": "Fusion Monster",
             "race": "Dragon",
@@ -168,7 +170,7 @@
             }
           },
           {
-            "id": 4079728,
+            "id": 4079728, "ocgId": 4079728, "category": 262672,
             "name": "Gung-Ho! Springans!",
             "type": "XYZ Monster",
             "race": "Machine",
@@ -297,7 +299,7 @@
             }
           },
           {
-            "id": 10584050,
+            "id": 10584050, "ocgId": 10584050, "category": 2147549184,
             "name": "Springans Blast!",
             "type": "Trap Card",
             "race": "Normal",
@@ -784,7 +786,7 @@
             }
           },
           {
-            "id": 19304410,
+            "id": 19304410, "ocgId": 19304410, "eraocgId": 16891, "category": 262144,
             "name": "Tri-Brigade Springans Kitt",
             "type": "Effect Monster",
             "race": "Beast",
@@ -860,7 +862,7 @@
             "eraGender": "Female"
           },
           {
-            "id": 29601381,
+            "id": 29601381, "ocgId": 29601381, "eraocgId": 24704, "category": 1073750019,
             "name": "Springans Captain Sargas",
             "type": "Effect Monster",
             "race": "Machine",
@@ -921,6 +923,7 @@
                 "limit": "NameTurn",
                 "timing": "Fast",
                 "opponentTurn": true,
+                "detach": 1,
                 "cost": {
                   "zone": "Attached"
                 },
@@ -952,7 +955,8 @@
             }
           },
           {
-            "id": 34848821,
+            "id": 34848821, "ocgId": 34848821, "eraocgId": 52651, "category": 50594304,
+            "eraGender": "Male",
             "name": "Brigrand the Glory Dragon",
             "type": "Fusion Monster",
             "race": "Beast",
@@ -1031,7 +1035,7 @@
             }
           },
           {
-            "id": 37683547,
+            "id": 37683547, "ocgId": 37683547, "category": 302260224,
             "name": "Albaz the Ashen",
             "type": "Effect Monster",
             "race": "Dragon",
@@ -1096,7 +1100,7 @@
             }
           },
           {
-            "id": 48285768,
+            "id": 48285768, "ocgId": 48285768, "eraocgId": 52400, "category": 12,
             "name": "Springans Merrymaker",
             "type": "XYZ Monster",
             "race": "Machine",
@@ -1175,7 +1179,7 @@
             }
           },
           {
-            "id": 56787189,
+            "id": 56787189, "ocgId": 56787189, "category": 262656,
             "alternateArt": [
               56787190
             ],
@@ -1269,7 +1273,7 @@
             }
           },
           {
-            "id": 60884672,
+            "id": 60884672, "ocgId": 60884672, "eraocgId": 72470, "category": 335872,
             "name": "Great Sand Sea - Gold Golgonda",
             "type": "Spell Card",
             "race": "Field",
@@ -1369,7 +1373,7 @@
             ]
           },
           {
-            "id": 70485614,
+            "id": 70485614, "ocgId": 70485614, "category": 17039360,
             "name": "Decisive Battle of Golgonda",
             "type": "Spell Card",
             "race": "Continuous",
@@ -1444,7 +1448,7 @@
             }
           },
           {
-            "id": 73819701,
+            "id": 73819701, "ocgId": 73819701, "eraocgId": 11884, "category": 262144,
             "name": "Fallen of the White Dragon",
             "type": "Effect Monster",
             "race": "Dragon",
@@ -1526,7 +1530,8 @@
             }
           },
           {
-            "id": 74405783,
+            "id": 74405783, "ocgId": 74405783, "eraocgId": 21881, "category": 2147485187,
+            "eraGender": "Female",
             "name": "The Three Champions of Swordsoul",
             "type": "Synchro Monster",
             "race": "Spellcaster",
@@ -1536,7 +1541,9 @@
             "level": 8,
             "tags": [
               "Mentions Albaz",
-              "Swordsoul"
+              "Swordsoul",
+              "Fleurdelis",
+              "VirtuousMaiden"
             ],
             "abilities": [
               {
@@ -1635,7 +1642,7 @@
             }
           },
           {
-            "id": 76666602,
+            "id": 76666602, "ocgId": 76666602, "eraocgId": 50605, "category": 33563168,
             "name": "The Dragon that Devours the Dogma",
             "type": "Fusion Monster",
             "race": "Beast",
@@ -1751,7 +1758,7 @@
             }
           },
           {
-            "id": 82489470,
+            "id": 82489470, "ocgId": 82489470, "category": 262146,
             "name": "The Golden Swordsoul",
             "type": "Effect Monster",
             "race": "Spellcaster",
@@ -1838,7 +1845,7 @@
             "tuner": true
           },
           {
-            "id": 83199011,
+            "id": 83199011, "ocgId": 83199011, "category": 1074003972,
             "name": "Springans Call!",
             "type": "Trap Card",
             "race": "Normal",
@@ -1922,7 +1929,8 @@
             }
           },
           {
-            "id": 93053159,
+            "id": 93053159, "ocgId": 93053159, "eraocgId": 50607, "category": 32776,
+            "eraGender": "Male",
             "name": "Alba System Dogmatikalamity",
             "type": "Fusion Monster",
             "race": "Dragon",
@@ -1933,7 +1941,6 @@
             "tags": [
               "Mentions Albaz",
               "Dogmatika",
-              "ドラグマ",
               "AlbazFusion"
             ],
             "abilities": [

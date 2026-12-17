@@ -1,0 +1,903 @@
+{
+  "Cards": {
+    "modules": {
+      "BlueArchiveTrinity": {
+        "order": 402,
+        "data": [
+          {
+            "id": 6010,
+            "eraocgId": 6010,
+            "name": "Justice Task Force Ichika",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 3,
+            "atk": 1800,
+            "def": 1200,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "JusticeTaskForce"],
+            "eraGender": "Female",
+            "generatedCards": [106010],
+            "desc": "①: If all monsters you control are Level/Rank/Link 3 (min. 1): You can Special Summon this card from your GY in Attack Position. ②: During your Main Phase: You can change this Attack Position card to Defense Position, send 1 \"Justice Task Force\" monster from your Deck to the GY, except \"Justice Task Force Ichika\", and Special Summon 1 \"Justice Task Force Member Token\" (Fairy/LIGHT/Level 3/ATK 900/DEF 900). You can only use each effect of \"Justice Task Force Ichika\" once per turn.",
+            "abilities": [
+              {
+                "id": "revive",
+                "displayNumber": 1,
+                "from": "Graveyard",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              },
+              {
+                "id": "summonToken",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "IchikaSummonToken" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 106010,
+            "name": "Justice Task Force Member Token",
+            "type": "Token",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 3,
+            "atk": 900,
+            "def": 900,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "JusticeTaskForce"],
+            "eraGender": "Female",
+            "desc": "Special Summoned by the effect of \"Justice Task Force Ichika\". \"E-Everyone! Please do not step outside this line!\"",
+            "abilities": []
+          },
+          {
+            "id": 6011,
+            "eraocgId": 6011,
+            "name": "Justice Task Force Mashiro",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 3,
+            "atk": 1800,
+            "def": 1200,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "JusticeTaskForce"],
+            "eraGender": "Female",
+            "desc": "①: When a monster effect is activated on the field (Quick Effect): You can send this card from your hand to the GY; destroy that monster on the field. ②: If this card is sent from the hand or Deck to the GY: You can add 1 \"Justice Task Force\" monster from your Deck to your hand, except \"Justice Task Force Mashiro\". You can only use each effect of \"Justice Task Force Mashiro\" once per turn.",
+            "abilities": [
+              {
+                "id": "snipeField",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Response",
+                "response": "Monster",
+                "limit": "NameTurn",
+                "selfToGrave": true,
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Destroy", "choice": { "zone": "Monster", "side": "Either", "faceUp": true } }
+                ]
+              },
+              {
+                "id": "searchJtf",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "JusticeTaskForce", "monster": true, "exceptId": 6011 } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6012,
+            "eraocgId": 6012,
+            "name": "Justice Task Force Vice-President Hasumi",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 3,
+            "atk": 2300,
+            "def": 1200,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "JusticeTaskForce"],
+            "eraGender": "Female",
+            "specialOnly": true,
+            "ownEffectOnly": true,
+            "desc": "Cannot be Normal Summoned/Set. Must be Special Summoned by its own effect. ①: You can send 2 cards from your hand to the GY, including a Fairy monster; Special Summon this card from your hand or GY (if you sent \"Justice Task Force Vice-President Hasumi\", halve your LP), also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Fairy monsters. ②: If this card is Special Summoned: Add 1 \"Justice Task Force\" Spell/Trap from your Deck to your hand. You can only use each effect of \"Justice Task Force Vice-President Hasumi\" once per turn.",
+            "abilities": [
+              {
+                "id": "hasumiSpecial",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HasumiSpecial" }
+                ]
+              },
+              {
+                "id": "searchJtfST",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "JusticeTaskForce", "spellTrap": true } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6013,
+            "eraocgId": 6013,
+            "name": "Justice Task Force President Tsurugi",
+            "type": "XYZ Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 3,
+            "atk": 2500,
+            "def": 2500,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "JusticeTaskForce"],
+            "eraGender": "Female",
+            "recipe": { "kind": "Xyz", "min": 3, "max": 3 },
+            "desc": "3 non-Extra Deck Level 3 monsters. You can only use each of the ① and ② effects of \"Justice Task Force President Tsurugi\" once per turn. ①: If this card is Xyz Summoned: You can have both players destroy 1 monster from their own Deck. ②: If another monster(s) is Special Summoned: You can detach 1 material from this card, then target 1 monster your opponent controls; destroy it, then you can detach 1 more material from this card to destroy 1 card in your opponent's Spell & Trap Zone. ③: Each time a card(s) is destroyed: Gain 300 LP and this card gains 300 ATK.",
+            "abilities": [
+              {
+                "id": "deckDestroyBoth",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "TsurugiDeckDestroy" }
+                ]
+              },
+              {
+                "id": "popOnSpecial",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventFilter": { "exceptId": 6013 },
+                "limit": "NameTurn",
+                "detach": 1,
+                "cost": { "zone": "Attached", "attachedToSelf": true },
+                "payTo": "Graveyard",
+                "target": { "zone": "Monster", "side": "Opponent" },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "TsurugiPopChain" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6014,
+            "eraocgId": 6014,
+            "name": "Remedial Knights Serina",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 3,
+            "atk": 1200,
+            "def": 1800,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "RemedialKnights"],
+            "eraGender": "Female",
+            "desc": "①: During your turn, if a non-\"Remedial Knights\" monster(s) is destroyed: You can Special Summon this card from your GY. ②: If this card is Normal or Special Summoned: You can add 1 \"Remedial Knights\" Spell/Trap from your Deck to your hand, then discard 1 card. You can only use each effect of \"Remedial Knights Serina\" once per turn.",
+            "abilities": [
+              {
+                "id": "reviveOnDestroy",
+                "displayNumber": 1,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "ownTurn": true,
+                "eventFilter": { "monster": true, "withoutTag": "RemedialKnights" },
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              },
+              {
+                "id": "searchAndDiscard",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "serina_search",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "RemedialKnights", "spellTrap": true } } },
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Discard", "ifSuccess": true, "choice": { "zone": "Hand", "side": "Mine" } }
+                ]
+              },
+              {
+                "id": "searchAndDiscardSpecial",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "serina_search",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "RemedialKnights", "spellTrap": true } } },
+                  { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Discard", "ifSuccess": true, "choice": { "zone": "Hand", "side": "Mine" } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6015,
+            "eraocgId": 6015,
+            "name": "Remedial Knights Hanae",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 3,
+            "atk": 1200,
+            "def": 1800,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "RemedialKnights"],
+            "eraGender": "Female",
+            "desc": "①: During your turn, if a monster(s) is Special Summoned from either GY: You can Special Summon this card from your hand, then you can shuffle 1 monster on the field that was Special Summoned from the GY into the Deck. ②: If a card(s) on the field is returned to the Deck while you control this monster: You can Special Summon 1 non-\"Remedial Knights\" \"Trinity General School\" monster from your Deck in Defense Position with its effects negated. You can only use each effect of \"Remedial Knights Hanae\" once per turn.",
+            "abilities": [
+              {
+                "id": "summonAndBounce",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventFrom": "Graveyard",
+                "ownTurn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HanaeReviveBounce" }
+                ]
+              },
+              {
+                "id": "summonTrinity",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventFrom": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Monster", "reason": "Summon", "defense": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "Trinity", "withoutTag": "RemedialKnights", "monster": true } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6016,
+            "eraocgId": 6016,
+            "name": "Remedial Knights Captain Mine",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 0,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "RemedialKnights"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                { "min": 1, "max": 1, "anyOf": [{ "tag": "RemedialKnights", "monster": true }] },
+                { "min": 2, "max": 2 }
+              ]
+            },
+            "desc": "3 non-Extra Deck monsters, including a \"Remedial Knights\" monster. You can only use each of the ① and ③ effects of \"Remedial Knights Captain Mine\" once per turn. ①: If this card is Special Summoned, or destroys a monster by battle: You can Special Summon 1 monster from either GY (except \"Remedial Knights Captain Mine\") in Defense Position (it cannot attack, its effects are negated if it is not LIGHT, and it returns to the Deck during the End Phase). ②: Opponent's monsters can only target this card for attacks, and this card gains 500 ATK for each non-\"Remedial Knights\" monster on the field Special Summoned from the GY. ③: If a monster(s) is Special Summoned from either GY: You can Special Summon this card from your GY.",
+            "abilities": [
+              {
+                "id": "reviveAny",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "sharedLimit": "mine_revive",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "MineRevive" }
+                ]
+              },
+              {
+                "id": "reviveAnyBattle",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "battleDestroyed": true,
+                "destroyedBattleOpponent": true,
+                "limit": "NameTurn",
+                "sharedLimit": "mine_revive",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "MineRevive" }
+                ]
+              },
+              {
+                "id": "selfRevive",
+                "displayNumber": 3,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventFrom": "Graveyard",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6017,
+            "eraocgId": 6017,
+            "name": "Sisterhood Mari",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 3,
+            "tuner": true,
+            "atk": 1500,
+            "def": 1500,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "Sisterhood"],
+            "eraGender": "Female",
+            "desc": "①: You can return 1 face-up Level 3 Monster Card you control (or \"Sweet Fruit of Unfeigned Faith\") to the hand; Special Summon this card from your hand. ②: If this card is Special Summoned: You can Special Summon 1 Level 3 monster from your Deck (its on-summon effects cannot be activated, and it returns to the Deck during the End Phase), also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Level/Rank/Link 3, 6, or 9 monsters. You can only use each effect of \"Sisterhood Mari\" once per turn.",
+            "abilities": [
+              {
+                "id": "bounceSummon",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Monster",
+                  "also": ["BackRow"],
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": { "monster": true, "minLevel": 3, "maxLevel": 3 },
+                  "alternativeFilter": { "cardId": 65908 },
+                  "alternativeZone": "BackRow"
+                },
+                "payTo": "Hand",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              },
+              {
+                "id": "summonLv3",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "MariSummonLv3" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6018,
+            "eraocgId": 6018,
+            "name": "Sisterhood Hinata",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 3,
+            "tuner": true,
+            "atk": 1500,
+            "def": 1500,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "Sisterhood"],
+            "eraGender": "Female",
+            "desc": "①: You can return 1 face-up Level 3 Monster Card you control (or \"Sweet Fruit of Unfeigned Faith\") to the hand; Special Summon this card from your hand. ②: You can return this card from the field to the hand; add 1 \"Trinity General School\" Spell from your Deck to your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Level/Rank/Link 3, 6, or 9 monsters. You can only use each effect of \"Sisterhood Hinata\" once per turn.",
+            "abilities": [
+              {
+                "id": "bounceSummon",
+                "displayNumber": 1,
+                "from": "Hand",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Monster",
+                  "also": ["BackRow"],
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": { "monster": true, "minLevel": 3, "maxLevel": 3 },
+                  "alternativeFilter": { "cardId": 65908 },
+                  "alternativeZone": "BackRow"
+                },
+                "payTo": "Hand",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }
+                ]
+              },
+              {
+                "id": "bounceSearch",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "cost": { "zone": "Monster", "side": "Mine", "self": true },
+                "payTo": "Hand",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "HinataSearchLock" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6019,
+            "eraocgId": 6019,
+            "name": "Sisterhood Sakurako",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 9,
+            "tuner": true,
+            "atk": 2500,
+            "def": 2500,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "Sisterhood"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 3,
+              "tunerCount": 1,
+              "roles": [
+                { "min": 1, "max": 1, "tuner": true, "anyOf": [{ "tag": "Sisterhood", "monster": true }] },
+                { "min": 1, "max": 2 }
+              ]
+            },
+            "desc": "1 \"Sisterhood\" Tuner + 1+ non-Extra Deck Level 3 non-Tuner monsters. ①: If this card is Synchro Summoned: You can make this card's Level 3 and add 1 \"Trinity General School\" card from your Deck to your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Level/Rank/Link 3, 6, or 9 monsters. ②: If a monster(s) is Special Summoned: You can return 1 face-up Level 3 Monster Card you control (or \"Sweet Fruit of Unfeigned Faith\") to the hand, then target 1 monster your opponent controls; take control of it (its effects are negated, its ATK/DEF become 0, its Level/Rank/Link becomes 3, and it is also treated as a \"Trinity General School\" monster). You can only use each effect of \"Sisterhood Sakurako\" once per turn.",
+            "abilities": [
+              {
+                "id": "reduceAndSearch",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "SakurakoReduceAndSearch" }
+                ]
+              },
+              {
+                "id": "stealOnSpecial",
+                "displayNumber": 2,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Monster",
+                  "also": ["BackRow"],
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": { "monster": true, "minLevel": 3, "maxLevel": 3 },
+                  "alternativeFilter": { "cardId": 65908 },
+                  "alternativeZone": "BackRow"
+                },
+                "payTo": "Hand",
+                "target": { "zone": "Monster", "side": "Opponent" },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "SakurakoSteal" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6020,
+            "eraocgId": 6020,
+            "name": "Tea Party Sanctus Faction Seia",
+            "type": "Fusion Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 9,
+            "atk": 1500,
+            "def": 3000,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "TeaParty"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                { "min": 1, "max": 1, "anyOf": [{ "tag": "Trinity", "monster": true }] },
+                { "min": 2, "max": 2, "anyOf": [{ "tag": "Trinity", "monster": true }] }
+              ]
+            },
+            "desc": "1 \"Trinity General School\" Extra Deck monster + 2 \"Trinity General School\" monsters. You can only use each of the ① and ② effects of \"Tea Party Sanctus Faction Seia\" once per turn. ①: If this card is Fusion Summoned: You can place this card face-up in your Spell & Trap Zone; Special Summon 1 \"Trinity General School\" monster from your GY or Spell & Trap Zone. ②: When your opponent activates a Spell/Trap effect while this card is in your Monster Zone or Spell & Trap Zone: You can negate that effect (or negate and destroy it if you control another \"Tea Party\" monster). ③: During the End Phase, if this card is in your Spell & Trap Zone: You can place up to 3 of your \"Trinity General School\" cards that are banished or in your GY on top of your Deck, and if you do, draw 1 card.",
+            "abilities": [
+              {
+                "id": "placeAndSummon",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "limit": "NameTurn",
+                "cost": { "zone": "Monster", "side": "Mine", "self": true },
+                "payTo": "BackRow",
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Monster", "reason": "Summon", "choice": { "zone": "Graveyard", "also": ["BackRow"], "side": "Mine", "filter": { "tag": "Trinity", "monster": true } } }
+                ]
+              },
+              {
+                "id": "negateST",
+                "displayNumber": 2,
+                "from": "Monster",
+                "alternateFrom": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Response",
+                "opponentResponse": true,
+                "respondsToType": "Spell Card",
+                "limit": "NameTurn",
+                "sharedLimit": "seia_negate",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "SeiaNegateOrDestroy" }
+                ]
+              },
+              {
+                "id": "negateTrap",
+                "displayNumber": 2,
+                "from": "Monster",
+                "alternateFrom": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Response",
+                "opponentResponse": true,
+                "respondsToType": "Trap Card",
+                "limit": "NameTurn",
+                "sharedLimit": "seia_negate",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "SeiaNegateOrDestroy" }
+                ]
+              },
+              {
+                "id": "endRecycleDraw",
+                "displayNumber": 3,
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "limit": "CopyTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "SeiaRecycleDraw" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6021,
+            "eraocgId": 6021,
+            "name": "Tea Party Filius Faction Nagisa",
+            "type": "Fusion Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 9,
+            "atk": 1500,
+            "def": 3000,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "TeaParty"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                { "min": 1, "max": 1, "anyOf": [{ "tag": "Trinity", "monster": true }] },
+                { "min": 2, "max": 2, "anyOf": [{ "tag": "Trinity", "monster": true }] }
+              ]
+            },
+            "desc": "1 \"Trinity General School\" Extra Deck monster + 2 \"Trinity General School\" monsters. You can only use the ① effect of \"Tea Party Filius Faction Nagisa\" once per turn. ①: If this card is Fusion Summoned: You can place this card face-up in your Spell & Trap Zone; at the start of the next Standby Phase, Special Summon 1 monster from your GY, draw 1 card, and Fusion Summon 1 \"Tea Party\" Fusion Monster using monsters from your Deck or field. ②: While this card is in your Monster Zone or Spell & Trap Zone and you have Synchro, Xyz, and Link Monsters in your field and/or GY, \"Trinity General School\" monsters in your Monster Zone are unaffected by Spell effects. ③: During your End Phase, if this card is in your Monster Zone or Spell & Trap Zone: You can look at your opponent's hand.",
+            "abilities": [
+              {
+                "id": "scheduleStandby",
+                "displayNumber": 1,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "NagisaSchedule" }
+                ]
+              },
+              {
+                "id": "peekHand",
+                "displayNumber": 3,
+                "from": "Monster",
+                "alternateFrom": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "ownTurn": true,
+                "limit": "CopyTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "NagisaPeekHand" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6022,
+            "eraocgId": 6022,
+            "name": "Tea Party Pater Faction Mika",
+            "type": "Fusion Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 9,
+            "atk": 3000,
+            "def": 3000,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "TeaParty"],
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                { "min": 1, "max": 1, "anyOf": [{ "tag": "Trinity", "monster": true }] },
+                { "min": 2, "max": 2, "anyOf": [{ "tag": "Trinity", "monster": true }] }
+              ]
+            },
+            "desc": "1 \"Trinity General School\" Extra Deck monster + 2 \"Trinity General School\" monsters. You can only use the ② effect of \"Tea Party Pater Faction Mika\" once per turn. ①: Unaffected by monster effects, and gains 500 ATK for each monster card type (Synchro, Xyz, Link) on the field and in the GYs. ②: (Quick Effect): While this card is in your Spell & Trap Zone, you can discard 1 card; Special Summon this card, then send 1 other card on the field to the GY (ignoring immunities). ③: During your End Phase, if this card is in your Monster Zone: You can place this card face-up in your Spell & Trap Zone.",
+            "abilities": [
+              {
+                "id": "deployAndSend",
+                "displayNumber": 2,
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "cost": { "zone": "Hand", "side": "Mine" },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "MikaDeployAndSend" }
+                ]
+              },
+              {
+                "id": "endPlace",
+                "displayNumber": 3,
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "ownTurn": true,
+                "limit": "CopyTurn",
+                "steps": [
+                  { "$type": "Move", "use": "Source", "to": "BackRow" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65906,
+            "eraocgId": 65906,
+            "name": "Inspiring Gladiolus",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "JusticeTaskForce"],
+            "desc": "You can only use 1 of the ① and ② effects of \"Inspiring Gladiolus\" per turn, and only once that turn. ①: Send 1 \"Trinity General School\" monster from your Deck to the GY, and gain LP equal to its higher original ATK or DEF. ②: If a Rank 3 Xyz Monster is Special Summoned to your field: You can target 1 Rank 3 Xyz Monster you control; attach this card and 2 Level/Rank/Link 3 monsters from your GY to it as Xyz Material.",
+            "abilities": [
+              {
+                "id": "millHeal",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "sharedLimit": "gladiolus_12",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "GladiolusMillHeal" }
+                ]
+              },
+              {
+                "id": "attachToRank3",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Mine",
+                "eventFilter": { "type": "XYZ Monster", "minLevel": 3, "maxLevel": 3 },
+                "limit": "NameTurn",
+                "sharedLimit": "gladiolus_12",
+                "target": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "type": "XYZ Monster", "minLevel": 3, "maxLevel": 3 } },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "GladiolusAttach" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65907,
+            "eraocgId": 65907,
+            "name": "Dress Code: Steel Lab Coat",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "RemedialKnights"],
+            "desc": "If your opponent has a monster in their GY, you can activate this card the turn it was Set. ①: Add 1 \"Remedial Knights\" monster from your Deck to your hand, then Special Summon 1 monster from your opponent's GY to your field in Defense Position (its effects are negated, and it returns to the Deck during the End Phase), also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Fairy monsters. ②: During your Main Phase, if you control a \"Remedial Knights\" monster: You can Set this card from your GY (banish it when it leaves the field), then your opponent sends 1 monster from their Deck to the GY. You can only use each effect of \"Dress Code: Steel Lab Coat\" once per turn.",
+            "abilities": [
+              {
+                "id": "searchAndReviveOpp",
+                "displayNumber": 1,
+                "from": "BackRow",
+                "play": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "DressCodeSearchRevive" }
+                ]
+              },
+              {
+                "id": "resetFromGrave",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "RemedialKnights", "monster": true } },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "DressCodeReset" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65908,
+            "eraocgId": 65908,
+            "name": "Sweet Fruit of Unfeigned Faith",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "Sisterhood"],
+            "desc": "You can only use the ① effect of \"Sweet Fruit of Unfeigned Faith\" once per turn. ①: If a card(s) you control is returned from the field to your hand: You can reveal 1 Level 9 \"Sisterhood\" monster in your Extra Deck; add 1 \"Sisterhood\" monster from your Deck to your hand. ②: If a \"Sisterhood\" card effect would return a Level 3 monster you control to the hand, you can return this card from your field to the hand instead.",
+            "abilities": [
+              {
+                "id": "open",
+                "displayNumber": 0,
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "timing": "Main",
+                "steps": [
+                  { "$type": "Life", "amount": 1, "optional": true }
+                ]
+              },
+              {
+                "id": "searchSisterhood",
+                "displayNumber": 1,
+                "from": "BackRow",
+                "alternateFrom": "Hand",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSide": "Mine",
+                "eventFrom": "Monster",
+                "limit": "NameTurn",
+                "requires": { "zone": "ExtraDeck", "side": "Mine", "filter": { "tag": "Sisterhood", "minLevel": 9, "maxLevel": 9 } },
+                "steps": [
+                  { "$type": "Move", "use": "Choose", "to": "Hand", "revealToOpponent": true, "choice": { "zone": "Deck", "side": "Mine", "filter": { "tag": "Sisterhood", "monster": true } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65909,
+            "eraocgId": 65909,
+            "name": "Noblesse oblige",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "TeaParty"],
+            "desc": "①: Fusion Summon 1 \"Tea Party\" Fusion Monster from your Extra Deck, using monsters from your hand or field as material, then if you used a Synchro, an Xyz, and a Link Monster as material, you can Set 1 \"Benedictio\" from your Deck or GY. ②: If a \"Tea Party\" Monster Card(s) in your Monster Zone or Spell & Trap Zone would be destroyed by battle or card effect, you can banish this card from your GY instead. You can only use each effect of \"Noblesse oblige\" once per turn.",
+            "abilities": [
+              {
+                "id": "fusionTeaParty",
+                "displayNumber": 1,
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "NoblesseFusion" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 65910,
+            "eraocgId": 65910,
+            "name": "Benedictio",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity", "TeaParty"],
+            "generatedCards": [106022],
+            "desc": "You can only use the ① effect of \"Benedictio\" once per turn, and the ② effect once per Duel. ①: If you control a \"Tea Party\" Monster Card: Shuffle 1 \"Justice Task Force\", 1 \"Remedial Knights\", and 1 \"Sisterhood\" monster from your GY into the Deck; place 1 \"Tea Party\" monster from your Extra Deck (whose name you do not control) face-up in your Spell & Trap Zone, also \"Tea Party\" cards you control cannot be destroyed by card effects this turn. ②: If a monster(s) is Special Summoned while you control a Fairy monster with 4000+ ATK and the turn player has Summoned 3+ times this turn: You can banish this card from your GY; place 1 Fairy Fusion Monster you control face-up in your Spell & Trap Zone, send all other monsters on the field to the GY, Special Summon 1 \"Witch's Accusers Token\" (Fairy/LIGHT/Level 9/ATK 3300/DEF 3300) to your opponent's field, also you cannot Normal or Special Summon monsters for the rest of this turn.",
+            "abilities": [
+              {
+                "id": "placeTeaParty",
+                "displayNumber": 1,
+                "from": "BackRow",
+                "play": true,
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "requires": { "zone": "Monster", "also": ["BackRow"], "side": "Mine", "faceUp": true, "filter": { "tag": "TeaParty", "monster": true } },
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "BenedictioPlace" }
+                ]
+              },
+              {
+                "id": "judgment",
+                "displayNumber": 2,
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Special",
+                "selfBanish": true,
+                "steps": [
+                  { "$type": "BlueArchive", "kind": "BenedictioJudgment" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 106022,
+            "name": "Witch's Accusers Token",
+            "type": "Token",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 9,
+            "atk": 3300,
+            "def": 3300,
+            "archetype": "Trinity",
+            "tags": ["BlueArchive", "Trinity"],
+            "eraGender": "Female",
+            "desc": "Special Summoned by the effect of \"Benedictio\". \"Punishment for the sinner! Condemnation! Hang the witch!\"",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

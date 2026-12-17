@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39607,
+            "eraocgId": 39607,
             "name": "Queen of Sealed Lewd Toys",
             "type": "Effect Monster",
             "tags": [
@@ -84,6 +85,7 @@
           },
           {
             "id": 39608,
+            "eraocgId": 39608,
             "name": "Fitter of Sealed Lewd Toys",
             "type": "Effect Monster",
             "tags": [
@@ -151,6 +153,7 @@
           },
           {
             "id": 39609,
+            "eraocgId": 39609,
             "name": "Trainer of Sealed Lewd Toys",
             "type": "Effect Monster",
             "tags": [
@@ -206,6 +209,7 @@
           },
           {
             "id": 79640,
+            "eraocgId": 79640,
             "name": "Sealed Lewd Toy - Ball Gag",
             "type": "Spell Card",
             "race": "Equip",
@@ -215,7 +219,7 @@
               "E.R.A"
             ],
             "archetype": "SealedToy",
-            "desc": "Continuous Equip to opponent duelist. Quick Effect while you also control 'Sealed Lewd Toy - Vibrator' and 'Sealed Lewd Toy - Anal Plug': Inflict 8000 damage to opponent!",
+            "desc": "Continuous Equip to opponent duelist. Once per Chain (Quick Effect), while you also control 'Sealed Lewd Toy - Vibrator' and 'Sealed Lewd Toy - Anal Plug': Inflict 8000 damage to opponent!",
             "abilities": [
               {
                 "id": "activate",
@@ -239,6 +243,7 @@
                 "alternateFrom": "Monster",
                 "requireFaceUp": true,
                 "timing": "Fast",
+                "limit": "CopyChain",
                 "requires": {
                   "zone": "BackRow",
                   "also": [
@@ -271,6 +276,7 @@
           },
           {
             "id": 79641,
+            "eraocgId": 79641,
             "name": "Sealed Lewd Toy - Milker",
             "type": "Spell Card",
             "race": "Equip",
@@ -312,6 +318,7 @@
           },
           {
             "id": 79642,
+            "eraocgId": 79642,
             "name": "Sealed Lewd Toy - Clit Sucker",
             "type": "Spell Card",
             "race": "Equip",
@@ -373,6 +380,7 @@
           },
           {
             "id": 79643,
+            "eraocgId": 79643,
             "name": "Sealed Lewd Toy - Vibrator",
             "type": "Spell Card",
             "race": "Equip",
@@ -428,6 +436,7 @@
           },
           {
             "id": 79644,
+            "eraocgId": 79644,
             "name": "Sealed Lewd Toy - Anal Plug",
             "type": "Spell Card",
             "race": "Equip",

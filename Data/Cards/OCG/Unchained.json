@@ -3,7 +3,8 @@
   "order": 50,
   "data": [
     {
-      "id": 41165831,
+      "id": 41165831, "ocgId": 41165831, "eraocgId": 28141, "category": 262659,
+      "eraGender": "Male",
       "name": "Unchained Soul of Sharvara",
       "type": "Effect Monster",
       "tags": [
@@ -85,7 +86,7 @@
       "def": 1500
     },
     {
-      "id": 80801743,
+      "id": 80801743, "ocgId": 80801743, "eraocgId": 81442, "category": 262144,
       "name": "Abominable Chamber of the Unchained",
       "type": "Trap Card",
       "tags": [
@@ -149,7 +150,7 @@
       "race": "Normal"
     },
     {
-      "id": 24269961,
+      "id": 24269961, "ocgId": 24269961, "eraocgId": 54200, "category": 262659,
       "alternateArt": [24269962],
       "name": "Unchained Soul Lord of Yama",
       "type": "Link Monster",
@@ -260,7 +261,7 @@
       }
     },
     {
-      "id": 67680512,
+      "id": 67680512, "ocgId": 67680512, "eraocgId": 54201, "category": 263184,
       "name": "Unchained Soul of Rage",
       "type": "Link Monster",
       "tags": [

@@ -11,6 +11,7 @@ using MistEra.Duels;
 public partial class CardsDB
 {
     [NonSerialized] private Dictionary<int, CardInfo> byId;
+    [NonSerialized] private Dictionary<int, CardInfo> byOcgId, byEraocgId;
     [JsonIgnore] public FieldRegistry Fields { get; private set; }
 
     // Use a dedicated serializer. Never resolve a CLR name supplied by a card file.
@@ -64,9 +65,35 @@ public partial class CardsDB
         return byId[id];
     }
 
+    public bool TryGetByOcgId(int ocgId, out CardInfo card)
+    {
+        if (byOcgId == null) throw new InvalidOperationException("Card catalog is not prepared.");
+        return byOcgId.TryGetValue(ocgId, out card);
+    }
+
+    public bool TryGetByEraocgId(int eraocgId, out CardInfo card)
+    {
+        if (byEraocgId == null) throw new InvalidOperationException("Card catalog is not prepared.");
+        return byEraocgId.TryGetValue(eraocgId, out card);
+    }
+
+    // A counterpart ID may be shared by the card that owns it and one version from the other catalog.
+    // The owning card wins the lookup.
+    private static void LinkCounterpart(Dictionary<int, CardInfo> links, HashSet<int> borrowed, int key,
+        CardInfo card, string field)
+    {
+        if (key == 0) return;
+        if (key < 0) throw new JsonSerializationException($"Negative {field} on card {card.id}");
+        if (card.id != key && !borrowed.Add(key))
+            throw new JsonSerializationException($"Duplicate {field} {key} on card {card.id}");
+        if (card.id == key || !links.ContainsKey(key)) links[key] = card;
+    }
+
     private void PrepareDefinitions()
     {
         byId = null;
+        byOcgId = null;
+        byEraocgId = null;
         Fields = null;
         if (data == null) throw new JsonSerializationException("Missing card list 'data'.");
         var index = new Dictionary<int, CardInfo>(data.Count);
@@ -78,6 +105,15 @@ public partial class CardsDB
             if (card.copies < 0) throw new JsonSerializationException("Negative deck count.");
             card.OnAfterDeserialize();
             index.Add(card.id, card);
+        }
+        var ocgIndex = new Dictionary<int, CardInfo>();
+        var eraocgIndex = new Dictionary<int, CardInfo>();
+        var ocgBorrowed = new HashSet<int>();
+        var eraocgBorrowed = new HashSet<int>();
+        foreach (var card in data)
+        {
+            LinkCounterpart(ocgIndex, ocgBorrowed, card.ocgId, card, "ocgId");
+            LinkCounterpart(eraocgIndex, eraocgBorrowed, card.eraocgId, card, "eraocgId");
         }
         var illustrations = new HashSet<int>();
         foreach (var card in data)
@@ -97,11 +133,25 @@ public partial class CardsDB
             if (card.abilities == null) throw new JsonSerializationException("Missing abilities on " + card.id);
             card.recipe?.Prepare(card, data);
             card.passive?.Validate();
+            if (card.supportRules?.aroused == true && card.supportRules.condition is CardQuery condition)
+            {
+                if (condition.filter?.aroused != null || condition.alternativeFilter?.aroused != null)
+                    throw new JsonSerializationException("Continuous Arousal cannot depend on Arousal on " + card.id);
+                condition.Prepare(data, index);
+            }
             foreach (var ability in card.abilities)
             {
                 if (ability == null || string.IsNullOrWhiteSpace(ability.id) || !ids.Add(ability.id))
                     throw new JsonSerializationException("Missing or duplicate ability id on " + card.id);
                 ability.Prepare(data, index);
+            }
+            if (card.maintenance is DuelAbility upkeep)
+            {
+                if (string.IsNullOrWhiteSpace(upkeep.id) || !ids.Add(upkeep.id) || upkeep.from != CardZone.Monster ||
+                    upkeep.phase != Phase.Standby && upkeep.phase != Phase.End || upkeep.steps == null ||
+                    upkeep.steps.Count == 0 || upkeep.on != DuelEvent.None || upkeep.cost != null || upkeep.target != null)
+                    throw new JsonSerializationException("Invalid maintenance on " + card.id);
+                upkeep.Prepare(data, index);
             }
             if (card.effects == null) throw new JsonSerializationException("Missing effect list on card " + card.id);
             foreach (var effect in card.effects)
@@ -112,6 +162,8 @@ public partial class CardsDB
             }
         }
         byId = index;
+        byOcgId = ocgIndex;
+        byEraocgId = eraocgIndex;
         Fields = fields;
     }
 }
@@ -162,6 +214,7 @@ namespace MistEra.Duels
                 if (typeName == "Move") return typeof(ZoneAction);
                 if (typeName == "Modify") return typeof(ModifyAction);
                 if (typeName == "Negate") return typeof(NegateAction);
+                if (typeName == "Schedule") return typeof(ScheduleAction);
                 if (typeName == "Life") return typeof(LifeAction);
                 if (typeName == "Draw") return typeof(DrawAction);
                 if (typeName == "Striker") return typeof(StrikerAction);
@@ -172,9 +225,12 @@ namespace MistEra.Duels
                 if (typeName == "TributeToken") return typeof(TributeTokenAction);
                 if (typeName == "Exchange") return typeof(ExchangeAction);
                 if (typeName == "Equip") return typeof(EquipAction);
+                if (typeName == "EquipMonster") return typeof(EquipMonsterAction);
                 if (typeName == "Temporary") return typeof(TemporaryAction);
                 if (typeName == "Column") return typeof(ColumnAction);
                 if (typeName == "SilenceGroup") return typeof(SilenceGroupAction);
+                if (typeName == "Token") return typeof(TokenAction);
+                if (typeName == "Position") return typeof(PositionAction);
                 if (typeName == "Rule") return typeof(RuleAction);
                 if (typeName == "Overlay") return typeof(OverlayAction);
                 if (typeName == "LinkWithTarget") return typeof(LinkWithTargetAction);
@@ -183,6 +239,8 @@ namespace MistEra.Duels
                 if (typeName == "ZoneEffect") return typeof(ZoneEffectAction);
                 if (typeName == "Branded") return typeof(BrandedAction);
                 if (typeName == "Dracotail") return typeof(DracotailAction);
+                if (typeName == "Labrynth") return typeof(LabrynthAction);
+                if (typeName == "BlueArchive") return typeof(BlueArchiveAction);
                 if (typeName == "Era") return typeof(EraAction);
                 if (typeName == "Dogmarra") return typeof(DogmarraAction);
                 if (typeName == "EraBranded") return typeof(EraBrandedAction);
@@ -200,6 +258,7 @@ namespace MistEra.Duels
             else if (serializedType == typeof(ZoneAction)) typeName = "Move";
             else if (serializedType == typeof(ModifyAction)) typeName = "Modify";
             else if (serializedType == typeof(NegateAction)) typeName = "Negate";
+            else if (serializedType == typeof(ScheduleAction)) typeName = "Schedule";
             else if (serializedType == typeof(LifeAction)) typeName = "Life";
             else if (serializedType == typeof(DrawAction)) typeName = "Draw";
             else if (serializedType == typeof(StrikerAction)) typeName = "Striker";
@@ -210,9 +269,12 @@ namespace MistEra.Duels
             else if (serializedType == typeof(TributeTokenAction)) typeName = "TributeToken";
             else if (serializedType == typeof(ExchangeAction)) typeName = "Exchange";
             else if (serializedType == typeof(EquipAction)) typeName = "Equip";
+            else if (serializedType == typeof(EquipMonsterAction)) typeName = "EquipMonster";
             else if (serializedType == typeof(TemporaryAction)) typeName = "Temporary";
             else if (serializedType == typeof(ColumnAction)) typeName = "Column";
             else if (serializedType == typeof(SilenceGroupAction)) typeName = "SilenceGroup";
+            else if (serializedType == typeof(TokenAction)) typeName = "Token";
+            else if (serializedType == typeof(PositionAction)) typeName = "Position";
             else if (serializedType == typeof(RuleAction)) typeName = "Rule";
             else if (serializedType == typeof(OverlayAction)) typeName = "Overlay";
             else if (serializedType == typeof(LinkWithTargetAction)) typeName = "LinkWithTarget";
@@ -221,6 +283,8 @@ namespace MistEra.Duels
             else if (serializedType == typeof(ZoneEffectAction)) typeName = "ZoneEffect";
             else if (serializedType == typeof(BrandedAction)) typeName = "Branded";
             else if (serializedType == typeof(DracotailAction)) typeName = "Dracotail";
+            else if (serializedType == typeof(LabrynthAction)) typeName = "Labrynth";
+            else if (serializedType == typeof(BlueArchiveAction)) typeName = "BlueArchive";
             else if (serializedType == typeof(EraAction)) typeName = "Era";
             else if (serializedType == typeof(DogmarraAction)) typeName = "Dogmarra";
             else if (serializedType == typeof(EraBrandedAction)) typeName = "EraBranded";
@@ -235,20 +299,36 @@ namespace MistEra.Duels
     [Serializable]
     public sealed class CardFilter
     {
+        // ERA's merged Type is one printed identity, with two OCG Type memberships.
+        public const string ScaledBeast = "Scaled Beast";
+        public static bool MatchesRace(string actual, string required) =>
+            actual == required || actual == ScaledBeast && required is "Reptile" or "Dinosaur";
+
+        private bool MatchesAnyRace(string actual) =>
+            anyRace == null || anyRace.Contains(actual) ||
+            actual == ScaledBeast && (anyRace.Contains("Reptile") || anyRace.Contains("Dinosaur"));
+
         public int? cardId;
         public string archetype, type, race;
         public string eraGender;
+        // Checked against a live copy, never against static catalog candidates.
+        public bool? aroused;
         public CardAttribute? attribute;
         public int? minLevel, maxLevel;
+        // Ceiling on the printed ATK.
+        public int? maxOriginalAttack;
         public string tag, withoutTag;
         public string referencesTag, relatedTag;
         public int? referencesCard;
         public List<string> anyTag;
         public List<string> anyRace;
+        public List<string> anyType;
         public int? exceptId;
         public bool monster, nonLink, effectMonster, spellTrap;
+        // A Continuous Spell, or a card currently treated as one (IsAllTypes(TYPE_SPELL+TYPE_CONTINUOUS)).
+        public bool continuousSpellCard;
         public bool equalStats, hasLevel, tuner;
-        public CardAttribute? alternateAttribute;
+        public CardAttribute? alternateAttribute, withoutAttribute;
 
         internal bool MatchesReferences(CardsDB.CardInfo card) =>
             (referencesTag == null || card.fieldLinks?.positive.Contains(referencesTag) == true)
@@ -279,9 +359,12 @@ namespace MistEra.Duels
 
         internal bool Matches(CardsDB.CardInfo card) => Matches(card, false);
         internal bool Matches(CardsDB.CardInfo card, bool continuousSpell, bool? currentTuner = null,
-            int? currentName = null, List<string> inactiveTags = null)
+            int? currentName = null, List<string> inactiveTags = null, CardAttribute? currentAttribute = null,
+            string currentRace = null, int? currentBaseAttack = null)
         {
             int identity = currentName ?? card.id;
+            CardAttribute element = currentAttribute ?? card.attribute;
+            string actualRace = currentRace ?? card.race;
             return (!cardId.HasValue || cardId.Value == identity)
                 && identity != exceptId
                 && (tag == null || card.tags?.Contains(tag) == true && inactiveTags?.Contains(tag) != true)
@@ -295,13 +378,17 @@ namespace MistEra.Duels
                 && (!nonLink || card.linkRating == 0)
                 && (!effectMonster || !continuousSpell && card.type.Contains("Monster") && card.type != "Normal Monster")
                 && (!spellTrap || continuousSpell || card.type == "Spell Card" || card.type == "Trap Card")
+                && (!continuousSpellCard || continuousSpell || card.type == "Spell Card" && card.race == "Continuous")
                 && (archetype == null || archetype == card.archetype)
                 && (type == null || type == (continuousSpell ? "Spell Card" : card.type))
-                && (race == null || race == card.race)
-                && (anyRace == null || anyRace.Contains(card.race))
-                && (!attribute.HasValue || attribute.Value == card.attribute || alternateAttribute == card.attribute)
+                && (anyType == null || anyType.Contains(continuousSpell ? "Spell Card" : card.type)) &&
+                (!attribute.HasValue || attribute.Value == element || alternateAttribute == element)
+                && (!withoutAttribute.HasValue || withoutAttribute.Value != element)
                 && (!minLevel.HasValue || card.level >= minLevel.Value)
-                && (!maxLevel.HasValue || card.level <= maxLevel.Value);
+                && (!maxLevel.HasValue || card.level <= maxLevel.Value) &&
+                (!maxOriginalAttack.HasValue || (currentBaseAttack ?? card.atk) <= maxOriginalAttack.Value) &&
+                (race == null || MatchesRace(actualRace, race)) &&
+                MatchesAnyRace(actualRace);
         }
 
         private bool HasTag(CardsDB.CardInfo card, List<string> inactiveTags)

@@ -12,6 +12,9 @@ namespace MistEra.Duels
         public List<string> nameTags;
         public bool noFusionMaterial, requireProcedure, extraOnly, attackAll, attacksPerMaterial, extraAttackCost;
         public bool battleProof, immune, protectOthers, monsterSourcesOnly, whileProcedure;
+        public bool aroused;
+        public bool effectOnlyFromExtra;
+        public bool detachSelfToPreventDestruction;
         public bool uniqueControl, respondToExtraOnly, immuneToExtraOnSummon;
         public int attackPerMaterialLevel;
         public int attack, attackPerGraveMonster, grantedAttack;
@@ -64,6 +67,8 @@ namespace MistEra.Duels
         {
             ref readonly var c = ref cards.Read(slot);
             if (c.copiedName > 0) return c.copiedName;
+            int changed = ChangedName(slot);
+            if (changed > 0) return changed;
             if (c.card.id == KingdomId && IsToonWorld(slot)) return WorldId;
             var rule = c.card.supportRules;
             if (rule == null) return c.card.id;
@@ -77,6 +82,7 @@ namespace MistEra.Duels
             ref readonly var c = ref cards.Read(slot);
             if (role.specialThisTurn && (!c.special || c.summonedTurn != Turn) ||
                 role.requiredZone != Z.None && c.zone != role.requiredZone) return false;
+            if (role.equippedMonster && !HasMonsterEquip(slot)) return false;
             if (role.anyOf == null || c.card.supportRules?.nameTags == null || CurrentNameId(slot) != c.card.id) return true;
             foreach (var filter in role.anyOf)
                 if (filter.tag == null || !c.card.supportRules.nameTags.Contains(filter.tag)) return true;
@@ -112,8 +118,8 @@ namespace MistEra.Duels
             return rule.immune && ContinuousActive(slot, rule);
         }
 
-        private bool BattleIndestructible(int slot) => cards[slot].card.supportRules?.battleProof == true &&
-            cards[slot].up && !HasChange(slot, Change.Silence);
+        private bool BattleIndestructible(int slot) => (cards[slot].card.supportRules?.battleProof == true &&
+            cards[slot].up && !HasChange(slot, Change.Silence)) || BlueArchiveBattleIndestructible(slot);
 
         private int ContinuousAttackBonus(int slot, Change change)
         {
@@ -137,12 +143,20 @@ namespace MistEra.Duels
             return bonus;
         }
 
-        private bool AllowsSpecialFrom(int player, CardsDB.CardInfo card, Z from)
+        private bool AllowsSpecialFrom(int player, CardsDB.CardInfo card, Z from, IReadOnlyList<int> leaving = null,
+            bool ignoreUnique = false)
         {
             if (from != Z.ExtraDeck && card.supportRules?.extraOnly == true) return false;
-            if (card.supportRules?.uniqueControl == true)
-                foreach (var c in cards)
-                    if (c.zone == Z.Monster && c.up && c.player == player && c.card.id == card.id) return false;
+            if (card.supportRules?.uniqueControl == true && !ignoreUnique)
+                for (int i = 0; i < Count; i++)
+                {
+                    ref readonly var c = ref cards.Read(i);
+                    if (c.zone != Z.Monster || !c.up || c.player != player || c.card.id != card.id) continue;
+                    bool departs = false;
+                    if (leaving != null)
+                        for (int j = 0; j < leaving.Count; j++) departs |= leaving[j] == i;
+                    if (!departs) return false;
+                }
             return true;
         }
 
@@ -300,8 +314,19 @@ namespace MistEra.Duels
 
         private bool ExtraMonsterAttack(int attacker, int defender)
         {
-            if (!Has(defender)) return false;
             var c = cards[attacker];
+            // Resolved increases apply to all attacks, including direct attacks. Material
+            // changes and negating the monster later do not recalculate this allowance.
+            int extra = 0;
+            foreach (var mod in modifiers)
+                if (mod.slot == attacker && mod.action.change == Change.ExtraAttacks) extra += mod.amount;
+            if (extra > 0)
+            {
+                foreach (var prior in attackers)
+                    if (prior.slot == attacker && prior.revision == c.revision) extra--;
+                if (extra >= 0) return true;
+            }
+            if (!Has(defender)) return false;
             var r = c.card.supportRules;
             if (r == null || HasChange(attacker, Change.Silence)) return false;
             if (r.attackAll) return attackPairs == null ||
@@ -359,11 +384,7 @@ namespace MistEra.Duels
                 case ZoneEffectKind.AttachSelf:
                     return StillHere(source, link.sourceVersion) && Move(source, Z.Attached, MoveReason.Move, parent: slot);
                 case ZoneEffectKind.Defend:
-                    if (!Move(slot, Z.Monster, MoveReason.Summon)) return false;
-                    var summoned = cards[slot];
-                    summoned.defending = true;
-                    cards[slot] = summoned;
-                    return true;
+                    return Move(slot, Z.Monster, MoveReason.Summon, forcedDefense: true);
                 case ZoneEffectKind.Search:
                     bool searched = Zone(slot) == Z.Deck;
                     if (!Move(slot, Z.Hand, MoveReason.Move)) return false;

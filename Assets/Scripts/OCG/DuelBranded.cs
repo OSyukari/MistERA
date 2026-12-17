@@ -214,15 +214,17 @@ namespace MistEra.Duels
         private bool MaterialRequirements(FusionAction effect, IReadOnlyList<int> slots)
         {
             if (effect != null && effect.maxMaterials > 0 && slots.Count > effect.maxMaterials) return false;
-            if (effect == null || effect.requiredMaterialRace == null && effect.banishGraveWithName == 0) return true;
-            bool race = effect.requiredMaterialRace == null, grave = false, named = false;
+            if (effect == null || effect.requiredMaterialRace == null && effect.requiredMaterialTag == null &&
+                effect.banishGraveWithName == 0) return true;
+            bool race = effect.requiredMaterialRace == null, tag = effect.requiredMaterialTag == null, grave = false, named = false;
             for (int i = 0; i < slots.Count; i++)
             {
-                race |= cards[slots[i]].card.race == effect.requiredMaterialRace;
+                race |= CardFilter.MatchesRace(cards[slots[i]].card.race, effect.requiredMaterialRace);
+                tag |= cards[slots[i]].card.tags?.Contains(effect.requiredMaterialTag) == true;
                 grave |= Zone(slots[i]) == CardZone.Graveyard;
                 named |= CurrentNameId(slots[i]) == effect.banishGraveWithName;
             }
-            return race && (!grave || effect.banishGraveWithName == 0 || named);
+            return race && tag && (!grave || effect.banishGraveWithName == 0 || named);
         }
 
         private bool AlbazResolving(out int source)
@@ -455,17 +457,9 @@ namespace MistEra.Duels
         private bool ExpulsionDefense(Link link)
         {
             BeginSummonGroup();
-            bool both = Move(link.target, CardZone.Monster, MoveReason.Summon, link.player) &&
-                Move(link.secondTarget, CardZone.Monster, MoveReason.Summon, link.player);
+            bool both = Move(link.target, CardZone.Monster, MoveReason.Summon, link.player, forcedDefense: true) &&
+                Move(link.secondTarget, CardZone.Monster, MoveReason.Summon, link.player, forcedDefense: true);
             EndSummonGroup();
-            if (both)
-            {
-                var first = cards[link.target];
-                var second = cards[link.secondTarget];
-                first.defending = second.defending = true;
-                cards[link.target] = first;
-                cards[link.secondTarget] = second;
-            }
             return both;
         }
 

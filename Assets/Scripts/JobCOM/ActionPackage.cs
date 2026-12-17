@@ -44,9 +44,10 @@ public abstract partial class ActionPackage
 {
     // Scoped to event execution; packages_previous must not retain the event owner.
     [JsonIgnore] internal EventInstance SourceEvent;
-    // A duel's projected pair can act from different rooms. Restrict this to the one event-owned
-    // request. Copies, ordinary commands and packages kept in the job history cannot inherit it.
-    [JsonIgnore] internal bool DuelProjection => ResolveInEvent && this is ActionPackage_Sex
+    // A duel's projected pair can act from different rooms. Restricted to the duel event's own requests (every repeat
+    // round, not only the first): SourceEvent is set by the event executor and cleared after, so copies, ordinary
+    // commands and packages kept in the job history cannot inherit it.
+    [JsonIgnore] internal bool DuelProjection => this is ActionPackage_Sex
         && (SourceEvent?.CurrentEventID == EraDuelEvents.EventId
             || SourceEvent?.CurrentEventTrigger == EventTrigger.OnDuelEffect);
     /// <summary>When set on a device vibration pulse AP, overrides base COM strength and pins the exact fitted organ.</summary>
@@ -59,7 +60,7 @@ public abstract partial class ActionPackage
     // Explicit event package only; never inherited by child/copied APs or persisted.
     // Ignores ST/EN affordability in Validate(), while still deducting whatever ST/EN is available in ApplyCost().
     [JsonIgnore] internal bool OptionalStatCost = false;
-    // Explicit event package only (ExecuteAPOnSingleChara forceAccept): ForceExecute1 accepts every EP instead of rolling.
+    // Explicit event package only (forceAccept or duel sex): ForceExecute1 accepts every EP instead of rolling.
     // The execution-time pair DC still rolls. Never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool ForceAccept = false;
     // Explicit event package only (ExecuteAPOnSingleChara permission mode "skip"): permission rules are not checked for
@@ -70,9 +71,8 @@ public abstract partial class ActionPackage
     // request phase (EvaluationPackage.RequestMissingPermissions) that event-run packages otherwise skip - granters are
     // asked, grants and [id]_Granted / _Refused kojo as for a player command. Never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool RequestPermissions = false;
-    // Explicit event package only (ExecuteAPOnSingleChara in an equipping event, EquipmentEventUtility.IsEquipEvent): the
-    // fit already put the device into the organ - its insertion act follows it under clothes, so the requirements'
-    // minRevealingScore is not checked (CharaReqUtility.Validate). Never inherited by child/copied APs or persisted.
+    // Duel sex and device fitting events bypass minRevealingScore without changing outfits.
+    // Never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool IgnoreCoverage = false;
     // Explicit event package only (a fit event's preparation act, e.g. com_toy_lick_<item>): the exact toy item a COM_SexToy
     // act uses (EVP_ActOrgans.PickActOrgan) instead of the first unworn one FindUnequippedToy finds. -1 = none.

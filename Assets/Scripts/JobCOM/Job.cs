@@ -1638,6 +1638,8 @@ public class Job : IDisposable, I_Disposable
     {
         for (var i = packages_previous.Count - 1; i >= 0; i--)
         {
+            // re-registering can shrink this list (e.g. Job_Sex.AddActor moves packages to current), possibly below i
+            if (i >= packages_previous.Count) continue;
             var package = packages_previous[i];
             if (!package.isPaused) continue;
 
@@ -1651,7 +1653,8 @@ public class Job : IDisposable, I_Disposable
                     scr_System_CampaignManager.current.Register(package, avoidConflict);
                     if (!package.isPaused && !package.IsSexSceneEntry)
                     {
-                        foreach (var actor in package.Actors) actor.ChangeCurrentJob(this);
+                        // actors already in this job need no rejoin - Job_Sex.AddActor would reset every other act as a fresh join
+                        foreach (var actor in package.Actors) if (actor.CurrentJob != this) actor.ChangeCurrentJob(this);
                     }
                     /*
                     if (package.isPaused)

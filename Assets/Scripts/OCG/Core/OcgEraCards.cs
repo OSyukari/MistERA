@@ -1,0 +1,235 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using Newtonsoft.Json.Linq;
+
+namespace MistEra.Duels.Ocg
+{
+    // Catalog card fields the core needs (ERA cards have no cards.cdb row).
+    public struct OcgCatalogCard
+    {
+        public int id;
+        public string type, race, attribute;
+        public string gender;               // catalog eraGender: fallback when no character is linked
+        public List<string> typeline, tags;
+        public int level, atk, def, linkRating, linkMarkers;
+        public bool tuner;
+        public bool hasCharacter;           // true when eraCharacter or eraLinks is set in catalog
+    }
+
+    // Converts catalog cards (strings) into core card rows (bit fields), and maps catalog tags to set codes
+    // (Data/OcgCards/era_archetypes.json). Pure C#: Unity feeds it DuelCatalog cards, tests feed catalog JSON.
+    public static class OcgEraCards
+    {
+        public const uint TypeMonster = 0x1, TypeSpell = 0x2, TypeTrap = 0x4, TypeNormal = 0x10, TypeEffect = 0x20,
+            TypeFusion = 0x40, TypeRitual = 0x80, TypeSpirit = 0x200, TypeUnion = 0x400, TypeGemini = 0x800,
+            TypeTuner = 0x1000, TypeSynchro = 0x2000, TypeToken = 0x4000, TypeQuickPlay = 0x10000,
+            TypeContinuous = 0x20000, TypeEquip = 0x40000, TypeField = 0x80000, TypeCounter = 0x100000,
+            TypeFlip = 0x200000, TypeToon = 0x400000, TypeXyz = 0x800000, TypePendulum = 0x1000000, TypeLink = 0x4000000;
+
+        static readonly Dictionary<string, uint> Races = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Warrior"] = 0x1, ["Spellcaster"] = 0x2, ["Fairy"] = 0x4, ["Fiend"] = 0x8, ["Zombie"] = 0x10,
+            ["Machine"] = 0x20, ["Aqua"] = 0x40, ["Pyro"] = 0x80, ["Rock"] = 0x100, ["Winged Beast"] = 0x200,
+            ["Plant"] = 0x400, ["Insect"] = 0x800, ["Thunder"] = 0x1000, ["Dragon"] = 0x2000, ["Beast"] = 0x4000,
+            ["Beast-Warrior"] = 0x8000, ["Dinosaur"] = 0x10000, ["Fish"] = 0x20000, ["Sea Serpent"] = 0x40000,
+            ["Reptile"] = 0x80000, ["Psychic"] = 0x100000, ["Divine-Beast"] = 0x200000, ["Creator God"] = 0x400000,
+            ["Wyrm"] = 0x800000, ["Cyberse"] = 0x1000000, ["Illusion"] = 0x2000000,
+        };
+
+        static readonly Dictionary<string, uint> Attributes = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["EARTH"] = 0x1, ["WATER"] = 0x2, ["FIRE"] = 0x4, ["WIND"] = 0x8, ["LIGHT"] = 0x10, ["DARK"] = 0x20, ["DIVINE"] = 0x40,
+        };
+
+        static readonly Dictionary<string, ushort> archetypes = new Dictionary<string, ushort>();
+
+        // eraOCG races (Data/OcgCards/era_races.json): own bit + the official races they count as, both ways.
+        static readonly List<(uint eraBit, uint ocgMask)> eraRaces = new List<(uint, uint)>();
+
+        public static void LoadRaces(string path)
+        {
+            eraRaces.Clear();
+            if (!File.Exists(path)) return;
+            var root = JObject.Parse(File.ReadAllText(path));
+            if (!(root["races"] is JArray list)) return;
+            foreach (var t in list)
+            {
+                string name = (string)t["name"], bit = (string)t["bit"];
+                if (name == null || bit == null || !bit.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ||
+                    !uint.TryParse(bit.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint eraBit)) continue;
+                uint mask = 0;
+                if (t["alsoCountsAs"] is JArray also)
+                    foreach (var r in also)
+                        if (Races.TryGetValue((string)r ?? "", out uint ocg)) mask |= ocg;
+                Races[name] = eraBit;
+                eraRaces.Add((eraBit, mask));
+            }
+        }
+
+        // A card's race bits plus every race it counts as (eraOCG race -> official races and back).
+        public static uint ExpandRace(uint race)
+        {
+            uint result = race;
+            foreach (var (eraBit, ocgMask) in eraRaces)
+            {
+                if ((race & eraBit) != 0) result |= ocgMask;
+                if ((race & ocgMask) != 0) result |= eraBit;
+            }
+            return result;
+        }
+
+        public static void LoadArchetypes(string path)
+        {
+            archetypes.Clear();
+            if (!File.Exists(path)) return;
+            var root = JObject.Parse(File.ReadAllText(path));
+            if (!(root["setcodes"] is JObject map)) return;
+            foreach (var p in map.Properties())
+            {
+                string v = (string)p.Value;
+                if (v != null && v.StartsWith("0x", StringComparison.OrdinalIgnoreCase) &&
+                    ushort.TryParse(v.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out ushort code))
+                    archetypes[p.Name] = code;
+            }
+        }
+
+        public static OcgLibrary.CardRow ToRow(OcgCatalogCard c)
+        {
+            var row = new OcgLibrary.CardRow { code = (uint)c.id, atk = c.atk, def = c.def, level = (uint)Math.Max(0, c.level) };
+            string type = c.type ?? "";
+            string race = c.race ?? "";
+            bool Has(string word) => type.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                (c.typeline != null && c.typeline.Exists(t => string.Equals(t, word, StringComparison.OrdinalIgnoreCase)));
+            if (Has("Spell"))
+            {
+                row.type = TypeSpell;
+                if (race == "Field") row.type |= TypeField;
+                else if (race == "Equip") row.type |= TypeEquip;
+                else if (race == "Continuous") row.type |= TypeContinuous;
+                else if (race == "Quick-Play") row.type |= TypeQuickPlay;
+                else if (race == "Ritual" || (c.tags != null && c.tags.Contains("儀式魔法"))) row.type |= TypeRitual;
+                row.atk = row.def = 0;
+                row.level = 0;
+            }
+            else if (Has("Trap"))
+            {
+                row.type = TypeTrap;
+                if (race == "Continuous") row.type |= TypeContinuous;
+                else if (race == "Counter") row.type |= TypeCounter;
+                row.atk = row.def = 0;
+                row.level = 0;
+            }
+            else if (Has("Token") && Has("Overlay"))
+            {
+                // Pure Xyz Material Token: counts only as a card / overlay material (no Monster/Spell/Trap bit),
+                // transferable between Xyz monsters, vanishes when detached or when the Xyz leaves the field.
+                row.type = TypeToken;
+                row.atk = row.def = 0;
+                row.level = 0;
+            }
+            else
+            {
+                row.type = TypeMonster;
+                if (Has("Fusion")) row.type |= TypeFusion;
+                if (Has("Synchro")) row.type |= TypeSynchro;
+                if (Has("XYZ") || Has("Xyz")) row.type |= TypeXyz;
+                if (Has("Link")) row.type |= TypeLink;
+                if (Has("Ritual")) row.type |= TypeRitual;
+                if (Has("Token") && !Has("Persistent")) row.type |= TypeToken;
+                if (c.tuner || Has("Tuner")) row.type |= TypeTuner;
+                if (Has("Flip")) row.type |= TypeFlip;
+                if (Has("Pendulum")) row.type |= TypePendulum;
+                if (Has("Union")) row.type |= TypeUnion;
+                if (Has("Spirit")) row.type |= TypeSpirit;
+                if (Has("Toon")) row.type |= TypeToon;
+                if (Has("Gemini")) row.type |= TypeGemini;
+                if (Has("Normal Monster") || Has("Normal") || Has("Persistent") || Has("Token")) row.type |= TypeNormal;
+                else if ((row.type & TypeToken) == 0) row.type |= TypeEffect;
+                if (Races.TryGetValue(race, out uint r)) row.race = r;
+                if (Attributes.TryGetValue(c.attribute ?? "", out uint a)) row.attribute = a;
+                if ((row.type & TypeLink) != 0)
+                {
+                    // cdb convention: Link rating in level, markers in def (the card reader moves them).
+                    row.level = (uint)c.linkRating;
+                    row.def = c.linkMarkers;
+                }
+            }
+            row.setcode = SetCodes(c.tags);
+            return row;
+        }
+
+        // Up to four set codes, 16 bits each (cdb convention).
+        static ulong SetCodes(List<string> tags)
+        {
+            ulong packed = 0;
+            int n = 0;
+            if (tags == null) return 0;
+            foreach (var tag in tags)
+            {
+                if (n == 4 || !archetypes.TryGetValue(tag, out ushort code)) continue;
+                packed |= (ulong)code << (16 * n++);
+            }
+            return packed;
+        }
+
+        // All mapped set codes for a card's catalog tags (used to fill ygopro-core's setcode[16] slots,
+        // including ERA-range 0xE00-0xEFF tags authored on official OCG cards).
+        public static ushort[] ExtraSetCodes(List<string> tags, bool eraRangeOnly)
+        {
+            if (tags == null || tags.Count == 0) return null;
+            List<ushort> list = null;
+            foreach (var tag in tags)
+            {
+                if (!archetypes.TryGetValue(tag, out ushort code)) continue;
+                if (eraRangeOnly && (code & 0x0F00) != 0x0E00) continue;
+                if (list == null) list = new List<ushort>(4);
+                if (!list.Contains(code)) list.Add(code);
+            }
+            return list?.ToArray();
+        }
+
+        // Catalog JSON (Data/Cards/**/*.json: Cards.modules.<name>.data[]) -> cards, for hosts without DuelCatalog.
+        public static IEnumerable<OcgCatalogCard> ReadCatalogJson(string path)
+        {
+            var root = JObject.Parse(File.ReadAllText(path));
+            if (!(root["Cards"]?["modules"] is JObject modules)) yield break;
+            foreach (var module in modules.Properties())
+            {
+                if (!(module.Value["data"] is JArray data)) continue;
+                foreach (var t in data)
+                {
+                    if (t["id"] == null) continue;
+                    yield return new OcgCatalogCard
+                    {
+                        id = (int)t["id"],
+                        type = (string)t["type"], race = (string)t["race"], attribute = (string)t["attribute"],
+                        gender = (string)t["eraGender"],
+                        typeline = t["typeline"]?.ToObject<List<string>>(), tags = t["tags"]?.ToObject<List<string>>(),
+                        level = ToInt(t["level"]), atk = ToInt(t["atk"]), def = ToInt(t["def"]),
+                        linkRating = ToInt(t["linkRating"]), linkMarkers = ToInt(t["linkMarkers"]),
+                        tuner = t["tuner"]?.Value<bool>() ?? false,
+                        hasCharacter = !string.IsNullOrEmpty((string)t["eraCharacter"]) || t["eraLinks"] != null,
+                    };
+                }
+            }
+        }
+
+        static int ToInt(JToken t) => t == null || t.Type == JTokenType.Null || t.Type == JTokenType.String ? 0 : (int)t;
+
+        // Gender codes shared with era.lua (ERA_GENDER_*). Matches the old engine's gender strings.
+        public const int GenderNone = 0, GenderFemale = 1, GenderMale = 2, GenderFutanari = 3;
+
+        public static int GenderCode(string gender)
+        {
+            switch (gender)
+            {
+                case "Female": return GenderFemale;
+                case "Male": return GenderMale;
+                case "Futanari": return GenderFutanari;
+            }
+            return GenderNone;
+        }
+    }
+}

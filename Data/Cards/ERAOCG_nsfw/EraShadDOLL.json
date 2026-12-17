@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 59530,
+            "eraocgId": 59530,
             "name": "E.R.A.ShadDOLL Winda",
             "type": "Fusion Monster",
             "tags": [
@@ -13,7 +14,7 @@
               "EraShadDOLL",
               "E.R.A"
             ],
-            "archetype": "ShadDOLL",
+            "archetype": "EraShadDOLL",
             "race": "Spellcaster",
             "attribute": "DARK",
             "atk": 1850,
@@ -68,21 +69,28 @@
                       "faceUp": true
                     }
                   }
-                ]
+                ],
+                "displayNumber": 2
               }
             ]
           },
           {
             "id": 59532,
-            "references": {"cards": [20366274]},
+            "eraocgId": 59532,
+            "references": {
+              "cards": [
+                20366274
+              ]
+            },
             "name": "E.R.A.ShadDOLL Construct",
             "type": "Fusion Monster",
             "tags": [
               "Shaddoll",
               "EraShadDOLL",
-              "E.R.A"
+              "E.R.A",
+              "Construct"
             ],
-            "archetype": "ShadDOLL",
+            "archetype": "EraShadDOLL",
             "race": "Fairy",
             "attribute": "LIGHT",
             "atk": 2800,
@@ -156,12 +164,14 @@
                     "amount": -800,
                     "opponent": true
                   }
-                ]
+                ],
+                "displayNumber": 2
               }
             ]
           },
           {
             "id": 59533,
+            "eraocgId": 59533,
             "name": "E.R.A.ShadDOLL Wendigo",
             "type": "Fusion Monster",
             "tags": [
@@ -169,7 +179,7 @@
               "EraShadDOLL",
               "E.R.A"
             ],
-            "archetype": "ShadDOLL",
+            "archetype": "EraShadDOLL",
             "race": "Psychic",
             "attribute": "WIND",
             "atk": 200,
@@ -255,6 +265,7 @@
           },
           {
             "id": 59535,
+            "eraocgId": 59535,
             "name": "E.R.A.ShadDOLL Vestarna",
             "type": "Fusion Monster",
             "tags": [
@@ -262,7 +273,7 @@
               "EraShadDOLL",
               "E.R.A"
             ],
-            "archetype": "ShadDOLL",
+            "archetype": "EraShadDOLL",
             "race": "Spellcaster",
             "attribute": "FIRE",
             "atk": 1850,
@@ -322,12 +333,14 @@
                     "$type": "Draw",
                     "count": 1
                   }
-                ]
+                ],
+                "displayNumber": 2
               }
             ]
           },
           {
             "id": 79530,
+            "eraocgId": 79530,
             "name": "E.R.A.ShadDOLL Pulsate",
             "type": "Spell Card",
             "race": "Field",
@@ -336,8 +349,8 @@
               "EraShadDOLL",
               "E.R.A"
             ],
-            "archetype": "ShadDOLL",
-            "desc": "When activated: send 1 \"Shaddoll\" card from Deck to GY. Main Phase: take control of 1 opponent's face-up female monster and negate its effects.",
+            "archetype": "EraShadDOLL",
+            "desc": "When activated: send 1 \"Shaddoll\" card from Deck to GY. Main Phase: take control of 1 opponent's face-up female monster, negate its effects, and generate 1 \"Shadow-Prison Core\" in opponent's Banished zone.",
             "abilities": [
               {
                 "id": "open",
@@ -388,9 +401,17 @@
                     "to": "Monster",
                     "reason": "Move",
                     "takeControl": true
+                  },
+                  {
+                    "$type": "GenericEra",
+                    "effect": "GenerateTokenToOppBanished",
+                    "param": 179530
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              179530
             ]
           },
           {
@@ -402,7 +423,7 @@
               "EraShadDOLL",
               "E.R.A"
             ],
-            "archetype": "ShadDOLL",
+            "archetype": "EraShadDOLL",
             "race": "Spellcaster",
             "attribute": "DARK",
             "atk": 0,
@@ -413,6 +434,7 @@
           },
           {
             "id": 79531,
+            "eraocgId": 79531,
             "name": "E.R.A Shaddoll Fusion",
             "type": "Spell Card",
             "race": "Continuous",
@@ -421,7 +443,7 @@
               "EraShadDOLL",
               "E.R.A"
             ],
-            "archetype": "ShadDOLL",
+            "archetype": "EraShadDOLL",
             "desc": "Main Phase: Fusion Summon 1 \"Shaddoll\" Fusion Monster from your Extra Deck using monsters from your hand or field.",
             "abilities": [
               {
@@ -435,7 +457,8 @@
                     "$type": "Life",
                     "amount": 100
                   }
-                ]
+                ],
+                "displayNumber": 0
               },
               {
                 "id": "fuse",
@@ -454,7 +477,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "displayNumber": 1
               }
             ]
           }

@@ -553,7 +553,7 @@
       "name": "Fiendsmith Engraver",
       "type": "Effect Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -576,7 +576,7 @@
               "choice": {
                 "zone": "Deck",
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "spellTrap": true
                 },
                 "side": "Mine"
@@ -591,7 +591,7 @@
           "target": {
             "zone": "BackRow",
             "filter": {
-              "tag": "Smith"
+              "tag": "Fiendsmith"
             },
             "side": "Mine",
             "equipped": true
@@ -652,7 +652,7 @@
       "name": "Lacrima the Crimson Tears",
       "type": "Effect Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -671,7 +671,7 @@
               "choice": {
                 "zone": "Deck",
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "exceptId": 28803166
                 },
                 "side": "Mine"
@@ -688,7 +688,7 @@
           "target": {
             "zone": "Graveyard",
             "filter": {
-              "tag": "Smith",
+              "tag": "Fiendsmith",
               "type": "Link Monster"
             },
             "side": "Mine",
@@ -724,7 +724,7 @@
       "name": "Fiendsmith's Tract",
       "type": "Spell Card",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -780,7 +780,7 @@
               "choice": {
                 "zone": "ExtraDeck",
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "type": "Fusion Monster"
                 },
                 "side": "Mine"
@@ -797,7 +797,7 @@
       "name": "Fiendsmith in Paradise",
       "type": "Trap Card",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -852,7 +852,7 @@
                   "ExtraDeck"
                 ],
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "monster": true
                 },
                 "side": "Mine"
@@ -1671,7 +1671,7 @@
       "name": "Fiendsmith's Desirae",
       "type": "Fusion Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -1759,7 +1759,7 @@
       "name": "Fiendsmith's Lacrima",
       "type": "Fusion Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -1879,7 +1879,7 @@
       "name": "Fiendsmith's Agnumday",
       "type": "Link Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -1950,7 +1950,7 @@
       "name": "Fiendsmith's Sequence",
       "type": "Link Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -2032,7 +2032,7 @@
       "name": "Fiendsmith's Requiem",
       "type": "Link Monster",
       "tags": [
-        "Smith"
+        "Fiendsmith"
       ],
       "abilities": [
         {
@@ -2060,7 +2060,7 @@
                   "Deck"
                 ],
                 "filter": {
-                  "tag": "Smith",
+                  "tag": "Fiendsmith",
                   "monster": true
                 },
                 "side": "Mine"

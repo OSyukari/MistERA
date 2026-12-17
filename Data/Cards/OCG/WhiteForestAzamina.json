@@ -5,7 +5,10 @@
         "order": 130,
         "data": [
           {
-            "id": 25592142,
+            "id": 25592142, "ocgId": 25592142, "eraocgId": 1930, "category": 262144,
+            "eraLinks": [1930],
+            "eraCharacter": "era_duel_1930",
+            "eraGender": "Female",
             "alternateArt": [25592143],
             "name": "Astellar of the White Forest",
             "type": "Effect Monster",
@@ -75,7 +78,9 @@
             ]
           },
           {
-            "id": 61980241,
+            "id": 61980241, "ocgId": 61980241, "eraocgId": 1931, "category": 262672,
+            "eraCharacter": "era_duel_1931",
+            "eraGender": "Female",
             "name": "Elzette of the White Forest",
             "type": "Effect Monster",
             "tags": [
@@ -152,7 +157,7 @@
             ]
           },
           {
-            "id": 38648860,
+            "id": 38648860, "ocgId": 38648860, "eraocgId": 11931, "category": 805569024,
             "name": "Elzette, Azamina of the White Forest",
             "type": "Effect Monster",
             "tags": [
@@ -235,7 +240,8 @@
             ]
           },
           {
-            "id": 98385955,
+            "id": 98385955, "ocgId": 98385955, "eraocgId": 1933, "category": 263680,
+            "eraGender": "Female",
             "name": "Silvy of the White Forest",
             "type": "Effect Monster",
             "tags": [
@@ -314,7 +320,8 @@
             ]
           },
           {
-            "id": 24779554,
+            "id": 24779554, "ocgId": 24779554, "eraocgId": 1932, "category": 263424,
+            "eraGender": "Female",
             "name": "Rucia of the White Forest",
             "type": "Effect Monster",
             "tags": [
@@ -413,7 +420,9 @@
             ]
           },
           {
-            "id": 72270339,
+            "id": 72270339, "ocgId": 72270339, "eraocgId": 1920, "category": 262664,
+            "eraCharacter": "era_duel_1920",
+            "eraGender": "Female",
             "alternateArt": [72270340, 72270341],
             "name": "Diabellstar the Black Witch",
             "type": "Effect Monster",
@@ -479,7 +488,7 @@
             ]
           },
           {
-            "id": 60145298,
+            "id": 60145298, "ocgId": 60145298, "eraocgId": 11921, "category": 17039368,
             "name": "Diabellze the White Witch",
             "type": "Effect Monster",
             "tags": [
@@ -546,7 +555,8 @@
             ]
           },
           {
-            "id": 23151193,
+            "id": 23151193, "ocgId": 23151193, "eraocgId": 11920, "category": 262147,
+            "eraGender": "Female",
             "name": "Diabellstar Vengeance",
             "type": "Effect Monster",
             "tags": [
@@ -612,7 +622,7 @@
             ]
           },
           {
-            "id": 4398189,
+            "id": 4398189, "ocgId": 4398189, "eraocgId": 61934, "category": 16777728,
             "name": "Witch of the White Forest",
             "type": "Spell Card",
             "race": "Field",
@@ -674,7 +684,7 @@
             ]
           },
           {
-            "id": 99289828,
+            "id": 99289828, "ocgId": 99289828, "eraocgId": 61930, "category": 512,
             "name": "Tales of the White Forest",
             "type": "Spell Card",
             "race": "Normal",
@@ -733,7 +743,7 @@
             ]
           },
           {
-            "id": 35778533,
+            "id": 35778533, "ocgId": 35778533, "eraocgId": 61931, "category": 3,
             "name": "Beware the White Forest",
             "type": "Spell Card",
             "race": "Normal",
@@ -792,7 +802,7 @@
             ]
           },
           {
-            "id": 62995268,
+            "id": 62995268, "ocgId": 62995268, "eraocgId": 81930, "category": 262144,
             "name": "Woes of the White Forest",
             "type": "Trap Card",
             "race": "Normal",
@@ -861,7 +871,7 @@
             ]
           },
           {
-            "id": 93723936,
+            "id": 93723936, "ocgId": 93723936, "eraocgId": 61932, "category": 2147746816,
             "name": "Scourge of the White Forest",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -939,7 +949,7 @@
             ]
           },
           {
-            "id": 3496543,
+            "id": 3496543, "ocgId": 3496543, "eraocgId": 61933, "category": 268698624,
             "name": "Sinful Spoils of the White Forest",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -1035,7 +1045,7 @@
             ]
           },
           {
-            "id": 66328392,
+            "id": 66328392, "ocgId": 66328392, "eraocgId": 61925, "category": 12583424,
             "name": "Deception of the Sinful Spoils",
             "type": "Spell Card",
             "race": "Continuous",
@@ -1119,7 +1129,7 @@
             ]
           },
           {
-            "id": 94845588,
+            "id": 94845588, "ocgId": 94845588, "eraocgId": 61940, "category": 268697648,
             "references": {"tags": ["SinfulSpoils"]},
             "name": "The Hallowed Azamina",
             "type": "Spell Card",
@@ -1187,7 +1197,7 @@
             ]
           },
           {
-            "id": 80845034,
+            "id": 80845034, "ocgId": 80845034, "eraocgId": 61920, "category": 1824,
             "name": "WANTED: Seeker of Sinful Spoils",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -1258,7 +1268,7 @@
             ]
           },
           {
-            "id": 78293584,
+            "id": 78293584, "ocgId": 78293584, "eraocgId": 71920, "category": 270848,
             "name": "Filia Diabell",
             "type": "Spell Card",
             "race": "Normal",
@@ -1294,7 +1304,7 @@
             ]
           },
           {
-            "id": 64998567,
+            "id": 64998567, "ocgId": 64998567, "eraocgId": 91920, "category": 515,
             "name": "Curse of Diabell",
             "type": "Trap Card",
             "race": "Normal",
@@ -1331,7 +1341,7 @@
             ]
           },
           {
-            "id": 39491690,
+            "id": 39491690, "ocgId": 39491690, "eraocgId": 81934, "category": 1040,
             "name": "Azamina Aphes",
             "type": "Trap Card",
             "race": "Normal",
@@ -1382,7 +1392,8 @@
             ]
           },
           {
-            "id": 77313225,
+            "id": 77313225, "ocgId": 77313225, "eraocgId": 41932, "category": 16785920,
+            "eraGender": "Female",
             "name": "Rciela, Sinister Soul of the White Forest",
             "type": "Synchro Monster",
             "tags": [
@@ -1439,7 +1450,8 @@
             ]
           },
           {
-            "id": 41924516,
+            "id": 41924516, "ocgId": 41924516, "eraocgId": 41933, "category": 26624,
+            "eraGender": "Female",
             "name": "Silvera, Wolf Tamer of the White Forest",
             "type": "Synchro Monster",
             "tags": [
@@ -1527,7 +1539,7 @@
             ]
           },
           {
-            "id": 14307929,
+            "id": 14307929, "ocgId": 14307929, "eraocgId": 1934, "category": 263168,
             "name": "Diabell, Queen of the White Forest",
             "type": "Synchro Monster",
             "tags": [
@@ -1614,7 +1626,7 @@
             ]
           },
           {
-            "id": 5800323,
+            "id": 5800323, "ocgId": 5800323, "eraocgId": 41925, "category": 537133056,
             "name": "Poplar of the White Forest",
             "type": "Synchro Monster",
             "tags": [
@@ -1686,7 +1698,7 @@
             ]
           },
           {
-            "id": 46396218,
+            "id": 46396218, "ocgId": 46396218, "eraocgId": 50033, "category": 2147484160,
             "name": "Azamina Ilia Silvia",
             "type": "Fusion Monster",
             "tags": [
@@ -1766,7 +1778,7 @@
             ]
           },
           {
-            "id": 73391962,
+            "id": 73391962, "ocgId": 73391962, "eraocgId": 50032, "category": 8704,
             "name": "Azamina Mu Rcielago",
             "type": "Fusion Monster",
             "tags": [
@@ -1859,7 +1871,7 @@
             ]
           },
           {
-            "id": 46174776,
+            "id": 46174776, "ocgId": 46174776, "eraocgId": 50030, "category": 262147,
             "name": "Azamina Moa Regina",
             "type": "Fusion Monster",
             "tags": [
@@ -1946,7 +1958,7 @@
             ]
           },
           {
-            "id": 85065943,
+            "id": 85065943, "ocgId": 85065943, "eraocgId": 41922, "category": 33816576,
             "name": "Saint Azamina",
             "type": "Fusion Monster",
             "tags": [

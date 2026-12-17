@@ -28,8 +28,75 @@ namespace MistEra.Duels
 
         private bool IsXyz(int slot) => Has(slot) && cards[slot].card.recipe?.kind == MaterialKind.Xyz;
 
+        // Runtime slots only. The two negative duelist identities are -1 and -2.
+        internal const int MaterialTokenId = -3;
+        private static readonly CardsDB.CardInfo materialToken = new CardsDB.CardInfo
+        {
+            id = MaterialTokenId, name = "Xyz Material Token", type = string.Empty
+        };
+
+        public bool IsMaterialToken(int slot) => Has(slot) && cards.Read(slot).card == materialToken &&
+            Zone(slot) == CardZone.Attached;
+
+        public bool AddMaterialTokens(int host, int count)
+        {
+            if (count <= 0 || !IsXyz(host) || Zone(host) != CardZone.Monster || !cards.Read(host).up) return false;
+            int player = Controller(host);
+            // Reuse expired slots in deterministic order. Revision changes keep old references stale.
+            int next = 0;
+            while (count-- > 0)
+            {
+                while (next < Count && (cards.Read(next).card != materialToken || Zone(next) != CardZone.None)) next++;
+                if (next == Count) EraGenerate(materialToken, player);
+                cards[next] = new Copy
+                {
+                    card = materialToken, owner = player, player = player, zone = CardZone.Attached,
+                    up = true, position = -1, parent = host, movedAt = ++stamp, revision = cards.Read(next).revision + 1
+                };
+                next++;
+            }
+            return true;
+        }
+
+        // Record the host separately from any destination event for the material.
+        // Transfer and cleanup on host departure are not detach payments.
+        private bool DetachMaterial(int slot, bool ruleMove = false)
+        {
+            int host = AttachedTo(slot);
+            if (!Has(host) || !Move(slot, CardZone.Graveyard, MoveReason.Move, ruleMove: ruleMove)) return false;
+            events.Add(new Occurrence
+            {
+                kind = DuelEvent.MaterialDetached, slot = host, player = Controller(host),
+                revision = cards.Read(host).revision, amount = 1, stamp = ++stamp, batch = moveBatch
+            });
+            return true;
+        }
+
+        private bool MoveMaterialToken(int slot, CardZone to, int parent)
+        {
+            if (!IsMaterialToken(slot)) return false;
+            var c = cards[slot];
+            if (to == CardZone.Attached)
+            {
+                if (!IsXyz(parent) || Zone(parent) != CardZone.Monster || parent == c.parent) return false;
+                c.parent = parent;
+            }
+            else
+            {
+                // Detaching never sends a card to a destination or triggers an arrival.
+                c.zone = CardZone.None;
+                c.parent = -1;
+                c.up = false;
+            }
+            c.movedAt = ++stamp;
+            c.revision++;
+            cards[slot] = c;
+            return true;
+        }
+
         private bool CanOverlay(int player, int summon, int material)
         {
+            if (BlueArchiveCanOverlay(player, summon, material)) return true;
             if (!IsXyz(material) || Zone(material) != CardZone.Monster || Controller(material) != player ||
                 !cards[material].up || Crowned(material)) return false;
             int id = cards[summon].card.id;
@@ -56,6 +123,7 @@ namespace MistEra.Duels
 
         private bool OverlaySummon(int player, int summon, IReadOnlyList<int> slots, int position)
         {
+            BlueArchiveOnOverlay(player, summon);
             int material = slots[0];
             int destination = Placement(player, true, false, slots, position);
             if (destination < 0) return false;
@@ -112,11 +180,8 @@ namespace MistEra.Duels
         public bool ChooseDestructionReplacement(int player, int monster, int material)
         {
             if (!Has(monster) || Controller(monster) != player || !cards[monster].up) return false;
-            if (cards[monster].card.id == Irisfil)
-            {
-                if (Zone(monster) != CardZone.Monster || material != -1 && !CanReplaceWith(player, material)) return false;
-            }
-            else if (material == -1 ? !EraSelected(monster) : !EraReplacement(player,monster,material)) return false;
+            if (cards[monster].card.id != Irisfil || Zone(monster) != CardZone.Monster ||
+                material != -1 && !CanReplaceWith(player, material)) return false;
             var c = cards[monster];
             c.replacement = material + 1;
             c.replacementRevision = material < 0 ? 0 : cards[material].revision;
@@ -134,11 +199,37 @@ namespace MistEra.Duels
             var c = cards[monster];
             int slot = c.replacement - 1;
             if (c.replacementTurn != Turn || !StillHere(slot, c.replacementRevision) ||
-                (c.card.id == Irisfil ? !CanReplaceWith(c.player, slot) || HasChange(monster, Change.Silence) :
-                 !EraReplacement(c.player,monster,slot))) return false;
+                c.card.id != Irisfil || !CanReplaceWith(c.player, slot) || HasChange(monster, Change.Silence)) return false;
             c.replacement = 0;
             cards[monster] = c;
             return Move(slot, CardZone.Graveyard, MoveReason.Move);
+        }
+
+        // Live response search and the practice fallback both break ties in offer order.
+        // Preserve every human choice and each group's original order for replay.
+        private void PreferDetachments(int player, List<Activation> offers, int first)
+        {
+            int Priority(int slot) => Controller(AttachedTo(slot)) != player ? 2 : IsMaterialToken(slot) ? 1 : 0;
+            int Score(Activation offer)
+            {
+                if (offer.costs == null) return Priority(offer.cost);
+                int score = 0;
+                foreach (int slot in offer.costs) score += Priority(slot);
+                return score;
+            }
+            for (int i = first + 1; i < offers.Count; i++)
+            {
+                var item = offers[i];
+                int score = Score(item);
+                if (score == 0) continue;
+                int j = i;
+                while (j > first && Score(offers[j - 1]) < score)
+                {
+                    offers[j] = offers[j - 1];
+                    j--;
+                }
+                offers[j] = item;
+            }
         }
 
         private void CollectDetachments(int player, int source, int index, DuelAbility a, List<Activation> result)
@@ -311,6 +402,7 @@ namespace MistEra.Duels
         private bool CanStartShieldedSynchro(int player, int slot)
         {
             if (cards[slot].card.recipe?.kind != MaterialKind.Synchro ||
+                cards[slot].card.supportRules?.effectOnlyFromExtra == true ||
                 !CanSpecial(player, cards[slot].card, CardZone.ExtraDeck) || Placement(player, true, false) < 0)
                 return false;
             // The first summon still resolves if a response removed all follow-up materials.
@@ -350,7 +442,7 @@ namespace MistEra.Duels
             return false;
         }
 
-        private void AfterNegation(Link reply, int destroyed, bool revive, bool gain)
+        private void AfterNegation(Link reply, int destroyed, bool revive, bool gain, int fixedGain = 0)
         {
             var c = cards[reply.source];
             if (revive && c.zone == CardZone.Graveyard && c.revision == reply.sourceVersion + 1)
@@ -358,9 +450,10 @@ namespace MistEra.Duels
                 c.revivalTurn = Turn;
                 cards[reply.source] = c;
             }
-            if (gain && c.revision == reply.sourceVersion)
+            if ((gain || fixedGain > 0) && c.revision == reply.sourceVersion && c.zone == CardZone.Monster && c.up)
                 Modify(reply.source, reply.source, new ModifyAction {
-                    change = Change.Attack, amount = cards[destroyed].originalAttack });
+                    change = Change.Attack, duration = Duration.UntilLeaves,
+                    amount = gain ? cards[destroyed].originalAttack : fixedGain });
         }
 
         private bool BoostTeam(int player, int source, int amount)

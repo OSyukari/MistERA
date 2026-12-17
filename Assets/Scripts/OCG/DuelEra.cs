@@ -48,6 +48,8 @@ namespace MistEra.Duels
         private bool darkDuelContinued;
         private bool allFutanariDuel;
         private int handMonsterLockMask;
+        private int climaxCountdown0, climaxCountdown1;
+        private int lastClimaxCount, lastClimaxParts, lastClimaxStrength;
         private Action<int,int,string> eraSink;
         private Action<EraTrigger> eraTriggerSink;
         private Func<int,int,int> duelistCardResolver;
@@ -122,9 +124,11 @@ namespace MistEra.Duels
         internal void EraActors(int actorId, int targetId, string commandId) =>
             eraSink?.Invoke(actorId, targetId, commandId);
 
+        internal int EraActorId(int slot) =>
+            cards[slot].eraActorId != 0 ? cards[slot].eraActorId : (cards[slot].eraOriginal ?? cards[slot].card).id;
+
         internal void EraInteract(int source, int target, string commandId) =>
-            EraActors((cards[source].eraOriginal ?? cards[source].card).id,
-                (cards[target].eraOriginal ?? cards[target].card).id, commandId);
+            EraActors(EraActorId(source), EraActorId(target), commandId);
 
         internal void EmitEraTrigger(int cardId, string trigger, int ownerSeat,
             int sourceSlot = -1, IReadOnlyList<int> targetSlots = null, int counters = 0,
@@ -134,7 +138,7 @@ namespace MistEra.Duels
             int sourceActor = sourceActorOverride != 0
                 ? sourceActorOverride
                 : (sourceSlot >= 0 && sourceSlot < Count
-                    ? (cards[sourceSlot].eraOriginal ?? cards[sourceSlot].card).id
+                    ? EraActorId(sourceSlot)
                     : -1 - ownerSeat);
             int[] targets;
             if (targetActorOverrides != null && targetActorOverrides.Length > 0)
@@ -148,7 +152,7 @@ namespace MistEra.Duels
                 {
                     int slot = targetSlots[i];
                     if (slot < 0 || slot >= Count) continue;
-                    int id = (cards[slot].eraOriginal ?? cards[slot].card).id;
+                    int id = EraActorId(slot);
                     if (!list.Contains(id)) list.Add(id);
                 }
                 targets = list.Count > 0 ? list.ToArray() : new[] { -1 - (1 - ownerSeat) };
@@ -163,12 +167,130 @@ namespace MistEra.Duels
             {
                 if (cards[i].zone != CardZone.Monster || !cards[i].up) continue;
                 string g = EraGender(i);
-                int id = (cards[i].eraOriginal ?? cards[i].card).id;
+                int id = EraActorId(i);
                 if ((g == "Female" || g == "Futanari") && !females.Contains(id)) females.Add(id);
                 if ((g == "Male" || g == "Futanari") && !males.Contains(id)) males.Add(id);
             }
             eraTriggerSink(new EraTrigger(cardId, trigger, ownerSeat, sourceActor, targets,
                 females.ToArray(), males.ToArray(), counters));
+        }
+
+        private bool EraEventResolved(Link link, bool negated)
+        {
+            switch (cards[link.source].card.id)
+            {
+                case 59791: return link.previous && Has(link.firstPick) && IsEraMale(link.firstPick);
+                case 59794: return !negated && link.previous && StillHere(link.source, link.sourceVersion);
+                case 79693:
+                case 99693: return Has(link.firstPick);
+                default: return true;
+            }
+        }
+
+        internal void EraReactionsEnd()
+        {
+            if (eraTriggerSink == null) return;
+            for (int i = 0; i < Count; i++)
+            {
+                var c = cards[i];
+                if (!c.up || HasChange(i, Change.Silence)) continue;
+                int id = c.card.id;
+                int p = c.player;
+                if (c.zone == CardZone.Monster)
+                {
+                    switch (id)
+                    {
+                        case 39600:
+                            foreach (var eq in equipment)
+                                if (eq.host == i && ActiveEquipment(eq.equip) && EraGender(eq.equip) == "Female")
+                                    EmitEraTrigger(39600, "capture", p, i, new[] { eq.equip });
+                            break;
+                        case 39609:
+                            EmitEraTrigger(39609, "animate_toy", p, i);
+                            break;
+                        case 39614:
+                            EmitEraTrigger(39614, "parasite", p, i);
+                            break;
+                        case 39669:
+                            for (int j = 0; j < Count; j++)
+                                if (j != i && Zone(j) == CardZone.Monster && cards[j].up && EraGender(j) == "Female")
+                                    EmitEraTrigger(39669, "hijack", p, i, new[] { j });
+                            break;
+                        case 39705:
+                            for (int j = 0; j < Count; j++)
+                                if (Zone(j) == CardZone.Monster && Controller(j) != p && cards[j].up && EraGender(j) == "Female")
+                                    EmitEraTrigger(39705, "hypno_oral", p, i, new[] { j });
+                            break;
+                        case 39716:
+                            foreach (var eq in equipment)
+                                if (eq.host == i && ActiveEquipment(eq.equip) && EraGender(eq.equip) == "Female")
+                                    EmitEraTrigger(39716, "living_parts", p, i, new[] { eq.equip });
+                            break;
+                        case 59740:
+                            for (int j = 0; j < Count; j++)
+                                if (Zone(j) == CardZone.Monster && Controller(j) != p && cards[j].up && EraGender(j) == "Female")
+                                { EmitEraTrigger(59740, "revive", p, i, new[] { j }); break; }
+                            break;
+                        case 59760:
+                        case 59761:
+                        case 59762:
+                            for (int j = 0; j < Count; j++)
+                                if (Zone(j) == CardZone.Banished && Controller(j) != p && EraGender(j) == "Female")
+                                    EmitEraTrigger(id, "living_part", p, -1, new[] { j });
+                            break;
+                    }
+                }
+                else if (c.zone == CardZone.BackRow)
+                {
+                    switch (id)
+                    {
+                        case 39614:
+                            EmitEraTrigger(39614, "parasite", p, i);
+                            break;
+                        case 39630:
+                            if (ActiveEquipment(i))
+                            {
+                                int host = EquippedTo(i);
+                                if (Has(host)) EmitEraTrigger(39630, "equip", p, i, new[] { host });
+                            }
+                            break;
+                        case 39634:
+                            if (c.seedSack) EmitEraTrigger(39634, "seed", p, i);
+                            break;
+                        case 79530:
+                            for (int j = 0; j < Count; j++)
+                                if (Zone(j) == CardZone.Monster && cards[j].up && EraGender(j) == "Female")
+                                    EmitEraTrigger(79530, "pulsate", p, -1, new[] { j });
+                            break;
+                        case 79630: EmitEraTrigger(79630, "no_panties", p, -1); break;
+                        case 79631: EmitEraTrigger(79631, "forced_dance", p, -1); break;
+                        case 79640: EmitEraTrigger(79640, "gag", p, -1); break;
+                        case 79641: EmitEraTrigger(79641, "milker", p, -1); break;
+                        case 79642: EmitEraTrigger(79642, "clit_sucker", p, -1); break;
+                        case 79643: EmitEraTrigger(79643, "vibrator", p, -1); break;
+                        case 79644: EmitEraTrigger(79644, "anal_plug", p, -1); break;
+                        case 79655: EmitEraTrigger(79655, "brainwash_alt", p, -1); break;
+                        case 79673: EmitEraTrigger(79673, "futa_stone", p, -1); break;
+                        case 79695: EmitEraTrigger(79695, "channel", p, -1); break;
+                        case 99586:
+                            if (ActiveEquipment(i))
+                            {
+                                int host = EquippedTo(i);
+                                if (Has(host) && EraGender(host) == "Female")
+                                    EmitEraTrigger(99586, "violate", p, -1, new[] { host });
+                            }
+                            break;
+                        case 99813:
+                            if (ActiveEquipment(i))
+                            {
+                                int host = EquippedTo(i);
+                                if (Has(host) && EraGender(host) == "Female")
+                                    EmitEraTrigger(99813, "shibari", p, -1, new[] { host });
+                            }
+                            break;
+                    }
+                }
+            }
         }
 
         internal int EraGenerate(Card definition, int player)

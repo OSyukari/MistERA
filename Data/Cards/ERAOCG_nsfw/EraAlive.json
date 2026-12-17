@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 59645,
+            "eraocgId": 59645,
             "name": "AliVe♡Twin Ki-sikil",
             "type": "Link Monster",
             "tags": [
@@ -14,7 +15,7 @@
               "Ki",
               "E.R.A"
             ],
-            "archetype": "アライブツイン",
+            "archetype": "Alive",
             "race": "Cyberse",
             "attribute": "DARK",
             "atk": 500,
@@ -92,7 +93,8 @@
                     "$type": "Draw",
                     "count": 1
                   }
-                ]
+                ],
+                "displayNumber": 2
               },
               {
                 "id": "battleHeal",
@@ -112,7 +114,8 @@
                     "$type": "Life",
                     "amount": 1000
                   }
-                ]
+                ],
+                "displayNumber": 2
               },
               {
                 "id": "floatDraw",
@@ -132,12 +135,14 @@
                     "count": 1,
                     "ifSuccess": true
                   }
-                ]
+                ],
+                "displayNumber": 3
               }
             ]
           },
           {
             "id": 59646,
+            "eraocgId": 59646,
             "name": "AliVe♡Twin Lil-la",
             "type": "Link Monster",
             "tags": [
@@ -146,7 +151,7 @@
               "Lil",
               "E.R.A"
             ],
-            "archetype": "アライブツイン",
+            "archetype": "Alive",
             "race": "Cyberse",
             "attribute": "DARK",
             "atk": 500,
@@ -226,7 +231,8 @@
                     "to": "Graveyard",
                     "reason": "Destroy"
                   }
-                ]
+                ],
+                "displayNumber": 2
               },
               {
                 "id": "battleBurn",
@@ -247,7 +253,8 @@
                     "amount": -1000,
                     "opponent": true
                   }
-                ]
+                ],
+                "displayNumber": 2
               },
               {
                 "id": "floatDraw",
@@ -267,12 +274,14 @@
                     "count": 1,
                     "ifSuccess": true
                   }
-                ]
+                ],
+                "displayNumber": 3
               }
             ]
           },
           {
             "id": 59647,
+            "eraocgId": 59647,
             "name": "AliVe♡Twins Ki-sikil & Lil-la",
             "type": "Link Monster",
             "tags": [
@@ -282,7 +291,7 @@
               "Lil",
               "E.R.A"
             ],
-            "archetype": "アライブツイン",
+            "archetype": "Alive",
             "race": "Cyberse",
             "attribute": "DARK",
             "atk": 2200,
@@ -291,7 +300,7 @@
             "linkMarkers": 5,
             "eraGender": "Female",
             "specialOnly": true,
-            "desc": "Cannot be Special Summoned normally. During the End Phase, if you do not control \"AliVe♡Twin Ki-sikil\" and \"AliVe♡Twin Lil-la\", banish this card from Extra Deck to shuffle your \"Live☆Twin\" monsters from GY/Banished into the Deck.",
+            "desc": "Cannot be Special Summoned normally. Main Phase, if you control an \"AliVe\" Spell/Trap: Tribute 1 Level 2 \"Live☆Twin\" monster; Special Summon 1 \"AliVe♡Vision Ki-sikil & Lil-la\" Token. End Phase, if you do not control \"AliVe\" in BackRow: banish this card from Extra Deck to shuffle your \"Live☆Twin\" monsters from GY/Banished into the Deck.",
             "recipe": {
               "kind": "Link",
               "min": 2,
@@ -322,6 +331,37 @@
               ]
             },
             "abilities": [
+              {
+                "id": "aliveVision",
+                "from": "ExtraDeck",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Alive"
+                  }
+                },
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Live",
+                    "minLevel": 2,
+                    "maxLevel": 2
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "GenericEra",
+                    "effect": "GenerateTokenToField",
+                    "param": 159647
+                  }
+                ]
+              },
               {
                 "id": "recycle",
                 "eraEvent": "phantom",
@@ -359,6 +399,9 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              159647
             ]
           },
           {
@@ -372,7 +415,7 @@
               "Lil",
               "E.R.A"
             ],
-            "archetype": "アライブツイン",
+            "archetype": "Alive",
             "race": "Cyberse",
             "attribute": "DARK",
             "atk": 2200,
@@ -383,6 +426,7 @@
           },
           {
             "id": 79695,
+            "eraocgId": 79695,
             "name": "AliVe♡Twin Channel",
             "type": "Spell Card",
             "race": "Field",
@@ -391,7 +435,7 @@
               "Live",
               "E.R.A"
             ],
-            "archetype": "アライブツイン",
+            "archetype": "Alive",
             "desc": "When an opponent's monster declares a direct attack: your opponent loses 200 LP, and you gain 200 LP.",
             "abilities": [
               {
@@ -433,6 +477,7 @@
           },
           {
             "id": 79696,
+            "eraocgId": 79696,
             "name": "Live♥Do Price",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -441,7 +486,7 @@
               "Alive",
               "E.R.A"
             ],
-            "archetype": "リビドー",
+            "archetype": "LiveDo",
             "desc": "If you control no monsters: destroy 1 card your opponent controls, then you can draw 1 card. You can only Special Summon \"Live☆Twin\" monsters this turn. While in GY, when an opponent's monster declares a direct attack: opponent loses 200 LP, you gain 200 LP.",
             "abilities": [
               {
@@ -506,6 +551,7 @@
           },
           {
             "id": 79697,
+            "eraocgId": 79697,
             "name": "Live♥Do Abduction",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -514,7 +560,7 @@
               "Alive",
               "E.R.A"
             ],
-            "archetype": "リビドー",
+            "archetype": "LiveDo",
             "desc": "If you control no monsters: place 1 opponent's female monster face-up in your Spell & Trap Zone; you can only Special Summon \"Live☆Twin\" monsters this turn. During your End Phase: return this card from GY to Deck, banish 1 non-\"Live☆Twin\" female monster from your S&T Zone, and gain 1000 LP.",
             "abilities": [
               {
@@ -623,6 +669,7 @@
           },
           {
             "id": 99696,
+            "eraocgId": 99696,
             "name": "Live♥Do Death★Troy",
             "type": "Trap Card",
             "race": "Normal",
@@ -631,7 +678,7 @@
               "Alive",
               "E.R.A"
             ],
-            "archetype": "リビドー",
+            "archetype": "LiveDo",
             "desc": "When you take battle damage from an opponent's direct attack: destroy the attacking monster, inflict 1500 damage to your opponent, and gain 1500 LP. While in GY, when an opponent's monster declares a direct attack: opponent loses 200 LP, you gain 200 LP.",
             "abilities": [
               {
@@ -688,6 +735,7 @@
           },
           {
             "id": 99697,
+            "eraocgId": 99697,
             "name": "Live♥Do Temptation",
             "type": "Trap Card",
             "race": "Normal",
@@ -696,7 +744,7 @@
               "Alive",
               "E.R.A"
             ],
-            "archetype": "リビドー",
+            "archetype": "LiveDo",
             "desc": "If you control no monsters: target 1 face-up monster your opponent controls; negate its effects and it loses 2000 ATK until the end of this turn. While in GY, when an opponent's monster declares a direct attack: opponent loses 200 LP, you gain 200 LP.",
             "abilities": [
               {

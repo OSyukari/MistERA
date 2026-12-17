@@ -3,7 +3,7 @@
   "order": 81,
   "data": [
     {
-      "id": 25311006,
+      "id": 25311006, "ocgId": 25311006, "eraocgId": 70333, "category": 4448,
       "name": "Triple Tactics Talent",
       "type": "Spell Card",
       "race": "Normal",
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "id": 35269904,
+      "id": 35269904, "ocgId": 35269904, "eraocgId": 70330, "category": 512,
       "alternateArt": [35269905],
       "name": "Triple Tactics Thrust",
       "type": "Spell Card",
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "id": 43262273,
+      "id": 43262273, "ocgId": 43262273, "category": 4,
       "name": "Appointer of the Red Lotus",
       "type": "Trap Card",
       "race": "Normal",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "id": 24299458,
+      "id": 24299458, "ocgId": 24299458, "eraocgId": 70115, "category": 2147491840,
       "name": "Forbidden Droplet",
       "type": "Spell Card",
       "race": "Quick-Play",
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "id": 98829635,
+      "id": 98829635, "ocgId": 98829635, "eraocgId": 71018, "category": 4076929024,
       "name": "Forbidden Crown",
       "type": "Spell Card",
       "race": "Quick-Play",
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "id": 20508881,
+      "id": 20508881, "ocgId": 20508881, "eraocgId": 61532, "category": 1360,
       "references": {"tags": ["Radiant Typhoon"]},
       "name": "Radiant Typhoon Vision",
       "type": "Spell Card",
@@ -301,7 +301,7 @@
       ]
     },
     {
-      "id": 30271097,
+      "id": 30271097, "ocgId": 30271097, "eraocgId": 61885, "category": 262147,
       "references": {"cards": [68468459]},
       "name": "The Fallen & The Virtuous",
       "type": "Spell Card",
@@ -390,7 +390,8 @@
       ]
     },
     {
-      "id": 87746184,
+      "id": 87746184, "ocgId": 87746184, "eraocgId": 50601, "category": 268698116,
+      "eraGender": "Male",
       "references": {"cards": [68468459]},
       "name": "Albion the Branded Dragon",
       "type": "Fusion Monster",
@@ -476,7 +477,8 @@
       }
     },
     {
-      "id": 78397661,
+      "id": 78397661, "ocgId": 78397661, "eraocgId": 41880, "category": 262180,
+      "eraGender": "Female",
       "references": {"cards": [68468459]},
       "name": "Ecclesia and the Dark Dragon",
       "type": "Synchro Monster",

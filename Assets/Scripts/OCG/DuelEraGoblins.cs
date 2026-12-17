@@ -43,6 +43,60 @@ namespace MistEra.Duels
             }
         }
 
+        internal void GoblinEnd()
+        {
+            if (eraTriggerSink == null) return;
+            for (int i = 0; i < Count; i++)
+            {
+                var c = cards[i];
+                if (!c.up || HasChange(i, Change.Silence)) continue;
+                int id = c.card.id;
+                int p = c.player;
+                if (c.zone == Monster && id == 59650)
+                {
+                    foreach (var eq in equipment)
+                        if (eq.host == i && ActiveEquipment(eq.equip) && EraGender(eq.equip) == "Female")
+                            EmitEraTrigger(59650, "equip", p, i, new[] { eq.equip });
+                    for (int j = 0; j < Count; j++)
+                        if (j != i && Zone(j) == Monster && cards[j].up && EraGender(j) == "Female")
+                            EmitEraTrigger(59650, "stench", p, i, new[] { j });
+                }
+                else if (c.zone == Monster && id == 59651)
+                {
+                    foreach (var eq in equipment)
+                        if (eq.host == i && ActiveEquipment(eq.equip) && EraGender(eq.equip) == "Female")
+                            EmitEraTrigger(59651, "equip", p, i, new[] { eq.equip });
+                }
+                else if (c.zone == Monster && id == 59655)
+                {
+                    for (int j = 0; j < Count; j++)
+                        if (Zone(j) == Attached && AttachedTo(j) == i && EraGender(j) == "Female")
+                            EmitEraTrigger(59655, "attach", p, i, new[] { j });
+                }
+                else if (c.zone == BackRow && (id == 39652 || id == 79653) && ActiveEquipment(i))
+                {
+                    int host = EquippedTo(i);
+                    if (Has(host) && EraGender(host) == "Female")
+                    {
+                        if (id == 39652) EmitEraTrigger(39652, "train", p, i, new[] { host });
+                        else EmitEraTrigger(79653, "rope", p, GoblinFieldDoer(p), new[] { host });
+                    }
+                }
+            }
+        }
+
+        int GoblinFieldDoer(int p)
+        {
+            int fallback = -1;
+            for (int i = 0; i < Count; i++)
+            {
+                if (Zone(i) != Monster || Controller(i) != p || !cards[i].up || !Goblin(i)) continue;
+                if (EraGender(i) == "Male") return i;
+                if (fallback < 0) fallback = i;
+            }
+            return fallback;
+        }
+
         internal bool GoblinRun(GoblinEffect kind, int p, int slot, int source)
         {
             void ChangeStat(int s, Change change, int amount) =>
@@ -63,6 +117,7 @@ namespace MistEra.Duels
                     int victim = link.eraHost;
                     if (!StillHere(victim,link.eraHostVersion)) return false;
                     var transformed = cards[victim];
+                    transformed.eraActorId = EraActorId(victim);
                     transformed.eraOriginal = transformed.card;
                     transformed.card = new Card { id = 100051, type = "Token", name = "奴隷トークン", atk = 50, def = 50,
                         eraGender = "Female" };
@@ -73,8 +128,15 @@ namespace MistEra.Duels
                     return true;
                 case GoblinEffect.Heal:
                     int n = 0;
-                    for (int i=0;i<Count;i++) if (Zone(i)==Monster && Controller(i)==p && cards[i].up && EraGender(i)=="Female") n++;
-                    return Adjust(p,400*n);
+                    List<int> healed = null;
+                    for (int i=0;i<Count;i++) if (Zone(i)==Monster && Controller(i)==p && cards[i].up && EraGender(i)=="Female")
+                    {
+                        n++;
+                        if (eraTriggerSink != null) (healed ??= new List<int>()).Add(i);
+                    }
+                    bool ok = Adjust(p,400*n);
+                    if (ok && healed != null && healed.Count > 0) EmitEraTrigger(cardId, "heal", p, source, healed);
+                    return ok;
                 case GoblinEffect.Stop:
                     int other = source == attacking ? defending : attacking;
                     if (!Has(other) || !NegateAttack()) return false;
@@ -97,28 +159,28 @@ namespace MistEra.Duels
                     return true;
                 case GoblinEffect.LevelTwo:
                     ChangeStat(source,Change.Level,2-Level(source));
-                    EmitEraTrigger(cardId, "levelTwo", p, source, new[] { slot }); return true;
+                    EmitEraTrigger(cardId, "levelTwo", p, GoblinFieldDoer(p), new[] { source }); return true;
                 case GoblinEffect.Den:
                     for (int i=0;i<Count;i++) if (i!=source && Zone(i)==BackRow && Controller(i)==p &&
                         cards[i].up && cards[i].card.race=="Field") Move(i,Graveyard,MoveReason.Move);
-                    EmitEraTrigger(cardId, "den", p, source);
                     return true;
                 case GoblinEffect.Crown:
                     for (int i=0;i<Count;i++) if (Zone(i)==ExtraDeck && Controller(i)==p && cards[i].card.id==59652)
                     {
                         if (!GoblinCrown(p,i,slot,-1)) return false;
-                        EmitEraTrigger(cardId, "crown", p, source, new[] { slot }); return true;
+                        EmitEraTrigger(cardId, "crown", p, GoblinFieldDoer(p), new[] { slot }); return true;
                     }
                     return false;
                 case GoblinEffect.Rope:
                     if (Zone(source)!=BackRow || Zone(slot)!=Monster) return false;
                     equipment.Add((source,slot));
-                    EmitEraTrigger(cardId, "rope", p, source, new[] { slot }); return true;
+                    int ropeCost = chain.Count > 0 ? chain[chain.Count - 1].paidSlot : -1;
+                    EmitEraTrigger(cardId, "rope", p, ropeCost >= 0 ? ropeCost : GoblinFieldDoer(p), new[] { slot }); return true;
                 case GoblinEffect.ReturnRope: return Move(source,Hand,MoveReason.Move);
                 case GoblinEffect.Rescue:
                     if (!Move(slot,Monster,MoveReason.Summon,p)) return false;
                     NegateAttack(); goblinBattleEnd = Turn;
-                    EmitEraTrigger(cardId, "rescue", p, source, new[] { slot });
+                    EmitEraTrigger(cardId, "rescue", p, GoblinFieldDoer(p), new[] { slot });
                     return true;
                 case GoblinEffect.TakeHand:
                     int selected = -1, seen = 0;

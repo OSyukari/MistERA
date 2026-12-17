@@ -92,30 +92,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39901_狂逝の機械巨削穴兵.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "39901_狂逝の機械巨削穴兵.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -136,30 +128,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_A_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_A",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_A_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39901_狂逝の機械巨削穴兵.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39901_狂逝の機械巨削穴兵.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -269,30 +253,23 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39901_狂逝の機械巨削穴兵.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 60,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "requiredClimax": "doer",
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39901_狂逝の機械巨削穴兵.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -393,30 +370,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39901_狂逝の機械巨削穴兵.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39901_狂逝の機械巨削穴兵.ERB | CALL EROTIC_MOVE(\"両穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -546,7 +515,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39902_狂逝の機械巨鋸腕兵.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"クリトリス凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｃ単発\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,100)"
@@ -579,30 +548,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39902_狂逝の機械巨鋸腕兵.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"クリトリス凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｃ単発\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,100)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39902_狂逝の機械巨鋸腕兵.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"クリトリス凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｃ単発\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,100)"
               },
               {
                 "option": "command unavailable or refused",
@@ -703,30 +664,23 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39902_狂逝の機械巨鋸腕兵.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"クリトリス凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｃ単発\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,100)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 60,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "requiredClimax": "doer",
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39902_狂逝の機械巨鋸腕兵.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"クリトリス凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｃ単発\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,100)"
               },
               {
                 "option": "command unavailable or refused",
@@ -845,30 +799,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39903_狂逝の機械魔模羅兵.ERB | CALL EROTIC_MOVE(\"Ｖ単発\",NO_TO_CHARANUM(2130),-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",NO_TO_CHARANUM(2131),-1,100) ; CALL EROTIC_MOVE(\"Ａ単発\",NO_TO_CHARANUM(2130),-1,100) ; CALL EROTIC_MOVE(\"Ａ単発\",NO_TO_CHARANUM(2131),-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,50)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "39903_狂逝の機械魔模羅兵.ERB | CALL EROTIC_MOVE(\"Ｖ単発\",NO_TO_CHARANUM(2130),-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",NO_TO_CHARANUM(2131),-1,100) ; CALL EROTIC_MOVE(\"Ａ単発\",NO_TO_CHARANUM(2130),-1,100) ; CALL EROTIC_MOVE(\"Ａ単発\",NO_TO_CHARANUM(2131),-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,50)"
               },
               {
                 "option": "command unavailable or refused",
@@ -889,30 +835,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_A_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_A",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_A_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39903_狂逝の機械魔模羅兵.ERB | CALL EROTIC_MOVE(\"Ｖ単発\",NO_TO_CHARANUM(2130),-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",NO_TO_CHARANUM(2131),-1,100) ; CALL EROTIC_MOVE(\"Ａ単発\",NO_TO_CHARANUM(2130),-1,100) ; CALL EROTIC_MOVE(\"Ａ単発\",NO_TO_CHARANUM(2131),-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,50)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39903_狂逝の機械魔模羅兵.ERB | CALL EROTIC_MOVE(\"Ｖ単発\",NO_TO_CHARANUM(2130),-1,100) ; CALL EROTIC_MOVE(\"Ｖ単発\",NO_TO_CHARANUM(2131),-1,100) ; CALL EROTIC_MOVE(\"Ａ単発\",NO_TO_CHARANUM(2130),-1,100) ; CALL EROTIC_MOVE(\"Ａ単発\",NO_TO_CHARANUM(2131),-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,50)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1042,7 +980,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39904_狂逝の機械頂光兵.ERB | CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,200)"
@@ -1184,7 +1122,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39905_狂逝の機械達磨催眠像.ERB | CALL EROTIC_MOVE(\"催眠自慰\",調教対象,-1,300)"
@@ -1306,30 +1244,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39906_狂逝の機械偽犬兵.ERB | CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"Ａ単発\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39906_狂逝の機械偽犬兵.ERB | CALL EROTIC_MOVE(\"Ｖ単発\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"Ａ単発\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1396,7 +1326,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelSource"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -1455,11 +1385,11 @@
                     "arguments": [
                       "doer",
                       "receiver",
-                      "com_sex_oral_P_Force",
+                      "com_eraduel_machine_oral",
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39907_狂逝の瀟洒奉仕機人.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"憑依騎乗位\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200)"
@@ -1472,6 +1402,24 @@
                     ]
                   }
                 ]
+              },
+              {
+                "option": "execute com_sex_oral_V",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": ""
               },
               {
                 "option": "command unavailable or refused",
@@ -1499,11 +1447,11 @@
                     "arguments": [
                       "doer",
                       "receiver",
-                      "com_sex_P_cowgirl",
+                      "com_eraduel_machine_violate_V",
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39907_狂逝の瀟洒奉仕機人.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"憑依騎乗位\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200)"
@@ -1516,6 +1464,24 @@
                     ]
                   }
                 ]
+              },
+              {
+                "option": "execute com_sex_finger_insert_V",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_insert_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": ""
               },
               {
                 "option": "command unavailable or refused",
@@ -1616,30 +1582,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39907_狂逝の瀟洒奉仕機人.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"憑依騎乗位\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39907_狂逝の瀟洒奉仕機人.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"憑依騎乗位\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1758,18 +1716,18 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_oral_P_Force",
+                "option": "execute com_eraduel_machine_oral",
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
                       "receiver",
-                      "com_sex_oral_P_Force",
+                      "com_eraduel_machine_oral",
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39908_狂逝の寡黙剣客機人.ERB | CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"拷問処理\",調教対象,-1,200)"
@@ -1813,7 +1771,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39908_狂逝の寡黙剣客機人.ERB | CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"拷問処理\",調教対象,-1,200)"
@@ -1946,7 +1904,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39909_狂逝の堕智淫具技師.ERB | CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"Ｃ単発\",調教対象,-1,200)"
@@ -1990,7 +1948,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39909_狂逝の堕智淫具技師.ERB | CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"Ｃ単発\",調教対象,-1,200)"
@@ -2103,30 +2061,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39909_狂逝の堕智淫具技師.ERB | CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"Ｃ単発\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39909_狂逝の堕智淫具技師.ERB | CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"Ｃ単発\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -2236,30 +2186,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_B_force",
-                "Results": [
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39910_狂逝の繋牝牽引機車.ERB | CALL EROTIC_MOVE(\"バスト凌辱\",調教対象,-1,200) ;■ーーーーーーーー△ ; CALL EROTIC_MOVE(\"バスト凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"クリトリス凌辱\",調教対象,-1,100) ;■ーーー△"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "39910_狂逝の繋牝牽引機車.ERB | CALL EROTIC_MOVE(\"バスト凌辱\",調教対象,-1,200) ;■ーーーーーーーー△ ; CALL EROTIC_MOVE(\"バスト凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"クリトリス凌辱\",調教対象,-1,100) ;■ーーー△"
               },
               {
                 "option": "command unavailable or refused",
@@ -2280,30 +2222,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39910_狂逝の繋牝牽引機車.ERB | CALL EROTIC_MOVE(\"バスト凌辱\",調教対象,-1,200) ;■ーーーーーーーー△ ; CALL EROTIC_MOVE(\"バスト凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"クリトリス凌辱\",調教対象,-1,100) ;■ーーー△"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39910_狂逝の繋牝牽引機車.ERB | CALL EROTIC_MOVE(\"バスト凌辱\",調教対象,-1,200) ;■ーーーーーーーー△ ; CALL EROTIC_MOVE(\"バスト凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,100) ;■ーーー△ ; CALL EROTIC_MOVE(\"クリトリス凌辱\",調教対象,-1,100) ;■ーーー△"
               },
               {
                 "option": "command unavailable or refused",
@@ -2422,30 +2356,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39911_狂逝の堕牝処刑機人.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "39911_狂逝の堕牝処刑機人.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -2466,18 +2392,18 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_oral_P_Force",
+                "option": "execute com_eraduel_machine_oral",
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
                       "receiver",
-                      "com_sex_oral_P_Force",
+                      "com_eraduel_machine_oral",
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39911_狂逝の堕牝処刑機人.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200)"
@@ -2601,7 +2527,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39911_狂逝の堕牝処刑機人.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200)"
@@ -2714,30 +2640,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39911_狂逝の堕牝処刑機人.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39911_狂逝の堕牝処刑機人.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"催眠フェラ\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠精飲\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"生体パーツ\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -2847,30 +2765,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39912_狂逝の牝溶毒精製箱.ERB | CALL EROTIC_MOVE(\"苗床捕縛\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自慰\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "39912_狂逝の牝溶毒精製箱.ERB | CALL EROTIC_MOVE(\"苗床捕縛\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自慰\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -2891,30 +2801,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_A_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_A",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_A_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39912_狂逝の牝溶毒精製箱.ERB | CALL EROTIC_MOVE(\"苗床捕縛\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自慰\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39912_狂逝の牝溶毒精製箱.ERB | CALL EROTIC_MOVE(\"苗床捕縛\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自慰\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -3026,7 +2928,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39912_狂逝の牝溶毒精製箱.ERB | CALL EROTIC_MOVE(\"苗床捕縛\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"後穴凌辱\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"絶頂光線\",調教対象,-1,200) ; CALL EROTIC_MOVE(\"催眠自慰\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,200)"
@@ -3105,7 +3007,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelSource"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -3148,30 +3050,40 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39913_狂逝の牝媚淫舞舞台.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象, -1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "39913_狂逝の牝媚淫舞舞台.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象, -1,200)"
+              },
+              {
+                "option": "execute com_sex_finger_insert_V",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_insert_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "39913_狂逝の牝媚淫舞舞台.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象, -1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -3199,11 +3111,11 @@
                     "arguments": [
                       "doer",
                       "receiver",
-                      "com_sex_oral_P_Force",
+                      "com_eraduel_machine_oral",
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39913_狂逝の牝媚淫舞舞台.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象, -1,200)"
@@ -3216,6 +3128,24 @@
                     ]
                   }
                 ]
+              },
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": ""
               },
               {
                 "option": "command unavailable or refused",
@@ -3316,30 +3246,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_B_force",
-                "Results": [
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39913_狂逝の牝媚淫舞舞台.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象, -1,200)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39913_狂逝の牝媚淫舞舞台.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象, -1,200)"
               },
               {
                 "option": "command unavailable or refused",
@@ -3406,7 +3328,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelSource"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -3440,30 +3362,40 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79891_狂逝の機械牝墜計画.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79891_狂逝の機械牝墜計画.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
+              },
+              {
+                "option": "execute com_sex_finger_insert_V",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_insert_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79891_狂逝の機械牝墜計画.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -3530,7 +3462,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelSource"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -3584,7 +3516,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "79892_狂逝の機械管理端末.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
@@ -3617,30 +3549,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_B_force",
-                "Results": [
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79892_狂逝の機械管理端末.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79892_狂逝の機械管理端末.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -3741,30 +3665,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79893_狂逝の機械城.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,300)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79893_狂逝の機械城.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,300)"
               },
               {
                 "option": "command unavailable or refused",
@@ -3876,7 +3792,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "79893_狂逝の機械城.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,300)"
@@ -3955,7 +3871,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelSource"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -3998,30 +3914,40 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79894_狂逝の連鎖捕縛調服.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "79894_狂逝の連鎖捕縛調服.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
+              },
+              {
+                "option": "execute com_sex_finger_insert_V",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_insert_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "79894_狂逝の連鎖捕縛調服.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -4042,30 +3968,40 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_A_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy_A",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_A_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79894_狂逝の連鎖捕縛調服.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79894_狂逝の連鎖捕縛調服.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
+              },
+              {
+                "option": "execute com_sex_finger_insert_A",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_insert_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79894_狂逝の連鎖捕縛調服.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -4166,30 +4102,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99665_狂逝の機械監禁牝弄箱.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "99665_狂逝の機械監禁牝弄箱.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -4290,30 +4218,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99665_狂逝の機械監禁牝弄箱.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "99665_狂逝の機械監禁牝弄箱.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300) ; CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -4425,7 +4345,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
@@ -4458,30 +4378,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_eraduel_machine_violate_V",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_eraduel_machine_violate_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
               },
               {
                 "option": "command unavailable or refused",
@@ -4593,7 +4505,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
@@ -4672,7 +4584,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelSource"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -4706,30 +4618,40 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
+              },
+              {
+                "option": "execute com_sex_finger_insert_V",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_insert_V",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
               },
               {
                 "option": "command unavailable or refused",
@@ -4750,30 +4672,40 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_A_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy_A",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_A_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
+              },
+              {
+                "option": "execute com_sex_finger_insert_A",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_insert_A",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "99666_狂逝の牝鎖絡引摺穴.ERB | CALL EROTIC_MOVE(\"媚毒汚染\",調教対象,-1,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,MASTER,500) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,300)"
               },
               {
                 "option": "command unavailable or refused",

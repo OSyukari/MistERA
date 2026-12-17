@@ -1944,7 +1944,15 @@ public class Event : I_SerializationCallbackReceiver
             /// player: ApplyOutfit (never auto-changed, so nothing to hold it). An NPC with the player among chooserKey:
             /// AssignOutfit (held until the schedule block ends) then ApplyWanted. True only when the worn clothes changed.
             /// </summary>
-            ApplySelectedOutfit
+            ApplySelectedOutfit,
+            /// <summary>
+            /// [string duelist1Key, string duelist2Key] <br/>
+            /// Opens the phone's duel setup (scr_panel_Cellphone.RequestDuel) with the first resolved character of each key as
+            /// duelist 1 and 2. Duelist 1 must be the player (the duel menu's seat 1 is always the player). Like
+            /// StartRetailTradeCallback, opening is deferred: the request is consumed once the game is back in the room view.
+            /// False when either side is missing or the duel system is unavailable.
+            /// </summary>
+            StartDuel
 
         }
     }

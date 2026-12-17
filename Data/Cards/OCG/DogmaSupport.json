@@ -5,13 +5,12 @@
         "order": 801,
         "data": [
           {
-            "id": 13694209,
+            "id": 13694209, "ocgId": 13694209, "eraocgId": 26880, "category": 271360,
             "name": "Dogmatika Ashiyan",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "attribute": "LIGHT",
             "atk": 2000,
@@ -89,15 +88,13 @@
             ]
           },
           {
-            "id": 14220547,
+            "id": 14220547, "ocgId": 14220547, "category": 8200,
             "name": "Branded in Central Dogmatika",
             "type": "Spell Card",
             "race": "Continuous",
             "tags": [
               "Dogmatika",
-              "ドラグマ",
-              "Branded",
-              "烙印"
+              "Branded"
             ],
             "abilities": [
               {
@@ -176,13 +173,12 @@
             ]
           },
           {
-            "id": 16693934,
+            "id": 16693934, "ocgId": 16693934, "category": 262152,
             "name": "Quadogmatika Beast",
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "abilities": [
               {
@@ -237,13 +233,12 @@
             ]
           },
           {
-            "id": 22073844,
+            "id": 22073844, "ocgId": 22073844, "category": 4456454,
             "name": "Dogmatika Nexus",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "attribute": "LIGHT",
             "atk": 3200,
@@ -290,13 +285,12 @@
             "ownEffectOnly": true
           },
           {
-            "id": 29354228,
+            "id": 29354228, "ocgId": 29354228, "eraocgId": 81880, "category": 263184,
             "name": "Dogmatika Encounter",
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
               "Dogmatika",
-              "ドラグマ",
               "Mentions Albaz"
             ],
             "references": {
@@ -371,13 +365,12 @@
             ]
           },
           {
-            "id": 30394645,
+            "id": 30394645, "ocgId": 30394645, "eraocgId": 26882, "category": 262168,
             "name": "Dogmatika Lawbringer",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "attribute": "LIGHT",
             "atk": 2000,
@@ -459,13 +452,12 @@
             ]
           },
           {
-            "id": 33296432,
+            "id": 33296432, "ocgId": 33296432, "category": 17039360,
             "name": "Dogmatika Adin, the Enlightened",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "attribute": "LIGHT",
             "atk": 1000,
@@ -521,13 +513,12 @@
             "battleProofVsExtra": true
           },
           {
-            "id": 40352445,
+            "id": 40352445, "ocgId": 40352445, "eraocgId": 50151, "category": 8200,
             "name": "White Knight of Dogmatika",
             "type": "Ritual Monster",
             "race": "Spellcaster",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "references": {
               "cards": [
@@ -582,13 +573,12 @@
             "blocksExtraDeck": true
           },
           {
-            "id": 42158279,
+            "id": 42158279, "ocgId": 42158279, "category": 1072,
             "name": "Dogmatikaturgy",
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "abilities": [
               {
@@ -681,13 +671,12 @@
             ]
           },
           {
-            "id": 56588755,
+            "id": 56588755, "ocgId": 56588755, "category": 2147484704,
             "name": "Dogmatika Genesis",
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "abilities": [
               {
@@ -735,13 +724,12 @@
             ]
           },
           {
-            "id": 65589010,
+            "id": 65589010, "ocgId": 65589010, "category": 33554442,
             "name": "Dogmatika Nation",
             "type": "Spell Card",
             "race": "Field",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "abilities": [
               {
@@ -822,16 +810,14 @@
             ]
           },
           {
-            "id": 73355772,
+            "id": 73355772, "ocgId": 73355772, "eraocgId": 16881, "category": 262144,
             "name": "Dogmatika Fleurdelis, the Thunderbolt",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "tags": [
               "Dogmatika",
-              "ドラグマ",
               "Fleurdelis",
-              "フルルドリス",
-              "烙印の聖女"
+              "VirtuousMaiden"
             ],
             "attribute": "LIGHT",
             "atk": 2500,
@@ -891,13 +877,12 @@
             ]
           },
           {
-            "id": 87481592,
+            "id": 87481592, "ocgId": 87481592, "category": 8200,
             "name": "Dogmatikacism",
             "type": "Spell Card",
             "race": "Equip",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "equipment": {
               "levelTag": "Dogmatika",
@@ -947,13 +932,12 @@
             ]
           },
           {
-            "id": 96891787,
+            "id": 96891787, "ocgId": 96891787, "category": 17047552,
             "name": "Dogmatika Theo, the Iron Punch",
             "type": "Effect Monster",
             "race": "Spellcaster",
             "tags": [
-              "Dogmatika",
-              "ドラグマ"
+              "Dogmatika"
             ],
             "attribute": "LIGHT",
             "atk": 1800,

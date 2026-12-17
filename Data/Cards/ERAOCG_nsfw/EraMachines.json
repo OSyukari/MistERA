@@ -6,13 +6,18 @@
         "data": [
           {
             "id": 39901,
-            "references": {"tags": ["狂逝の機械"]},
+            "eraocgId": 39901,
+            "references": {
+              "tags": [
+                "MadMachine"
+              ]
+            },
             "name": "ィークギア・ドリルバイブゴーレム",
             "type": "Effect Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -85,19 +90,25 @@
                     "$type": "Machine",
                     "effect": "Counter"
                   }
-                ]
+                ],
+                "displayNumber": 4
               }
             ]
           },
           {
             "id": 39902,
-            "references": {"tags": ["狂逝の機械"]},
+            "eraocgId": 39902,
+            "references": {
+              "tags": [
+                "MadMachine"
+              ]
+            },
             "name": "ィークギア・シリコンチェーンソーゴーレム",
             "type": "Effect Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -169,18 +180,20 @@
                     "$type": "Machine",
                     "effect": "Counter"
                   }
-                ]
+                ],
+                "displayNumber": 4
               }
             ]
           },
           {
             "id": 39903,
+            "eraocgId": 39903,
             "name": "ィークギア・フェイクペニスポーン",
             "type": "Effect Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -206,7 +219,7 @@
                     "choice": {
                       "zone": "Deck",
                       "filter": {
-                        "tag": "狂逝の機械",
+                        "tag": "MadMachine",
                         "monster": true
                       },
                       "faceUpOnField": true
@@ -231,7 +244,7 @@
                       "zone": "Monster",
                       "side": "Either",
                       "filter": {
-                        "tag": "狂逝の機械"
+                        "tag": "MadMachine"
                       },
                       "faceUpOnField": true,
                       "also": [
@@ -245,12 +258,13 @@
           },
           {
             "id": 39904,
+            "eraocgId": 39904,
             "name": "ィークギア・アクメレーザーポーン",
             "type": "Effect Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -268,7 +282,7 @@
                 "requires": {
                   "zone": "Monster",
                   "filter": {
-                    "tag": "狂逝の機械"
+                    "tag": "MadMachine"
                   },
                   "faceUpOnField": true,
                   "also": [
@@ -298,7 +312,7 @@
                     "choice": {
                       "zone": "Deck",
                       "filter": {
-                        "tag": "狂逝の機械",
+                        "tag": "MadMachine",
                         "spellTrap": true
                       },
                       "faceUpOnField": true
@@ -331,7 +345,7 @@
                       "zone": "Monster",
                       "side": "Either",
                       "filter": {
-                        "tag": "狂逝の機械"
+                        "tag": "MadMachine"
                       },
                       "faceUpOnField": true,
                       "also": [
@@ -345,12 +359,13 @@
           },
           {
             "id": 39905,
+            "eraocgId": 39905,
             "name": "ィークギア・リムズカットサンドバッグ",
             "type": "Effect Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -368,7 +383,7 @@
                 "requires": {
                   "zone": "Monster",
                   "filter": {
-                    "tag": "狂逝の機械"
+                    "tag": "MadMachine"
                   },
                   "faceUpOnField": true,
                   "also": [
@@ -394,18 +409,20 @@
                     "$type": "Machine",
                     "effect": "Provoke"
                   }
-                ]
+                ],
+                "displayNumber": 3
               }
             ]
           },
           {
             "id": 39906,
+            "eraocgId": 39906,
             "name": "ィークギア・ウェアドッグゴーレム",
             "type": "Effect Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -442,7 +459,7 @@
                     "choice": {
                       "zone": "Hand",
                       "filter": {
-                        "tag": "狂逝の機械",
+                        "tag": "MadMachine",
                         "exceptId": 39906,
                         "monster": true
                       },
@@ -458,13 +475,18 @@
           },
           {
             "id": 39907,
-            "references": {"cards": [139907]},
+            "eraocgId": 39907,
+            "references": {
+              "cards": [
+                139907
+              ]
+            },
             "name": "ィークギア・ラクシュリーメイドノイド",
             "type": "Fusion Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -480,7 +502,7 @@
                 {
                   "anyOf": [
                     {
-                      "tag": "狂逝の機械",
+                      "tag": "MadMachine",
                       "minLevel": 8
                     }
                   ]
@@ -510,7 +532,7 @@
                 "target": {
                   "zone": "Graveyard",
                   "filter": {
-                    "tag": "狂逝の機械",
+                    "tag": "MadMachine",
                     "monster": true
                   },
                   "faceUpOnField": true,
@@ -522,7 +544,8 @@
                     "effect": "Restore",
                     "use": "Target"
                   }
-                ]
+                ],
+                "displayNumber": 3
               },
               {
                 "id": "Guard",
@@ -552,8 +575,12 @@
                     "effect": "Guard",
                     "ifSuccess": true
                   }
-                ]
+                ],
+                "displayNumber": 4
               }
+            ],
+            "generatedCards": [
+              139907
             ]
           },
           {
@@ -561,9 +588,9 @@
             "name": "狂逝の機械雑兵",
             "type": "Token",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -575,12 +602,13 @@
           },
           {
             "id": 39908,
+            "eraocgId": 39908,
             "name": "ィークギア・リトセントエスコートノイド",
             "type": "Fusion Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -596,7 +624,7 @@
                 {
                   "anyOf": [
                     {
-                      "tag": "狂逝の機械"
+                      "tag": "MadMachine"
                     }
                   ]
                 },
@@ -634,7 +662,8 @@
                     "effect": "StopAttack",
                     "use": "EventCard"
                   }
-                ]
+                ],
+                "displayNumber": 2
               },
               {
                 "id": "Negate spell or trap",
@@ -645,7 +674,7 @@
                 "cost": {
                   "zone": "Hand",
                   "filter": {
-                    "tag": "狂逝の機械"
+                    "tag": "MadMachine"
                   },
                   "faceUpOnField": true
                 },
@@ -655,18 +684,20 @@
                     "$type": "Negate",
                     "activation": true
                   }
-                ]
+                ],
+                "displayNumber": 3
               }
             ]
           },
           {
             "id": 39909,
+            "eraocgId": 39909,
             "name": "ィークギア・リビルドテックノイド",
             "type": "Fusion Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -682,7 +713,7 @@
                 {
                   "anyOf": [
                     {
-                      "tag": "狂逝の機械"
+                      "tag": "MadMachine"
                     }
                   ]
                 },
@@ -731,7 +762,7 @@
                     "choice": {
                       "zone": "Hand",
                       "filter": {
-                        "tag": "狂逝の機械",
+                        "tag": "MadMachine",
                         "monster": true
                       },
                       "faceUpOnField": true
@@ -773,7 +804,7 @@
                     "choice": {
                       "zone": "Deck",
                       "filter": {
-                        "tag": "狂逝の機械",
+                        "tag": "MadMachine",
                         "monster": true
                       },
                       "faceUpOnField": true
@@ -816,7 +847,7 @@
                     "choice": {
                       "zone": "Deck",
                       "filter": {
-                        "tag": "狂逝の機械",
+                        "tag": "MadMachine",
                         "monster": true
                       },
                       "faceUpOnField": true
@@ -828,13 +859,18 @@
           },
           {
             "id": 39910,
-            "references": {"tags": ["狂逝の機械"]},
+            "eraocgId": 39910,
+            "references": {
+              "tags": [
+                "MadMachine"
+              ]
+            },
             "name": "ィークギア・スレイヴチェインプルマシン",
             "type": "Effect Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -888,12 +924,13 @@
           },
           {
             "id": 39911,
+            "eraocgId": 39911,
             "name": "ィークギア・スプレンドバトラーノイド",
             "type": "Fusion Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -909,7 +946,7 @@
                 {
                   "anyOf": [
                     {
-                      "tag": "狂逝の機械",
+                      "tag": "MadMachine",
                       "minLevel": 6
                     }
                   ]
@@ -985,7 +1022,7 @@
                     "choice": {
                       "zone": "Deck",
                       "filter": {
-                        "tag": "狂逝の機械",
+                        "tag": "MadMachine",
                         "monster": true
                       },
                       "faceUpOnField": true,
@@ -997,6 +1034,9 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              139911
             ]
           },
           {
@@ -1004,9 +1044,9 @@
             "name": "狂逝の淫罰十字架",
             "type": "Token",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -1018,12 +1058,13 @@
           },
           {
             "id": 39912,
+            "eraocgId": 39912,
             "name": "ィークギア・ドラッグプラントボックス",
             "type": "Effect Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -1040,7 +1081,7 @@
                 "requires": {
                   "zone": "Monster",
                   "filter": {
-                    "tag": "狂逝の機械"
+                    "tag": "MadMachine"
                   },
                   "faceUpOnField": true,
                   "also": [
@@ -1099,12 +1140,13 @@
           },
           {
             "id": 39913,
+            "eraocgId": 39913,
             "name": "ィークギア・スレイヴプレイハウスフィールド",
             "type": "Fusion Monster",
             "race": "Machine",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "attribute": "EARTH",
@@ -1120,7 +1162,7 @@
                 {
                   "anyOf": [
                     {
-                      "tag": "狂逝の機械"
+                      "tag": "MadMachine"
                     }
                   ]
                 },
@@ -1153,7 +1195,7 @@
                       "zone": "Deck",
                       "filter": {
                         "race": "Continuous",
-                        "tag": "狂逝の機械",
+                        "tag": "MadMachine",
                         "spellTrap": true
                       },
                       "faceUpOnField": true
@@ -1191,12 +1233,13 @@
           },
           {
             "id": 79891,
+            "eraocgId": 79891,
             "name": "ィークギア・スレイブカスタムプラン",
             "type": "Spell Card",
             "race": "Normal",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：デッキから「狂逝の機械」カードを１枚手札に加える。\nその後、自分の手札を１枚選んで捨てる。\n②：自分のメインフェイズに、墓地のこのカードを除外して発動できる。\n自分・相手のフィールドと墓地から指定された素材を除外し、\n「狂逝の機械」モンスターを融合召喚する。",
@@ -1217,7 +1260,7 @@
                     "choice": {
                       "zone": "Deck",
                       "filter": {
-                        "tag": "狂逝の機械"
+                        "tag": "MadMachine"
                       },
                       "faceUpOnField": true
                     }
@@ -1247,7 +1290,7 @@
                     "choice": {
                       "zone": "ExtraDeck",
                       "filter": {
-                        "tag": "狂逝の機械"
+                        "tag": "MadMachine"
                       },
                       "faceUpOnField": true
                     }
@@ -1258,12 +1301,13 @@
           },
           {
             "id": 79892,
+            "eraocgId": 79892,
             "name": "ィークギア・アクメマネジメント",
             "type": "Spell Card",
             "race": "Continuous",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "desc": "このカード名の効果は１ターンに１枚しか発動できない。\n①：以下の効果から１つを選択して発動できる。\n●デッキから「狂逝の機械」モンスターを１枚墓地に送り\n自分フィールド上の機械族・牝性モンスターを１体を対象に発動できる。\nそのモンスターは発情し、攻撃力は１０００アップし、\n「狂逝の機械」カードとしても扱う。\n●自分の手札・墓地から「狂逝の機械」モンスターカードを２枚除外して発動できる。\n手札・墓地からレベル８以上の「狂逝の機械」モンスターを１体特殊召喚する。",
@@ -1279,7 +1323,7 @@
                 "cost": {
                   "zone": "Deck",
                   "filter": {
-                    "tag": "狂逝の機械",
+                    "tag": "MadMachine",
                     "monster": true
                   },
                   "faceUpOnField": true
@@ -1299,7 +1343,8 @@
                     "effect": "Customize",
                     "use": "Target"
                   }
-                ]
+                ],
+                "displayNumber": 1
               },
               {
                 "id": "Extend",
@@ -1313,7 +1358,7 @@
                 "cost": {
                   "zone": "Hand",
                   "filter": {
-                    "tag": "狂逝の機械",
+                    "tag": "MadMachine",
                     "monster": true
                   },
                   "faceUpOnField": true,
@@ -1332,7 +1377,7 @@
                       "zone": "Hand",
                       "filter": {
                         "minLevel": 8,
-                        "tag": "狂逝の機械",
+                        "tag": "MadMachine",
                         "monster": true
                       },
                       "faceUpOnField": true,
@@ -1341,18 +1386,20 @@
                       ]
                     }
                   }
-                ]
+                ],
+                "displayNumber": 1
               }
             ]
           },
           {
             "id": 79893,
+            "eraocgId": 79893,
             "name": "ィークギア・プリズンキャッスル",
             "type": "Spell Card",
             "race": "Continuous",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：このカードの発動時の効果処理として、自分フィールドか自分・相手の墓地の牝性モンスター１体まで選び除外する。\nその後除外したモンスターのレベルと同じ数の個別カウンターをこのカードに置く。\n②：自分フィールドの「狂逝の機械」モンスターが戦闘・効果で破壊される場合、\n代わりにこのカードの個別カウンターを1つ取り除くことができる。\n③：個別カウンターが８個以上乗ったこのカードが魔法＆罠ゾーンに存在する限り、\n自分の「狂逝の機械」モンスターが戦闘を行う場合、相手はダメージステップ終了時まで相手はカードの効果を発動できない。\n④：自分のレベル８以上の「狂逝の機械」モンスターが召喚、特殊召喚された時、\nフィールド上の全ての性別を持つモンスターを発情させ、媚薬カウンターを１つ置き、このカードに個別カウンターを１つ置く。\nこの効果で発情した「狂逝の機械」モンスターは必ず攻撃できる。",
@@ -1395,25 +1442,27 @@
                 "mandatory": true,
                 "eventFilter": {
                   "minLevel": 8,
-                  "tag": "狂逝の機械"
+                  "tag": "MadMachine"
                 },
                 "steps": [
                   {
                     "$type": "Machine",
                     "effect": "Spread"
                   }
-                ]
+                ],
+                "displayNumber": 4
               }
             ]
           },
           {
             "id": 79894,
+            "eraocgId": 79894,
             "name": "ィークギア・スレイブチェインパッチワーク",
             "type": "Spell Card",
             "race": "Quick-Play",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：自分の手札1枚を墓地に送り、自分フィールドの『狂逝の機械』モンスター1体と、相手フィールドのモンスター１体を墓地に送り発動できる、\nEXデッキから「狂逝の機械」融合モンスターを特殊召喚する。\nこのカードを発動するターン終了時まで、自分フィールド上のモンスターは直接攻撃できない。",
@@ -1442,7 +1491,7 @@
                     "choice": {
                       "zone": "ExtraDeck",
                       "filter": {
-                        "tag": "狂逝の機械"
+                        "tag": "MadMachine"
                       },
                       "faceUpOnField": true
                     }
@@ -1453,13 +1502,18 @@
           },
           {
             "id": 99665,
-            "references": {"tags": ["MC"]},
+            "eraocgId": 99665,
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
             "name": "ィークギア・プリズナーコンテナ",
             "type": "Trap Card",
             "race": "Continuous",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "desc": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分・相手ターンに自分・相手墓地の牝モンスターを除外し発動できる、\n自分フィールド上の「狂逝の機械」モンスター１体に媚薬カウンターを２つ乗せ、効果破壊耐性を付与する。\n②：相手のバトルフェイズ中に「狂逝の機械」モンスターが戦闘する時に発動できる、\n戦闘を行う「狂逝の機械」モンスターは媚薬カウンターが１つ乗り、１度だけ戦闘・効果では破壊されない。\n③：自分メインフェイズに手札のこのカードを墓地に送り発動できる、\n自分・相手のデッキから牝モンスターを墓地に送る。\nこの効果を発動した後、ターン終了時まで自分は「狂逝の機械」モンスターしかＥＸデッキから特殊召喚できない。",
@@ -1482,7 +1536,7 @@
                 "target": {
                   "zone": "Monster",
                   "filter": {
-                    "tag": "狂逝の機械",
+                    "tag": "MadMachine",
                     "monster": true
                   },
                   "faceUpOnField": true
@@ -1555,17 +1609,34 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
             ]
           },
           {
             "id": 99666,
-            "references": {"tags": ["狂逝の機械", "MC"]},
+            "eraocgId": 99666,
+            "references": {
+              "tags": [
+                "MadMachine",
+                "MC"
+              ]
+            },
             "name": "ィークギア・スレイブチェインホール",
             "type": "Trap Card",
             "race": "Continuous",
-            "archetype": "狂逝の機械",
+            "archetype": "MadMachine",
             "tags": [
-              "狂逝の機械",
+              "MadMachine",
               "E.R.A"
             ],
             "desc": "このカード名の①②③の効果はそれぞれ１ターンに１度しか発動できない。\n①：自分・相手ターンにフィールド上の性別を持つモンスター１体を対象に発動できる。\nそのモンスターに媚薬カウンターを１つ乗せる。\nこの時、媚薬カウンターが３以上になればそのモンスターの効果を無効にし場の「狂逝の機械」モンスター全てに媚薬カウンターを１つ乗せる。\n②：自分・相手のバトルフェイズ開始時に発動できる、\nフィールド上の性別を持つモンスター全てに媚薬カウンターを１つ乗せ、発情させる。\n③：自分メインフェイズに手札のこのカードを墓地に送り発動できる、\n自分・相手のデッキ・ＥＸデッキから牝モンスター１体を効果を無効にして相手の場に特殊召喚する。\nこの効果で召喚されるのが牝モンスターの時、衣服は失われ、接触が可能となる。\nこの効果を発動したターン終了時まで相手は戦闘ダメージを受けない。",
@@ -1649,6 +1720,17 @@
                   }
                 ]
               }
+            ],
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
             ]
           }
         ]

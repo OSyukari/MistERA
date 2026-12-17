@@ -85,6 +85,7 @@ public static class ExpeditionSilentRunner
     {
         Event.EventEntry.ExecutionType.StartRetailTrade,
         Event.EventEntry.ExecutionType.StartRetailTradeCallback,
+        Event.EventEntry.ExecutionType.StartDuel,
         Event.EventEntry.ExecutionType.FactionExchangeInventory,
         Event.EventEntry.ExecutionType.StartCombat,
         Event.EventEntry.ExecutionType.LeaveRoom,

@@ -20,8 +20,7 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
     public enum PhoneScreen
     {
         Home,
-        Contacts,
-        Duel, Practice, Builder
+        Contacts
     }
 
     public const int ID_BtnHome = 100;
@@ -51,8 +50,8 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
 
     [Header("Duel canvases")]
     [SerializeField] private RectTransform deckBuilderCanvas;
-    [SerializeField] private RectTransform duelCanvas;
-    [SerializeField] private RectTransform practiceDuelCanvas;
+    [UnityEngine.Serialization.FormerlySerializedAs("practiceDuelCanvas")]
+    [SerializeField] private RectTransform duelSetupCanvas;
 
     [Header("App Icons (Optional)")]
     public Sprite icon_Contacts;
@@ -133,7 +132,60 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
             icon = icon_Contacts,
             onOpen = () => OpenScreen(PhoneScreen.Contacts)
         });
-        RegisterDuelApp();
+        RegisterDuelApps();
+    }
+
+    // The duel apps open the duel canvases. Each canvas owns its control script and session handling.
+    private void RegisterDuelApps()
+    {
+        if (!MistEra.Duels.EraDuelHost.Available) return;
+        registeredApps.Add(new PhoneAppDef
+        {
+            id = "duel", labelKey = "phone_app_duel", tooltipKey = "phone_app_duel_tooltip",
+            icon = icon_OnlineDuels,
+            onOpen = () => OpenDuel(new scr_Menu_DuelCanvas.DuelSetupConfig { practice = false })
+        });
+        registeredApps.Add(new PhoneAppDef
+        {
+            id = "builder", labelKey = "phone_app_builder", tooltipKey = "phone_app_builder_tooltip",
+            icon = icon_DeckEdit,
+            onOpen = () => scr_Menu_DuelCanvas.OpenBuilder(this, deckBuilderCanvas.GetComponent<scr_Menu_DeckBuilder>())
+        });
+        registeredApps.Add(new PhoneAppDef
+        {
+            id = "practice", labelKey = "phone_app_practice", tooltipKey = "phone_app_practice_tooltip",
+            icon = icon_PracticeDuels,
+            onOpen = () => OpenDuel(new scr_Menu_DuelCanvas.DuelSetupConfig { practice = true })
+        });
+    }
+
+    private void OpenDuel(scr_Menu_DuelCanvas.DuelSetupConfig config) =>
+        scr_Menu_DuelCanvas.OpenDuel(this, duelSetupCanvas.GetComponent<scr_Menu_DuelSetup>(), config);
+
+    // Set by the StartDuel event result; the side panel opens it once the room view is back.
+    private static Character_Trainable requestedPlayer, requestedOpponent;
+    public static bool HasDuelRequest => requestedOpponent != null;
+
+    public static bool RequestDuel(Character_Trainable player, Character_Trainable opponent)
+    {
+        if (player == null || opponent == null || opponent.isTemporaryActor || opponent.RefID == player.RefID) return false;
+        requestedPlayer = player;
+        requestedOpponent = opponent;
+        return true;
+    }
+
+    /// <summary>Opens the duel setup with the requested opponent as duelist 2. A live duel is shown as is.</summary>
+    public void OpenRequestedDuel()
+    {
+        var player = requestedPlayer;
+        var opponent = requestedOpponent;
+        requestedPlayer = requestedOpponent = null;
+        var campaign = scr_System_CampaignManager.current;
+        if (opponent == null || campaign == null || player != campaign.Player) return;
+        // RefIDs are campaign-local: drop a request left over from another campaign.
+        if (!ReferenceEquals(campaign.FindInstanceByID(opponent.RefID), opponent)) return;
+        if (!initialized) Initialize();
+        OpenDuel(new scr_Menu_DuelCanvas.DuelSetupConfig { practice = false, opponent = opponent });
     }
 
     /// <summary>Called by scr_Panel_SexComTarget whenever the Phone tab is opened or game state updates.</summary>
@@ -146,13 +198,9 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         if (!homeBuilt) BuildHomeApps();
         for (int i = 0; i < homeTiles.Count; i++) homeTiles[i]?.Refresh();
         if (currentScreen == PhoneScreen.Contacts) RebuildContacts();
-        // Duel rows validate before SetText. Do not parse the finished labels again.
-        if (DuelScreen) ValidateAll();
-        if (DuelScreen || currentScreen == PhoneScreen.Builder) RenderCardPage();
-        else CloseCardPage();
 
         ApplyScreenState();
-        if (!DuelScreen) ValidateAll();
+        ValidateAll();
     }
 
     public void OpenScreen(PhoneScreen next)
@@ -174,9 +222,6 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
 
     public void GoBack()
     {
-        if (CloseInfo()) return;
-        if (DuelScreen && GoBackInDuel()) return;
-        if (currentScreen == PhoneScreen.Builder && GoBackInBuilder()) return;
         if (navStack.Count > 0)
         {
             currentScreen = navStack.Pop();
@@ -197,10 +242,7 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
 
         if (headerTitleText != null)
         {
-            string key = currentScreen == PhoneScreen.Duel ? "phone_app_duel" :
-                currentScreen == PhoneScreen.Practice ? "phone_app_practice" :
-                currentScreen == PhoneScreen.Builder ? "phone_app_builder" :
-                currentScreen == PhoneScreen.Contacts ? "phone_app_contacts" : "phone_title_home";
+            string key = currentScreen == PhoneScreen.Contacts ? "phone_app_contacts" : "phone_title_home";
             headerTitleText.text = LocalizeDictionary.QueryThenParse(key);
         }
     }
@@ -382,10 +424,7 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         HandleRightClick(eventData);
     }
 
-    /// <summary>
-    /// Right-clicking anywhere on the phone UI returns to the previous screen;
-    /// right-clicking again on the Home screen hides the phone UI.
-    /// </summary>
+    /// <summary>Right-click navigates back, and Home hides the phone.</summary>
     internal void HandleRightClick(PointerEventData eventData)
     {
         if (eventData == null || eventData.button != PointerEventData.InputButton.Right) return;
@@ -414,12 +453,14 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
     class PhoneRightClickRelay : MonoBehaviour, IPointerClickHandler
     {
         public scr_panel_Cellphone owner;
+        public Action localAction;
 
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData != null && eventData.button == PointerEventData.InputButton.Right)
             {
-                owner?.HandleRightClick(eventData);
+                if (localAction == null) owner?.HandleRightClick(eventData);
+                else if (!eventData.dragging && UtilityEX.isClickBelowDragThreshold(eventData)) localAction();
             }
         }
     }
@@ -431,14 +472,11 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         {
             clickable.OnClickButton();
         }
-        if (DuelScreen && validator is DuelButton) return;
         ValidateAll();
     }
 
     protected override void OnDestroy()
     {
-        CloseCardPage(false);
-        DetachDuel();
         for (int i = 0; i < homeTiles.Count; i++)
         {
             if (homeTiles[i] != null) Destroy(homeTiles[i].gameObject);

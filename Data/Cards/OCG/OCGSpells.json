@@ -3,10 +3,13 @@
   "order": 80,
   "data": [
     {
-      "id": 70368879,
+      "id": 70368879, "ocgId": 70368879, "eraocgId": 70018, "category": 8388864,
       "name": "Upstart Goblin",
       "type": "Spell Card",
       "race": "Normal",
+      "tags": [
+        "ゴブリン"
+      ],
       "abilities": [
         {
           "id": "draw",
@@ -23,7 +26,7 @@
       ]
     },
     {
-      "id": 32807846,
+      "id": 32807846, "ocgId": 32807846, "eraocgId": 70011, "category": 1049088,
       "alternateArt": [32807847, 32807848, 32807849],
       "name": "Reinforcement of the Army",
       "type": "Spell Card",
@@ -51,7 +54,7 @@
       ]
     },
     {
-      "id": 35261759,
+      "id": 35261759, "ocgId": 35261759, "eraocgId": 70020, "category": 260,
       "name": "Pot of Desires",
       "type": "Spell Card",
       "race": "Normal",

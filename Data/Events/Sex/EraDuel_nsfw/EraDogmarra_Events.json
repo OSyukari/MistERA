@@ -65,30 +65,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39770_淫教の天使.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象, -1, 500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39770_淫教の天使.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",調教対象, -1, 500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -189,30 +181,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39771_淫教の性鎧.ERB | CALL EROTIC_MOVE(\"生体パーツ\",調教対象, -1, 500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39771_淫教の性鎧.ERB | CALL EROTIC_MOVE(\"生体パーツ\",調教対象, -1, 500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -313,30 +297,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39772_淫教の化身.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象, -1, 500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39772_淫教の化身.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象, -1, 500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -437,30 +413,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39772_淫教の化身.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象, -1, 500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39772_淫教の化身.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象, -1, 500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -590,7 +558,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39774_淫教の性徒.ERB | CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(1880),MASTER,500) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1880),MASTER,500)"
@@ -703,30 +671,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_B_force",
-                "Results": [
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39774_淫教の性徒.ERB | CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(1880),MASTER,500) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1880),MASTER,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "39774_淫教の性徒.ERB | CALL EROTIC_MOVE(\"全身愛撫\",NO_TO_CHARANUM(1880),MASTER,500) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1880),MASTER,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -865,7 +825,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39775_淫教の性騎士.ERB | CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1881),MASTER,800) ; CALL EROTIC_MOVE(\"騎乗位\",NO_TO_CHARANUM(1881),MASTER,800)"
@@ -909,7 +869,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39775_淫教の性騎士.ERB | CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1881),MASTER,800) ; CALL EROTIC_MOVE(\"騎乗位\",NO_TO_CHARANUM(1881),MASTER,800)"
@@ -1060,7 +1020,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "39776_淫教の飼竜.ERB | CALL EROTIC_MOVE(\"自慰\",NO_TO_CHARANUM(1884),-1,50) ; CALL EROTIC_MOVE(\"スクワット\",NO_TO_CHARANUM(1884),-1,50)"
@@ -1200,30 +1160,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_oral_kiss_tongue",
-                "Results": [
+                "option": "execute com_sex_oral_kiss",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_oral_kiss_tongue",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59774_淫教の性歌隊.ERB | CALL EROTIC_MOVE(\"ディープキス\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1883),MASTER,600)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_kiss",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "resolve_1",
+                "apFailureLabel": "resolve_1",
+                "_comment_eraocg": "59774_淫教の性歌隊.ERB | CALL EROTIC_MOVE(\"ディープキス\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1883),MASTER,600)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1255,7 +1207,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59774_淫教の性歌隊.ERB | CALL EROTIC_MOVE(\"ディープキス\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1883),MASTER,600)"
@@ -1299,7 +1251,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59774_淫教の性歌隊.ERB | CALL EROTIC_MOVE(\"ディープキス\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"全身凌辱\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1883),MASTER,600) ; CALL EROTIC_MOVE(\"パイズリ\",NO_TO_CHARANUM(1883),MASTER,600)"
@@ -1441,7 +1393,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59775_飼主と飼竜.ERB | CALL EROTIC_MOVE(\"手コキ\",NO_TO_CHARANUM(1880),NO_TO_CHARANUM(1884),100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1880),MASTER,500)"
@@ -1485,7 +1437,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "59775_飼主と飼竜.ERB | CALL EROTIC_MOVE(\"手コキ\",NO_TO_CHARANUM(1880),NO_TO_CHARANUM(1884),100) ; CALL EROTIC_MOVE(\"フェラチオ\",NO_TO_CHARANUM(1880),MASTER,500)"
@@ -1598,30 +1550,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79775_淫教の夜宴.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79775_淫教の夜宴.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1731,30 +1675,22 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "Results": [
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_missionary_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79777_淫教の教育施設.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象, -1, 500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79777_淫教の教育施設.ERB | CALL EROTIC_MOVE(\"全身凌辱\",調教対象, -1, 500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -1875,7 +1811,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99770_淫教の礼拝堂.ERB | CALL EROTIC_MOVE(\"フェラチオ\",調教対象, -1, 500) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象, -1, 500)"
@@ -1908,30 +1844,22 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy_force",
-                "Results": [
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_doggy_force",
-                      "1",
-                      "false",
-                      "false",
-                      "none",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99770_淫教の礼拝堂.ERB | CALL EROTIC_MOVE(\"フェラチオ\",調教対象, -1, 500) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象, -1, 500)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "99770_淫教の礼拝堂.ERB | CALL EROTIC_MOVE(\"フェラチオ\",調教対象, -1, 500) ; CALL EROTIC_MOVE(\"前穴凌辱\",調教対象, -1, 500)"
               },
               {
                 "option": "command unavailable or refused",
@@ -2052,7 +1980,7 @@
                       "1",
                       "false",
                       "false",
-                      "none",
+                      "skip",
                       "full"
                     ],
                     "_comment_eraocg": "99771_淫教の尋問.ERB | CALL EROTIC_MOVE(\"全身愛撫\",調教対象, -1, 条件達成*100)"

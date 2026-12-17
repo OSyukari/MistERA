@@ -67,6 +67,7 @@ namespace MistEra.Duels
                 }
                 members.UnionWith(entry.members);
             }
+            visible.UnionWith(members);
             foreach (var key in visible)
                 if (!members.Contains(key)) diagnostics.Add("Duel field has no members: " + key);
             visible.ExceptWith(hidden);
@@ -133,6 +134,7 @@ namespace MistEra.Duels
                 foreach (int genId in card.generatedCards) Named(genId);
             if (card.references?.cards != null) foreach (int id in card.references.cards) Named(id);
             Filter(card.passive?.requires);
+            Filter(card.copySpells?.spells);
             Use(card.recipe?.partnerTag);
             Use(card.recipe?.outsideHandTag);
             if (card.recipe?.roles != null)
@@ -143,6 +145,7 @@ namespace MistEra.Duels
                     Filter(aura?.targetFilter);
                     Filters(aura?.targetAnyOf);
                     Filter(aura?.banishedFilter);
+                    Filter(aura?.graveFilter);
                 }
             if (card.effects != null)
                 foreach (var effect in card.effects)
@@ -167,8 +170,16 @@ namespace MistEra.Duels
                     if (step is CardAction action) Query(action.choice);
                     Query(step.requiresField);
                     if (step is RuleAction rule) Filter(rule.allow);
+                    if (step is ModifyAction { name: > 0 } identity) Named(identity.name);
                     if (step is WatchAction watch) Filters(watch.filters);
                     if (step is TributeTokenAction tribute) Named(tribute.token);
+                    if (step is TokenAction token) Named(token.token);
+                    if (step is ScheduleAction schedule)
+                        foreach (var pending in schedule.steps)
+                        {
+                            if (pending is CardAction scheduled) Query(scheduled.choice);
+                            Query(pending.requiresField);
+                        }
                 }
             }
         }
@@ -239,6 +250,9 @@ namespace MistEra.Duels
                                 case TributeTokenAction tribute:
                                     Link(card.id, tribute.token);
                                     break;
+                                case TokenAction token:
+                                    Link(card.id, token.token);
+                                    break;
                                 case DogmarraAction { kind: DogmarraKind.Tokens }:
                                     Link(card.id, card.id == 59773 ? 159773 : 179776);
                                     break;
@@ -291,8 +305,8 @@ namespace MistEra.Duels
                 return false;
             bool Shared(HashSet<string> values)
             {
-                // Preserve Related Cards' broad-category exception. Direct E.R.A filtering still works.
-                foreach (var key in values) if (key != "E.R.A" && visible.Contains(key) && b.Has(key)) return true;
+                // Preserve Related Cards' broad-category exception. Direct E.R.A / Game Original / MistERA Original filtering still works.
+                foreach (var key in values) if (key != "E.R.A" && key != "ゲームオリジナル" && key != "MistEraOriginal" && visible.Contains(key) && b.Has(key)) return true;
                 return false;
             }
             return Shared(a.members) || Shared(a.positive) || Shared(a.negative);

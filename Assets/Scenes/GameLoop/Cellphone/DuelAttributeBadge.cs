@@ -18,6 +18,9 @@ public sealed class DuelAttributeBadge : MaskableGraphic
     [Header("Edge")]
     [SerializeField] Color rim;
     [SerializeField, Range(0, 1)] float rimFraction;
+    [Header("Optional emblem (quads in units of badge radius)")]
+    [SerializeField] Color emblemColor;
+    [SerializeField] Vector2[] emblem;
 
     public bool TryColors(CardsDB.CardInfo card, out Color fill, out Color ink)
     {
@@ -64,6 +67,15 @@ public sealed class DuelAttributeBadge : MaskableGraphic
             mesh.AddTriangle(0, a, b);
             mesh.AddTriangle(a + 1, a + 2, b + 2);
             mesh.AddTriangle(a + 1, b + 2, b + 1);
+        }
+        if (emblem == null) return;
+        for (int i = 0; i + 3 < emblem.Length; i += 4)
+        {
+            int start = mesh.currentVertCount;
+            for (int j = 0; j < 4; j++)
+                mesh.AddVert(rect.center + emblem[i + j] * radius, emblemColor, Vector2.zero);
+            mesh.AddTriangle(start, start + 1, start + 2);
+            mesh.AddTriangle(start, start + 2, start + 3);
         }
     }
 }
