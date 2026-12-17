@@ -1,0 +1,731 @@
+[
+  {
+    "id": 3410461,
+    "name": "Alba-Lenatus the Abyss Dragon",
+    "jp": "深淵竜アルバ・レナトゥス",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "50606",
+    "upName": "深淵竜アルバ・レナトゥス"
+  },
+  {
+    "id": 34848821,
+    "name": "Brigrand the Glory Dragon",
+    "jp": "痕喰竜ブリガンド",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "52651",
+    "upName": "痕喰竜ブリガンド"
+  },
+  {
+    "id": 93053159,
+    "name": "Alba System Dogmatikalamity",
+    "jp": "白の枢機竜",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "50607",
+    "upName": "白の枢機竜"
+  },
+  {
+    "id": 69120785,
+    "name": "The Bystial Alba Los",
+    "jp": "深淵の獣アルバ・ロス",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "50617",
+    "upName": "深淵の獣アルバ・ロス"
+  },
+  {
+    "id": 51409648,
+    "name": "Rindbrumm the Striking Dragon",
+    "jp": "撃鉄竜リンドブルム",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "53110",
+    "upName": "撃鉄竜リンドブルム"
+  },
+  {
+    "id": 27572350,
+    "name": "Bystial Dis Pater",
+    "jp": "深淵の神獣ディス・パテル",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "50616",
+    "upName": "深淵の神獣ディス・パテル"
+  },
+  {
+    "id": 78888899,
+    "name": "Centur-Ion Emeth VI",
+    "jp": "重騎兵エメトⅥ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "12131",
+    "upName": "重騎兵エメトⅥ"
+  },
+  {
+    "id": 97698279,
+    "name": "Centur-Ion Gargoyle II",
+    "jp": "竜騎兵ガーゴイルⅡ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "12132",
+    "upName": "竜騎兵ガーゴイルⅡ"
+  },
+  {
+    "id": 51522296,
+    "name": "Dogmatika Alba Zoa",
+    "jp": "凶導の白き天底",
+    "decision": "noMatch",
+    "gender": null,
+    "upId": "50150",
+    "upName": "ドラグマのアルバ・ゾア (0%)"
+  },
+  {
+    "id": 75003700,
+    "name": "Dracotail Lukias",
+    "jp": "星辰槍手ルキアス",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "2235",
+    "upName": "星辰槍手ルキアス"
+  },
+  {
+    "id": 1498449,
+    "name": "Dracotail Faimena",
+    "jp": "星辰砲手ファイメナ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2236",
+    "upName": "星辰砲手ファイメナ"
+  },
+  {
+    "id": 84477320,
+    "name": "Dracotail Phryxul",
+    "jp": "星辰響手プリクル",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2237",
+    "upName": "星辰響手プリクル"
+  },
+  {
+    "id": 33760966,
+    "name": "Dracotail Arthalion",
+    "jp": "星辰爪竜アルザリオン",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "42235",
+    "upName": "星辰爪竜アルザリオン"
+  },
+  {
+    "id": 79755671,
+    "name": "Dracotail Gulamel",
+    "jp": "星辰法宮グラメル",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "42236",
+    "upName": "星辰法宮グラメル"
+  },
+  {
+    "id": 56651978,
+    "name": "Elfnote Regina",
+    "jp": "耀聖の風詩レギナ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "11962",
+    "upName": "耀聖の風詩レギナ"
+  },
+  {
+    "id": 97556336,
+    "name": "Medius the Pure",
+    "jp": "無垢なる者 メディウス",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "1960",
+    "upName": "無垢なる者 メディウス"
+  },
+  {
+    "id": 70488851,
+    "name": "Vidolium the Unstable Power Patron of Unity",
+    "jp": "混絶獄神ヴィードリウム",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "16960",
+    "upName": "混絶獄神ヴィードリウム"
+  },
+  {
+    "id": 82699999,
+    "name": "Live☆Twin Lil-la Sweet",
+    "jp": "Live☆Twin リィラ・スウィート",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "12079",
+    "upName": "Live☆Twin リィラ・スウィート"
+  },
+  {
+    "id": 81078880,
+    "name": "Live☆Twin Lil-la Treat",
+    "jp": "Live☆Twin リィラ・トリート",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "12078",
+    "upName": "Live☆Twin リィラ・トリート"
+  },
+  {
+    "id": 97651498,
+    "name": "Fabled Lurrie",
+    "jp": "魔轟神ルリー",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "28201",
+    "upName": "魔轟神ルリー"
+  },
+  {
+    "id": 60764609,
+    "name": "Fiendsmith Engraver",
+    "jp": "魔を刻むデモンスミス",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "1446",
+    "upName": "魔を刻むデモンスミス"
+  },
+  {
+    "id": 28803166,
+    "name": "Lacrima the Crimson Tears",
+    "jp": "紅涙の魔ラクリモーサ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1445",
+    "upName": "紅涙の魔ラクリモーサ"
+  },
+  {
+    "id": 74677422,
+    "name": "Red-Eyes Black Dragon",
+    "jp": "真紅眼の黒竜",
+    "decision": "noMatch",
+    "gender": null,
+    "upId": "8000",
+    "upName": "レッドアイズ・ブラック・ドラコ (0%)"
+  },
+  {
+    "id": 1225009,
+    "name": "Arianna the Labrynth Servant",
+    "jp": "白銀の城の召使い アリアンナ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2111",
+    "upName": "白銀の城の召使い アリアンナ"
+  },
+  {
+    "id": 2347656,
+    "name": "Lovely Labrynth of the Silver Castle",
+    "jp": "白銀の城のラビュリンス",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2110",
+    "upName": "白銀の城のラビュリンス"
+  },
+  {
+    "id": 73602965,
+    "name": "Arias the Labrynth Butler",
+    "jp": "白銀の城の執事 アリアス",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2113",
+    "upName": "白銀の城の執事 アリアス"
+  },
+  {
+    "id": 75730490,
+    "name": "Ariane the Labrynth Servant",
+    "jp": "白銀の城の召使い アリアーヌ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2112",
+    "upName": "白銀の城の召使い アリアーヌ"
+  },
+  {
+    "id": 81497285,
+    "name": "Lady Labrynth of the Silver Castle",
+    "jp": "迷宮城の白銀姫",
+    "decision": "noMatch",
+    "gender": null,
+    "upId": "12110",
+    "upName": "レディ・オブ・ザ・ラビュリンス (0%)"
+  },
+  {
+    "id": 93860227,
+    "name": "Necroquip Princess",
+    "jp": "優麗なる霊鏡姫",
+    "decision": "noMatch",
+    "gender": null,
+    "upId": "6033",
+    "upName": "風紀委員会 アコ (0%)"
+  },
+  {
+    "id": 59438930,
+    "name": "Ghost Ogre & Snow Rabbit",
+    "jp": "幽鬼うさぎ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1260",
+    "upName": "幽鬼うさぎ"
+  },
+  {
+    "id": 49036338,
+    "name": "PSY-Frame Driver",
+    "jp": "PSYフレーム・ドライバー",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "33100",
+    "upName": "ＰＳＹフレーム・ドライバー"
+  },
+  {
+    "id": 84815190,
+    "name": "Baronne de Fleur",
+    "jp": "フルール・ド・バロネス",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "51650",
+    "upName": "フルール・ド・バロネス"
+  },
+  {
+    "id": 53971455,
+    "name": "Despian Luluwalilith",
+    "jp": "赫聖の妖騎士",
+    "decision": "noMatch",
+    "gender": null,
+    "upId": "41881",
+    "upName": "デスピアン・ルルワリリス (0%)"
+  },
+  {
+    "id": 50954680,
+    "name": "Crystal Wing Synchro Dragon",
+    "jp": "クリスタルウィング・シンクロ・ドラゴン",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "50851",
+    "upName": "クリスタルウィング・シンクロ・ドラゴン"
+  },
+  {
+    "id": 20357457,
+    "name": "Pillar of the Future - Cyanos",
+    "jp": "未来の柱－キアノス",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "24019",
+    "upName": "未来の柱－キアノス"
+  },
+  {
+    "id": 14558128,
+    "name": "Ash Blossom & Joyous Spring",
+    "jp": "灰流うらら",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1263",
+    "upName": "灰流うらら"
+  },
+  {
+    "id": 31733941,
+    "name": "Red-Eyes Toon Dragon",
+    "jp": "レッドアイズ・トゥーン・ドラゴン",
+    "decision": "noMatch",
+    "gender": null,
+    "upId": "8000",
+    "upName": "レッドアイズ・ブラック・ドラコ (46%)"
+  },
+  {
+    "id": 41165831,
+    "name": "Unchained Soul of Sharvara",
+    "jp": "破械神シャバラ",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "28141",
+    "upName": "破械神シャバラ"
+  },
+  {
+    "id": 24779554,
+    "name": "Rucia of the White Forest",
+    "jp": "白き森のルシア",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1932",
+    "upName": "白き森のルシア"
+  },
+  {
+    "id": 23151193,
+    "name": "Diabellstar Vengeance",
+    "jp": "断罪のディアベルスター",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "11920",
+    "upName": "断罪のディアベルスター"
+  },
+  {
+    "id": 77313225,
+    "name": "Rciela, Sinister Soul of the White Forest",
+    "jp": "白き森の魔性ルシエラ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "41932",
+    "upName": "白き森の魔性ルシエラ"
+  },
+  {
+    "id": 41924516,
+    "name": "Silvera, Wolf Tamer of the White Forest",
+    "jp": "白き森の魔狼シルウィア",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "41933",
+    "upName": "白き森の魔狼シルウィア"
+  },
+  {
+    "id": 21744288,
+    "name": "Witchcrafter Schmietta",
+    "jp": "ウィッチクラフト・シュミッタ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2046",
+    "upName": "ウィッチクラフト・シュミッタ"
+  },
+  {
+    "id": 95245544,
+    "name": "Witchcrafter Pittore",
+    "jp": "ウィッチクラフト・ピットレ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2045",
+    "upName": "ウィッチクラフト・ピットレ"
+  },
+  {
+    "id": 9603252,
+    "name": "Witchcrafter Vice-Madame",
+    "jp": "ウィッチクラフト・バイスマスター",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "42041",
+    "upName": "ウィッチクラフト・バイスマスター"
+  },
+  {
+    "id": 1906812,
+    "name": "Sprind the Irondash Dragon",
+    "jp": "鉄駆竜スプリンド",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "52415",
+    "upName": "鉄駆竜スプリンド"
+  },
+  {
+    "id": 74405783,
+    "name": "The Three Champions of Swordsoul",
+    "jp": "三英の相剣師",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "21881",
+    "upName": "三英の相剣師"
+  },
+  {
+    "id": 25451383,
+    "name": "Albion the Shrouded Dragon",
+    "jp": "黒衣竜アルビオン",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "16884",
+    "upName": "黒衣竜アルビオン"
+  },
+  {
+    "id": 32731036,
+    "name": "The Bystial Lubellion",
+    "jp": "深淵の獣ルベリオン",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "21090",
+    "upName": "深淵の獣ルベリオン"
+  },
+  {
+    "id": 33854624,
+    "name": "Bystial Magnamhut",
+    "jp": "深淵の獣マグナムート",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "21091",
+    "upName": "深淵の獣マグナムート"
+  },
+  {
+    "id": 6637331,
+    "name": "Bystial Druiswurm",
+    "jp": "深淵の獣ドルイドヴルム",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "21093",
+    "upName": "深淵の獣ドルイドヴルム"
+  },
+  {
+    "id": 60242223,
+    "name": "Bystial Saronir",
+    "jp": "深淵の獣サロニール",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "21092",
+    "upName": "深淵の獣サロニール"
+  },
+  {
+    "id": 72656408,
+    "name": "Bystial Baldrake",
+    "jp": "深淵の獣バルドレイク",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "21094",
+    "upName": "深淵の獣バルドレイク"
+  },
+  {
+    "id": 70534340,
+    "name": "Lubellion the Searing Dragon",
+    "jp": "神炎竜ルベリオン",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "50604",
+    "upName": "神炎竜ルベリオン"
+  },
+  {
+    "id": 24915933,
+    "name": "Granguignol the Dusk Dragon",
+    "jp": "赫焉竜グランギニョル",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "41882",
+    "upName": "赫焉竜グランギニョル"
+  },
+  {
+    "id": 41373230,
+    "name": "Titaniklad the Ash Dragon",
+    "jp": "灰燼竜バスタード",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "50600",
+    "upName": "灰燼竜バスタード"
+  },
+  {
+    "id": 38811586,
+    "name": "Albion the Sanctifire Dragon",
+    "jp": "真炎竜アルビオン",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "50603",
+    "upName": "真炎竜アルビオン"
+  },
+  {
+    "id": 6855503,
+    "name": "Masquerade the Blazing Dragon",
+    "jp": "赫灼竜マスカレイド",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "54152",
+    "upName": "赫灼竜マスカレイド"
+  },
+  {
+    "id": 85976588,
+    "name": "Elfnote Fortuna",
+    "jp": "耀聖の月詩フォルトナ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1966",
+    "upName": "耀聖の月詩フォルトナ"
+  },
+  {
+    "id": 13597785,
+    "name": "Elfnote Lucina",
+    "jp": "耀聖の花詩ルキナ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1964",
+    "upName": "耀聖の花詩ルキナ"
+  },
+  {
+    "id": 59581480,
+    "name": "Elfnote Tinia",
+    "jp": "耀聖の波詩ディーナ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1965",
+    "upName": "耀聖の波詩ディーナ"
+  },
+  {
+    "id": 2511,
+    "name": "Labrynth Cooclock",
+    "jp": "白銀の城の狂時計",
+    "decision": "noMatch",
+    "gender": null,
+    "upId": "59880",
+    "upName": "悪夢の調教師 (17%)"
+  },
+  {
+    "id": 97268402,
+    "name": "Effect Veiler",
+    "jp": "エフェクト・ヴェーラー",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1095",
+    "upName": "エフェクト・ヴェーラー"
+  },
+  {
+    "id": 30983281,
+    "name": "Accel Synchro Stardust Dragon",
+    "jp": "アクセルシンクロ・スターダスト・ドラゴン",
+    "decision": "fuzzy",
+    "gender": "Female",
+    "upId": "50555",
+    "upName": "スターダスト・ドラゴン"
+  },
+  {
+    "id": 40251688,
+    "name": "Infernoble Knight Captain Roland",
+    "jp": "焔聖騎士導－ローラン",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "51590",
+    "upName": "焔聖騎士導－ローラン"
+  },
+  {
+    "id": 44508094,
+    "name": "Stardust Dragon",
+    "jp": "スターダスト・ドラゴン",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "50555",
+    "upName": "スターダスト・ドラゴン"
+  },
+  {
+    "id": 87746184,
+    "name": "Albion the Branded Dragon",
+    "jp": "烙印竜アルビオン",
+    "decision": "exact",
+    "gender": "Male",
+    "upId": "50601",
+    "upName": "烙印竜アルビオン"
+  },
+  {
+    "id": 78397661,
+    "name": "Ecclesia and the Dark Dragon",
+    "jp": "黒き竜のエクレシア",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "41880",
+    "upName": "黒き竜のエクレシア"
+  },
+  {
+    "id": 30328508,
+    "name": "Shaddoll Squamata",
+    "jp": "シャドール・リザード",
+    "decision": "noMatch",
+    "gender": null,
+    "upId": "20552",
+    "upName": "マギストス・グリモワ クロウリー (0%)"
+  },
+  {
+    "id": 26077387,
+    "name": "Sky Striker Ace - Raye",
+    "jp": "閃刀姫－レイ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2000",
+    "upName": "閃刀姫－レイ"
+  },
+  {
+    "id": 37351133,
+    "name": "Sky Striker Ace - Roze",
+    "jp": "閃刀姫－ロゼ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2001",
+    "upName": "閃刀姫－ロゼ"
+  },
+  {
+    "id": 25592142,
+    "name": "Astellar of the White Forest",
+    "jp": "白き森のアステーリャ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1930",
+    "upName": "白き森のアステーリャ"
+  },
+  {
+    "id": 61980241,
+    "name": "Elzette of the White Forest",
+    "jp": "白き森のリゼット",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1931",
+    "upName": "白き森のリゼット"
+  },
+  {
+    "id": 98385955,
+    "name": "Silvy of the White Forest",
+    "jp": "白き森のシルヴィ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1933",
+    "upName": "白き森のシルヴィ"
+  },
+  {
+    "id": 72270339,
+    "name": "Diabellstar the Black Witch",
+    "jp": "黒魔女ディアベルスター",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "1920",
+    "upName": "黒魔女ディアベルスター"
+  },
+  {
+    "id": 59851535,
+    "name": "Witchcrafter Potterie",
+    "jp": "ウィッチクラフト・ポトリー",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2044",
+    "upName": "ウィッチクラフト・ポトリー"
+  },
+  {
+    "id": 64756282,
+    "name": "Witchcrafter Genni",
+    "jp": "ウィッチクラフト・ジェニー",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2042",
+    "upName": "ウィッチクラフト・ジェニー"
+  },
+  {
+    "id": 58139997,
+    "name": "Witchcrafter Edel",
+    "jp": "ウィッチクラフト・エーデル",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2047",
+    "upName": "ウィッチクラフト・エーデル"
+  },
+  {
+    "id": 84523092,
+    "name": "Witchcrafter Haine",
+    "jp": "ウィッチクラフト・ハイネ",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2041",
+    "upName": "ウィッチクラフト・ハイネ"
+  },
+  {
+    "id": 21522601,
+    "name": "Witchcrafter Madame Verre",
+    "jp": "ウィッチクラフトマスター・ヴェール",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2040",
+    "upName": "ウィッチクラフトマスター・ヴェール"
+  },
+  {
+    "id": 71074418,
+    "name": "Witchcrafter Golem Aruru",
+    "jp": "ウィッチクラフトゴーレム・アルル",
+    "decision": "exact",
+    "gender": "Female",
+    "upId": "2043",
+    "upName": "ウィッチクラフトゴーレム・アルル"
+  }
+]

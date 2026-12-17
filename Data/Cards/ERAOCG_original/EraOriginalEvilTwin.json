@@ -1,0 +1,66 @@
+{
+  "Cards": {
+    "modules": {
+      "EraOriginalEvilTwin": {
+        "order": 407,
+        "data": [
+          {
+            "id": 2080,
+            "eraocgId": 2080,
+            "name": "Evil★Twin's Trouble Luna",
+            "type": "Link Monster",
+            "archetype": "Evil",
+            "tags": [
+              "Evil",
+              "ゲームオリジナル"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1100,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 monsters, including an \"Evil★Twin\" monster\nYou can only use each of the following effects of \"Evil★Twin's Trouble Luna\" once per turn. (1) If this card is Link Summoned: You can Set 1 \"Secret Password\" directly from your Deck. (2) You can send this card to the GY; Special Summon 1 \"Ki-sikil\" Link Monster and 1 \"Lil-la\" Link Monster from your GY, but their effects are negated.",
+            "abilities": []
+          },
+          {
+            "id": 42075,
+            "eraocgId": 42075,
+            "eraLinks": [
+              2075,
+              2076
+            ],
+            "name": "The Evil★Twins",
+            "type": "Link Monster",
+            "archetype": "Evil",
+            "tags": [
+              "Evil",
+              "Ki",
+              "Lil",
+              "ゲームオリジナル"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2200,
+            "linkRating": 4,
+            "linkMarkers": 45,
+            "eraGender": "Female",
+            "specialOnly": true,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 4
+            },
+            "desc": "2+ monsters, including an \"Evil★Twin\" monster\nMust be Link Summoned. You can only use each of the following effects of \"The Evil★Twins\" once per turn. (1) (Quick Effect): You can return this card to the Extra Deck; Special Summon up to 1 \"Ki-sikil\" monster and up to 1 \"Lil-la\" monster from your GY, and if you do, double their ATK/DEF. (2) If this card is Special Summoned: Reveal the top card of your opponent's Deck, apply the following effect based on its type, then banish that card.\n● Monster: Discard 1 random card from your opponent's hand.\n● Spell: Draw 1 card.\n● Trap: This card cannot activate its effects until the end of this turn.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

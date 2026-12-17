@@ -103,7 +103,11 @@
         "duel_card_42104": "救祓少女·路西法尔",
         "duel_card_desc_42104": "4星怪兽×2\n这个卡名的①的效果1回合只能使用1次。用「救祓少女」怪兽作为素材超量召唤的这张卡的①的效果在对方回合也能发动，取除的超量素材变为1个。\n①：把这张卡2个超量素材取除，以对方场上·墓地1张卡为对象才能发动。那张卡除外。\n②：这张卡不会被从墓地特殊召唤的怪兽战斗破坏。",
         "duel_card_12001": "闪刀姬-飒天（露世）",
-        "duel_card_desc_12001": "「闪刀姬-露世」1只\n自己对「闪刀姬-飒天（露世）」1回合只能有1次特殊召唤。自己墓地有「闪刀姬-飒天」存在的场合，这张卡在自己战斗阶段也能连接召唤。\n①：这张卡可以直接攻击。\n②：这张卡进行战斗的伤害步骤结束时才能发动。从自己额外卡组把1张「闪刀」卡送去墓地。"
+        "duel_card_desc_12001": "「闪刀姬-露世」1只\n自己对「闪刀姬-飒天（露世）」1回合只能有1次特殊召唤。自己墓地有「闪刀姬-飒天」存在的场合，这张卡在自己战斗阶段也能连接召唤。\n①：这张卡可以直接攻击。\n②：这张卡进行战斗的伤害步骤结束时才能发动。从自己额外卡组把1张「闪刀」卡送去墓地。",
+        "duel_card_2080": "邪恶★双子的麻烦露娜",
+        "duel_card_desc_2080": "包含「邪恶★双子」怪兽的怪兽2只\n这个卡名的①②的效果1回合各能使用1次。\n①：这张卡连接召唤成功的场合才能发动。从卡组把1张「秘密口令」在自己场上盖放。\n②：把这张卡送去墓地才能发动。从自己墓地选「姬丝基勒」连接怪兽和「璃拉」连接怪兽各1只效果无效特殊召唤。",
+        "duel_card_42075": "邪恶★双子星 姬丝基勒·璃拉",
+        "duel_card_desc_42075": "包含「邪恶★双子」怪兽的怪兽2只以上\n这张卡不用连接召唤不能特殊召唤。这个卡名的①②的效果1回合各能使用1次。\n①：自己·对方回合，把这张卡回到额外卡组才能发动。从自己墓地选「姬丝基勒」怪兽和「璃拉」怪兽各最多1只特殊召唤，其攻击力·守备力翻倍。\n②：这张卡特殊召唤的场合才能发动。确认对方卡组最上面的卡，根据其种类适用以下效果，那之后把确认的卡除外。\n●怪兽：随机选对方1张手卡丢弃。\n●魔法：自己从卡组抽1张。\n●陷阱：这张卡直到回合结束时不能发动效果。"
       },
       "en-us": {
         "duel_card_6000": "C&C Callsign 01 Asuna",
@@ -207,7 +211,11 @@
         "duel_card_42104": "Exosister Lucifar",
         "duel_card_desc_42104": "2 Level 4 monsters\nYou can only use the ① effect of \"Exosister Lucifar\" once per turn. If this card was Xyz Summoned using an \"Exosister\" monster as material, its ① effect becomes a Quick Effect and detaches 1 material instead of 2.\n①: You can detach 2 materials from this card, then target 1 card on your opponent's field or in their GY; banish it.\n②: Cannot be destroyed by battle with a monster Special Summoned from the GY.",
         "duel_card_12001": "Sky Striker Ace - Hayate (Roze)",
-        "duel_card_desc_12001": "1 \"Sky Striker Ace - Roze\"\nYou can only Special Summon \"Sky Striker Ace - Hayate (Roze)(s)\" once per turn. During your Battle Phase, if \"Sky Striker Ace - Hayate\" is in your GY, you can also Link Summon this card. (1) This card can attack directly. (2) After damage calculation, if this card battled: You can send 1 \"Sky Striker\" card from your Extra Deck to the GY."
+        "duel_card_desc_12001": "1 \"Sky Striker Ace - Roze\"\nYou can only Special Summon \"Sky Striker Ace - Hayate (Roze)(s)\" once per turn. During your Battle Phase, if \"Sky Striker Ace - Hayate\" is in your GY, you can also Link Summon this card. (1) This card can attack directly. (2) After damage calculation, if this card battled: You can send 1 \"Sky Striker\" card from your Extra Deck to the GY.",
+        "duel_card_2080": "Evil★Twin's Trouble Luna",
+        "duel_card_desc_2080": "2 monsters, including an \"Evil★Twin\" monster\nYou can only use each of the following effects of \"Evil★Twin's Trouble Luna\" once per turn. (1) If this card is Link Summoned: You can Set 1 \"Secret Password\" directly from your Deck. (2) You can send this card to the GY; Special Summon 1 \"Ki-sikil\" Link Monster and 1 \"Lil-la\" Link Monster from your GY, but their effects are negated.",
+        "duel_card_42075": "The Evil★Twins",
+        "duel_card_desc_42075": "2+ monsters, including an \"Evil★Twin\" monster\nMust be Link Summoned. You can only use each of the following effects of \"The Evil★Twins\" once per turn. (1) (Quick Effect): You can return this card to the Extra Deck; Special Summon up to 1 \"Ki-sikil\" monster and up to 1 \"Lil-la\" monster from your GY, and if you do, double their ATK/DEF. (2) If this card is Special Summoned: Reveal the top card of your opponent's Deck, apply the following effect based on its type, then banish that card.\n● Monster: Discard 1 random card from your opponent's hand.\n● Spell: Draw 1 card.\n● Trap: This card cannot activate its effects until the end of this turn."
       }
     }
   }

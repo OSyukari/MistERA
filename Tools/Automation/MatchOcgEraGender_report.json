@@ -1,0 +1,1233 @@
+{
+  "unique": [
+    {
+      "id": 3410461,
+      "name": "Alba-Lenatus the Abyss Dragon",
+      "file": "AlbazSupport.json",
+      "gender": "Male",
+      "upId": "50606",
+      "upName": "深淵竜アルバ・レナトゥス",
+      "upFamily": "Fusion",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 34848821,
+      "name": "Brigrand the Glory Dragon",
+      "file": "AlbazSupport.json",
+      "gender": "Male",
+      "upId": "52651",
+      "upName": "痕喰竜ブリガンド",
+      "upFamily": "Fusion",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 93053159,
+      "name": "Alba System Dogmatikalamity",
+      "file": "AlbazSupport.json",
+      "gender": "Male",
+      "upId": "50607",
+      "upName": "白の枢機竜",
+      "upFamily": "Fusion",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 69120785,
+      "name": "The Bystial Alba Los",
+      "file": "Branded.json",
+      "gender": "Male",
+      "upId": "50617",
+      "upName": "深淵の獣アルバ・ロス",
+      "upFamily": "Fusion",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 51409648,
+      "name": "Rindbrumm the Striking Dragon",
+      "file": "Branded.json",
+      "gender": "Male",
+      "upId": "53110",
+      "upName": "撃鉄竜リンドブルム",
+      "upFamily": "Fusion",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 27572350,
+      "name": "Bystial Dis Pater",
+      "file": "Branded.json",
+      "gender": "Male",
+      "upId": "50616",
+      "upName": "深淵の神獣ディス・パテル",
+      "upFamily": "Synchro",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 78888899,
+      "name": "Centur-Ion Emeth VI",
+      "file": "CenturIon.json",
+      "gender": "Female",
+      "upId": "12131",
+      "upName": "重騎兵エメトⅥ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 97698279,
+      "name": "Centur-Ion Gargoyle II",
+      "file": "CenturIon.json",
+      "gender": "Female",
+      "upId": "12132",
+      "upName": "竜騎兵ガーゴイルⅡ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 51522296,
+      "name": "Dogmatika Alba Zoa",
+      "file": "Dogmatika.json",
+      "gender": "Male",
+      "upId": "50150",
+      "upName": "ドラグマのアルバ・ゾア",
+      "upFamily": "Ritual",
+      "cardType": "Ritual Monster"
+    },
+    {
+      "id": 75003700,
+      "name": "Dracotail Lukias",
+      "file": "Dracotail.json",
+      "gender": "Male",
+      "upId": "2235",
+      "upName": "星辰槍手ルキアス",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 1498449,
+      "name": "Dracotail Faimena",
+      "file": "Dracotail.json",
+      "gender": "Female",
+      "upId": "2236",
+      "upName": "星辰砲手ファイメナ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 84477320,
+      "name": "Dracotail Phryxul",
+      "file": "Dracotail.json",
+      "gender": "Female",
+      "upId": "2237",
+      "upName": "星辰響手プリクル",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 33760966,
+      "name": "Dracotail Arthalion",
+      "file": "Dracotail.json",
+      "gender": "Male",
+      "upId": "42235",
+      "upName": "星辰爪竜アルザリオン",
+      "upFamily": "Fusion",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 79755671,
+      "name": "Dracotail Gulamel",
+      "file": "Dracotail.json",
+      "gender": "Female",
+      "upId": "42236",
+      "upName": "星辰法宮グラメル",
+      "upFamily": "Fusion",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 56651978,
+      "name": "Elfnote Regina",
+      "file": "Elfnote.json",
+      "gender": "Female",
+      "upId": "11962",
+      "upName": "耀聖の風詩レギナ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 97556336,
+      "name": "Medius the Pure",
+      "file": "Elfnote.json",
+      "gender": "Male",
+      "upId": "1960",
+      "upName": "無垢なる者 メディウス",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 70488851,
+      "name": "Vidolium the Unstable Power Patron of Unity",
+      "file": "Elfnote.json",
+      "gender": "Male",
+      "upId": "16960",
+      "upName": "混絶獄神ヴィードリウム",
+      "upFamily": "Effect",
+      "cardType": "Pendulum Effect Monster"
+    },
+    {
+      "id": 82699999,
+      "name": "Live☆Twin Lil-la Sweet",
+      "file": "EvilTwin.json",
+      "gender": "Female",
+      "upId": "12079",
+      "upName": "Live☆Twin リィラ・スウィート",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 81078880,
+      "name": "Live☆Twin Lil-la Treat",
+      "file": "EvilTwin.json",
+      "gender": "Female",
+      "upId": "12078",
+      "upName": "Live☆Twin リィラ・トリート",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 97651498,
+      "name": "Fabled Lurrie",
+      "file": "Fabled.json",
+      "gender": "Male",
+      "upId": "28201",
+      "upName": "魔轟神ルリー",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 60764609,
+      "name": "Fiendsmith Engraver",
+      "file": "Fiendsmith.json",
+      "gender": "Male",
+      "upId": "1446",
+      "upName": "魔を刻むデモンスミス",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 28803166,
+      "name": "Lacrima the Crimson Tears",
+      "file": "Fiendsmith.json",
+      "gender": "Female",
+      "upId": "1445",
+      "upName": "紅涙の魔ラクリモーサ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 74677422,
+      "name": "Red-Eyes Black Dragon",
+      "file": "Generic.json",
+      "gender": "Female",
+      "upId": "8000",
+      "upName": "レッドアイズ・ブラック・ドラコ",
+      "upFamily": "Normal",
+      "cardType": "Normal Monster"
+    },
+    {
+      "id": 1225009,
+      "name": "Arianna the Labrynth Servant",
+      "file": "Labrynth.json",
+      "gender": "Female",
+      "upId": "2111",
+      "upName": "白銀の城の召使い アリアンナ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 2347656,
+      "name": "Lovely Labrynth of the Silver Castle",
+      "file": "Labrynth.json",
+      "gender": "Female",
+      "upId": "2110",
+      "upName": "白銀の城のラビュリンス",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 73602965,
+      "name": "Arias the Labrynth Butler",
+      "file": "Labrynth.json",
+      "gender": "Female",
+      "upId": "2113",
+      "upName": "白銀の城の執事 アリアス",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 75730490,
+      "name": "Ariane the Labrynth Servant",
+      "file": "Labrynth.json",
+      "gender": "Female",
+      "upId": "2112",
+      "upName": "白銀の城の召使い アリアーヌ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 81497285,
+      "name": "Lady Labrynth of the Silver Castle",
+      "file": "Labrynth.json",
+      "gender": "Female",
+      "upId": "12110",
+      "upName": "レディ・オブ・ザ・ラビュリンス",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 93860227,
+      "name": "Necroquip Princess",
+      "file": "Necroquip.json",
+      "gender": "Female",
+      "upId": "6033",
+      "upName": "風紀委員会 アコ",
+      "upFamily": "Xyz",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 59438930,
+      "name": "Ghost Ogre & Snow Rabbit",
+      "file": "OCGStaples.json",
+      "gender": "Female",
+      "upId": "1260",
+      "upName": "幽鬼うさぎ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 49036338,
+      "name": "PSY-Frame Driver",
+      "file": "OCGStaples.json",
+      "gender": "Male",
+      "upId": "33100",
+      "upName": "ＰＳＹフレーム・ドライバー",
+      "upFamily": "Normal",
+      "cardType": "Normal Monster"
+    },
+    {
+      "id": 84815190,
+      "name": "Baronne de Fleur",
+      "file": "OCGSynchro.json",
+      "gender": "Female",
+      "upId": "51650",
+      "upName": "フルール・ド・バロネス",
+      "upFamily": "Synchro",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 53971455,
+      "name": "Despian Luluwalilith",
+      "file": "OCGSynchro.json",
+      "gender": "Female",
+      "upId": "41881",
+      "upName": "デスピアン・ルルワリリス",
+      "upFamily": "Synchro",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 50954680,
+      "name": "Crystal Wing Synchro Dragon",
+      "file": "OCGSynchro.json",
+      "gender": "Female",
+      "upId": "50851",
+      "upName": "クリスタルウィング・シンクロ・ドラゴン",
+      "upFamily": "Synchro",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 20357457,
+      "name": "Pillar of the Future - Cyanos",
+      "file": "SkyStriker.json",
+      "gender": "Female",
+      "upId": "24019",
+      "upName": "未来の柱－キアノス",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 14558128,
+      "name": "Ash Blossom & Joyous Spring",
+      "file": "Staples.json",
+      "gender": "Female",
+      "upId": "1263",
+      "upName": "灰流うらら",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 31733941,
+      "name": "Red-Eyes Toon Dragon",
+      "file": "Toon.json",
+      "gender": "Female",
+      "upId": "8000",
+      "upName": "レッドアイズ・ブラック・ドラコ",
+      "upFamily": "Normal",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 41165831,
+      "name": "Unchained Soul of Sharvara",
+      "file": "Unchained.json",
+      "gender": "Male",
+      "upId": "28141",
+      "upName": "破械神シャバラ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 24779554,
+      "name": "Rucia of the White Forest",
+      "file": "WhiteForestAzamina.json",
+      "gender": "Female",
+      "upId": "1932",
+      "upName": "白き森のルシア",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 23151193,
+      "name": "Diabellstar Vengeance",
+      "file": "WhiteForestAzamina.json",
+      "gender": "Female",
+      "upId": "11920",
+      "upName": "断罪のディアベルスター",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 77313225,
+      "name": "Rciela, Sinister Soul of the White Forest",
+      "file": "WhiteForestAzamina.json",
+      "gender": "Female",
+      "upId": "41932",
+      "upName": "白き森の魔性ルシエラ",
+      "upFamily": "Synchro",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 41924516,
+      "name": "Silvera, Wolf Tamer of the White Forest",
+      "file": "WhiteForestAzamina.json",
+      "gender": "Female",
+      "upId": "41933",
+      "upName": "白き森の魔狼シルウィア",
+      "upFamily": "Synchro",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 21744288,
+      "name": "Witchcrafter Schmietta",
+      "file": "Witchcrafter.json",
+      "gender": "Female",
+      "upId": "2046",
+      "upName": "ウィッチクラフト・シュミッタ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 95245544,
+      "name": "Witchcrafter Pittore",
+      "file": "Witchcrafter.json",
+      "gender": "Female",
+      "upId": "2045",
+      "upName": "ウィッチクラフト・ピットレ",
+      "upFamily": "Effect",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 9603252,
+      "name": "Witchcrafter Vice-Madame",
+      "file": "Witchcrafter.json",
+      "gender": "Female",
+      "upId": "42041",
+      "upName": "ウィッチクラフト・バイスマスター",
+      "upFamily": "Fusion",
+      "cardType": "Fusion Monster"
+    }
+  ],
+  "ambiguous": [
+    {
+      "id": 1906812,
+      "name": "Sprind the Irondash Dragon",
+      "file": "AlbazSupport.json",
+      "candidates": "52081:クロノジェット・ドラゴン:Male; 52415:鉄駆竜スプリンド:Male",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 74405783,
+      "name": "The Three Champions of Swordsoul",
+      "file": "AlbazSupport.json",
+      "candidates": "1881:教導の騎士フルルドリス:Female; 5420:白の調査官 高町なのは:Female; 11881:妖眼の相剣師:Female; 16881:教導の雷霆フルルドリス:Female; 21881:三英の相剣師:Female; 39775:ドラグマーラのドゥルガー・フルルドリス:Female; 41880:黒き竜のエクレシア:Female; 41882:赫焉竜グランギニョル:Female; 59773:マカラ・ドラグマーラ:Female",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 25451383,
+      "name": "Albion the Shrouded Dragon",
+      "file": "Branded.json",
+      "candidates": "16884:黒衣竜アルビオン:Male; 21264:Ｓｉｎ スターダスト・ドラゴン:Female; 50600:灰燼竜バスタード:Male; 50601:烙印竜アルビオン:Male; 50993:覇王眷竜クリアウィング:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 32731036,
+      "name": "The Bystial Lubellion",
+      "file": "Branded.json",
+      "candidates": "21090:深淵の獣ルベリオン:Male; 50604:神炎竜ルベリオン:Male",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 33854624,
+      "name": "Bystial Magnamhut",
+      "file": "Branded.json",
+      "candidates": "21091:深淵の獣マグナムート:Male; 21092:深淵の獣サロニール:Male; 21093:深淵の獣ドルイドヴルム:Male; 21094:深淵の獣バルドレイク:Male",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 6637331,
+      "name": "Bystial Druiswurm",
+      "file": "Branded.json",
+      "candidates": "21091:深淵の獣マグナムート:Male; 21092:深淵の獣サロニール:Male; 21093:深淵の獣ドルイドヴルム:Male; 21094:深淵の獣バルドレイク:Male",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 60242223,
+      "name": "Bystial Saronir",
+      "file": "Branded.json",
+      "candidates": "21091:深淵の獣マグナムート:Male; 21092:深淵の獣サロニール:Male; 21093:深淵の獣ドルイドヴルム:Male; 21094:深淵の獣バルドレイク:Male",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 72656408,
+      "name": "Bystial Baldrake",
+      "file": "Branded.json",
+      "candidates": "21091:深淵の獣マグナムート:Male; 21092:深淵の獣サロニール:Male; 21093:深淵の獣ドルイドヴルム:Male; 21094:深淵の獣バルドレイク:Male",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 70534340,
+      "name": "Lubellion the Searing Dragon",
+      "file": "Branded.json",
+      "candidates": "21090:深淵の獣ルベリオン:Male; 50604:神炎竜ルベリオン:Male",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 24915933,
+      "name": "Granguignol the Dusk Dragon",
+      "file": "Branded.json",
+      "candidates": "1881:教導の騎士フルルドリス:Female; 5420:白の調査官 高町なのは:Female; 11881:妖眼の相剣師:Female; 16881:教導の雷霆フルルドリス:Female; 21881:三英の相剣師:Female; 39775:ドラグマーラのドゥルガー・フルルドリス:Female; 41880:黒き竜のエクレシア:Female; 41882:赫焉竜グランギニョル:Female; 59773:マカラ・ドラグマーラ:Female",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 41373230,
+      "name": "Titaniklad the Ash Dragon",
+      "file": "Branded.json",
+      "candidates": "16884:黒衣竜アルビオン:Male; 21264:Ｓｉｎ スターダスト・ドラゴン:Female; 50600:灰燼竜バスタード:Male; 50601:烙印竜アルビオン:Male; 50993:覇王眷竜クリアウィング:Female",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 38811586,
+      "name": "Albion the Sanctifire Dragon",
+      "file": "Branded.json",
+      "candidates": "21000:ブルーアイズ・ホワイト・ドラゴン:Female; 21099:心宿りし青眼竜:Female; 21100:ブルーアイズ・A・ホワイト・ドラゴン:Female; 21114:白き幻獣－青眼の白龍:Female; 38300:ブルーアイズ・トゥーン・ドラゴン:Male; 50603:真炎竜アルビオン:Male",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 6855503,
+      "name": "Masquerade the Blazing Dragon",
+      "file": "Branded.json",
+      "candidates": "12211:No―P.U.N.K.オーガ・ナンバー:Female; 54152:赫灼竜マスカレイド:Male; 101060:ガーディアン・デスサイス:Female",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 85976588,
+      "name": "Elfnote Fortuna",
+      "file": "Elfnote.json",
+      "candidates": "1966:耀聖の月詩フォルトナ:Female; 42507:性獄神の歌姫フォルトナ:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 13597785,
+      "name": "Elfnote Lucina",
+      "file": "Elfnote.json",
+      "candidates": "1964:耀聖の花詩ルキナ:Female; 42505:性獄神の歌姫ルキナ:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 59581480,
+      "name": "Elfnote Tinia",
+      "file": "Elfnote.json",
+      "candidates": "1965:耀聖の波詩ディーナ:Female; 42506:性獄神の歌姫ディーナ:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 2511,
+      "name": "Labrynth Cooclock",
+      "file": "Labrynth.json",
+      "candidates": "1636:カクリヨノチザクラ:Female; 39707:触手宮の魔眼:Male; 54360:ベルベットルームの主 イゴール:Male; 59880:悪夢の調教師:Male",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 97268402,
+      "name": "Effect Veiler",
+      "file": "OCGStaples.json",
+      "candidates": "1020:青き眼の乙女:Female; 1021:白き乙女:Female; 1080:フォーチュンレディ・ライティー:Female; 1095:エフェクト・ヴェーラー:Female; 1240:占い魔女 ヒカリちゃん:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 30983281,
+      "name": "Accel Synchro Stardust Dragon",
+      "file": "OCGSynchro.json",
+      "candidates": "50554:スターダスト・ドラゴン－ヴィクテム・サンクチュアリ:Female; 50555:スターダスト・ドラゴン:Female",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 40251688,
+      "name": "Infernoble Knight Captain Roland",
+      "file": "OCGSynchro.json",
+      "candidates": "51590:焔聖騎士導－ローラン:Male; 51591:焔聖騎士将－オリヴィエ:Male",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 44508094,
+      "name": "Stardust Dragon",
+      "file": "OCGSynchro.json",
+      "candidates": "50554:スターダスト・ドラゴン－ヴィクテム・サンクチュアリ:Female; 50555:スターダスト・ドラゴン:Female",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 87746184,
+      "name": "Albion the Branded Dragon",
+      "file": "OCGTactics.json",
+      "candidates": "16884:黒衣竜アルビオン:Male; 21264:Ｓｉｎ スターダスト・ドラゴン:Female; 50600:灰燼竜バスタード:Male; 50601:烙印竜アルビオン:Male; 50993:覇王眷竜クリアウィング:Female",
+      "cardType": "Fusion Monster"
+    },
+    {
+      "id": 78397661,
+      "name": "Ecclesia and the Dark Dragon",
+      "file": "OCGTactics.json",
+      "candidates": "1881:教導の騎士フルルドリス:Female; 5420:白の調査官 高町なのは:Female; 11881:妖眼の相剣師:Female; 16881:教導の雷霆フルルドリス:Female; 21881:三英の相剣師:Female; 39775:ドラグマーラのドゥルガー・フルルドリス:Female; 41880:黒き竜のエクレシア:Female; 41882:赫焉竜グランギニョル:Female; 59773:マカラ・ドラグマーラ:Female",
+      "cardType": "Synchro Monster"
+    },
+    {
+      "id": 30328508,
+      "name": "Shaddoll Squamata",
+      "file": "Shaddoll.json",
+      "candidates": "20552:マギストス・グリモワ クロウリー:Male; 20553:ギフト・オブ・マギストス クロウリー:Male",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 26077387,
+      "name": "Sky Striker Ace - Raye",
+      "file": "SkyStriker.json",
+      "candidates": "2000:閃刀姫－レイ:Female; 59596:E.R.ARG☆S-殃禍のメディア:Female; 202000:音速の閃刀兵姫:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 37351133,
+      "name": "Sky Striker Ace - Roze",
+      "file": "SkyStriker.json",
+      "candidates": "2001:閃刀姫－ロゼ:Female; 4506:白の聖女ジャンヌ・ダルク:Female; 4820:キリン・ソード・ハンター:Female; 23556:希望皇オノマトピア:Male; 58086:No.86 Ｈ－Ｃ ロンゴミアント:Male",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 25592142,
+      "name": "Astellar of the White Forest",
+      "file": "WhiteForestAzamina.json",
+      "candidates": "1930:白き森のアステーリャ:Female; 1931:白き森のリゼット:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 61980241,
+      "name": "Elzette of the White Forest",
+      "file": "WhiteForestAzamina.json",
+      "candidates": "1930:白き森のアステーリャ:Female; 1931:白き森のリゼット:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 98385955,
+      "name": "Silvy of the White Forest",
+      "file": "WhiteForestAzamina.json",
+      "candidates": "1933:白き森のシルヴィ:Female; 4050:信心深きコットン:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 72270339,
+      "name": "Diabellstar the Black Witch",
+      "file": "WhiteForestAzamina.json",
+      "candidates": "1920:黒魔女ディアベルスター:Female; 20218:アストログラフ・マジシャン:Male; 20222:星霜の魔術師－アストログラフ・マジシャン:Male",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 59851535,
+      "name": "Witchcrafter Potterie",
+      "file": "Witchcrafter.json",
+      "candidates": "2044:ウィッチクラフト・ポトリー:Female; 12044:ウィッチクラフト・テラコッタン:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 64756282,
+      "name": "Witchcrafter Genni",
+      "file": "Witchcrafter.json",
+      "candidates": "2042:ウィッチクラフト・ジェニー:Female; 12042:エンディミオンの侍女ジェニー:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 58139997,
+      "name": "Witchcrafter Edel",
+      "file": "Witchcrafter.json",
+      "candidates": "2047:ウィッチクラフト・エーデル:Female; 39861:アクメイジ・エーデル:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 84523092,
+      "name": "Witchcrafter Haine",
+      "file": "Witchcrafter.json",
+      "candidates": "1130:降竜の魔術師:Female; 2041:ウィッチクラフト・ハイネ:Female; 39862:アクメイジ・ハイネ:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 21522601,
+      "name": "Witchcrafter Madame Verre",
+      "file": "Witchcrafter.json",
+      "candidates": "2040:ウィッチクラフトマスター・ヴェール:Female; 59833:絶頂魔導師 ヴェール:Female",
+      "cardType": "Effect Monster"
+    },
+    {
+      "id": 71074418,
+      "name": "Witchcrafter Golem Aruru",
+      "file": "Witchcrafter.json",
+      "candidates": "2043:ウィッチクラフトゴーレム・アルル:Female; 59836:アクメイジ・ラブドール・アルル:Female",
+      "cardType": "Effect Monster"
+    }
+  ],
+  "unmatched": [
+    {
+      "id": 4079728,
+      "name": "Gung-Ho! Springans!",
+      "file": "AlbazSupport.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 29601381,
+      "name": "Springans Captain Sargas",
+      "file": "AlbazSupport.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 48285768,
+      "name": "Springans Merrymaker",
+      "file": "AlbazSupport.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 76666602,
+      "name": "The Dragon that Devours the Dogma",
+      "file": "AlbazSupport.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 82489470,
+      "name": "The Golden Swordsoul",
+      "file": "AlbazSupport.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 36577931,
+      "name": "Despian Tragedy",
+      "file": "Branded.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 19096726,
+      "name": "Tri-Brigade Mercourier",
+      "file": "Branded.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 44146295,
+      "name": "Mirrorjade the Iceblade Dragon",
+      "file": "Branded.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 72272462,
+      "name": "Despian Quaeritis",
+      "file": "Branded.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 18666161,
+      "name": "Despian Proskenion",
+      "file": "Branded.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 90179822,
+      "name": "Despian Comedy",
+      "file": "BrandedSupport.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 79559912,
+      "name": "D/D/D Wave High King Caesar",
+      "file": "DDD.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 22073844,
+      "name": "Dogmatika Nexus",
+      "file": "DogmaSupport.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 7375867,
+      "name": "Dracotail Mululu",
+      "file": "Dracotail.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 44482554,
+      "name": "Dracotail Pan",
+      "file": "Dracotail.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 70871153,
+      "name": "Dracotail Urgula",
+      "file": "Dracotail.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 42125140,
+      "name": "Dracotail Shaulas",
+      "file": "Dracotail.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 12375297,
+      "name": "Elfnote Power Patron",
+      "file": "Elfnote.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 42302563,
+      "name": "Elfnote Seraphim Strelitzia",
+      "file": "Elfnote.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 66532962,
+      "name": "Magistus Chorozo",
+      "file": "Elfnote.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 72336818,
+      "name": "Pentestag",
+      "file": "Elfnote.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 84271823,
+      "name": "Puzzlomino, the Drop-n-Deleter",
+      "file": "Elfnote.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 36326160,
+      "name": "Live☆Twin Ki-sikil",
+      "file": "EvilTwin.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 73810864,
+      "name": "Live☆Twin Lil-la",
+      "file": "EvilTwin.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 54257392,
+      "name": "Live☆Twin Ki-sikil Frost",
+      "file": "EvilTwin.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 6636319,
+      "name": "Evil★Twin Ki-sikil Deal",
+      "file": "EvilTwin.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 36609519,
+      "name": "Evil★Twin Lil-la",
+      "file": "EvilTwin.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 9205574,
+      "name": "Evil★Twin Ki-sikil",
+      "file": "EvilTwin.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 93672138,
+      "name": "Evil★Twin's Trouble Sunny",
+      "file": "EvilTwin.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 82135803,
+      "name": "Fiendsmith's Desirae",
+      "file": "Fiendsmith.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 46640168,
+      "name": "Fiendsmith's Lacrima",
+      "file": "Fiendsmith.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 32991300,
+      "name": "Fiendsmith's Agnumday",
+      "file": "Fiendsmith.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 49867899,
+      "name": "Fiendsmith's Sequence",
+      "file": "Fiendsmith.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 2463794,
+      "name": "Fiendsmith's Requiem",
+      "file": "Fiendsmith.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 23434538,
+      "name": "Maxx \"C\"",
+      "file": "Generic.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 84192580,
+      "name": "Mulcharmy Purulia",
+      "file": "Generic.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 27204311,
+      "name": "Nibiru, the Primal Being",
+      "file": "Generic.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 42141493,
+      "name": "Mulcharmy Fuwalos",
+      "file": "Generic.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 29301450,
+      "name": "S:P Little Knight",
+      "file": "Generic.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 4731783,
+      "name": "A Bao A Qu, the Lightless Shadow",
+      "file": "Generic.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 70369116,
+      "name": "Predaplant Verte Anaconda",
+      "file": "Generic.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 37629703,
+      "name": "Labrynth Chandraglier",
+      "file": "Labrynth.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 48745395,
+      "name": "Labrynth Archfiend",
+      "file": "Labrynth.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 74018812,
+      "name": "Labrynth Stovie Torbie",
+      "file": "Labrynth.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 32061192,
+      "name": "Maliss <P> Dormouse",
+      "file": "Maliss.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 69272449,
+      "name": "Maliss <P> White Rabbit",
+      "file": "Maliss.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 96676583,
+      "name": "Maliss <P> Chessy Cat",
+      "file": "Maliss.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 20938824,
+      "name": "Maliss <P> March Hare",
+      "file": "Maliss.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 68059897,
+      "name": "Maliss <Q> Red Ransom",
+      "file": "Maliss.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 95454996,
+      "name": "Maliss <Q> White Binder",
+      "file": "Maliss.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 21848500,
+      "name": "Maliss <Q> Hearts Crypter",
+      "file": "Maliss.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 94145021,
+      "name": "Droll & Lock Bird",
+      "file": "OCGStaples.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 38814750,
+      "name": "PSY-Framegear Gamma",
+      "file": "OCGStaples.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 72444406,
+      "name": "Enigmaster Packbit",
+      "file": "OCGSynchro.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 93125329,
+      "name": "Golden Cloud Beast - Malong",
+      "file": "OCGSynchro.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 5041348,
+      "name": "Draco Berserker of the Tenyi",
+      "file": "OCGSynchro.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 60465049,
+      "name": "Psychic End Punisher",
+      "file": "OCGSynchro.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 6195332,
+      "name": "Exstellarknight Constellar Ptolemy Ω7",
+      "file": "OCGXyz.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 64626565,
+      "name": "Dark Ceruvim Irisfil",
+      "file": "OCGXyz.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 28331069,
+      "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
+      "file": "OCGXyz.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 90448279,
+      "name": "Divine Arsenal AA-ZEUS - Sky Thunder",
+      "file": "OCGXyz.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 4939890,
+      "name": "Shaddoll Hedgehog",
+      "file": "Shaddoll.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 3717252,
+      "name": "Shaddoll Beast",
+      "file": "Shaddoll.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 77723643,
+      "name": "Shaddoll Dragon",
+      "file": "Shaddoll.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 37445295,
+      "name": "Shaddoll Falco",
+      "file": "Shaddoll.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 76072561,
+      "name": "Sky Striker Ace = Zero",
+      "file": "SkyStriker.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 63288573,
+      "name": "Sky Striker Ace - Kagari",
+      "file": "SkyStriker.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 90673288,
+      "name": "Sky Striker Ace - Shizuku",
+      "file": "SkyStriker.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 8491308,
+      "name": "Sky Striker Ace - Hayate",
+      "file": "SkyStriker.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 25072579,
+      "name": "Prototype Sky Striker Ace - Amatsu",
+      "file": "SkyStriker.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 75147529,
+      "name": "Sky Striker Ace - Zeke",
+      "file": "SkyStriker.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 98462037,
+      "name": "Sky Striker Ace - Azalea",
+      "file": "SkyStriker.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 63013339,
+      "name": "Sky Striker Ace - Camellia",
+      "file": "SkyStriker.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 56741506,
+      "name": "Sky Striker Ace - Azalea Temperance",
+      "file": "SkyStriker.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 83629030,
+      "name": "Toon Cyber Dragon",
+      "file": "Toon.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 79875176,
+      "name": "Toon Cannon Soldier",
+      "file": "Toon.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 24269961,
+      "name": "Unchained Soul Lord of Yama",
+      "file": "Unchained.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 67680512,
+      "name": "Unchained Soul of Rage",
+      "file": "Unchained.json",
+      "reason": "missing stats"
+    },
+    {
+      "id": 38648860,
+      "name": "Elzette, Azamina of the White Forest",
+      "file": "WhiteForestAzamina.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 60145298,
+      "name": "Diabellze the White Witch",
+      "file": "WhiteForestAzamina.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 14307929,
+      "name": "Diabell, Queen of the White Forest",
+      "file": "WhiteForestAzamina.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 5800323,
+      "name": "Poplar of the White Forest",
+      "file": "WhiteForestAzamina.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 46396218,
+      "name": "Azamina Ilia Silvia",
+      "file": "WhiteForestAzamina.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 73391962,
+      "name": "Azamina Mu Rcielago",
+      "file": "WhiteForestAzamina.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 46174776,
+      "name": "Azamina Moa Regina",
+      "file": "WhiteForestAzamina.json",
+      "reason": "no upstream row"
+    },
+    {
+      "id": 85065943,
+      "name": "Saint Azamina",
+      "file": "WhiteForestAzamina.json",
+      "reason": "no upstream row"
+    }
+  ],
+  "counts": {
+    "totalMonsters": 209,
+    "alreadyHaveGender": 42,
+    "unique": 45,
+    "ambiguous": 36,
+    "unmatched": 86
+  }
+}

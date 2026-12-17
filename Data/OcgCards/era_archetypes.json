@@ -37,6 +37,14 @@
     "ASkyStriker": "0xE12",
     "ASkyStrikerAce": "0x1E12",
     "Azalea": "0xE13",
-    "DotZin": "0xE14"
+    "DotZin": "0xE14",
+    "Live": "0x1151",
+    "Evil": "0x2151",
+    "Ki": "0x152",
+    "Lil": "0x153",
+    "Alive": "0xE15",
+    "LiveDo": "0xE16",
+    "LiveWin": "0xE17",
+    "EvilWin": "0xE18"
   }
 }

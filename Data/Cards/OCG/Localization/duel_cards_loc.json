@@ -773,7 +773,19 @@
         "duel_card_97616504": "闪刀机构-大力神基地",
         "duel_card_desc_97616504": "自己的主要怪兽区域没有怪兽存在的场合才能把这张卡发动。\n①：装备怪兽不能直接攻击，同1次的战斗阶段中最多2次可以向怪兽攻击。\n②：装备怪兽的攻击破坏怪兽的场合，若自己墓地有魔法卡3张以上存在则发动。自己从卡组抽1张。\n③：这张卡被效果从场上送去墓地的场合，以「闪刀机构-大力神基地」以外的自己墓地最多3张「闪刀」卡为对象才能发动。那些卡回到卡组。",
         "duel_card_99550630": "闪刀术式-烈火再燃",
-        "duel_card_desc_99550630": "①：自己的主要怪兽区域没有怪兽存在的场合，以场上1只表侧表示怪兽为对象才能发动。那只怪兽破坏。那之后，自己墓地有魔法卡3张以上存在的场合，可以选场上1张魔法·陷阱卡破坏。"
+        "duel_card_desc_99550630": "①：自己的主要怪兽区域没有怪兽存在的场合，以场上1只表侧表示怪兽为对象才能发动。那只怪兽破坏。那之后，自己墓地有魔法卡3张以上存在的场合，可以选场上1张魔法·陷阱卡破坏。",
+        "duel_card_62098216": "邪恶★双子星 姬丝基勒·璃拉",
+        "duel_card_desc_62098216": "这张卡不能通常召唤。把自己场上2只连接怪兽解放的场合才能从手卡·墓地特殊召唤。这个卡名的①的效果1回合只能使用1次。\r\n①：这张卡特殊召唤的场合才能发动。对方在自身场上的卡是3张以上的场合直到变成2张为止必须送去墓地。\r\n②：只要自己墓地有「姬丝基勒」怪兽以及「璃拉」怪兽存在，这张卡的攻击力·守备力上升2200。",
+        "duel_card_8083925": "直播☆双子入口页",
+        "duel_card_desc_8083925": "这个卡名的卡在1回合只能发动1张。\r\n①：丢弃1张手卡才能发动。从卡组把1只「姬丝基勒」怪兽或「璃拉」怪兽特殊召唤。这张卡的发动后，直到回合结束时自己不是「邪恶★双子」怪兽不能从额外卡组特殊召唤。",
+        "duel_card_72233469": "璃拉说唱",
+        "duel_card_desc_72233469": "这个卡名的效果在同一连锁上只能发动1次。\r\n①：1回合1次，自己从墓地把怪兽特殊召唤的场合才能发动。对方失去1000基本分，自己回复500基本分。",
+        "duel_card_98360333": "邪恶★双子挑战",
+        "duel_card_desc_98360333": "这个卡名的卡在1回合只能发动1张。\r\n①：以自己墓地1只「姬丝基勒」怪兽或「璃拉」怪兽为对象才能发动。那只怪兽特殊召唤。那之后，以下效果可以适用。\r\n●进行1只「邪恶★双子」连接怪兽的连接召唤。",
+        "duel_card_60759087": "邪恶★双子礼物",
+        "duel_card_desc_60759087": "这个卡名的卡在1回合只能发动1张。\r\n①：自己场上有「姬丝基勒」怪兽以及「璃拉」怪兽存在的场合，可以从以下效果选择1个发动。\r\n●以自己场上1只「姬丝基勒」怪兽或者「璃拉」怪兽和对方场上1只表侧表示怪兽为对象才能发动。那2只怪兽的控制权交换。\r\n●以对方场上盖放的1张魔法·陷阱卡为对象才能发动。那张卡回到持有者卡组。",
+        "duel_card_34365442": "邪恶★双子轻松通关",
+        "duel_card_desc_34365442": "这个卡名的①的效果1回合只能使用1次。\r\n①：可以把自己场上1只「姬丝基勒」怪兽或者「璃拉」怪兽解放，从以下效果选择1个发动。\r\n●以自己场上1只「姬丝基勒」怪兽或者「璃拉」怪兽为对象才能发动。那只怪兽的攻击力直到回合结束时上升解放的怪兽的原本攻击力数值。\r\n●要让场上的卡破坏的魔法·陷阱·怪兽的效果发动时才能发动。那个效果无效。"
       },
       "en-us": {
         "duel_card_65475294": "The Unfriendly Amazon",
@@ -1327,7 +1339,19 @@
         "duel_card_96084564": "Aileron",
         "duel_card_96795312": "Sage of Strength - Akash",
         "duel_card_97616504": "Sky Striker Mecharmory - Hercules Base",
-        "duel_card_99550630": "Sky Striker Maneuver - Afterburners!"
+        "duel_card_99550630": "Sky Striker Maneuver - Afterburners!",
+        "duel_card_62098216": "Evil★Twins Ki-sikil & Lil-la",
+        "duel_card_desc_62098216": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand or GY) by Tributing 2 Link Monsters. If this card is Special Summoned: You can activate this effect; if your opponent controls 3 or more cards, they must send cards to the GY so they control 2 cards. You can only use this effect of \"Evil★Twins Ki-sikil & Lil-la\" once per turn. While you have a \"Ki-sikil\" monster in your GY and you have a \"Lil-la\" monster in your GY, this card gains 2200 ATK/DEF.",
+        "duel_card_8083925": "Live☆Twin Home",
+        "duel_card_desc_8083925": "Discard 1 card; Special Summon 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster from your Deck, also for the rest of this turn after this card resolves, you cannot Special Summon monsters from the Extra Deck, except \"Evil★Twin\" monsters. You can only activate 1 \"Live☆Twin Home\" per turn.",
+        "duel_card_72233469": "Lil-la Rap",
+        "duel_card_desc_72233469": "Once per turn, if you Special Summon a monster(s) from the GY (except during the Damage Step): You can make your opponent lose 1000 LP, and if they do, you gain 500 LP. You can only activate this effect of \"Lil-la Rap\" once per Chain.",
+        "duel_card_98360333": "Evil★Twin Challenge",
+        "duel_card_desc_98360333": "Target 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster in your GY; Special Summon it, then you can apply the following effect.\r\n● Immediately after this effect resolves, Link Summon 1 \"Evil★Twin\" Link Monster using monsters you control as material.\t\r\nYou can only activate 1 \"Evil★Twin Challenge\" per turn.",
+        "duel_card_60759087": "Evil★Twin Present",
+        "duel_card_desc_60759087": "If you control a \"Ki-sikil\" monster and control a \"Lil-la\" monster: Activate 1 of these effects;\r\n● Target 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster you control and 1 face-up monster your opponent controls; switch control of those monsters.\r\n● Target 1 Set Spell/Trap your opponent controls; shuffle it into the Deck.\t\r\nYou can only activate 1 \"Evil★Twin Present\" per turn.",
+        "duel_card_34365442": "Evil★Twin GG EZ",
+        "duel_card_desc_34365442": "You can Tribute 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster, then activate 1 of the following effects.\r\n● You can target 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster you control; it gains ATK equal to the original ATK of the Tributed monster, until the end of this turn.\r\n● When a card or effect is activated that would destroy a card(s) on the field: You can negate that effect.\t\r\nYou can only use this effect of \"Evil★Twin GG EZ\" once per turn."
       }
     }
   }

@@ -1,0 +1,85 @@
+{
+    "baseID": "{{baseID}}",
+    "firstName": "{{nameKey}}",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "{{race}}",
+    "raceTemplate": "{{raceTemplate}}",
+    "Template": "{{Template}}",
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0, "portrait_offset_y": 0, "portrait_offset_size": 0,
+                "icon_offset_x": 0, "icon_offset_y": 0, "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false, "requireAction": false,
+                    "clothingRequirement": "None", "requireUndressedTags": ["lower", "torso"], "minRevealingScore": 1,
+                    "requireStatusValue": [{ "statusID": "chara_status_lust", "checkSeverityIndex": true, "operand": "gte", "value": 3 }]
+                },
+                "Variants": [{ "PortraitVariantData": ["{{folder}}_portrait/{{number}}_nude_aroused_[0-9]+[.](webp|png|jpg)"] }],
+                "icon_path": "{{icon}}"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0, "portrait_offset_y": 0, "portrait_offset_size": 0,
+                "icon_offset_x": 0, "icon_offset_y": 0, "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false, "requireAction": false,
+                    "clothingRequirement": "None", "requireUndressedTags": ["lower", "torso"], "minRevealingScore": 1
+                },
+                "Variants": [{ "PortraitVariantData": ["{{folder}}_portrait/{{number}}_nude_[0-9]+[.](webp|png|jpg)"] }],
+                "icon_path": "{{icon}}"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0, "portrait_offset_y": 0, "portrait_offset_size": 0,
+                "icon_offset_x": 0, "icon_offset_y": 0, "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false, "requireAction": false, "clothingRequirement": "None",
+                    "requireStatusValue": [{ "statusID": "chara_status_lust", "checkSeverityIndex": true, "operand": "gte", "value": 3 }]
+                },
+                "Variants": [{ "PortraitVariantData": ["{{folder}}_portrait/{{number}}_body_aroused_[0-9]+[.](webp|png|jpg)"] }],
+                "icon_path": "{{icon}}"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0, "portrait_offset_y": 0, "portrait_offset_size": 0,
+                "icon_offset_x": 0, "icon_offset_y": 0, "icon_offset_size": 1,
+                "Variants": [{ "PortraitVariantData": ["{{folder}}_portrait/{{number}}_body_[0-9]+[.](webp|png|jpg)"] }],
+                "icon_path": "{{icon}}"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0, "portrait_offset_y": 0, "portrait_offset_size": 0,
+                "icon_offset_x": 0, "icon_offset_y": 0, "icon_offset_size": 1,
+                "_skipIfImages": ["{{folder}}_portrait/{{number}}_body_[0-9]+[.](webp|png|jpg)"],
+                "Variants": [{ "PortraitVariantData": ["EraCards/({{numbers}})(_[0-9]+)?[.](webp|png|jpg)"] }],
+                "icon_path": "{{icon}}"
+            }
+        ],
+        "useGlobalHandler": [
+            { "path": "{{folder}}/{{folder}}_sex" },
+            { "path": "{{folder}}/{{folder}}_maid", "outfitTags": ["clothing_maid_uniform", "clothing_otaku_maid_dress", "clothing_jp_inner_maid_uniform"] },
+            { "path": "{{folder}}/{{folder}}_buny", "outfitTags": ["clothing_bunnygirl", "clothing_jp_bunny_leotard"] },
+            { "path": "{{folder}}/{{folder}}_swim", "outfitTags": ["swimwear"] },
+            { "path": "{{folder}}/{{folder}}_cowb", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_modn", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_unif", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_amsk", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_sant", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_magi", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_idol", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_suit", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_chuh", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_sumt", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_undr", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_trik", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_beas", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_pole", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_shok", "disabled": true },
+            { "path": "{{folder}}/{{folder}}_gold", "disabled": true }
+        ],
+        "globalHandlerIcon": "{{icon}}"
+    }
+}

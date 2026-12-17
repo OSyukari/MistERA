@@ -1,954 +1,1088 @@
-{"Cards":{"modules":{"EvilTwin":
 {
-  "order": 10,
-  "data": [
-    {
-      "id": 36326160, "ocgId": 36326160, "eraocgId": 2077, "category": 8650752,
-      "eraGender": "Female",
-      "eraCharacter": "era_duel_2077",
-      "name": "Live☆Twin Ki-sikil",
-      "type": "Effect Monster",
-      "tags": [
-        "Ki",
-        "Live"
-      ],
-      "abilities": [
-        {
-          "id": "partner",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Summoned",
-          "eventSelf": true,
-          "absent": {
-            "zone": "Monster",
-            "side": "Mine",
-            "excludeSelf": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Hand",
-                "also": [
-                  "Deck"
-                ],
-                "filter": {
-                  "tag": "Lil"
+  "Cards": {
+    "modules": {
+      "EvilTwin": {
+        "order": 10,
+        "data": [
+          {
+            "id": 36326160,
+            "ocgId": 36326160,
+            "eraocgId": 2077,
+            "category": 8650752,
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_2077",
+            "name": "Live☆Twin Ki-sikil",
+            "type": "Effect Monster",
+            "tags": [
+              "Ki",
+              "Live"
+            ],
+            "abilities": [
+              {
+                "id": "partner",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "absent": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "excludeSelf": true
                 },
-                "side": "Mine"
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Deck"
+                      ],
+                      "filter": {
+                        "tag": "Lil"
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
               }
+            ],
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "level": 2,
+            "def": 0,
+            "passive": {
+              "attackGain": 500
             }
-          ]
-        }
-      ],
-      "race": "Cyberse",
-      "attribute": "LIGHT",
-      "atk": 500,
-      "level": 2,
-      "def": 0,
-      "passive": {
-        "attackGain": 500
-      }
-    },
-    {
-      "id": 82699999, "ocgId": 82699999, "eraocgId": 12079, "category": 2147745792,
-      "eraGender": "Female",
-      "name": "Live☆Twin Lil-la Sweet",
-      "eraCharacter": "era_duel_2078",
-      "type": "Effect Monster",
-      "tags": [
-        "Lil",
-        "Live"
-      ],
-      "abilities": [
-        {
-          "id": "answer",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "timing": "Response",
-          "opponentResponse": true,
-          "cost": {
-            "zone": "Hand",
-            "side": "Mine",
-            "self": true
           },
-          "payTo": "Graveyard",
-          "payAs": "Discard",
-          "priorTag": "Live",
-          "steps": [
-            {
-              "$type": "Negate"
-            }
-          ]
-        },
-        {
-          "id": "revive",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "requires": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Ki"
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            },
-            {
-              "$type": "Rule",
-              "kind": "Restrict",
-              "ifSuccess": true,
-              "whileSource": true,
-              "extraOnly": true,
-              "allow": {
-                "race": "Fiend"
-              }
-            }
-          ]
-        }
-      ],
-      "race": "Spellcaster",
-      "attribute": "DARK",
-      "atk": 500,
-      "level": 2,
-      "def": 0
-    },
-    {
-      "id": 81078880, "ocgId": 81078880, "eraocgId": 12078, "category": 270340,
-      "eraGender": "Female",
-      "name": "Live☆Twin Lil-la Treat",
-      "eraCharacter": "era_duel_2078",
-      "type": "Effect Monster",
-      "tags": [
-        "Lil",
-        "Live"
-      ],
-      "abilities": [
-        {
-          "id": "extend",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "requires": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Ki"
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "inherent": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            }
-          ]
-        },
-        {
-          "id": "reduce",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "BattleDamage",
-          "eventSelf": false,
-          "eventFilter": {
-            "tag": "Evil",
-            "monster": true
-          },
-          "cost": {
-            "zone": "Graveyard",
-            "side": "Mine",
-            "self": true
-          },
-          "payTo": "Banished",
-          "payAs": "Banish",
-          "target": {
-            "zone": "Monster",
-            "side": "Opponent",
-            "faceUp": true
-          },
-          "steps": [
-            {
-              "$type": "Rule",
-              "kind": "BattleLoss"
-            }
-          ]
-        }
-      ],
-      "race": "Zombie",
-      "attribute": "DARK",
-      "atk": 500,
-      "level": 2,
-      "def": 0
-    },
-    {
-      "id": 73810864, "ocgId": 73810864, "eraocgId": 2078, "category": 327680,
-      "eraGender": "Female",
-      "eraCharacter": "era_duel_2078",
-      "name": "Live☆Twin Lil-la",
-      "type": "Effect Monster",
-      "tags": [
-        "Lil",
-        "Live"
-      ],
-      "abilities": [
-        {
-          "id": "partner",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Summoned",
-          "eventSelf": true,
-          "absent": {
-            "zone": "Monster",
-            "side": "Mine",
-            "excludeSelf": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Hand",
-                "also": [
-                  "Deck"
-                ],
-                "filter": {
-                  "tag": "Ki"
+          {
+            "id": 82699999,
+            "ocgId": 82699999,
+            "eraocgId": 12079,
+            "category": 2147745792,
+            "eraGender": "Female",
+            "name": "Live☆Twin Lil-la Sweet",
+            "eraCharacter": "era_duel_2078",
+            "type": "Effect Monster",
+            "tags": [
+              "Lil",
+              "Live"
+            ],
+            "abilities": [
+              {
+                "id": "answer",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "opponentResponse": true,
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine",
+                  "self": true
                 },
-                "side": "Mine"
-              }
-            }
-          ]
-        }
-      ],
-      "race": "Cyberse",
-      "attribute": "DARK",
-      "atk": 500,
-      "level": 2,
-      "def": 0,
-      "passive": {
-        "attackTax": 500
-      }
-    },
-    {
-      "id": 61976639, "ocgId": 61976639, "eraocgId": 62075, "category": 512,
-      "name": "Secret Password",
-      "type": "Spell Card",
-      "tags": [],
-      "abilities": [
-        {
-          "id": "find",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "play": true,
-          "dispose": true,
-          "alternateFrom": "BackRow",
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "reason": "Move",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "anyTag": [
-                    "Live",
-                    "Evil"
-                  ],
-                  "spellTrap": true
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "priorTag": "Live",
+                "steps": [
+                  {
+                    "$type": "Negate"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Ki"
+                  },
+                  "side": "Mine",
+                  "faceUp": true
                 },
-                "side": "Mine"
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "ifSuccess": true,
+                    "whileSource": true,
+                    "extraOnly": true,
+                    "allow": {
+                      "race": "Fiend"
+                    }
+                  }
+                ]
               }
-            }
-          ]
-        },
-        {
-          "id": "alternate",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "play": true,
-          "dispose": true,
-          "alternateFrom": "BackRow",
-          "activationLimit": true,
-          "requires": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Ki"
-            },
-            "side": "Mine",
-            "faceUp": true
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 500,
+            "level": 2,
+            "def": 0
           },
-          "requiresAlso": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Lil"
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "sharedLimit": "find",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "reason": "Move",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
+          {
+            "id": 81078880,
+            "ocgId": 81078880,
+            "eraocgId": 12078,
+            "category": 270340,
+            "eraGender": "Female",
+            "name": "Live☆Twin Lil-la Treat",
+            "eraCharacter": "era_duel_2078",
+            "type": "Effect Monster",
+            "tags": [
+              "Lil",
+              "Live"
+            ],
+            "abilities": [
+              {
+                "id": "extend",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Ki"
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "inherent": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "reduce",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "BattleDamage",
+                "eventSelf": false,
+                "eventFilter": {
                   "tag": "Evil",
                   "monster": true
                 },
-                "side": "Mine"
-              }
-            }
-          ]
-        }
-      ],
-      "race": "Normal"
-    },
-    {
-      "id": 37582948, "ocgId": 37582948, "eraocgId": 62080, "category": 12583424,
-      "name": "Live☆Twin Sunny's Snitch",
-      "type": "Spell Card",
-      "tags": [
-        "Live"
-      ],
-      "abilities": [
-        {
-          "id": "find",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "play": true,
-          "dispose": false,
-          "alternateFrom": "BackRow",
-          "continuous": true,
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "reason": "Move",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "tag": "Live",
-                  "monster": true
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "self": true
                 },
-                "side": "Mine"
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "BattleLoss"
+                  }
+                ]
+              }
+            ],
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 500,
+            "level": 2,
+            "def": 0
+          },
+          {
+            "id": 73810864,
+            "ocgId": 73810864,
+            "eraocgId": 2078,
+            "category": 327680,
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_2078",
+            "name": "Live☆Twin Lil-la",
+            "type": "Effect Monster",
+            "tags": [
+              "Lil",
+              "Live"
+            ],
+            "abilities": [
+              {
+                "id": "partner",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "absent": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "excludeSelf": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Deck"
+                      ],
+                      "filter": {
+                        "tag": "Ki"
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              }
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 500,
+            "level": 2,
+            "def": 0,
+            "passive": {
+              "attackTax": 500
+            }
+          },
+          {
+            "id": 61976639,
+            "ocgId": 61976639,
+            "eraocgId": 62075,
+            "category": 512,
+            "name": "Secret Password",
+            "type": "Spell Card",
+            "tags": [],
+            "abilities": [
+              {
+                "id": "find",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "play": true,
+                "dispose": true,
+                "alternateFrom": "BackRow",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "anyTag": [
+                          "Live",
+                          "Evil"
+                        ],
+                        "spellTrap": true
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
               },
-              "optional": true
-            }
-          ]
-        }
-      ],
-      "race": "Continuous",
-      "passive": {
-        "summonDrain": 200,
-        "requires": {
-          "tag": "Evil",
-          "monster": true
-        }
-      }
-    },
-    {
-      "id": 35487920, "ocgId": 35487920, "category": 48,
-      "name": "Live☆Twin Channel",
-      "type": "Spell Card",
-      "tags": [
-        "Live"
-      ],
-      "abilities": [
-        {
-          "id": "activate",
-          "from": "Hand",
-          "limit": "None",
-          "play": true,
-          "dispose": false,
-          "alternateFrom": "BackRow",
-          "continuous": true,
-          "steps": [
-            {
-              "$type": "Rule",
-              "kind": "Remain"
-            }
-          ]
-        },
-        {
-          "id": "stop",
-          "from": "BackRow",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Attack",
-          "eventSelf": false,
-          "requireFaceUp": true,
-          "cost": {
-            "zone": "Monster",
-            "filter": {
-              "anyTag": [
-                "Ki",
-                "Lil"
-              ]
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "payTo": "Graveyard",
-          "payAs": "Tribute",
-          "steps": [
-            {
-              "$type": "Rule",
-              "kind": "StopAttack"
-            }
-          ]
-        },
-        {
-          "id": "return",
-          "from": "BackRow",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "phase": "End",
-          "requireFaceUp": true,
-          "target": {
-            "zone": "Graveyard",
-            "filter": {
-              "anyTag": [
-                "Ki",
-                "Lil"
-              ]
-            },
-            "side": "Mine"
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Deck",
-              "reason": "Move",
-              "shuffle": true
-            }
-          ]
-        },
-        {
-          "id": "retrieve",
-          "from": "BackRow",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "phase": "End",
-          "requireFaceUp": true,
-          "target": {
-            "zone": "Graveyard",
-            "filter": {
-              "anyTag": [
-                "Ki",
-                "Lil"
-              ]
-            },
-            "side": "Mine"
-          },
-          "absent": {
-            "zone": "Monster",
-            "side": "Mine"
-          },
-          "sharedLimit": "return",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Hand",
-              "reason": "Move"
-            }
-          ]
-        }
-      ],
-      "race": "Field"
-    },
-    {
-      "id": 54257392, "ocgId": 54257392, "eraocgId": 12077, "category": 262404,
-      "name": "Live☆Twin Ki-sikil Frost",
-      "eraCharacter": "era_duel_2077",
-      "eraGender": "Female",
-      "type": "Effect Monster",
-      "tags": [
-        "Ki",
-        "Live"
-      ],
-      "abilities": [
-        {
-          "id": "extend",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "requires": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Lil"
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "inherent": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            }
-          ]
-        },
-        {
-          "id": "draw",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Added",
-          "eventSelf": false,
-          "eventSide": "Opponent",
-          "requires": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Evil",
-              "monster": true
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "cost": {
-            "zone": "Graveyard",
-            "side": "Mine",
-            "self": true
-          },
-          "payTo": "Banished",
-          "payAs": "Banish",
-          "steps": [
-            {
-              "$type": "Draw"
-            }
-          ]
-        }
-      ],
-      "race": "Aqua",
-      "attribute": "LIGHT",
-      "atk": 500,
-      "level": 2,
-      "def": 0
-    },
-    {
-      "id": 6636319, "ocgId": 6636319, "eraocgId": 12075, "category": 256,
-      "name": "Evil★Twin Ki-sikil Deal",
-      "eraCharacter": "era_duel_2075",
-      "eraGender": "Female",
-      "type": "Link Monster",
-      "tags": [
-        "Ki",
-        "Evil"
-      ],
-      "abilities": [
-        {
-          "id": "watch",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "cost": {
-            "zone": "Deck",
-            "also": [
-              "ExtraDeck"
+              {
+                "id": "alternate",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "play": true,
+                "dispose": true,
+                "alternateFrom": "BackRow",
+                "activationLimit": true,
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Ki"
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "requiresAlso": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Lil"
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "sharedLimit": "find",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Evil",
+                        "monster": true
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              }
             ],
-            "filter": {
-              "tag": "Lil"
-            },
-            "side": "Mine"
+            "race": "Normal"
           },
-          "payTo": "Graveyard",
-          "payAs": "Move",
-          "steps": [
-            {
-              "$type": "Watch",
-              "when": "Response",
-              "filters": [
-                {
-                  "tag": "Ki"
-                },
-                {
-                  "tag": "Lil"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 100,
-      "linkRating": 1,
-      "linkMarkers": 32,
-      "recipe": {
-        "kind": "Link",
-        "min": 1,
-        "max": 1,
-        "roles": [
           {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
-                "tag": "Ki"
-              }
-            ]
-          }
-        ]
-      },
-      "onceProcedure": true
-    },
-    {
-      "id": 36609519, "ocgId": 36609519, "eraocgId": 2076, "category": 262147,
-      "eraCharacter": "era_duel_2076",
-      "eraGender": "Female",
-      "name": "Evil★Twin Lil-la",
-      "type": "Link Monster",
-      "tags": [
-        "Lil",
-        "Evil"
-      ],
-      "abilities": [
-        {
-          "id": "destroy",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "requires": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Ki"
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "target": {
-            "zone": "Monster",
-            "also": [
-              "BackRow"
+            "id": 37582948,
+            "ocgId": 37582948,
+            "eraocgId": 62080,
+            "category": 12583424,
+            "name": "Live☆Twin Sunny's Snitch",
+            "type": "Spell Card",
+            "tags": [
+              "Live"
             ],
-            "side": "Either"
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "reason": "Destroy"
-            }
-          ]
-        },
-        {
-          "id": "revive",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "phase": "Main",
-          "absent": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Ki"
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Graveyard",
-                "filter": {
-                  "tag": "Ki"
-                },
-                "side": "Mine",
-                "revivable": true
-              }
-            },
-            {
-              "$type": "Rule",
-              "kind": "Restrict",
-              "extraOnly": true,
-              "allow": {
-                "race": "Fiend"
-              }
-            }
-          ]
-        }
-      ],
-      "alias": 36609518,
-      "race": "Fiend",
-      "attribute": "DARK",
-      "atk": 1100,
-      "linkRating": 2,
-      "linkMarkers": 10,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 2,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
+            "abilities": [
               {
-                "tag": "Lil"
+                "id": "find",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "play": true,
+                "dispose": false,
+                "alternateFrom": "BackRow",
+                "continuous": true,
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Live",
+                        "monster": true
+                      },
+                      "side": "Mine"
+                    },
+                    "optional": true
+                  }
+                ]
               }
-            ]
-          },
-          {
-            "min": 1,
-            "max": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": 9205574, "ocgId": 9205574, "eraocgId": 2075, "category": 262400,
-      "eraCharacter": "era_duel_2075",
-      "name": "Evil★Twin Ki-sikil",
-      "eraGender": "Female",
-      "type": "Link Monster",
-      "tags": [
-        "Ki",
-        "Evil"
-      ],
-      "abilities": [
-        {
-          "id": "draw",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "requires": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Lil"
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "steps": [
-            {
-              "$type": "Draw"
-            }
-          ]
-        },
-        {
-          "id": "revive",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "phase": "Main",
-          "absent": {
-            "zone": "Monster",
-            "filter": {
-              "tag": "Lil"
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Graveyard",
-                "filter": {
-                  "tag": "Lil"
-                },
-                "side": "Mine",
-                "revivable": true
-              }
-            },
-            {
-              "$type": "Rule",
-              "kind": "Restrict",
-              "extraOnly": true,
-              "allow": {
-                "race": "Fiend"
-              }
-            }
-          ]
-        }
-      ],
-      "alias": 9205573,
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 1100,
-      "linkRating": 2,
-      "linkMarkers": 34,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 2,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
-                "tag": "Ki"
-              }
-            ]
-          },
-          {
-            "min": 1,
-            "max": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": 93672138, "ocgId": 93672138, "eraocgId": 2079, "category": 262152,
-      "eraCharacter": "era_duel_2079",
-      "name": "Evil★Twin's Trouble Sunny",
-      "eraGender": "Female",
-      "type": "Link Monster",
-      "tags": [
-        "Evil"
-      ],
-      "abilities": [
-        {
-          "id": "pair",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "cost": {
-            "zone": "Monster",
-            "side": "Mine",
-            "self": true
-          },
-          "payTo": "Graveyard",
-          "payAs": "Tribute",
-          "pairedSummon": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Graveyard",
-                "filter": {
-                  "anyTag": [
-                    "Ki",
-                    "Lil"
-                  ]
-                },
-                "side": "Mine",
-                "revivable": true
-              }
-            },
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Graveyard",
-                "filter": {
-                  "anyTag": [
-                    "Ki",
-                    "Lil"
-                  ]
-                },
-                "side": "Mine",
-                "revivable": true
-              },
-              "optional": true
-            }
-          ]
-        },
-        {
-          "id": "send",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "selfBanish": true,
-          "cost": {
-            "zone": "Hand",
-            "also": [
-              "Deck",
-              "Monster"
             ],
-            "filter": {
-              "tag": "Evil",
-              "monster": true
-            },
-            "side": "Mine"
-          },
-          "payTo": "Graveyard",
-          "payAs": "Move",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "reason": "Move",
-              "choice": {
-                "zone": "Monster",
-                "also": [
-                  "BackRow"
-                ],
-                "side": "Either"
-              }
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 3300,
-      "linkRating": 4,
-      "linkMarkers": 170,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 4,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
+            "race": "Continuous",
+            "passive": {
+              "summonDrain": 200,
+              "requires": {
                 "tag": "Evil",
                 "monster": true
               }
-            ]
+            }
           },
           {
-            "min": 1,
-            "max": 3
+            "id": 35487920,
+            "ocgId": 35487920,
+            "category": 48,
+            "name": "Live☆Twin Channel",
+            "type": "Spell Card",
+            "tags": [
+              "Live"
+            ],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "limit": "None",
+                "play": true,
+                "dispose": false,
+                "alternateFrom": "BackRow",
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "stop",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSelf": false,
+                "requireFaceUp": true,
+                "cost": {
+                  "zone": "Monster",
+                  "filter": {
+                    "anyTag": [
+                      "Ki",
+                      "Lil"
+                    ]
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "StopAttack"
+                  }
+                ]
+              },
+              {
+                "id": "return",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "End",
+                "requireFaceUp": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "anyTag": [
+                      "Ki",
+                      "Lil"
+                    ]
+                  },
+                  "side": "Mine"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "shuffle": true
+                  }
+                ]
+              },
+              {
+                "id": "retrieve",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "End",
+                "requireFaceUp": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "anyTag": [
+                      "Ki",
+                      "Lil"
+                    ]
+                  },
+                  "side": "Mine"
+                },
+                "absent": {
+                  "zone": "Monster",
+                  "side": "Mine"
+                },
+                "sharedLimit": "return",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ],
+            "race": "Field"
+          },
+          {
+            "id": 54257392,
+            "ocgId": 54257392,
+            "eraocgId": 12077,
+            "category": 262404,
+            "name": "Live☆Twin Ki-sikil Frost",
+            "eraCharacter": "era_duel_2077",
+            "eraGender": "Female",
+            "type": "Effect Monster",
+            "tags": [
+              "Ki",
+              "Live"
+            ],
+            "abilities": [
+              {
+                "id": "extend",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Lil"
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "inherent": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "draw",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Added",
+                "eventSelf": false,
+                "eventSide": "Opponent",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Evil",
+                    "monster": true
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "self": true
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Draw"
+                  }
+                ]
+              }
+            ],
+            "race": "Aqua",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "level": 2,
+            "def": 0
+          },
+          {
+            "id": 6636319,
+            "ocgId": 6636319,
+            "eraocgId": 12075,
+            "category": 256,
+            "name": "Evil★Twin Ki-sikil Deal",
+            "eraCharacter": "era_duel_2075",
+            "eraGender": "Female",
+            "type": "Link Monster",
+            "tags": [
+              "Ki",
+              "Evil"
+            ],
+            "abilities": [
+              {
+                "id": "watch",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Deck",
+                  "also": [
+                    "ExtraDeck"
+                  ],
+                  "filter": {
+                    "tag": "Lil"
+                  },
+                  "side": "Mine"
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Watch",
+                    "when": "Response",
+                    "filters": [
+                      {
+                        "tag": "Ki"
+                      },
+                      {
+                        "tag": "Lil"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 100,
+            "linkRating": 1,
+            "linkMarkers": 32,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Ki"
+                    }
+                  ]
+                }
+              ]
+            },
+            "onceProcedure": true
+          },
+          {
+            "id": 36609519,
+            "ocgId": 36609519,
+            "eraocgId": 2076,
+            "category": 262147,
+            "eraCharacter": "era_duel_2076",
+            "eraGender": "Female",
+            "name": "Evil★Twin Lil-la",
+            "type": "Link Monster",
+            "tags": [
+              "Lil",
+              "Evil"
+            ],
+            "abilities": [
+              {
+                "id": "destroy",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Ki"
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "absent": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Ki"
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Ki"
+                      },
+                      "side": "Mine",
+                      "revivable": true
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "race": "Fiend"
+                    }
+                  }
+                ]
+              }
+            ],
+            "alias": 36609518,
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1100,
+            "linkRating": 2,
+            "linkMarkers": 10,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Lil"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": 9205574,
+            "ocgId": 9205574,
+            "eraocgId": 2075,
+            "category": 262400,
+            "eraCharacter": "era_duel_2075",
+            "name": "Evil★Twin Ki-sikil",
+            "eraGender": "Female",
+            "type": "Link Monster",
+            "tags": [
+              "Ki",
+              "Evil"
+            ],
+            "abilities": [
+              {
+                "id": "draw",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Lil"
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Draw"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "absent": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "Lil"
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Lil"
+                      },
+                      "side": "Mine",
+                      "revivable": true
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "race": "Fiend"
+                    }
+                  }
+                ]
+              }
+            ],
+            "alias": 9205573,
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 1100,
+            "linkRating": 2,
+            "linkMarkers": 34,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Ki"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": 93672138,
+            "ocgId": 93672138,
+            "eraocgId": 2079,
+            "category": 262152,
+            "eraCharacter": "era_duel_2079",
+            "name": "Evil★Twin's Trouble Sunny",
+            "eraGender": "Female",
+            "type": "Link Monster",
+            "tags": [
+              "Evil"
+            ],
+            "abilities": [
+              {
+                "id": "pair",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "pairedSummon": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "anyTag": [
+                          "Ki",
+                          "Lil"
+                        ]
+                      },
+                      "side": "Mine",
+                      "revivable": true
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "anyTag": [
+                          "Ki",
+                          "Lil"
+                        ]
+                      },
+                      "side": "Mine",
+                      "revivable": true
+                    },
+                    "optional": true
+                  }
+                ]
+              },
+              {
+                "id": "send",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Deck",
+                    "Monster"
+                  ],
+                  "filter": {
+                    "tag": "Evil",
+                    "monster": true
+                  },
+                  "side": "Mine"
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Either"
+                    }
+                  }
+                ]
+              }
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 3300,
+            "linkRating": 4,
+            "linkMarkers": 170,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 4,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Evil",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": 62098216,
+            "ocgId": 62098216,
+            "category": 270344,
+            "eraGender": "Female",
+            "name": "Evil★Twins Ki-sikil & Lil-la",
+            "type": "Effect Monster",
+            "archetype": "Evil",
+            "tags": [
+              "Evil",
+              "Ki",
+              "Lil"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 2200,
+            "def": 2200,
+            "specialOnly": true,
+            "desc": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand or GY) by Tributing 2 Link Monsters. If this card is Special Summoned: You can activate this effect; if your opponent controls 3 or more cards, they must send cards to the GY so they control 2 cards. You can only use this effect of \"Evil★Twins Ki-sikil & Lil-la\" once per turn. While you have a \"Ki-sikil\" monster in your GY and you have a \"Lil-la\" monster in your GY, this card gains 2200 ATK/DEF.",
+            "abilities": []
+          },
+          {
+            "id": 8083925,
+            "ocgId": 8083925,
+            "eraocgId": 62077,
+            "category": 262208,
+            "name": "Live☆Twin Home",
+            "type": "Spell Card",
+            "archetype": "Live",
+            "tags": [
+              "Live"
+            ],
+            "race": "Quick-Play",
+            "desc": "Discard 1 card; Special Summon 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster from your Deck, also for the rest of this turn after this card resolves, you cannot Special Summon monsters from the Extra Deck, except \"Evil★Twin\" monsters. You can only activate 1 \"Live☆Twin Home\" per turn.",
+            "abilities": []
+          },
+          {
+            "id": 72233469,
+            "ocgId": 72233469,
+            "category": 12582912,
+            "name": "Lil-la Rap",
+            "type": "Spell Card",
+            "archetype": "Lil",
+            "tags": [
+              "Lil"
+            ],
+            "race": "Continuous",
+            "desc": "Once per turn, if you Special Summon a monster(s) from the GY (except during the Damage Step): You can make your opponent lose 1000 LP, and if they do, you gain 500 LP. You can only activate this effect of \"Lil-la Rap\" once per Chain.",
+            "abilities": []
+          },
+          {
+            "id": 98360333,
+            "ocgId": 98360333,
+            "eraocgId": 82075,
+            "category": 262144,
+            "name": "Evil★Twin Challenge",
+            "type": "Trap Card",
+            "archetype": "Evil",
+            "tags": [
+              "Evil"
+            ],
+            "race": "Normal",
+            "desc": "Target 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster in your GY; Special Summon it, then you can apply the following effect.\r\n● Immediately after this effect resolves, Link Summon 1 \"Evil★Twin\" Link Monster using monsters you control as material.\t\r\nYou can only activate 1 \"Evil★Twin Challenge\" per turn.",
+            "abilities": []
+          },
+          {
+            "id": 60759087,
+            "ocgId": 60759087,
+            "eraocgId": 82076,
+            "category": 4128,
+            "name": "Evil★Twin Present",
+            "type": "Trap Card",
+            "archetype": "Evil",
+            "tags": [
+              "Evil"
+            ],
+            "race": "Normal",
+            "desc": "If you control a \"Ki-sikil\" monster and control a \"Lil-la\" monster: Activate 1 of these effects;\r\n● Target 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster you control and 1 face-up monster your opponent controls; switch control of those monsters.\r\n● Target 1 Set Spell/Trap your opponent controls; shuffle it into the Deck.\t\r\nYou can only activate 1 \"Evil★Twin Present\" per turn.",
+            "abilities": []
+          },
+          {
+            "id": 34365442,
+            "ocgId": 34365442,
+            "category": 2147491848,
+            "name": "Evil★Twin GG EZ",
+            "type": "Trap Card",
+            "archetype": "Evil",
+            "tags": [
+              "Evil"
+            ],
+            "race": "Continuous",
+            "desc": "You can Tribute 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster, then activate 1 of the following effects.\r\n● You can target 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster you control; it gains ATK equal to the original ATK of the Tributed monster, until the end of this turn.\r\n● When a card or effect is activated that would destroy a card(s) on the field: You can negate that effect.\t\r\nYou can only use this effect of \"Evil★Twin GG EZ\" once per turn.",
+            "abilities": []
           }
         ]
       }
     }
-  ]
+  }
 }
-}}}

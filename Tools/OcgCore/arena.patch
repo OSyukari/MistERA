@@ -1,0 +1,716 @@
+diff --git a/E:/UnityProjects/MistEra/Tools/OcgCore/core/arena.cpp b/E:/UnityProjects/MistEra/Tools/OcgCore/core/arena.cpp
+new file mode 100644
+index 0000000..09bafa4
+--- /dev/null
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/arena.cpp
+@@ -0,0 +1,152 @@
++#include "arena.h"
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#ifdef _WIN32
++#define NOMINMAX
++#include <windows.h>
++#endif
++
++// Layout: [arena_state][blocks ...]. Each block = 16-byte header (size class) + payload.
++// Size classes: 16..512 step 16 (32 classes), then powers of two 1 KB .. 2 GB.
++namespace {
++constexpr size_t kHeader = 16;
++constexpr int kSmall = 32;
++constexpr int kClasses = kSmall + 22;
++constexpr size_t kCommitStep = 4u << 20;
++
++struct arena_state {
++	size_t top;                  // bytes used from base (includes this header)
++	size_t free_head[kClasses];  // offset of first free block per class, 0 = none
++};
++
++size_t class_size(int c) { return c < kSmall ? (size_t)(c + 1) * 16 : (size_t)1024 << (c - kSmall); }
++int class_of(size_t n) {
++	if (n == 0) n = 1;
++	if (n <= 512) return (int)((n + 15) / 16) - 1;
++	int c = kSmall;
++	size_t s = 1024;
++	while (s < n) { s <<= 1; ++c; }
++	return c;
++}
++thread_local arena_host* g_current = nullptr;
++}
++
++struct arena_host {
++	uint8_t* base;
++	size_t reserved;
++	size_t committed;
++	arena_state* st() const { return (arena_state*)base; }
++};
++
++static bool ensure_commit(arena_host* a, size_t need) {
++	if (need <= a->committed) return true;
++	size_t target = (need + kCommitStep - 1) / kCommitStep * kCommitStep;
++	if (target > a->reserved) return false;
++#ifdef _WIN32
++	if (!VirtualAlloc(a->base + a->committed, target - a->committed, MEM_COMMIT, PAGE_READWRITE)) return false;
++#endif
++	a->committed = target;
++	return true;
++}
++
++arena_host* arena_create(size_t reserve_bytes) {
++	auto* a = (arena_host*)std::malloc(sizeof(arena_host));
++#ifdef _WIN32
++	a->base = (uint8_t*)VirtualAlloc(nullptr, reserve_bytes, MEM_RESERVE, PAGE_READWRITE);
++#endif
++	a->reserved = reserve_bytes;
++	a->committed = 0;
++	ensure_commit(a, sizeof(arena_state));
++	std::memset(a->base, 0, sizeof(arena_state));
++	size_t hdr = (sizeof(arena_state) + 15) / 16 * 16;
++	a->st()->top = hdr;
++	return a;
++}
++
++void arena_destroy(arena_host* a) {
++#ifdef _WIN32
++	VirtualFree(a->base, 0, MEM_RELEASE);
++#endif
++	std::free(a);
++}
++
++void* arena_alloc(arena_host* a, size_t n) {
++	int c = class_of(n);
++	arena_state* s = a->st();
++	size_t off = s->free_head[c];
++	if (off) {
++		s->free_head[c] = *(size_t*)(a->base + off + kHeader);
++		return a->base + off + kHeader;
++	}
++	size_t need = kHeader + class_size(c);
++	if (!ensure_commit(a, s->top + need)) throw std::bad_alloc();
++	off = s->top;
++	s->top += need;
++	*(size_t*)(a->base + off) = (size_t)c;
++	return a->base + off + kHeader;
++}
++
++void arena_free(arena_host* a, void* p) {
++	size_t off = (size_t)((uint8_t*)p - a->base) - kHeader;
++	int c = (int)*(size_t*)(a->base + off);
++	arena_state* s = a->st();
++	*(size_t*)p = s->free_head[c];
++	s->free_head[c] = off;
++}
++
++bool arena_owns(const arena_host* a, const void* p) {
++	return a && (const uint8_t*)p >= a->base && (const uint8_t*)p < a->base + a->reserved;
++}
++
++void* arena_lua_alloc(void* ud, void* ptr, size_t osize, size_t nsize) {
++	auto* a = (arena_host*)ud;
++	if (nsize == 0) {
++		if (ptr) arena_free(a, ptr);
++		return nullptr;
++	}
++	if (ptr) {
++		size_t off = (size_t)((uint8_t*)ptr - a->base) - kHeader;
++		int c = (int)*(size_t*)(a->base + off);
++		if (nsize <= class_size(c)) return ptr;
++	}
++	void* np;
++	try { np = arena_alloc(a, nsize); } catch (...) { return nullptr; }
++	if (ptr) {
++		std::memcpy(np, ptr, osize < nsize ? osize : nsize);
++		arena_free(a, ptr);
++	}
++	return np;
++}
++
++size_t arena_snapshot_size(const arena_host* a) { return a->st()->top; }
++void arena_snapshot_save(const arena_host* a, uint8_t* out) { std::memcpy(out, a->base, a->st()->top); }
++void arena_snapshot_load(arena_host* a, const uint8_t* in) {
++	size_t top = ((const arena_state*)in)->top;
++	ensure_commit(a, top);
++	std::memcpy(a->base, in, top);
++}
++
++arena_host* arena_current() { return g_current; }
++void arena_set_current(arena_host* a) { g_current = a; }
++
++// ---- operator new/delete for this module (DLL-local with the static CRT) ----
++static void* plain_alloc(size_t n) {
++	if (arena_host* a = g_current) return arena_alloc(a, n);
++	void* p = std::malloc(n ? n : 1);
++	if (!p) throw std::bad_alloc();
++	return p;
++}
++static void plain_free(void* p) noexcept {
++	if (!p) return;
++	if (arena_owns(g_current, p)) arena_free(g_current, p);
++	else std::free(p);
++}
++void* operator new(size_t n) { return plain_alloc(n); }
++void* operator new[](size_t n) { return plain_alloc(n); }
++void* operator new(size_t n, const std::nothrow_t&) noexcept { try { return plain_alloc(n); } catch (...) { return nullptr; } }
++void* operator new[](size_t n, const std::nothrow_t&) noexcept { try { return plain_alloc(n); } catch (...) { return nullptr; } }
++void operator delete(void* p) noexcept { plain_free(p); }
++void operator delete[](void* p) noexcept { plain_free(p); }
++void operator delete(void* p, size_t) noexcept { plain_free(p); }
++void operator delete[](void* p, size_t) noexcept { plain_free(p); }
+diff --git a/E:/UnityProjects/MistEra/Tools/OcgCore/core/arena.h b/E:/UnityProjects/MistEra/Tools/OcgCore/core/arena.h
+new file mode 100644
+index 0000000..420058b
+--- /dev/null
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/arena.h
+@@ -0,0 +1,32 @@
++// Per-duel arena: every allocation a duel makes (C++ objects and the Lua state) lives in one
++// contiguous region, so the whole duel can be snapshotted / restored with a memcpy.
++#ifndef ARENA_H_
++#define ARENA_H_
++
++#include <cstddef>
++#include <cstdint>
++
++struct arena_host;
++
++arena_host* arena_create(size_t reserve_bytes);
++void arena_destroy(arena_host* a);
++void* arena_alloc(arena_host* a, size_t n);
++void arena_free(arena_host* a, void* p);
++bool arena_owns(const arena_host* a, const void* p);
++void* arena_lua_alloc(void* ud, void* ptr, size_t osize, size_t nsize);
++
++size_t arena_snapshot_size(const arena_host* a);
++void arena_snapshot_save(const arena_host* a, uint8_t* out);
++void arena_snapshot_load(arena_host* a, const uint8_t* in);
++
++// Allocations made by operator new on this thread go to the current arena while it is set.
++arena_host* arena_current();
++void arena_set_current(arena_host* a);
++
++struct arena_scope {
++	arena_host* prev;
++	explicit arena_scope(arena_host* a) : prev(arena_current()) { arena_set_current(a); }
++	~arena_scope() { arena_set_current(prev); }
++};
++
++#endif
+diff --git a/E:/UnityProjects/MistEra/Tools/OcgCore/core/libmistera.cpp b/E:/UnityProjects/MistEra/Tools/OcgCore/core/libmistera.cpp
+new file mode 100644
+index 0000000..be8dd2c
+--- /dev/null
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/libmistera.cpp
+@@ -0,0 +1,112 @@
++/*
++ * libmistera.cpp — Mist Era Lua extensions.
++ *
++ *  Stage.Notify(id [, player [, int params...]])
++ *      Writes MSG_STAGE_NOTIFY into the message stream (ordered with every other message). Action contexts only.
++ *  Stage.Ask(player, id, option_count, bot_default [, int params...]) -> option index
++ *      Prompt (MSG_STAGE_ASK); pauses like Duel.SelectOption. Effect operations only.
++ *  Era.Get(key [, player [, code]]) -> integer
++ *      Synchronous read from the host (set_era_reader). Usable anywhere, including conditions and filters.
++ *      The host must answer from state that stays fixed while the duel runs.
++ */
++#include "scriptlib.h"
++#include "interpreter.h"
++#include "duel.h"
++#include "field.h"
++#include "ocgapi.h"
++#include <lauxlib.h>
++#include <lua.h>
++
++static constexpr int32_t STAGE_MAX_PARAMS = 32;
++static constexpr size_t STAGE_MAX_ID = 255;
++
++static void read_stage_id(lua_State* L, int32_t index, std::vector<uint8_t>& out) {
++	size_t len = 0;
++	const char* id = lua_tolstring(L, index, &len);
++	if(len > STAGE_MAX_ID)
++		len = STAGE_MAX_ID;
++	out.assign((const uint8_t*)id, (const uint8_t*)id + (id ? len : 0));
++}
++
++int32_t scriptlib::stage_notify(lua_State* L) {
++	check_action_permission(L);
++	check_param_count(L, 1);
++	duel* pduel = interpreter::get_duel_info(L);
++	int32_t top = lua_gettop(L);
++	uint8_t playerid = top >= 2 ? (uint8_t)lua_tointeger(L, 2) : PLAYER_NONE;
++	std::vector<uint8_t> id;
++	read_stage_id(L, 1, id);
++	int32_t count = top >= 3 ? top - 2 : 0;
++	if(count > STAGE_MAX_PARAMS)
++		count = STAGE_MAX_PARAMS;
++	pduel->write_buffer8(MSG_STAGE_NOTIFY);
++	pduel->write_buffer8(playerid);
++	pduel->write_buffer16((uint16_t)id.size());
++	if(id.size())
++		pduel->write_buffer(id.data(), id.size());
++	pduel->write_buffer8((uint8_t)count);
++	for(int32_t i = 0; i < count; ++i)
++		pduel->write_buffer32((uint32_t)(int32_t)lua_tointeger(L, 3 + i));
++	return 0;
++}
++
++int32_t scriptlib::stage_ask(lua_State* L) {
++	check_action_permission(L);
++	check_param_count(L, 4);
++	int32_t playerid = (int32_t)lua_tointeger(L, 1);
++	if(playerid != 0 && playerid != 1)
++		return 0;
++	int32_t options = (int32_t)lua_tointeger(L, 3);
++	if(options < 1)
++		options = 1;
++	if(options > 64)
++		options = 64;
++	duel* pduel = interpreter::get_duel_info(L);
++	auto& core = pduel->game_field->core;
++	read_stage_id(L, 2, core.stage_ask_id);
++	core.stage_ask_default = (int32_t)lua_tointeger(L, 4);
++	core.stage_ask_params.clear();
++	int32_t top = lua_gettop(L);
++	for(int32_t i = 5; i <= top && (int32_t)core.stage_ask_params.size() < STAGE_MAX_PARAMS; ++i)
++		core.stage_ask_params.push_back((int32_t)lua_tointeger(L, i));
++	core.select_options.clear();
++	for(int32_t i = 0; i < options; ++i)
++		core.select_options.push_back((uint32_t)i);
++	core.stage_ask = TRUE;
++	pduel->game_field->add_process(PROCESSOR_SELECT_OPTION, 0, 0, 0, playerid, 0);
++	return lua_yieldk(L, 0, (lua_KContext)pduel, [](lua_State* L, int32_t status, lua_KContext ctx) {
++		duel* pduel = (duel*)ctx;
++		pduel->game_field->core.stage_ask = FALSE;
++		lua_pushinteger(L, pduel->game_field->returns.ivalue[0]);
++		return 1;
++	});
++}
++
++int32_t scriptlib::era_get(lua_State* L) {
++	check_param_count(L, 1);
++	duel* pduel = interpreter::get_duel_info(L);
++	const char* key = lua_tostring(L, 1);
++	int32_t top = lua_gettop(L);
++	int32_t playerid = top >= 2 ? (int32_t)lua_tointeger(L, 2) : 0;
++	uint32_t code = top >= 3 ? (uint32_t)lua_tointeger(L, 3) : 0;
++	lua_pushinteger(L, read_era(pduel, key ? key : "", playerid, code));
++	return 1;
++}
++
++static const struct luaL_Reg stagelib[] = {
++	{ "Notify", scriptlib::stage_notify },
++	{ "Ask", scriptlib::stage_ask },
++	{ nullptr, nullptr }
++};
++
++static const struct luaL_Reg eralib[] = {
++	{ "Get", scriptlib::era_get },
++	{ nullptr, nullptr }
++};
++
++void scriptlib::open_misteralib(lua_State* L) {
++	luaL_newlib(L, stagelib);
++	lua_setglobal(L, "Stage");
++	luaL_newlib(L, eralib);
++	lua_setglobal(L, "Era");
++}
+diff --git a/ygopro-core/common.h b/E:/UnityProjects/MistEra/Tools/OcgCore/core/common.h
+index 75f09aa..b459bed 100644
+--- a/ygopro-core/common.h
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/common.h
+@@ -354,6 +354,10 @@ inline bool check_playerid(int32_t playerid) {
+ #define MSG_PLAYER_HINT			165
+ #define MSG_MATCH_KILL			170
+ #define MSG_CUSTOM_MSG			180
++#define MSG_WIN_INTERCEPTED		181	// Mist Era: winner (u8), reason (u8); the duel continues
++#define MSG_STAGE_NOTIFY		182	// Mist Era: player (u8), id (u16 len + bytes), param count (u8), params (i32 each)
++#define MSG_STAGE_ASK			183	// Mist Era prompt: player (u8), id (u16 len + bytes), option count (u8),
++									// param count (u8), params (i32 each), bot default (i32); reply = option index
+ 
+ //Hints
+ #define HINT_EVENT				1
+diff --git a/ygopro-core/duel.h b/E:/UnityProjects/MistEra/Tools/OcgCore/core/duel.h
+index 3048f86..dec2b5f 100644
+--- a/ygopro-core/duel.h
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/duel.h
+@@ -20,6 +20,7 @@ class group;
+ class effect;
+ class field;
+ class interpreter;
++struct arena_host;
+ 
+ using card_set = std::set<card*, card_sort>;
+ 
+@@ -38,7 +39,8 @@ public:
+ 	std::unordered_set<group*> sgroups;
+ 	std::unordered_set<effect*> effects;
+ 	std::unordered_set<effect*> uncopy;
+-	
++	arena_host* arena{};
++
+ 	duel();
+ 	~duel();
+ 	void clear();
+diff --git a/ygopro-core/field.h b/E:/UnityProjects/MistEra/Tools/OcgCore/core/field.h
+index 7fc76f0..54dac25 100644
+--- a/ygopro-core/field.h
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/field.h
+@@ -274,6 +274,12 @@ struct processor {
+ 	uint8_t conti_solving{ FALSE };
+ 	uint8_t win_player{ 5 };
+ 	uint8_t win_reason{ 0 };
++	uint8_t win_intercept{ FALSE };	// Mist Era: report wins as MSG_WIN_INTERCEPTED and keep playing
++	uint32_t win_reported{ 0 };		// Mist Era: last intercepted (winner, reason) + 1, 0 = none
++	uint8_t stage_ask{ FALSE };		// Mist Era: the pending SELECT_OPTION is a Stage.Ask (MSG_STAGE_ASK)
++	std::vector<uint8_t> stage_ask_id;
++	std::vector<int32_t> stage_ask_params;
++	int32_t stage_ask_default{ 0 };
+ 	uint8_t re_adjust{ FALSE };
+ 	effect* reason_effect{ nullptr };
+ 	uint8_t reason_player{ PLAYER_NONE };
+diff --git a/ygopro-core/interpreter.cpp b/E:/UnityProjects/MistEra/Tools/OcgCore/core/interpreter.cpp
+index 95e6056..87c888a 100644
+--- a/ygopro-core/interpreter.cpp
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/interpreter.cpp
+@@ -13,13 +13,15 @@
+ #include "scriptlib.h"
+ #include "ocgapi.h"
+ #include "interpreter.h"
++#include "arena.h"
+ #include <cstring>
+ #include <lauxlib.h>
+ #include <lualib.h>
+ 
+ interpreter::interpreter(duel* pd, bool enable_unsafe_libraries)
+ 	: coroutines(256), pduel(pd), enable_unsafe_feature(enable_unsafe_libraries) {
+-	lua_state = luaL_newstate();
++	lua_state = arena_current() ? lua_newstate(arena_lua_alloc, arena_current()) : luaL_newstate();
++	lua_atpanic(lua_state, [](lua_State* L) -> int { return 0; });
+ 	current_state = lua_state;
+ 	std::memcpy(lua_getextraspace(lua_state), &pd, LUA_EXTRASPACE); //set_duel_info
+ 	//Initial
+@@ -53,6 +55,7 @@ interpreter::interpreter(duel* pd, bool enable_unsafe_libraries)
+ 	scriptlib::open_grouplib(lua_state);
+ 	scriptlib::open_duellib(lua_state);
+ 	scriptlib::open_debuglib(lua_state);
++	scriptlib::open_misteralib(lua_state);
+ 	//extra scripts
+ 	load_script("./script/constant.lua");
+ 	load_script("./script/utility.lua");
+diff --git a/ygopro-core/libduel.cpp b/E:/UnityProjects/MistEra/Tools/OcgCore/core/libduel.cpp
+index 2a006ce..840bdac 100644
+--- a/ygopro-core/libduel.cpp
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/libduel.cpp
+@@ -1278,6 +1278,14 @@ int32_t scriptlib::duel_win(lua_State *L) {
+ 	}
+ 	return 0;
+ }
++// Mist Era: Duel.SetWinIntercept(enabled) — wins are reported as MSG_WIN_INTERCEPTED and the duel continues
++int32_t scriptlib::duel_set_win_intercept(lua_State *L) {
++	check_param_count(L, 1);
++	duel* pduel = interpreter::get_duel_info(L);
++	pduel->game_field->core.win_intercept = lua_toboolean(L, 1) ? TRUE : FALSE;
++	pduel->game_field->core.win_reported = 0;
++	return 0;
++}
+ int32_t scriptlib::duel_draw(lua_State *L) {
+ 	check_action_permission(L);
+ 	check_param_count(L, 3);
+@@ -4901,6 +4909,7 @@ static const struct luaL_Reg duellib[] = {
+ 	{ "CheckTiming", scriptlib::duel_check_timing },
+ 	{ "IsEnvironment", scriptlib::duel_is_environment },
+ 	{ "Win", scriptlib::duel_win },
++	{ "SetWinIntercept", scriptlib::duel_set_win_intercept },
+ 	{ "Draw", scriptlib::duel_draw },
+ 	{ "Damage", scriptlib::duel_damage },
+ 	{ "Recover", scriptlib::duel_recover },
+diff --git a/ygopro-core/ocgapi.cpp b/E:/UnityProjects/MistEra/Tools/OcgCore/core/ocgapi.cpp
+index a49a39a..4d2d269 100644
+--- a/ygopro-core/ocgapi.cpp
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/ocgapi.cpp
+@@ -15,6 +15,12 @@
+ #include "field.h"
+ #include "interpreter.h"
+ #include "buffer.h"
++#include "arena.h"
++#include <mutex>
++
++#define ARENA_SCOPE(pduel) arena_scope arena_scope_guard(((duel*)(pduel))->arena)
++constexpr size_t ARENA_RESERVE = 512u << 20;
++static std::mutex duel_set_mutex;
+ 
+ static uint32_t default_card_reader(uint32_t code, card_data* data) {
+ 	return 0;
+@@ -37,6 +43,16 @@ void set_card_reader(card_reader f) {
+ void set_message_handler(message_handler f) {
+ 	mhandler = f;
+ }
++static int32_t default_era_reader(intptr_t pduel, const char* key, int32_t player, uint32_t code) {
++	return 0;
++}
++static era_reader ereader = default_era_reader;
++void set_era_reader(era_reader f) {
++	ereader = f ? f : default_era_reader;
++}
++int32_t read_era(void* pduel, const char* key, int32_t player, uint32_t code) {
++	return ereader((intptr_t)pduel, key, player, code);
++}
+ uint8_t* read_script(const char* script_name, int* len) {
+ 	return sreader(script_name, len);
+ }
+@@ -62,21 +78,49 @@ uint8_t* default_script_reader(const char* script_name, int* slen) {
+ 	*slen = (int)len;
+ 	return buffer;
+ }
+-intptr_t create_duel(uint_fast32_t seed) {
+-	duel* pduel = new duel();
++static duel* new_arena_duel() {
++	arena_host* a = arena_create(ARENA_RESERVE);
++	duel* pduel;
++	{
++		arena_scope scope(a);
++		pduel = new duel();
++		pduel->arena = a;
++	}
++	std::lock_guard<std::mutex> lock(duel_set_mutex);
+ 	duel_set.insert(pduel);
++	return pduel;
++}
++intptr_t create_duel(uint_fast32_t seed) {
++	duel* pduel = new_arena_duel();
++	ARENA_SCOPE(pduel);
+ 	pduel->random.seed(seed);
+ 	pduel->rng_version = 1;
+ 	return (intptr_t)pduel;
+ }
+ intptr_t create_duel_v2(uint32_t seed_sequence[]) {
+-	duel* pduel = new duel();
+-	duel_set.insert(pduel);
++	duel* pduel = new_arena_duel();
++	ARENA_SCOPE(pduel);
+ 	pduel->random.seed(seed_sequence, SEED_COUNT);
+ 	pduel->rng_version = 2;
+ 	return (intptr_t)pduel;
+ }
++#ifndef OCGCORE_BUILD_ID
++#define OCGCORE_BUILD_ID "unversioned"
++#endif
++const char* get_core_build_id() {
++	return OCGCORE_BUILD_ID;
++}
++int32_t snapshot_size(intptr_t pduel) {
++	return (int32_t)arena_snapshot_size(((duel*)pduel)->arena);
++}
++void snapshot_save(intptr_t pduel, uint8_t* buf) {
++	arena_snapshot_save(((duel*)pduel)->arena, buf);
++}
++void snapshot_load(intptr_t pduel, const uint8_t* buf) {
++	arena_snapshot_load(((duel*)pduel)->arena, buf);
++}
+ void start_duel(intptr_t pduel, uint32_t options) {
++	ARENA_SCOPE(pduel);
+ 	duel* pd = (duel*)pduel;
+ 	uint16_t duel_rule = options >> 16;
+ 	uint16_t duel_options = options & 0xffff;
+@@ -123,14 +167,19 @@ void start_duel(intptr_t pduel, uint32_t options) {
+ }
+ void end_duel(intptr_t pduel) {
+ 	duel* pd = (duel*)pduel;
+-	if(duel_set.count(pd)) {
++	{
++		std::lock_guard<std::mutex> lock(duel_set_mutex);
++		if(!duel_set.count(pd))
++			return;
+ 		duel_set.erase(pd);
+-		delete pd;
+ 	}
++	// everything the duel owns lives in its arena: release the region instead of running destructors
++	arena_destroy(pd->arena);
+ }
+ void set_player_info(intptr_t pduel, int32_t playerid, int32_t lp, int32_t startcount, int32_t drawcount) {
+ 	if (!check_playerid(playerid))
+ 		return;
++	ARENA_SCOPE(pduel);
+ 	duel* pd = (duel*)pduel;
+ 	if(lp > 0)
+ 		pd->game_field->player[playerid].lp = lp;
+@@ -145,11 +194,13 @@ void get_log_message(intptr_t pduel, char* buf) {
+ 	buf[sizeof pd->strbuffer - 1] = 0;
+ }
+ int32_t get_message(intptr_t pduel, uint8_t* buf) {
++	ARENA_SCOPE(pduel);
+ 	int32_t len = ((duel*)pduel)->read_buffer(buf);
+ 	((duel*)pduel)->clear_buffer();
+ 	return len;
+ }
+ uint32_t process(intptr_t pduel) {
++	ARENA_SCOPE(pduel);
+ 	duel* pd = (duel*)pduel;
+ 	uint32_t result = 0; 
+ 	do {
+@@ -160,6 +211,7 @@ uint32_t process(intptr_t pduel) {
+ void new_card(intptr_t pduel, uint32_t code, uint8_t owner, uint8_t playerid, uint8_t location, uint8_t sequence, uint8_t position) {
+ 	if (!check_playerid(owner) || !check_playerid(playerid))
+ 		return;
++	ARENA_SCOPE(pduel);
+ 	duel* ptduel = (duel*)pduel;
+ 	if(ptduel->game_field->is_location_useable(playerid, location, sequence)) {
+ 		card* pcard = ptduel->new_card(code);
+@@ -176,6 +228,7 @@ void new_card(intptr_t pduel, uint32_t code, uint8_t owner, uint8_t playerid, ui
+ 	}
+ }
+ void new_tag_card(intptr_t pduel, uint32_t code, uint8_t owner, uint8_t location) {
++	ARENA_SCOPE(pduel);
+ 	duel* ptduel = (duel*)pduel;
+ 	if(owner > 1 || !(location & (LOCATION_DECK | LOCATION_EXTRA)))
+ 		return;
+@@ -207,6 +260,7 @@ void new_tag_card(intptr_t pduel, uint32_t code, uint8_t owner, uint8_t location
+ int32_t query_card(intptr_t pduel, uint8_t playerid, uint8_t location, uint8_t sequence, uint32_t query_flag, uint8_t* buf, int32_t use_cache) {
+ 	if (!check_playerid(playerid))
+ 		return LEN_FAIL;
++	ARENA_SCOPE(pduel);
+ 	duel* ptduel = (duel*)pduel;
+ 	card* pcard = nullptr;
+ 	location &= 0x7f;
+@@ -263,6 +317,7 @@ int32_t query_field_count(intptr_t pduel, uint8_t playerid, uint8_t location) {
+ int32_t query_field_card(intptr_t pduel, uint8_t playerid, uint8_t location, uint32_t query_flag, uint8_t* buf, int32_t use_cache) {
+ 	if (!check_playerid(playerid))
+ 		return LEN_FAIL;
++	ARENA_SCOPE(pduel);
+ 	duel* ptduel = (duel*)pduel;
+ 	auto& player = ptduel->game_field->player[playerid];
+ 	uint8_t* p = buf;
+@@ -352,11 +407,14 @@ int32_t query_field_info(intptr_t pduel, uint8_t* buf) {
+ 	return (int32_t)(p - buf);
+ }
+ void set_responsei(intptr_t pduel, int32_t value) {
++	ARENA_SCOPE(pduel);
+ 	((duel*)pduel)->set_responsei(value);
+ }
+ void set_responseb(intptr_t pduel, uint8_t* buf) {
++	ARENA_SCOPE(pduel);
+ 	((duel*)pduel)->set_responseb(buf);
+ }
+ int32_t preload_script(intptr_t pduel, const char* script_name) {
++	ARENA_SCOPE(pduel);
+ 	return ((duel*)pduel)->lua->load_script(script_name);
+ }
+diff --git a/ygopro-core/ocgapi.h b/E:/UnityProjects/MistEra/Tools/OcgCore/core/ocgapi.h
+index 5c8fbcf..78cf846 100644
+--- a/ygopro-core/ocgapi.h
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/ocgapi.h
+@@ -26,6 +26,10 @@ typedef uint8_t* (*script_reader)(const char* script_name, int* len);
+ typedef uint32_t (*card_reader)(uint32_t code, card_data* data);
+ typedef uint32_t (*message_handler)(intptr_t pduel, uint32_t msg_type);
+ 
++// Mist Era: host value read for Era.Get(key, player, code)
++typedef int32_t (*era_reader)(intptr_t pduel, const char* key, int32_t player, uint32_t code);
++int32_t read_era(void* pduel, const char* key, int32_t player, uint32_t code);
++
+ uint8_t* read_script(const char* script_name, int* len);
+ uint32_t read_card(uint32_t code, card_data* data);
+ uint32_t handle_message(void* pduel, uint32_t message_type);
+@@ -37,6 +41,7 @@ extern "C" {
+ OCGCORE_API void set_script_reader(script_reader f);
+ OCGCORE_API void set_card_reader(card_reader f);
+ OCGCORE_API void set_message_handler(message_handler f);
++OCGCORE_API void set_era_reader(era_reader f);
+ 
+ OCGCORE_API intptr_t create_duel(uint_fast32_t seed);
+ OCGCORE_API intptr_t create_duel_v2(uint32_t seed_sequence[]);
+@@ -57,6 +62,14 @@ OCGCORE_API void set_responseb(intptr_t pduel, uint8_t* buf);
+ OCGCORE_API int32_t preload_script(intptr_t pduel, const char* script_name);
+ OCGCORE_API uint8_t* default_script_reader(const char* script_name, int* len);
+ 
++// Mist Era: hash of the sources + flags this DLL was built from (build_id.ps1). Replays and saved paused
++// duels store it; a different id means a recorded game may play out differently.
++OCGCORE_API const char* get_core_build_id();
++
++OCGCORE_API int32_t snapshot_size(intptr_t pduel);
++OCGCORE_API void snapshot_save(intptr_t pduel, uint8_t* buf);
++OCGCORE_API void snapshot_load(intptr_t pduel, const uint8_t* buf);
++
+ #ifdef __cplusplus
+ } /* end of the 'extern "C"' block */
+ #endif
+diff --git a/ygopro-core/playerop.cpp b/E:/UnityProjects/MistEra/Tools/OcgCore/core/playerop.cpp
+index 248ba2e..315d64f 100644
+--- a/ygopro-core/playerop.cpp
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/playerop.cpp
+@@ -218,9 +218,23 @@ int32_t field::select_option(uint16_t step, uint8_t playerid) {
+ 		if(core.select_options.size() == 0)
+ 			return TRUE;
+ 		if((playerid == 1) && (core.duel_options & DUEL_SIMPLE_AI)) {
+-			returns.ivalue[0] = 0;
++			returns.ivalue[0] = core.stage_ask ? core.stage_ask_default : 0;
+ 			return TRUE;
+ 		}
++		if(core.stage_ask) {
++			// Mist Era: Stage.Ask
++			pduel->write_buffer8(MSG_STAGE_ASK);
++			pduel->write_buffer8(playerid);
++			pduel->write_buffer16((uint16_t)core.stage_ask_id.size());
++			if(core.stage_ask_id.size())
++				pduel->write_buffer(core.stage_ask_id.data(), core.stage_ask_id.size());
++			pduel->write_buffer8((uint8_t)core.select_options.size());
++			pduel->write_buffer8((uint8_t)core.stage_ask_params.size());
++			for(auto v : core.stage_ask_params)
++				pduel->write_buffer32((uint32_t)v);
++			pduel->write_buffer32((uint32_t)core.stage_ask_default);
++			return FALSE;
++		}
+ 		pduel->write_buffer8(MSG_SELECT_OPTION);
+ 		pduel->write_buffer8(playerid);
+ 		pduel->write_buffer8((uint8_t)core.select_options.size());
+diff --git a/ygopro-core/processor.cpp b/E:/UnityProjects/MistEra/Tools/OcgCore/core/processor.cpp
+index f350e9c..11f5a4a 100644
+--- a/ygopro-core/processor.cpp
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/processor.cpp
+@@ -4862,6 +4862,24 @@ int32_t field::adjust_step(uint16_t step) {
+ 			winp = PLAYER_NONE;
+ 			rea = 2;
+ 		}
++		if(core.win_intercept) {
++			// Mist Era: report each new win state once, then keep playing
++			if(winp == 5 && core.win_player != 5) {
++				winp = core.win_player;
++				rea = core.win_reason;
++			}
++			uint32_t key = (winp == 5) ? 0 : ((winp << 8) | rea) + 1;
++			if(key && key != core.win_reported) {
++				pduel->write_buffer8(MSG_WIN_INTERCEPTED);
++				pduel->write_buffer8(winp);
++				pduel->write_buffer8(rea);
++			}
++			core.win_reported = key;
++			core.overdraw[0] = core.overdraw[1] = FALSE;
++			core.win_player = 5;
++			core.win_reason = 0;
++			return FALSE;
++		}
+ 		if(winp != 5) {
+ 			pduel->write_buffer8(MSG_WIN);
+ 			pduel->write_buffer8(winp);
+diff --git a/ygopro-core/scriptlib.h b/E:/UnityProjects/MistEra/Tools/OcgCore/core/scriptlib.h
+index 91c9717..fc5852c 100644
+--- a/ygopro-core/scriptlib.h
++++ b/E:/UnityProjects/MistEra/Tools/OcgCore/core/scriptlib.h
+@@ -468,6 +468,7 @@ public:
+ 	static int32_t duel_is_environment(lua_State *L);
+ 
+ 	static int32_t duel_win(lua_State *L);
++	static int32_t duel_set_win_intercept(lua_State *L);
+ 	static int32_t duel_draw(lua_State *L);
+ 	static int32_t duel_damage(lua_State *L);
+ 	static int32_t duel_recover(lua_State *L);
+@@ -670,6 +671,12 @@ public:
+ 	static int32_t debug_set_ai_name(lua_State *L);
+ 	static int32_t debug_show_hint(lua_State *L);
+ 	static void open_debuglib(lua_State *L);
++
++	// Mist Era (libmistera.cpp)
++	static int32_t stage_notify(lua_State *L);
++	static int32_t stage_ask(lua_State *L);
++	static int32_t era_get(lua_State *L);
++	static void open_misteralib(lua_State *L);
+ };
+ 
+ #endif /* SCRIPTLIB_H_ */
