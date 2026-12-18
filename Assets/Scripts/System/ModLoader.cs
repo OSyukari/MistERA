@@ -16,6 +16,7 @@ public class ModAbout : AssetPackAbout
     public List<string> dependency;     // ModIDs that must be installed, enabled and loaded before this mod
     public List<AssetLoaderOption> AssetLoaderOptions;  // art toggles for the mod's Assetpacks/ (ModOptions.cs), values in ModSettingEntry.assetLoaderOptions
     public string ArtImporter;          // optional declarative importer id ("mdpro3", "eraocg"); game owns the C# importer, mod only surfaces the button
+    public bool OptionalInSave;         // when true, mod is never recorded as a hard save dependency and can be disabled mid-campaign
     public Dictionary_Index Dictionary; // localization merged into the master dictionary when enabled (no def file needed, art-only stays art-only)
 }
 
@@ -32,6 +33,7 @@ public class ModInfo
     public string folderPath;
     public string aboutPath;
     public string patchesPath;
+    public string presetsPath;      // the mod's own Presets/ (e.g. Presets/Decks); skipped by def loader
     public string assetPacksPath;   // the mod's own Assetpacks/ (art); the only place asset loader options act
     public ModAbout about;
     public string thumbnailPath;
@@ -41,6 +43,7 @@ public class ModInfo
     public ModBlockReason blockedReasonKind;
     public string blockedReasonTarget;  // cycle text or dependency ModID
     public bool assetOnly;          // no json outside About/ (no defs, no patches): art only, saves don't depend on it
+    public bool IsSaveOptional => assetOnly || (about != null && about.OptionalInSave);
     public List<string> dependencies = new List<string>();  // cleaned About.dependency
     public Dictionary<string, bool> optionValues = new Dictionary<string, bool>();  // resolved asset loader options by key (ModLoader.ResolveAssetLoaderOptions)
     public List<ModPathPattern> excludes = new List<ModPathPattern>();              // active excludeWhenFalse patterns (relative to assetPacksPath)
@@ -51,11 +54,13 @@ public class ModInfo
     public string Description => string.IsNullOrEmpty(about?.description) ? "" : LocalizeDictionary.QueryThenParse(about.description, about.description);
 
     /// <summary>
-    /// About/ and Patches/ (top-level only) are not data.
+    /// About/, Patches/ and Presets/ (top-level only) are not MasterList def data.
     /// </summary>
     public bool IsDataFile(FileInfo file)
     {
-        return !AssetPackLoader.IsInFolder(aboutPath, file) && !AssetPackLoader.IsInFolder(patchesPath, file);
+        return !AssetPackLoader.IsInFolder(aboutPath, file)
+            && !AssetPackLoader.IsInFolder(patchesPath, file)
+            && !AssetPackLoader.IsInFolder(presetsPath, file);
     }
 
     /// <summary>
@@ -94,6 +99,7 @@ public class ModInfo
 public static class ModLoader
 {
     public const string PatchesFolder = "Patches";
+    public const string PresetsFolder = "Presets";
 
     static List<JsonPatchOp> patches = new List<JsonPatchOp>();
     static Dictionary<JsonPatchOp, int> filesEdited = new Dictionary<JsonPatchOp, int>();
@@ -163,6 +169,7 @@ public static class ModLoader
                 folderPath = dir.FullName,
                 aboutPath = aboutPath,
                 patchesPath = Path.Combine(dir.FullName, PatchesFolder),
+                presetsPath = Path.Combine(dir.FullName, PresetsFolder),
                 assetPacksPath = Path.Combine(dir.FullName, assetPacksFolderName),
                 about = about,
                 thumbnailPath = AssetPackLoader.FindThumbnail(aboutPath, about.thumbnail, $"Mod [{about.ModID}]"),
@@ -615,7 +622,7 @@ public static class ModLoader
         if (mods == null) return results;
         foreach (var m in mods)
         {
-            if (!m.enabled || m.assetOnly) continue;
+            if (!m.enabled || m.IsSaveOptional) continue;
             results.Add(new SaveModEntry { ModID = m.id, name = m.DisplayName, version = m.about?.version });
         }
         return results;
@@ -672,13 +679,13 @@ public static class ModLoader
         var added = new List<string>();
         foreach (var c in current.Values)
         {
-            if (c.assetOnly || saved.ContainsKey(c.id)) continue;
+            if (c.IsSaveOptional || saved.ContainsKey(c.id)) continue;
             added.Add(c.DisplayName);
         }
         var changed = new List<string>();
         foreach (var m in saved.Values)
         {
-            if (!current.TryGetValue(m.ModID, out var c) || c.assetOnly) continue;
+            if (!current.TryGetValue(m.ModID, out var c) || c.IsSaveOptional) continue;
             string version = c.about?.version;
             if ((m.version ?? "") == (version ?? "")) continue;
             changed.Add($"{ModLabel(m)} ({m.version ?? "?"} -> {version ?? "?"})");

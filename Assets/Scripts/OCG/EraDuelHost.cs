@@ -113,7 +113,8 @@ namespace MistEra.Duels
     {
 #if !DUEL_BRIDGE
         public static bool Available => scr_System_CentralControl.current != null &&
-            !scr_System_CentralControl.current.isSafeMode && DuelCatalog.Current != null;
+            !scr_System_CentralControl.current.isSafeMode && DuelCatalog.Current != null &&
+            DuelCatalog.Current.AllCards != null && DuelCatalog.Current.AllCards.Count > 0;
         public static CardsDB LoadDeck(string module)
         {
             if (module != "EraGoblin" && module != "EraDogmarra" && module != "EraMachines")

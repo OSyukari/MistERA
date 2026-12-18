@@ -574,7 +574,7 @@ public class scr_System_Serializer : MonoBehaviour
     private IEnumerator CacheCardArt()
     {
         var cards = MasterList?.Cards?.Catalog?.AllCards;
-        if (cards == null) yield break;
+        if (cards == null || cards.Count == 0) yield break;
         var files = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         float lastYield = Time.realtimeSinceStartup;

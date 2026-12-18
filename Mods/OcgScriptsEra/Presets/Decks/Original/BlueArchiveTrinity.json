@@ -1,0 +1,50 @@
+{
+  "name": "碧蓝档案·圣三一综合学园",
+  "ruleset": "NoRules",
+  "description": "30-card ERAOCG Trinity General School (Justice Task Force + Remedial Knights + Sisterhood + Tea Party). Chain Ichika/Serina/Hinata through Tsurugi (Xyz), Mine (Link), and Sakurako (Synchro), then fuse all three via Noblesse oblige into Nagisa + Set Benedictio for a Standby Phase explosion.",
+  "signatures": [6022, 6021, 6013],
+  "goals": [
+    {
+      "name": "Tea Party Standby Setup",
+      "requirements": [
+        { "cardId": 6021, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 65910, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 6013, "count": 1, "zone": "Graveyard", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 6016, "count": 1, "zone": "Graveyard", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 6019, "count": 1, "zone": "Graveyard", "column": -1, "position": "Any", "hostId": 0 }
+      ],
+      "actionHints": [
+        { "cardId": 6010, "effectId": "summonToken", "targetId": 0 },
+        { "cardId": 6013, "effectId": "deckDestroyBoth", "targetId": 0 },
+        { "cardId": 6018, "effectId": "bounceSearch", "targetId": 0 },
+        { "cardId": 6019, "effectId": "reduceAndSearch", "targetId": 0 },
+        { "cardId": 65909, "effectId": "fusionTeaParty", "targetId": 0 },
+        { "cardId": 6021, "effectId": "scheduleStandby", "targetId": 0 }
+      ]
+    }
+  ],
+  "main": [
+    { "id": 6010, "copies": 3 },
+    { "id": 6011, "copies": 2 },
+    { "id": 6012, "copies": 1 },
+    { "id": 6014, "copies": 3 },
+    { "id": 6015, "copies": 2 },
+    { "id": 6017, "copies": 2 },
+    { "id": 6018, "copies": 3 },
+    { "id": 65906, "copies": 2 },
+    { "id": 65907, "copies": 2 },
+    { "id": 65908, "copies": 2 },
+    { "id": 65909, "copies": 2 },
+    { "id": 65910, "copies": 1 },
+    { "id": 14558128, "copies": 3 },
+    { "id": 59438930, "copies": 2 }
+  ],
+  "extra": [
+    { "id": 6013, "copies": 2 },
+    { "id": 6016, "copies": 2 },
+    { "id": 6019, "copies": 2 },
+    { "id": 6020, "copies": 2 },
+    { "id": 6021, "copies": 2 },
+    { "id": 6022, "copies": 2 }
+  ]
+}

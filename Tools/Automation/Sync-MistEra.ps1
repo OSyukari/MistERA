@@ -34,9 +34,11 @@ function Get-SourceFiles([string]$Relative) {
         if ($entry -is [IO.DirectoryInfo]) {
             Get-SourceFiles $key
         } elseif (($key -like 'Data\*' -and $entry.Extension -in '.json','.png','.webp','.jpg','.jpeg') -or
+                  ($key -like 'Mods\OcgScripts\*' -and $entry.Extension -in '.json','.lua','.ydk') -or
+                  ($key -like 'Mods\OcgScriptsEra\*' -and $entry.Extension -in '.json','.lua','.ydk') -or
                   ($key -like 'FontAssets\*' -and $entry.Extension -in '.ttf','.otf','.json') -or
                   ($key -like 'Presets\Decks\*' -and $key -notlike 'Presets\Decks\Custom\*' -and $entry.Extension -in '.json','.ydk') -or
-                  $key -eq 'Presets\Default Chara.json' -or ($key -notmatch '^(Data|FontAssets|Presets)\\')) {
+                  $key -eq 'Presets\Default Chara.json' -or ($key -notmatch '^(Data|FontAssets|Presets|Mods)\\')) {
             $key
         }
     }
@@ -99,7 +101,7 @@ if ([IO.File]::Exists($manifest)) {
 $inputs = @{}
 $changed = [Collections.Generic.List[string]]::new()
 $stale = [Collections.Generic.List[string]]::new()
-$files = @('Assets','Packages','ProjectSettings','Data','FontAssets','Presets' | ForEach-Object { Get-SourceFiles $_ })
+$files = @('Assets','Packages','ProjectSettings','Data','FontAssets','Presets','Mods\OcgScripts','Mods\OcgScriptsEra' | Where-Object { Test-Path -LiteralPath "$source\$_" } | ForEach-Object { Get-SourceFiles $_ })
 foreach ($key in ($files + $template)) {
     $hash = Get-ContentHash "$source\$key"
     $inputs.Add($key, $hash)
@@ -123,7 +125,7 @@ foreach ($folder in 'Assets','Packages','Data') {
 foreach ($key in $previous.Keys) {
     if ($inputs.ContainsKey($key)) { continue }
     $target = "$project\$key"
-    if ($key -notmatch '^(Assets|Packages|ProjectSettings|Data|FontAssets|Presets)\\' -or
+    if ($key -notmatch '^(Assets|Packages|ProjectSettings|Data|FontAssets|Presets|Mods)\\' -or
         $key -match '[:/]' -or [IO.Path]::GetFullPath($target) -cne $target) {
         throw "Unsafe manifest key: $key"
     }

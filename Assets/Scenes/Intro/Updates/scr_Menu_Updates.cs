@@ -85,6 +85,7 @@ public class scr_Menu_Updates : scr_Menu
     Task<DuelArtImporter.ImportResult> importTask;
     ModRowEntry importingRow;
     string importingKind;
+    string importingSource;
     volatile int importDone, importTotal;
     string importStatus;
 
@@ -559,14 +560,14 @@ public class scr_Menu_Updates : scr_Menu
         string kind = entry.importKind;
         importingRow = entry;
         importingKind = kind;
+        importingSource = picked;
         importDone = 0;
         importTotal = 0;
         importStatus = Text("mod_importing");
 
         if (kind == DuelArtImporter.KindMdpro3)
         {
-            var ids = CollectCatalogCardIds();
-            importTask = Task.Run(() => DuelArtImporter.ImportMdpro3(picked, assetPacksRoot, ids, (done, total) =>
+            importTask = Task.Run(() => DuelArtImporter.ImportMdpro3(picked, assetPacksRoot, null, (done, total) =>
             {
                 importDone = done;
                 importTotal = total;
@@ -588,9 +589,11 @@ public class scr_Menu_Updates : scr_Menu
         var task = importTask;
         var row = importingRow;
         string kind = importingKind;
+        string source = importingSource;
         importTask = null;
         importingRow = null;
         importingKind = null;
+        importingSource = null;
         importDone = 0;
         importTotal = 0;
 
@@ -598,37 +601,37 @@ public class scr_Menu_Updates : scr_Menu
         try { res = task.GetAwaiter().GetResult(); }
         catch (Exception e) { res = new DuelArtImporter.ImportResult { Success = false, Error = e.Message }; }
 
+        if (kind == DuelArtImporter.KindMdpro3 && !string.IsNullOrEmpty(source))
+        {
+            DuelArtImporter.ImportMdpro3BundledFrames(source, scr_System_Serializer.AssetPacksPath, out int frameImported, out int frameSkipped);
+            if (frameImported > 0 || frameSkipped > 0)
+            {
+                res.ImportedCount += frameImported;
+                res.SkippedCount += frameSkipped;
+                if (!res.Success && frameImported > 0)
+                {
+                    res.Success = true;
+                    res.Error = null;
+                    res.DestinationPath = DuelArtImporter.TargetPath(scr_System_Serializer.AssetPacksPath, kind);
+                }
+                if (res.Success)
+                    res.TotalFilesInDestination = DuelArtImporter.CountImportedFiles(res.DestinationPath);
+            }
+        }
+
         if (res.Success)
         {
             if (row != null) row.importCount = res.TotalFilesInDestination;
             EnsureAssetPackRegistered(res.DestinationPath);
             importStatus = Text("status_import_done")
                 .Replace("$n$", res.ImportedCount.ToString())
+                .Replace("$skipped$", res.SkippedCount.ToString())
                 .Replace("$path$", Plain(res.DestinationPath));
         }
         else
         {
             importStatus = Text("status_import_failed").Replace("$error$", Plain(res.Error ?? "Unknown error"));
         }
-    }
-
-    static List<int> CollectCatalogCardIds()
-    {
-        var ids = new List<int>();
-        var cards = scr_System_Serializer.current?.MasterList?.Cards?.Catalog?.AllCards;
-        if (cards == null) return ids;
-        for (int i = 0; i < cards.Count; i++)
-        {
-            var c = cards[i];
-            if (c == null || c.id <= 0) continue;
-            ids.Add(c.id);
-            if (c.alternateArt != null)
-            {
-                for (int a = 0; a < c.alternateArt.Length; a++)
-                    if (c.alternateArt[a] > 0) ids.Add(c.alternateArt[a]);
-            }
-        }
-        return ids;
     }
 
     static void EnsureAssetPackRegistered(string folderPath)
@@ -765,6 +768,9 @@ public class scr_Menu_Updates : scr_Menu
         if (!string.IsNullOrEmpty(description)) details.Append(Plain(description));
         if (!string.IsNullOrEmpty(package.author)) AppendLine(details, Text("mod_author") + " " + Plain(package.author));
         AppendLine(details, Text("mod_size") + " " + Bytes(package.size));
+        string officialNote = CatalogUpdateNote(package.id);
+        if (!string.IsNullOrEmpty(officialNote))
+            AppendLine(details, Text("mod_update_note").Replace("$ver$", Plain(package.version)) + "\n" + Plain(officialNote));
         entry.nameTooltip = details.ToString();
 
         switch (row.state)
@@ -876,6 +882,9 @@ public class scr_Menu_Updates : scr_Menu
         if (!string.IsNullOrEmpty(description)) details.Append(description);
         AppendLine(details, Text("mod_folder").Replace("$folder$", copy.folderName) + "  " + Text("mod_id").Replace("$id$", copy.id));
         if (copy.dependencies.Count > 0) AppendLine(details, Text("mod_dependencies") + " " + string.Join(", ", copy.dependencies));
+        string installedNote = InstalledUpdateNote(copy, receipt);
+        if (!string.IsNullOrEmpty(installedNote))
+            AppendLine(details, Text("mod_update_note").Replace("$ver$", Plain(version)) + "\n" + installedNote);
         entry.nameTooltip = details.ToString();
 
         bool pending = ModManagerPrefs.IsPending(copy);
@@ -932,7 +941,17 @@ public class scr_Menu_Updates : scr_Menu
                 : !updateAvailable ? Text("mod_uptodate")
                 : row != null ? CatalogReason(row)
                 : null);
-            update.tooltip = PlanTooltip(row);
+            string planTip = PlanTooltip(row);
+            if (updateAvailable && published != null)
+            {
+                string nextNote = CatalogUpdateNote(packageId);
+                if (!string.IsNullOrEmpty(nextNote))
+                {
+                    string header = Text("mod_update_note").Replace("$ver$", Plain(published.version)) + "\n" + Plain(nextNote);
+                    planTip = string.IsNullOrEmpty(planTip) ? header : planTip + "\n\n" + header;
+                }
+            }
+            update.tooltip = planTip;
         }
 
         DescribeDelete(entry, receipt, receipt != null && service.IsPackageActive(receipt.package), receipt != null && service.IsMissing(receipt),
@@ -1080,10 +1099,38 @@ public class scr_Menu_Updates : scr_Menu
     {
         var text = UpdateService.Instance != null ? UpdateService.Instance.CatalogText : null;
         if (text == null || id == null || !text.packages.TryGetValue(id, out var package)) return null;
-        var values = description ? package.description : package.name;
+        return PickLanguageText(description ? package.description : package.name);
+    }
+
+    static string CatalogUpdateNote(string id)
+    {
+        var text = UpdateService.Instance != null ? UpdateService.Instance.CatalogText : null;
+        if (text == null || id == null || !text.packages.TryGetValue(id, out var package)) return null;
+        return PickLanguageText(package.updateNote);
+    }
+
+    static string PickLanguageText(Dictionary<string, string> values)
+    {
+        if (values == null || values.Count == 0) return null;
         string language = LocalizeDictionary.Instance != null ? LocalizeDictionary.Instance.Index.cachedLang : null;
         if (language != null && values.TryGetValue(language, out string value)) return value;
         return values.TryGetValue("default", out value) ? value : null;
+    }
+
+    /// <summary>Per-version update note for an installed mod, resolved from About Dictionary key "&lt;ModID&gt;.&lt;version&gt;"
+    /// (or catalog-text.json if installed this boot and not yet merged into LocalizeDictionary).</summary>
+    static string InstalledUpdateNote(ModInfo copy, PackageReceipt receipt)
+    {
+        if (copy == null || string.IsNullOrEmpty(copy.id) || string.IsNullOrEmpty(copy.about?.version)) return null;
+        string key = copy.id + "." + copy.about.version;
+        if (LocalizeDictionary.Instance != null && LocalizeDictionary.Instance.Index.HasKey(key))
+            return LocalizeDictionary.QueryThenParse(key, key);
+        if (receipt != null && string.Equals(receipt.package.version, copy.about.version, StringComparison.Ordinal))
+        {
+            string remote = CatalogUpdateNote(receipt.package.id);
+            if (!string.IsNullOrEmpty(remote)) return Plain(remote);
+        }
+        return null;
     }
 
     string StageLabel(bool game)

@@ -123,8 +123,33 @@ public class scr_System_CampaignManager : MonoBehaviour
         }
     }
 
-    // Rebuild the saved core duel by replay. A replay that no longer matches is kept (RestoreFailed) so the
-    // board can tell the player and restart it from the saved config.
+    // True when every card in a saved core duel is still present in the loaded catalog and supported by ocgcore.
+    public static bool OcgDuelSaveCardsAvailable(MistEra.Duels.Ocg.OcgDuelSave save, MistEra.Duels.DeckCatalog catalog)
+    {
+        if (save == null || catalog == null || catalog.AllCards == null || catalog.AllCards.Count == 0) return false;
+        var known = new HashSet<int>();
+        for (int i = 0; i < catalog.AllCards.Count; i++)
+            if (catalog.AllCards[i] != null && catalog.AllCards[i].id > 0) known.Add(catalog.AllCards[i].id);
+        foreach (var pile in new[] { save.mains, save.extras })
+        {
+            if (pile == null) continue;
+            for (int seat = 0; seat < pile.Length; seat++)
+            {
+                var deck = pile[seat];
+                if (deck == null) continue;
+                for (int c = 0; c < deck.Length; c++)
+                {
+                    uint code = deck[c];
+                    if (!known.Contains((int)code) || !MistEra.Duels.Ocg.OcgDuelHost.Supports(code))
+                        return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    // Rebuild the saved core duel by replay. If a required card or script mod was disabled, discard the saved duel cleanly.
+    // A replay that no longer matches is kept (RestoreFailed) so the board can tell the player and restart it from the saved config.
     private void RestoreActiveOcgDuel()
     {
         var save = pendingOcgDuel;
@@ -132,7 +157,12 @@ public class scr_System_CampaignManager : MonoBehaviour
         if (save == null) return;
         try
         {
-            scr_Menu_DuelCanvas.EnsureOcgLibrary();
+            if (!scr_Menu_DuelCanvas.EnsureOcgLibrary() || !OcgDuelSaveCardsAvailable(save, MistEra.Duels.DuelCatalog.Current))
+            {
+                ActiveOcgDuelHost = null;
+                Debug.LogWarning("Discarded core duel during campaign load: required card or script mod is disabled.");
+                return;
+            }
             ActiveOcgDuelHost = MistEra.Duels.Ocg.OcgDuelHost.Restore(save);
         }
         catch (Exception ex)

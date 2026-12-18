@@ -51,6 +51,8 @@ namespace MistEra.Updates
         // language ("zh-cn", "en-us", "default") -> text
         public Dictionary<string, string> name = new Dictionary<string, string>();
         public Dictionary<string, string> description = new Dictionary<string, string>();
+        // optional per-version update note resolved from About Dictionary key "<ModID>.<version>"
+        public Dictionary<string, string> updateNote = new Dictionary<string, string>();
     }
 
     [System.Serializable]

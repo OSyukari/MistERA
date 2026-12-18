@@ -168,12 +168,15 @@ public static partial class ModPackager
             }
             var about = JObject.Parse(File.ReadAllText(aboutPath));
             var entries = about["Dictionary"]?["Entries"] as JObject;
+            string noteKey = !string.IsNullOrEmpty(package.modId) && !string.IsNullOrEmpty(package.version)
+                ? package.modId + "." + package.version : null;
             var entry = new ModPackageText
             {
                 name = ResolveAboutText(entries, (string)about["name"]),
-                description = ResolveAboutText(entries, (string)about["description"])
+                description = ResolveAboutText(entries, (string)about["description"]),
+                updateNote = ResolveAboutText(entries, noteKey)
             };
-            if (entry.name.Count > 0 || entry.description.Count > 0) text.packages[package.id] = entry;
+            if (entry.name.Count > 0 || entry.description.Count > 0 || entry.updateNote.Count > 0) text.packages[package.id] = entry;
         }
         UpdateValidation.ValidateCatalogText(text);
         WriteAtomic(UpdateCatalogTextPath, JsonConvert.SerializeObject(text, Formatting.Indented));

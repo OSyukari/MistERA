@@ -29,15 +29,42 @@ public static class OcgModAndImporterChecks
 
         Assert.AreEqual("mist.ocg.scripts", ocgAbout.ModID);
         Assert.AreEqual(ArtImporter.KindMdpro3, ocgAbout.ArtImporter);
+        Assert.IsTrue(ocgAbout.OptionalInSave, "OcgScripts must be OptionalInSave");
         Assert.AreEqual("mist.ocg.scripts.era", eraAbout.ModID);
         Assert.AreEqual(ArtImporter.KindEraOcg, eraAbout.ArtImporter);
+        Assert.IsTrue(eraAbout.OptionalInSave, "OcgScriptsEra must be OptionalInSave");
         Assert.IsNotNull(eraAbout.dependency);
         Assert.Contains("mist.ocg.scripts", eraAbout.dependency);
 
+        Assert.IsTrue(new ModInfo { id = ocgAbout.ModID, about = ocgAbout, assetOnly = false }.IsSaveOptional);
+        Assert.IsTrue(new ModInfo { id = eraAbout.ModID, about = eraAbout, assetOnly = false }.IsSaveOptional);
+
         Assert.IsTrue(File.Exists(Path.Combine(ProjectRoot, "Mods", "OcgScripts", "OcgScripts", "utility.lua")));
+        Assert.IsTrue(File.Exists(Path.Combine(ProjectRoot, "Mods", "OcgScripts", "Cards", "OCG", "Generic.json")));
+        Assert.IsTrue(File.Exists(Path.Combine(ProjectRoot, "Mods", "OcgScripts", "Presets", "Decks", "OCG", "Branded.json")));
         Assert.IsTrue(File.Exists(Path.Combine(ProjectRoot, "Mods", "OcgScriptsEra", "OcgScriptsEra", "era.lua")));
-        Assert.IsFalse(Directory.Exists(Path.Combine(ProjectRoot, "Data", "OcgScripts")), "Data/OcgScripts should be moved out of core");
-        Assert.IsFalse(Directory.Exists(Path.Combine(ProjectRoot, "Data", "OcgScriptsEra")), "Data/OcgScriptsEra should be moved out of core");
+        Assert.IsTrue(File.Exists(Path.Combine(ProjectRoot, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw", "EraGoblin.json")));
+        Assert.IsTrue(File.Exists(Path.Combine(ProjectRoot, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_original", "EraOriginalBranded.json")));
+        Assert.IsTrue(File.Exists(Path.Combine(ProjectRoot, "Mods", "OcgScriptsEra", "Presets", "Decks", "ERAOCG", "EraGoblin.json")));
+        Assert.IsTrue(Directory.Exists(Path.Combine(ProjectRoot, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw")));
+
+        string foundOcgPreset = DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "Branded.json");
+        string foundEraPreset = DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EraGoblin.json");
+        Assert.IsNotNull(foundOcgPreset, "Branded.json preset should be found in Mods/OcgScripts");
+        Assert.IsNotNull(foundEraPreset, "EraGoblin.json preset should be found in Mods/OcgScriptsEra");
+        var ocgModInfo = new ModInfo
+        {
+            aboutPath = Path.Combine(ProjectRoot, "Mods", "OcgScripts", "About"),
+            patchesPath = Path.Combine(ProjectRoot, "Mods", "OcgScripts", "Patches"),
+            presetsPath = Path.Combine(ProjectRoot, "Mods", "OcgScripts", "Presets")
+        };
+        Assert.IsFalse(ocgModInfo.IsDataFile(new FileInfo(foundOcgPreset)), "Mod Presets/Decks files must not be treated as MasterList defs");
+        Assert.IsFalse(File.Exists(Path.Combine(ProjectRoot, "Data", "OcgScripts", "utility.lua")), "Data/OcgScripts should be moved out of core");
+        Assert.IsFalse(File.Exists(Path.Combine(ProjectRoot, "Data", "OcgScriptsEra", "era.lua")), "Data/OcgScriptsEra should be moved out of core");
+        Assert.IsFalse(File.Exists(Path.Combine(ProjectRoot, "Data", "Cards", "OCG", "Generic.json")), "Data/Cards should be moved out of core");
+        Assert.IsFalse(Directory.Exists(Path.Combine(ProjectRoot, "Data", "Events", "Sex", "EraDuel_nsfw")) &&
+            Directory.GetFiles(Path.Combine(ProjectRoot, "Data", "Events", "Sex", "EraDuel_nsfw"), "*.json").Length > 0,
+            "EraDuel_nsfw should be moved out of core");
     }
 
     [Test]
@@ -91,38 +118,42 @@ public static class OcgModAndImporterChecks
             Directory.CreateDirectory(packs);
 
             File.WriteAllBytes(Path.Combine(art, "89631139.jpg"), new byte[] { 1, 2, 3 });
-            File.WriteAllBytes(Path.Combine(art, "99999999.jpg"), new byte[] { 4, 5, 6 }); // not in catalog
-            File.WriteAllBytes(Path.Combine(art, "89631139.exe"), new byte[] { 7, 8, 9 }); // disallowed extension
+            File.WriteAllBytes(Path.Combine(art, "99999999.jpg"), new byte[] { 4, 5, 6 }); // another numeric card id -> imported when importing all
+            File.WriteAllBytes(Path.Combine(art, "not_a_card.jpg"), new byte[] { 6, 7 });  // non-numeric -> ignored
+            File.WriteAllBytes(Path.Combine(art, "89631139.exe"), new byte[] { 7, 8, 9 }); // disallowed extension -> ignored
             File.WriteAllBytes(Path.Combine(vid, "89631139.mp4"), new byte[] { 10, 11 });
             File.WriteAllBytes(Path.Combine(frm, "card_frame00.png"), new byte[] { 12, 13 });
             File.WriteAllBytes(Path.Combine(frm, "evil.bat"), new byte[] { 14, 15 });
 
-            var res = ArtImporter.ImportMdpro3(src, packs, new[] { 89631139 });
+            var res = ArtImporter.ImportMdpro3(src, packs);
             Assert.IsTrue(res.Success, res.Error);
-            Assert.AreEqual(3, res.ImportedCount);
-            Assert.AreEqual(3, res.TotalFilesInDestination);
+            Assert.AreEqual(4, res.ImportedCount);
+            Assert.AreEqual(4, res.TotalFilesInDestination);
 
             string dest = Path.Combine(packs, ArtImporter.FolderMdpro3);
             Assert.IsTrue(File.Exists(Path.Combine(dest, "Cards", "89631139.jpg")));
+            Assert.IsTrue(File.Exists(Path.Combine(dest, "Cards", "99999999.jpg")));
             Assert.IsTrue(File.Exists(Path.Combine(dest, "Cards", "89631139.mp4")));
             Assert.IsTrue(File.Exists(Path.Combine(dest, "Cards", "Frames", "Normal.png")));
-            Assert.IsFalse(File.Exists(Path.Combine(dest, "Cards", "99999999.jpg")));
+            Assert.IsFalse(File.Exists(Path.Combine(dest, "Cards", "not_a_card.jpg")));
             Assert.IsFalse(File.Exists(Path.Combine(dest, "Cards", "89631139.exe")));
             Assert.IsFalse(File.Exists(Path.Combine(dest, "Cards", "Frames", "evil.bat")));
 
-            // Re-import overwrites matching file and preserves unrelated user file
+            // Re-import skips unchanged files (same name & size), overwrites changed files, and preserves unrelated user files
             File.WriteAllBytes(Path.Combine(dest, "user_note.txt"), new byte[] { 99 });
             File.WriteAllBytes(Path.Combine(art, "89631139.jpg"), new byte[] { 42, 43, 44, 45 });
-            var res2 = ArtImporter.ImportMdpro3(src, packs, new[] { 89631139 });
+            var res2 = ArtImporter.ImportMdpro3(src, packs);
             Assert.IsTrue(res2.Success, res2.Error);
+            Assert.AreEqual(1, res2.ImportedCount, "only the changed file should be copied");
+            Assert.AreEqual(3, res2.SkippedCount, "unchanged files should be skipped");
             Assert.AreEqual(new byte[] { 42, 43, 44, 45 }, File.ReadAllBytes(Path.Combine(dest, "Cards", "89631139.jpg")));
             Assert.IsTrue(File.Exists(Path.Combine(dest, "user_note.txt")));
-            Assert.AreEqual(4, ArtImporter.CountImportedFiles(dest));
+            Assert.AreEqual(5, ArtImporter.CountImportedFiles(dest));
 
             // Empty/wrong folder fails cleanly
             string emptySrc = Path.Combine(tmp, "Empty");
             Directory.CreateDirectory(emptySrc);
-            var bad = ArtImporter.ImportMdpro3(emptySrc, packs, new[] { 89631139 });
+            var bad = ArtImporter.ImportMdpro3(emptySrc, packs);
             Assert.IsFalse(bad.Success);
         }
         finally
@@ -190,5 +221,26 @@ public static class OcgModAndImporterChecks
         Assert.IsTrue(discovered.Any(p => p.id == "OcgScriptsEra" && p.kind == ModPackageKind.Mod), "OcgScriptsEra mod should be discovered");
         Assert.IsFalse(discovered.Any(p => p.id == ArtImporter.FolderMdpro3 || p.id == ArtImporter.FolderEraOcg),
             "Imported art folders under Mods/Assetpacks must be excluded from ModPackager");
+    }
+
+    [Test]
+    public static void DisabledCardModFlagsMissingDeckAndDiscardsSavedDuel()
+    {
+        var eraSave = new OcgDuelSave
+        {
+            mains = new[] { new uint[] { 59645 }, new uint[] { 59645 } },
+            extras = new[] { new uint[0], new uint[0] }
+        };
+        // Both mods disabled -> Catalog is null -> saved duel must be discarded
+        Assert.IsFalse(scr_System_CampaignManager.OcgDuelSaveCardsAvailable(eraSave, null),
+            "Saved duel must be discarded when no card catalog is loaded");
+
+        // Only OcgScripts enabled (OcgScriptsEra disabled) -> ERA card missing from catalog
+        var ocgOnlyCatalog = DeckCatalog.Load(Path.Combine(ProjectRoot, "Mods", "OcgScripts", "Cards"));
+        Assert.IsFalse(scr_System_CampaignManager.OcgDuelSaveCardsAvailable(eraSave, ocgOnlyCatalog),
+            "Saved ERA duel must be discarded when OcgScriptsEra is disabled");
+
+        Assert.Throws<JsonSerializationException>(() => ocgOnlyCatalog.Preview(@"{""main"":[{""id"":59645,""copies"":1}],""extra"":[]}"),
+            "Deck referencing missing ERA card IDs must throw JsonSerializationException so DuelDecks flags it with loadError");
     }
 }

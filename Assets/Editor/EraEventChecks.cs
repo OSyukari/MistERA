@@ -124,8 +124,8 @@ public class EraEventChecks
             "EraAlive", "EraLiveWin", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL", "EraGeneric", "EraTentacle", "EraSealedToys", "EraSugarRush",
             "EraASkyStriker", "EraSlime", "EraMIA", "EraBranded", "EraMatEvents" })
         {
-            var evDoc = Read($"Events/Sex/EraDuel_nsfw/{prefix}_Events.json");
-            var locDoc = Read($"Events/Sex/EraDuel_nsfw/{prefix}_Events_loc.json")["Dictionary"]["Entries"];
+            var evDoc = JObject.Parse(File.ReadAllText(Path.Combine(EraDuelEventsDir(), $"{prefix}_Events.json")));
+            var locDoc = JObject.Parse(File.ReadAllText(Path.Combine(EraDuelEventsDir(), $"{prefix}_Events_loc.json")))["Dictionary"]["Entries"];
             var list = evDoc["Events"]["list"];
             Assert.IsNotEmpty(list, prefix);
             foreach (var ev in list)
@@ -299,7 +299,7 @@ public class EraEventChecks
     {
         var coms = LoadSexComReqs();
         var errors = new List<string>();
-        string dir = Path.Combine(Application.dataPath, "..", "Data", "Events", "Sex", "EraDuel_nsfw");
+        string dir = EraDuelEventsDir();
         foreach (var file in Directory.GetFiles(dir, "*_Events.json"))
         {
             var doc = JObject.Parse(File.ReadAllText(file));
@@ -329,13 +329,19 @@ public class EraEventChecks
         Assert.IsEmpty(errors, string.Join("\n", errors));
     }
 
+    static string EraDuelEventsDir()
+    {
+        string modDir = Path.Combine(Application.dataPath, "..", "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        return Directory.Exists(modDir) ? modDir : Path.Combine(Application.dataPath, "..", "Data", "Events", "Sex", "EraDuel_nsfw");
+    }
+
     static Dictionary<string, List<JToken>> cachedEventsByTriggerKey;
 
     static Dictionary<string, List<JToken>> LoadEventsByTriggerKey()
     {
         if (cachedEventsByTriggerKey != null) return cachedEventsByTriggerKey;
         var map = new Dictionary<string, List<JToken>>(StringComparer.Ordinal);
-        string dir = Path.Combine(Application.dataPath, "..", "Data", "Events", "Sex", "EraDuel_nsfw");
+        string dir = EraDuelEventsDir();
         foreach (var file in Directory.GetFiles(dir, "*_Events.json"))
         {
             var doc = JObject.Parse(File.ReadAllText(file));

@@ -1,0 +1,44 @@
+{
+  "name": "碧蓝档案·千年科学学园",
+  "ruleset": "NoRules",
+  "description": "30-card ERAOCG Millennium Science School (Seminar + C&C). Cycle C&C monsters through the S/T Zone, climb Seminar Links to fill your BackRow, and protect System: Abi-Eshuh Toki with Rio -> Neru and hand-trap Thus Spoke the Rationalist.",
+  "signatures": [16003, 6008, 6007],
+  "goals": [
+    {
+      "name": "Abi-Eshuh + Seminar Backrow",
+      "requirements": [
+        { "cardId": 16003, "count": 1, "zone": "Monster", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 6008, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 6007, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 6004, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 }
+      ],
+      "actionHints": [
+        { "cardId": 6002, "effectId": "placeCC", "targetId": 6003 },
+        { "cardId": 6003, "effectId": "deployFromBackRow", "targetId": 0 },
+        { "cardId": 6001, "effectId": "searchST", "targetId": 0 },
+        { "cardId": 65901, "effectId": "placeLv10Fairy", "targetId": 6004 },
+        { "cardId": 6008, "effectId": "linkMaterialPlace", "targetId": 6008 }
+      ]
+    }
+  ],
+  "main": [
+    { "id": 6000, "copies": 3 },
+    { "id": 6001, "copies": 3 },
+    { "id": 6002, "copies": 3 },
+    { "id": 6003, "copies": 2 },
+    { "id": 6004, "copies": 2 },
+    { "id": 65900, "copies": 3 },
+    { "id": 65901, "copies": 3 },
+    { "id": 85900, "copies": 2 },
+    { "id": 14558128, "copies": 3 },
+    { "id": 10045474, "copies": 3 },
+    { "id": 97268402, "copies": 3 }
+  ],
+  "extra": [
+    { "id": 6005, "copies": 2 },
+    { "id": 6006, "copies": 2 },
+    { "id": 6007, "copies": 2 },
+    { "id": 6008, "copies": 2 },
+    { "id": 16003, "copies": 2 }
+  ]
+}

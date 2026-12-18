@@ -5,6 +5,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using Newtonsoft.Json.Linq;
+using UnityEngine;
 
 namespace MistEra.Duels
 {
@@ -44,6 +45,14 @@ namespace MistEra.Duels
             @"^(?<id>\d+)(?<suffix>_DUEL.*)?\.(?<ext>png|jpg|webp)$",
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+        static readonly Regex MdproNumericImageRegex = new Regex(
+            @"^(?<id>\d+)\.(?<ext>jpg|png)$",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        static readonly Regex MdproNumericVideoRegex = new Regex(
+            @"^(?<id>\d+)\.mp4$",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
         static readonly Regex DigitsRegex = new Regex(@"\d+", RegexOptions.Compiled);
 
         public sealed class ImportResult
@@ -52,6 +61,7 @@ namespace MistEra.Duels
             public string Error;
             public string DestinationPath;
             public int ImportedCount;
+            public int SkippedCount;
             public int TotalFilesInDestination;
         }
 
@@ -95,7 +105,7 @@ namespace MistEra.Duels
         public static ImportResult ImportMdpro3(
             string sourceRoot,
             string assetPacksRoot,
-            IEnumerable<int> catalogCardIds,
+            IEnumerable<int> catalogCardIds = null,
             Action<int, int> onProgress = null)
         {
             var result = new ImportResult();
@@ -121,47 +131,56 @@ namespace MistEra.Duels
                 return result;
             }
 
-            var printIds = new HashSet<int>();
+            HashSet<int> filterIds = null;
             if (catalogCardIds != null)
             {
+                filterIds = new HashSet<int>();
                 foreach (int id in catalogCardIds)
-                    if (id > 0) printIds.Add(id);
-            }
-            if (printIds.Count == 0)
-            {
-                result.Error = "No card catalog IDs available to match.";
-                return result;
+                    if (id > 0) filterIds.Add(id);
+                if (filterIds.Count == 0)
+                {
+                    result.Error = "No card catalog IDs available to match.";
+                    return result;
+                }
             }
 
             string cardsDir = Path.Combine(destRoot, "Cards");
             string framesDir = Path.Combine(cardsDir, "Frames");
             var copies = new List<KeyValuePair<string, string>>();
 
-            // Card still images
-            foreach (int id in printIds)
+            // Card still images: strictly numeric <id>.jpg / <id>.png (.jpg preferred over .png per id).
+            var cardImages = new Dictionary<int, KeyValuePair<string, string>>();
+            foreach (var file in new DirectoryInfo(artDir).EnumerateFiles())
             {
-                string key = id.ToString(CultureInfo.InvariantCulture);
-                foreach (string ext in MdproCardExtensions)
-                {
-                    string candidate = Path.Combine(artDir, key + ext);
-                    if (IsSafeNonEmptyFile(candidate))
-                    {
-                        copies.Add(new KeyValuePair<string, string>(candidate, Path.Combine(cardsDir, key + ext)));
-                        break;
-                    }
-                }
+                if (!IsSafeNonEmptyFile(file)) continue;
+                var m = MdproNumericImageRegex.Match(file.Name);
+                if (!m.Success) continue;
+                if (!int.TryParse(m.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id) || id <= 0) continue;
+                if (filterIds != null && !filterIds.Contains(id)) continue;
+                string ext = "." + m.Groups["ext"].Value.ToLowerInvariant();
+                if (cardImages.TryGetValue(id, out var existing) && existing.Value == ".jpg") continue;
+                cardImages[id] = new KeyValuePair<string, string>(file.FullName, ext);
+            }
+            foreach (var kv in cardImages)
+            {
+                string key = kv.Key.ToString(CultureInfo.InvariantCulture);
+                copies.Add(new KeyValuePair<string, string>(kv.Value.Key, Path.Combine(cardsDir, key + kv.Value.Value)));
             }
 
-            // MDPro3 animated card videos
+            // MDPro3 animated card videos: strictly numeric <id>.mp4.
             string videoDir = Path.Combine(srcFull, "Video", "Art");
             if (Directory.Exists(videoDir) && !IsReparsePoint(videoDir))
             {
-                foreach (int id in printIds)
+                foreach (var file in new DirectoryInfo(videoDir).EnumerateFiles("*.mp4"))
                 {
-                    string key = id.ToString(CultureInfo.InvariantCulture);
-                    string candidate = Path.Combine(videoDir, key + ".mp4");
-                    if (IsSafeNonEmptyFile(candidate))
-                        copies.Add(new KeyValuePair<string, string>(candidate, Path.Combine(cardsDir, key + ".mp4")));
+                    if (!IsSafeNonEmptyFile(file)) continue;
+                    var m = MdproNumericVideoRegex.Match(file.Name);
+                    if (!m.Success) continue;
+                    if (!int.TryParse(m.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id) || id <= 0) continue;
+                    if (filterIds != null && !filterIds.Contains(id)) continue;
+                    copies.Add(new KeyValuePair<string, string>(
+                        file.FullName,
+                        Path.Combine(cardsDir, id.ToString(CultureInfo.InvariantCulture) + ".mp4")));
                 }
             }
 
@@ -203,11 +222,109 @@ namespace MistEra.Duels
                 return result;
             }
 
-            ExecuteCopies(destRoot, copies, onProgress);
+            ExecuteCopies(destRoot, copies, onProgress, out int copied, out int skipped);
             result.Success = true;
-            result.ImportedCount = copies.Count;
+            result.ImportedCount = copied;
+            result.SkippedCount = skipped;
             result.TotalFilesInDestination = CountImportedFiles(destRoot);
             return result;
+        }
+
+        /// <summary>
+        /// Main-thread helper that extracts the 12 allowlisted card frame and card back textures from MDPro3's
+        /// Unity 6 texture_assets_all.bundle into Mods/Assetpacks/_DuelArt/Cards/Frames/*.png.
+        /// Skips any frame already present (loose or previously extracted). Safe no-op if the bundle is absent.
+        /// </summary>
+        public static void ImportMdpro3BundledFrames(string sourceRoot, string assetPacksRoot, out int imported, out int skipped)
+        {
+            imported = 0;
+            skipped = 0;
+            if (!TryValidateSource(sourceRoot, out string srcFull, out _)) return;
+            string destRoot = TargetPath(assetPacksRoot, KindMdpro3);
+            if (!TryValidateDestinationRoot(assetPacksRoot, destRoot, out _)) return;
+
+            string bundlePath = Path.Combine(srcFull, "MDPro3_Data", "StandaloneWindows64", "MDPro3", "texture_assets_all.bundle");
+            if (!IsSafeNonEmptyFile(bundlePath)) return;
+
+            string framesDir = Path.Combine(destRoot, "Cards", "Frames");
+            var needed = new List<KeyValuePair<string, string>>();
+            foreach (var pair in FrameNames)
+            {
+                bool exists = false;
+                foreach (string ext in ImageExtensions)
+                {
+                    if (IsSafeNonEmptyFile(Path.Combine(framesDir, pair.Key + ext))) { exists = true; break; }
+                }
+                if (exists) skipped++;
+                else needed.Add(pair);
+            }
+            if (needed.Count == 0) return;
+
+            AssetBundle bundle = null;
+            try
+            {
+                bundle = AssetBundle.LoadFromFile(bundlePath);
+                if (bundle == null) return;
+
+                // Map base asset name -> full asset path inside the bundle for fast lookup.
+                var assetByStem = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                string[] allNames = bundle.GetAllAssetNames();
+                for (int i = 0; i < allNames.Length; i++)
+                {
+                    string stem = Path.GetFileNameWithoutExtension(allNames[i]);
+                    if (!string.IsNullOrEmpty(stem) && !assetByStem.ContainsKey(stem))
+                        assetByStem[stem] = allNames[i];
+                }
+
+                Directory.CreateDirectory(framesDir);
+                if (IsReparsePoint(framesDir)) return;
+
+                foreach (var pair in needed)
+                {
+                    string assetPath = assetByStem.TryGetValue(pair.Value, out string full) ? full : pair.Value;
+                    Texture2D tex = bundle.LoadAsset<Texture2D>(assetPath);
+                    if (tex == null) continue;
+                    byte[] png = EncodeTextureToPng(tex);
+                    if (png == null || png.Length == 0) continue;
+
+                    string dst = Path.GetFullPath(Path.Combine(framesDir, pair.Key + ".png"));
+                    if (!IsInsideRoot(destRoot, dst)) continue;
+                    if (File.Exists(dst) && IsReparsePoint(dst)) continue;
+                    File.WriteAllBytes(dst, png);
+                    imported++;
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"MDPro3 bundled frame import skipped: {e.Message}");
+            }
+            finally
+            {
+                if (bundle != null) bundle.Unload(true);
+            }
+        }
+
+        static byte[] EncodeTextureToPng(Texture2D source)
+        {
+            if (source == null || source.width <= 0 || source.height <= 0) return null;
+            RenderTexture rt = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            RenderTexture prev = RenderTexture.active;
+            Texture2D readable = null;
+            try
+            {
+                Graphics.Blit(source, rt);
+                RenderTexture.active = rt;
+                readable = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false, false);
+                readable.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
+                readable.Apply(false, false);
+                return readable.EncodeToPNG();
+            }
+            finally
+            {
+                RenderTexture.active = prev;
+                RenderTexture.ReleaseTemporary(rt);
+                if (readable != null) UnityEngine.Object.DestroyImmediate(readable);
+            }
         }
 
         public static ImportResult ImportEraOcg(
@@ -323,9 +440,10 @@ namespace MistEra.Duels
                 return result;
             }
 
-            ExecuteCopies(destRoot, copies, onProgress);
+            ExecuteCopies(destRoot, copies, onProgress, out int copied, out int skipped);
             result.Success = true;
-            result.ImportedCount = copies.Count;
+            result.ImportedCount = copied;
+            result.SkippedCount = skipped;
             result.TotalFilesInDestination = CountImportedFiles(destRoot);
             return result;
         }
@@ -359,6 +477,8 @@ namespace MistEra.Duels
             string iconTo = iconObj?["to"]?.ToString() ?? "";
             string unhandledTo = root["unhandledTo"]?.ToString() ?? "";
 
+            const string suffixPattern = @"(?<suffix>(?:[ _]?\(?\d+\)?)?)\.(?<ext>webp|png|jpg)$";
+
             var rules = new List<EraRule>();
             if (root["rules"] is JArray rulesArr)
             {
@@ -370,8 +490,23 @@ namespace MistEra.Duels
                     var targets = ReadStringList(obj["to"]);
                     if (targets.Count == 0) continue;
                     var from = obj["from"] != null ? ReadStringList(obj["from"]) : null;
-                    rules.Add(new EraRule { Code = code, From = from, Targets = targets });
+                    rules.Add(new EraRule
+                    {
+                        Code = code,
+                        From = from,
+                        Targets = targets,
+                        Regex = new Regex(@"^(?<num>\d+)_" + Regex.Escape(code) + suffixPattern, RegexOptions.IgnoreCase | RegexOptions.Compiled)
+                    });
                 }
+            }
+
+            // Pre-index aliases by target character so lookup is O(1) instead of scanning aliasOf per character.
+            var aliasesForChar = new Dictionary<int, List<int>>();
+            foreach (var kv in aliasOf)
+            {
+                if (!aliasesForChar.TryGetValue(kv.Value, out var list))
+                    aliasesForChar[kv.Value] = list = new List<int>();
+                list.Add(kv.Key);
             }
 
             var characters = new SortedSet<int>();
@@ -388,29 +523,35 @@ namespace MistEra.Duels
                         characters.Add(GetCharacter(id));
                 }
             }
+
+            // Pre-index CHARA / FACE icon folders ONCE by character ID (avoids O(characters * files) disk re-scans).
+            var facesByCharacter = new Dictionary<int, List<FileInfo>>();
             if (!string.IsNullOrEmpty(iconCode))
             {
-                var iconScanRegex = new Regex(@"^(\d+)_" + Regex.Escape(iconCode), RegexOptions.IgnoreCase);
+                var iconScanRegex = new Regex(@"^(\d+)_" + Regex.Escape(iconCode), RegexOptions.IgnoreCase | RegexOptions.Compiled);
                 foreach (string rel in iconFrom)
                 {
                     foreach (var img in EnumerateSafeImages(Path.Combine(resourcesDir, rel), false))
                     {
                         var m = iconScanRegex.Match(img.Name);
-                        if (m.Success && int.TryParse(m.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id))
-                            characters.Add(GetCharacter(id));
+                        if (!m.Success) continue;
+                        if (!int.TryParse(m.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id)) continue;
+                        int ch = GetCharacter(id);
+                        characters.Add(ch);
+                        if (!facesByCharacter.TryGetValue(ch, out var list))
+                            facesByCharacter[ch] = list = new List<FileInfo>();
+                        list.Add(img);
                     }
                 }
             }
 
-            const string suffixPattern = @"(?<suffix>(?:[ _]?\(?\d+\)?)?)\.(?<ext>webp|png|jpg)$";
-
             foreach (int n in characters)
             {
                 var sourceNumbers = new List<int> { n };
-                foreach (var kv in aliasOf)
-                    if (kv.Value == n) sourceNumbers.Add(kv.Key);
+                if (aliasesForChar.TryGetValue(n, out var mappedAliases))
+                    sourceNumbers.AddRange(mappedAliases);
+                var sourceNumberSet = new HashSet<int>(sourceNumbers);
 
-                string numPattern = "(?<num>" + string.Join("|", sourceNumbers) + ")";
                 var defaultDirs = new List<string>();
                 var defaultFiles = new List<FileInfo>();
                 foreach (int s in sourceNumbers)
@@ -430,9 +571,10 @@ namespace MistEra.Duels
                 for (int r = 0; r < rules.Count; r++)
                 {
                     var rule = rules[r];
-                    var ruleFiles = new List<FileInfo>();
+                    var ruleFiles = defaultFiles;
                     if (rule.From != null)
                     {
+                        ruleFiles = new List<FileInfo>();
                         var seenDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                         foreach (string pat in rule.From)
                         {
@@ -443,19 +585,17 @@ namespace MistEra.Duels
                             }
                         }
                     }
-                    else
-                    {
-                        ruleFiles = defaultFiles;
-                    }
 
-                    var rx = new Regex("^" + numPattern + "_" + Regex.Escape(rule.Code) + suffixPattern, RegexOptions.IgnoreCase);
+                    if (ruleFiles.Count == 0) continue;
+                    var rx = rule.Regex;
                     foreach (var file in ruleFiles)
                     {
                         if (matched.Contains(file.FullName)) continue;
                         var m = rx.Match(file.Name);
                         if (!m.Success) continue;
+                        if (!int.TryParse(m.Groups["num"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int srcNum)) continue;
+                        if (!sourceNumberSet.Contains(srcNum)) continue;
                         matched.Add(file.FullName);
-                        int srcNum = int.Parse(m.Groups["num"].Value, CultureInfo.InvariantCulture);
                         int srcIdx = sourceNumbers.IndexOf(srcNum);
                         string suffix = m.Groups["suffix"].Value;
                         string ext = m.Groups["ext"].Value.ToLowerInvariant();
@@ -511,17 +651,10 @@ namespace MistEra.Duels
                     }
                 }
 
-                // Icon: <n>_FACE
-                if (!string.IsNullOrEmpty(iconCode) && !string.IsNullOrEmpty(iconTo))
+                // Icon: <n>_FACE (served from pre-indexed facesByCharacter)
+                if (!string.IsNullOrEmpty(iconCode) && !string.IsNullOrEmpty(iconTo) &&
+                    facesByCharacter.TryGetValue(n, out var faces) && faces.Count > 0)
                 {
-                    var faceRegex = new Regex("^" + numPattern + "_" + Regex.Escape(iconCode), RegexOptions.IgnoreCase);
-                    var faces = new List<FileInfo>();
-                    foreach (string rel in iconFrom)
-                    {
-                        foreach (var img in EnumerateSafeImages(Path.Combine(resourcesDir, rel), false))
-                            if (faceRegex.IsMatch(img.Name)) faces.Add(img);
-                    }
-
                     FileInfo mainFace = null;
                     foreach (int s in sourceNumbers)
                     {
@@ -586,10 +719,13 @@ namespace MistEra.Duels
             }
         }
 
-        static void ExecuteCopies(string destRoot, List<KeyValuePair<string, string>> copies, Action<int, int> onProgress)
+        static void ExecuteCopies(string destRoot, List<KeyValuePair<string, string>> copies, Action<int, int> onProgress, out int copied, out int skipped)
         {
+            copied = 0;
+            skipped = 0;
             string rootFull = Path.GetFullPath(destRoot);
             Directory.CreateDirectory(rootFull);
+            var createdDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { rootFull };
             int total = copies.Count;
             for (int i = 0; i < total; i++)
             {
@@ -598,15 +734,28 @@ namespace MistEra.Duels
                 if (!IsInsideRoot(rootFull, dst))
                     throw new InvalidOperationException("Refusing to write outside target asset pack folder: " + dst);
                 string parent = Path.GetDirectoryName(dst);
-                if (!string.IsNullOrEmpty(parent))
+                if (!string.IsNullOrEmpty(parent) && createdDirs.Add(parent))
                 {
                     Directory.CreateDirectory(parent);
                     if (IsReparsePoint(parent))
                         throw new InvalidOperationException("Refusing to write through a linked folder: " + parent);
                 }
-                if (File.Exists(dst) && IsReparsePoint(dst))
-                    throw new InvalidOperationException("Refusing to overwrite a linked file: " + dst);
+                var dstInfo = new FileInfo(dst);
+                if (dstInfo.Exists)
+                {
+                    if ((dstInfo.Attributes & FileAttributes.ReparsePoint) != 0)
+                        throw new InvalidOperationException("Refusing to overwrite a linked file: " + dst);
+                    var srcInfo = new FileInfo(src);
+                    if (srcInfo.Exists && dstInfo.Length == srcInfo.Length)
+                    {
+                        skipped++;
+                        if (onProgress != null && (i == total - 1 || (i & 63) == 0))
+                            onProgress(i + 1, total);
+                        continue;
+                    }
+                }
                 File.Copy(src, dst, overwrite: true);
+                copied++;
                 if (onProgress != null && (i == total - 1 || (i & 31) == 0))
                     onProgress(i + 1, total);
             }
@@ -782,6 +931,7 @@ namespace MistEra.Duels
             public string Code;
             public List<string> From;
             public List<string> Targets;
+            public Regex Regex;
         }
     }
 }

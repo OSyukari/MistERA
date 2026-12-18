@@ -11,8 +11,70 @@ namespace MistEra.Duels
     public sealed class DeckCatalog
     {
         // Enumerate regular files only. Never follow a linked directory out of the deck tree.
+        // Scans root (including Custom/ when requested) plus enabled mods' Presets/Decks folders.
         public static IEnumerable<string> PresetFiles(string root, bool includeCustom = false,
             Action<string, Exception> failed = null)
+        {
+            foreach (var file in EnumeratePresetTree(root, includeCustom, failed))
+                yield return file;
+            foreach (var modRoot in ModPresetRoots(root))
+                foreach (var file in EnumeratePresetTree(modRoot, false, failed))
+                    yield return file;
+        }
+
+        internal static List<string> ModPresetRoots(string coreRoot)
+        {
+            var roots = new List<string>();
+#if !DUEL_BRIDGE && !DUEL_DIAGNOSTICS
+            var mods = scr_System_Serializer.current?.Mods;
+            if (mods != null)
+            {
+                for (int i = 0; i < mods.Count; i++)
+                {
+                    var mod = mods[i];
+                    if (mod == null || !mod.enabled || string.IsNullOrEmpty(mod.presetsPath)) continue;
+                    string decks = Path.Combine(mod.presetsPath, "Decks");
+                    if (Directory.Exists(decks)) roots.Add(decks);
+                }
+                return roots;
+            }
+#endif
+            if (!string.IsNullOrEmpty(coreRoot))
+            {
+                string full = Path.GetFullPath(coreRoot);
+                string parent = Path.GetDirectoryName(full);
+                if (!string.IsNullOrEmpty(parent) &&
+                    string.Equals(Path.GetFileName(full), "Decks", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(Path.GetFileName(parent), "Presets", StringComparison.OrdinalIgnoreCase))
+                {
+                    string projectRoot = Path.GetDirectoryName(parent);
+                    if (!string.IsNullOrEmpty(projectRoot))
+                    {
+                        string ocg = Path.Combine(projectRoot, "Mods", "OcgScripts", "Presets", "Decks");
+                        string era = Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Presets", "Decks");
+                        if (Directory.Exists(ocg)) roots.Add(ocg);
+                        if (Directory.Exists(era)) roots.Add(era);
+                    }
+                }
+            }
+            return roots;
+        }
+
+        internal static string RelativePresetPath(string coreRoot, string file)
+        {
+            string fullFile = Path.GetFullPath(file);
+            foreach (var modRoot in ModPresetRoots(coreRoot))
+            {
+                string norm = Path.GetFullPath(modRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                    + Path.DirectorySeparatorChar;
+                if (fullFile.StartsWith(norm, StringComparison.OrdinalIgnoreCase))
+                    return Path.GetRelativePath(modRoot, fullFile).Replace('\\', '/');
+            }
+            return Path.GetRelativePath(coreRoot, fullFile).Replace('\\', '/');
+        }
+
+        static IEnumerable<string> EnumeratePresetTree(string root, bool includeCustom,
+            Action<string, Exception> failed)
         {
             var pending = new Stack<string>();
             pending.Push(root);
@@ -117,18 +179,47 @@ namespace MistEra.Duels
 
         public static DeckCatalog Load(string cardsDirectory)
         {
-            var modules = new Dictionary<string, JObject>(StringComparer.Ordinal);
-            foreach (var path in Directory.GetFiles(cardsDirectory, "*.json", SearchOption.AllDirectories))
+            var roots = new List<string>();
+            if (Directory.Exists(cardsDirectory))
             {
-                if (IsLocalizationPath(cardsDirectory, path)) continue;
-                var root = Parse(File.ReadAllText(path));
-                if (!(root["Cards"]?["modules"] is JObject entries))
-                    throw new JsonSerializationException("Expected Cards.modules in " + path);
-                foreach (var entry in entries.Properties())
+                roots.Add(cardsDirectory);
+            }
+            else
+            {
+                string full = Path.GetFullPath(cardsDirectory);
+                string parent = Path.GetDirectoryName(full);
+                if (!string.IsNullOrEmpty(parent) &&
+                    string.Equals(Path.GetFileName(full), "Cards", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(Path.GetFileName(parent), "Data", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (!(entry.Value is JObject body) || modules.ContainsKey(entry.Name))
-                        throw new JsonSerializationException("Invalid or duplicate module " + entry.Name);
-                    modules.Add(entry.Name, body);
+                    string projectRoot = Path.GetDirectoryName(parent);
+                    if (!string.IsNullOrEmpty(projectRoot))
+                    {
+                        string ocg = Path.Combine(projectRoot, "Mods", "OcgScripts", "Cards");
+                        string era = Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards");
+                        if (Directory.Exists(ocg)) roots.Add(ocg);
+                        if (Directory.Exists(era)) roots.Add(era);
+                    }
+                }
+            }
+            if (roots.Count == 0)
+                throw new DirectoryNotFoundException("Card directory not found: " + cardsDirectory);
+
+            var modules = new Dictionary<string, JObject>(StringComparer.Ordinal);
+            foreach (var rootDir in roots)
+            {
+                foreach (var path in Directory.GetFiles(rootDir, "*.json", SearchOption.AllDirectories))
+                {
+                    if (IsLocalizationPath(rootDir, path)) continue;
+                    var root = Parse(File.ReadAllText(path));
+                    if (!(root["Cards"]?["modules"] is JObject entries))
+                        throw new JsonSerializationException("Expected Cards.modules in " + path);
+                    foreach (var entry in entries.Properties())
+                    {
+                        if (!(entry.Value is JObject body) || modules.ContainsKey(entry.Name))
+                            throw new JsonSerializationException("Invalid or duplicate module " + entry.Name);
+                        modules.Add(entry.Name, body);
+                    }
                 }
             }
             return FromModules(modules);

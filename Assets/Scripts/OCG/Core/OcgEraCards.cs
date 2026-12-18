@@ -190,9 +190,24 @@ namespace MistEra.Duels.Ocg
             return list?.ToArray();
         }
 
-        // Catalog JSON (Data/Cards/**/*.json: Cards.modules.<name>.data[]) -> cards, for hosts without DuelCatalog.
+        // Catalog JSON (Mods/OcgScripts*/Cards/**/*.json or legacy Data/Cards/**/*.json) -> cards, for hosts without DuelCatalog.
         public static IEnumerable<OcgCatalogCard> ReadCatalogJson(string path)
         {
+            if (!File.Exists(path))
+            {
+                string full = Path.GetFullPath(path);
+                string marker = Path.DirectorySeparatorChar + "Data" + Path.DirectorySeparatorChar + "Cards" + Path.DirectorySeparatorChar;
+                int idx = full.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
+                if (idx >= 0)
+                {
+                    string projectRoot = full.Substring(0, idx);
+                    string rel = full.Substring(idx + marker.Length);
+                    string modEra = Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards", rel);
+                    string modOcg = Path.Combine(projectRoot, "Mods", "OcgScripts", "Cards", rel);
+                    if (File.Exists(modEra)) path = modEra;
+                    else if (File.Exists(modOcg)) path = modOcg;
+                }
+            }
             var root = JObject.Parse(File.ReadAllText(path));
             if (!(root["Cards"]?["modules"] is JObject modules)) yield break;
             foreach (var module in modules.Properties())

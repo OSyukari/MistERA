@@ -13,15 +13,20 @@ public static class DuelNameChecks
 {
     public static void Run()
     {
-        string root = Path.Combine(Application.dataPath, "..", "Data", "Cards");
+        string projectRoot = Path.Combine(Application.dataPath, "..");
+        string root = Path.Combine(projectRoot, "Data", "Cards");
+        string ocgRoot = Directory.Exists(Path.Combine(projectRoot, "Mods", "OcgScripts", "Cards"))
+            ? Path.Combine(projectRoot, "Mods", "OcgScripts", "Cards") : root;
+        string eraRoot = Directory.Exists(Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards"))
+            ? Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards") : root;
         var catalog = DeckCatalog.Load(root);
         var cards = catalog.FromJson(@"{""main"":[],""extra"":[]}").data;
         var ocgTranslation = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(
-            Path.Combine(root, "OCG", "Localization", "duel_cards_loc.json"))).Dictionary;
+            Path.Combine(ocgRoot, "OCG", "Localization", "duel_cards_loc.json"))).Dictionary;
         var eraTranslation = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(
-            Path.Combine(root, "ERAOCG_nsfw", "Localization", "duel_cards_nsfw_loc.json"))).Dictionary;
+            Path.Combine(eraRoot, "ERAOCG_nsfw", "Localization", "duel_cards_nsfw_loc.json"))).Dictionary;
         var originalTranslation = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(
-            Path.Combine(root, "ERAOCG_original", "Localization", "duel_cards_original_loc.json"))).Dictionary;
+            Path.Combine(eraRoot, "ERAOCG_original", "Localization", "duel_cards_original_loc.json"))).Dictionary;
         var translation = new Dictionary_Index();
         translation.MergeWith(ocgTranslation);
         translation.MergeWith(eraTranslation);

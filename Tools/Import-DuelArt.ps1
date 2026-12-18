@@ -30,26 +30,32 @@ if ([IO.Directory]::Exists((Join-Path $art 'Picture/Art'))) {
 }
 if (![IO.Directory]::Exists($art)) { throw "Expected a folder at $art" }
 $root = (Resolve-Path -LiteralPath $GameRoot).ProviderPath
-$definitions = Join-Path $root 'Data/Cards'
+$definitionDirs = @(
+    (Join-Path $root 'Data/Cards'),
+    (Join-Path $root 'Mods/OcgScripts/Cards'),
+    (Join-Path $root 'Mods/OcgScriptsEra/Cards')
+) | Where-Object { [IO.Directory]::Exists($_) }
 $ids = [Collections.Generic.SortedSet[int]]::new()
 # Alternate prints are separate artwork files for the same card definition.
 $prints = [Collections.Generic.SortedSet[int]]::new()
-foreach ($file in Get-ChildItem -LiteralPath $definitions -Recurse -File -Filter '*.json') {
-    if ($file.Directory.Name -ieq 'Localization') { continue }
-    $catalog = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable
-    if (!$catalog.ContainsKey('Cards') -or !$catalog.Cards.ContainsKey('modules')) { continue }
-    foreach ($module in $catalog.Cards.modules.Values) {
-        foreach ($card in $module.data) {
-            $id = [int]$card.id
-            if ($id -le 0 -or !$ids.Add($id)) { throw "Invalid or duplicate card ID $id in $file" }
-            [void]$prints.Add($id)
-            if ($card.ContainsKey('alternateArt') -and $null -ne $card.alternateArt) {
-                foreach ($print in $card.alternateArt) { if ([int]$print -gt 0) { [void]$prints.Add([int]$print) } }
+foreach ($definitions in $definitionDirs) {
+    foreach ($file in Get-ChildItem -LiteralPath $definitions -Recurse -File -Filter '*.json') {
+        if ($file.Directory.Name -ieq 'Localization') { continue }
+        $catalog = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable
+        if (!$catalog.ContainsKey('Cards') -or !$catalog.Cards.ContainsKey('modules')) { continue }
+        foreach ($module in $catalog.Cards.modules.Values) {
+            foreach ($card in $module.data) {
+                $id = [int]$card.id
+                if ($id -le 0 -or !$ids.Add($id)) { throw "Invalid or duplicate card ID $id in $file" }
+                [void]$prints.Add($id)
+                if ($card.ContainsKey('alternateArt') -and $null -ne $card.alternateArt) {
+                    foreach ($print in $card.alternateArt) { if ([int]$print -gt 0) { [void]$prints.Add([int]$print) } }
+                }
             }
         }
     }
 }
-if ($ids.Count -eq 0) { throw "No card definitions in $definitions" }
+if ($ids.Count -eq 0) { throw "No card definitions found under Data/Cards or Mods/OcgScripts*/Cards" }
 
 $mods = Join-Path $root 'Mods'
 $mod = Join-Path $mods 'DuelArt'

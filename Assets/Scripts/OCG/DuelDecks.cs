@@ -1116,13 +1116,13 @@ namespace MistEra.Duels
                     bool privatePreset = !custom && file.StartsWith(customDir + Path.DirectorySeparatorChar,
                         StringComparison.OrdinalIgnoreCase);
                     string relative = privatePreset || !keys.Add((custom ? "Custom/" : "Default/") + name)
-                        ? Path.GetRelativePath(root, file).Replace('\\', '/') : null;
+                        ? DeckCatalog.RelativePresetPath(root, file) : null;
                     result.Add(new Entry(name, custom, source, deck, relative, privatePreset ? null : file));
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is JsonException)
                 {
                     if (includeErrors)
-                        result.Add(new Entry(Path.GetRelativePath(root, file).Replace('\\', '/'), custom, ex.Message));
+                        result.Add(new Entry(DeckCatalog.RelativePresetPath(root, file), custom, ex.Message));
                     failed?.Invoke(file, ex);
                 }
             }

@@ -171,13 +171,23 @@ namespace MistEra.Updates
             {
                 Text(pair.Key, "package id");
                 Require(pair.Value != null && pair.Value.name != null && pair.Value.description != null &&
-                    pair.Value.name.Count <= 32 && pair.Value.description.Count <= 32, "Invalid package text: " + pair.Key);
+                    pair.Value.name.Count <= 32 && pair.Value.description.Count <= 32 &&
+                    (pair.Value.updateNote == null || pair.Value.updateNote.Count <= 32), "Invalid package text: " + pair.Key);
                 foreach (var name in pair.Value.name) { Text(name.Key, "language", 32); Text(name.Value, "name"); }
                 foreach (var description in pair.Value.description)
                 {
                     Text(description.Key, "language", 32);
                     Require(!string.IsNullOrWhiteSpace(description.Value) && description.Value.Length <= 8000 &&
                         !description.Value.Any(c => char.IsControl(c) && c != '\n' && c != '\r' && c != '\t'), "Invalid description: " + pair.Key);
+                }
+                if (pair.Value.updateNote != null)
+                {
+                    foreach (var note in pair.Value.updateNote)
+                    {
+                        Text(note.Key, "language", 32);
+                        Require(!string.IsNullOrWhiteSpace(note.Value) && note.Value.Length <= 8000 &&
+                            !note.Value.Any(c => char.IsControl(c) && c != '\n' && c != '\r' && c != '\t'), "Invalid updateNote: " + pair.Key);
+                    }
                 }
             }
         }

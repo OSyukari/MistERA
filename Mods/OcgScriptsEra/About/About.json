@@ -1,6 +1,6 @@
 {
   "ModID": "mist.ocg.scripts.era",
-  "version": "1.0.0",
+  "version": "261217",
   "name": "mod_ocg_scripts_era_name",
   "description": "mod_ocg_scripts_era_desc",
   "author": "MistEra",
@@ -8,6 +8,7 @@
     "mist.ocg.scripts"
   ],
   "ArtImporter": "eraocg",
+  "OptionalInSave": true,
   "Dictionary": {
     "Entries": {
       "zh-cn": {

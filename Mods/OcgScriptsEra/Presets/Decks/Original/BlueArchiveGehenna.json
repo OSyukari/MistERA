@@ -1,0 +1,46 @@
+{
+  "name": "碧蓝档案·格赫娜学园",
+  "ruleset": "NoRules",
+  "description": "30-card ERAOCG Gehenna Academy (Gourmet Research + Hot Springs Dept + Prefect Team). Destroy cards in Deck/Hand/Field to level-boost into Rank 6 Xyz (Ako, Haruna, Kasumi), hit 5+ destructions to summon Hina & Awaken Ako, and back it up with Finale: Destroyer.",
+  "signatures": [6034, 6033, 6028],
+  "goals": [
+    {
+      "name": "Awakened Ako + Rank 6 Xyz + Destroyer",
+      "requirements": [
+        { "cardId": 6033, "count": 1, "zone": "Monster", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 6028, "count": 1, "zone": "Monster", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 6030, "count": 1, "zone": "Monster", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 85905, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 }
+      ],
+      "actionHints": [
+        { "cardId": 6025, "effectId": "destroyDeckBoost", "targetId": 0 },
+        { "cardId": 6026, "effectId": "searchPopBoost", "targetId": 0 },
+        { "cardId": 6033, "effectId": "searchGehennaST", "targetId": 0 },
+        { "cardId": 65916, "effectId": "openSummon", "targetId": 0 },
+        { "cardId": 6029, "effectId": "popST", "targetId": 0 },
+        { "cardId": 6034, "effectId": "powerUp", "targetId": 0 }
+      ]
+    }
+  ],
+  "main": [
+    { "id": 6025, "copies": 3 },
+    { "id": 6026, "copies": 3 },
+    { "id": 6027, "copies": 1 },
+    { "id": 6029, "copies": 2 },
+    { "id": 6031, "copies": 3 },
+    { "id": 6032, "copies": 2 },
+    { "id": 65915, "copies": 2 },
+    { "id": 65916, "copies": 3 },
+    { "id": 65917, "copies": 2 },
+    { "id": 85905, "copies": 1 },
+    { "id": 14558128, "copies": 3 },
+    { "id": 10045474, "copies": 3 },
+    { "id": 97268402, "copies": 2 }
+  ],
+  "extra": [
+    { "id": 6028, "copies": 2 },
+    { "id": 6030, "copies": 2 },
+    { "id": 6033, "copies": 2 },
+    { "id": 6034, "copies": 2 }
+  ]
+}
