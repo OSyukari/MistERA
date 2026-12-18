@@ -15,6 +15,7 @@ public class ModAbout : AssetPackAbout
     public string ModID;
     public List<string> dependency;     // ModIDs that must be installed, enabled and loaded before this mod
     public List<AssetLoaderOption> AssetLoaderOptions;  // art toggles for the mod's Assetpacks/ (ModOptions.cs), values in ModSettingEntry.assetLoaderOptions
+    public string ArtImporter;          // optional declarative importer id ("mdpro3", "eraocg"); game owns the C# importer, mod only surfaces the button
     public Dictionary_Index Dictionary; // localization merged into the master dictionary when enabled (no def file needed, art-only stays art-only)
 }
 

@@ -60,8 +60,8 @@ namespace MistEra.Duels.Ocg
         {
             lock (gate)
             {
-                scriptDirs = scriptDirectories;
-                scriptDir = scriptDirectories[scriptDirectories.Length - 1];
+                scriptDirs = scriptDirectories ?? new string[0];
+                scriptDir = scriptDirs.Length > 0 ? scriptDirs[scriptDirs.Length - 1] : string.Empty;
                 scriptCache.Clear();
                 cards.Clear();
                 LoadCards(cardsJson);
@@ -76,13 +76,29 @@ namespace MistEra.Duels.Ocg
             }
         }
 
-        // Default layout: Data/OcgScriptsEra (handwritten ERA scripts + era.lua, searched first), Data/OcgScripts
-        // (upstream), Data/OcgCards/cards.json (official card stats), Data/OcgCards/era_archetypes.json (ERA set codes).
+        // Default layout: script folders (ERA scripts first, then upstream OCG scripts; when scriptDirectories is null,
+        // falls back to Data/OcgScriptsEra, Mods/OcgScriptsEra/OcgScriptsEra, Data/OcgScripts, Mods/OcgScripts/OcgScripts),
+        // Data/OcgCards/cards.json (official card stats), Data/OcgCards/era_archetypes.json (ERA set codes).
         // ERA card stats come from the catalog: AddCatalogCards.
-        public static void InitializeDefault(string dataPath)
+        public static void InitializeDefault(string dataPath, string[] scriptDirectories = null)
         {
-            Initialize(new[] { Path.Combine(dataPath, "OcgScriptsEra"), Path.Combine(dataPath, "OcgScripts") },
-                Path.Combine(dataPath, "OcgCards", "cards.json"));
+            if (scriptDirectories == null)
+            {
+                var dirs = new List<string>(2);
+                string root = Directory.GetParent(dataPath)?.FullName ?? dataPath;
+                string dataEra = Path.Combine(dataPath, "OcgScriptsEra");
+                string modEra = Path.Combine(root, "Mods", "OcgScriptsEra", "OcgScriptsEra");
+                if (Directory.Exists(dataEra)) dirs.Add(dataEra);
+                else if (Directory.Exists(modEra)) dirs.Add(modEra);
+
+                string dataOcg = Path.Combine(dataPath, "OcgScripts");
+                string modOcg = Path.Combine(root, "Mods", "OcgScripts", "OcgScripts");
+                if (Directory.Exists(dataOcg)) dirs.Add(dataOcg);
+                else if (Directory.Exists(modOcg)) dirs.Add(modOcg);
+
+                scriptDirectories = dirs.ToArray();
+            }
+            Initialize(scriptDirectories, Path.Combine(dataPath, "OcgCards", "cards.json"));
             OcgEraCards.LoadArchetypes(Path.Combine(dataPath, "OcgCards", "era_archetypes.json"));
             OcgEraCards.LoadRaces(Path.Combine(dataPath, "OcgCards", "era_races.json"));
             // Synthetic 0/0 Duelist Avatar Tokens (seat 0 / seat 1) for real duelists without a bound card in deck.

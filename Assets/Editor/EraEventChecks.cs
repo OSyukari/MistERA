@@ -121,7 +121,7 @@ public class EraEventChecks
             .ToHashSet();
         int totalEvents = 0;
         foreach (var prefix in new[] { "EraDogmarra", "EraMindControl", "EraGoblin", "EraMachines",
-            "EraAlive", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL", "EraGeneric", "EraTentacle", "EraSealedToys", "EraSugarRush",
+            "EraAlive", "EraLiveWin", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL", "EraGeneric", "EraTentacle", "EraSealedToys", "EraSugarRush",
             "EraASkyStriker", "EraSlime", "EraMIA", "EraBranded", "EraMatEvents" })
         {
             var evDoc = Read($"Events/Sex/EraDuel_nsfw/{prefix}_Events.json");

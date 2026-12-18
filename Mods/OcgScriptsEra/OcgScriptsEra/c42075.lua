@@ -1,5 +1,5 @@
 --The Evil★Twins (eraOCG2 original 42075)
-local s,id=GetID()
+local s,id=c42075,42075
 function s.initial_effect(c)
 	--Link Summon: 2+ monsters, including an "Evil★Twin" monster; must be Link Summoned
 	c:EnableReviveLimit()

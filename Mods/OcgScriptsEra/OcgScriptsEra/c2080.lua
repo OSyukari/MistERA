@@ -1,5 +1,5 @@
 --Evil★Twin's Trouble Luna (eraOCG2 original 2080)
-local s,id=GetID()
+local s,id=c2080,2080
 function s.initial_effect(c)
 	--Link Summon: 2 monsters, including an "Evil★Twin" monster
 	c:EnableReviveLimit()

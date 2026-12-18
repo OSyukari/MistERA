@@ -1,5 +1,5 @@
 --AliVe♡Twin Ki-sikil (eraOCG2 59645)
-local s,id=GetID()
+local s,id=c59645,59645
 function s.initial_effect(c)
 	--Link Summon: 1 Level 2 "Ki-sikil" monster
 	c:EnableReviveLimit()

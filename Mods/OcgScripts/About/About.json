@@ -1,0 +1,20 @@
+{
+  "ModID": "mist.ocg.scripts",
+  "version": "1.0.0",
+  "name": "mod_ocg_scripts_name",
+  "description": "mod_ocg_scripts_desc",
+  "author": "MistEra",
+  "ArtImporter": "mdpro3",
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "mod_ocg_scripts_name": "OCG 决斗脚本",
+        "mod_ocg_scripts_desc": "提供 OCG 决斗核心所需的卡牌 Lua 脚本。启用后可从本地 MDPro3 导入卡图、动态卡图与卡框。"
+      },
+      "en-us": {
+        "mod_ocg_scripts_name": "OCG Duel Scripts",
+        "mod_ocg_scripts_desc": "Provides official OCG card Lua scripts required by ocgcore duels. When enabled, lets you import card art, animated art, and frames from a local MDPro3 installation."
+      }
+    }
+  }
+}

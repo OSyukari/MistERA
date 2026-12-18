@@ -26,8 +26,8 @@ public static partial class ModPackager
     public const string ManifestFile = "manifest.json";
     public const string ArchiveExtension = ".7z";
 
-    /// <summary>Folders directly under Mods/Assetpacks that are never packaged (user-generated content).</summary>
-    static readonly HashSet<string> ExcludedPackFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "_generated" };
+    /// <summary>Folders directly under Mods/Assetpacks that are never packaged (user-generated or locally imported content).</summary>
+    static readonly HashSet<string> ExcludedPackFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "_generated", "_DuelArt", "_EraOCGArt" };
     /// <summary>Image classifier work files left inside art folders.</summary>
     static readonly HashSet<string> ExcludedFileNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         { "_image_tags.jsonl", "_image_moves.jsonl", "_image_analysis.md", "_image_analysis.jsonl", "_image_analysis.html", "_unclassified.md" };

@@ -1,5 +1,5 @@
 --AliVe♡Twins Ki-sikil & Lil-la Token (eraOCG2 159647)
-local s,id=GetID()
+local s,id=c159647,159647
 function s.initial_effect(c)
 	--① Can attack directly
 	local e1=Effect.CreateEffect(c)
@@ -9,7 +9,7 @@ function s.initial_effect(c)
 	--Direct attack sex event (phantom caress on opponent duelist)
 	local e1b=Effect.CreateEffect(c)
 	e1b:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
-	e1b:SetCode(EVENT_BATTLE_DAMAGE)
+	e1b:SetCode(EVENT_ATTACK_ANNOUNCE)
 	e1b:SetCondition(s.evcon)
 	e1b:SetOperation(s.evop)
 	c:RegisterEffect(e1b)
@@ -34,7 +34,7 @@ function s.initial_effect(c)
 	c:RegisterEffect(e3)
 end
 function s.evcon(e,tp,eg,ep,ev,re,r,rp)
-	return ep==1-tp and Duel.GetAttackTarget()==nil
+	return Duel.GetAttackTarget()==nil
 end
 function s.evop(e,tp,eg,ep,ev,re,r,rp)
 	Stage.Notify("duel:59647:phantom",tp,59647,0,0)

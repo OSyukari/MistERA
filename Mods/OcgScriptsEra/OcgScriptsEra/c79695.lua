@@ -1,5 +1,5 @@
 --AliVe♡Twin Channel (eraOCG2 79695)
-local s,id=GetID()
+local s,id=c79695,79695
 function s.initial_effect(c)
 	--Activate (1 per turn)
 	local e0=Effect.CreateEffect(c)

@@ -67,7 +67,7 @@ namespace MistEra.Duels
         static string CardPath(int id, bool local = true)
         {
             string key = id.ToString(CultureInfo.InvariantCulture);
-            string mod = FindMod("Cards", key, scr_System_Serializer.current?.Mods, Extensions);
+            string mod = FindMod("Cards", key, scr_System_Serializer.current?.Mods, scr_System_Serializer.current?.AssetPacks, Extensions);
             if (mod != null || !local) return mod;
             string file = Path.Combine(MdproHome(), "Picture", "Art", key + ".jpg");
             return File.Exists(file) ? file : null;
@@ -75,10 +75,29 @@ namespace MistEra.Duels
 
         // Probing every mod for every card costs hundreds of disk checks per card, and a filter change shows many
         // new cards at once. Each folder is listed once instead: file name without extension -> full path.
-        // As with FindMod, a later mod replaces an earlier one, and the first extension in the list wins within a mod.
+        // Top-level Mods/Assetpacks/<pack> loads first (lowest priority), then enabled mods in load order so later
+        // mods replace earlier ones, and the first extension in the list wins within a folder.
         readonly Dictionary<string, Dictionary<string, string>> modFolders =
             new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
         readonly Dictionary<string, HashSet<string>> localFolders = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+
+        static void ScanArtDirectory(DirectoryInfo dir, string[] extensions, ModInfo mod,
+            Dictionary<string, string> files, Dictionary<string, int> ranks)
+        {
+            if (!dir.Exists) return;
+            ranks.Clear();
+            foreach (var file in dir.EnumerateFiles())
+            {
+                int rank = -1;
+                for (int e = 0; e < extensions.Length; e++)
+                    if (string.Equals(file.Extension, extensions[e], StringComparison.OrdinalIgnoreCase)) { rank = e; break; }
+                if (rank < 0 || (mod != null && mod.IsExcluded(file))) continue;
+                string stem = Path.GetFileNameWithoutExtension(file.Name);
+                if (ranks.TryGetValue(stem, out int best) && best <= rank) continue;
+                ranks[stem] = rank;
+                files[stem] = file.FullName;
+            }
+        }
 
         Dictionary<string, string> ModFiles(string folder, string[] extensions)
         {
@@ -86,25 +105,19 @@ namespace MistEra.Duels
             if (modFolders.TryGetValue(cacheKey, out var found)) return found;
             var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             var ranks = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var packs = scr_System_Serializer.current?.AssetPacks;
+            for (int i = 0; packs != null && i < packs.Count; i++)
+            {
+                var pack = packs[i];
+                if (pack == null || !pack.enabled || string.IsNullOrEmpty(pack.folderPath)) continue;
+                ScanArtDirectory(new DirectoryInfo(Path.Combine(pack.folderPath, folder)), extensions, null, files, ranks);
+            }
             var mods = scr_System_Serializer.current?.Mods;
             for (int i = 0; mods != null && i < mods.Count; i++)
             {
                 var mod = mods[i];
                 if (!mod.enabled || string.IsNullOrEmpty(mod.assetPacksPath)) continue;
-                var dir = new DirectoryInfo(Path.Combine(mod.assetPacksPath, folder));
-                if (!dir.Exists) continue;
-                ranks.Clear();
-                foreach (var file in dir.EnumerateFiles())
-                {
-                    int rank = -1;
-                    for (int e = 0; e < extensions.Length; e++)
-                        if (string.Equals(file.Extension, extensions[e], StringComparison.OrdinalIgnoreCase)) { rank = e; break; }
-                    if (rank < 0 || mod.IsExcluded(file)) continue;
-                    string stem = Path.GetFileNameWithoutExtension(file.Name);
-                    if (ranks.TryGetValue(stem, out int best) && best <= rank) continue;
-                    ranks[stem] = rank;
-                    files[stem] = file.FullName;
-                }
+                ScanArtDirectory(new DirectoryInfo(Path.Combine(mod.assetPacksPath, folder)), extensions, mod, files, ranks);
             }
             return modFolders[cacheKey] = files;
         }
@@ -152,10 +165,40 @@ namespace MistEra.Duels
         // The importer writes it from MDPro3's cards.cdb, which knows prints the catalog does not name.
         Dictionary<int, int[]> printList;
 
+        static void MergePrintListFile(FileInfo file, Dictionary<int, int[]> target)
+        {
+            try
+            {
+                var root = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(file.FullName));
+                foreach (var property in root.Properties())
+                {
+                    if (!int.TryParse(property.Name, NumberStyles.None, CultureInfo.InvariantCulture, out int id) ||
+                        !(property.Value is Newtonsoft.Json.Linq.JArray values)) continue;
+                    var prints = new List<int>(values.Count);
+                    foreach (var value in values)
+                        if (value.Type == Newtonsoft.Json.Linq.JTokenType.Integer && (int)value > 0) prints.Add((int)value);
+                    target[id] = prints.ToArray();
+                }
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException ||
+                ex is Newtonsoft.Json.JsonException)
+            {
+                Debug.LogWarning($"Card print list {file.FullName}: {ex.Message}");
+            }
+        }
+
         Dictionary<int, int[]> PrintList()
         {
             if (printList != null) return printList;
             printList = new Dictionary<int, int[]>();
+            var packs = scr_System_Serializer.current?.AssetPacks;
+            for (int i = 0; packs != null && i < packs.Count; i++)
+            {
+                var pack = packs[i];
+                if (pack == null || !pack.enabled || string.IsNullOrEmpty(pack.folderPath)) continue;
+                var file = new FileInfo(Path.Combine(pack.folderPath, "Cards", "prints.json"));
+                if (file.Exists) MergePrintListFile(file, printList);
+            }
             var mods = scr_System_Serializer.current?.Mods;
             if (mods == null) return printList;
             // Later mods take precedence, as with the images themselves.
@@ -165,24 +208,7 @@ namespace MistEra.Duels
                 if (!mod.enabled || string.IsNullOrEmpty(mod.assetPacksPath)) continue;
                 var file = new FileInfo(Path.Combine(mod.assetPacksPath, "Cards", "prints.json"));
                 if (!file.Exists || mod.IsExcluded(file)) continue;
-                try
-                {
-                    var root = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(file.FullName));
-                    foreach (var property in root.Properties())
-                    {
-                        if (!int.TryParse(property.Name, NumberStyles.None, CultureInfo.InvariantCulture, out int id) ||
-                            !(property.Value is Newtonsoft.Json.Linq.JArray values)) continue;
-                        var prints = new List<int>(values.Count);
-                        foreach (var value in values)
-                            if (value.Type == Newtonsoft.Json.Linq.JTokenType.Integer && (int)value > 0) prints.Add((int)value);
-                        printList[id] = prints.ToArray();
-                    }
-                }
-                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException ||
-                    ex is Newtonsoft.Json.JsonException)
-                {
-                    Debug.LogWarning($"Card print list {file.FullName}: {ex.Message}");
-                }
+                MergePrintListFile(file, printList);
             }
             return printList;
         }
@@ -511,21 +537,36 @@ namespace MistEra.Duels
         {
             if (name == null) return null;
             if (frames.TryGetValue(name, out var sprite)) return sprite;
-            string path = FindMod("Cards", name, scr_System_Serializer.current?.Mods, Extensions);
+            string path = FindMod("Cards", name, scr_System_Serializer.current?.Mods, scr_System_Serializer.current?.AssetPacks, Extensions);
             return frames[name] = path == null ? null : LoadFromPath(name, path);
         }
 
-        static string FindMod(string folder, string key, IList<ModInfo> mods, string[] extensions)
+        static string FindMod(string folder, string key, IList<ModInfo> mods, IList<AssetPackInfo> packs, string[] extensions)
         {
-            if (mods == null) return null;
-            for (int i = mods.Count - 1; i >= 0; i--)
+            if (mods != null)
             {
-                var mod = mods[i];
-                if (!mod.enabled || string.IsNullOrEmpty(mod.assetPacksPath)) continue;
-                foreach (var extension in extensions)
+                for (int i = mods.Count - 1; i >= 0; i--)
                 {
-                    var file = new FileInfo(Path.Combine(mod.assetPacksPath, folder, key + extension));
-                    if (file.Exists && !mod.IsExcluded(file)) return file.FullName;
+                    var mod = mods[i];
+                    if (!mod.enabled || string.IsNullOrEmpty(mod.assetPacksPath)) continue;
+                    foreach (var extension in extensions)
+                    {
+                        var file = new FileInfo(Path.Combine(mod.assetPacksPath, folder, key + extension));
+                        if (file.Exists && !mod.IsExcluded(file)) return file.FullName;
+                    }
+                }
+            }
+            if (packs != null)
+            {
+                for (int i = packs.Count - 1; i >= 0; i--)
+                {
+                    var pack = packs[i];
+                    if (pack == null || !pack.enabled || string.IsNullOrEmpty(pack.folderPath)) continue;
+                    foreach (var extension in extensions)
+                    {
+                        var file = new FileInfo(Path.Combine(pack.folderPath, folder, key + extension));
+                        if (file.Exists) return file.FullName;
+                    }
                 }
             }
             return null;

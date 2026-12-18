@@ -92,6 +92,8 @@ Tools/ImageGenerator/
 
 !Mods/
 Mods/*
+!Mods/OcgScripts/
+!Mods/OcgScriptsEra/
 !Mods/Assetpacks/
 Mods/Assetpacks/*
 !Mods/Assetpacks/Image_Generation_Config.json

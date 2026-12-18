@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
+using System.Threading.Tasks;
+using MistEra.Duels;
 using MistEra.Updates;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -69,11 +72,21 @@ public class scr_Menu_Updates : scr_Menu
         public ModInfo copy;                // installed list: data mod copy
         public bool assetPacks;             // installed list: the single "Assetpacks" row
         public readonly RowSlot main = new RowSlot(), update = new RowSlot(), delete = new RowSlot();
+        public RowSlot importAction;        // installed list: optional art importer action button (ModAbout.ArtImporter)
+        public string importKind;
+        public int importCount;
         public readonly List<OptionSlot> options = new List<OptionSlot>();
         public readonly List<int> ids = new List<int>();
         public float armedUntil;
         public string name, nameTooltip, state;
     }
+
+    // active background art import state (one at a time)
+    Task<DuelArtImporter.ImportResult> importTask;
+    ModRowEntry importingRow;
+    string importingKind;
+    volatile int importDone, importTotal;
+    string importStatus;
 
     // one-click update lists, recomputed only when the catalog/receipts change while idle
     readonly List<ModPackage> allUpdates = new List<ModPackage>();
@@ -182,10 +195,20 @@ public class scr_Menu_Updates : scr_Menu
         Refresh();
     }
 
-    void OnChanged() { dirty = true; }
+    void OnChanged() { importStatus = null; dirty = true; }
 
     void Update()
     {
+        if (importTask != null)
+        {
+            if (importTask.IsCompleted)
+            {
+                CompleteImport();
+                Refresh();
+                return;
+            }
+            dirty = true;
+        }
         if (armedRow != null && Time.unscaledTime >= armedRow.armedUntil)
         {
             armedRow.armedUntil = 0;
@@ -234,7 +257,7 @@ public class scr_Menu_Updates : scr_Menu
 
         bool cancellable = service.IsBusy && !service.BlocksGameplay;
         labels[Exit] = Text(cancellable ? "cancel_exit" : "exit");
-        reasons[Exit] = service.IsBusy && service.BlocksGameplay ? Text("tooltip_close_busy") : null;
+        reasons[Exit] = (service.IsBusy && service.BlocksGameplay) || importTask != null ? Text("tooltip_close_busy") : null;
         tooltips[Exit] = null;
 
         int pending = ModManagerPrefs.PendingCount();
@@ -257,10 +280,13 @@ public class scr_Menu_Updates : scr_Menu
 
         if (text_status != null)
         {
-            string status = StatusText();
-            string percent = service.IsBusy ? Percent() : "";
-            if (percent.Length > 0) status += (status.Length > 0 ? "  " : "") + percent;
-            if (!string.IsNullOrEmpty(service.Error)) status += "\n" + Plain(service.Error);
+            string status = !string.IsNullOrEmpty(importStatus) ? importStatus : StatusText();
+            if (string.IsNullOrEmpty(importStatus))
+            {
+                string percent = service.IsBusy ? Percent() : "";
+                if (percent.Length > 0) status += (status.Length > 0 ? "  " : "") + percent;
+                if (!string.IsNullOrEmpty(service.Error)) status += "\n" + Plain(service.Error);
+            }
             text_status.SetText(status);
         }
         ValidateAll();
@@ -508,7 +534,117 @@ public class scr_Menu_Updates : scr_Menu
                 entry.options.Add(slot);
             }
         }
+        string importerKind = copy.about?.ArtImporter;
+        if (DuelArtImporter.IsSupportedKind(importerKind) && view.box_options != null && prefab_modOption != null)
+        {
+            entry.importKind = importerKind.Trim().ToLowerInvariant();
+            entry.importCount = DuelArtImporter.CountImportedFiles(
+                DuelArtImporter.TargetPath(scr_System_Serializer.AssetPacksPath, entry.importKind));
+            entry.importAction = new RowSlot();
+            var button = Instantiate(prefab_modOption, view.box_options, false);
+            button.isButtonToggle = false;
+            RegisterButton(entry, button, entry.importAction, false, () => ClickImportAsset(entry));
+        }
         installedRows.Add(entry);
+    }
+
+    void ClickImportAsset(ModRowEntry entry)
+    {
+        if (importTask != null || entry == null || entry.copy == null || !entry.copy.enabled || string.IsNullOrEmpty(entry.importKind)) return;
+        string title = Text(entry.importKind == DuelArtImporter.KindMdpro3 ? "mod_import_mdpro3_title" : "mod_import_eraocg_title");
+        string picked = NativeFolderPicker.PickFolder(title);
+        if (string.IsNullOrWhiteSpace(picked)) return;
+
+        string assetPacksRoot = scr_System_Serializer.AssetPacksPath;
+        string kind = entry.importKind;
+        importingRow = entry;
+        importingKind = kind;
+        importDone = 0;
+        importTotal = 0;
+        importStatus = Text("mod_importing");
+
+        if (kind == DuelArtImporter.KindMdpro3)
+        {
+            var ids = CollectCatalogCardIds();
+            importTask = Task.Run(() => DuelArtImporter.ImportMdpro3(picked, assetPacksRoot, ids, (done, total) =>
+            {
+                importDone = done;
+                importTotal = total;
+            }));
+        }
+        else
+        {
+            string rulesPath = Path.Combine(entry.copy.aboutPath ?? "", "EraOCGArtRules.json");
+            importTask = Task.Run(() => DuelArtImporter.ImportEraOcg(picked, assetPacksRoot, rulesPath, (done, total) =>
+            {
+                importDone = done;
+                importTotal = total;
+            }));
+        }
+    }
+
+    void CompleteImport()
+    {
+        var task = importTask;
+        var row = importingRow;
+        string kind = importingKind;
+        importTask = null;
+        importingRow = null;
+        importingKind = null;
+        importDone = 0;
+        importTotal = 0;
+
+        DuelArtImporter.ImportResult res;
+        try { res = task.GetAwaiter().GetResult(); }
+        catch (Exception e) { res = new DuelArtImporter.ImportResult { Success = false, Error = e.Message }; }
+
+        if (res.Success)
+        {
+            if (row != null) row.importCount = res.TotalFilesInDestination;
+            EnsureAssetPackRegistered(res.DestinationPath);
+            importStatus = Text("status_import_done")
+                .Replace("$n$", res.ImportedCount.ToString())
+                .Replace("$path$", Plain(res.DestinationPath));
+        }
+        else
+        {
+            importStatus = Text("status_import_failed").Replace("$error$", Plain(res.Error ?? "Unknown error"));
+        }
+    }
+
+    static List<int> CollectCatalogCardIds()
+    {
+        var ids = new List<int>();
+        var cards = scr_System_Serializer.current?.MasterList?.Cards?.Catalog?.AllCards;
+        if (cards == null) return ids;
+        for (int i = 0; i < cards.Count; i++)
+        {
+            var c = cards[i];
+            if (c == null || c.id <= 0) continue;
+            ids.Add(c.id);
+            if (c.alternateArt != null)
+            {
+                for (int a = 0; a < c.alternateArt.Length; a++)
+                    if (c.alternateArt[a] > 0) ids.Add(c.alternateArt[a]);
+            }
+        }
+        return ids;
+    }
+
+    static void EnsureAssetPackRegistered(string folderPath)
+    {
+        var serializer = scr_System_Serializer.current;
+        if (serializer == null || serializer.AssetPacks == null || string.IsNullOrEmpty(folderPath) || !Directory.Exists(folderPath)) return;
+        string id = Path.GetFileName(folderPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+        for (int i = 0; i < serializer.AssetPacks.Count; i++)
+            if (string.Equals(serializer.AssetPacks[i].id, id, StringComparison.OrdinalIgnoreCase)) return;
+        serializer.AssetPacks.Add(new AssetPackInfo
+        {
+            id = id,
+            folderPath = folderPath,
+            aboutPath = Path.Combine(folderPath, AssetPackLoader.AboutFolder),
+            enabled = true
+        });
     }
 
     /// <summary>Official list: one row per catalog row, row objects reused by index (no optionID churn on every check).</summary>
@@ -813,6 +949,31 @@ public class scr_Menu_Updates : scr_Menu
             slot.reason = null;
             slot.tooltip = o.key + (ModManagerPrefs.IsOptionPending(copy, o) ? "\n" + Text("mod_pending") : "");
         }
+
+        if (entry.importAction != null)
+        {
+            var slot = entry.importAction;
+            string targetPath = DuelArtImporter.TargetPath(scr_System_Serializer.AssetPacksPath, entry.importKind);
+            bool runningThis = importTask != null && string.Equals(importingKind, entry.importKind, StringComparison.OrdinalIgnoreCase);
+            if (runningThis)
+            {
+                slot.label = importTotal > 0
+                    ? Text("mod_importing_progress").Replace("$done$", importDone.ToString()).Replace("$total$", importTotal.ToString())
+                    : Text("mod_importing");
+                slot.reason = Text("tooltip_busy");
+            }
+            else
+            {
+                slot.label = entry.importCount > 0
+                    ? Text("mod_import_asset_count").Replace("$n$", entry.importCount.ToString())
+                    : Text("mod_import_asset");
+                slot.reason = !copy.enabled ? Text("mod_pending") : importTask != null ? Text("tooltip_busy") : null;
+            }
+            string baseTip = Text(entry.importKind == DuelArtImporter.KindMdpro3 ? "mod_import_mdpro3_tip" : "mod_import_eraocg_tip");
+            slot.tooltip = entry.importCount > 0 && !string.IsNullOrEmpty(targetPath)
+                ? baseTip + "\n" + Text("mod_import_existing_tip").Replace("$path$", Plain(targetPath))
+                : baseTip;
+        }
     }
 
     void DescribeAssetPacks(ModRowEntry entry)
@@ -855,10 +1016,11 @@ public class scr_Menu_Updates : scr_Menu
         ApplySlot(entry.update);
         ApplySlot(entry.delete);
         for (int i = 0; i < entry.options.Count; i++) ApplySlot(entry.options[i]);
-        // options only for a copy that is enabled (prefs view), so toggling the mod shows / hides them right away
+        if (entry.importAction != null) ApplySlot(entry.importAction);
+        // options and mod actions only for a copy that is enabled (prefs view), so toggling the mod shows / hides them right away
         if (view.box_options != null && entry.copy != null)
         {
-            bool show = entry.main.toggled && entry.options.Count > 0;
+            bool show = entry.main.toggled && (entry.options.Count > 0 || entry.importAction != null);
             if (view.box_options.gameObject.activeSelf != show) view.box_options.gameObject.SetActive(show);
         }
     }

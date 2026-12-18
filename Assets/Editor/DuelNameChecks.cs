@@ -123,9 +123,9 @@ public static class DuelNameChecks
             string eraDesc = Description(card.id);
             if (card.type != "Token") StringAssert.Contains("①：", eraDesc, card.name);
         }
-        Assert.AreEqual(297, eraCount);
-        Assert.AreEqual(384, officialCount);
-        Assert.AreEqual(51, originalCount);
+        Assert.AreEqual(309, eraCount);
+        Assert.AreEqual(390, officialCount);
+        Assert.AreEqual(53, originalCount);
         Assert.AreEqual("公主•哥布林", translation.QueryThenParse("duel_card_59652"));
         Assert.AreEqual("淫教导的天使", translation.QueryThenParse("duel_card_39770"));
         Assert.AreEqual("淫教导之欲 衍生物", translation.QueryThenParse("duel_card_159773"));

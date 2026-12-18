@@ -1,0 +1,23 @@
+{
+  "ModID": "mist.ocg.scripts.era",
+  "version": "1.0.0",
+  "name": "mod_ocg_scripts_era_name",
+  "description": "mod_ocg_scripts_era_desc",
+  "author": "MistEra",
+  "dependency": [
+    "mist.ocg.scripts"
+  ],
+  "ArtImporter": "eraocg",
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "mod_ocg_scripts_era_name": "ERA OCG 决斗脚本",
+        "mod_ocg_scripts_era_desc": "提供 E.R.A 卡牌所需的 Lua 脚本与规则扩展。启用后可从本地 eraOCG2 导入卡图与角色素材。"
+      },
+      "en-us": {
+        "mod_ocg_scripts_era_name": "ERA OCG Duel Scripts",
+        "mod_ocg_scripts_era_desc": "Provides E.R.A card Lua scripts and rule extensions. When enabled, lets you import card art and character assets from a local eraOCG2 installation."
+      }
+    }
+  }
+}

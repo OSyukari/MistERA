@@ -1,0 +1,258 @@
+{
+  "Cards": {
+    "modules": {
+      "EraLiveWin": {
+        "order": 251,
+        "data": [
+          {
+            "id": 59663,
+            "eraocgId": 59663,
+            "eraLinks": [
+              2077
+            ],
+            "eraCharacter": "era_duel_2077",
+            "name": "Live☆Win Ki-sikil",
+            "type": "Effect Monster",
+            "archetype": "LiveWin",
+            "tags": [
+              "LiveWin",
+              "Live",
+              "Ki",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "level": 2,
+            "atk": 500,
+            "def": 0,
+            "eraGender": "Female",
+            "desc": "You can only use each of the following effects of \"Live☆Win Ki-sikil\" once per turn. (1) If this card is Normal or Special Summoned while you control no other monsters: You can Special Summon 1 \"Lil-la\" monster from your hand or Deck, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Fiend or Cyberse monsters. (2) If this card is sent to the GY: You can toss a coin twice and apply the following effect based on the number of Heads.\n● 2: Special Summon 1 \"Lil-la\" monster from your Deck or GY, and draw 1 card.\n● 1: Special Summon 1 \"Lil-la\" monster from your GY.\n● 0: Take 1000 damage.",
+            "abilities": []
+          },
+          {
+            "id": 59664,
+            "eraocgId": 59664,
+            "eraLinks": [
+              2078
+            ],
+            "eraCharacter": "era_duel_2078",
+            "name": "Live☆Win Lil-la",
+            "type": "Effect Monster",
+            "archetype": "LiveWin",
+            "tags": [
+              "LiveWin",
+              "Live",
+              "Lil",
+              "E.R.A"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 500,
+            "def": 0,
+            "eraGender": "Female",
+            "desc": "You can only use each of the following effects of \"Live☆Win Lil-la\" once per turn. (1) If this card is Normal or Special Summoned while you control no other monsters: You can Special Summon 1 \"Ki-sikil\" monster from your hand or Deck, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Fiend or Cyberse monsters. (2) If this card is sent to the GY: You can roll a six-sided die and apply the following effect based on the result.\n● 6 or 7: Return 1 card your opponent controls to the hand, discard 1 random card from your opponent's hand, and Special Summon 1 \"Ki-sikil\" monster from your Deck or GY.\n● 4 or 5: Return 1 card your opponent controls to the hand, and Special Summon 1 \"Ki-sikil\" monster from your GY.\n● 2 or 3: Take 1000 damage.\n● 1: Discard 1 card from your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59667,
+            "eraocgId": 59667,
+            "eraLinks": [
+              2075
+            ],
+            "eraCharacter": "era_duel_2075",
+            "name": "Evil★Win Ki-sikil Dealer",
+            "type": "Link Monster",
+            "archetype": "EvilWin",
+            "tags": [
+              "EvilWin",
+              "Evil",
+              "Ki",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 1100,
+            "linkRating": 2,
+            "linkMarkers": 34,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 monsters, including a \"Ki-sikil\" monster\nYou can only use the (1) and (3) effects of \"Evil★Win Ki-sikil Dealer\" once per turn, and you can only apply its (2) effect once per turn. (1) During the Main Phase (Quick Effect): You can choose 1 \"Live☆Win\" card from your Deck and place it on top of your Deck. (2) While this card is in the Monster Zone, if a coin toss for your \"Live☆Win\" card effect lands on Tails, you can re-toss 1 of those Tails results. (3) If this card is Special Summoned while you control a \"Lil-la\" monster: You can draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 59668,
+            "eraocgId": 59668,
+            "eraLinks": [
+              2076
+            ],
+            "eraCharacter": "era_duel_2076",
+            "name": "Evil★Win Lil-la Dealer",
+            "type": "Link Monster",
+            "archetype": "EvilWin",
+            "tags": [
+              "EvilWin",
+              "Evil",
+              "Lil",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1100,
+            "linkRating": 2,
+            "linkMarkers": 10,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 monsters, including a \"Lil-la\" monster\nYou can only use the (1) effect of \"Evil★Win Lil-la Dealer\" once per turn, and you can only apply its (2) effect once per turn. (1) If this card is Link Summoned: You can excavate the top 3 cards of your Deck, you can Special Summon 1 excavated \"Live☆Win\" monster, and send the remaining cards to the GY, then if you control a \"Ki-sikil\" monster, destroy 1 card your opponent controls. (2) While this card is in the Monster Zone, if a die is rolled for your \"Live☆Win\" card effect, you can re-roll 1 of those dice.",
+            "abilities": []
+          },
+          {
+            "id": 59669,
+            "eraocgId": 59669,
+            "eraLinks": [
+              2075,
+              2076
+            ],
+            "name": "The Evil★Wins! Ki-sikil & Lil-la",
+            "type": "Link Monster",
+            "archetype": "EvilWin",
+            "tags": [
+              "EvilWin",
+              "Evil",
+              "Ki",
+              "Lil",
+              "E.R.A"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2200,
+            "linkRating": 4,
+            "linkMarkers": 45,
+            "eraGender": "Female",
+            "specialOnly": true,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 4
+            },
+            "desc": "2+ monsters, including an \"Evil★Win\" monster\nMust be Link Summoned. You can only apply the (1) effect of \"The Evil★Wins! Ki-sikil & Lil-la\" once per turn. (1) While this card is in the Monster Zone, if a coin toss for your \"Live☆Win\" card effect lands on Tails, or a die roll results in 3 or lower, you can apply this effect:\n● Coin Toss: Treat 1 Tails result as Heads.\n● Die Roll: Treat all results of 3 or lower as 7.\n(2) Gains 1000 ATK while you have both a \"Ki-sikil\" monster and a \"Lil-la\" monster in your GY. (3) Once per turn, this card cannot be destroyed or banished by your opponent's card effects.",
+            "abilities": []
+          },
+          {
+            "id": 79674,
+            "eraocgId": 79674,
+            "name": "Live☆Win Channel 777",
+            "type": "Spell Card",
+            "race": "Field",
+            "archetype": "LiveWin",
+            "tags": [
+              "LiveWin",
+              "Live",
+              "E.R.A"
+            ],
+            "desc": "You can only use the (4) effect of \"Live☆Win Channel 777\" once per turn. (1) When this card is activated: Place 1 Chip Counter on this card, then if you control no monsters, you can add 1 Level 4 or lower \"Live☆Win\" monster from your Deck or GY to your hand. (2) Each time a \"Live☆Win\" or \"Evil★Win\" monster(s) is Normal or Special Summoned to your field, place that many Chip Counters on this card (max. 12). (3) Each time you activate another \"Live☆Win\" Spell Card, or toss a coin or roll a die for your \"Live☆Win\" card effect, place 1 Chip Counter on this card (max. 12). (4) You can remove 3 Chip Counters from this card; add 1 \"Live☆Win Easy Win\" from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79675,
+            "eraocgId": 79675,
+            "name": "Live☆Win Secret Lobby",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "LiveWin",
+            "tags": [
+              "LiveWin",
+              "Live",
+              "E.R.A"
+            ],
+            "desc": "You can only activate 1 \"Live☆Win Secret Lobby\" per turn. (1) Add 1 \"Live☆Win\" monster or 1 \"Live☆Win Channel 777\" from your Deck to your hand, then if you have 2 or more cards in your GY, draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 79676,
+            "eraocgId": 79676,
+            "name": "Live☆Win Triple Seven",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "archetype": "LiveWin",
+            "tags": [
+              "LiveWin",
+              "Live",
+              "E.R.A"
+            ],
+            "desc": "You can only activate 1 \"Live☆Win Triple Seven\" per turn. (1) Roll a six-sided die 3 times and apply the following effect based on the results.\n● All three are 7: Destroy all cards your opponent controls, and draw 2 cards.\n● All three are the same (other than 7): Destroy all cards your opponent controls.\n● Two are the same: Destroy 1 card your opponent controls.\n● All different: Destroy all cards you control.",
+            "abilities": []
+          },
+          {
+            "id": 79677,
+            "eraocgId": 79677,
+            "name": "Live☆Win Jackpot",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "LiveWin",
+            "tags": [
+              "LiveWin",
+              "Live",
+              "E.R.A"
+            ],
+            "desc": "You can only activate 1 \"Live☆Win Jackpot\" per turn. (1) Toss a coin 3 times and apply the following effect based on the number of Heads.\n● 3: Add up to 2 \"Live☆Win\" monsters from your GY to your hand, then draw 1 card.\n● 2: Add 1 \"Live☆Win\" monster from your GY to your hand.\n● 1: Your opponent draws 1 card.\n● 0: Your opponent draws 2 cards.",
+            "abilities": []
+          },
+          {
+            "id": 79679,
+            "eraocgId": 79679,
+            "name": "Live☆Win Easy Win",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "LiveWin",
+            "tags": [
+              "LiveWin",
+              "Live",
+              "E.R.A"
+            ],
+            "desc": "You can only activate 1 \"Live☆Win Easy Win\" per turn. (1) Remove 10 Chip Counters from a \"Live☆Win Channel 777\" you control; destroy up to 2 monsters your opponent controls and inflict 2000 damage to your opponent, then you can Special Summon 1 \"Live☆Win\" or \"Evil★Win\" monster from your GY.",
+            "abilities": []
+          },
+          {
+            "id": 99674,
+            "eraocgId": 99674,
+            "name": "Double Up★Challenge",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "EvilWin",
+            "tags": [
+              "EvilWin",
+              "Evil",
+              "E.R.A"
+            ],
+            "desc": "You can only activate 1 \"Double Up★Challenge\" per turn. (1) During the Main Phase, if you control a \"Ki-sikil\" or \"Lil-la\" monster: Choose \"Ki-sikil\", \"Lil-la\", or both (among those you control), roll a six-sided die and toss a coin to spend Bonus Time with the chosen partner(s). If Heads and the die is 3+ (or Tails and the die is 5+), you satisfy the chosen partner(s) and for the rest of this Duel, once per turn, you can apply the following to your \"Live☆Win\" card effect:\n● Ki-sikil satisfied: Treat 1 Tails coin toss as Heads.\n● Lil-la satisfied: Treat all die rolls of 3 or lower as 7.\nIf Heads and the die is 5+, you are drained and take 1000 damage.",
+            "abilities": []
+          },
+          {
+            "id": 99679,
+            "eraocgId": 99679,
+            "name": "Live☆Win Raise or Call",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "LiveWin",
+            "tags": [
+              "LiveWin",
+              "Live",
+              "E.R.A"
+            ],
+            "desc": "You can only activate 1 \"Live☆Win Raise or Call\" per turn. (1) Send 1 \"Live☆Win\" monster from your hand, Deck, or field to the GY.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

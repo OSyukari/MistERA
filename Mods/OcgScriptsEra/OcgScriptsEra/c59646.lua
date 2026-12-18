@@ -1,5 +1,5 @@
 --AliVe♡Twin Lil-la (eraOCG2 59646)
-local s,id=GetID()
+local s,id=c59646,59646
 function s.initial_effect(c)
 	--Link Summon: 1 Level 2 "Lil-la" monster
 	c:EnableReviveLimit()

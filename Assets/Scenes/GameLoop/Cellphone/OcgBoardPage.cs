@@ -59,11 +59,52 @@ public abstract partial class scr_Menu_DuelCanvas
     private OcgDuelHost ocgEventHost;
     private const int OcgViewer = 0;     // the human seat
 
+    public static string[] ResolveOcgScriptDirectories(string dataPath, IList<ModInfo> mods)
+    {
+        var dirs = new List<string>(4);
+        // ERA scripts take priority over upstream OCG scripts; within each tier, later mods in load order win.
+        if (mods != null)
+        {
+            for (int i = mods.Count - 1; i >= 0; i--)
+            {
+                var mod = mods[i];
+                if (mod == null || !mod.enabled || string.IsNullOrEmpty(mod.folderPath)) continue;
+                string era = System.IO.Path.Combine(mod.folderPath, "OcgScriptsEra");
+                if (System.IO.Directory.Exists(era)) dirs.Add(era);
+            }
+        }
+        if (!string.IsNullOrEmpty(dataPath))
+        {
+            string dataEra = System.IO.Path.Combine(dataPath, "OcgScriptsEra");
+            if (System.IO.Directory.Exists(dataEra)) dirs.Add(dataEra);
+        }
+        if (mods != null)
+        {
+            for (int i = mods.Count - 1; i >= 0; i--)
+            {
+                var mod = mods[i];
+                if (mod == null || !mod.enabled || string.IsNullOrEmpty(mod.folderPath)) continue;
+                string ocg = System.IO.Path.Combine(mod.folderPath, "OcgScripts");
+                if (System.IO.Directory.Exists(ocg)) dirs.Add(ocg);
+            }
+        }
+        if (!string.IsNullOrEmpty(dataPath))
+        {
+            string dataOcg = System.IO.Path.Combine(dataPath, "OcgScripts");
+            if (System.IO.Directory.Exists(dataOcg)) dirs.Add(dataOcg);
+        }
+        return dirs.ToArray();
+    }
+
     public static bool EnsureOcgLibrary()
     {
         if (OcgLibrary.CardCount == 0)
         {
-            try { OcgLibrary.InitializeDefault(scr_System_Serializer.DataPath); }
+            try
+            {
+                string[] scriptDirs = ResolveOcgScriptDirectories(scr_System_Serializer.DataPath, scr_System_Serializer.current?.Mods);
+                OcgLibrary.InitializeDefault(scr_System_Serializer.DataPath, scriptDirs);
+            }
             catch (System.Exception e) { Debug.LogWarning("ocgcore unavailable: " + e.Message); return false; }
         }
         var all = DuelCatalog.Current?.AllCards;

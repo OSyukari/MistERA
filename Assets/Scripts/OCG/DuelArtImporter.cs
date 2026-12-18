@@ -1,0 +1,787 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using Newtonsoft.Json.Linq;
+
+namespace MistEra.Duels
+{
+    /// <summary>
+    /// Safe, dependency-free in-game importer for locally supplied MDPro3 and eraOCG2 art.
+    /// Read-only on user-selected source folders; writes strictly inside Mods/Assetpacks/_DuelArt or _EraOCGArt.
+    /// Overwrites matching target files on re-import and never deletes unrelated files.
+    /// </summary>
+    public static class DuelArtImporter
+    {
+        public const string KindMdpro3 = "mdpro3";
+        public const string KindEraOcg = "eraocg";
+
+        public const string FolderMdpro3 = "_DuelArt";
+        public const string FolderEraOcg = "_EraOCGArt";
+
+        static readonly string[] ImageExtensions = { ".png", ".jpg", ".webp" };
+        static readonly string[] MdproCardExtensions = { ".jpg", ".png" };
+
+        static readonly KeyValuePair<string, string>[] FrameNames =
+        {
+            new KeyValuePair<string, string>("Normal", "card_frame00"),
+            new KeyValuePair<string, string>("Effect", "card_frame01"),
+            new KeyValuePair<string, string>("Ritual", "card_frame02"),
+            new KeyValuePair<string, string>("Fusion", "card_frame03"),
+            new KeyValuePair<string, string>("Spell", "card_frame07"),
+            new KeyValuePair<string, string>("Trap", "card_frame08"),
+            new KeyValuePair<string, string>("Token", "card_frame09"),
+            new KeyValuePair<string, string>("Synchro", "card_frame10"),
+            new KeyValuePair<string, string>("Xyz", "card_frame12"),
+            new KeyValuePair<string, string>("Pendulum", "card_frame14"),
+            new KeyValuePair<string, string>("Link", "card_frame18"),
+            new KeyValuePair<string, string>("Back", "DefaultProtector"),
+        };
+
+        static readonly Regex EraDuelFileRegex = new Regex(
+            @"^(?<id>\d+)(?<suffix>_DUEL.*)?\.(?<ext>png|jpg|webp)$",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        static readonly Regex DigitsRegex = new Regex(@"\d+", RegexOptions.Compiled);
+
+        public sealed class ImportResult
+        {
+            public bool Success;
+            public string Error;
+            public string DestinationPath;
+            public int ImportedCount;
+            public int TotalFilesInDestination;
+        }
+
+        public static bool IsSupportedKind(string kind)
+        {
+            return string.Equals(kind, KindMdpro3, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kind, KindEraOcg, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static string TargetFolderName(string kind)
+        {
+            if (string.Equals(kind, KindMdpro3, StringComparison.OrdinalIgnoreCase)) return FolderMdpro3;
+            if (string.Equals(kind, KindEraOcg, StringComparison.OrdinalIgnoreCase)) return FolderEraOcg;
+            return null;
+        }
+
+        public static string TargetPath(string assetPacksRoot, string kind)
+        {
+            string name = TargetFolderName(kind);
+            if (string.IsNullOrEmpty(assetPacksRoot) || string.IsNullOrEmpty(name)) return null;
+            return Path.GetFullPath(Path.Combine(assetPacksRoot, name));
+        }
+
+        public static int CountImportedFiles(string targetDir)
+        {
+            if (string.IsNullOrEmpty(targetDir) || !Directory.Exists(targetDir) || IsReparsePoint(targetDir))
+                return 0;
+            int count = 0;
+            try
+            {
+                foreach (var _ in Directory.EnumerateFiles(targetDir, "*", SearchOption.AllDirectories))
+                    count++;
+            }
+            catch (Exception)
+            {
+                return count;
+            }
+            return count;
+        }
+
+        public static ImportResult ImportMdpro3(
+            string sourceRoot,
+            string assetPacksRoot,
+            IEnumerable<int> catalogCardIds,
+            Action<int, int> onProgress = null)
+        {
+            var result = new ImportResult();
+            if (!TryValidateSource(sourceRoot, out string srcFull, out string err))
+            {
+                result.Error = err;
+                return result;
+            }
+
+            string destRoot = TargetPath(assetPacksRoot, KindMdpro3);
+            result.DestinationPath = destRoot;
+            if (!TryValidateDestinationRoot(assetPacksRoot, destRoot, out err))
+            {
+                result.Error = err;
+                return result;
+            }
+
+            string artDir = Path.Combine(srcFull, "Picture", "Art");
+            if (!Directory.Exists(artDir)) artDir = srcFull;
+            if (!Directory.Exists(artDir) || IsReparsePoint(artDir))
+            {
+                result.Error = "Selected folder does not contain Picture/Art or card images.";
+                return result;
+            }
+
+            var printIds = new HashSet<int>();
+            if (catalogCardIds != null)
+            {
+                foreach (int id in catalogCardIds)
+                    if (id > 0) printIds.Add(id);
+            }
+            if (printIds.Count == 0)
+            {
+                result.Error = "No card catalog IDs available to match.";
+                return result;
+            }
+
+            string cardsDir = Path.Combine(destRoot, "Cards");
+            string framesDir = Path.Combine(cardsDir, "Frames");
+            var copies = new List<KeyValuePair<string, string>>();
+
+            // Card still images
+            foreach (int id in printIds)
+            {
+                string key = id.ToString(CultureInfo.InvariantCulture);
+                foreach (string ext in MdproCardExtensions)
+                {
+                    string candidate = Path.Combine(artDir, key + ext);
+                    if (IsSafeNonEmptyFile(candidate))
+                    {
+                        copies.Add(new KeyValuePair<string, string>(candidate, Path.Combine(cardsDir, key + ext)));
+                        break;
+                    }
+                }
+            }
+
+            // MDPro3 animated card videos
+            string videoDir = Path.Combine(srcFull, "Video", "Art");
+            if (Directory.Exists(videoDir) && !IsReparsePoint(videoDir))
+            {
+                foreach (int id in printIds)
+                {
+                    string key = id.ToString(CultureInfo.InvariantCulture);
+                    string candidate = Path.Combine(videoDir, key + ".mp4");
+                    if (IsSafeNonEmptyFile(candidate))
+                        copies.Add(new KeyValuePair<string, string>(candidate, Path.Combine(cardsDir, key + ".mp4")));
+                }
+            }
+
+            // Loose frames & card back
+            string[] frameSources =
+            {
+                Path.Combine(srcFull, "Frames"),
+                Path.Combine(srcFull, "Picture", "Frames"),
+                srcFull
+            };
+            foreach (var pair in FrameNames)
+            {
+                bool found = false;
+                foreach (string folder in frameSources)
+                {
+                    if (!Directory.Exists(folder) || IsReparsePoint(folder)) continue;
+                    string[] stems = { pair.Key, pair.Value };
+                    foreach (string stem in stems)
+                    {
+                        foreach (string ext in ImageExtensions)
+                        {
+                            string candidate = Path.Combine(folder, stem + ext);
+                            if (IsSafeNonEmptyFile(candidate))
+                            {
+                                copies.Add(new KeyValuePair<string, string>(candidate, Path.Combine(framesDir, pair.Key + ext)));
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (found) break;
+                    }
+                    if (found) break;
+                }
+            }
+
+            if (copies.Count == 0)
+            {
+                result.Error = "No matching MDPro3 card images, videos, or frames found in the selected folder.";
+                return result;
+            }
+
+            ExecuteCopies(destRoot, copies, onProgress);
+            result.Success = true;
+            result.ImportedCount = copies.Count;
+            result.TotalFilesInDestination = CountImportedFiles(destRoot);
+            return result;
+        }
+
+        public static ImportResult ImportEraOcg(
+            string sourceRoot,
+            string assetPacksRoot,
+            string rulesJsonPath,
+            Action<int, int> onProgress = null)
+        {
+            var result = new ImportResult();
+            if (!TryValidateSource(sourceRoot, out string srcFull, out string err))
+            {
+                result.Error = err;
+                return result;
+            }
+
+            string destRoot = TargetPath(assetPacksRoot, KindEraOcg);
+            result.DestinationPath = destRoot;
+            if (!TryValidateDestinationRoot(assetPacksRoot, destRoot, out err))
+            {
+                result.Error = err;
+                return result;
+            }
+
+            string duelDir = Path.Combine(srcFull, "resources", "DUEL");
+            if (!Directory.Exists(duelDir)) duelDir = srcFull;
+            if (!Directory.Exists(duelDir) || IsReparsePoint(duelDir))
+            {
+                result.Error = "Selected folder does not contain resources/DUEL or eraOCG2 card images.";
+                return result;
+            }
+
+            var copies = new List<KeyValuePair<string, string>>();
+            var hashCache = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+            // 1. Card art: <id>_DUEL*.{png,jpg,webp} -> EraCards/<id>[_<n>].<ext>
+            var duelGroups = new SortedDictionary<int, List<EraDuelCandidate>>();
+            foreach (var file in new DirectoryInfo(duelDir).EnumerateFiles())
+            {
+                if (!IsSafeNonEmptyFile(file)) continue;
+                var m = EraDuelFileRegex.Match(file.Name);
+                if (!m.Success) continue;
+                if (!int.TryParse(m.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id)) continue;
+                if (!duelGroups.TryGetValue(id, out var list))
+                    duelGroups[id] = list = new List<EraDuelCandidate>();
+                list.Add(new EraDuelCandidate
+                {
+                    FullPath = file.FullName,
+                    FileName = file.Name,
+                    Suffix = m.Groups["suffix"].Value,
+                    Ext = m.Groups["ext"].Value.ToLowerInvariant()
+                });
+            }
+
+            string eraCardsDir = Path.Combine(destRoot, "EraCards");
+            foreach (var kv in duelGroups)
+            {
+                int number = kv.Key;
+                var list = kv.Value;
+                EraDuelCandidate main = null;
+                for (int i = 0; i < list.Count; i++)
+                    if (string.Equals(list[i].Suffix, "_DUEL", StringComparison.OrdinalIgnoreCase)) { main = list[i]; break; }
+                if (main == null)
+                {
+                    for (int i = 0; i < list.Count; i++)
+                        if (list[i].Suffix.Length == 0) { main = list[i]; break; }
+                }
+
+                var ordered = new List<EraDuelCandidate>(list.Count);
+                if (main != null) ordered.Add(main);
+                var others = new List<EraDuelCandidate>(list.Count);
+                for (int i = 0; i < list.Count; i++)
+                    if (list[i] != main) others.Add(list[i]);
+                others.Sort((a, b) =>
+                {
+                    int cmp = string.CompareOrdinal(NaturalSortKey(a.Suffix), NaturalSortKey(b.Suffix));
+                    return cmp != 0 ? cmp : string.CompareOrdinal(a.FileName, b.FileName);
+                });
+                ordered.AddRange(others);
+
+                if (ordered.Count > 1)
+                {
+                    var seenHashes = new HashSet<string>(StringComparer.Ordinal);
+                    var unique = new List<EraDuelCandidate>(ordered.Count);
+                    for (int i = 0; i < ordered.Count; i++)
+                        if (seenHashes.Add(GetSha256(ordered[i].FullPath, hashCache)))
+                            unique.Add(ordered[i]);
+                    ordered = unique;
+                }
+
+                for (int i = 0; i < ordered.Count; i++)
+                {
+                    string stem = i == 0
+                        ? number.ToString(CultureInfo.InvariantCulture)
+                        : number.ToString(CultureInfo.InvariantCulture) + "_" + i.ToString(CultureInfo.InvariantCulture);
+                    copies.Add(new KeyValuePair<string, string>(
+                        ordered[i].FullPath,
+                        Path.Combine(eraCardsDir, stem + "." + ordered[i].Ext)));
+                }
+            }
+
+            // 2. Character art (driven by EraOCGArtRules.json)
+            if (!string.IsNullOrEmpty(rulesJsonPath) && File.Exists(rulesJsonPath) && !IsReparsePoint(rulesJsonPath))
+            {
+                string resourcesDir = Path.Combine(srcFull, "resources");
+                if (!Directory.Exists(resourcesDir)) resourcesDir = Directory.GetParent(duelDir)?.FullName;
+                if (!string.IsNullOrEmpty(resourcesDir) && Directory.Exists(resourcesDir) && !IsReparsePoint(resourcesDir))
+                    PlanEraCharacterArt(resourcesDir, destRoot, rulesJsonPath, duelGroups.Keys, hashCache, copies);
+            }
+
+            if (copies.Count == 0)
+            {
+                result.Error = "No matching eraOCG2 card or character images found in the selected folder.";
+                return result;
+            }
+
+            ExecuteCopies(destRoot, copies, onProgress);
+            result.Success = true;
+            result.ImportedCount = copies.Count;
+            result.TotalFilesInDestination = CountImportedFiles(destRoot);
+            return result;
+        }
+
+        static void PlanEraCharacterArt(
+            string resourcesDir,
+            string destRoot,
+            string rulesJsonPath,
+            IEnumerable<int> duelCardNumbers,
+            Dictionary<string, string> hashCache,
+            List<KeyValuePair<string, string>> copies)
+        {
+            var root = JObject.Parse(File.ReadAllText(rulesJsonPath));
+            var aliasOf = new Dictionary<int, int>();
+            if (root["aliases"] is JObject aliasObj)
+            {
+                foreach (var prop in aliasObj.Properties())
+                {
+                    if (int.TryParse(prop.Name, NumberStyles.None, CultureInfo.InvariantCulture, out int from) &&
+                        prop.Value.Type == JTokenType.Integer)
+                        aliasOf[from] = (int)prop.Value;
+                }
+            }
+
+            int GetCharacter(int num) => aliasOf.TryGetValue(num, out int mapped) ? mapped : num;
+
+            var defaultFrom = ReadStringList(root["defaultFrom"]);
+            var iconObj = root["icon"] as JObject;
+            var iconFrom = iconObj != null ? ReadStringList(iconObj["from"]) : new List<string>();
+            string iconCode = iconObj?["code"]?.ToString() ?? "";
+            string iconTo = iconObj?["to"]?.ToString() ?? "";
+            string unhandledTo = root["unhandledTo"]?.ToString() ?? "";
+
+            var rules = new List<EraRule>();
+            if (root["rules"] is JArray rulesArr)
+            {
+                foreach (var item in rulesArr)
+                {
+                    if (!(item is JObject obj)) continue;
+                    string code = obj["code"]?.ToString();
+                    if (string.IsNullOrEmpty(code)) continue;
+                    var targets = ReadStringList(obj["to"]);
+                    if (targets.Count == 0) continue;
+                    var from = obj["from"] != null ? ReadStringList(obj["from"]) : null;
+                    rules.Add(new EraRule { Code = code, From = from, Targets = targets });
+                }
+            }
+
+            var characters = new SortedSet<int>();
+            foreach (int num in duelCardNumbers) characters.Add(GetCharacter(num));
+            foreach (string pattern in defaultFrom)
+            {
+                string parentRel = Path.GetDirectoryName(pattern);
+                if (string.IsNullOrEmpty(parentRel)) continue;
+                string parentFull = Path.Combine(resourcesDir, parentRel);
+                if (!Directory.Exists(parentFull) || IsReparsePoint(parentFull)) continue;
+                foreach (var dir in new DirectoryInfo(parentFull).EnumerateDirectories())
+                {
+                    if (int.TryParse(dir.Name, NumberStyles.None, CultureInfo.InvariantCulture, out int id))
+                        characters.Add(GetCharacter(id));
+                }
+            }
+            if (!string.IsNullOrEmpty(iconCode))
+            {
+                var iconScanRegex = new Regex(@"^(\d+)_" + Regex.Escape(iconCode), RegexOptions.IgnoreCase);
+                foreach (string rel in iconFrom)
+                {
+                    foreach (var img in EnumerateSafeImages(Path.Combine(resourcesDir, rel), false))
+                    {
+                        var m = iconScanRegex.Match(img.Name);
+                        if (m.Success && int.TryParse(m.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id))
+                            characters.Add(GetCharacter(id));
+                    }
+                }
+            }
+
+            const string suffixPattern = @"(?<suffix>(?:[ _]?\(?\d+\)?)?)\.(?<ext>webp|png|jpg)$";
+
+            foreach (int n in characters)
+            {
+                var sourceNumbers = new List<int> { n };
+                foreach (var kv in aliasOf)
+                    if (kv.Value == n) sourceNumbers.Add(kv.Key);
+
+                string numPattern = "(?<num>" + string.Join("|", sourceNumbers) + ")";
+                var defaultDirs = new List<string>();
+                var defaultFiles = new List<FileInfo>();
+                foreach (int s in sourceNumbers)
+                {
+                    foreach (string pat in defaultFrom)
+                    {
+                        string dir = Path.Combine(resourcesDir, ExpandRulePath(pat, s));
+                        defaultDirs.Add(dir);
+                        defaultFiles.AddRange(EnumerateSafeImages(dir, true));
+                    }
+                }
+
+                var matched = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var groups = new Dictionary<string, List<EraCharCandidate>>(StringComparer.OrdinalIgnoreCase);
+                var groupOrder = new List<string>();
+
+                for (int r = 0; r < rules.Count; r++)
+                {
+                    var rule = rules[r];
+                    var ruleFiles = new List<FileInfo>();
+                    if (rule.From != null)
+                    {
+                        var seenDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                        foreach (string pat in rule.From)
+                        {
+                            foreach (int s in sourceNumbers)
+                            {
+                                string dir = Path.Combine(resourcesDir, ExpandRulePath(pat, s));
+                                if (seenDirs.Add(dir)) ruleFiles.AddRange(EnumerateSafeImages(dir, false));
+                            }
+                        }
+                    }
+                    else
+                    {
+                        ruleFiles = defaultFiles;
+                    }
+
+                    var rx = new Regex("^" + numPattern + "_" + Regex.Escape(rule.Code) + suffixPattern, RegexOptions.IgnoreCase);
+                    foreach (var file in ruleFiles)
+                    {
+                        if (matched.Contains(file.FullName)) continue;
+                        var m = rx.Match(file.Name);
+                        if (!m.Success) continue;
+                        matched.Add(file.FullName);
+                        int srcNum = int.Parse(m.Groups["num"].Value, CultureInfo.InvariantCulture);
+                        int srcIdx = sourceNumbers.IndexOf(srcNum);
+                        string suffix = m.Groups["suffix"].Value;
+                        string ext = m.Groups["ext"].Value.ToLowerInvariant();
+                        foreach (string targetPat in rule.Targets)
+                        {
+                            string to = ExpandRulePath(targetPat, n);
+                            if (!groups.TryGetValue(to, out var list))
+                            {
+                                groups[to] = list = new List<EraCharCandidate>();
+                                groupOrder.Add(to);
+                            }
+                            list.Add(new EraCharCandidate
+                            {
+                                FullPath = file.FullName,
+                                FileName = file.Name,
+                                RuleIndex = r,
+                                SourceIndex = srcIdx,
+                                Suffix = suffix,
+                                Ext = ext
+                            });
+                        }
+                    }
+                }
+
+                foreach (string to in groupOrder)
+                {
+                    var list = groups[to];
+                    list.Sort((a, b) =>
+                    {
+                        int c = a.RuleIndex.CompareTo(b.RuleIndex);
+                        if (c != 0) return c;
+                        c = a.SourceIndex.CompareTo(b.SourceIndex);
+                        if (c != 0) return c;
+                        c = string.CompareOrdinal(NaturalSortKey(a.Suffix), NaturalSortKey(b.Suffix));
+                        return c != 0 ? c : string.CompareOrdinal(a.FileName, b.FileName);
+                    });
+
+                    if (list.Count > 1)
+                    {
+                        var seenHashes = new HashSet<string>(StringComparer.Ordinal);
+                        var unique = new List<EraCharCandidate>(list.Count);
+                        for (int i = 0; i < list.Count; i++)
+                            if (seenHashes.Add(GetSha256(list[i].FullPath, hashCache)))
+                                unique.Add(list[i]);
+                        list = unique;
+                    }
+
+                    for (int k = 0; k < list.Count; k++)
+                    {
+                        string dst = Path.GetFullPath(Path.Combine(destRoot, $"{to}_{k + 1}.{list[k].Ext}"));
+                        if (IsInsideRoot(destRoot, dst))
+                            copies.Add(new KeyValuePair<string, string>(list[k].FullPath, dst));
+                    }
+                }
+
+                // Icon: <n>_FACE
+                if (!string.IsNullOrEmpty(iconCode) && !string.IsNullOrEmpty(iconTo))
+                {
+                    var faceRegex = new Regex("^" + numPattern + "_" + Regex.Escape(iconCode), RegexOptions.IgnoreCase);
+                    var faces = new List<FileInfo>();
+                    foreach (string rel in iconFrom)
+                    {
+                        foreach (var img in EnumerateSafeImages(Path.Combine(resourcesDir, rel), false))
+                            if (faceRegex.IsMatch(img.Name)) faces.Add(img);
+                    }
+
+                    FileInfo mainFace = null;
+                    foreach (int s in sourceNumbers)
+                    {
+                        string expectedStem = s.ToString(CultureInfo.InvariantCulture) + "_" + iconCode;
+                        for (int i = 0; i < faces.Count; i++)
+                        {
+                            if (string.Equals(Path.GetFileNameWithoutExtension(faces[i].Name), expectedStem, StringComparison.OrdinalIgnoreCase))
+                            {
+                                mainFace = faces[i];
+                                break;
+                            }
+                        }
+                        if (mainFace != null) break;
+                    }
+
+                    if (mainFace != null)
+                    {
+                        string dst = Path.GetFullPath(Path.Combine(destRoot,
+                            ExpandRulePath(iconTo, n) + mainFace.Extension.ToLowerInvariant()));
+                        if (IsInsideRoot(destRoot, dst))
+                            copies.Add(new KeyValuePair<string, string>(mainFace.FullName, dst));
+                    }
+
+                    if (!string.IsNullOrEmpty(unhandledTo))
+                    {
+                        string unhandledRoot = Path.Combine(destRoot, ExpandRulePath(unhandledTo, n));
+                        foreach (var face in faces)
+                        {
+                            if (face == mainFace) continue;
+                            string parentName = face.Directory?.Name ?? "";
+                            string dst = Path.GetFullPath(Path.Combine(unhandledRoot, parentName, face.Name));
+                            if (IsInsideRoot(destRoot, dst))
+                                copies.Add(new KeyValuePair<string, string>(face.FullName, dst));
+                        }
+                    }
+                }
+
+                // Unhandled character images
+                if (!string.IsNullOrEmpty(unhandledTo))
+                {
+                    string unhandledRoot = Path.Combine(destRoot, ExpandRulePath(unhandledTo, n));
+                    foreach (var file in defaultFiles)
+                    {
+                        if (matched.Contains(file.FullName)) continue;
+                        string rel = file.Name;
+                        foreach (string baseDir in defaultDirs)
+                        {
+                            string baseFull = Path.GetFullPath(baseDir);
+                            if (!baseFull.EndsWith(Path.DirectorySeparatorChar.ToString(), StringComparison.Ordinal))
+                                baseFull += Path.DirectorySeparatorChar;
+                            if (file.FullName.StartsWith(baseFull, StringComparison.OrdinalIgnoreCase))
+                            {
+                                rel = file.FullName.Substring(baseFull.Length);
+                                break;
+                            }
+                        }
+                        string dst = Path.GetFullPath(Path.Combine(unhandledRoot, rel));
+                        if (IsInsideRoot(destRoot, dst))
+                            copies.Add(new KeyValuePair<string, string>(file.FullName, dst));
+                    }
+                }
+            }
+        }
+
+        static void ExecuteCopies(string destRoot, List<KeyValuePair<string, string>> copies, Action<int, int> onProgress)
+        {
+            string rootFull = Path.GetFullPath(destRoot);
+            Directory.CreateDirectory(rootFull);
+            int total = copies.Count;
+            for (int i = 0; i < total; i++)
+            {
+                string src = copies[i].Key;
+                string dst = Path.GetFullPath(copies[i].Value);
+                if (!IsInsideRoot(rootFull, dst))
+                    throw new InvalidOperationException("Refusing to write outside target asset pack folder: " + dst);
+                string parent = Path.GetDirectoryName(dst);
+                if (!string.IsNullOrEmpty(parent))
+                {
+                    Directory.CreateDirectory(parent);
+                    if (IsReparsePoint(parent))
+                        throw new InvalidOperationException("Refusing to write through a linked folder: " + parent);
+                }
+                if (File.Exists(dst) && IsReparsePoint(dst))
+                    throw new InvalidOperationException("Refusing to overwrite a linked file: " + dst);
+                File.Copy(src, dst, overwrite: true);
+                if (onProgress != null && (i == total - 1 || (i & 31) == 0))
+                    onProgress(i + 1, total);
+            }
+        }
+
+        static bool TryValidateSource(string sourceRoot, out string fullPath, out string error)
+        {
+            fullPath = null;
+            error = null;
+            if (string.IsNullOrWhiteSpace(sourceRoot))
+            {
+                error = "No source folder selected.";
+                return false;
+            }
+            try { fullPath = Path.GetFullPath(sourceRoot); }
+            catch (Exception e) { error = "Invalid source path: " + e.Message; return false; }
+            if (!Directory.Exists(fullPath))
+            {
+                error = "Selected folder does not exist.";
+                return false;
+            }
+            if (IsReparsePoint(fullPath))
+            {
+                error = "Refusing to read from a linked/reparse-point folder.";
+                return false;
+            }
+            return true;
+        }
+
+        static bool TryValidateDestinationRoot(string assetPacksRoot, string destRoot, out string error)
+        {
+            error = null;
+            if (string.IsNullOrWhiteSpace(assetPacksRoot) || string.IsNullOrWhiteSpace(destRoot))
+            {
+                error = "Invalid destination folder.";
+                return false;
+            }
+            string packsFull = Path.GetFullPath(assetPacksRoot);
+            if (!IsInsideRoot(packsFull, destRoot))
+            {
+                error = "Destination escapes Mods/Assetpacks.";
+                return false;
+            }
+            if (Directory.Exists(packsFull) && IsReparsePoint(packsFull))
+            {
+                error = "Refusing to write through a linked Mods/Assetpacks folder.";
+                return false;
+            }
+            if (Directory.Exists(destRoot) && IsReparsePoint(destRoot))
+            {
+                error = "Refusing to write through a linked destination folder.";
+                return false;
+            }
+            return true;
+        }
+
+        static bool IsInsideRoot(string rootFull, string candidateFull)
+        {
+            string normRoot = Path.GetFullPath(rootFull).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                + Path.DirectorySeparatorChar;
+            string normCand = Path.GetFullPath(candidateFull);
+            return normCand.StartsWith(normRoot, StringComparison.OrdinalIgnoreCase);
+        }
+
+        static bool IsReparsePoint(string path)
+        {
+            try
+            {
+                if (!File.Exists(path) && !Directory.Exists(path)) return false;
+                return (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
+            }
+            catch (Exception)
+            {
+                return true;
+            }
+        }
+
+        static bool IsSafeNonEmptyFile(string path)
+        {
+            if (!File.Exists(path)) return false;
+            return IsSafeNonEmptyFile(new FileInfo(path));
+        }
+
+        static bool IsSafeNonEmptyFile(FileInfo file)
+        {
+            return file.Exists && file.Length > 0 && (file.Attributes & FileAttributes.ReparsePoint) == 0;
+        }
+
+        static List<FileInfo> EnumerateSafeImages(string dir, bool recurse)
+        {
+            var list = new List<FileInfo>();
+            if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir) || IsReparsePoint(dir)) return list;
+            var option = recurse ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly;
+            foreach (var file in new DirectoryInfo(dir).EnumerateFiles("*", option))
+            {
+                if (!IsSafeNonEmptyFile(file)) continue;
+                string ext = file.Extension;
+                bool ok = false;
+                for (int i = 0; i < ImageExtensions.Length; i++)
+                    if (string.Equals(ext, ImageExtensions[i], StringComparison.OrdinalIgnoreCase)) { ok = true; break; }
+                if (ok) list.Add(file);
+            }
+            return list;
+        }
+
+        static string GetSha256(string path, Dictionary<string, string> cache)
+        {
+            if (cache.TryGetValue(path, out string cached)) return cached;
+            using (var sha = SHA256.Create())
+            using (var stream = File.OpenRead(path))
+            {
+                byte[] hash = sha.ComputeHash(stream);
+                string hex = BitConverter.ToString(hash).Replace("-", "");
+                cache[path] = hex;
+                return hex;
+            }
+        }
+
+        static string NaturalSortKey(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return string.Empty;
+            return DigitsRegex.Replace(value.ToLowerInvariant(), m => m.Value.PadLeft(10, '0'));
+        }
+
+        static string ExpandRulePath(string path, int number)
+        {
+            return path.Replace("{n}", number.ToString(CultureInfo.InvariantCulture));
+        }
+
+        static List<string> ReadStringList(JToken token)
+        {
+            var list = new List<string>();
+            if (token == null) return list;
+            if (token.Type == JTokenType.String)
+            {
+                string s = token.ToString();
+                if (!string.IsNullOrEmpty(s)) list.Add(s);
+            }
+            else if (token is JArray arr)
+            {
+                foreach (var item in arr)
+                {
+                    if (item.Type == JTokenType.String)
+                    {
+                        string s = item.ToString();
+                        if (!string.IsNullOrEmpty(s)) list.Add(s);
+                    }
+                }
+            }
+            return list;
+        }
+
+        sealed class EraDuelCandidate
+        {
+            public string FullPath;
+            public string FileName;
+            public string Suffix;
+            public string Ext;
+        }
+
+        sealed class EraCharCandidate
+        {
+            public string FullPath;
+            public string FileName;
+            public int RuleIndex;
+            public int SourceIndex;
+            public string Suffix;
+            public string Ext;
+        }
+
+        sealed class EraRule
+        {
+            public string Code;
+            public List<string> From;
+            public List<string> Targets;
+        }
+    }
+}
