@@ -1,0 +1,66 @@
+{
+  "Cards": {
+    "modules": {
+      "EraOriginalShaddoll": {
+        "order": 408,
+        "data": [
+          {
+            "id": 11830,
+            "eraocgId": 11830,
+            "eraCharacter": "era_duel_1830",
+            "eraLinks": [
+              1830
+            ],
+            "name": "Daishaddoll Winda",
+            "type": "Flip Effect Monster",
+            "archetype": "Shaddoll",
+            "tags": [
+              "Shaddoll",
+              "ゲームオリジナル"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 400,
+            "level": 2,
+            "eraGender": "Female",
+            "desc": "You can only use 1 of the ① and ② effects of \"Daishaddoll Winda\" per turn, and only once that turn.\n①: FLIP: You can Special Summon 1 non-DARK \"Shaddoll\" monster from your Deck in face-down Defense Position.\n②: If this card is sent to the GY: You can send 1 \"Shaddoll\" monster from your Extra Deck to the GY.",
+            "abilities": []
+          },
+          {
+            "id": 41833,
+            "eraocgId": 41833,
+            "eraLinks": [
+              1833
+            ],
+            "references": {
+              "cards": [
+                44394295
+              ]
+            },
+            "name": "Shaddoll Wendigo",
+            "type": "Link Monster",
+            "archetype": "Shaddoll",
+            "tags": [
+              "Shaddoll",
+              "ゲームオリジナル"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 200,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "desc": "1 \"Shaddoll\" monster\nYou can also use a face-down \"Shaddoll\" monster you control as Link Material for this card's Link Summon. You can only Special Summon \"Shaddoll Wendigo\" once per turn. You can only use the ① and ② effects of this card's name once per turn each.\n①: If this card is Link Summoned: You can Set 1 \"Shaddoll Fusion\" directly from your Deck, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except Fusion Monsters.\n②: You can pay 800 LP, then target 1 card in your GY; banish it, then you can add 1 of your banished \"Shaddoll\" cards to your hand, and if you do, send 1 card from your hand to the GY.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

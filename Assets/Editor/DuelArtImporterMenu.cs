@@ -9,56 +9,7 @@ namespace MistEra.Editor
 {
     public static class DuelArtImporterMenu
     {
-        private const string PrefOcgSource = "MistEra.OCG.ImportSource.MDPro3";
         private const string PrefEraSource = "MistEra.OCG.ImportSource.EraOCG";
-
-        [MenuItem("Tools/OCG/Import OCG Card Art (DuelArt)", priority = 100)]
-        public static void ImportOcgArt()
-        {
-            RunImporter(
-                title: "Import OCG Card Art (DuelArt)",
-                scriptRelPath: "Tools/Import-DuelArt.ps1",
-                prefKey: PrefOcgSource,
-                envVar: "MDPRO3_HOME",
-                defaultDir: @"D:\Game\MDPro3",
-                alwaysPickFolder: false);
-        }
-
-        [MenuItem("Tools/OCG/Import OCG Card Art (Choose Folder)...", priority = 101)]
-        public static void ImportOcgArtPickFolder()
-        {
-            RunImporter(
-                title: "Import OCG Card Art (DuelArt)",
-                scriptRelPath: "Tools/Import-DuelArt.ps1",
-                prefKey: PrefOcgSource,
-                envVar: "MDPRO3_HOME",
-                defaultDir: @"D:\Game\MDPro3",
-                alwaysPickFolder: true);
-        }
-
-        [MenuItem("Tools/OCG/Import ERAOCG Card Art (EraOCGArt)", priority = 110)]
-        public static void ImportEraOcgArt()
-        {
-            RunImporter(
-                title: "Import ERAOCG Card Art (EraOCGArt)",
-                scriptRelPath: "Tools/Import-EraOCGArt.ps1",
-                prefKey: PrefEraSource,
-                envVar: "ERAOCG_HOME",
-                defaultDir: @"D:\Era Repository\[本体]eraOCG2",
-                alwaysPickFolder: false);
-        }
-
-        [MenuItem("Tools/OCG/Import ERAOCG Card Art (Choose Folder)...", priority = 111)]
-        public static void ImportEraOcgArtPickFolder()
-        {
-            RunImporter(
-                title: "Import ERAOCG Card Art (EraOCGArt)",
-                scriptRelPath: "Tools/Import-EraOCGArt.ps1",
-                prefKey: PrefEraSource,
-                envVar: "ERAOCG_HOME",
-                defaultDir: @"D:\Era Repository\[本体]eraOCG2",
-                alwaysPickFolder: true);
-        }
 
         // Editor only: character definitions for the art EraOCGArt installed. The eraOCG2 folder gives the ja-jp names.
         [MenuItem("Tools/OCG/Generate ERAOCG Duel Characters (from EraOCGArt)", priority = 112)]

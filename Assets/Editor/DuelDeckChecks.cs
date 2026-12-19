@@ -258,6 +258,93 @@ public static class DuelDeckChecks
         Assert.AreEqual("ocg:1", lenient.Art(card.id, 1, false));
     }
 
+    internal static void CheckAlternatePrintResolution(DeckCatalog catalog)
+    {
+        var baseCard = catalog.AllCards.FirstOrDefault(c =>
+            DuelDecks.Deckable(c) && c.recipe == null && c.alternateArt != null && c.alternateArt.Length > 0);
+        Assert.IsNotNull(baseCard, "Expected at least one deckable main-deck card with alternateArt.");
+        int baseId = baseCard.id;
+        int altId = baseCard.alternateArt[0];
+        int altId2 = baseCard.alternateArt.Length > 1 ? baseCard.alternateArt[1] : altId;
+
+        Assert.AreEqual(baseId, catalog.ResolveBaseId(altId));
+        Assert.IsTrue(catalog.TryResolveAlternateArt(altId, out int resolved));
+        Assert.AreEqual(baseId, resolved);
+        Assert.AreEqual(baseId, catalog.ResolveBaseId(baseId));
+        Assert.IsFalse(catalog.TryResolveAlternateArt(baseId, out _));
+        Assert.AreEqual(99999998, catalog.ResolveBaseId(99999998));
+
+        // JSON deck referencing an alt print resolves to base ID and saves in canonical art format.
+        string altOnlyJson = $@"{{""main"":[{{""id"":{altId},""copies"":3}}],""extra"":[]}}";
+        var playable = catalog.FromJson(altOnlyJson);
+        Assert.AreEqual(3, playable.GetDefinition(baseId).copies);
+        Assert.AreSame(playable.GetDefinition(baseId), playable.GetDefinition(altId));
+        var draft = catalog.Preview(altOnlyJson);
+        Assert.AreEqual(3, draft.Count(baseId));
+        for (int i = 0; i < 3; i++) Assert.AreEqual("ocg:" + altId, draft.Art(baseId, i, false));
+
+        string saved = draft.Json();
+        var savedObj = JObject.Parse(saved);
+        Assert.AreEqual(baseId, (int)savedObj["main"][0]["id"]);
+        Assert.AreEqual(3, (int)savedObj["main"][0]["copies"]);
+        CollectionAssert.AreEqual(new[] { "ocg:" + altId, "ocg:" + altId, "ocg:" + altId },
+            ((JArray)savedObj["art"]["main"][baseId.ToString()]).Values<string>());
+        Assert.AreEqual(saved, catalog.Preview(saved).Json());
+        Assert.AreEqual(saved, new DuelDecks.Draft(playable, altOnlyJson).Json());
+
+        // Switching individual copies to era / portrait art persists cleanly through save & reload.
+        draft.SetArt(baseId, 1, false, "era:0");
+        draft.SetArt(baseId, 2, false, "portrait");
+        string editedSaved = draft.Json();
+        var editedReload = catalog.Preview(editedSaved);
+        Assert.AreEqual("ocg:" + altId, editedReload.Art(baseId, 0, false));
+        Assert.AreEqual("era:0", editedReload.Art(baseId, 1, false));
+        Assert.AreEqual("portrait", editedReload.Art(baseId, 2, false));
+
+        // Mixing base + alt print folds copies, records per-copy art, and allows explicit art override.
+        string mixedJson = $@"{{
+            ""main"":[{{""id"":{baseId},""copies"":1}},{{""id"":{altId},""copies"":2}}],
+            ""extra"":[],
+            ""side"":[{{""id"":{altId},""copies"":1}}],
+            ""signatures"":[{altId}],
+            ""probability"":{{""handSize"":5,""categories"":[{{""name"":""Handtrap"",""min"":1,""ids"":[{altId}]}}]}}
+        }}";
+        var mixed = catalog.Preview(mixedJson);
+        Assert.AreEqual(3, mixed.Count(baseId));
+        Assert.AreEqual(1, mixed.SideCount(baseId));
+        Assert.IsNull(mixed.Art(baseId, 0, false));
+        Assert.AreEqual("ocg:" + altId, mixed.Art(baseId, 1, false));
+        Assert.AreEqual("ocg:" + altId, mixed.Art(baseId, 2, false));
+        Assert.AreEqual("ocg:" + altId, mixed.Art(baseId, 0, true));
+        CollectionAssert.AreEqual(new[] { baseId }, mixed.Signatures);
+        CollectionAssert.AreEqual(new[] { baseId }, mixed.Categories[0].CardIds);
+
+        var overridden = JObject.Parse(mixedJson);
+        overridden["art"] = new JObject
+        {
+            ["main"] = new JObject { [altId.ToString()] = new JArray("era:0", "", "portrait") }
+        };
+        var withExplicit = catalog.Preview(overridden.ToString());
+        Assert.AreEqual("era:0", withExplicit.Art(baseId, 0, false));
+        Assert.IsNull(withExplicit.Art(baseId, 1, false));
+        Assert.AreEqual("portrait", withExplicit.Art(baseId, 2, false));
+
+        // YDK with base + alt prints folds copies and preserves per-copy art.
+        string ydk = $"#main\n{baseId}\n{altId}\n{altId2}\n#extra\n";
+        var ydkDraft = catalog.PreviewYdk(ydk);
+        Assert.AreEqual(3, ydkDraft.Count(baseId));
+        Assert.IsNull(ydkDraft.Art(baseId, 0, false));
+        Assert.AreEqual("ocg:" + altId, ydkDraft.Art(baseId, 1, false));
+        Assert.AreEqual("ocg:" + altId2, ydkDraft.Art(baseId, 2, false));
+        Assert.AreEqual(3, catalog.FromYdk(ydk).GetDefinition(baseId).copies);
+
+        // Duplicate identical raw alt print ID and genuinely unknown IDs are still rejected.
+        Assert.Throws<Newtonsoft.Json.JsonSerializationException>(() =>
+            catalog.Preview($@"{{""main"":[{{""id"":{altId},""copies"":1}},{{""id"":{altId},""copies"":1}}],""extra"":[]}}"));
+        Assert.Throws<Newtonsoft.Json.JsonSerializationException>(() =>
+            catalog.Preview(@"{""main"":[{""id"":99999998,""copies"":1}],""extra"":[]}"));
+    }
+
     static void CheckDraftLimits(DeckCatalog catalog, CardsDB.CardInfo sample)
     {
         var draft = new DuelDecks.Draft();
@@ -319,7 +406,8 @@ public static class DuelDeckChecks
         Assert.AreEqual(2, draft.Count(sample.id));
         Assert.AreEqual(1, draft.SideCount(sample.id));
         Assert.AreEqual(0, draft.Count(extra[0].id));
-        Assert.IsFalse(draft.ToggleSignature(extra[0].id));
+        Assert.IsTrue(draft.ToggleSignature(extra[0].id));
+        Assert.IsTrue(draft.IsSignature(extra[0].id));
         Assert.IsTrue(draft.Legal);
         var json = draft.Json();
         var active = catalog.FromJson(json);
@@ -328,6 +416,7 @@ public static class DuelDeckChecks
         Assert.AreEqual(json, new DuelDecks.Draft(active, json).Json());
         draft = catalog.Preview(json);
         Assert.AreEqual(json, draft.Json());
+        Assert.IsTrue(draft.IsSignature(extra[0].id), "Side-only signature survives JSON round-trip");
         var side = draft.GetSideBreakdown();
         Assert.AreEqual(1, side.Main);
         Assert.AreEqual(1, side.Monsters);
@@ -335,6 +424,12 @@ public static class DuelDeckChecks
         Assert.AreEqual(1, side.Fusion + side.Synchro + side.Xyz + side.Link + side.OtherExtra);
         Assert.IsTrue(draft.Move(sample, false));
         Assert.IsTrue(draft.Move(extra[0], false));
+        Assert.IsTrue(draft.IsSignature(extra[0].id), "Moving Side to Active preserves signature");
+        Assert.IsTrue(draft.Move(extra[0], true));
+        Assert.IsTrue(draft.IsSignature(extra[0].id), "Moving Active to Side preserves signature");
+        Assert.IsTrue(draft.RemoveSide(extra[0].id));
+        Assert.IsFalse(draft.IsSignature(extra[0].id), "Removing last Side copy clears signature");
+        Assert.IsTrue(draft.Add(extra[0]));
         Assert.AreEqual(default(DuelDecks.Breakdown), draft.GetSideBreakdown());
         Assert.AreEqual(60, draft.Main);
         Assert.AreEqual(15, draft.Extra);
@@ -408,6 +503,7 @@ public static class DuelDeckChecks
         CheckCardSearch(catalog);
         CheckProbability(catalog);
         CheckCopyArt(catalog);
+        CheckAlternatePrintResolution(catalog);
         EndboardChecks.Run(catalog);
         var library = DuelDecks.List();
         CheckPickerErrors(catalog, library.Single(entry => entry.key == "Default/EraGoblin").json);

@@ -21,6 +21,7 @@ public sealed class initScript_DeckBuilderTestHand : MonoBehaviour
     public scr_HoverableText handEditLabel;
     public scr_SelectableText handClear;
     public scr_SelectableText handAddAny;
+    public scr_SelectableText playTestHand;
     public RectTransform handPoolRoot;
     public scr_menu_inputField handPickerInput;
     public RectTransform handPoolContent;

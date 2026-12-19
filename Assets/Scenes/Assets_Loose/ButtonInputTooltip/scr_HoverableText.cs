@@ -48,6 +48,9 @@ public class scr_HoverableText : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     private void RefreshHover()
     {
+        // The EventSystem can reach a label enabled earlier in the same frame, before its Start has run.
+        if (Handler == null) ResolveCanvas();
+        if (Handler == null) return;
         if (UseButtonBounds && button != null)
         {
             if (lastTrackedIndex != -1 || Handler == null) return;
@@ -148,14 +151,7 @@ public class scr_HoverableText : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     void Start()
     {
-
-        m_Canvas = gameObject.GetComponentInParent<Canvas>(true);
-        //GetParentCanvasRecursive();
-        Handler = m_Canvas.GetComponent<scr_Canvas_tooltipHandler>();
-        if (m_Canvas.renderMode == RenderMode.ScreenSpaceOverlay)
-            m_Camera = null;
-        else
-            m_Camera = m_Canvas.worldCamera;
+        ResolveCanvas();
         /*
         this.m_TextMeshPro.text = scr_System_Serializer.current.Dictionary.Parse(this.m_TextMeshPro.text);
 
@@ -163,6 +159,14 @@ public class scr_HoverableText : MonoBehaviour, IPointerEnterHandler, IPointerEx
         this.m_TextMeshPro.fontSizeMax = 24;
         this.m_TextMeshPro.fontSizeMin = 8;
         this.m_TextMeshPro.verticalAlignment = VerticalAlignmentOptions.Middle;*/
+    }
+
+    private void ResolveCanvas()
+    {
+        m_Canvas = gameObject.GetComponentInParent<Canvas>(true);
+        if (m_Canvas == null) return;
+        Handler = m_Canvas.GetComponent<scr_Canvas_tooltipHandler>();
+        m_Camera = m_Canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : m_Canvas.worldCamera;
     }
 
     void OnEnable()

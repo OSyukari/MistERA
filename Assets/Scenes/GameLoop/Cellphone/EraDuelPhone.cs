@@ -59,13 +59,8 @@ public abstract partial class scr_Menu_DuelCanvas
     private bool GoBackInDuel()
     {
         if (liveBoard && duelPage == DuelPage.Match && CancelBoardInput()) return true;
-        if (duelPage == DuelPage.PickDeck && CloseLibraryFilters()) return true;
-        switch (duelPage)
-        {
-            case DuelPage.PickActor:
-            case DuelPage.PickDeck: ShowDuelPage(DuelPage.Setup); break;
-            default: return false;
-        }
+        if (duelPage != DuelPage.PickDeck) return false;
+        ShowDuelPage(DuelPage.Setup);
         return true;
     }
 
@@ -149,24 +144,19 @@ public abstract partial class scr_Menu_DuelCanvas
     private void RefreshSetupPage()
     {
         var setup = SetupCanvas;
-        ClearDeckPickerRows();
+        ClearLibraryRows();
         ClearRows(setup.headerPanel);
-        ClearRows(setup.picker.menuContent);
-        ClearRows(setup.picker.pickerHeader);
         ClearRows(setup.settings.settingsRoot);
         ClearRows(setup.seat0.playerRow);
         ClearRows(setup.seat1.playerRow);
         ClearRows(setup.seat0.seatNameRow);
         ClearRows(setup.seat1.seatNameRow);
-        setup.picker.menuPane.gameObject.SetActive(false);
         RebuildDuel();
     }
 
     private bool CanOppose(Character_Trainable actor) => Session.CanOppose(actor);
 
     private Character_Trainable SelectedOpponent() => Session.SelectedOpponent(cardCampaign);
-
-    private bool customDeckTab;
 
     private static string DuelDeckSection(DuelDecks.Entry deck, string section)
     {
@@ -195,43 +185,15 @@ public abstract partial class scr_Menu_DuelCanvas
         return line;
     }
 
-    private void OpenDuelPicker(DuelPage page, int seat = 1)
+    private void OpenDeckSelect(int seat)
     {
         duelSeat = seat;
-        duelPage = page;
-        if (page == DuelPage.PickDeck)
-        {
-            library ??= DuelDecks.ListForPicker();
-            customDeckTab = library.Exists(deck => deck.custom);
-        }
-        DrawDuelPicker();
-    }
-
-    private void DrawPickerHeader(string title, bool pickingDeck)
-    {
-        var picker = SetupCanvas.picker;
-        picker.overlayRoot.gameObject.SetActive(true);
-        picker.deckTools.gameObject.SetActive(pickingDeck);
-        picker.libraryFilters.overlayRoot.gameObject.SetActive(false);
-        ClearRows(picker.pickerHeader);
-        picker.pickerHeader.gameObject.SetActive(!pickingDeck);
-        picker.deckSidebar.gameObject.SetActive(pickingDeck);
-        picker.deckTabs.gameObject.SetActive(pickingDeck);
-        if (pickingDeck)
-        {
-            void Label(RectTransform target, string key)
-            {
-                ClearRows(target);
-                AddRow(target, DuelText(key));
-            }
-            Label(picker.deckPrefix, "pick_prefix");
-            Label(picker.deckSuffix, "pick_suffix");
-            Label(picker.signatureTitle, "signatures_title");
-            Label(picker.libraryDetailsTitle, "details_title");
-        }
-        else AddRow(picker.pickerHeader, title);
-        BindButton(picker.pickerHeader, picker.closeButton, DuelText("close"), GoBack,
-            LocalizeDictionary.QueryThenParse("phone_nav_back_tooltip"));
+        duelPage = DuelPage.PickDeck;
+        library ??= DuelDecks.ListForPicker();
+        // Open on the seat's current deck, else the first deck the filters allow.
+        librarySelectionKey = deckChoice[seat];
+        librarySelection = null;
+        DrawDeckSelect();
     }
 
     private static void ResetDuelScroll(RectTransform content)
@@ -246,132 +208,41 @@ public abstract partial class scr_Menu_DuelCanvas
         content.anchoredPosition = Vector2.zero;
     }
 
-    private void DrawDuelPicker()
+    // Canvas_DuelSetup picks a seat's deck with prefab_deckSelect, the deck builder's library page.
+    private void DrawDeckSelect()
     {
-        bool pickingDeck = duelPage == DuelPage.PickDeck;
-        DrawPickerHeader(pickingDeck ? null : DuelText("choose_opponent"), pickingDeck);
-        if (pickingDeck)
-        {
-            DrawDuelDeckRows();
-            DrawLibraryFilters();
-            return;
-        }
-
-        var picker = SetupCanvas.picker;
-        ClearRows(picker.menuContent);
-        picker.menuPane.gameObject.SetActive(true);
-        ResetDuelScroll(picker.menuContent);
-        var actors = new List<Character_Trainable>(cardCampaign.AllCharacters);
-        actors.RemoveAll(actor => !CanOppose(actor));
-        actors.Sort((a, b) => a.RefID.CompareTo(b.RefID));
-        foreach (var actor in actors)
-            AddRow(picker.menuContent, string.Format(DuelText("actor"), actor.FullName, actor.RefID), () => {
-                duelOpponent = actor;
-                ShowDuelPage(DuelPage.Setup);
-            });
-        if (actors.Count == 0) AddRow(picker.menuContent, DuelText("need_opponent"));
+        var select = SetupCanvas.deckSelect;
+        library ??= DuelDecks.ListForPicker();
+        select.libraryPageRoot.gameObject.SetActive(true);
+        BindButton(null, select.closeButton, DuelText("close"), GoBack,
+            LocalizeDictionary.QueryThenParse("phone_nav_back_tooltip"));
+        DrawLibraryFilters();
+        RefreshLibrarySelection();
     }
 
-    private readonly List<(CardPointer pointer, scr_SelectableText select, scr_HoverableText composition)>
-        deckPickerRows = new List<(CardPointer, scr_SelectableText, scr_HoverableText)>();
-    private DuelDecks.Entry pickerPreview;
-
-    private void ClearDeckPickerRows()
+    private void ReloadPickerLibrary()
     {
-        foreach (var row in deckPickerRows)
-        {
-            if (!row.pointer.gameObject.activeSelf) break;
-            row.pointer.hover = null;
-            ((DuelButton)row.select.Validator).Bind(null, null);
-            row.pointer.gameObject.SetActive(false);
-        }
-        pickerPreview = null;
+        InvalidateDeckList();
+        library = DuelDecks.ListForPicker();
+        RefreshLibrarySelection();
+        DrawLibraryFilters();
     }
 
-    private void PreviewPickerDeck(DuelDecks.Entry deck)
+    // Like the builder's library: the seat's deck is toggled, and a click selects, previews and chooses another.
+    // Decks that cannot play under the current rules stay disabled with their status in the tooltip.
+    private void BindPickerDeckRow(scr_SelectableText select, Transform delete, DuelDecks.Entry entry)
     {
-        if (deck != null && pickerPreview == deck) return;
-        pickerPreview = deck;
-        artwork.BeginPickerPreview();
-        DrawSignaturePreview(deck?.signatures);
-        artwork.Trim();
-        var details = SetupCanvas.picker.libraryDetails;
-        ClearRows(details);
-        ResetDuelScroll(details);
-        if (deck == null) return;
-        if (deck.loadError != null)
-        {
-            AddRow(details, deck.name);
-            AddRow(details, string.Format(DuelText("load_error"), deck.loadError));
-            return;
-        }
-        DrawDeckDetails(deck);
-    }
-
-    private void BindDeckPickerRow(int index, DuelDecks.Entry entry)
-    {
-        var menu = SetupCanvas.picker.menuContent;
-        SetupCanvas.picker.menuPane.gameObject.SetActive(true);
-        if (index == deckPickerRows.Count)
-        {
-            var root = Instantiate(CardPrefab("DeckPickerEntry"), menu, false);
-            var select = root.transform.Find("Select").GetComponent<scr_SelectableText>();
-            var composition = root.transform.Find("Composition").GetComponent<scr_HoverableText>();
-            RegisterDynamicButton(select, new DuelButton(this, null, null), pageButtons);
-            select.Hover.UseButtonBounds = true;
-            select.isButtonToggle = true;
-            deckPickerRows.Add((root.AddComponent<CardPointer>(), select, composition));
-        }
-        var row = deckPickerRows[index];
-        row.pointer.gameObject.SetActive(true);
-        row.pointer.hover = () => PreviewPickerDeck(entry);
         bool playable = entry.Playable(duelRule, duelBan);
         string hint = entry.loadError == null ? DeckTooltip(entry, status: DuelDeckStatus(entry)) : string.Format(DuelText("load_error"), entry.loadError);
-        System.Action choose = null;
-        if (playable)
-            choose = () => {
-                deckChoice[duelSeat] = entry.key;
-                ShowDuelPage(DuelPage.Setup);
-            };
-        ((DuelButton)row.select.Validator).Bind(choose, hint);
-        row.select.Toggle(true, playable && entry.key == deckChoice[duelSeat]);
-        row.select.Validate();
-        row.select.SetText(entry.name);
-        row.composition.SetText(entry.loadError == null
-            ? string.Format(DuelText("compact_summary"), entry.main, entry.extra, entry.side)
-            : DuelText("unreadable_summary"));
-        row.composition.SetColor(row.select.Text.color);
-        row.composition.SetExternalTooltip(hint);
+        BindLibraryButton(select, BuilderText(playable ? "ready" : "draft", DeckRowName(entry), entry.main, entry.extra, entry.side),
+            playable ? () => SelectLibraryDeck(entry, select) : (System.Action)null, hint);
+        bool chosen = playable && entry.key == deckChoice[duelSeat];
+        select.Toggle(true, chosen);
+        if (chosen) selectedDeckRow = select;
+        delete.gameObject.SetActive(false);
     }
 
-    private void DrawDuelDeckRows()
-    {
-        void SelectTab(bool custom)
-        {
-            if (customDeckTab == custom) return;
-            customDeckTab = custom;
-            DrawDuelDeckRows();
-        }
-        var picker = SetupCanvas.picker;
-        BindButton(picker.deckTabs, picker.customDecksButton, DuelText("custom"), () => SelectTab(true), toggled: customDeckTab);
-        BindButton(picker.deckTabs, picker.presetDecksButton, DuelText("preset"), () => SelectTab(false), toggled: !customDeckTab);
-        ClearRows(picker.menuContent);
-        picker.menuPane.gameObject.SetActive(true);
-        ResetDuelScroll(picker.menuContent);
-        ClearDeckPickerRows();
-        DuelDecks.Entry preview = null;
-        int count = 0;
-        foreach (var entry in library)
-        {
-            if (entry.custom != customDeckTab || !MatchesLibraryDeck(entry)) continue;
-            if (preview == null || entry.key == deckChoice[duelSeat]) preview = entry;
-            BindDeckPickerRow(count++, entry);
-        }
-        if (count == 0) AddRow(picker.menuContent, DuelText("no_decks"));
-        PreviewPickerDeck(preview);
-    }
-
-    private void DrawSetupDeck(int seatIndex, DuelDecks.Entry deck)
+    private void DrawSetupDeck(int seatIndex, DuelDecks.Entry deck, bool blocked)
     {
         var seat = SetupCanvas.Seat(seatIndex);
         void Section(RectTransform titleRow, string label)
@@ -391,7 +262,8 @@ public abstract partial class scr_Menu_DuelCanvas
 
         BindButton(seat.playerRow, seat.selectDeckButton,
             string.Format(DuelText("deck_button"), deck?.name ?? DuelText("unbound")),
-            () => OpenDuelPicker(DuelPage.PickDeck, seatIndex), deck == null ? null : DeckTooltip(deck, status: DuelDeckStatus(deck)));
+            blocked ? null : (System.Action)(() => OpenDeckSelect(seatIndex)),
+            blocked ? DuelText("ongoing") : deck == null ? null : DeckTooltip(deck, status: DuelDeckStatus(deck)));
     }
 
     private string DuelDeckStatus(DuelDecks.Entry deck)
@@ -409,7 +281,7 @@ public abstract partial class scr_Menu_DuelCanvas
         public void OnPointerDown(PointerEventData data) => populate();
     }
 
-    private void DrawDuelConfig()
+    private void DrawDuelConfig(bool blocked)
     {
         var settings = SetupCanvas.settings;
         if (rulesetDropdown == null)
@@ -433,7 +305,7 @@ public abstract partial class scr_Menu_DuelCanvas
         AddRow(settings.banLabelRow, BuilderText("library_banlist"), null, DuelText("ban_hint"));
         rulesetDropdown.gameObject.SetActive(true);
         banlistDropdown.gameObject.SetActive(true);
-        rulesetDropdown.interactable = banlistDropdown.interactable = true;
+        rulesetDropdown.interactable = banlistDropdown.interactable = !blocked;
         SetRuleOptions(duelRule);
         SetBanlistOptions(duelBan, library);
     }
@@ -443,6 +315,56 @@ public abstract partial class scr_Menu_DuelCanvas
         if (!DuelScreen || duelPage != DuelPage.Setup) return;
         Session.SaveSetupConfig(practice, rule, ban);
         RefreshSetupPage();
+    }
+
+    // A duel lists no opponent at index 0, then the characters who can duel by ID. Practice lists the CPU strengths.
+    private TMP_Dropdown opponentDropdown;
+    private readonly List<Character_Trainable> opponentOptions = new List<Character_Trainable>();
+    private static readonly Comparer<Character_Trainable> ByRefID =
+        Comparer<Character_Trainable>.Create((a, b) => a.RefID.CompareTo(b.RefID));
+
+    private void DrawOpponentSelect(Character_Trainable opponent, bool blocked)
+    {
+        var settings = SetupCanvas.settings;
+        if (opponentDropdown == null)
+        {
+            opponentDropdown = settings.opponentSelect;
+            opponentDropdown.onValueChanged.AddListener(index =>
+            {
+                // The CPU strength is a saved preference and does not change the setup.
+                if (practice)
+                {
+                    SetPracticeBotLevel(index);
+                    return;
+                }
+                if (!DuelScreen || duelPage != DuelPage.Setup) return;
+                duelOpponent = opponentOptions[index];
+                RefreshSetupPage();
+            });
+        }
+        opponentDropdown.gameObject.SetActive(true);
+        if (practice)
+        {
+            var levels = new List<string>();
+            int level = PracticeBotOptions(levels);
+            opponentDropdown.interactable = true;
+            opponentDropdown.ClearOptions();
+            opponentDropdown.AddOptions(levels);
+            opponentDropdown.SetValueWithoutNotify(level);
+            return;
+        }
+        opponentOptions.Clear();
+        opponentOptions.Add(null);
+        foreach (var actor in cardCampaign.AllCharacters)
+            if (CanOppose(actor)) opponentOptions.Add(actor);
+        opponentOptions.Sort(1, opponentOptions.Count - 1, ByRefID);
+        var labels = new List<string>(opponentOptions.Count) { DuelText("choose_opponent") };
+        for (int i = 1; i < opponentOptions.Count; i++)
+            labels.Add(string.Format(DuelText("actor"), opponentOptions[i].FullName, opponentOptions[i].RefID));
+        opponentDropdown.interactable = !blocked && opponentOptions.Count > 1;
+        opponentDropdown.ClearOptions();
+        opponentDropdown.AddOptions(labels);
+        opponentDropdown.SetValueWithoutNotify(Mathf.Max(0, opponentOptions.IndexOf(opponent)));
     }
 
     private void DrawFirstTurn(bool practice)
@@ -483,28 +405,25 @@ public abstract partial class scr_Menu_DuelCanvas
         }
     }
 
-    private void DrawSetup(bool practice, DuelDecks.Entry first, DuelDecks.Entry second, bool dark)
+    // Blocked: a duel of the other mode is running. The setup shows but locks, and Start reads as a conflict.
+    private void DrawSetup(bool practice, DuelDecks.Entry first, DuelDecks.Entry second, bool dark, bool blocked)
     {
         var setup = SetupCanvas;
         var opponent = practice ? null : SelectedOpponent();
         AddRow(setup.seat0.seatNameRow, duelPlayer.FullName);
         AddRow(setup.seat1.seatNameRow, practice ? DuelText("bot") : opponent?.FullName ?? DuelText("choose_opponent"));
         artwork.BeginPage();
-        DrawSetupDeck(0, first);
-        DrawSetupDeck(1, second);
+        DrawSetupDeck(0, first, blocked);
+        DrawSetupDeck(1, second, blocked);
         artwork.KeepSetupCards();
         artwork.Trim();
-        if (!practice)
-            BindButton(setup.settings.settingsRoot, setup.settings.selectDuelistButton,
-                opponent == null ? DuelText("choose_opponent") : string.Format(DuelText("opponent"), opponent.FullName),
-                () => OpenDuelPicker(DuelPage.PickActor));
-        else
-            DrawPracticeBotLevel();     // practice has no opponent to pick: the same button picks the CPU strength
-        DrawDuelConfig();
+        DrawOpponentSelect(opponent, blocked);
+        DrawDuelConfig(blocked);
         DrawFirstTurn(practice);
         bool ready = first?.Playable(duelRule, duelBan) == true && second?.Playable(duelRule, duelBan) == true;
         // No hot seat for now: every duel plays against the bot, so both use the practice hint.
         var hints = new List<string> { DuelText("practice_start_hint") };
+        if (blocked) hints.Insert(0, DuelText("ongoing"));
         if (!ready)
         {
             hints.Add(DuelText("need_deck"));
@@ -554,9 +473,10 @@ public abstract partial class scr_Menu_DuelCanvas
             }
         }
         System.Action start = null;
-        if (ready && (practice || opponent != null))
+        if (ready && !blocked && (practice || opponent != null))
             start = () => PrepareDuel(first, second, practice, dark);
-        BindButton(setup.settings.settingsRoot, setup.settings.startDuelButton, DuelText("start"), start, string.Join("\n", hints));
+        BindButton(setup.settings.settingsRoot, setup.settings.startDuelButton, DuelText(blocked ? "ongoing" : "start"),
+            start, string.Join("\n", hints), conflict: blocked);
     }
 
     private void RebuildDuel()
@@ -566,39 +486,24 @@ public abstract partial class scr_Menu_DuelCanvas
         var activeCore = active == null ? ocgHost ?? scr_System_CampaignManager.current.ActiveOcgDuelHost : null;
         bool activePractice = active != null ? active.practice : activeCore != null && activeCore.Practice;
         bool blocked = (active != null || activeCore != null) && activePractice != practice;
-        DuelDecks.Entry first = null, second = null;
-        bool dark = false;
         if (!liveBoard)
         {
             var setup = SetupCanvas;
-            setup.setupPanel.gameObject.SetActive(!blocked);
-            setup.picker.overlayRoot.gameObject.SetActive(false);
-            if (!blocked)
-            {
-                first = SelectedDeck(0);
-                second = SelectedDeck(1);
-                dark = (first?.hasEraCards == true && first.Playable(duelRule, duelBan)) ||
-                       (second?.hasEraCards == true && second.Playable(duelRule, duelBan));
-            }
+            setup.setupPanel.gameObject.SetActive(true);
+            setup.deckSelect.libraryPageRoot.gameObject.SetActive(false);
+            var first = SelectedDeck(0);
+            var second = SelectedDeck(1);
+            bool dark = (first?.hasEraCards == true && first.Playable(duelRule, duelBan)) ||
+                        (second?.hasEraCards == true && second.Playable(duelRule, duelBan));
             AddRow(setup.headerPanel, dark ? DuelText(practice ? "dark_practice_title" : "dark_title")
                 : LocalizeDictionary.QueryThenParse(practice ? "phone_app_practice" : "phone_app_duel"));
-        }
-        if (blocked)
-        {
-            DrawPickerHeader(LocalizeDictionary.QueryThenParse(practice ? "phone_app_practice" : "phone_app_duel"), false);
-            SetupCanvas.picker.menuPane.gameObject.SetActive(true);
-            BindButton(SetupCanvas.picker.menuContent, SetupCanvas.picker.alreadyActiveButton,
-                DuelText("already"), () => SwitchDuelMode(activePractice));
+            // While the other mode's duel runs, the session stays on its Match page. Draw the setup regardless.
+            DrawSetup(practice, first, second, dark, blocked);
+            if (duelPage == DuelPage.PickDeck) DrawDeckSelect();
             return;
         }
         switch (duelPage)
         {
-            case DuelPage.Setup:
-            case DuelPage.PickDeck:
-            case DuelPage.PickActor:
-                DrawSetup(practice, first, second, dark);
-                if (duelPage != DuelPage.Setup) DrawDuelPicker();
-                break;
             case DuelPage.Match:
                 if (OcgMatch)
                 {
@@ -773,6 +678,13 @@ public abstract partial class scr_Menu_DuelCanvas
     private void EndDuel()
     {
         if (duelHost?.Busy == true) return;
+        // A test hand duel returns to the deck builder where it started.
+        if (Session.DiscardTestDuel() && Session.builderResume != null && prefab_Builder != null)
+        {
+            ClearBoardFocus();
+            SwitchToBuilder();
+            return;
+        }
         ReleaseDuelActors();
         ClearBoardFocus();
         Session.EndOcgDuel();
@@ -858,7 +770,14 @@ public abstract partial class scr_Menu_DuelCanvas
     private class DuelButton : ButtonValidator, I_ButtonClickable
     {
         private System.Action run;
-        public void Bind(System.Action callback, string hint) { run = callback; tooltip = hint; }
+        // Red and inert: something the player has to resolve elsewhere blocks this action.
+        private bool conflict;
+        public void Bind(System.Action callback, string hint, bool conflicted = false)
+        {
+            run = conflicted ? null : callback;
+            tooltip = hint;
+            conflict = conflicted;
+        }
         public void SetHint(string hint) => tooltip = hint;
         public DuelButton(scr_Menu_DuelCanvas owner, System.Action run, string hint) : base(owner)
         {
@@ -867,6 +786,12 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         public override bool IsButtonValid()
         {
+            // The conflict colour shows only on a valid button. With no command, a click does nothing.
+            if (conflict)
+            {
+                state = ButtonValidator_States.Conflict;
+                return true;
+            }
             state = run == null ? ButtonValidator_States.Invalid : ButtonValidator_States.Valid;
             return run != null;
         }

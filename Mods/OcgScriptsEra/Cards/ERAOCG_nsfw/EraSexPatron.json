@@ -8,77 +8,42 @@
             "id": 42501,
             "eraocgId": 42501,
             "name": "Sex-Patron Saintess Finemelt",
+            "eraLinks": [
+              34541940
+            ],
             "type": "Fusion Monster",
             "tags": [
               "SexPatron",
-              "Power Patron",
+              "Artmage",
               "E.R.A"
             ],
             "archetype": "SexPatron",
-            "race": "Spellcaster",
-            "attribute": "DARK",
+            "race": "Fairy",
+            "attribute": "LIGHT",
             "atk": 2400,
             "def": 1500,
             "level": 8,
             "eraGender": "Female",
-            "desc": "2+ \"Sex-Patron\" or \"Elfnote\" monsters. When opponent activates a card or effect: negate the activation and destroy it.",
+            "desc": "\"Artmage Finmel\" + 2 \"Artmage\" monsters\n(This card is always treated as an \"Artmage\" card.)\nWhile you control a \"Sex-Patron Duelist\" monster, you can also Special Summon this card from your Extra Deck by discarding 1 Spell/Trap and Tributing 1 \"Artmage Finmel\" or \"Artmage Non-Finito\" from your hand or field. You can only use the ② and ③ effects of \"Sex-Patron Saintess Finemelt\" once per turn.\n① Cannot be destroyed by battle or card effects.\n② When your opponent activates a card or effect (Quick Effect): You can negate the activation, and if you do, destroy it.\n③ During your opponent's turn (Quick Effect): You can Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field.",
             "recipe": {
               "kind": "Fusion",
-              "min": 2,
-              "max": 3,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "anyOf": [
-                    {
-                      "tag": "SexPatron",
-                      "monster": true
-                    }
-                  ]
-                },
-                {
-                  "min": 1,
-                  "max": 2,
-                  "anyOf": [
-                    {
-                      "anyTag": [
-                        "SexPatron",
-                        "Elfnote"
-                      ],
-                      "monster": true
-                    }
-                  ]
-                }
-              ]
+              "min": 3,
+              "max": 3
             },
-            "abilities": [
-              {
-                "id": "negate",
-                "eraEvent": "light",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Response",
-                "opponentResponse": true,
-                "steps": [
-                  {
-                    "$type": "Negate",
-                    "activation": true,
-                    "destroy": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 42502,
             "eraocgId": 42502,
             "name": "Sex-Patron Player Litera",
+            "eraLinks": [
+              97434754
+            ],
             "type": "Fusion Monster",
             "tags": [
               "SexPatron",
+              "Artmage",
               "Elfnote",
-              "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
@@ -89,188 +54,41 @@
             "level": 6,
             "tuner": true,
             "eraGender": "Female",
-            "desc": "1 \"Sex-Patron\" monster + 1 \"Elfnote\" monster. Main Phase: add 1 \"Sex-Patron\" Spell/Trap from Deck to hand. Opponent's turn (Quick Effect): Special Summon 1 \"Sex-Patron\" or \"Elfnote\" monster from GY.",
+            "desc": "\"Artmage Litera\" + 1 \"Artmage\" or \"Elfnote\" monster\n(This card is always treated as an \"Artmage\" and \"Elfnote\" card.)\nWhile you control a \"Sex-Patron Duelist\" monster, you can also Special Summon this card from your Extra Deck by Tributing 1 \"Artmage Litera\" or \"Elfnote Regina\" you control. You can only use each of the ① and ② effects of \"Sex-Patron Player Litera\" once per turn.\n① During your Main Phase: You can add 1 \"Sex-Patron\" Spell/Trap from your Deck to your hand.\n② During your opponent's turn (Quick Effect): You can target 1 monster in your GY; Special Summon it with its effects negated, then immediately after this effect resolves, you can Synchro Summon 1 Synchro Monster using monsters you control.",
             "recipe": {
               "kind": "Fusion",
               "min": 2,
-              "max": 2,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "anyOf": [
-                    {
-                      "tag": "SexPatron",
-                      "monster": true
-                    }
-                  ]
-                },
-                {
-                  "min": 1,
-                  "max": 1,
-                  "anyOf": [
-                    {
-                      "tag": "Elfnote",
-                      "monster": true
-                    }
-                  ]
-                }
-              ]
+              "max": 2
             },
-            "abilities": [
-              {
-                "id": "search",
-                "eraEvent": "light",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "SexPatron",
-                        "spellTrap": true
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "revive",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "opponentTurn": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Graveyard",
-                      "filter": {
-                        "anyTag": [
-                          "SexPatron",
-                          "Elfnote"
-                        ],
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 42503,
             "eraocgId": 42503,
             "name": "Sex-Patron Dragon-Mech Elara",
+            "eraLinks": [
+              54265980
+            ],
             "type": "XYZ Monster",
             "tags": [
               "SexPatron",
-              "Power Patron",
+              "DoomZ",
               "E.R.A"
             ],
             "archetype": "SexPatron",
-            "race": "Machine",
+            "race": "Dragon",
             "attribute": "DARK",
             "atk": 1400,
             "def": 1200,
             "level": 4,
             "eraGender": "Female",
-            "desc": "2 Level 4 monsters. Detach 1 material: destroy 1 card you control and 1 card opponent controls, OR add 1 \"Sex-Patron\" card from Deck to hand.",
+            "desc": "3 Level 4 \"DoomZ\" monsters\nWhile you control a \"Sex-Patron Duelist\" monster, you can also Special Summon this card from your Extra Deck by Tributing 1 \"DoomZ VII Seven - Elara\" you control. You can only use each of the ① and ② effects of \"Sex-Patron Dragon-Mech Elara\" once per turn.\n① You can target 1 \"Sex-Patron Duelist\" monster you control; equip this card from your field to that target as an Equip Spell.\n② You can banish 1 \"DoomZ\" card from your GY, then activate 1 of these effects:\n● Destroy 1 card you control and 1 card your opponent controls.\n● Add 1 \"Sex-Patron\" card from your Deck to your hand.",
             "recipe": {
               "kind": "Xyz",
-              "min": 2,
-              "max": 3,
-              "roles": [
-                {
-                  "min": 2,
-                  "max": 3,
-                  "anyOf": [
-                    {
-                      "minLevel": 4,
-                      "maxLevel": 4
-                    }
-                  ]
-                }
-              ]
+              "min": 3,
+              "max": 3
             },
-            "abilities": [
-              {
-                "id": "pop",
-                "eraEvent": "light",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "sharedLimit": "elara",
-                "cost": {
-                  "zone": "Attached",
-                  "attachedToSelf": true
-                },
-                "payTo": "Graveyard",
-                "detach": 1,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "reason": "Destroy",
-                    "choice": {
-                      "zone": "Monster",
-                      "also": [
-                        "BackRow"
-                      ],
-                      "side": "Mine"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "reason": "Destroy",
-                    "ifSuccess": true,
-                    "choice": {
-                      "zone": "Monster",
-                      "also": [
-                        "BackRow"
-                      ],
-                      "side": "Opponent"
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "search",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "sharedLimit": "elara",
-                "cost": {
-                  "zone": "Attached",
-                  "attachedToSelf": true
-                },
-                "payTo": "Graveyard",
-                "detach": 1,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "SexPatron"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 42504,
@@ -280,98 +98,38 @@
             "tags": [
               "SexPatron",
               "SexPatronDuelist",
-              "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
             "race": "Warrior",
-            "attribute": "DARK",
+            "attribute": "LIGHT",
             "atk": 4000,
             "def": 3000,
             "level": 12,
+            "specialOnly": true,
             "eraGender": "Male",
-            "desc": "1 \"Sex-Patron Duelist\" + 2+ \"Sex-Patron\" monsters. Quick Effect: negate an opponent's card/effect activation and destroy it. Banish 1 \"Sex-Patron\" card from GY: destroy 1 card opponent controls.",
+            "generatedCards": [
+              666
+            ],
+            "desc": "1 \"Sex-Patron Duelist\" monster + 3 \"Sex-Patron\" monsters\nMust be Fusion Summoned. You can only use each of the ① and ② effects of \"Sex-Patron Hero Duelist\" once per turn.\n① When your opponent activates a card or effect (Quick Effect): You can negate the activation, and if you do, destroy it.\n② You can banish 1 \"Sex-Patron\" card from your GY; destroy 1 card your opponent controls.\n③ If this card leaves the field: You can Special Summon 1 \"Sex-Patron Duelist Token\" (Warrior/LIGHT/Level 4/ATK 2000/DEF 2000/Tuner).",
             "recipe": {
               "kind": "Fusion",
-              "min": 3,
-              "max": 4,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "anyOf": [
-                    {
-                      "tag": "SexPatronDuelist"
-                    }
-                  ]
-                },
-                {
-                  "min": 2,
-                  "max": 3,
-                  "anyOf": [
-                    {
-                      "tag": "SexPatron",
-                      "monster": true
-                    }
-                  ]
-                }
-              ]
+              "min": 4,
+              "max": 4
             },
-            "abilities": [
-              {
-                "id": "negate",
-                "eraEvent": "dominate",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Response",
-                "opponentResponse": true,
-                "steps": [
-                  {
-                    "$type": "Negate",
-                    "activation": true,
-                    "destroy": true
-                  }
-                ]
-              },
-              {
-                "id": "destroy",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Graveyard",
-                  "filter": {
-                    "tag": "SexPatron"
-                  }
-                },
-                "payTo": "Banished",
-                "payAs": "Banish",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "reason": "Destroy",
-                    "choice": {
-                      "zone": "Monster",
-                      "also": [
-                        "BackRow"
-                      ],
-                      "side": "Opponent"
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 42505,
             "eraocgId": 42505,
             "name": "Sex-Patron Diva Lucina",
+            "eraLinks": [
+              13597785
+            ],
             "type": "Synchro Monster",
             "tags": [
               "SexPatron",
               "Elfnote",
-              "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
@@ -381,95 +139,26 @@
             "def": 1800,
             "level": 6,
             "eraGender": "Female",
-            "desc": "1 Tuner + 1+ non-Tuner \"Elfnote\" monsters. Send 1 card from hand to GY: send 1 Level 4 or lower monster from Deck to GY. Tribute this card: Special Summon 1 \"Elfnote\" monster from hand or Deck.",
+            "desc": "1 Tuner + 1+ non-Tuner \"Elfnote\" monsters\n(This card is always treated as an \"Elfnote\" card.)\nWhile you control a \"Sex-Patron Duelist\" monster, you can also Special Summon this card from your Extra Deck by Tributing 1 \"Elfnote Lucina\" you control. You can only use each of the ① and ② effects of \"Sex-Patron Diva Lucina\" once per turn.\n① If this card is Special Summoned from the Extra Deck: You can send 1 card from your hand to the GY; send 1 Level 4 or lower monster from your Deck to the GY.\n② You can Tribute this card; Special Summon 1 \"Elfnote\" monster from your hand or Deck, but negate its effects.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
-              "max": 3,
-              "tunerCount": 1,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "tuner": true
-                },
-                {
-                  "min": 1,
-                  "max": 2,
-                  "tuner": false,
-                  "anyOf": [
-                    {
-                      "anyTag": [
-                        "Elfnote",
-                        "SexPatron"
-                      ],
-                      "monster": true
-                    }
-                  ]
-                }
-              ]
+              "max": 6,
+              "tunerCount": 1
             },
-            "abilities": [
-              {
-                "id": "foolish",
-                "eraEvent": "light",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Hand"
-                },
-                "payTo": "Graveyard",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "monster": true,
-                        "minLevel": 1,
-                        "maxLevel": 4
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "tagOut",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "selfTribute": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Hand",
-                      "also": [
-                        "Deck"
-                      ],
-                      "filter": {
-                        "tag": "Elfnote",
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 42506,
             "eraocgId": 42506,
             "name": "Sex-Patron Diva Dina",
+            "eraLinks": [
+              59581480
+            ],
             "type": "Synchro Monster",
             "tags": [
               "SexPatron",
               "Elfnote",
-              "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
@@ -479,166 +168,43 @@
             "def": 1800,
             "level": 6,
             "eraGender": "Female",
-            "desc": "1 Tuner + 1+ non-Tuner \"Elfnote\" monsters. Add 1 \"Sex-Patron\" or \"Elfnote\" Spell/Trap from Deck to hand. Tribute this card: Special Summon 1 \"Elfnote\" monster from hand or GY.",
+            "desc": "1 Tuner + 1+ non-Tuner \"Elfnote\" monsters\n(This card is always treated as an \"Elfnote\" card.)\nWhile you control a \"Sex-Patron Duelist\" monster, you can also Special Summon this card from your Extra Deck by Tributing 1 \"Elfnote Tinia\" you control. You can only use each of the ① and ② effects of \"Sex-Patron Diva Dina\" once per turn.\n① During your Main Phase: You can Tribute this card; Special Summon 1 monster from your GY, but negate its effects.\n② If this card is sent to the GY: You can add 1 female \"Elfnote\" monster from your Deck to your hand.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
-              "max": 3,
-              "tunerCount": 1,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "tuner": true
-                },
-                {
-                  "min": 1,
-                  "max": 2,
-                  "tuner": false,
-                  "anyOf": [
-                    {
-                      "anyTag": [
-                        "Elfnote",
-                        "SexPatron"
-                      ],
-                      "monster": true
-                    }
-                  ]
-                }
-              ]
+              "max": 6,
+              "tunerCount": 1
             },
-            "abilities": [
-              {
-                "id": "search",
-                "eraEvent": "light",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "anyTag": [
-                          "SexPatron",
-                          "Elfnote"
-                        ],
-                        "spellTrap": true
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "tagOut",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "selfTribute": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Hand",
-                      "also": [
-                        "Graveyard"
-                      ],
-                      "filter": {
-                        "tag": "Elfnote",
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 42507,
             "eraocgId": 42507,
             "name": "Sex-Patron Diva Fortna",
+            "eraLinks": [
+              85976588
+            ],
             "type": "Synchro Monster",
             "tags": [
               "SexPatron",
               "Elfnote",
-              "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
             "race": "Spellcaster",
-            "attribute": "EARTH",
+            "attribute": "LIGHT",
             "atk": 2200,
             "def": 1800,
             "level": 6,
             "eraGender": "Female",
-            "desc": "1 Tuner + 1+ non-Tuner \"Elfnote\" monsters. Draw 1 card. Tribute this card: Special Summon 1 \"Elfnote\" monster from Deck.",
+            "desc": "1 Tuner + 1+ non-Tuner \"Elfnote\" monsters\n(This card is always treated as an \"Elfnote\" card.)\nWhile you control a \"Sex-Patron Duelist\" monster, you can also Special Summon this card from your Extra Deck by Tributing 1 \"Elfnote Fortuna\" you control. You can only use each of the ① and ② effects of \"Sex-Patron Diva Fortna\" once per turn.\n① During your Main Phase: You can Tribute this card; shuffle up to 3 of your banished cards into the Deck, then draw 1 card.\n② If this card is sent to the GY: You can shuffle 1 random card from your opponent's hand into the Deck.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
-              "max": 3,
-              "tunerCount": 1,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "tuner": true
-                },
-                {
-                  "min": 1,
-                  "max": 2,
-                  "tuner": false,
-                  "anyOf": [
-                    {
-                      "anyTag": [
-                        "Elfnote",
-                        "SexPatron"
-                      ],
-                      "monster": true
-                    }
-                  ]
-                }
-              ]
+              "max": 6,
+              "tunerCount": 1
             },
-            "abilities": [
-              {
-                "id": "draw",
-                "eraEvent": "light",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Draw",
-                    "count": 1
-                  }
-                ]
-              },
-              {
-                "id": "tagOut",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "selfTribute": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Elfnote",
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 42508,
@@ -647,532 +213,134 @@
             "type": "Effect Monster",
             "tags": [
               "SexPatron",
+              "Artmage",
               "Elfnote",
               "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
             "race": "Spellcaster",
-            "attribute": "LIGHT",
+            "attribute": "DARK",
             "atk": 500,
             "def": 500,
             "level": 4,
             "eraGender": "Female",
-            "desc": "When Normal Summoned: add 1 \"Sex-Patron Domain - Sagitta\" (or another \"Sex-Patron\" card if you control it) from Deck or GY to hand. Tribute this card: Special Summon 1 female \"Elfnote\" or \"Sex-Patron\" monster from hand or Deck.",
-            "abilities": [
-              {
-                "id": "searchDomain",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "also": [
-                        "Graveyard"
-                      ],
-                      "filter": {
-                        "tag": "SexPatron",
-                        "exceptId": 42508
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "tributeCall",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "selfTribute": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Hand",
-                      "also": [
-                        "Deck"
-                      ],
-                      "filter": {
-                        "anyTag": [
-                          "Elfnote",
-                          "SexPatron"
-                        ],
-                        "monster": true,
-                        "exceptId": 42508
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use the ② effect of \"Sex-Patron Shrine Maiden\" once per turn.\n① When this card is Normal Summoned: You can add 1 \"Sex-Patron Domain - Sagitta\" from your Deck or GY to your hand, or, if you control \"Sex-Patron Domain - Sagitta\", add 1 \"Sex-Patron\" card from your Deck to your hand instead, except \"Sex-Patron Shrine Maiden\". Neither player can activate cards or effects in response to this effect's activation.\n② You can Tribute this card; Special Summon 1 female \"Artmage\", \"DoomZ\", or \"Elfnote\" monster from your hand or Deck, except \"Sex-Patron Shrine Maiden\", but negate its effects.",
+            "abilities": []
           },
           {
             "id": 78901,
             "eraocgId": 78901,
             "name": "Encounter with the Sex-Patron",
             "type": "Spell Card",
-            "race": "Normal",
             "tags": [
               "SexPatron",
-              "SexPatronDuelist",
               "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
-            "attribute": "DARK",
-            "atk": 2000,
-            "def": 2000,
-            "level": 4,
-            "tuner": true,
-            "eraGender": "Male",
-            "desc": "If you control no \"Sex-Patron Duelist\": Special Summon 1 \"Sex-Patron Duelist\" Token (Level 4 DARK Tuner ATK 2000/DEF 2000), then Set 1 other \"Sex-Patron\" Spell/Trap from your Deck. Banish this card from GY: Special Summon 1 female monster from your hand.",
-            "abilities": [
-              {
-                "id": "encounter",
-                "eraEvent": "encounter",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "limit": "NameTurn",
-                "absent": {
-                  "zone": "Monster",
-                  "side": "Mine",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "SexPatronDuelist"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "GenerateTokenToField",
-                    "param": 666
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "BackRow",
-                    "reason": "Set",
-                    "optional": true,
-                    "ifSuccess": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "SexPatron",
-                        "spellTrap": true,
-                        "exceptId": 78901
-                      }
-                    }
-                  }
-                ],
-                "dispose": true
-              },
-              {
-                "id": "callHand",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Hand",
-                      "filter": {
-                        "monster": true,
-                        "eraGender": "Female"
-                      }
-                    }
-                  }
-                ]
-              }
-            ],
+            "race": "Normal",
             "generatedCards": [
               666
-            ]
+            ],
+            "desc": "You can only use each of the ① and ② effects of \"Encounter with the Sex-Patron\" once per turn.\n① If you control no \"Sex-Patron Duelist\" monsters: Special Summon 1 \"Sex-Patron Duelist Token\" (Warrior/LIGHT/Level 4/ATK 2000/DEF 2000/Tuner), then you can Set 1 \"Sex-Patron\" Spell/Trap directly from your Deck, except \"Encounter with the Sex-Patron\".\n② During your Main Phase: You can banish this card from your GY; Special Summon 1 female monster from your hand, but negate its effects.",
+            "abilities": []
           },
           {
             "id": 666,
+            "eraocgId": 666,
             "name": "Sex-Patron Duelist Token",
             "type": "Token",
             "tags": [
               "SexPatron",
               "SexPatronDuelist",
-              "Power Patron",
               "E.R.A"
             ],
-            "archetype": "SexPatron",
+            "archetype": "SexPatronDuelist",
             "race": "Warrior",
-            "attribute": "DARK",
+            "attribute": "LIGHT",
             "atk": 2000,
             "def": 2000,
             "level": 4,
             "tuner": true,
             "eraGender": "Male",
-            "desc": "Generated by the power of the Sex-Patron."
+            "desc": "Special Summoned by the effect of \"Encounter with the Sex-Patron\" or \"Sex-Patron Hero Duelist\". The duelist chosen by the Sex-Patron, sharing its lustful power with allies.",
+            "abilities": []
           },
           {
             "id": 78902,
             "eraocgId": 78902,
             "name": "Awakening of the Sex-Patron",
             "type": "Spell Card",
-            "race": "Normal",
             "tags": [
               "SexPatron",
               "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
-            "desc": "Discard 1 card: add 1 other \"Sex-Patron\" card and 1 \"Elfnote\" monster from Deck to hand; you can only Special Summon \"Sex-Patron\" monsters from Extra Deck this turn. Banish from GY: Fusion Summon 1 \"Sex-Patron\" Fusion Monster using monsters from field or GY.",
-            "abilities": [
-              {
-                "id": "awaken",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Hand",
-                  "excludeSelf": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Discard",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "SexPatron",
-                        "exceptId": 78902
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "optional": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Elfnote",
-                        "monster": true
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Rule",
-                    "kind": "Restrict",
-                    "extraOnly": true,
-                    "allow": {
-                      "tag": "SexPatron"
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "fuse",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Fusion",
-                    "banishMaterials": true,
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "ExtraDeck",
-                      "filter": {
-                        "tag": "SexPatron",
-                        "type": "Fusion Monster"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of \"Awakening of the Sex-Patron\" once per turn.\n① Discard 1 card; add 1 \"Sex-Patron\" card from your Deck to your hand, except \"Awakening of the Sex-Patron\", and 1 female \"Artmage\", \"DoomZ\", or \"Elfnote\" monster from your Deck to your hand. For the rest of this turn after this card resolves, you cannot Special Summon monsters from the Extra Deck, except \"Sex-Patron\" monsters.\n② During your Main Phase: You can banish this card from your GY; Fusion Summon 1 \"Sex-Patron\" Fusion Monster from your Extra Deck, using monsters from your field or GY as material (banishing materials from your GY).",
+            "abilities": []
           },
           {
             "id": 78903,
             "eraocgId": 78903,
             "name": "Sex-Patron Domain - Sagitta",
             "type": "Spell Card",
-            "race": "Field",
             "tags": [
               "SexPatron",
               "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
-            "desc": "When activated: add 1 \"Sex-Patron\" Spell from Deck to hand. Discard 1 card: Special Summon 1 \"Elfnote\" or \"Sex-Patron\" monster from Deck. Your \"Sex-Patron Duelist\" cannot be destroyed by card effects or targeted by opponent's effects.",
-            "auras": [
-              {
-                "kind": "ProtectEffectDestroy",
-                "sourceZone": "BackRow",
-                "targetSide": "Mine",
-                "targetFilter": {
-                  "tag": "SexPatronDuelist"
-                }
-              },
-              {
-                "kind": "PreventOpponentTarget",
-                "sourceZone": "BackRow",
-                "targetSide": "Mine",
-                "targetFilter": {
-                  "tag": "SexPatronDuelist"
-                }
-              }
-            ],
-            "abilities": [
-              {
-                "id": "open",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "optional": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "SexPatron",
-                        "type": "Spell Card",
-                        "exceptId": 78903
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "summon",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Hand"
-                },
-                "payTo": "Graveyard",
-                "payAs": "Discard",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "anyTag": [
-                          "Elfnote",
-                          "SexPatron"
-                        ],
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "race": "Field",
+            "desc": "You can only activate 1 \"Sex-Patron Domain - Sagitta\" per turn, and you can only use its ② effect once per turn.\n① When this card is activated: You can add 1 \"Sex-Patron\" Spell from your Deck to your hand, except \"Sex-Patron Domain - Sagitta\".\n② During your Main Phase: You can discard 1 card; Special Summon 1 female \"Artmage\", \"DoomZ\", or \"Elfnote\" monster from your Deck, but negate its effects.\n③ \"Sex-Patron Duelist\" monsters you control cannot be destroyed by card effects, also your opponent cannot target them with card effects.",
+            "abilities": []
           },
           {
             "id": 97001,
             "eraocgId": 97001,
             "name": "Arrow of the Sex-Patron",
             "type": "Trap Card",
-            "race": "Normal",
             "tags": [
               "SexPatron",
               "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
-            "desc": "Target 1 face-up monster opponent controls; negate its effects until End Phase. Banish from GY: return up to 3 \"Sex-Patron\" monsters from GY/Banished to Deck/Extra Deck and draw 1.",
-            "abilities": [
-              {
-                "id": "negate",
-                "from": "BackRow",
-                "timing": "Fast",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence"
-                  }
-                ]
-              },
-              {
-                "id": "recycle",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Deck",
-                    "shuffle": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "also": [
-                        "Banished"
-                      ],
-                      "filter": {
-                        "tag": "SexPatron",
-                        "monster": true
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Draw",
-                    "count": 1,
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of \"Arrow of the Sex-Patron\" once per turn.\n① Target 1 face-up monster your opponent controls; negate its effects until the end of this turn.\n② During your Main Phase: You can banish this card from your GY; shuffle up to 3 \"Sex-Patron\" monsters from your GY and/or banishment into the Deck/Extra Deck, then draw 1 card.",
+            "abilities": []
           },
           {
             "id": 97002,
             "eraocgId": 97002,
             "name": "Blessing of the Sex-Patron",
             "type": "Trap Card",
-            "race": "Normal",
             "tags": [
               "SexPatron",
               "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
-            "desc": "Target 1 card opponent controls; destroy it. Banish from GY: target 1 \"Sex-Patron\" monster you control; increase its Level by 2 until End Phase.",
-            "abilities": [
-              {
-                "id": "destroy",
-                "from": "BackRow",
-                "timing": "Fast",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Monster",
-                  "also": [
-                    "BackRow"
-                  ],
-                  "side": "Opponent"
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Graveyard",
-                    "reason": "Destroy"
-                  }
-                ]
-              },
-              {
-                "id": "modLevel",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Mine",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "SexPatron"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Level",
-                    "amount": 2
-                  }
-                ]
-              }
-            ]
+            "race": "Normal",
+            "desc": "You can only use each of the ① and ② effects of \"Blessing of the Sex-Patron\" once per turn.\n① Target 1 card your opponent controls; destroy it.\n② During your Main Phase: You can banish this card from your GY, then target 1 \"Sex-Patron\" monster you control with a Level and declare a Level from 1 to 8; its Level becomes the declared Level until the end of this turn.",
+            "abilities": []
           },
           {
             "id": 97003,
             "eraocgId": 97003,
             "name": "Secret Rite of the Sex-Patron",
             "type": "Trap Card",
-            "race": "Normal",
             "tags": [
               "SexPatron",
               "Power Patron",
               "E.R.A"
             ],
             "archetype": "SexPatron",
-            "desc": "If you have a Fusion, Synchro, or Xyz \"Sex-Patron\" monster on field or in GY: banish all cards your opponent controls.",
-            "abilities": [
-              {
-                "id": "banishAll",
-                "eraEvent": "rite",
-                "from": "BackRow",
-                "timing": "Fast",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "requires": {
-                  "zone": "Monster",
-                  "also": [
-                    "Graveyard"
-                  ],
-                  "side": "Mine",
-                  "filter": {
-                    "tag": "SexPatron",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "All",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "choice": {
-                      "zone": "Monster",
-                      "also": [
-                        "BackRow"
-                      ],
-                      "side": "Opponent"
-                    }
-                  }
-                ]
-              }
-            ]
+            "race": "Normal",
+            "desc": "You can only activate 1 \"Secret Rite of the Sex-Patron\" per turn.\n① If you have a Fusion, a Synchro, and an Xyz \"Sex-Patron\" monster on your field and/or in your GY: Banish all cards your opponent controls.",
+            "abilities": []
           }
         ]
       }

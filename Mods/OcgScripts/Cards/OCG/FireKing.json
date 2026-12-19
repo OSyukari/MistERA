@@ -1,0 +1,327 @@
+{
+  "Cards": {
+    "modules": {
+      "FireKing": {
+        "order": 818,
+        "data": [
+          {
+            "id": 2526224,
+            "ocgId": 2526224,
+            "eraocgId": 26304,
+            "category": 262147,
+            "name": "Fire King High Avatar Kirin",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "FIRE",
+            "atk": 2400,
+            "def": 200,
+            "level": 8,
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 18621798,
+            "ocgId": 18621798,
+            "eraocgId": 26303,
+            "category": 2147745794,
+            "name": "Fire King Avatar Arvata",
+            "type": "Effect Monster",
+            "race": "Beast-Warrior",
+            "attribute": "FIRE",
+            "atk": 1800,
+            "def": 200,
+            "level": 4,
+            "tags": [
+              "FireKingAvatar"
+            ],
+            "archetype": "FireKingAvatar",
+            "abilities": []
+          },
+          {
+            "id": 22993208,
+            "ocgId": 22993208,
+            "category": 262656,
+            "name": "Onslaught of the Fire Kings",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 23015896,
+            "ocgId": 23015896,
+            "eraocgId": 26302,
+            "category": 262658,
+            "name": "Fire King High Avatar Garunix",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "FIRE",
+            "atk": 2700,
+            "def": 1700,
+            "level": 8,
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 26857786,
+            "ocgId": 26857786,
+            "category": 262144,
+            "name": "Cursed Fire King Doom Burst",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "atk": 1600,
+            "def": 800,
+            "level": 3,
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 38798785,
+            "ocgId": 38798785,
+            "category": 262146,
+            "name": "Echelon of the Fire Kings",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 38910263,
+            "ocgId": 38910263,
+            "eraocgId": 26306,
+            "category": 2147745794,
+            "name": "Fire King Avatar Rangbali",
+            "type": "Effect Monster",
+            "race": "Beast-Warrior",
+            "attribute": "FIRE",
+            "atk": 1600,
+            "def": 200,
+            "level": 4,
+            "tags": [
+              "FireKingAvatar"
+            ],
+            "archetype": "FireKingAvatar",
+            "abilities": []
+          },
+          {
+            "id": 44455560,
+            "ocgId": 44455560,
+            "eraocgId": 1365,
+            "category": 262658,
+            "name": "Fire King Courtier Ulcanix",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "FIRE",
+            "atk": 800,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 54149433,
+            "ocgId": 54149433,
+            "category": 262144,
+            "name": "Fire King Avatar Garunix",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "FIRE",
+            "atk": 700,
+            "def": 1700,
+            "level": 3,
+            "tags": [
+              "FireKingAvatar"
+            ],
+            "archetype": "FireKingAvatar",
+            "abilities": []
+          },
+          {
+            "id": 57554544,
+            "ocgId": 57554544,
+            "eraocgId": 72630,
+            "category": 262658,
+            "name": "Fire King Island",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 59388357,
+            "ocgId": 59388357,
+            "category": 262146,
+            "name": "Circle of the Fire Kings",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 64182380,
+            "ocgId": 64182380,
+            "eraocgId": 53210,
+            "category": 270339,
+            "name": "Garunix Eternity, Hyang of the Fire Kings",
+            "type": "XYZ Monster",
+            "race": "Pyro",
+            "attribute": "FIRE",
+            "atk": 3000,
+            "def": 2000,
+            "level": 8,
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 65305978,
+            "ocgId": 65305978,
+            "eraocgId": 72631,
+            "category": 1073742338,
+            "name": "Fire King Sanctuary",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 66413481,
+            "ocgId": 66413481,
+            "category": 262147,
+            "name": "Fire King Avatar Yaksha",
+            "type": "Effect Monster",
+            "race": "Beast-Warrior",
+            "attribute": "FIRE",
+            "atk": 1800,
+            "def": 200,
+            "level": 4,
+            "tags": [
+              "FireKingAvatar"
+            ],
+            "archetype": "FireKingAvatar",
+            "abilities": []
+          },
+          {
+            "id": 66431519,
+            "ocgId": 66431519,
+            "eraocgId": 26301,
+            "category": 270338,
+            "name": "Sacred Fire King Garunix",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "FIRE",
+            "atk": 2700,
+            "def": 1700,
+            "level": 8,
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 69000994,
+            "ocgId": 69000994,
+            "eraocgId": 26307,
+            "category": 262656,
+            "name": "Fire King Avatar Barong",
+            "type": "Effect Monster",
+            "race": "Beast-Warrior",
+            "attribute": "FIRE",
+            "atk": 1800,
+            "def": 200,
+            "level": 4,
+            "tags": [
+              "FireKingAvatar"
+            ],
+            "archetype": "FireKingAvatar",
+            "abilities": []
+          },
+          {
+            "id": 90681088,
+            "ocgId": 90681088,
+            "eraocgId": 26300,
+            "category": 263680,
+            "name": "Legendary Fire King Ponix",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "FIRE",
+            "atk": 500,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 91703676,
+            "ocgId": 91703676,
+            "eraocgId": 72632,
+            "category": 3,
+            "name": "Fire King Sky Burn",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "FireKing"
+            ],
+            "archetype": "FireKing",
+            "abilities": []
+          },
+          {
+            "id": 96594609,
+            "ocgId": 96594609,
+            "eraocgId": 26305,
+            "category": 262664,
+            "name": "Fire King Avatar Kirin",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "FIRE",
+            "atk": 1000,
+            "def": 200,
+            "level": 3,
+            "tags": [
+              "FireKingAvatar"
+            ],
+            "archetype": "FireKingAvatar",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

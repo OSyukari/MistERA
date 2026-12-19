@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 6010,
+            "eraCharacter": "era_duel_6010",
             "eraocgId": 6010,
             "name": "Justice Task Force Ichika",
             "type": "Effect Monster",
@@ -59,6 +60,7 @@
           },
           {
             "id": 6011,
+            "eraCharacter": "era_duel_6011",
             "eraocgId": 6011,
             "name": "Justice Task Force Mashiro",
             "type": "Effect Monster",
@@ -100,6 +102,7 @@
           },
           {
             "id": 6012,
+            "eraCharacter": "era_duel_6012",
             "eraocgId": 6012,
             "name": "Justice Task Force Vice-President Hasumi",
             "type": "Effect Monster",
@@ -143,6 +146,7 @@
           },
           {
             "id": 6013,
+            "eraCharacter": "era_duel_6013",
             "eraocgId": 6013,
             "name": "Justice Task Force President Tsurugi",
             "type": "XYZ Monster",
@@ -190,6 +194,7 @@
           },
           {
             "id": 6014,
+            "eraCharacter": "era_duel_6014",
             "eraocgId": 6014,
             "name": "Remedial Knights Serina",
             "type": "Effect Monster",
@@ -248,6 +253,7 @@
           },
           {
             "id": 6015,
+            "eraCharacter": "era_duel_6015",
             "eraocgId": 6015,
             "name": "Remedial Knights Hanae",
             "type": "Effect Monster",
@@ -290,6 +296,7 @@
           },
           {
             "id": 6016,
+            "eraCharacter": "era_duel_6016",
             "eraocgId": 6016,
             "name": "Remedial Knights Captain Mine",
             "type": "Link Monster",
@@ -356,6 +363,7 @@
           },
           {
             "id": 6017,
+            "eraCharacter": "era_duel_6017",
             "eraocgId": 6017,
             "name": "Sisterhood Mari",
             "type": "Effect Monster",
@@ -406,6 +414,7 @@
           },
           {
             "id": 6018,
+            "eraCharacter": "era_duel_6018",
             "eraocgId": 6018,
             "name": "Sisterhood Hinata",
             "type": "Effect Monster",
@@ -456,6 +465,7 @@
           },
           {
             "id": 6019,
+            "eraCharacter": "era_duel_6019",
             "eraocgId": 6019,
             "name": "Sisterhood Sakurako",
             "type": "Synchro Monster",
@@ -519,6 +529,7 @@
           },
           {
             "id": 6020,
+            "eraCharacter": "era_duel_6020",
             "eraocgId": 6020,
             "name": "Tea Party Sanctus Faction Seia",
             "type": "Fusion Monster",
@@ -603,6 +614,7 @@
           },
           {
             "id": 6021,
+            "eraCharacter": "era_duel_6021",
             "eraocgId": 6021,
             "name": "Tea Party Filius Faction Nagisa",
             "type": "Fusion Monster",
@@ -657,6 +669,7 @@
           },
           {
             "id": 6022,
+            "eraCharacter": "era_duel_6022",
             "eraocgId": 6022,
             "name": "Tea Party Pater Faction Mika",
             "type": "Fusion Monster",

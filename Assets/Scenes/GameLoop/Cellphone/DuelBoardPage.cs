@@ -30,6 +30,10 @@ public abstract partial class scr_Menu_DuelCanvas
     private BoardWindow decisionWindow;
     private BoardWindow beforeExit;
     private bool decisionFolded;
+    // The open pile or chain view shows only its title row. Every view opens expanded.
+    private bool folderFolded;
+    // How the open decision is cancelled (pass a response, back out of a choice). Null when it cannot be.
+    private Callback decisionCancel;
     private int continuationTicket;
     private Vector2? menuPoint;
     private bool holdLinkedPreview;
@@ -42,6 +46,8 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         decisionWindow = BoardWindow.None;
         decisionFolded = false;
+        folderFolded = false;
+        decisionCancel = null;
         boardFocus = placement = pendingPick = pendingColumn = -1;
         holdLinkedPreview = false;
         boardWindow = BoardWindow.None;
@@ -50,6 +56,7 @@ public abstract partial class scr_Menu_DuelCanvas
         gridSlots.Clear();
         ocgPicks.Clear();
         ocgPlaced.Clear();
+        ocgCommandOverPile = false;
         ClearOcgDebugFocus();
     }
 
@@ -81,6 +88,55 @@ public abstract partial class scr_Menu_DuelCanvas
         ClearBoardFocus();
         DrawBoard();
         return true;
+    }
+
+    // Right click on an open modal prompt: cancel it when the prompt allows, otherwise fold it.
+    // Callers: the decision blocker, cards in its list, and RightClickBoard while a modal prompt is open.
+    private void DismissDecision()
+    {
+        var cancel = decisionCancel;
+        if (cancel != null)
+        {
+            decisionCancel = null;
+            cancel();
+            return;
+        }
+        CancelBoardInput();
+    }
+
+    // A popup title button: its text describes the window, a click shows the source card in the sidebar.
+    // The board slot is preferred (live art and actor); the catalog card covers cards that left it.
+    private void BindSourceTitle(Transform group, scr_SelectableText button, string text, string tip, int slot, Card card)
+    {
+        Callback show = null;
+        if (slot >= 0 && slot < boardSnapshot.Length && boardSnapshot[slot].card != null) show = () => PreviewBoardSlot(slot);
+        else if (card != null) show = () => Preview(card);
+        BindButton(group, button, ColorDuelSeats(text), show, tip == null ? null : ColorDuelSeats(tip));
+    }
+
+    // Pile view title: seat, zone and counts. The tooltip lists the visible cards newest first;
+    // a click shows the newest one.
+    private void BindPileTitle(initScript_DuelPickerPopup picker, List<int> visible, int hidden)
+    {
+        var cards = boardSnapshot;
+        string title = DuelText(pileSeat == 0 ? "p1" : "p2") + " · " + BoardLabel(pileZone.ToString()) +
+            " ×" + (visible.Count + hidden);
+        if (hidden > 0) title += " · " + BoardLabel("Hidden") + " ×" + hidden;
+        var newestFirst = new List<int>(visible);
+        newestFirst.Sort((a, b) => cards[b].order.CompareTo(cards[a].order));
+        string tip = null;
+        foreach (int slot in newestFirst) tip = (tip == null ? "" : tip + "\n") + cards[slot].name;
+        if (tip != null) tip += "\n\n" + CoreLabel("source_hint");
+        BindSourceTitle(picker.pickTitleRow, picker.title, title, tip, newestFirst.Count > 0 ? newestFirst[0] : -1, null);
+    }
+
+    // Right click that reached the canvas root.
+    private void RightClickBoard()
+    {
+        bool modal = boardWindow is BoardWindow.Roles or BoardWindow.Position ||
+            decisionWindow != BoardWindow.None && boardWindow == decisionWindow;
+        if (modal) DismissDecision();
+        else CancelBoardInput();
     }
 
     private static bool CanOpenCardMenu(HashSet<int> sources, int slot, bool busy, bool finished)
@@ -251,6 +307,7 @@ public abstract partial class scr_Menu_DuelCanvas
         var moves = boardMoves;
         var cards = boardSnapshot;
         var sources = new HashSet<int>();
+        var activations = new HashSet<int>();
         var pending = new Dictionary<int, int>();
         var phases = new int[phaseCodes.Length];
         var priority = new List<int>();
@@ -270,7 +327,13 @@ public abstract partial class scr_Menu_DuelCanvas
                 groupIndex = i;
             else if (m.slot < 0) priority.Add(i);
             else if (m.kind == Kind.Accept) pending[m.slot] = i;
-            else sources.Add(m.slot);
+            else
+            {
+                sources.Add(m.slot);
+                // Extra deck summons are highlighted like activations.
+                if (m.kind == Kind.Activate || m.kind == Kind.Summon && cards[m.slot].zone == CardZone.ExtraDeck)
+                    activations.Add(m.slot);
+            }
         }
 
         int observedStep = boardStep;
@@ -293,6 +356,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 decisionWindow = window;
                 decisionFolded = false;
             }
+            if (window is BoardWindow.Pile or BoardWindow.Chain) folderFolded = false;
             boardWindow = window;
             DrawBoard(window != BoardWindow.None);
         }
@@ -410,7 +474,10 @@ public abstract partial class scr_Menu_DuelCanvas
                 holdLinkedPreview = previewSlot == slot && hasPreviewLinks;
                 return;
             }
+            // An open response list stays behind the card's menu.
+            bool fromResponses = decisionWindow == BoardWindow.Responses && boardWindow == BoardWindow.Responses;
             ClearBoardFocus();
+            if (fromResponses) decisionWindow = BoardWindow.Responses;
             boardFocus = slot;
             Show(BoardWindow.Command);
         }
@@ -436,7 +503,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
         void Decorate(GameObject tile, string frame, string icon, bool playable, bool eligible,
             int number, bool dim, string iconLabel = null, int side = 0, bool defending = false,
-            int? stat = null, CardZone zone = CardZone.None, bool thumbnail = false)
+            int? stat = null, CardZone zone = CardZone.None, bool thumbnail = false, bool activates = false)
         {
             var entry = boardTiles[tile];
             bool opponent = side == 1;
@@ -445,9 +512,9 @@ public abstract partial class scr_Menu_DuelCanvas
                 entry.SetZoneOwner(frame, opponent);
             foreach (string child in tileDecorations)
                 entry.Visible(child, child == frame || child == icon);
-            // A playable card's contour follows its actual face, including rotated cards.
+            // A playable card's outline follows its actual face, including rotated cards.
             if (entry.view != null)
-                entry.view.ActivationContour.SetActive(playable && !eligible && number == 0);
+                entry.view.SetPlayOutline(playable && !eligible && number == 0, activates);
             foreach (string marker in tileOutlines)
             {
                 bool show = !thumbnail && (marker == "Target" ? eligible && number == 0 :
@@ -504,7 +571,8 @@ public abstract partial class scr_Menu_DuelCanvas
                 legal, placing ? assigned : Number(slot), (placing || picking) && !legal && assigned == 0,
                 side: item.seat, defending: item.defending, zone: item.zone,
                 stat: known && !item.set && item.zone == CardZone.Monster
-                    ? (item.defending ? item.defense : item.attack) : null);
+                    ? (item.defending ? item.defense : item.attack) : null,
+                activates: activations.Contains(slot));
         }
         void FinishPlacement()
         {
@@ -557,12 +625,13 @@ public abstract partial class scr_Menu_DuelCanvas
         void Pile(Transform row, int seat, CardZone zone)
         {
             int count = 0, preview = -1;
-            bool legal = false, target = false;
+            bool legal = false, target = false, activates = false;
             for (int i = 0; i < cards.Length; i++)
             {
                 if (cards[i].zone != zone || cards[i].seat != seat) continue;
                 count++;
                 legal |= sources.Contains(i);
+                activates |= activations.Contains(i);
                 target |= picking && CanPick(i);
                 if ((zone == CardZone.Graveyard || zone == CardZone.Banished) &&
                     (preview < 0 || cards[preview].order < cards[i].order)) preview = i;
@@ -581,7 +650,7 @@ public abstract partial class scr_Menu_DuelCanvas
             string icon = zone == CardZone.Graveyard ? "Grave" : zone == CardZone.Banished ? "Exile" : "Stack";
             bool hasArt = preview >= 0;
             Decorate(tile, "Spell", hasArt ? null : icon, legal && !picking && !placing, target, 0,
-                placing || picking && !target, label, seat, zone: zone);
+                placing || picking && !target, label, seat, zone: zone, activates: activates);
         }
 
         // Columns 0–4 already use a single physical perspective in DuelState.
@@ -689,16 +758,6 @@ public abstract partial class scr_Menu_DuelCanvas
                 !picking && !placing && phases.Any(v => v != 0) ? OpenPhase : (Callback)null,
                 BoardLabel(phaseNames[host.CurrentStage]));
         }
-        void ConfirmControls(Transform container, bool inPicker)
-        {
-            AddRow(container, PickCount());
-            if (CanConfirm()) BindButton(container, inPicker ? board.picker.pickConfirmButton : board.headerConfirm, Caption("ok"), Confirm);
-            if (inPicker && fieldPick)
-                BindButton(container, board.picker.pickFieldButton, Caption("field"), () => CancelBoardInput());
-            if (!inPicker && listPick)
-                BindButton(container, board.headerOptions, Caption("options"), () => Show(BoardWindow.Choices));
-            BindButton(container, inPicker ? board.picker.pickBackButton : board.headerBack, Caption("back"), Reset);
-        }
         var links = host.ChainLinks().ToList();
         bool responding = !placing && !picking && host.BoardResponding && sources.Count != 0;
         if (responding && decisionWindow == BoardWindow.None)
@@ -737,121 +796,200 @@ public abstract partial class scr_Menu_DuelCanvas
             ClearRows(board.headerRow);
             DrawHeader();
         }
+        // Status only. Every prompt, its controls and its answers live in the decision panel.
         void DrawHeader()
         {
             var hdr = board.headerRow;
-            if (placing)
-            {
-                if (next != null)
-                {
-                    string card = next.name == null ? "" : next.name + " · ";
-                    AddRow(hdr, DuelText(owner == 0 ? "p1" : "p2") + " · " + card + Caption(grouped ? "zones" : "zone"));
-                }
-                if (plan.steps.Count > 1)
-                    AddRow(hdr, string.Format(Caption("choose"), plan.Index, plan.steps.Count));
-                if (next == null) BindButton(hdr, board.headerConfirm, Caption("ok"), FinishPlacement);
-                if (plan.Index > 0)
-                    BindButton(hdr, board.undoPlacement, Caption("undo"), () => {
-                        placingMove.columns = placingMove.columns.Take(plan.Index - 1).ToArray();
-                        placingMove.defenses = placingMove.defenses?.Take(plan.Index - 1).ToArray();
-                        DrawBoard();
-                    });
-                BindButton(hdr, board.headerBack, Caption("back"), Reset);
-            }
-            else if (picking)
-            {
-                AddRow(hdr, ColorDuelSeats(prompt ?? Caption("on field")), null, host.TopEffectTooltip);
-                ConfirmControls(hdr, false);
-                if (selection == null || groupIndex >= 0 && prompt != null)
-                    foreach (int i in priority) AddRow(hdr, ColorDuelSeats(options[i].label), () => Execute(i), options[i].tooltip);
-            }
-            else
-            {
-                AddRow(hdr, ColorDuelSeats(prompt ?? host.Status), null, host.TopEffectTooltip);
-                if (groupIndex >= 0)
-                    BindButton(hdr, board.resolve, prompt == null ? BoardLabel("Resolve") : Caption("pending"),
-                        () => StartAction(groupIndex));
-                if (links.Count != 0)
-                    BindButton(hdr, board.chain, Caption("chain") + " ×" + links.Count, () => Show(BoardWindow.Chain));
-                foreach (int index in priority)
-                {
-                    var option = options[index];
-                    AddRow(hdr, ColorDuelSeats(option.label), () => Execute(index), option.tooltip);
-                }
-            }
+            foreach (var unused in new[] { board.headerConfirm, board.headerOptions, board.headerBack,
+                         board.undoPlacement, board.resolve, board.response })
+                if (unused != null) unused.gameObject.SetActive(false);
+            board.chain.gameObject.SetActive(false);
+            AddRow(hdr, ColorDuelSeats(host.Status), null, host.TopEffectTooltip);
+            if (links.Count != 0)
+                BindButton(hdr, board.chain, Caption("chain") + " ×" + links.Count, () => Show(BoardWindow.Chain));
         }
         var dismiss = board.dismissOverlay.gameObject;
         var pointer = dismiss.GetComponent<CardPointer>();
         if (boardWindow == BoardWindow.Command && !CanOpenCardMenu(sources, boardFocus, host.Busy, host.Finished))
             ClearBoardFocus();
-        bool commands = boardWindow == BoardWindow.Command || boardWindow == BoardWindow.Roles ||
-            boardWindow == BoardWindow.Phases || boardWindow == BoardWindow.Exit || boardWindow == BoardWindow.Position;
+        bool commands = boardWindow == BoardWindow.Command || boardWindow == BoardWindow.Phases || boardWindow == BoardWindow.Exit;
         var cmdMenu = board.commandMenu;
         var pickerPopup = board.picker;
+        var decision = board.decision;
         ClearRows(cmdMenu.commandsContent);
-        ClearRows(pickerPopup.decisionTitleRow);
+        ClearRows(decision.titleRow);
         ClearRows(pickerPopup.pickTitleRow);
-        ClearRows(pickerPopup.pickButtonsRow);
-        if (commands || boardWindow == BoardWindow.None) EndSections();
-        if (!pickerPopup.pickerRoot.gameObject.activeSelf)
-            pickerPopup.choicesContent.anchoredPosition = Vector2.zero;
+        ClearRows(decision.buttonsRow);
+        ClearRows(decision.optionsRow);
+        decision.HideControls();
         bool folder = boardWindow is BoardWindow.Pile or BoardWindow.Chain;
         bool body = boardWindow is BoardWindow.Responses or BoardWindow.Choices;
-        bool hasDecision = decisionWindow != BoardWindow.None;
-        pickerPopup.SetPickerLayout(hasDecision, body, folder);
+        // Answer windows list their answers as buttons over a blocked board.
+        bool answers = boardWindow is BoardWindow.Roles or BoardWindow.Position;
+        // Card-less prompts outside a pick (resolve a group, review, decline, damage outcomes).
+        bool idlePrompt = !picking && !placing && !host.Finished && (groupIndex >= 0 || priority.Count > 0);
+        // Field picks, zones and card-less prompts keep the board clickable: title and buttons only.
+        bool boardPrompt = boardWindow == BoardWindow.None && (picking || placing || idlePrompt);
+        bool hasDecision = decisionWindow != BoardWindow.None || answers || picking || placing || idlePrompt;
+        // A card's command menu opened from the list keeps the list showing behind it, unblocked:
+        // the dismiss overlay above the panel closes the menu and returns to the list.
+        bool underCommand = boardWindow == BoardWindow.Command && !decisionFolded &&
+            decisionWindow is BoardWindow.Responses or BoardWindow.Choices;
+        if (commands && !underCommand || answers || boardWindow == BoardWindow.None) EndSections();
+        decision.SetState(hasDecision, body || answers || boardPrompt || underCommand, body || underCommand, body || answers);
+        pickerPopup.ShowFolder(folder, !folderFolded);
+        // Each window owns its card list.
+        var sectionHost = body ? decision.choicesContent : pickerPopup.choicesContent;
+        void PassResponse()
+        {
+            if (!Current()) return;
+            if (host.BoardPass >= 0) Execute(host.BoardPass);
+            else
+            {
+                ClearBoardFocus();
+                boardSnapshot = null;
+                host.PassBoardEvent();
+            }
+        }
+        // Newest link first, numbered as on the chain.
+        string ChainTip()
+        {
+            string tip = Caption("chain");
+            for (int i = 0; i < links.Count; i++) tip += "\n" + (links.Count - i) + " · " + links[i].label;
+            return tip + "\n\n" + CoreLabel("source_hint");
+        }
+        void Answer(string label, Callback run, string tip = null) =>
+            AddButtonRow(decision.optionsRow, decision.optionButtonPrefab, label, run, tip);
+        void PriorityOptions()
+        {
+            foreach (int i in priority)
+                Answer(ColorDuelSeats(options[i].label), () => Execute(i), options[i].tooltip);
+        }
+        void UndoPlacement()
+        {
+            if (!Current()) return;
+            placingMove.columns = placingMove.columns.Take(plan.Index - 1).ToArray();
+            placingMove.defenses = placingMove.defenses?.Take(plan.Index - 1).ToArray();
+            DrawBoard();
+        }
+        decisionCancel = null;
         if (hasDecision)
         {
-            string title = decisionWindow == BoardWindow.Responses ? Caption("response") : prompt ?? Caption("pick");
-            if (links.Count > 0) title += " · " + links[0].label;
-            AddRow(pickerPopup.decisionTitleRow, ColorDuelSeats(title), null, host.TopEffectTooltip);
-            BindButton(pickerPopup.decisionTitleRow, pickerPopup.foldButton, body ? "△" : "▽", () =>
+            var row = decision.buttonsRow;
+            string title, tip = host.TopEffectTooltip;
+            int titleSlot = -1;
+            bool chainContext = true;
+            if (boardWindow == BoardWindow.Roles)
             {
-                if (!Current()) return;
-                decisionFolded = body;
-                boardWindow = body ? BoardWindow.None : decisionWindow;
-                DrawBoard();
-            }, Caption(body ? "fold" : "unfold"));
+                // Grouped responses can ask for a role without a source card.
+                title = prompt ?? Caption("options");
+                if ((uint)boardFocus < (uint)cards.Length) titleSlot = boardFocus;
+                chainContext = false;
+                foreach (int i in selection.Matches)
+                    Answer(ColorDuelSeats(options[i].label), () => Execute(i), options[i].tooltip);
+                BindButton(row, decision.passButton, Caption("back"), Reset);
+                decisionCancel = Reset;
+            }
+            else if (boardWindow == BoardWindow.Position)
+            {
+                title = (next?.name == null ? "" : next.name + " · ") + CoreLabel("position");
+                chainContext = false;
+                Answer(Caption("faceup attack"), () => RecordPlacement(pendingColumn, false));
+                Answer(Caption("faceup defense"), () => RecordPlacement(pendingColumn, true));
+                BindButton(row, decision.passButton, Caption("back"), Reset);
+                decisionCancel = Reset;
+            }
+            else if (placing)
+            {
+                title = DuelText(owner == 0 ? "p1" : "p2") + (next?.name == null ? "" : " · " + next.name) +
+                    " · " + Caption(grouped ? "zones" : "zone");
+                if (plan.steps.Count > 1) title += " · " + string.Format(Caption("choose"), plan.Index, plan.steps.Count);
+                chainContext = false;
+                if (next == null) BindButton(row, decision.confirmButton, Caption("ok"), FinishPlacement);
+                if (plan.Index > 0) BindButton(row, decision.undoButton, Caption("undo"), UndoPlacement);
+                BindButton(row, decision.passButton, Caption("back"), Reset);
+                decisionCancel = Reset;
+            }
+            else if (picking)
+            {
+                title = (prompt ?? Caption("on field")) + " · " + PickCount();
+                if (CanConfirm()) BindButton(row, decision.confirmButton, Caption("ok"), Confirm);
+                if (body && fieldPick) BindButton(row, decision.fieldButton, Caption("field"), () => CancelBoardInput());
+                BindButton(row, decision.passButton, Caption("back"), Reset);
+                decisionCancel = Reset;
+                if (selection == null || groupIndex >= 0 && prompt != null) PriorityOptions();
+            }
+            else if (decisionWindow == BoardWindow.Responses)
+            {
+                title = Caption("response");
+                if (host.BoardCanPass)
+                {
+                    BindButton(row, decision.passButton, BoardLabel("Pass"), PassResponse, Caption("pass hint"));
+                    decisionCancel = PassResponse;
+                }
+            }
+            else
+            {
+                title = prompt ?? host.Status;
+                if (groupIndex >= 0)
+                    Answer(prompt == null ? BoardLabel("Resolve") : Caption("pending"), () => StartAction(groupIndex));
+                PriorityOptions();
+            }
+            if (chainContext && links.Count > 0)
+            {
+                title += " · " + links[0].label;
+                titleSlot = links[0].slot;
+                tip = (tip == null ? "" : tip + "\n\n") + ChainTip();
+            }
+            BindSourceTitle(decision.titleRow, decision.title, title, tip, titleSlot, null);
+            // Only prompts with a card list fold; the others stay until answered.
+            if (decisionWindow != BoardWindow.None)
+            {
+                bool open = boardWindow == decisionWindow;
+                BindButton(decision.titleRow, decision.foldButton, open ? "▽" : "△", () =>
+                {
+                    if (!Current()) return;
+                    decisionFolded = open;
+                    boardWindow = open ? BoardWindow.None : decisionWindow;
+                    DrawBoard();
+                }, Caption(open ? "fold" : "unfold"));
+            }
         }
-        pointer.click = pointer.right = body ? (Callback)(() => CancelBoardInput()) : Reset;
-        dismiss.SetActive(boardWindow != BoardWindow.None);
-        // Grouped responses can ask for a role without a source card.
+        pointer.click = pointer.right = Reset;
+        // Modal prompts and folder views bring their own click catchers.
+        dismiss.SetActive(boardWindow != BoardWindow.None && !body && !folder && !answers);
         int source = boardFocus;
         bool focused = (uint)source < (uint)cards.Length;
-        bool inspect = (boardWindow == BoardWindow.Command || boardWindow == BoardWindow.Roles)
-            && focused && cards[source].card != null;
+        bool inspect = boardWindow == BoardWindow.Command && focused && cards[source].card != null;
+        // A role choice still shows its card in the sidebar.
+        if (boardWindow == BoardWindow.Roles && focused && cards[source].card != null) PreviewBoardSlot(source);
         cmdMenu.commandPanel.gameObject.SetActive(commands);
         ClearRows(cmdMenu.closeInfoRow);
+        cmdMenu.title.gameObject.SetActive(false);    // bound only by menus with a title
         if (commands)
         {
             ResetDuelScroll(cmdMenu.commandsContent);
             BindButton(cmdMenu.closeInfoRow, cmdMenu.closeInfoButton, "X", Reset, Caption("back"));
         }
-        if (!dismiss.activeSelf) return;
-        if (boardWindow == BoardWindow.Position)
-        {
-            if (next.name != null) AddRow(cmdMenu.commandsContent, next.name);
-            AddRow(cmdMenu.commandsContent, Caption("faceup attack"), () => RecordPlacement(pendingColumn, false));
-            AddRow(cmdMenu.commandsContent, Caption("faceup defense"), () => RecordPlacement(pendingColumn, true));
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, menuPoint);
-            return;
-        }
+        // Answer windows are complete: their answers were bound with the decision panel above.
+        if (boardWindow == BoardWindow.None || answers) return;
         if (boardWindow == BoardWindow.Phases)
         {
-            AddRow(cmdMenu.commandsContent, BoardLabel(phaseNames[host.CurrentStage]));
+            BindLabel(cmdMenu.closeInfoRow, cmdMenu.title, BoardLabel(phaseNames[host.CurrentStage]));
             foreach (int value in phases)
             {
                 if (value == 0) continue;
                 int index = value - 1;
                 AddRow(cmdMenu.commandsContent, ColorDuelSeats(options[index].label), () => Execute(index), options[index].tooltip);
             }
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, null);
+            cmdMenu.FitMatchCommands(decision.titleRow, board.cardInfo.cardInfoRoot, null);
             return;
         }
         if (boardWindow == BoardWindow.Exit)
         {
             AddRow(cmdMenu.commandsContent, DuelText("leave"));
             BindButton(cmdMenu.commandsContent, cmdMenu.confirmLeaveButton, DuelText("confirm"), EndDuel, DuelText("leave_hint"));
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, null);
+            cmdMenu.FitMatchCommands(decision.titleRow, board.cardInfo.cardInfoRoot, null);
             return;
         }
         if (commands)
@@ -864,13 +1002,9 @@ public abstract partial class scr_Menu_DuelCanvas
             else
             {
                 PreviewBoardSlot(source);
+                BindLabel(cmdMenu.closeInfoRow, cmdMenu.title, cards[source].name);
             }
-            if (boardWindow == BoardWindow.Roles)
-            {
-                foreach (int i in selection.Matches)
-                    AddRow(cmdMenu.commandsContent, ColorDuelSeats(options[i].label), () => Execute(i), options[i].tooltip);
-            }
-            else if (focused)
+            if (focused)
             {
                 foreach (int i in DuelBoardSelection.Groups(moves, boardFocus))
                 {
@@ -879,7 +1013,7 @@ public abstract partial class scr_Menu_DuelCanvas
                         moves[i].kind == Kind.Activate ? host.BoardEffectTooltip(moves[i].slot, moves[i].abilityIndex) : options[i].tooltip);
                 }
             }
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, menuPoint);
+            cmdMenu.FitMatchCommands(decision.titleRow, board.cardInfo.cardInfoRoot, menuPoint);
             return;
         }
 
@@ -897,19 +1031,20 @@ public abstract partial class scr_Menu_DuelCanvas
                 else if (picking || placing || boardWindow == BoardWindow.Chain) PreviewBoardSlot(slot);
                 else MenuAt(slot);
             }
-            var tile = Tile(section, item.card, title, Click, Reset,
+            var tile = Tile(section, item.card, title, Click, body ? (Callback)DismissDecision : Reset,
                 liveActor: host.BoardActor(item), liveName: item.name, concealed: item.card == null || item.set,
                 boardSlot: slot);
             Decorate(tile, null, item.card == null ? "Concealed" : null,
                 boardWindow == BoardWindow.Pile && !picking && sources.Contains(slot), false,
-                choice ? Number(slot) : 0, !enabled, item.card == null ? title : null, item.seat, thumbnail: true);
+                choice ? Number(slot) : 0, !enabled, item.card == null ? title : null, item.seat, thumbnail: true,
+                activates: activations.Contains(slot));
         }
         void Groups(IEnumerable<int> slots)
         {
             foreach (var group in slots.GroupBy(slot => (cards[slot].seat, cards[slot].zone)))
             {
                 string heading = DuelText(group.Key.seat == 0 ? "p1" : "p2") + " · " + BoardLabel(group.Key.zone.ToString());
-                var section = BeginSection(heading);
+                var section = BeginSection(sectionHost, heading);
                 foreach (int slot in group) GridCard(section, slot);
             }
         }
@@ -917,38 +1052,24 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             Groups(gridSlots);
             EndSections();
-            ConfirmControls(pickerPopup.pickButtonsRow, true);
-            if (selection == null || groupIndex >= 0 && prompt != null)
-                foreach (int i in priority) AddRow(pickerPopup.pickButtonsRow, ColorDuelSeats(options[i].label), () => Execute(i), options[i].tooltip);
             return;
         }
         if (boardWindow == BoardWindow.Chain)
         {
-            AddRow(pickerPopup.pickTitleRow, Caption("chain"));
+            BindSourceTitle(pickerPopup.pickTitleRow, pickerPopup.title,
+                Caption("chain") + (links.Count > 0 ? " · " + links[0].label : ""), ChainTip(),
+                links.Count > 0 ? links[0].slot : -1, null);
             for (int i = 0; i < links.Count; i++)
-                GridCard(BeginSection(ColorDuelSeats(links[i].label), host.ChainEffectTooltip(links.Count-1-i)), links[i].slot);
+                GridCard(BeginSection(sectionHost, ColorDuelSeats(links[i].label), host.ChainEffectTooltip(links.Count-1-i)), links[i].slot);
         }
         else if (boardWindow == BoardWindow.Responses)
         {
             Groups(sources);
-            if (host.BoardCanPass)
-                BindButton(pickerPopup.pickButtonsRow, pickerPopup.pickBackButton, BoardLabel("Pass"), () =>
-                {
-                    if (!Current()) return;
-                    if (host.BoardPass >= 0) Execute(host.BoardPass);
-                    else
-                    {
-                        ClearBoardFocus();
-                        boardSnapshot = null;
-                        host.PassBoardEvent();
-                    }
-                }, BoardLabel("Pass"));
         }
         else
         {
             int hidden = 0;
             var visible = new List<int>();
-            AddRow(pickerPopup.pickTitleRow, DuelText(pileSeat == 0 ? "p1" : "p2") + " · " + BoardLabel(pileZone.ToString()));
             foreach (int i in Enumerable.Range(0, cards.Length)
                 .Where(i => cards[i].seat == pileSeat && cards[i].zone == pileZone)
                 .OrderBy(i => cards[i].order))
@@ -957,10 +1078,22 @@ public abstract partial class scr_Menu_DuelCanvas
                 else visible.Add(i);
             }
             Groups(visible);
-            if (hidden > 0) AddRow(pickerPopup.pickTitleRow, BoardLabel("Hidden") + " ×" + hidden);
+            BindPileTitle(pickerPopup, visible, hidden);
         }
         EndSections();
-        if (folder) BindButton(pickerPopup.pickTitleRow, pickerPopup.pickCloseButton, "X", Reset, Caption("close"));
+        if (folder)
+        {
+            // Folded views show the title row only.
+            if (!folderFolded)
+                BindButton(pickerPopup.pickTitleRow, pickerPopup.pickCloseButton, string.Format(CoreLabel("close_view"),
+                    boardWindow == BoardWindow.Chain ? Caption("chain") : BoardLabel(pileZone.ToString())), Reset, CoreLabel("close_hint"));
+            BindButton(pickerPopup.pickTitleRow, pickerPopup.foldButton, folderFolded ? "▽" : "△", () =>
+            {
+                if (!Current()) return;
+                folderFolded = !folderFolded;
+                DrawBoard(true);
+            }, Caption(folderFolded ? "unfold" : "fold"));
+        }
     }
 
 }

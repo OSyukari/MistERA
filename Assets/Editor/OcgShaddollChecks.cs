@@ -1,0 +1,473 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using MistEra.Duels;
+using MistEra.Duels.Ocg;
+using NUnit.Framework;
+
+// Per-card automated tests for:
+// - ERAOCG 25.EraShadDOLL (59530, 59532, 59533, 59535, 79530, 79531, 179530)
+// - ERAOCG Original Shaddoll (11830 Daishaddoll Winda, 41833 Shaddoll Wendigo)
+// - D1 female-duelist gate vs dummy, D2 mind-alteration & recovery helpers, D3 permission-scaled search via EraSource
+// - StageNotify AP polarity checks + EraShadDOLL preset deck playout
+public static class OcgShaddollChecks
+{
+    struct TriggerHit
+    {
+        public string Id;
+        public int Seat;
+        public int Doer;
+        public int Counters;
+        public int TargetCount;
+        public int FirstTarget;
+    }
+
+    static readonly List<string> scriptErrors = new List<string>();
+    static int serial;
+
+    static void Init()
+    {
+        string projectRoot = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string data = Path.Combine(projectRoot, "Data");
+        OcgLibrary.InitializeDefault(data);
+        string ocgCards = Directory.Exists(Path.Combine(projectRoot, "Mods", "OcgScripts", "Cards", "OCG"))
+            ? Path.Combine(projectRoot, "Mods", "OcgScripts", "Cards", "OCG")
+            : Path.Combine(data, "Cards", "OCG");
+        string eraCards = Directory.Exists(Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw"))
+            ? Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw")
+            : Path.Combine(data, "Cards", "ERAOCG_nsfw");
+        string origCards = Directory.Exists(Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_original"))
+            ? Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_original")
+            : Path.Combine(data, "Cards", "ERAOCG_original");
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(ocgCards, "Generic.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(ocgCards, "Shaddoll.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraCards, "EraShadDOLL.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(origCards, "EraOriginalShaddoll.json")));
+        OcgLibrary.ScriptError -= OnScriptError;
+        OcgLibrary.ScriptError += OnScriptError;
+        scriptErrors.Clear();
+    }
+
+    static void OnScriptError(IntPtr duel, string text) { lock (scriptErrors) scriptErrors.Add(text); }
+
+    static string WrapScenario(string bodyLua, int oppDuelistCode = 100069, int oppDuelistGender = 1, string postReloadLua = null)
+    {
+        var sb = new System.Text.StringBuilder("EraGenderTable={");
+        int[] females = {
+            94977269, 20366274, 32467459, 50907446, 74009824, 74822425, 86938484,
+            8852158, 51023024, 97518132,
+            59530, 59532, 59533, 59535, 179530, 11830, 41833,
+            14558127
+        };
+        int[] males = { 58016954, 95401059 };
+        foreach (int id in females) sb.Append('[').Append(id).Append("]=1,");
+        foreach (int id in males) sb.Append('[').Append(id).Append("]=2,");
+        if (oppDuelistCode > 0 && oppDuelistGender > 0)
+            sb.Append('[').Append(oppDuelistCode).Append("]=").Append(oppDuelistGender).Append(',');
+        sb.Append("}\nEraCardTable={[59530]=true,[59532]=true,[59533]=true,[59535]=true,[79530]=true,[79531]=true,[179530]=true,}\n");
+        sb.Append("EraCharacterTable={");
+        foreach (int id in OcgLibrary.AllCharacterCardIds()) sb.Append('[').Append(id).Append("]=true,");
+        sb.Append("}\nEraDuelistCode={[0]=100068,[1]=").Append(oppDuelistCode).Append("}\n");
+        sb.Append("Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)\n");
+        sb.Append("Debug.SetPlayerInfo(0,8000,0,0)\n");
+        sb.Append("Debug.SetPlayerInfo(1,8000,0,0)\n");
+        sb.Append(bodyLua);
+        sb.Append("\nDebug.ReloadFieldEnd()\n");
+        if (!string.IsNullOrEmpty(postReloadLua)) sb.Append(postReloadLua).Append('\n');
+        return sb.ToString();
+    }
+
+    static (OcgBoard board, List<TriggerHit> hits) RunScenario(
+        string bodyLua,
+        Func<OcgPrompt, int, OcgReply?> decide,
+        int oppDuelistCode = 100069,
+        int oppDuelistGender = 1,
+        Func<string, int, uint, int> eraSource = null,
+        int maxSteps = 200,
+        uint seed = 0,
+        string postReloadLua = null)
+    {
+        Init();
+        string name = "ocgshaddollchecks_" + System.Threading.Interlocked.Increment(ref serial) + ".lua";
+        OcgLibrary.SetVirtualScript(name, WrapScenario(bodyLua, oppDuelistCode, oppDuelistGender, postReloadLua));
+        var hits = new List<TriggerHit>();
+        var board = new OcgBoard();
+        using (var duel = OcgDuel.Create(seed == 0 ? 9000 + (uint)serial : seed))
+        {
+            duel.EraSource = eraSource;
+            Assert.IsTrue(duel.LoadScript("./script/era.lua"), "load era.lua");
+            Assert.IsTrue(duel.LoadScript(name), "load scenario " + name);
+            duel.Start();
+            var vals = new List<int>();
+            var prompt = new OcgPrompt();
+            int promptIndex = 0;
+            for (int step = 0; step < maxSteps; step++)
+            {
+                duel.Process();
+                var b = duel.Buffer;
+                bool stopped = false;
+                for (int o = 0; o < duel.Length;)
+                {
+                    int len = OcgMsg.Length(b, o);
+                    if (len <= 0) break;
+                    if (b[o] == OcgMsg.StageNotify)
+                    {
+                        string text = OcgStage.ReadNotify(b, o, out int player, vals);
+                        hits.Add(new TriggerHit
+                        {
+                            Id = text,
+                            Seat = player,
+                            Doer = vals.Count > 0 ? vals[0] : 0,
+                            Counters = vals.Count > 1 ? vals[1] : 0,
+                            TargetCount = vals.Count > 2 ? vals[2] : 0,
+                            FirstTarget = vals.Count > 4 ? vals[4] : 0,
+                        });
+                    }
+                    else if (OcgPrompt.IsPrompt(b[o]))
+                    {
+                        prompt.Parse(b, o);
+                        var reply = decide(prompt, promptIndex++);
+                        if (!reply.HasValue) { stopped = true; break; }
+                        duel.Respond(reply.Value);
+                    }
+                    o += len;
+                }
+                if (stopped || duel.Ended) break;
+            }
+            board.Read(duel, true);
+        }
+        OcgLibrary.RemoveVirtualScript(name);
+        Assert.IsEmpty(scriptErrors, "Lua errors: " + string.Join(" | ", scriptErrors));
+        foreach (var h in hits)
+        {
+            if (h.Id.StartsWith("duel:0:")) continue;
+            EraEventChecks.AssertDuelNotifyMatchesComPolarity(h.Id, h.Doer, h.FirstTarget);
+        }
+        return (board, hits);
+    }
+
+    static int FindAct(OcgPrompt p, uint code)
+    {
+        for (int i = 0; i < p.Activatable.Count; i++)
+            if (p.Activatable[i].Card.Code == code) return i;
+        return -1;
+    }
+
+    static int FindSp(OcgPrompt p, uint code)
+    {
+        for (int i = 0; i < p.SpSummonable.Count; i++)
+            if (p.SpSummonable[i].Code == code) return i;
+        return -1;
+    }
+
+    static OcgReply DefaultSelect(OcgPrompt p)
+    {
+        if (p.Kind == OcgPromptKind.SelectPosition)
+        {
+            byte pos = 1;
+            for (byte bit = 1; bit <= 8; bit <<= 1) if ((p.Mask & bit) != 0) { pos = bit; break; }
+            return p.Position(pos);
+        }
+        if (p.Kind == OcgPromptKind.SelectPlace)
+        {
+            var places = new List<OcgPlace>();
+            p.AvailablePlaces(places);
+            return p.Place(new[] { places[0] });
+        }
+        if (p.Kind == OcgPromptKind.SelectUnselect)
+        {
+            if (p.Finishable) return p.Finish();
+            return p.Cards.Count > 0 ? p.Pick(0) : p.Finish();
+        }
+        if (p.Kind == OcgPromptKind.SelectCard || p.Kind == OcgPromptKind.SelectTribute)
+        {
+            var idx = new List<int>();
+            for (int i = 0; i < Math.Max(1, p.Min); i++) idx.Add(i);
+            return p.Select(idx);
+        }
+        if (p.Kind == OcgPromptKind.EffectYesNo || p.Kind == OcgPromptKind.YesNo) return p.Yes();
+        if (p.Kind == OcgPromptKind.Option || p.Kind == OcgPromptKind.AnnounceNumber) return p.Choose(0);
+        if (p.Kind == OcgPromptKind.SelectChain) return p.Activatable.Count > 0 ? p.Chain(0) : p.Pass();
+        return p.Pass();
+    }
+
+    [Test]
+    public static void AllEraShaddollAndOriginalScriptsSupported()
+    {
+        Init();
+        foreach (uint code in new uint[] { 59530, 59532, 59533, 59535, 79530, 79531, 11830, 41833 })
+            Assert.IsTrue(OcgDuelHost.Supports(code), "Core must support card " + code);
+    }
+
+    [Test]
+    public static void Card59530_Midrash_AttackBounce_DamageEvent_ResetEvent_AndDummyGate()
+    {
+        // Against female duelist: attack declares bounce, battle damage fires duel:59530:doll, ③ fires duel:59530:reset
+        bool attacked = false;
+        var (board, hits) = RunScenario(@"
+Debug.AddCard(59530,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(30328508,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+", (p, step) =>
+        {
+            if (p.Player != 0) return null;
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!attacked && p.CanBattlePhase) return p.BattlePhase();
+                int act = FindAct(p, 59530);
+                if (act >= 0) return p.Activate(act);
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (p.Attackers.Count > 0) { attacked = true; return p.Attack(0); }
+                int act = FindAct(p, 59530);
+                if (act >= 0) return p.Activate(act);
+                return p.Main2();
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                // Only chain the attack-declaration bounce (description 0), not ③ banish (description 1)
+                for (int i = 0; i < p.Activatable.Count; i++)
+                    if (p.Activatable[i].Card.Code == 59530 && (p.Activatable[i].Description & 0xf) == 0)
+                        return p.Chain(i);
+                return p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(hits.Any(h => h.Id == "duel:59530:doll" && h.Counters == 1850), "Midrash direct attack after bounce must fire doll trigger");
+        Assert.IsTrue(hits.Any(h => h.Id == "duel:59530:reset"), "Midrash ③ banish must fire reset trigger");
+        Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == 59530), "Midrash should be banished by ③");
+        Assert.AreEqual(8000 - 1850, board.Players[1].LP, "Opponent should take 1850 direct damage after bounce");
+
+        // Against dummy (oppDuelistCode = 0): ③ cannot activate and battle damage does not fire doll trigger
+        bool sawResetAgainstDummy = false;
+        var (_, dummyHits) = RunScenario(@"
+Debug.AddCard(59530,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+", (p, step) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (FindAct(p, 59530) >= 0) sawResetAgainstDummy = true;
+                if (p.CanBattlePhase) return p.BattlePhase();
+                return p.EndPhase();
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (FindAct(p, 59530) >= 0) sawResetAgainstDummy = true;
+                if (p.Attackers.Count > 0) return p.Attack(0);
+                return p.EndPhase();
+            }
+            return DefaultSelect(p);
+        }, oppDuelistCode: 0, oppDuelistGender: 0);
+        Assert.IsFalse(sawResetAgainstDummy, "Midrash ③ must be inactive against dummy (D1)");
+        Assert.IsFalse(dummyHits.Any(h => h.Id == "duel:59530:doll"), "Midrash ②b torment must be inactive against dummy (D1)");
+    }
+
+    [Test]
+    public static void Card59532_Construct_BattlePhaseBoost_Piercing_AndTorment()
+    {
+        var (board, hits) = RunScenario(@"
+Debug.AddCard(59532,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(30328508,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(4939890,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(3717252,0,0,LOCATION_REMOVED,0,POS_FACEUP)
+Debug.AddCard(4939890,1,1,LOCATION_MZONE,0,POS_FACEUP_DEFENSE)
+", (p, step) =>
+        {
+            if (p.Player != 0) return null;
+            if (p.Kind == OcgPromptKind.IdleCommand)
+                return p.CanBattlePhase ? p.BattlePhase() : (OcgReply?)null;
+            if (p.Kind == OcgPromptKind.BattleCommand)
+                return p.Attackers.Count > 0 ? p.Attack(0) : (OcgReply?)null;
+            return DefaultSelect(p);
+        });
+        // 3 Shaddoll monsters in GY/Banished -> 1500 ATK vs 200 DEF -> 1300 piercing damage
+        Assert.AreEqual(8000 - 1300, board.Players[1].LP, "Construct should gain 1500 ATK in BP and inflict 1300 piercing");
+        Assert.IsTrue(hits.Any(h => h.Id == "duel:59532:torment" && h.Counters == 1300), "Construct ④ must fire torment trigger with damage");
+    }
+
+    [Test]
+    public static void Card59533_Wendigo_PermissionScaledSearch_AndDummyGate()
+    {
+        // With 6 permissions -> search up to 2 distinct E.R.A cards
+        var (board6, _) = RunScenario(@"
+Debug.AddCard(59533,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(79530,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(79531,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(79531,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+", (p, step) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                int act = FindAct(p, 59533);
+                if (act >= 0) return p.Activate(act);
+                return p.EndPhase();
+            }
+            if (p.Kind == OcgPromptKind.SelectUnselect)
+                return p.Cards.Count > 0 ? p.Pick(0) : p.Finish();
+            if (p.Kind == OcgPromptKind.SelectCard)
+                return p.Select(Enumerable.Range(0, Math.Min(p.Max, p.Cards.Count)).ToList());
+            return DefaultSelect(p);
+        }, eraSource: (key, pl, code) => key == "opp_permission_count" ? 6 : 0);
+        Assert.IsTrue(board6.Players[0].Grave.Any(c => c.Code == 59533), "Wendigo should be sent from Extra Deck to GY");
+        Assert.AreEqual(2, board6.Players[0].Hand.Count, "6 permissions should allow searching 2 distinct E.R.A cards");
+
+        // With 2 permissions (< 3) -> cannot activate ①
+        bool canActivateWith2 = false;
+        RunScenario(@"
+Debug.AddCard(59533,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(79530,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+", (p, step) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (FindAct(p, 59533) >= 0) canActivateWith2 = true;
+                return p.EndPhase();
+            }
+            return DefaultSelect(p);
+        }, eraSource: (key, pl, code) => key == "opp_permission_count" ? 2 : 0);
+        Assert.IsFalse(canActivateWith2, "Wendigo ① must require at least 3 permissions (D3)");
+    }
+
+    [Test]
+    public static void Card59535_Vestarna_AttackAll_FlameEvent_AndHealEvent()
+    {
+        bool attacked = false;
+        var (board, hits) = RunScenario(@"
+Debug.AddCard(59535,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(30328508,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(4939890,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(4939890,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+", (p, step) =>
+        {
+            if (p.Player != 0) return null;
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!attacked && p.CanBattlePhase) return p.BattlePhase();
+                int act = FindAct(p, 59535);
+                if (act >= 0) return p.Activate(act);
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (p.Attackers.Count > 0) { attacked = true; return p.Attack(0); }
+                int act = FindAct(p, 59535);
+                if (act >= 0) return p.Activate(act);
+                return p.Main2();
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        // Base 1850 + 2 distinct Shaddolls (59535 + 30328508) * 200 = 2250 ATK vs two 800 ATK Hedgehogs -> 2900 total damage
+        Assert.AreEqual(8000 - 2900, board.Players[1].LP, "Vestarna should attack both Hedgehogs for 2900 total damage");
+        Assert.AreEqual(2, hits.Count(h => h.Id == "duel:59535:flame"), "Vestarna should fire flame trigger on each battle damage");
+        Assert.IsTrue(hits.Any(h => h.Id == "duel:59535:heal"), "Vestarna ③ should fire heal trigger");
+        Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == 59535), "Vestarna should be banished by ③");
+    }
+
+    [Test]
+    public static void Card79530_Pulsate_EnslaveFemale_Counters_Steal_AndReaction()
+    {
+        var (board, hits) = RunScenario(@"
+Debug.AddCard(79530,0,0,LOCATION_SZONE,5,POS_FACEUP)
+Debug.AddCard(14558127,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(95401059,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(14558127,1,1,LOCATION_GRAVE,0,POS_FACEUP)
+", (p, step) =>
+        {
+            if (p.Player != 0) return null;
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                int act = FindAct(p, 79530);
+                if (act >= 0) return p.Activate(act);
+                return p.EndPhase();
+            }
+            return DefaultSelect(p);
+        }, postReloadLua: "local fc=Duel.GetFieldCard(0,LOCATION_FZONE,0); if fc then fc:AddCounter(COUNTER_MAGIC_STONE,3) end");
+        Assert.IsTrue(board.Players[0].MZone.Count(c => c != null && c.CurrentCode == 179530) >= 2, "Pulsate should rename existing female and stolen GY female to 179530");
+        Assert.IsTrue(hits.Any(h => h.Id == "duel:79530:pulsate"), "Pulsate ③ steal must fire pulsate trigger");
+        Assert.IsTrue(hits.Any(h => h.Id == "duel:79530:reaction"), "Pulsate End Phase must fire reaction trigger");
+    }
+
+    [Test]
+    public static void Card79531_EraShaddollFusion_ExtraDeckMaterial()
+    {
+        var (board, _) = RunScenario(@"
+Debug.AddCard(79531,0,0,LOCATION_SZONE,0,POS_FACEUP)
+Debug.AddCard(30328508,0,0,LOCATION_HAND,0,POS_FACEUP)
+Debug.AddCard(51023024,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(59530,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(59533,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+", (p, step) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                int act = FindAct(p, 79531);
+                if (act >= 0) return p.Activate(act);
+                return p.EndPhase();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(board.Players[0].MZone.Any(c => c != null && (c.Code == 59530 || c.Code == 59533)), "79531 should Fusion Summon using Extra Deck ShadDOLL material");
+    }
+
+    [Test]
+    public static void Card11830_DaishaddollWinda_And_Card41833_ShaddollWendigo()
+    {
+        var (board, _) = RunScenario(@"
+Debug.AddCard(11830,0,0,LOCATION_MZONE,0,POS_FACEDOWN_DEFENSE)
+Debug.AddCard(51023024,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(44394295,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(41833,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+", (p, step) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (p.Repositionable.Count > 0) return p.Reposition(0);
+                int sp = FindSp(p, 41833);
+                if (sp >= 0) return p.SpSummon(sp);
+                return p.EndPhase();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(board.Players[0].MZone.Any(c => c != null && c.Code == 41833), "41833 should Link Summon using face-down Shaddoll");
+        Assert.IsTrue(board.Players[0].SZone.Any(c => c != null && c.Code == 44394295), "41833 ① should Set Shaddoll Fusion from Deck");
+    }
+
+    [Test]
+    public static void EraShadDOLL_PresetDeck_BotPlayout()
+    {
+        Init();
+        var catalog = DuelCatalog.Current;
+        var deck = catalog.FromJson(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EraShadDOLL.json")));
+        var main = new List<uint>();
+        var extra = new List<uint>();
+        foreach (var c in deck.data)
+        {
+            if (c.copies <= 0) continue;
+            var target = c.recipe != null ? extra : main;
+            for (int i = 0; i < c.copies; i++) target.Add((uint)c.id);
+        }
+        Assert.AreEqual(40, main.Count, "EraShadDOLL main deck");
+        Assert.AreEqual(15, extra.Count, "EraShadDOLL extra deck");
+        Assert.IsTrue(OcgDuelHost.Supports(main.Concat(extra)), "Every card in EraShadDOLL preset must be supported");
+
+        var genders = OcgDuelHost.GenderTable(main.Concat(extra), null);
+        genders[OcgDuelHost.DuelistAvatarSeat1] = OcgEraCards.GenderFemale;
+        using (var host = new OcgDuelHost(9530, new[] { main.ToArray(), main.ToArray() }, new[] { extra.ToArray(), extra.ToArray() },
+            0, true, true, genders: genders, duelistCodes: new[] { OcgDuelHost.DuelistAvatarSeat0, OcgDuelHost.DuelistAvatarSeat1 }))
+        {
+            host.Duel.EraSource = (key, pl, code) => key == "opp_permission_count" ? 6 : 0;
+            host.StageNotified += (id, seat, vals) =>
+            {
+                int doer = vals != null && vals.Length > 0 ? vals[0] : 0;
+                int firstT = vals != null && vals.Length > 4 ? vals[4] : 0;
+                EraEventChecks.AssertDuelNotifyMatchesComPolarity(id, doer, firstT);
+            };
+            host.Step();
+            Assert.IsNull(host.Error, "Bot playout error: " + host.Error);
+        }
+        Assert.IsEmpty(scriptErrors, "Lua errors during playout: " + string.Join(" | ", scriptErrors));
+    }
+}

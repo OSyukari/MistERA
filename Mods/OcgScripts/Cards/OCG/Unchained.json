@@ -1,355 +1,701 @@
-{"Cards":{"modules":{"Unchained":
 {
-  "order": 50,
-  "data": [
-    {
-      "id": 41165831, "ocgId": 41165831, "eraocgId": 28141, "category": 262659,
-      "eraGender": "Male",
-      "name": "Unchained Soul of Sharvara",
-      "type": "Effect Monster",
-      "tags": [
-        "Soul",
-        "Unchained"
-      ],
-      "abilities": [
-        {
-          "id": "extend",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "phase": "Main",
-          "target": {
-            "zone": "Monster",
-            "also": [
-              "BackRow"
+  "Cards": {
+    "modules": {
+      "Unchained": {
+        "order": 50,
+        "data": [
+          {
+            "id": 41165831,
+            "ocgId": 41165831,
+            "eraocgId": 28141,
+            "category": 262659,
+            "eraGender": "Male",
+            "name": "Unchained Soul of Sharvara",
+            "type": "Effect Monster",
+            "tags": [
+              "Soul",
+              "Unchained"
             ],
-            "filter": {
-              "race": "Fiend"
-            },
-            "side": "Mine",
-            "faceDownOr": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "reason": "Destroy"
-            },
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon",
-              "ifSuccess": true
-            },
-            {
-              "$type": "Rule",
-              "kind": "Restrict",
-              "ifSuccess": true,
-              "whileSource": true,
-              "allow": {
-                "race": "Fiend"
-              }
-            }
-          ]
-        },
-        {
-          "id": "set",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "SentToGrave",
-          "eventSelf": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "BackRow",
-              "reason": "Set",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "tag": "Unchained",
-                  "spellTrap": true
+            "abilities": [
+              {
+                "id": "extend",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "filter": {
+                    "race": "Fiend"
+                  },
+                  "side": "Mine",
+                  "faceDownOr": true
                 },
-                "side": "Mine"
-              }
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "FIRE",
-      "atk": 2000,
-      "level": 6,
-      "def": 1500
-    },
-    {
-      "id": 80801743, "ocgId": 80801743, "eraocgId": 81442, "category": 262144,
-      "name": "Abominable Chamber of the Unchained",
-      "type": "Trap Card",
-      "tags": [
-        "Unchained"
-      ],
-      "abilities": [
-        {
-          "id": "summon",
-          "from": "BackRow",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "play": true,
-          "dispose": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Hand",
-                "also": [
-                  "Graveyard"
-                ],
-                "filter": {
-                  "tag": "Unchained",
-                  "monster": true
-                },
-                "side": "Mine",
-                "revivable": true
-              }
-            }
-          ]
-        },
-        {
-          "id": "replace",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Destroyed",
-          "eventSelf": true,
-          "wasSet": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "tag": "Unchained",
-                  "monster": true
-                },
-                "side": "Mine"
-              }
-            }
-          ]
-        }
-      ],
-      "race": "Normal"
-    },
-    {
-      "id": 24269961, "ocgId": 24269961, "eraocgId": 54200, "category": 262659,
-      "alternateArt": [24269962],
-      "name": "Unchained Soul Lord of Yama",
-      "type": "Link Monster",
-      "tags": [
-        "Soul",
-        "Unchained"
-      ],
-      "abilities": [
-        {
-          "id": "find",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "reason": "Move",
-              "choice": {
-                "zone": "Deck",
-                "also": [
-                  "Graveyard"
-                ],
-                "filter": {
-                  "tag": "Unchained",
-                  "monster": true
-                },
-                "side": "Mine"
-              }
-            }
-          ]
-        },
-        {
-          "id": "revive",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Destroyed",
-          "eventSelf": false,
-          "eventSide": "Mine",
-          "alreadyPresent": true,
-          "cost": {
-            "zone": "Graveyard",
-            "side": "Mine",
-            "self": true
-          },
-          "payTo": "Banished",
-          "payAs": "Banish",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Hand",
-                "also": [
-                  "Graveyard"
-                ],
-                "filter": {
-                  "race": "Fiend"
-                },
-                "side": "Mine",
-                "revivable": true
-              }
-            },
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "reason": "Destroy",
-              "choice": {
-                "zone": "Monster",
-                "also": [
-                  "BackRow"
-                ],
-                "side": "Mine"
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "ifSuccess": true,
+                    "whileSource": true,
+                    "allow": {
+                      "race": "Fiend"
+                    }
+                  }
+                ]
               },
-              "optional": true,
-              "ifSuccess": true
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "DARK",
-      "atk": 2000,
-      "linkRating": 2,
-      "linkMarkers": 5,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 2,
-        "roles": [
-          {
-            "min": 2,
-            "max": 2,
-            "anyOf": [
               {
-                "race": "Fiend"
+                "id": "set",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Unchained",
+                        "spellTrap": true
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
               }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": 67680512, "ocgId": 67680512, "eraocgId": 54201, "category": 263184,
-      "name": "Unchained Soul of Rage",
-      "type": "Link Monster",
-      "tags": [
-        "Soul",
-        "Unchained"
-      ],
-      "abilities": [
-        {
-          "id": "link",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "phase": "Main",
-          "timing": "Fast",
-          "opponentTurn": true,
-          "target": {
-            "zone": "Monster",
-            "side": "Opponent",
-            "faceUp": true,
-            "special": true
+            ],
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "atk": 2000,
+            "level": 6,
+            "def": 1500
           },
-          "steps": [
-            {
-              "$type": "LinkWithTarget",
-              "use": "Choose",
-              "choice": {
-                "zone": "ExtraDeck",
-                "filter": {
-                  "type": "Link Monster",
-                  "attribute": "DARK",
-                  "exceptId": 67680512
+          {
+            "id": 80801743,
+            "ocgId": 80801743,
+            "eraocgId": 81442,
+            "category": 262144,
+            "name": "Abominable Chamber of the Unchained",
+            "type": "Trap Card",
+            "tags": [
+              "Unchained"
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "Unchained",
+                        "monster": true
+                      },
+                      "side": "Mine",
+                      "revivable": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "replace",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "wasSet": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Unchained",
+                        "monster": true
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              }
+            ],
+            "race": "Normal"
+          },
+          {
+            "id": 24269961,
+            "ocgId": 24269961,
+            "eraocgId": 54200,
+            "category": 262659,
+            "alternateArt": [
+              24269962
+            ],
+            "name": "Unchained Soul Lord of Yama",
+            "type": "Link Monster",
+            "tags": [
+              "Soul",
+              "Unchained"
+            ],
+            "abilities": [
+              {
+                "id": "find",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "Unchained",
+                        "monster": true
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": false,
+                "eventSide": "Mine",
+                "alreadyPresent": true,
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "self": true
                 },
-                "side": "Mine"
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "race": "Fiend"
+                      },
+                      "side": "Mine",
+                      "revivable": true
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Mine"
+                    },
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
               }
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2000,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "race": "Fiend"
+                    }
+                  ]
+                }
+              ]
             }
-          ]
-        },
-        {
-          "id": "retrieve",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Destroyed",
-          "eventSelf": true,
-          "onFieldBefore": true,
-          "target": {
-            "zone": "Graveyard",
-            "filter": {
-              "race": "Fiend",
-              "exceptId": 67680512
-            },
-            "side": "Mine"
           },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Hand",
-              "reason": "Move"
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "DARK",
-      "atk": 1800,
-      "linkRating": 2,
-      "linkMarkers": 130,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 2,
-        "roles": [
           {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
+            "id": 67680512,
+            "ocgId": 67680512,
+            "eraocgId": 54201,
+            "category": 263184,
+            "name": "Unchained Soul of Rage",
+            "type": "Link Monster",
+            "tags": [
+              "Soul",
+              "Unchained"
+            ],
+            "abilities": [
               {
-                "tag": "Soul"
+                "id": "link",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "phase": "Main",
+                "timing": "Fast",
+                "opponentTurn": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "special": true
+                },
+                "steps": [
+                  {
+                    "$type": "LinkWithTarget",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "type": "Link Monster",
+                        "attribute": "DARK",
+                        "exceptId": 67680512
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "retrieve",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "onFieldBefore": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "race": "Fiend",
+                    "exceptId": 67680512
+                  },
+                  "side": "Mine"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
               }
-            ]
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1800,
+            "linkRating": 2,
+            "linkMarkers": 130,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Soul"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
           },
           {
-            "min": 1,
-            "max": 1
+            "id": 1966438,
+            "ocgId": 1966438,
+            "eraocgId": 28140,
+            "category": 262179,
+            "name": "Abominable Unchained Soul",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 1500,
+            "level": 8,
+            "tags": [
+              "UnchainedSoul"
+            ],
+            "archetype": "UnchainedSoul",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 21419436,
+            "ocgId": 21419436,
+            "eraocgId": 54204,
+            "category": 2147483650,
+            "name": "Unchained Soul of Abominable Rage",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2100,
+            "linkRating": 3,
+            "linkMarkers": 42,
+            "tags": [
+              "UnchainedSoul"
+            ],
+            "archetype": "UnchainedSoul",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 26236560,
+            "eraCharacter": "era_duel_1441",
+            "ocgId": 26236560,
+            "eraocgId": 1441,
+            "category": 262147,
+            "name": "Unchained Twins - Aruha",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "atk": 1500,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 29479265,
+            "ocgId": 29479265,
+            "eraocgId": 54203,
+            "category": 3,
+            "alternateArt": [
+              29479266
+            ],
+            "name": "Unchained Abomination",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3000,
+            "linkRating": 4,
+            "linkMarkers": 135,
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          },
+          {
+            "id": 31531914,
+            "ocgId": 31531914,
+            "eraocgId": 28145,
+            "category": 262147,
+            "name": "Unchained Oni of Shyma",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 31588572,
+            "eraCharacter": "era_duel_1442",
+            "ocgId": 31588572,
+            "eraocgId": 1442,
+            "category": 263171,
+            "name": "Unchained Twins - Sarama",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 53417695,
+            "ocgId": 53417695,
+            "eraocgId": 81441,
+            "category": 262147,
+            "name": "Escape of the Unchained",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "abilities": []
+          },
+          {
+            "id": 53624265,
+            "eraCharacter": "era_duel_1440",
+            "ocgId": 53624265,
+            "eraocgId": 1440,
+            "category": 262147,
+            "name": "Unchained Twins - Rakea",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 54807656,
+            "ocgId": 54807656,
+            "eraocgId": 61441,
+            "category": 262147,
+            "name": "Wailing of the Unchained Souls",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "UnchainedSoul"
+            ],
+            "archetype": "UnchainedSoul",
+            "abilities": []
+          },
+          {
+            "id": 67803035,
+            "ocgId": 67803035,
+            "eraocgId": 61442,
+            "category": 35,
+            "name": "Reincarnation of the Unchained",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "abilities": []
+          },
+          {
+            "id": 68625623,
+            "ocgId": 68625623,
+            "eraocgId": 28146,
+            "category": 264451,
+            "name": "Unchained Zealot - Kamra",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 88554436,
+            "ocgId": 88554436,
+            "eraocgId": 28142,
+            "category": 262147,
+            "name": "Unchained Soul of Shyama",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "WATER",
+            "atk": 2000,
+            "def": 1500,
+            "level": 6,
+            "tags": [
+              "UnchainedSoul"
+            ],
+            "archetype": "UnchainedSoul",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 89019964,
+            "ocgId": 89019964,
+            "eraocgId": 28143,
+            "category": 270336,
+            "name": "Unchained Soul of Disaster",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 3000,
+            "level": 8,
+            "tags": [
+              "UnchainedSoul"
+            ],
+            "archetype": "UnchainedSoul",
+            "abilities": []
+          },
+          {
+            "id": 93084621,
+            "ocgId": 93084621,
+            "eraocgId": 54202,
+            "category": 263184,
+            "name": "Unchained Soul of Anguish",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2400,
+            "linkRating": 3,
+            "linkMarkers": 133,
+            "tags": [
+              "UnchainedSoul"
+            ],
+            "archetype": "UnchainedSoul",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 93898740,
+            "ocgId": 93898740,
+            "eraocgId": 81443,
+            "category": 262144,
+            "name": "Unchained Hunger",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "abilities": []
+          },
+          {
+            "id": 94014327,
+            "ocgId": 94014327,
+            "eraocgId": 54205,
+            "category": 262147,
+            "name": "Unchained Firelord of Yama",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3000,
+            "linkRating": 4,
+            "linkMarkers": 135,
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          },
+          {
+            "id": 95136979,
+            "ocgId": 95136979,
+            "eraocgId": 28144,
+            "category": 263187,
+            "name": "Unchained Oni of Shara",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "atk": 1500,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "Unchained"
+            ],
+            "archetype": "Unchained",
+            "eraGender": "Female",
+            "abilities": []
           }
         ]
       }
     }
-  ]
+  }
 }
-}}}

@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 6000,
+            "eraCharacter": "era_duel_6000",
             "eraocgId": 6000,
             "name": "C&C Callsign 01 Asuna",
             "type": "Effect Monster",
@@ -84,6 +85,7 @@
           },
           {
             "id": 6001,
+            "eraCharacter": "era_duel_6001",
             "eraocgId": 6001,
             "name": "C&C Callsign 02 Karin",
             "type": "Effect Monster",
@@ -155,6 +157,7 @@
           },
           {
             "id": 6002,
+            "eraCharacter": "era_duel_6002",
             "eraocgId": 6002,
             "name": "C&C Callsign 03 Akane",
             "type": "Effect Monster",
@@ -209,6 +212,7 @@
           },
           {
             "id": 6003,
+            "eraCharacter": "era_duel_6003",
             "eraocgId": 6003,
             "name": "C&C Callsign 04 Toki",
             "type": "Effect Monster",
@@ -274,6 +278,7 @@
           },
           {
             "id": 6004,
+            "eraCharacter": "era_duel_6004",
             "eraocgId": 6004,
             "name": "C&C Callsign 00 Neru",
             "type": "Effect Monster",
@@ -354,6 +359,7 @@
           },
           {
             "id": 6005,
+            "eraCharacter": "era_duel_6005",
             "eraocgId": 6005,
             "name": "Seminar's White Rabbit Koyuki",
             "type": "Link Monster",
@@ -429,6 +435,7 @@
           },
           {
             "id": 6006,
+            "eraCharacter": "era_duel_6006",
             "eraocgId": 6006,
             "name": "Seminar Secretary Noa",
             "type": "Link Monster",
@@ -562,6 +569,7 @@
           },
           {
             "id": 6008,
+            "eraCharacter": "era_duel_6008",
             "eraocgId": 6008,
             "name": "Seminar President \"Big Sister\" Rio",
             "type": "Link Monster",

@@ -47,9 +47,14 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     public initScript_DuelPlate bottomPlate;
     public initScript_DuelCardInfo cardInfo;
     public initScript_DuelPickerPopup picker;
+    public initScript_DuelDecisionPanel decision;
     public initScript_DuelCommandMenu commandMenu;
     public initScript_DuelHistoryColumn historyColumn;
     public initScript_DuelGoals goalEditorSection;
+
+    [Header("Item prefabs")]
+    [Tooltip("One labelled card group, spawned into the decision panel's and the picker's card lists.")]
+    public DuelChoiceSection choiceSectionPrefab;
 
     protected override initScript_DuelCalculator CalculatorView => historyColumn != null ? historyColumn.calculator : null;
     protected override initScript_DuelGoals GoalsView => goalEditorSection;
@@ -70,11 +75,11 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
         if (menuPane != null) menuPane.gameObject.SetActive(false);
         if (debugRow != null) debugRow.gameObject.SetActive(false);
         if (dismissOverlay != null) dismissOverlay.gameObject.SetActive(false);
-        if (picker != null)
+        if (picker != null) picker.ShowFolder(false);
+        if (decision != null)
         {
-            picker.CaptureFolderAnchors();
-            if (picker.pickerRoot != null) picker.pickerRoot.gameObject.SetActive(false);
-            if (picker.decisionTitleRow != null) picker.decisionTitleRow.gameObject.SetActive(false);
+            decision.SetState(false, false, false, false);
+            decision.HideControls();
         }
         if (commandMenu != null && commandMenu.commandPanel != null)
             commandMenu.commandPanel.gameObject.SetActive(false);

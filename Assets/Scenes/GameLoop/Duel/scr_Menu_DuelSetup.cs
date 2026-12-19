@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 // Control script of Canvas_DuelSetup: seats, decks, rules and the start of a duel or practice.
 public sealed class scr_Menu_DuelSetup : scr_Menu_DuelCanvas
@@ -15,9 +16,8 @@ public sealed class scr_Menu_DuelSetup : scr_Menu_DuelCanvas
     public initScript_DuelSeat seat0;
     public initScript_DuelSeat seat1;
     public initScript_DuelSettings settings;
-    public initScript_DuelPicker picker;
-
-    protected override initScript_DuelLibraryFilters LibraryFiltersView => picker != null ? picker.libraryFilters : null;
+    [Tooltip("The nested prefab_deckSelect, opened to pick a seat's deck.")]
+    public initScript_DeckBuilderLibrary deckSelect;
 
     public initScript_DuelSeat Seat(int index) => index == 0 ? seat0 : seat1;
 
@@ -27,17 +27,17 @@ public sealed class scr_Menu_DuelSetup : scr_Menu_DuelCanvas
         if (headerPanel != null) headerPanel.gameObject.SetActive(true);
         if (footerPanel != null) footerPanel.gameObject.SetActive(true);
         if (setupPanel != null) setupPanel.gameObject.SetActive(true);
-        if (picker != null)
+        if (deckSelect != null)
         {
-            if (picker.overlayRoot != null) picker.overlayRoot.gameObject.SetActive(false);
-            if (picker.menuPane != null) picker.menuPane.gameObject.SetActive(false);
-            if (picker.libraryFilters != null && picker.libraryFilters.overlayRoot != null)
-                picker.libraryFilters.overlayRoot.gameObject.SetActive(false);
+            foreach (var dropdown in deckSelect.GetComponentsInChildren<TMP_Dropdown>(true))
+                if (dropdown.template != null) dropdown.template.gameObject.SetActive(false);
+            if (deckSelect.libraryPageRoot != null) deckSelect.libraryPageRoot.gameObject.SetActive(false);
         }
         if (settings != null)
         {
             if (settings.rulesSelect != null) settings.rulesSelect.template.gameObject.SetActive(false);
             if (settings.banlistSelect != null) settings.banlistSelect.template.gameObject.SetActive(false);
+            if (settings.opponentSelect != null) settings.opponentSelect.template.gameObject.SetActive(false);
         }
     }
 }

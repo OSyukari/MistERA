@@ -1,26 +1,16 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// Subsection of Canvas_DeckBuilder: left sidebar (library signatures/details and editor card preview/actions/details).
+// Subsection of Canvas_DeckBuilder: left sidebar (deck info signatures and editor card preview/actions/details).
+// prefab_deckSelect's sidebar uses only the signature fan.
 [DisallowMultipleComponent]
 public sealed class initScript_DeckBuilderSidebar : MonoBehaviour
 {
-    [Header("Library preview")]
+    [Header("Signature fan")]
     public RectTransform signaturesRoot;
     public RectTransform signatureLeft;
     public RectTransform signatureMiddle;
     public RectTransform signatureRight;
-    public RectTransform libraryDetailsPane;
-    public RectTransform libraryDetailsContent;
-    public scr_HoverableText libraryNameLabel;
-    public scr_HoverableText libraryStatusLabel;
-    public scr_HoverableText libraryRulesLabel;
-    public scr_HoverableText libraryBanlistLabel;
-    public scr_HoverableText librarySignaturesLabel;
-    public scr_HoverableText libraryDescriptionLabel;
-    public scr_HoverableText libraryLine0Label;
-    public scr_HoverableText libraryLine1Label;
-    public scr_HoverableText libraryLine2Label;
 
     [Header("Card preview")]
     public RectTransform builderDisplay;
@@ -45,12 +35,4 @@ public sealed class initScript_DeckBuilderSidebar : MonoBehaviour
     public RectTransform builderDetailsPane;
     public RectTransform builderDetailsContent;
     public DuelCardDetails cardDetails;
-
-    public scr_HoverableText LibraryLine(int index) => index switch
-    {
-        0 => libraryLine0Label,
-        1 => libraryLine1Label,
-        2 => libraryLine2Label,
-        _ => null
-    };
 }

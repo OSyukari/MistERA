@@ -1,0 +1,377 @@
+{
+  "Cards": {
+    "modules": {
+      "PowerPatron": {
+        "order": 810,
+        "data": [
+          {
+            "id": 4063756,
+            "ocgId": 4063756,
+            "eraocgId": 46962,
+            "category": 2181046276,
+            "name": "Medicurius the Power Patron of Illusions",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "WATER",
+            "atk": 3000,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "recipe": {
+              "kind": "Link"
+            },
+            "abilities": []
+          },
+          {
+            "id": 5914858,
+            "ocgId": 5914858,
+            "eraocgId": 54030,
+            "category": 4026531840,
+            "name": "Junora the Power Patron of Tuning",
+            "type": "Synchro Monster",
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "atk": 3100,
+            "def": 3800,
+            "level": 10,
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 10266279,
+            "ocgId": 10266279,
+            "eraocgId": 28028,
+            "category": 537134535,
+            "name": "Junoldo the Shadespirit Power Patron",
+            "type": "Pendulum Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 200,
+            "level": 10,
+            "tags": [
+              "Power Patron",
+              "Elfnote"
+            ],
+            "archetype": "Power Patron",
+            "abilities": []
+          },
+          {
+            "id": 17473466,
+            "ocgId": 17473466,
+            "eraocgId": 36031,
+            "category": 2416181383,
+            "name": "Nervedo the Shadebeast Power Patron",
+            "type": "Pendulum Effect Monster",
+            "race": "Illusion",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 200,
+            "level": 10,
+            "tags": [
+              "Power Patron",
+              "Artmage"
+            ],
+            "archetype": "Power Patron",
+            "abilities": []
+          },
+          {
+            "id": 22404570,
+            "ocgId": 22404570,
+            "category": 262340,
+            "name": "Power Patron Shade of the Final Hour",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "abilities": []
+          },
+          {
+            "id": 31822037,
+            "ocgId": 31822037,
+            "eraocgId": 46961,
+            "category": 262656,
+            "name": "Purification Power Patron",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 300,
+            "linkRating": 2,
+            "linkMarkers": 130,
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link"
+            },
+            "abilities": []
+          },
+          {
+            "id": 43871165,
+            "ocgId": 43871165,
+            "eraocgId": 24186,
+            "category": 1074004615,
+            "name": "Jupredo the Shademachine Power Patron",
+            "type": "Pendulum Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 200,
+            "level": 10,
+            "tags": [
+              "Power Patron",
+              "DoomZ"
+            ],
+            "archetype": "Power Patron",
+            "abilities": []
+          },
+          {
+            "id": 51669847,
+            "ocgId": 51669847,
+            "eraocgId": 71242,
+            "category": 270916,
+            "name": "Plundered Power Patron Plane - Vidolia",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "abilities": []
+          },
+          {
+            "id": 53589300,
+            "ocgId": 53589300,
+            "eraocgId": 57900,
+            "category": 16777219,
+            "name": "Nerva the Power Patron of Creation",
+            "type": "Fusion Monster",
+            "race": "Illusion",
+            "attribute": "EARTH",
+            "atk": 3300,
+            "def": 3300,
+            "level": 10,
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 68231287,
+            "ocgId": 68231287,
+            "eraocgId": 52185,
+            "category": 270339,
+            "name": "Jupiter the Power Patron of Destruction",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "WIND",
+            "atk": 3500,
+            "def": 2500,
+            "level": 10,
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 90875418,
+            "ocgId": 90875418,
+            "eraocgId": 16961,
+            "category": 262660,
+            "name": "Theorealize Medius",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Power Patron",
+              "Theorealize",
+              "Medius"
+            ],
+            "archetype": "Power Patron",
+            "abilities": []
+          },
+          {
+            "id": 99311889,
+            "ocgId": 99311889,
+            "eraocgId": 71243,
+            "category": 4,
+            "name": "Prohibitive Power Patron Purview - Vilaea",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "abilities": []
+          },
+          {
+            "id": 27285068,
+            "ocgId": 27285068,
+            "eraocgId": 71244,
+            "category": 262656,
+            "name": "Theorealize Liberation",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Theorealize"
+            ],
+            "archetype": "Theorealize",
+            "abilities": []
+          },
+          {
+            "id": 36709484,
+            "ocgId": 36709484,
+            "eraocgId": 61961,
+            "category": 1879310336,
+            "name": "Theorealize Past Lull",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Theorealize"
+            ],
+            "archetype": "Theorealize",
+            "abilities": []
+          },
+          {
+            "id": 48739627,
+            "ocgId": 48739627,
+            "eraocgId": 61960,
+            "category": 3145728,
+            "name": "Theorealize",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Theorealize"
+            ],
+            "archetype": "Theorealize",
+            "abilities": []
+          },
+          {
+            "id": 94326720,
+            "ocgId": 94326720,
+            "eraocgId": 71240,
+            "category": 262144,
+            "name": "Theorealize Overdrive",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Theorealize"
+            ],
+            "archetype": "Theorealize",
+            "abilities": []
+          },
+          {
+            "id": 36270527,
+            "ocgId": 36270527,
+            "eraocgId": 23968,
+            "category": 270852,
+            "name": "Ars Magna of Infinity and Finity",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "atk": 1000,
+            "def": 2400,
+            "level": 8,
+            "tags": [
+              "ArsMagna"
+            ],
+            "archetype": "ArsMagna",
+            "abilities": []
+          },
+          {
+            "id": 37279096,
+            "ocgId": 37279096,
+            "eraocgId": 71245,
+            "category": 512,
+            "name": "Ars Magna - \"Citrinitas\"",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "ArsMagna",
+              "Artmage",
+              "DoomZ",
+              "Elfnote"
+            ],
+            "archetype": "ArsMagna",
+            "abilities": []
+          },
+          {
+            "id": 62368221,
+            "ocgId": 62368221,
+            "eraocgId": 21968,
+            "category": 17039876,
+            "name": "Ars Magna of Purification and Corruption",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 1000,
+            "def": 2100,
+            "level": 8,
+            "tags": [
+              "ArsMagna"
+            ],
+            "archetype": "ArsMagna",
+            "abilities": []
+          },
+          {
+            "id": 90728287,
+            "ocgId": 90728287,
+            "eraocgId": 91233,
+            "category": 2147745828,
+            "name": "Ars Magna - \"Philosophirum\"",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "ArsMagna"
+            ],
+            "archetype": "ArsMagna",
+            "abilities": []
+          },
+          {
+            "id": 99753860,
+            "ocgId": 99753860,
+            "eraocgId": 20968,
+            "category": 262400,
+            "name": "Ars Magna of Unification and Separation",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "atk": 1000,
+            "def": 1800,
+            "level": 8,
+            "tags": [
+              "ArsMagna"
+            ],
+            "archetype": "ArsMagna",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -74,7 +74,7 @@ public class scr_System_CampaignManager : MonoBehaviour
     {
         if (ActiveOcgDuelHost != null && ActiveOcgDuelHost != host) ActiveOcgDuelHost.Dispose();
         ActiveOcgDuelHost = host;
-        if (host == null) return;
+        if (host == null || host.Transient) return;
         LastPlayerDeckKey = host.FirstModule;
         LastOpponentDeckKey = host.SecondModule;
     }
@@ -82,7 +82,7 @@ public class scr_System_CampaignManager : MonoBehaviour
     private void SaveDuelState(scr_System_CampaignManager_Serializable obj)
     {
         obj.ActiveDuel = ActiveDuel;
-        obj.ActiveOcgDuel = ActiveOcgDuelHost?.CreateSave();
+        obj.ActiveOcgDuel = ActiveOcgDuelHost != null && !ActiveOcgDuelHost.Transient ? ActiveOcgDuelHost.CreateSave() : null;
         obj.LastPlayerDeckKey = LastPlayerDeckKey;
         obj.LastOpponentDeckKey = LastOpponentDeckKey;
     }

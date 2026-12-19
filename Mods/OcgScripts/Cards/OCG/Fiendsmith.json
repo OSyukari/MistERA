@@ -1,772 +1,871 @@
-{"Cards":{"modules":{"Fiendsmith":
 {
-  "order": 20,
-  "data": [
-    {
-      "id": 60764609, "ocgId": 60764609, "eraocgId": 1446, "category": 263688,
-      "eraGender": "Male",
-      "name": "Fiendsmith Engraver",
-      "type": "Effect Monster",
-      "tags": [
-        "Fiendsmith"
-      ],
-      "abilities": [
-        {
-          "id": "find",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "cost": {
-            "zone": "Hand",
-            "side": "Mine",
-            "self": true
-          },
-          "payTo": "Graveyard",
-          "payAs": "Discard",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "reason": "Move",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "tag": "Fiendsmith",
-                  "spellTrap": true
+  "Cards": {
+    "modules": {
+      "Fiendsmith": {
+        "order": 20,
+        "data": [
+          {
+            "id": 60764609,
+            "ocgId": 60764609,
+            "eraocgId": 1446,
+            "category": 263688,
+            "eraCharacter": "era_duel_1446",
+            "eraGender": "Male",
+            "name": "Fiendsmith Engraver",
+            "type": "Effect Monster",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "abilities": [
+              {
+                "id": "find",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine",
+                  "self": true
                 },
-                "side": "Mine"
-              }
-            }
-          ]
-        },
-        {
-          "id": "send",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "target": {
-            "zone": "BackRow",
-            "filter": {
-              "tag": "Fiendsmith"
-            },
-            "side": "Mine",
-            "equipped": true
-          },
-          "secondTarget": {
-            "zone": "Monster",
-            "side": "Either"
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "reason": "Move"
-            },
-            {
-              "$type": "Move",
-              "use": "SecondTarget",
-              "to": "Graveyard",
-              "reason": "Move"
-            }
-          ]
-        },
-        {
-          "id": "revive",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "cost": {
-            "zone": "Graveyard",
-            "filter": {
-              "race": "Fiend",
-              "attribute": "LIGHT"
-            },
-            "side": "Mine",
-            "excludeSelf": true
-          },
-          "payTo": "Deck",
-          "payAs": "Move",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 1800,
-      "level": 6,
-      "def": 2400
-    },
-    {
-      "id": 28803166, "ocgId": 28803166, "eraocgId": 1445, "category": 262184,
-      "eraCharacter": "era_duel_1445",
-      "eraGender": "Female",
-      "name": "Lacrima the Crimson Tears",
-      "type": "Effect Monster",
-      "tags": [
-        "Fiendsmith"
-      ],
-      "abilities": [
-        {
-          "id": "send",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Summoned",
-          "eventSelf": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "reason": "Move",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "tag": "Fiendsmith",
-                  "exceptId": 28803166
-                },
-                "side": "Mine"
-              }
-            }
-          ]
-        },
-        {
-          "id": "revive",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "opponentTurn": true,
-          "target": {
-            "zone": "Graveyard",
-            "filter": {
-              "tag": "Fiendsmith",
-              "type": "Link Monster"
-            },
-            "side": "Mine",
-            "revivable": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Deck",
-              "reason": "Move",
-              "shuffle": true
-            },
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Monster",
-              "reason": "Summon",
-              "ifSuccess": true
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 1200,
-      "level": 4,
-      "def": 1200
-    },
-    {
-      "id": 98567237, "ocgId": 98567237, "eraocgId": 61446, "category": 268698184,
-      "name": "Fiendsmith's Tract",
-      "type": "Spell Card",
-      "tags": [
-        "Fiendsmith"
-      ],
-      "abilities": [
-        {
-          "id": "find",
-          "from": "Hand",
-          "limit": "NameTurn",
-          "play": true,
-          "dispose": true,
-          "alternateFrom": "BackRow",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "reason": "Move",
-              "choice": {
-                "zone": "Deck",
-                "filter": {
-                  "race": "Fiend",
-                  "attribute": "LIGHT"
-                },
-                "side": "Mine"
-              }
-            },
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "reason": "Discard",
-              "choice": {
-                "zone": "Hand",
-                "side": "Mine"
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Fiendsmith",
+                        "spellTrap": true
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
               },
-              "ifSuccess": true
-            }
-          ]
-        },
-        {
-          "id": "fusion",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "cost": {
-            "zone": "Graveyard",
-            "side": "Mine",
-            "self": true
-          },
-          "payTo": "Banished",
-          "payAs": "Banish",
-          "steps": [
-            {
-              "$type": "Fusion",
-              "use": "Choose",
-              "choice": {
-                "zone": "ExtraDeck",
-                "filter": {
-                  "tag": "Fiendsmith",
-                  "type": "Fusion Monster"
+              {
+                "id": "send",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "BackRow",
+                  "filter": {
+                    "tag": "Fiendsmith"
+                  },
+                  "side": "Mine",
+                  "equipped": true
                 },
-                "side": "Mine"
-              }
-            }
-          ]
-        }
-      ],
-      "race": "Normal"
-    },
-    {
-      "id": 99989863, "ocgId": 99989863, "category": 8,
-      "name": "Fiendsmith in Paradise",
-      "type": "Trap Card",
-      "tags": [
-        "Fiendsmith"
-      ],
-      "abilities": [
-        {
-          "id": "clear",
-          "from": "BackRow",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "play": true,
-          "dispose": true,
-          "target": {
-            "zone": "Monster",
-            "filter": {
-              "race": "Fiend",
-              "attribute": "LIGHT",
-              "minLevel": 7
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "steps": [
-            {
-              "$type": "Rule",
-              "kind": "SendOthers"
-            }
-          ]
-        },
-        {
-          "id": "send",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": false,
-          "cost": {
-            "zone": "Graveyard",
-            "side": "Mine",
-            "self": true
-          },
-          "payTo": "Banished",
-          "payAs": "Banish",
-          "eventSide": "Opponent",
-          "alreadyPresent": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "reason": "Move",
-              "choice": {
-                "zone": "Deck",
-                "also": [
-                  "ExtraDeck"
-                ],
-                "filter": {
-                  "tag": "Fiendsmith",
-                  "monster": true
+                "secondTarget": {
+                  "zone": "Monster",
+                  "side": "Either"
                 },
-                "side": "Mine"
-              }
-            }
-          ]
-        }
-      ],
-      "race": "Normal"
-    },
-    {
-      "id": 82135803, "ocgId": 82135803, "eraocgId": 11446, "category": 2147484680,
-      "name": "Fiendsmith's Desirae",
-      "eraGender": "Male",
-      "type": "Fusion Monster",
-      "tags": [
-        "Fiendsmith"
-      ],
-      "abilities": [
-        {
-          "id": "silence",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Fast",
-          "requireEquip": true,
-          "steps": [
-            {
-              "$type": "SilenceGroup"
-            }
-          ]
-        },
-        {
-          "id": "send",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "SentToGrave",
-          "eventSelf": true,
-          "cost": {
-            "zone": "Graveyard",
-            "filter": {
-              "race": "Fiend",
-              "attribute": "LIGHT"
-            },
-            "side": "Mine",
-            "excludeSelf": true
-          },
-          "payTo": "Deck",
-          "payAs": "Move",
-          "target": {
-            "zone": "Monster",
-            "also": [
-              "BackRow"
-            ],
-            "side": "Either"
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "reason": "Move"
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 2800,
-      "level": 9,
-      "def": 2400,
-      "recipe": {
-        "kind": "Fusion",
-        "min": 3,
-        "max": 3,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
-                "cardId": 60764609
-              }
-            ]
-          },
-          {
-            "min": 2,
-            "max": 2,
-            "anyOf": [
-              {
-                "race": "Fiend",
-                "attribute": "LIGHT"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": 46640168, "ocgId": 46640168, "eraocgId": 41445, "category": 272901120,
-      "name": "Fiendsmith's Lacrima",
-      "eraGender": "Male",
-      "type": "Fusion Monster",
-      "tags": [
-        "Fiendsmith"
-      ],
-      "abilities": [
-        {
-          "id": "retrieve",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "requireProcedure": true,
-          "target": {
-            "zone": "Graveyard",
-            "also": [
-              "Banished"
-            ],
-            "filter": {
-              "race": "Fiend",
-              "attribute": "LIGHT"
-            },
-            "side": "Mine"
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Hand",
-              "reason": "Move"
-            }
-          ]
-        },
-        {
-          "id": "revive",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "requireProcedure": true,
-          "sharedLimit": "retrieve",
-          "target": {
-            "zone": "Graveyard",
-            "also": [
-              "Banished"
-            ],
-            "filter": {
-              "race": "Fiend",
-              "attribute": "LIGHT"
-            },
-            "side": "Mine",
-            "revivable": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Monster",
-              "reason": "Summon"
-            }
-          ]
-        },
-        {
-          "id": "burn",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "timing": "Trigger",
-          "on": "SentToGrave",
-          "eventSelf": true,
-          "cost": {
-            "zone": "Graveyard",
-            "filter": {
-              "race": "Fiend",
-              "attribute": "LIGHT"
-            },
-            "side": "Mine",
-            "excludeSelf": true
-          },
-          "payTo": "Deck",
-          "payAs": "Move",
-          "steps": [
-            {
-              "$type": "Life",
-              "opponent": true,
-              "amount": -1200
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 2400,
-      "level": 6,
-      "def": 2400,
-      "recipe": {
-        "kind": "Fusion",
-        "min": 2,
-        "max": 2,
-        "roles": [
-          {
-            "min": 2,
-            "max": 2,
-            "anyOf": [
-              {
-                "race": "Fiend",
-                "attribute": "LIGHT"
-              }
-            ]
-          }
-        ]
-      },
-      "equipment": {
-        "opponentAttack": -600
-      }
-    },
-    {
-      "id": 32991300, "ocgId": 32991300, "eraocgId": 41449, "category": 278528,
-      "name": "Fiendsmith's Agnumday",
-      "type": "Link Monster",
-      "tags": [
-        "Fiendsmith"
-      ],
-      "abilities": [
-        {
-          "id": "equip",
-          "from": "Monster",
-          "limit": "CopyTurn",
-          "timing": "Fast",
-          "target": {
-            "zone": "Graveyard",
-            "filter": {
-              "race": "Fiend",
-              "attribute": "LIGHT",
-              "nonLink": true
-            },
-            "side": "Mine",
-            "revivable": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Monster",
-              "reason": "Summon"
-            },
-            {
-              "$type": "Equip",
-              "use": "Target",
-              "revivedTarget": true,
-              "ifSuccess": true
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 1800,
-      "linkRating": 3,
-      "linkMarkers": 133,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 3,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
-              {
-                "race": "Fiend",
-                "attribute": "LIGHT"
-              }
-            ]
-          },
-          {
-            "min": 1,
-            "max": 2
-          }
-        ]
-      },
-      "equipment": {
-        "attackPerRating": 600,
-        "piercing": true
-      }
-    },
-    {
-      "id": 49867899, "ocgId": 49867899, "eraocgId": 41448, "category": 302252032,
-      "name": "Fiendsmith's Sequence",
-      "type": "Link Monster",
-      "tags": [
-        "Fiendsmith"
-      ],
-      "abilities": [
-        {
-          "id": "fusion",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "steps": [
-            {
-              "$type": "Fusion",
-              "use": "Choose",
-              "choice": {
-                "zone": "ExtraDeck",
-                "filter": {
-                  "race": "Fiend",
-                  "type": "Fusion Monster"
-                },
-                "side": "Mine"
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "SecondTarget",
+                    "to": "Graveyard",
+                    "reason": "Move"
+                  }
+                ]
               },
-              "recycleGrave": true
-            }
-          ]
-        },
-        {
-          "id": "equip",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "alternateFrom": "Graveyard",
-          "target": {
-            "zone": "Monster",
-            "filter": {
-              "race": "Fiend",
-              "attribute": "LIGHT",
-              "nonLink": true
-            },
-            "side": "Mine",
-            "faceUp": true
-          },
-          "steps": [
-            {
-              "$type": "Equip",
-              "use": "Target"
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 1200,
-      "linkRating": 2,
-      "linkMarkers": 5,
-      "recipe": {
-        "kind": "Link",
-        "min": 2,
-        "max": 2,
-        "roles": [
-          {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
               {
-                "race": "Fiend",
-                "attribute": "LIGHT"
-              }
-            ]
-          },
-          {
-            "min": 1,
-            "max": 1
-          }
-        ]
-      },
-      "equipment": {
-        "protectTarget": true
-      }
-    },
-    {
-      "id": 2463794, "ocgId": 2463794, "eraocgId": 41447, "category": 270336,
-      "name": "Fiendsmith's Requiem",
-      "type": "Link Monster",
-      "tags": [
-        "Fiendsmith"
-      ],
-      "abilities": [
-        {
-          "id": "summon",
-          "from": "Monster",
-          "limit": "None",
-          "phase": "Main",
-          "timing": "Fast",
-          "cost": {
-            "zone": "Monster",
-            "side": "Mine",
-            "self": true
-          },
-          "payTo": "Graveyard",
-          "payAs": "Tribute",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Monster",
-              "reason": "Summon",
-              "choice": {
-                "zone": "Hand",
-                "also": [
-                  "Deck"
-                ],
-                "filter": {
-                  "tag": "Fiendsmith",
-                  "monster": true
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "race": "Fiend",
+                    "attribute": "LIGHT"
+                  },
+                  "side": "Mine",
+                  "excludeSelf": true
                 },
-                "side": "Mine"
+                "payTo": "Deck",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
               }
-            }
-          ]
-        },
-        {
-          "id": "equip",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "alternateFrom": "Graveyard",
-          "target": {
-            "zone": "Monster",
-            "filter": {
-              "race": "Fiend",
-              "attribute": "LIGHT",
-              "nonLink": true
-            },
-            "side": "Mine",
-            "faceUp": true
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "level": 6,
+            "def": 2400
           },
-          "steps": [
-            {
-              "$type": "Equip",
-              "use": "Target"
-            }
-          ]
-        }
-      ],
-      "race": "Fiend",
-      "attribute": "LIGHT",
-      "atk": 600,
-      "linkRating": 1,
-      "linkMarkers": 2,
-      "recipe": {
-        "kind": "Link",
-        "min": 1,
-        "max": 1,
-        "roles": [
           {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
+            "id": 28803166,
+            "ocgId": 28803166,
+            "eraocgId": 1445,
+            "category": 262184,
+            "eraCharacter": "era_duel_1445",
+            "eraGender": "Female",
+            "name": "Lacrima the Crimson Tears",
+            "type": "Effect Monster",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "abilities": [
               {
-                "race": "Fiend",
-                "attribute": "LIGHT"
+                "id": "send",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Fiendsmith",
+                        "exceptId": 28803166
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "opponentTurn": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "Fiendsmith",
+                    "type": "Link Monster"
+                  },
+                  "side": "Mine",
+                  "revivable": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "shuffle": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  }
+                ]
               }
-            ]
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 1200,
+            "level": 4,
+            "def": 1200
+          },
+          {
+            "id": 98567237,
+            "ocgId": 98567237,
+            "eraocgId": 61446,
+            "category": 268698184,
+            "name": "Fiendsmith's Tract",
+            "type": "Spell Card",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "abilities": [
+              {
+                "id": "find",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "play": true,
+                "dispose": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "race": "Fiend",
+                        "attribute": "LIGHT"
+                      },
+                      "side": "Mine"
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Discard",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine"
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "fusion",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "self": true
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Fiendsmith",
+                        "type": "Fusion Monster"
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              }
+            ],
+            "race": "Normal"
+          },
+          {
+            "id": 99989863,
+            "ocgId": 99989863,
+            "category": 8,
+            "name": "Fiendsmith in Paradise",
+            "type": "Trap Card",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "abilities": [
+              {
+                "id": "clear",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "race": "Fiend",
+                    "attribute": "LIGHT",
+                    "minLevel": 7
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "SendOthers"
+                  }
+                ]
+              },
+              {
+                "id": "send",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": false,
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "self": true
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "eventSide": "Opponent",
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "ExtraDeck"
+                      ],
+                      "filter": {
+                        "tag": "Fiendsmith",
+                        "monster": true
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              }
+            ],
+            "race": "Normal"
+          },
+          {
+            "id": 82135803,
+            "ocgId": 82135803,
+            "eraocgId": 11446,
+            "category": 2147484680,
+            "eraCharacter": "era_duel_1446",
+            "name": "Fiendsmith's Desirae",
+            "eraGender": "Male",
+            "type": "Fusion Monster",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "abilities": [
+              {
+                "id": "silence",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "requireEquip": true,
+                "steps": [
+                  {
+                    "$type": "SilenceGroup"
+                  }
+                ]
+              },
+              {
+                "id": "send",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "race": "Fiend",
+                    "attribute": "LIGHT"
+                  },
+                  "side": "Mine",
+                  "excludeSelf": true
+                },
+                "payTo": "Deck",
+                "payAs": "Move",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 2800,
+            "level": 9,
+            "def": 2400,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "cardId": 60764609
+                    }
+                  ]
+                },
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "race": "Fiend",
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": 46640168,
+            "ocgId": 46640168,
+            "eraocgId": 41445,
+            "category": 272901120,
+            "eraCharacter": "era_duel_1446",
+            "name": "Fiendsmith's Lacrima",
+            "eraGender": "Male",
+            "type": "Fusion Monster",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "abilities": [
+              {
+                "id": "retrieve",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "also": [
+                    "Banished"
+                  ],
+                  "filter": {
+                    "race": "Fiend",
+                    "attribute": "LIGHT"
+                  },
+                  "side": "Mine"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "sharedLimit": "retrieve",
+                "target": {
+                  "zone": "Graveyard",
+                  "also": [
+                    "Banished"
+                  ],
+                  "filter": {
+                    "race": "Fiend",
+                    "attribute": "LIGHT"
+                  },
+                  "side": "Mine",
+                  "revivable": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "burn",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "race": "Fiend",
+                    "attribute": "LIGHT"
+                  },
+                  "side": "Mine",
+                  "excludeSelf": true
+                },
+                "payTo": "Deck",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "opponent": true,
+                    "amount": -1200
+                  }
+                ]
+              }
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 2400,
+            "level": 6,
+            "def": 2400,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "race": "Fiend",
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                }
+              ]
+            },
+            "equipment": {
+              "opponentAttack": -600
+            }
+          },
+          {
+            "id": 32991300,
+            "ocgId": 32991300,
+            "eraocgId": 41449,
+            "category": 278528,
+            "name": "Fiendsmith's Agnumday",
+            "type": "Link Monster",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "abilities": [
+              {
+                "id": "equip",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "race": "Fiend",
+                    "attribute": "LIGHT",
+                    "nonLink": true
+                  },
+                  "side": "Mine",
+                  "revivable": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Equip",
+                    "use": "Target",
+                    "revivedTarget": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "linkRating": 3,
+            "linkMarkers": 133,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Fiend",
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 2
+                }
+              ]
+            },
+            "equipment": {
+              "attackPerRating": 600,
+              "piercing": true
+            }
+          },
+          {
+            "id": 49867899,
+            "ocgId": 49867899,
+            "eraocgId": 41448,
+            "category": 302252032,
+            "name": "Fiendsmith's Sequence",
+            "type": "Link Monster",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "abilities": [
+              {
+                "id": "fusion",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "race": "Fiend",
+                        "type": "Fusion Monster"
+                      },
+                      "side": "Mine"
+                    },
+                    "recycleGrave": true
+                  }
+                ]
+              },
+              {
+                "id": "equip",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "alternateFrom": "Graveyard",
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "race": "Fiend",
+                    "attribute": "LIGHT",
+                    "nonLink": true
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Equip",
+                    "use": "Target"
+                  }
+                ]
+              }
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 1200,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Fiend",
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            },
+            "equipment": {
+              "protectTarget": true
+            }
+          },
+          {
+            "id": 2463794,
+            "ocgId": 2463794,
+            "eraocgId": 41447,
+            "category": 270336,
+            "name": "Fiendsmith's Requiem",
+            "type": "Link Monster",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Monster",
+                "limit": "None",
+                "phase": "Main",
+                "timing": "Fast",
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Deck"
+                      ],
+                      "filter": {
+                        "tag": "Fiendsmith",
+                        "monster": true
+                      },
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "equip",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "alternateFrom": "Graveyard",
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "race": "Fiend",
+                    "attribute": "LIGHT",
+                    "nonLink": true
+                  },
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Equip",
+                    "use": "Target"
+                  }
+                ]
+              }
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 600,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Fiend",
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                }
+              ]
+            },
+            "equipment": {
+              "attack": 600
+            },
+            "onceSpecial": true
+          },
+          {
+            "id": 11464648,
+            "ocgId": 11464648,
+            "eraocgId": 41446,
+            "category": 33555464,
+            "eraCharacter": "era_duel_1446",
+            "name": "Fiendsmith's Rextremende",
+            "type": "Fusion Monster",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 3600,
+            "level": 9,
+            "tags": [
+              "Fiendsmith"
+            ],
+            "archetype": "Fiendsmith",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 26434972,
+            "ocgId": 26434972,
+            "eraocgId": 81445,
+            "category": 17039360,
+            "name": "Fiendsmith Kyrie",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "archetype": "Fiendsmith",
+            "abilities": []
+          },
+          {
+            "id": 35552985,
+            "ocgId": 35552985,
+            "eraocgId": 61447,
+            "category": 328704,
+            "name": "Fiendsmith's Sanct",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Fiendsmith"
+            ],
+            "archetype": "Fiendsmith",
+            "abilities": []
+          },
+          {
+            "id": 35552986,
+            "ocgId": 35552986,
+            "name": "Fiendsmith Token",
+            "type": "Token",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Fiendsmith"
+            ],
+            "archetype": "Fiendsmith",
+            "abilities": []
           }
         ]
-      },
-      "equipment": {
-        "attack": 600
-      },
-      "onceSpecial": true
+      }
     }
-  ]
+  }
 }
-}}}

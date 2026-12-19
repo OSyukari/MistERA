@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 6025,
+            "eraCharacter": "era_duel_6025",
             "eraocgId": 6025,
             "name": "Gourmet Research Society Akari",
             "type": "Effect Monster",
@@ -47,6 +48,7 @@
           },
           {
             "id": 6026,
+            "eraCharacter": "era_duel_6026",
             "eraocgId": 6026,
             "name": "Gourmet Research Society Junko",
             "type": "Effect Monster",
@@ -89,6 +91,7 @@
           },
           {
             "id": 6027,
+            "eraCharacter": "era_duel_6027",
             "eraocgId": 6027,
             "name": "Gourmet Research Society Izumi",
             "type": "Effect Monster",
@@ -131,6 +134,7 @@
           },
           {
             "id": 6028,
+            "eraCharacter": "era_duel_6028",
             "eraocgId": 6028,
             "name": "Gourmet Research Society President Haruna",
             "type": "XYZ Monster",
@@ -185,6 +189,7 @@
           },
           {
             "id": 6029,
+            "eraCharacter": "era_duel_6029",
             "eraocgId": 6029,
             "name": "Hot Springs Development Dept. Megu",
             "type": "Effect Monster",
@@ -239,6 +244,7 @@
           },
           {
             "id": 6030,
+            "eraCharacter": "era_duel_6030",
             "eraocgId": 6030,
             "name": "Hot Springs Development Dept. Head Kasumi",
             "type": "XYZ Monster",
@@ -316,6 +322,7 @@
           },
           {
             "id": 6031,
+            "eraCharacter": "era_duel_6031",
             "eraocgId": 6031,
             "name": "Prefect Team Chinatsu",
             "type": "Effect Monster",
@@ -363,6 +370,7 @@
           },
           {
             "id": 6032,
+            "eraCharacter": "era_duel_6032",
             "eraocgId": 6032,
             "name": "Prefect Team Iori",
             "type": "Effect Monster",
@@ -478,6 +486,7 @@
           },
           {
             "id": 6034,
+            "eraCharacter": "era_duel_6034",
             "eraocgId": 6034,
             "name": "Prefect Team Head Hina",
             "type": "XYZ Monster",

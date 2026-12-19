@@ -41,6 +41,8 @@ namespace MistEra.Duels.Ocg
         public bool[] bots = new bool[2];
         public OcgBotLevel[] levels;        // bot strength per seat (null in saves without it: Easy)
         public int lp = 8000, startHand = 5, drawCount = 1;
+        public int[] startHands;            // optional starting hand size by seat (null: startHand for both)
+        public uint[][] topCards;           // optional cards stacked on top of each seat's shuffled deck
         public bool dark;
         public Dictionary<int, int> genders;    // card code -> gender at duel start (OcgDuelHost.Genders)
         public int[] duelistCodes;              // duelist card/avatar code per seat (0 = dummy)

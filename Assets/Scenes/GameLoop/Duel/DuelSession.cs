@@ -6,7 +6,7 @@ using UnityEngine;
 // Outlives any single canvas instance and retains the live duel host.
 public sealed class DuelSession
 {
-    public enum Page { Setup, PickDeck, PickActor, Match }
+    public enum Page { Setup, PickDeck, Match }
 
     public const string DefaultPlayerDeck = "Default/EraGoblin";
     public const string DefaultOpponentDeck = "Default/EraDogmarra";
@@ -96,6 +96,37 @@ public sealed class DuelSession
         if (campaign != null && campaign.ActiveOcgDuelHost == ocgHost) campaign.SetOcgDuelHost(null);
         else ocgHost.Dispose();
         ocgHost = null;
+    }
+
+    // The deck builder state to reopen when a test hand duel ends.
+    public sealed class BuilderResume
+    {
+        public DuelDecks.Entry deck;
+        public DuelDecks.Draft draft;
+        public List<CardsDB.CardInfo> hand;
+        public bool combo;
+    }
+
+    public BuilderResume builderResume;
+
+    // Drops the deck builder's test hand duel and its card characters, leaving the session at the setup.
+    // False when no test hand duel is running.
+    public bool DiscardTestDuel()
+    {
+        if (ocgHost == null || !ocgHost.Transient) return false;
+        var campaign = scr_System_CampaignManager.current;
+        EndOcgDuel();
+        if (campaign != null && duelRoster != null)
+        {
+            foreach (var actor in duelRoster.CardActors()) campaign.ParkInReserve(actor);
+            duelRoster.Release(campaign.RemoveDuelActor);
+        }
+        duelRoster = new EraDuelRoster();
+        duelRoster.Configure(DuelCatalog.Current.AllCards);
+        duelLibrary = null;
+        decks[0] = decks[1] = null;
+        duelPage = Page.Setup;
+        return true;
     }
 
     public void ReleaseDuelActors()

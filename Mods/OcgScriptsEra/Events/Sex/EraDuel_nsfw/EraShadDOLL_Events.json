@@ -8,43 +8,23 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59530"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "doll"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "59530" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "doll" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "doer" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
+            "extraScopeArguments": [ "duelSource" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
           },
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
+            "extraScopeArguments": [ "duelOpponent" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -55,18 +35,14 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_59530_doll_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "line_1"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "line_1",
             "line": "ed_59530_doll_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -75,41 +51,25 @@
             "options": [
               {
                 "option": "execute com_sex_finger_caress_C",
-                "Results": [
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_C",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59530_EraShadDOLLミドラーシュ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_C",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "59530_EraShadDOLLミドラーシュ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
               },
               {
                 "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ]
               }
             ]
           },
@@ -117,18 +77,60 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
+            "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59530_reset",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59530" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "reset" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "owner" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOwner" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOpponent" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59530_reset_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_59530_reset_1",
+            "UISpec": { "portraitRefKey": "receiver" },
             "Results": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+                "Type": "MindAlterCalmAndReduceBadwill",
+                "arguments": [ "receiver", "owner", "50" ],
+                "_comment_eraocg": "59530_EraShadDOLLミドラーシュ.ERB ③ | 反発刻印・不機嫌・否定PALAMリセット -> active memory mood/stress deduction removal + Badwill reduction"
+              },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }
@@ -141,43 +143,23 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59532"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "torment"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "59532" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "torment" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "doer" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
+            "extraScopeArguments": [ "duelSource" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
           },
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
+            "extraScopeArguments": [ "duelOpponent" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -188,18 +170,14 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_59532_torment_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "line_1"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "line_1",
             "line": "ed_59532_torment_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -207,12 +185,12 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_doggy",
+                "option": "execute com_sex_finger_insert_A",
                 "apPreviews": [
                   {
                     "doer": "doer",
                     "receiver": "receiver",
-                    "com": "com_sex_P_doggy",
+                    "com": "com_sex_finger_insert_A",
                     "repeat": 3,
                     "forceAccept": true,
                     "autoUndress": true,
@@ -222,19 +200,11 @@
                 ],
                 "apSuccessLabel": "completed",
                 "apFailureLabel": "completed",
-                "_comment_eraocg": "59532_EraShadDOLLネフィリム.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 300) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 600) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 1200) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 1500) ; CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 3000)"
+                "_comment_eraocg": "59532_EraShadDOLLネフィリム.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
               },
               {
                 "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ]
               }
             ]
           },
@@ -242,19 +212,7 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
-            "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
-            ],
+            "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ],
             "isLast": true
           }
         ]
@@ -266,43 +224,23 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59535"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "flame"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "59535" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "flame" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "doer" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
+            "extraScopeArguments": [ "duelSource" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
           },
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
+            "extraScopeArguments": [ "duelOpponent" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -313,179 +251,14 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_59535_flame_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "line_1"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "line_1",
             "line": "ed_59535_flame_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_oral_kiss",
-                "apPreviews": [
-                  {
-                    "doer": "doer",
-                    "receiver": "receiver",
-                    "com": "com_sex_oral_kiss",
-                    "repeat": 3,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "resolve_1",
-                "apFailureLabel": "resolve_1",
-                "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve_1",
-            "options": [
-              {
-                "option": "execute com_sex_P_missionary",
-                "apPreviews": [
-                  {
-                    "doer": "doer",
-                    "receiver": "receiver",
-                    "com": "com_sex_P_missionary",
-                    "repeat": 3,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
-            ],
-            "isLast": true
-          }
-        ]
-      },
-      {
-        "ID": "EraDuel_79530_pulsate",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79530"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "pulsate"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
-        "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_79530_pulsate_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79530_pulsate_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -499,7 +272,7 @@
                     "doer": "doer",
                     "receiver": "receiver",
                     "com": "com_sex_finger_caress_B",
-                    "repeat": 3,
+                    "repeat": 2,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
@@ -508,19 +281,11 @@
                 ],
                 "apSuccessLabel": "resolve_1",
                 "apFailureLabel": "resolve_1",
-                "_comment_eraocg": "79530_Era影牢の呪縛.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, RESULT:1) ; CALL EROTIC_MOVE(\"亀甲縛り\", 調教対象, -1, 50) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, 500)"
+                "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
               },
               {
                 "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
-                  }
-                ]
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "resolve_1" ] } ]
               }
             ]
           },
@@ -529,13 +294,13 @@
             "label": "resolve_1",
             "options": [
               {
-                "option": "execute com_sex_P_doggy",
+                "option": "execute com_sex_finger_insert_V",
                 "apPreviews": [
                   {
                     "doer": "doer",
                     "receiver": "receiver",
-                    "com": "com_sex_P_doggy",
-                    "repeat": 3,
+                    "com": "com_sex_finger_insert_V",
+                    "repeat": 2,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
@@ -544,19 +309,11 @@
                 ],
                 "apSuccessLabel": "completed",
                 "apFailureLabel": "completed",
-                "_comment_eraocg": "79530_Era影牢の呪縛.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, RESULT:1) ; CALL EROTIC_MOVE(\"亀甲縛り\", 調教対象, -1, 50) ; CALL EROTIC_MOVE(\"拘束晒し\", 調教対象, -1, 500)"
+                "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB | CALL EROTIC_MOVE(\"拷問処理\", 調教対象, -1, 与ダメージ量)"
               },
               {
                 "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ]
               }
             ]
           },
@@ -564,19 +321,290 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
+            "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59535_heal",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59535" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "heal" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "owner" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOwner" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOpponent" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59535_heal_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_59535_heal_1",
+            "UISpec": { "portraitRefKey": "receiver" },
             "Results": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+                "Type": "RecoverStaminaAndEnergy",
+                "arguments": [ "owner", "receiver" ],
+                "_comment_eraocg": "59535_EraShadDOLLウェスターナ.ERB ③ | お互いのプレイヤーの体力・気力を完全回復"
+              },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79530_pulsate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79530" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "pulsate" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "doer" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelSource" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79530_pulsate_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_79530_pulsate_1",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79530_Era影牢の呪縛.ERB ③ | 影糸の群れが牝奴隷を召喚して拘束"
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79530_slave_torment",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79530" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "slave_torment" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "doer" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelSource" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelOpponent" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79530_slave_torment_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_C",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_C",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79530_Era影牢の呪縛.ERB | 影牢呪縛の牝奴隷が戦闘ダメージを与えた時の拷問処理"
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79530_reaction",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79530" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "reaction" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "doer" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelSource" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79530_reaction_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79530_Era影牢の呪縛.ERB リアクション効果 | 亀甲縛り・拘束晒し"
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ],
             "isLast": true
           }
         ]

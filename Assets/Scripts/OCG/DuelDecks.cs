@@ -20,7 +20,11 @@ namespace MistEra.Duels
     {
         // NoRules is the persisted identifier for ERAOCG in existing decks and saves.
         public enum Ruleset { MasterRule, NoRules }
-        public enum DeckIssue { None, Empty, Main, Extra, Side, Copies, EraMain }
+        public enum DeckIssue { None, Empty, Main, Extra, Side, Copies, EraMain, EraCards }
+
+        // Only ERAOCG decks may contain E.R.A cards.
+        static DeckIssue RuleIssue(Ruleset rule, int main, int extra, int side, bool hasEraCards) =>
+            rule == Ruleset.MasterRule && hasEraCards ? DeckIssue.EraCards : SizeIssue(rule, main, extra, side);
 
         static DeckIssue SizeIssue(Ruleset rule, int main, int extra, int side)
         {
@@ -105,7 +109,7 @@ namespace MistEra.Duels
 
             public DeckIssue IssueFor(Ruleset rule)
             {
-                var size = SizeIssue(rule, main, extra, side);
+                var size = RuleIssue(rule, main, extra, side, hasEraCards);
                 return size == DeckIssue.None && overCopyLimit ? DeckIssue.Copies : size;
             }
 
@@ -170,9 +174,9 @@ namespace MistEra.Duels
                 extra = deck.Extra;
                 side = deck.Side;
                 overCopyLimit = deck.ExceedsCopyLimit();
+                hasEraCards = deck.HasEraCards();
                 issue = IssueFor(ruleset);
                 legal = issue == DeckIssue.None;
-                hasEraCards = deck.HasEraCards();
             }
         }
 
@@ -661,7 +665,7 @@ namespace MistEra.Duels
             public DeckIssue Issue => IssueFor(Ruleset);
             internal DeckIssue IssueFor(Ruleset rule)
             {
-                var size = SizeIssue(rule, Main, Extra, Side);
+                var size = RuleIssue(rule, Main, Extra, Side, HasEraCards());
                 if (size != DeckIssue.None) return size;
                 return ExceedsCopyLimit() ? DeckIssue.Copies : DeckIssue.None;
             }
@@ -695,15 +699,56 @@ namespace MistEra.Duels
             {
                 foreach (var card in db.data)
                     if (card.copies > 0) LoadSlot(card, card.copies);
-                if (!string.IsNullOrWhiteSpace(metadataJson)) LoadMetadata(DeckCatalog.Parse(metadataJson), db.GetDefinition);
+                if (!string.IsNullOrWhiteSpace(metadataJson))
+                {
+                    var meta = DeckCatalog.Parse(metadataJson);
+                    ApplyJsonImplicitArt(meta, db.ResolveBaseId);
+                    LoadMetadata(meta, db.GetDefinition, db.ResolveBaseId);
+                }
             }
 
-            internal Draft(DeckCatalog catalog, Dictionary<int, (bool extra, int copies)> counts, JObject metadata)
+            internal Draft(DeckCatalog catalog, Dictionary<int, (bool extra, int copies)> counts, JObject metadata,
+                Dictionary<int, List<string>> implicitArt = null)
             {
                 // The draft owns counts. Never write copies onto shared catalog definitions.
                 foreach (var pair in counts)
                     LoadSlot(catalog.Definition(pair.Key), pair.Value.copies);
-                if (metadata != null) LoadMetadata(metadata, catalog.Definition);
+                ApplyImplicitArt(implicitArt, false);
+                if (metadata != null) LoadMetadata(metadata, catalog.Definition, catalog.ResolveBaseId);
+            }
+
+            private void ApplyImplicitArt(Dictionary<int, List<string>> implicitArt, bool side)
+            {
+                if (implicitArt == null) return;
+                foreach (var pair in implicitArt)
+                    for (int i = 0; i < pair.Value.Count; i++)
+                        if (pair.Value[i] != null) SetArt(pair.Key, i, side, pair.Value[i]);
+            }
+
+            private void ApplyJsonImplicitArt(JObject meta, Func<int, int> resolveBaseId)
+            {
+                var seen = new Dictionary<int, int>();
+                Dictionary<int, List<string>> implicitArt = null;
+                Scan(meta["main"]);
+                Scan(meta["extra"]);
+                ApplyImplicitArt(implicitArt, false);
+
+                void Scan(JToken section)
+                {
+                    if (!(section is JArray entries)) return;
+                    foreach (var token in entries)
+                    {
+                        if (!(token is JObject entry)) continue;
+                        if (entry["id"]?.Type != JTokenType.Integer || entry["copies"]?.Type != JTokenType.Integer) continue;
+                        if (!int.TryParse(entry["id"].ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int rawId) ||
+                            !int.TryParse(entry["copies"].ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int copies) ||
+                            copies < 1) continue;
+                        int baseId = resolveBaseId(rawId);
+                        seen.TryGetValue(baseId, out int offset);
+                        DeckCatalog.RecordImplicitArt(ref implicitArt, baseId, rawId, offset, copies);
+                        seen[baseId] = offset + copies;
+                    }
+                }
             }
 
             private void LoadSlot(Card card, int copies)
@@ -715,17 +760,18 @@ namespace MistEra.Duels
                 else Extra += copies;
             }
 
-            private void LoadMetadata(JObject meta, Func<int, Card> definition)
+            private void LoadMetadata(JObject meta, Func<int, Card> definition, Func<int, int> resolveBaseId)
             {
                 if (meta["side"] != null)
                 {
-                    sideSlots = DeckCatalog.ReadSide(meta["side"], definition);
+                    sideSlots = DeckCatalog.ReadSide(meta["side"], definition, out var sideImplicitArt);
                     foreach (var slot in sideSlots.Values)
                     {
                         if (!Deckable(slot.card) || slot.count > int.MaxValue - Side - Main - Extra)
                             throw new JsonSerializationException("Invalid side deck entry " + slot.card.id);
                         Side += slot.count;
                     }
+                    ApplyImplicitArt(sideImplicitArt, true);
                 }
                 string rulesetStr = OptionalString(meta, "ruleset");
                 if (Enum.TryParse(rulesetStr, true, out Ruleset parsed)) Ruleset = parsed;
@@ -750,7 +796,7 @@ namespace MistEra.Duels
                                 var seen = new HashSet<int>();
                                 foreach (var token in ids)
                                 {
-                                    int id = ReadNumber(token, 0);
+                                    int id = resolveBaseId(ReadNumber(token, 0));
                                     if (MainCopies(id) > 0 && seen.Add(id)) category.CardIds.Add(id);
                                 }
                             }
@@ -762,8 +808,9 @@ namespace MistEra.Duels
                     foreach (var token in sigs)
                     {
                         if (signatures.Count >= MaxSignatures) break;
-                        signatures.Add(token.Type == JTokenType.Integer && int.TryParse(token.ToString(), out int id) &&
-                            id > 0 && Count(id) > 0 && !signatures.Contains(id) ? id : 0);
+                        int id = token.Type == JTokenType.Integer && int.TryParse(token.ToString(), out int rawId)
+                            ? resolveBaseId(rawId) : 0;
+                        signatures.Add(id > 0 && ContainsCard(id) && !signatures.Contains(id) ? id : 0);
                     }
                     TrimSignatures();
                 }
@@ -779,8 +826,9 @@ namespace MistEra.Duels
                     if (!(section is JObject ids)) return;
                     foreach (var property in ids.Properties())
                     {
-                        if (!int.TryParse(property.Name, NumberStyles.Integer, CultureInfo.InvariantCulture, out int id) ||
+                        if (!int.TryParse(property.Name, NumberStyles.Integer, CultureInfo.InvariantCulture, out int rawId) ||
                             !(property.Value is JArray copies)) continue;
+                        int id = resolveBaseId(rawId);
                         int count = side ? SideCount(id) : Count(id);
                         for (int i = 0; i < copies.Count && i < count; i++)
                             if (copies[i].Type == JTokenType.String) SetArt(id, i, side, (string)copies[i]);
@@ -840,7 +888,11 @@ namespace MistEra.Duels
             public bool RemoveSide(int id, int copy)
             {
                 if (!sideSlots.TryGetValue(id, out var slot)) return false;
-                if (slot.count == 1) sideSlots.Remove(id);
+                if (slot.count == 1)
+                {
+                    sideSlots.Remove(id);
+                    if (Count(id) == 0) ClearSignature(id);
+                }
                 else sideSlots[id] = (slot.card, slot.count - 1);
                 Side--;
                 DropArt(sideArt, id, copy, slot.count - 1);
@@ -854,10 +906,12 @@ namespace MistEra.Duels
             {
                 if (!Deckable(card)) return false;
                 int count = toSide ? Count(card.id) : SideCount(card.id);
+                if (count <= 0) return false;
                 string choice = Art(card.id, copy < 0 ? count - 1 : copy, !toSide);
                 // Moving a copy preserves the total, even while repairing an over-limit draft.
-                if (!(toSide ? Remove(card.id, copy) : RemoveSide(card.id, copy))) return false;
+                // Insert first so Remove/RemoveSide still sees the card in the deck and preserves its signature.
                 RestoreRemovedCopy(card, toSide, choice);
+                if (!(toSide ? Remove(card.id, copy) : RemoveSide(card.id, copy))) return false;
                 return true;
             }
 
@@ -922,17 +976,22 @@ namespace MistEra.Duels
                 {
                     slots.Remove(id);
                     foreach (var category in Categories) category.CardIds.Remove(id);
-                    int index = signatures.IndexOf(id);
-                    if (index >= 0)
-                    {
-                        signatures[index] = 0;
-                        TrimSignatures();
-                    }
+                    if (SideCount(id) == 0) ClearSignature(id);
                 }
                 else slots[id] = (slot.card, slot.count - 1);
                 if (slot.card.recipe == null) Main--;
                 else Extra--;
                 return true;
+            }
+
+            private bool ContainsCard(int id) => Count(id) > 0 || SideCount(id) > 0;
+
+            private void ClearSignature(int id)
+            {
+                int index = signatures.IndexOf(id);
+                if (index < 0) return;
+                signatures[index] = 0;
+                TrimSignatures();
             }
 
             public bool ToggleSignature(int id)
@@ -944,7 +1003,7 @@ namespace MistEra.Duels
 
             public bool ToggleSignature(int id, int slot)
             {
-                if (slot < 0 || slot >= MaxSignatures || id <= 0 || Count(id) <= 0) return false;
+                if (slot < 0 || slot >= MaxSignatures || id <= 0 || !ContainsCard(id)) return false;
                 int previous = signatures.IndexOf(id);
                 if (previous >= 0) signatures[previous] = 0;
                 while (signatures.Count <= slot) signatures.Add(0);
@@ -1059,11 +1118,15 @@ namespace MistEra.Duels
         public static Draft Preview(this DeckCatalog catalog, string json)
         {
             var root = DeckCatalog.Parse(json);
-            return new Draft(catalog, catalog.ReadJsonCounts(root, true), root);
+            var counts = catalog.ReadJsonCounts(root, true, out var implicitArt);
+            return new Draft(catalog, counts, root, implicitArt);
         }
 
-        public static Draft PreviewYdk(this DeckCatalog catalog, string text) =>
-            new Draft(catalog, catalog.ReadYdkCounts(text), null);
+        public static Draft PreviewYdk(this DeckCatalog catalog, string text)
+        {
+            var counts = catalog.ReadYdkCounts(text, out var implicitArt);
+            return new Draft(catalog, counts, null, implicitArt);
+        }
 
         // Read on demand when entering the deck library. A damaged file must not hide other decks.
 #if !DUEL_DIAGNOSTICS

@@ -26,12 +26,12 @@ public abstract partial class scr_Menu_DuelCanvas
         int size = Math.Min(draft.Main, draft.HandSize);
         string hint = BuilderText("hand_size_hint");
         SetBuilderLabel(hand.handCountLabel, size == 5 ? BuilderText("hand_five") : BuilderText("hand_size", size), hint);
-        BindButton(hand.testHandPageRoot, hand.handLess, BuilderText("hand_less"), size > 0 ? () => Resize(size - 1) : (Callback)null, hint);
-        BindButton(hand.testHandPageRoot, hand.handMore, BuilderText("hand_more"), size < draft.Main ? () => Resize(size + 1) : (Callback)null, hint);
+        BindButton(hand.testHandPageRoot, hand.handLess, null, size > 0 ? () => Resize(size - 1) : (Callback)null, hint);
+        BindButton(hand.testHandPageRoot, hand.handMore, null, size < draft.Main ? () => Resize(size + 1) : (Callback)null, hint);
 
-        BindButton(hand.testHandPageRoot, hand.probabilityTab, BuilderText("probability_tab"), () => SwitchCalculator(false),
+        BindButton(hand.testHandPageRoot, hand.probabilityTab, null, () => SwitchCalculator(false),
             BuilderText("probability_hint"), toggled: !showingCombo);
-        comboTab = BindButton(hand.testHandPageRoot, hand.comboTab, CalcText("title"), () => SwitchCalculator(true),
+        comboTab = BindButton(hand.testHandPageRoot, hand.comboTab, null, () => SwitchCalculator(true),
             CalcText("opening"), toggled: showingCombo);
         void SwitchCalculator(bool combo)
         {
@@ -39,7 +39,6 @@ public abstract partial class scr_Menu_DuelCanvas
             CloseGoalEditor();
             ClearCalculator();
             showingCombo = combo;
-            if (!combo) HideHandPicker();
             DrawProbability();
         }
         hand.handCalculatorPane.gameObject.SetActive(!showingCombo);
@@ -59,8 +58,7 @@ public abstract partial class scr_Menu_DuelCanvas
             var token = probabilityCancellation.Token;
             probabilityTask = Task.Run(() => snapshot.Calculate(token), token);
         }
-        if (showingCombo) DrawHandPicker();
-        else DrawProbabilityResults();
+        DrawHandResults();
         RefreshDeckCoverage();
 
         void Resize(int next)
@@ -76,15 +74,15 @@ public abstract partial class scr_Menu_DuelCanvas
         var hand = BuilderCanvas.testHandSection;
         var list = hand.categoriesListContent;
         ClearRows(list);
-        BindLabel(list, hand.categoriesTitleLabel, BuilderText("categories"), BuilderText("rates_hint"));
+        BindLabel(list, hand.categoriesTitleLabel, null, BuilderText("rates_hint"));
         hand.categoriesTitleLabel.transform.SetAsLastSibling();
-        BindButton(list, hand.addCategory, BuilderText("add_category"), () => {
+        BindButton(list, hand.addCategory, null, () => {
             selectedCategory = new Category();
             draft.Categories.Add(selectedCategory);
             RecalculateProbability();
         }, BuilderText("add_category_hint")).transform.SetAsLastSibling();
         if (selectedCategory != null)
-            BindButton(list, hand.removeCategory, BuilderText("remove_category"), () => {
+            BindButton(list, hand.removeCategory, null, () => {
                 draft.Categories.Remove(selectedCategory);
                 selectedCategory = null;
                 RecalculateProbability();
@@ -94,18 +92,41 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             string name = CategoryTitle(category);
             string summary = BuilderText("category_summary", name, category.CardIds.Sum(draft.MainCopies));
-            ProbabilityToggle(list, summary, category == selectedCategory, () => {
+            var row = ProbabilityToggle(list, summary, category == selectedCategory, () => {
                 selectedCategory = category;
                 DrawProbability();
             }, BuilderText("category_select_hint", name));
+            // Rows are pooled, so each draw rebinds the drop target to its current category.
+            var target = row.GetComponent<CardPointer>();
+            if (target == null) target = row.gameObject.AddComponent<CardPointer>();
+            target.drop = payload => DropIntoCategory(category, payload);
         }
     }
 
-    private void ProbabilityToggle(Transform parent, string label, bool selected, Callback click, string hint)
+    private scr_SelectableText ProbabilityToggle(Transform parent, string label, bool selected, Callback click, string hint)
     {
         var button = AddRow(parent, label, click, hint, toggled: selected);
         button.Validate();
         button.SetText(label);
+        return button;
+    }
+
+    // Any dragged test hand page card except a placeholder joins the category with all its Main Deck copies.
+    private void DropIntoCategory(Category category, string payload)
+    {
+        if (category == null || !draft.Categories.Contains(category) ||
+            !ParseHandDrag(payload, out string source, out int value)) return;
+        var card = DraggedCard(source, value);
+        if (card == null || card.id == 0 || draft.MainCopies(card.id) == 0) return;
+        selectedCategory = category;
+        if (!category.CardIds.Contains(card.id)) category.CardIds.Add(card.id);
+        RecalculateProbability();
+    }
+
+    private void RemoveFromCategory(Category category, int id)
+    {
+        if (category == null || !category.CardIds.Remove(id)) return;
+        RecalculateProbability();
     }
 
     private void DrawCategoryEditor(Category category)
@@ -129,22 +150,24 @@ public abstract partial class scr_Menu_DuelCanvas
         Limit(hand.maxMore, "max_more", max != int.MaxValue, () =>
             category.Max = max >= draft.Main ? int.MaxValue : max + 1);
 
+        // The category's cards: drop cards here to add, right-click or drag one back to the pool to remove.
         var cardsRoot = hand.categoryCardsContent;
         ClearRows(cardsRoot);
-        BindLabel(cardsRoot, hand.chooseCardsLabel, BuilderText("choose_cards"), BuilderText("choose_hint"));
-        hand.chooseCardsLabel.transform.SetAsLastSibling();
-        foreach (var card in SortBuilderCards(DuelCatalog.Current.AllCards.Where(c => draft.MainCopies(c.id) > 0)))
+        BindLabel(cardsRoot, hand.chooseCardsLabel, null, BuilderText("choose_hint"));
+        hand.chooseCardsLabel.transform.SetAsFirstSibling();
+        DropZone(cardsRoot, payload => DropIntoCategory(selectedCategory, payload));
+        foreach (var card in SortBuilderCards(DuelCatalog.Current.AllCards.Where(c =>
+            category.CardIds.Contains(c.id) && draft.MainCopies(c.id) > 0)))
         {
-            string label = BuilderText("card_choice", DuelNames.Card(card), draft.MainCopies(card.id));
-            ProbabilityToggle(cardsRoot, label, category.CardIds.Contains(card.id), () => {
-                if (!category.CardIds.Remove(card.id)) category.CardIds.Add(card.id);
-                RecalculateProbability();
-            }, BuilderText("choose_hint") + "\n" + string.Join("\n", CardData(card, CardActor(card), null)));
+            Tile(cardsRoot, card, BuilderText("card_choice", DuelNames.Card(card), draft.MainCopies(card.id)),
+                () => InspectHandCard(card), () => RemoveFromCategory(category, card.id),
+                drag: CategoryDrag + ":" + card.id);
         }
+        TrimStrip(cardsRoot);
 
         void Limit(scr_SelectableText control, string key, bool enabled, Callback change)
         {
-            BindButton(hand.testHandPageRoot, control, BuilderText(key), enabled ? () => {
+            BindButton(hand.testHandPageRoot, control, null, enabled ? () => {
                 change();
                 RecalculateProbability();
             } : (Callback)null, hint);
@@ -183,12 +206,16 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void DrawProbabilityResults()
     {
-        if (showingCombo) return;
+        if (!showingCombo && builderPage == BuilderPage.Hand) DrawHandResults();
+    }
+
+    // Appends the rates to the results column. DrawHandResults clears it first.
+    private void DrawProbabilityRates()
+    {
         var hand = BuilderCanvas.testHandSection;
         var results = hand.handResultsContent;
-        ClearRows(results);
         string hint = BuilderText("rates_hint");
-        BindLabel(results, hand.resultsTitleLabel, BuilderText("results"), hint);
+        BindLabel(results, hand.resultsTitleLabel, null, hint);
         hand.resultsTitleLabel.transform.SetAsLastSibling();
         if (!probabilityResult.HasValue)
         {

@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 75003700, "ocgId": 75003700, "eraocgId": 2235, "category": 512,
+            "eraCharacter": "era_duel_2235",
             "eraGender": "Male",
             "name": "Dracotail Lukias",
             "type": "Effect Monster",
@@ -72,6 +73,7 @@
           },
           {
             "id": 1498449, "ocgId": 1498449, "eraocgId": 2236, "category": 268697600,
+            "eraCharacter": "era_duel_2236",
             "eraGender": "Female",
             "name": "Dracotail Faimena",
             "type": "Effect Monster",
@@ -320,6 +322,7 @@
           },
           {
             "id": 84477320, "ocgId": 84477320, "eraocgId": 2237, "category": 262160,
+            "eraCharacter": "era_duel_2237",
             "eraGender": "Female",
             "name": "Dracotail Phryxul",
             "type": "Effect Monster",

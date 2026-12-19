@@ -1,0 +1,279 @@
+{
+  "Cards": {
+    "modules": {
+      "OCGLink": {
+        "order": 817,
+        "data": [
+          {
+            "id": 34755994,
+            "eraCharacter": "era_duel_2049",
+            "ocgId": 34755994,
+            "eraocgId": 2049,
+            "category": 512,
+            "alternateArt": [
+              34755995
+            ],
+            "name": "Artemis, the Magistus Moon Maiden",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "linkRating": 1,
+            "linkMarkers": 128,
+            "tags": [
+              "Magistus"
+            ],
+            "archetype": "Magistus",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 65741786,
+            "eraCharacter": "era_duel_1335",
+            "ocgId": 65741786,
+            "eraocgId": 1335,
+            "category": 16777216,
+            "alternateArt": [
+              65741787,
+              65741788,
+              65741789
+            ],
+            "name": "I:P Masquerena",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 800,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 98978921,
+            "ocgId": 98978921,
+            "eraocgId": 54011,
+            "category": 262144,
+            "name": "Link Spider",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "EARTH",
+            "atk": 1000,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 2857636,
+            "ocgId": 2857636,
+            "eraocgId": 54001,
+            "category": 50331905,
+            "name": "Knightmare Phoenix",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "atk": 1900,
+            "linkRating": 2,
+            "linkMarkers": 160,
+            "tags": [
+              "Knightmare"
+            ],
+            "archetype": "Knightmare",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 3679218,
+            "ocgId": 3679218,
+            "eraocgId": 54000,
+            "category": 270592,
+            "name": "Knightmare Mermaid",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "WATER",
+            "atk": 1000,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "tags": [
+              "Knightmare"
+            ],
+            "archetype": "Knightmare",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 4055337,
+            "ocgId": 4055337,
+            "eraocgId": 11873,
+            "category": 16785416,
+            "name": "Orcust Knightmare",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 100,
+            "def": 2000,
+            "level": 7,
+            "tags": [
+              "Orcust",
+              "Knightmare"
+            ],
+            "archetype": "Orcust",
+            "abilities": []
+          },
+          {
+            "id": 9794980,
+            "ocgId": 9794980,
+            "category": 17039368,
+            "name": "Knightmare Incarnation Idlee",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 2100,
+            "def": 2100,
+            "level": 9,
+            "tags": [
+              "Knightmare"
+            ],
+            "archetype": "Knightmare",
+            "abilities": []
+          },
+          {
+            "id": 10158145,
+            "ocgId": 10158145,
+            "category": 262144,
+            "name": "Knightmare Corruptor Iblee",
+            "type": "Effect Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 2,
+            "tags": [
+              "Knightmare"
+            ],
+            "archetype": "Knightmare",
+            "abilities": []
+          },
+          {
+            "id": 38342335,
+            "ocgId": 38342335,
+            "eraocgId": 54003,
+            "category": 288,
+            "alternateArt": [
+              38342336
+            ],
+            "name": "Knightmare Unicorn",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2200,
+            "linkRating": 3,
+            "linkMarkers": 42,
+            "tags": [
+              "Knightmare"
+            ],
+            "archetype": "Knightmare",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 39064822,
+            "ocgId": 39064822,
+            "eraocgId": 54004,
+            "category": 33554688,
+            "name": "Knightmare Goblin",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "WIND",
+            "atk": 1300,
+            "linkRating": 2,
+            "linkMarkers": 40,
+            "tags": [
+              "Knightmare",
+              "ゴブリン"
+            ],
+            "archetype": "Knightmare",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 65330383,
+            "ocgId": 65330383,
+            "eraocgId": 54005,
+            "category": 256,
+            "name": "Knightmare Gryphon",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "linkRating": 4,
+            "linkMarkers": 170,
+            "tags": [
+              "Knightmare"
+            ],
+            "archetype": "Knightmare",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          },
+          {
+            "id": 75452921,
+            "ocgId": 75452921,
+            "eraocgId": 54002,
+            "category": 50331906,
+            "name": "Knightmare Cerberus",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "EARTH",
+            "atk": 1600,
+            "linkRating": 2,
+            "linkMarkers": 136,
+            "tags": [
+              "Knightmare"
+            ],
+            "archetype": "Knightmare",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

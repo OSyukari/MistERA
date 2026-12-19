@@ -1,12 +1,83 @@
 {
   "name": "刻魔☆双子",
+  "signatures": [
+    36609518,
+    65330383,
+    9205573
+  ],
+  "goals": [
+    {
+      "name": "Desirae",
+      "active": true,
+      "mirror": true,
+      "requirements": [
+        {
+          "cardId": 82135803,
+          "count": 1,
+          "zone": "Monster",
+          "column": -1,
+          "position": "Any",
+          "hostId": 0
+        },
+        {
+          "cardId": 49867899,
+          "count": 1,
+          "zone": "BackRow",
+          "column": -1,
+          "position": "Any",
+          "hostId": 0
+        },
+        {
+          "cardId": 93672138,
+          "count": 1,
+          "zone": "Monster",
+          "column": -1,
+          "position": "Any",
+          "hostId": 0
+        },
+        {
+          "cardId": 2463794,
+          "count": 1,
+          "zone": "Graveyard",
+          "column": -1,
+          "position": "Any",
+          "hostId": 0
+        },
+        {
+          "cardId": 28803166,
+          "count": 1,
+          "zone": "Graveyard",
+          "column": -1,
+          "position": "Any",
+          "hostId": 0
+        }
+      ],
+      "actionHints": [
+        {
+          "cardId": 49867899,
+          "effectId": "fusion",
+          "targetId": 82135803
+        },
+        {
+          "cardId": 49867899,
+          "effectId": "equip",
+          "targetId": 82135803
+        },
+        {
+          "cardId": 4731783,
+          "effectId": "revive",
+          "targetId": 93672138
+        }
+      ]
+    }
+  ],
   "main": [
     {
-      "id": 6637331,
-      "copies": 1
+      "id": 10045474,
+      "copies": 3
     },
     {
-      "id": 14558128,
+      "id": 14558127,
       "copies": 3
     },
     {
@@ -14,27 +85,11 @@
       "copies": 1
     },
     {
-      "id": 25311006,
-      "copies": 1
-    },
-    {
       "id": 27204311,
-      "copies": 1
-    },
-    {
-      "id": 28803166,
-      "copies": 1
-    },
-    {
-      "id": 32731036,
       "copies": 3
     },
     {
-      "id": 33854624,
-      "copies": 1
-    },
-    {
-      "id": 34090915,
+      "id": 28803166,
       "copies": 1
     },
     {
@@ -43,11 +98,7 @@
     },
     {
       "id": 37582948,
-      "copies": 2
-    },
-    {
-      "id": 41165831,
-      "copies": 1
+      "copies": 3
     },
     {
       "id": 42141493,
@@ -55,7 +106,7 @@
     },
     {
       "id": 54257392,
-      "copies": 1
+      "copies": 3
     },
     {
       "id": 60764609,
@@ -67,11 +118,7 @@
     },
     {
       "id": 73810864,
-      "copies": 2
-    },
-    {
-      "id": 80801743,
-      "copies": 1
+      "copies": 3
     },
     {
       "id": 81078880,
@@ -82,16 +129,20 @@
       "copies": 1
     },
     {
+      "id": 88554436,
+      "copies": 1
+    },
+    {
+      "id": 94145021,
+      "copies": 1
+    },
+    {
       "id": 97268402,
       "copies": 3
     },
     {
-      "id": 97651498,
-      "copies": 1
-    },
-    {
       "id": 98567237,
-      "copies": 3
+      "copies": 2
     }
   ],
   "extra": [
@@ -108,7 +159,7 @@
       "copies": 1
     },
     {
-      "id": 9205574,
+      "id": 9205573,
       "copies": 1
     },
     {
@@ -116,15 +167,7 @@
       "copies": 1
     },
     {
-      "id": 29301450,
-      "copies": 1
-    },
-    {
-      "id": 32991300,
-      "copies": 1
-    },
-    {
-      "id": 36609519,
+      "id": 36609518,
       "copies": 1
     },
     {
@@ -136,7 +179,7 @@
       "copies": 1
     },
     {
-      "id": 67680512,
+      "id": 65330383,
       "copies": 1
     },
     {
@@ -149,13 +192,33 @@
     },
     {
       "id": 93672138,
-      "copies": 2
+      "copies": 1
+    },
+    {
+      "id": 93860227,
+      "copies": 1
     }
   ],
   "side": [
     {
-      "id": 10045474,
-      "copies": 3
+      "id": 2080,
+      "copies": 1
+    },
+    {
+      "id": 42075,
+      "copies": 1
+    },
+    {
+      "id": 29301450,
+      "copies": 1
+    },
+    {
+      "id": 62098216,
+      "copies": 1
+    },
+    {
+      "id": 67680512,
+      "copies": 1
     },
     {
       "id": 84192580,
@@ -165,5 +228,20 @@
       "id": 99989863,
       "copies": 1
     }
-  ]
+  ],
+  "art": {
+    "main": {
+      "9205573": [
+        "ocg:9205573"
+      ],
+      "14558127": [
+        "ocg:14558128",
+        "ocg:14558128",
+        "ocg:14558128"
+      ],
+      "36609518": [
+        "ocg:36609519"
+      ]
+    }
+  }
 }

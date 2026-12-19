@@ -1,0 +1,34 @@
+{
+    "baseID": "era_duel_2043",
+    "firstName": "era_duel_2043_name",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_human",
+    "raceTemplate": "humanRaceAddon_Magician",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_default"
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "Cards/(71074418)[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_2043/eraocg_2043_icon.webp"
+            }
+        ],
+        "globalHandlerIcon": "eraocg_2043/eraocg_2043_icon.webp"
+    }
+}

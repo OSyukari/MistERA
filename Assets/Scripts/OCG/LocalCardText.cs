@@ -15,6 +15,16 @@ internal static class LocalCardText
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
         var locale = LocalizeDictionary.Instance?.Index?.cachedLang;
         if (locale == null || locale == "zh-cn") return string.Empty;
+        return GetEnglish(id);
+#else
+        return string.Empty;
+#endif
+    }
+
+    // Read-only English description lookup independent of the active UI language (used by card search).
+    public static string GetEnglish(int id)
+    {
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
         descriptions ??= ReadDescriptions();
         if (descriptions.TryGetValue(id, out string value)) return value;
 #endif

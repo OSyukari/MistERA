@@ -646,220 +646,6 @@
             "onceProcedure": true
           },
           {
-            "id": 36609519,
-            "ocgId": 36609519,
-            "eraocgId": 2076,
-            "category": 262147,
-            "eraCharacter": "era_duel_2076",
-            "eraGender": "Female",
-            "name": "Evil★Twin Lil-la",
-            "type": "Link Monster",
-            "tags": [
-              "Lil",
-              "Evil"
-            ],
-            "abilities": [
-              {
-                "id": "destroy",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Special",
-                "eventSelf": true,
-                "requires": {
-                  "zone": "Monster",
-                  "filter": {
-                    "tag": "Ki"
-                  },
-                  "side": "Mine",
-                  "faceUp": true
-                },
-                "target": {
-                  "zone": "Monster",
-                  "also": [
-                    "BackRow"
-                  ],
-                  "side": "Either"
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Graveyard",
-                    "reason": "Destroy"
-                  }
-                ]
-              },
-              {
-                "id": "revive",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "phase": "Main",
-                "absent": {
-                  "zone": "Monster",
-                  "filter": {
-                    "tag": "Ki"
-                  },
-                  "side": "Mine",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Graveyard",
-                      "filter": {
-                        "tag": "Ki"
-                      },
-                      "side": "Mine",
-                      "revivable": true
-                    }
-                  },
-                  {
-                    "$type": "Rule",
-                    "kind": "Restrict",
-                    "extraOnly": true,
-                    "allow": {
-                      "race": "Fiend"
-                    }
-                  }
-                ]
-              }
-            ],
-            "alias": 36609518,
-            "race": "Fiend",
-            "attribute": "DARK",
-            "atk": 1100,
-            "linkRating": 2,
-            "linkMarkers": 10,
-            "recipe": {
-              "kind": "Link",
-              "min": 2,
-              "max": 2,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "anyOf": [
-                    {
-                      "tag": "Lil"
-                    }
-                  ]
-                },
-                {
-                  "min": 1,
-                  "max": 1
-                }
-              ]
-            }
-          },
-          {
-            "id": 9205574,
-            "ocgId": 9205574,
-            "eraocgId": 2075,
-            "category": 262400,
-            "eraCharacter": "era_duel_2075",
-            "name": "Evil★Twin Ki-sikil",
-            "eraGender": "Female",
-            "type": "Link Monster",
-            "tags": [
-              "Ki",
-              "Evil"
-            ],
-            "abilities": [
-              {
-                "id": "draw",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Special",
-                "eventSelf": true,
-                "requires": {
-                  "zone": "Monster",
-                  "filter": {
-                    "tag": "Lil"
-                  },
-                  "side": "Mine",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Draw"
-                  }
-                ]
-              },
-              {
-                "id": "revive",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "phase": "Main",
-                "absent": {
-                  "zone": "Monster",
-                  "filter": {
-                    "tag": "Lil"
-                  },
-                  "side": "Mine",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Graveyard",
-                      "filter": {
-                        "tag": "Lil"
-                      },
-                      "side": "Mine",
-                      "revivable": true
-                    }
-                  },
-                  {
-                    "$type": "Rule",
-                    "kind": "Restrict",
-                    "extraOnly": true,
-                    "allow": {
-                      "race": "Fiend"
-                    }
-                  }
-                ]
-              }
-            ],
-            "alias": 9205573,
-            "race": "Fiend",
-            "attribute": "LIGHT",
-            "atk": 1100,
-            "linkRating": 2,
-            "linkMarkers": 34,
-            "recipe": {
-              "kind": "Link",
-              "min": 2,
-              "max": 2,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "anyOf": [
-                    {
-                      "tag": "Ki"
-                    }
-                  ]
-                },
-                {
-                  "min": 1,
-                  "max": 1
-                }
-              ]
-            }
-          },
-          {
             "id": 93672138,
             "ocgId": 93672138,
             "eraocgId": 2079,
@@ -1079,6 +865,64 @@
             ],
             "race": "Continuous",
             "desc": "You can Tribute 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster, then activate 1 of the following effects.\r\n● You can target 1 \"Ki-sikil\" monster or 1 \"Lil-la\" monster you control; it gains ATK equal to the original ATK of the Tributed monster, until the end of this turn.\r\n● When a card or effect is activated that would destroy a card(s) on the field: You can negate that effect.\t\r\nYou can only use this effect of \"Evil★Twin GG EZ\" once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 9205573,
+            "ocgId": 9205573,
+            "eraocgId": 2075,
+            "category": 262400,
+            "eraCharacter": "era_duel_2075",
+            "alternateArt": [
+              9205574
+            ],
+            "name": "Evil★Twin Ki-sikil",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 1100,
+            "linkRating": 2,
+            "linkMarkers": 34,
+            "tags": [
+              "Evil",
+              "Ki"
+            ],
+            "archetype": "Evil",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 36609518,
+            "ocgId": 36609518,
+            "eraocgId": 2076,
+            "category": 262147,
+            "eraCharacter": "era_duel_2076",
+            "alternateArt": [
+              36609519
+            ],
+            "name": "Evil★Twin Lil-la",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1100,
+            "linkRating": 2,
+            "linkMarkers": 10,
+            "tags": [
+              "Evil",
+              "Lil"
+            ],
+            "archetype": "Evil",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
             "abilities": []
           }
         ]

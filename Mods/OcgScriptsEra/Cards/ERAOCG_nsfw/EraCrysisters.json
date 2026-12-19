@@ -7,6 +7,7 @@
           {
             "id": 39780,
             "eraocgId": 39780,
+            "eraCharacter": "era_duel_2100",
             "name": "Crysister Elis",
             "type": "Effect Monster",
             "tags": [
@@ -90,6 +91,7 @@
             "id": 39781,
             "eraocgId": 39781,
             "name": "Crysister Stella",
+            "eraCharacter": "era_duel_2101",
             "type": "Effect Monster",
             "tags": [
               "Crysisters",
@@ -170,6 +172,7 @@
           {
             "id": 39782,
             "eraocgId": 39782,
+            "eraCharacter": "era_duel_2102",
             "name": "Crysister Sophia",
             "type": "Effect Monster",
             "tags": [
@@ -242,6 +245,7 @@
           {
             "id": 39783,
             "eraocgId": 39783,
+            "eraCharacter": "era_duel_2103",
             "name": "Crysister Irene",
             "type": "Effect Monster",
             "tags": [
@@ -317,6 +321,7 @@
           {
             "id": 59780,
             "eraocgId": 59780,
+            "eraCharacter": "era_duel_2104",
             "name": "Crysister Martha",
             "type": "Synchro Monster",
             "tags": [
@@ -644,6 +649,7 @@
           {
             "id": 59783,
             "eraocgId": 59783,
+            "eraCharacter": "era_duel_2104",
             "name": "Catharsister Marfas",
             "type": "XYZ Monster",
             "tags": [
@@ -1116,6 +1122,7 @@
           {
             "id": 59784,
             "eraocgId": 59784,
+            "eraCharacter": "era_duel_1446",
             "name": "Fiendsmith Crysister",
             "type": "XYZ Monster",
             "tags": [

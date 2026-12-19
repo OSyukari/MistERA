@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using MistEra.Duels;
+using TMPro;
 using Ruleset = MistEra.Duels.DuelDecks.Ruleset;
 
 public abstract partial class scr_Menu_DuelCanvas
@@ -8,12 +9,12 @@ public abstract partial class scr_Menu_DuelCanvas
     // Null means unrestricted. The named "None" banlist is a specific choice.
     private Ruleset? libraryRule;
     private string libraryBan;
-    private bool excludeEra;
-    private bool libraryFiltersOpen;
+    // prefab_deckSelect's inline banlist filter. Index 0 is the unrestricted choice.
+    private TMP_Dropdown libraryBanDropdown;
+    private readonly List<string> libraryBanOptions = new List<string>();
 
     private bool MatchesLibraryDeck(DuelDecks.Entry deck) =>
-        deck.loadError != null ? !excludeEra && !libraryRule.HasValue && libraryBan == null :
-        (!excludeEra || !deck.hasEraCards) &&
+        deck.loadError != null ? !libraryRule.HasValue && libraryBan == null :
         (!libraryRule.HasValue || libraryRule.Value == deck.ruleset) &&
         (libraryBan == null || string.Equals(libraryBan, deck.banlist, StringComparison.OrdinalIgnoreCase));
 
@@ -21,111 +22,62 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         libraryRule = null;
         libraryBan = null;
-        excludeEra = false;
-        libraryFiltersOpen = false;
     }
 
-    private void SetLibraryFilters(Ruleset? rule, string ban, bool exclude)
+    private void SetLibraryFilters(Ruleset? rule, string ban)
     {
-        if (libraryRule == rule && excludeEra == exclude &&
-            string.Equals(libraryBan, ban, StringComparison.OrdinalIgnoreCase)) return;
+        if (libraryRule == rule && string.Equals(libraryBan, ban, StringComparison.OrdinalIgnoreCase)) return;
         libraryRule = rule;
         libraryBan = ban;
-        excludeEra = exclude;
-        if (liveBuilder) RefreshLibrarySelection();
-        else DrawDuelDeckRows();
+        RefreshLibrarySelection();
         DrawLibraryFilters();
     }
 
-    private bool CloseLibraryFilters()
+    // Banlists named by loaded decks and the current filter, except the default "None" banlist.
+    private SortedSet<string> LibraryBanlistNames()
     {
-        if (!libraryFiltersOpen) return false;
-        libraryFiltersOpen = false;
-        DrawLibraryFilters();
-        return true;
-    }
-
-    private string LibraryFilterSummary()
-    {
-        string summary = null;
-        if (libraryRule.HasValue) summary = BuilderText("info_ruleset", BuilderText("ruleset_" + libraryRule.Value));
-        if (libraryBan != null) Append(BuilderText("info_banlist", BanlistLabel(libraryBan)));
-        if (excludeEra) Append(BuilderText("library_no_era"));
-        return summary ?? BuilderText("library_all");
-
-        void Append(string label) => summary = summary == null ? label : BuilderText("filter", summary, label);
-    }
-
-    protected virtual initScript_DuelLibraryFilters LibraryFiltersView => null;
-
-    private void DrawLibraryFilters()
-    {
-        var view = LibraryFiltersView;
-        if (view == null) return;
-        ClearRows(view.toolbarRow);
-        BindButton(view.toolbarRow, view.openFiltersButton, BuilderText("library_filters"), () =>
-        {
-            libraryFiltersOpen = true;
-            DrawLibraryFilters();
-        }, BuilderText("library_filters_hint"));
-        BindButton(view.toolbarRow, view.clearFiltersButton, BuilderText("library_clear"),
-            () => SetLibraryFilters(null, null, false), BuilderText("library_clear_hint"));
-        BindButton(view.toolbarRow, view.reloadDecksButton, BuilderText("reload"), () =>
-        {
-            if (liveBuilder) ReloadLibrary();
-            else
-            {
-                library = DuelDecks.ListForPicker();
-                DrawDuelDeckRows();
-                DrawLibraryFilters();
-            }
-        }, BuilderText("reload_hint"));
-        view.filterSummaryLabel.SetText(LibraryFilterSummary());
-
-        ClearRows(view.overlayRoot);
-        ClearRows(view.banChoicesContainer);
-        view.overlayRoot.gameObject.SetActive(libraryFiltersOpen);
-        if (!libraryFiltersOpen) return;
-
-        view.ruleLabel.SetText(BuilderText("library_rules"));
-        view.banLabel.SetText(BuilderText("library_banlist"));
-        view.eraLabel.SetText(BuilderText("library_era"));
-        BindButton(view.overlayRoot, view.eraAllowButton, BuilderText("library_era_allow"),
-            () => SetLibraryFilters(libraryRule, libraryBan, false), BuilderText("library_era_allow_hint"), !excludeEra);
-        BindButton(view.overlayRoot, view.eraExcludeButton, BuilderText("library_era_exclude"),
-            () => SetLibraryFilters(libraryRule, libraryBan, true), BuilderText("library_era_exclude_hint"), excludeEra);
-
-        Rule(view.ruleAllButton, null);
-        Rule(view.ruleMasterButton, Ruleset.MasterRule);
-        Rule(view.ruleNoneButton, Ruleset.NoRules);
-        Ban(view.banAllButton, null);
-        Ban(view.banNoneButton, DuelDecks.DefaultBanlist);
-
         var names = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var deck in library)
             if (deck.loadError == null) names.Add(deck.banlist);
         if (libraryBan != null) names.Add(libraryBan);
         names.Remove(DuelDecks.DefaultBanlist);
-        foreach (string name in names) Ban(null, name);
+        return names;
+    }
 
-        BindButton(view.overlayRoot, view.closeFiltersButton, liveBuilder ? ExitCaption() : BuilderText("library_done"),
-            () => CloseLibraryFilters(), BuilderText("library_done_hint"));
+    private void BindLibraryRule(scr_SelectableText btn, Ruleset? rule)
+    {
+        string label = rule.HasValue ? BuilderText("ruleset_" + rule.Value) : BuilderText("any");
+        string hint = rule.HasValue ? BuilderText("library_rule_hint", label) : BuilderText("library_rule_all_hint");
+        BindButton(null, btn, label, () => SetLibraryFilters(rule, libraryBan), hint, libraryRule == rule);
+    }
 
-        void Rule(scr_SelectableText btn, Ruleset? rule)
+    // prefab_deckSelect: rule buttons, banlist dropdown, clear and reload on the library page itself.
+    private void DrawLibraryFilters()
+    {
+        var lib = DeckSelect;
+        BindButton(null, lib.reloadDecksButton, BuilderText("reload"),
+            liveBuilder ? (System.Action)ReloadLibrary : ReloadPickerLibrary, BuilderText("reload_hint"));
+        BindLibraryRule(lib.ruleAnyButton, null);
+        BindLibraryRule(lib.ruleMasterButton, Ruleset.MasterRule);
+        BindLibraryRule(lib.ruleEraOcgButton, Ruleset.NoRules);
+        BindButton(null, lib.clearFiltersButton, BuilderText("library_clear"),
+            () => SetLibraryFilters(null, null), BuilderText("library_clear_hint"));
+
+        if (libraryBanDropdown == null)
         {
-            string label = rule.HasValue ? BuilderText("ruleset_" + rule.Value) : BuilderText("any");
-            string hint = rule.HasValue ? BuilderText("library_rule_hint", label) : BuilderText("library_rule_all_hint");
-            BindButton(view.overlayRoot, btn, label, () => SetLibraryFilters(rule, libraryBan, excludeEra), hint, libraryRule == rule);
+            libraryBanDropdown = lib.banlistFilterDropdown;
+            libraryBanDropdown.onValueChanged.AddListener(index =>
+                SetLibraryFilters(libraryRule, libraryBanOptions[index]));
         }
-
-        void Ban(scr_SelectableText btn, string ban)
-        {
-            string label = ban == null ? BuilderText("any") : BanlistLabel(ban);
-            string hint = ban == null ? BuilderText("library_ban_all_hint") : BuilderText("library_ban_hint", label);
-            void Apply() => SetLibraryFilters(libraryRule, ban, excludeEra);
-            bool selected = string.Equals(libraryBan, ban, StringComparison.OrdinalIgnoreCase);
-            if (btn == null) AddRow(view.banChoicesContainer, label, Apply, hint, toggled: selected);
-            else BindButton(view.overlayRoot, btn, label, Apply, hint, selected);
-        }
+        libraryBanOptions.Clear();
+        libraryBanOptions.Add(null);
+        libraryBanOptions.Add(DuelDecks.DefaultBanlist);
+        libraryBanOptions.AddRange(LibraryBanlistNames());
+        var labels = new List<string>(libraryBanOptions.Count);
+        foreach (string ban in libraryBanOptions) labels.Add(ban == null ? BuilderText("any") : BanlistLabel(ban));
+        libraryBanDropdown.ClearOptions();
+        libraryBanDropdown.AddOptions(labels);
+        libraryBanDropdown.SetValueWithoutNotify(libraryBanOptions.FindIndex(
+            ban => string.Equals(ban, libraryBan, StringComparison.OrdinalIgnoreCase)));
     }
 }

@@ -175,7 +175,23 @@ namespace MistEra.Duels
             _ => 0
         };
 
-        public string Module(int id) => modules[id];
+        public string Module(int id) => modules.TryGetValue(id, out var module) ? module : modules[catalog.ResolveBaseId(id)];
+        public int ResolveBaseId(int id) => catalog.ResolveBaseId(id);
+        public bool TryResolveAlternateArt(int id, out int baseId) => catalog.TryResolveAlternateArt(id, out baseId);
+
+        internal static string OcgArtChoice(int print) => "ocg:" + print.ToString(CultureInfo.InvariantCulture);
+
+        internal static void RecordImplicitArt(ref Dictionary<int, List<string>> art, int baseId, int rawId,
+            int startCopy, int copies)
+        {
+            if (rawId == baseId || copies <= 0) return;
+            if (art == null) art = new Dictionary<int, List<string>>();
+            if (!art.TryGetValue(baseId, out var list))
+                art[baseId] = list = new List<string>();
+            while (list.Count < startCopy) list.Add(null);
+            string choice = OcgArtChoice(rawId);
+            for (int i = 0; i < copies; i++) list.Add(choice);
+        }
 
         public static DeckCatalog Load(string cardsDirectory)
         {
@@ -305,8 +321,13 @@ namespace MistEra.Duels
         // Opening analysis receives a snapshot of an editable draft, including over-limit decks.
         internal CardsDB FromDraftJson(string json) => Build(ReadJsonCounts(Parse(json), true));
 
-        internal Dictionary<int, (bool extra, int copies)> ReadJsonCounts(JObject root, bool editing)
+        internal Dictionary<int, (bool extra, int copies)> ReadJsonCounts(JObject root, bool editing) =>
+            ReadJsonCounts(root, editing, out _);
+
+        internal Dictionary<int, (bool extra, int copies)> ReadJsonCounts(JObject root, bool editing,
+            out Dictionary<int, List<string>> implicitArt)
         {
+            implicitArt = null;
             if (!(root["main"] is JArray main) || !(root["extra"] is JArray extra) ||
                 root.Properties().Any(p => !DeckKeys.Contains(p.Name)))
                 throw new JsonSerializationException("Expected main and extra arrays.");
@@ -314,9 +335,12 @@ namespace MistEra.Duels
             if (rulesetToken != null && rulesetToken.Type != JTokenType.Null && rulesetToken.Type != JTokenType.String)
                 throw new JsonSerializationException("Expected string ruleset");
             var counts = new Dictionary<int, (bool extra, int copies)>();
+            var rawIds = new HashSet<int>();
+            Dictionary<int, List<string>> art = null;
             Read(main, false);
             Read(extra, true);
             Validate(counts, editing);
+            implicitArt = art;
             return counts;
 
             void Read(JArray entries, bool isExtra)
@@ -325,38 +349,74 @@ namespace MistEra.Duels
                 {
                     if (!(token is JObject entry) || entry.Count != 2)
                         throw new JsonSerializationException("Expected id and copies at " + token.Path);
-                    int id = Number(entry["id"], "id");
-                    if (counts.ContainsKey(id)) throw new JsonSerializationException("Duplicate deck id " + id);
-                    counts.Add(id, (isExtra, Number(entry["copies"], "copies")));
+                    int rawId = Number(entry["id"], "id");
+                    if (!rawIds.Add(rawId)) throw new JsonSerializationException("Duplicate deck id " + rawId);
+                    int copies = Number(entry["copies"], "copies");
+                    int id = catalog.ResolveBaseId(rawId);
+                    if (counts.TryGetValue(id, out var prior))
+                    {
+                        if (prior.extra != isExtra)
+                            throw new JsonSerializationException("Duplicate deck id " + id);
+                        if (copies < 1 || prior.copies < 1 || copies > int.MaxValue - prior.copies)
+                            throw new JsonSerializationException("Expected 1 to 3 copies of " + id);
+                        RecordImplicitArt(ref art, id, rawId, prior.copies, copies);
+                        counts[id] = (isExtra, prior.copies + copies);
+                    }
+                    else
+                    {
+                        RecordImplicitArt(ref art, id, rawId, 0, copies);
+                        counts.Add(id, (isExtra, copies));
+                    }
                 }
             }
         }
 
         internal static Dictionary<int, (CardsDB.CardInfo card, int count)> ReadSide(JToken token,
-            Func<int, CardsDB.CardInfo> definition)
+            Func<int, CardsDB.CardInfo> definition) => ReadSide(token, definition, out _);
+
+        internal static Dictionary<int, (CardsDB.CardInfo card, int count)> ReadSide(JToken token,
+            Func<int, CardsDB.CardInfo> definition, out Dictionary<int, List<string>> implicitArt)
         {
+            implicitArt = null;
             if (!(token is JArray entries)) throw new JsonSerializationException("Expected side array.");
-            var result = new Dictionary<int, (CardsDB.CardInfo, int)>();
+            var result = new Dictionary<int, (CardsDB.CardInfo card, int count)>();
+            var rawIds = new HashSet<int>();
             foreach (var item in entries)
             {
                 if (!(item is JObject entry) || entry.Count != 2)
                     throw new JsonSerializationException("Expected id and copies at " + item.Path);
-                int id = Number(entry["id"], "id");
+                int rawId = Number(entry["id"], "id");
                 int copies = Number(entry["copies"], "copies");
                 CardsDB.CardInfo card;
-                try { card = definition(id); }
-                catch (KeyNotFoundException ex) { throw new JsonSerializationException("Unknown side card " + id, ex); }
-                if (copies < 1 || card.type == "Token" || result.ContainsKey(id))
-                    throw new JsonSerializationException("Invalid side deck entry " + id);
-                result.Add(id, (card, copies));
+                try { card = definition(rawId); }
+                catch (KeyNotFoundException ex) { throw new JsonSerializationException("Unknown side card " + rawId, ex); }
+                if (copies < 1 || card.type == "Token" || !rawIds.Add(rawId))
+                    throw new JsonSerializationException("Invalid side deck entry " + rawId);
+                if (result.TryGetValue(card.id, out var prior))
+                {
+                    if (copies > int.MaxValue - prior.count)
+                        throw new JsonSerializationException("Invalid side deck entry " + card.id);
+                    RecordImplicitArt(ref implicitArt, card.id, rawId, prior.count, copies);
+                    result[card.id] = (card, prior.count + copies);
+                }
+                else
+                {
+                    RecordImplicitArt(ref implicitArt, card.id, rawId, 0, copies);
+                    result.Add(card.id, (card, copies));
+                }
             }
             return result;
         }
 
         public CardsDB FromYdk(string ydkText) => BuildPlayable(ReadYdkCounts(ydkText), null);
 
-        internal Dictionary<int, (bool extra, int copies)> ReadYdkCounts(string ydkText)
+        internal Dictionary<int, (bool extra, int copies)> ReadYdkCounts(string ydkText) =>
+            ReadYdkCounts(ydkText, out _);
+
+        internal Dictionary<int, (bool extra, int copies)> ReadYdkCounts(string ydkText,
+            out Dictionary<int, List<string>> implicitArt)
         {
+            implicitArt = null;
             var counts = new Dictionary<int, (bool extra, int copies)>();
             bool main = false, extra = false;
             using var input = new StringReader(ydkText);
@@ -378,10 +438,12 @@ namespace MistEra.Duels
                     continue;
                 }
                 if (line[0] == '#') continue;
-                if (!main || !int.TryParse(line, NumberStyles.None, CultureInfo.InvariantCulture, out int id))
+                if (!main || !int.TryParse(line, NumberStyles.None, CultureInfo.InvariantCulture, out int rawId))
                     throw new JsonSerializationException("Unexpected YDK entry " + line);
+                int id = catalog.ResolveBaseId(rawId);
                 if (counts.TryGetValue(id, out var prior) && prior.extra != extra)
                     throw new JsonSerializationException("Card in both main and extra decks " + id);
+                RecordImplicitArt(ref implicitArt, id, rawId, prior.copies, 1);
                 counts[id] = (extra, prior.copies + 1);
             }
             if (!main) throw new JsonSerializationException("Missing #main section.");

@@ -1,0 +1,225 @@
+{
+  "Cards": {
+    "modules": {
+      "SnakeEye": {
+        "order": 813,
+        "data": [
+          {
+            "id": 9674034,
+            "ocgId": 9674034,
+            "eraocgId": 31200,
+            "category": 262656,
+            "name": "Snake-Eye Ash",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "FIRE",
+            "atk": 800,
+            "def": 1000,
+            "level": 1,
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "abilities": []
+          },
+          {
+            "id": 12058741,
+            "ocgId": 12058741,
+            "eraocgId": 31202,
+            "category": 262144,
+            "name": "Snake-Eye Birch",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "FIRE",
+            "atk": 0,
+            "def": 2100,
+            "level": 1,
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "abilities": []
+          },
+          {
+            "id": 24081957,
+            "ocgId": 24081957,
+            "eraocgId": 61922,
+            "name": "Sinful Spoils of Subversion - Snake-Eye",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "SinfulSpoils",
+              "SnakeEye"
+            ],
+            "archetype": "SinfulSpoils",
+            "abilities": []
+          },
+          {
+            "id": 26700718,
+            "ocgId": 26700718,
+            "category": 262144,
+            "name": "Dramatic Snake-Eye Chase",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "abilities": []
+          },
+          {
+            "id": 27260347,
+            "ocgId": 27260347,
+            "category": 262144,
+            "name": "Snake-Eyes Diabellstar",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "atk": 2800,
+            "def": 2600,
+            "level": 8,
+            "tags": [
+              "SnakeEye",
+              "Diabellstar"
+            ],
+            "archetype": "SnakeEye",
+            "abilities": []
+          },
+          {
+            "id": 45663742,
+            "ocgId": 45663742,
+            "eraocgId": 31201,
+            "category": 263184,
+            "name": "Snake-Eye Oak",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "FIRE",
+            "atk": 900,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "abilities": []
+          },
+          {
+            "id": 48452496,
+            "ocgId": 48452496,
+            "category": 262144,
+            "name": "Snake-Eyes Flamberge Dragon",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "abilities": []
+          },
+          {
+            "id": 53639887,
+            "ocgId": 53639887,
+            "eraocgId": 61926,
+            "category": 270336,
+            "name": "Divine Temple of the Snake-Eye",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "abilities": []
+          },
+          {
+            "id": 58071334,
+            "ocgId": 58071334,
+            "name": "Snake-Eyes Doomed Dragon",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 74906081,
+            "ocgId": 74906081,
+            "category": 262144,
+            "name": "Startling Stare of the Snake-Eyes",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "abilities": []
+          },
+          {
+            "id": 79415624,
+            "ocgId": 79415624,
+            "category": 3,
+            "name": "Snake-Eyes Vengeance Dragon",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 3000,
+            "def": 2500,
+            "level": 12,
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 89023486,
+            "ocgId": 89023486,
+            "eraocgId": 61924,
+            "category": 263712,
+            "name": "Original Sinful Spoils - Snake-Eye",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "SinfulSpoils",
+              "SnakeEye"
+            ],
+            "archetype": "SinfulSpoils",
+            "abilities": []
+          },
+          {
+            "id": 90241276,
+            "ocgId": 90241276,
+            "category": 262656,
+            "name": "Snake-Eyes Poplar",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "FIRE",
+            "atk": 700,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "SnakeEye"
+            ],
+            "archetype": "SnakeEye",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

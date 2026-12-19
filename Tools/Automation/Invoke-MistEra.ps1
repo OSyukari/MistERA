@@ -13,6 +13,9 @@ param(
     [switch]$CardDefinitions,
     [switch]$DuelRoster,
     [switch]$Indecenturion,
+    [switch]$PowerPatron,
+    [switch]$Shaddoll,
+    [switch]$DuelArtImporter,
     [switch]$DuelDiagnostics,
     [switch]$DuelSexRequests,
     [switch]$DuelBoardResponses,
@@ -28,7 +31,8 @@ param(
     [switch]$ComboParity,
     [switch]$ComboGpu,
     [switch]$Machina,
-    [switch]$DebugRoomPhone
+    [switch]$DebugRoomPhone,
+    [switch]$HoverableText
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -45,6 +49,9 @@ if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisi
 if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
 if ($DuelRoster) { $testName = 'EraRosterChecks.SharedBindingsSurviveReload' }
 if ($Indecenturion) { $testName = 'EraRosterChecks.IndecenturionEffects' }
+if ($PowerPatron) { $testName = 'OcgPowerPatronChecks' }
+if ($Shaddoll) { $testName = 'OcgShaddollChecks' }
+if ($DuelArtImporter) { $testName = 'OcgModAndImporterChecks.DuelArtImporterMultiSourceAndMasterDuel' }
 if ($DuelDiagnostics) { $testName = 'EraPracticeChecks.DuelDiagnostics' }
 if ($DuelSexRequests) { $testName = 'EraEventChecks.DuelSexRequestsIgnoreCoverageAndForceAcceptance' }
 if ($DuelBoardResponses) { $testName = 'EraSaveChecks.DuelBoardResponses' }
@@ -61,6 +68,7 @@ if ($ComboParity) { $testName = 'CardDefinitionTests.DuelLabOpeningParity' }
 if ($DebugRoomPhone) { $testName = 'RemoteCommunicationTests.DebugRoomStart_GrantsOneCellphoneOnlyInDebugRoom' }
 if ($ComboGpu) { $testName = 'CardDefinitionTests.ComboGpuParity' }
 if ($Machina) { $testName = 'CardDefinitionTests.MachinaCards' }
+if ($HoverableText) { $testName = 'EraSaveChecks.HoverableTextBeforeStart' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
 
 function Assert-PlainPath([string]$Path) {

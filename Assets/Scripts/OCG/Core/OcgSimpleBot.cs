@@ -11,6 +11,23 @@ namespace MistEra.Duels.Ocg
         // the host's repeated-board check (OcgDuelHost.Looping) guards every level against loops.
         public const int ActionsPerTurn = 24;
 
+        // Takes no optional action: ends each phase and declines optional effects. Forced choices (discards,
+        // mandatory triggers) and rejected replies fall back to Choose with no action budget left.
+        public static OcgReply Passive(OcgPrompt p, int attempt, IList<uint> announceCodes)
+        {
+            switch (p.Kind)
+            {
+                case OcgPromptKind.IdleCommand:
+                case OcgPromptKind.BattleCommand:
+                    if (attempt == 0 && p.CanEndPhase) return p.EndPhase();
+                    break;
+                case OcgPromptKind.EffectYesNo:
+                case OcgPromptKind.YesNo:
+                    return attempt % 2 == 0 ? p.No() : p.Yes();
+            }
+            return Choose(p, attempt, ActionsPerTurn, announceCodes);
+        }
+
         public static OcgReply Choose(OcgPrompt p, int attempt, int actionsThisTurn, IList<uint> announceCodes)
         {
             switch (p.Kind)

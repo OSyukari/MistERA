@@ -55,14 +55,19 @@ public sealed class DuelCardView : MonoBehaviour
     [SerializeField] scr_HoverableText defense;
     [SerializeField] scr_HoverableText counters;
     [SerializeField] GameObject statBackground;
-    [SerializeField] GameObject activationContour;
+    [Header("Play outline")]
+    [Tooltip("Stays enabled. Its Display toggle shows or hides it; size and style are set on the outline.")]
+    [SerializeField] UIOutline playOutline;
+    [Tooltip("The card can activate an effect.")]
+    [SerializeField] Color activateOutlineColor = new Color(1, 0.87f, 0);
+    [Tooltip("The card has only other commands: summon, set, attack, change position.")]
+    [SerializeField] Color commandOutlineColor = new Color(0.25f, 0.6f, 1);
 
     [Header("Prefab root (link arrows)")]
     [SerializeField] prefab_DuelCardView prefab;
 
     internal RectTransform Rect => (RectTransform)transform;
     internal prefab_DuelCardView Prefab => prefab;
-    internal GameObject ActivationContour => activationContour;
     internal Image Art => art;
     internal CardsDB.CardInfo BoundCard => boundCard;
     scr_HoverableText ActiveName => mode == DisplayMode.Small ? smallName : cardName;
@@ -102,6 +107,13 @@ public sealed class DuelCardView : MonoBehaviour
         view.gameObject.SetActive(true);
         view.SetMode(displayMode);
         return view;
+    }
+
+    // Yellow when the card can activate an effect, blue for its other commands.
+    internal void SetPlayOutline(bool playable, bool activates)
+    {
+        playOutline.Display = playable;
+        if (playable) playOutline.color = activates ? activateOutlineColor : commandOutlineColor;
     }
 
     internal void Fit()

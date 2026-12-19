@@ -11,6 +11,7 @@ using MistEra.Duels;
 public partial class CardsDB
 {
     [NonSerialized] private Dictionary<int, CardInfo> byId;
+    [NonSerialized] private Dictionary<int, int> byAlternateArt;
     [NonSerialized] private Dictionary<int, CardInfo> byOcgId, byEraocgId;
     [JsonIgnore] public FieldRegistry Fields { get; private set; }
 
@@ -62,7 +63,21 @@ public partial class CardsDB
     public CardInfo GetDefinition(int id)
     {
         if (byId == null) throw new InvalidOperationException("Card catalog is not prepared.");
+        if (byId.TryGetValue(id, out var card)) return card;
+        if (byAlternateArt != null && byAlternateArt.TryGetValue(id, out int baseId)) return byId[baseId];
         return byId[id];
+    }
+
+    public int ResolveBaseId(int id)
+    {
+        if (byAlternateArt == null) throw new InvalidOperationException("Card catalog is not prepared.");
+        return byAlternateArt.TryGetValue(id, out int baseId) ? baseId : id;
+    }
+
+    public bool TryResolveAlternateArt(int id, out int baseId)
+    {
+        if (byAlternateArt == null) throw new InvalidOperationException("Card catalog is not prepared.");
+        return byAlternateArt.TryGetValue(id, out baseId);
     }
 
     public bool TryGetByOcgId(int ocgId, out CardInfo card)
@@ -92,6 +107,7 @@ public partial class CardsDB
     private void PrepareDefinitions()
     {
         byId = null;
+        byAlternateArt = null;
         byOcgId = null;
         byEraocgId = null;
         Fields = null;
@@ -115,13 +131,16 @@ public partial class CardsDB
             LinkCounterpart(ocgIndex, ocgBorrowed, card.ocgId, card, "ocgId");
             LinkCounterpart(eraocgIndex, eraocgBorrowed, card.eraocgId, card, "eraocgId");
         }
-        var illustrations = new HashSet<int>();
+        var altToBase = new Dictionary<int, int>();
         foreach (var card in data)
         {
             if (card.alternateArt == null) continue;
             foreach (int print in card.alternateArt)
-                if (print <= 0 || index.ContainsKey(print) || !illustrations.Add(print))
+            {
+                if (print <= 0 || index.ContainsKey(print) || altToBase.ContainsKey(print))
                     throw new JsonSerializationException($"Invalid alternate illustration {print} on {card.id}.");
+                altToBase.Add(print, card.id);
+            }
         }
         DuelDecks.PrepareCopyLimits(data);
         // Resolve authored references before compiling any query or material candidates.
@@ -162,6 +181,7 @@ public partial class CardsDB
             }
         }
         byId = index;
+        byAlternateArt = altToBase;
         byOcgId = ocgIndex;
         byEraocgId = eraocgIndex;
         Fields = fields;

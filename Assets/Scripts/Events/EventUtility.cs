@@ -4339,6 +4339,38 @@ public static class EventUtility
 
                 }
                 return false;
+            case Event.EventEntry.ExecutionType.MindAlterCalmAndReduceBadwill:
+            {
+                if (exec.arguments == null || exec.arguments.Count < 3
+                    || !float.TryParse(exec.arguments[2], System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture, out var badwillReduction)
+                    || float.IsNaN(badwillReduction) || float.IsInfinity(badwillReduction)) return false;
+                if (!TryResolveExecTargets(owner, exec.arguments[0], out var mindTargets) || mindTargets == null || mindTargets.Count == 0)
+                    return false;
+                TryResolveExecTargets(owner, exec.arguments[1], out var mindActivators);
+                var mindActivator = mindActivators != null && mindActivators.Count > 0 ? mindActivators[0] : null;
+                foreach (var t in mindTargets)
+                    if (t != null) PermissionService.ApplyMindAlteration(t, mindActivator, badwillReduction);
+                return true;
+            }
+            case Event.EventEntry.ExecutionType.RecoverStaminaAndEnergy:
+            {
+                if (exec.arguments == null || exec.arguments.Count < 1) return false;
+                bool any = false;
+                for (int i = 0; i < exec.arguments.Count; i++)
+                {
+                    if (!TryResolveExecTargets(owner, exec.arguments[i], out var healTargets) || healTargets == null) continue;
+                    foreach (var t in healTargets)
+                    {
+                        if (t != null)
+                        {
+                            PermissionService.FullRecoverStaminaAndEnergy(t);
+                            any = true;
+                        }
+                    }
+                }
+                return any;
+            }
             case Event.EventEntry.ExecutionType.IncreaseRelationship:
             {
                 if (exec.arguments == null || exec.arguments.Count != 4

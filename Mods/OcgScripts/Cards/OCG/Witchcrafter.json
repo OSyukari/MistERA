@@ -62,6 +62,7 @@
     },
     {
       "id": 95245544, "ocgId": 95245544, "eraocgId": 2045, "category": 262412,
+      "eraCharacter": "era_duel_2045",
       "eraGender": "Female",
       "name": "Witchcrafter Pittore",
       "type": "Effect Monster",
@@ -122,6 +123,7 @@
     },
     {
       "id": 59851535, "ocgId": 59851535, "eraocgId": 2044, "category": 263188,
+      "eraCharacter": "era_duel_2044",
       "eraGender": "Female",
       "name": "Witchcrafter Potterie",
       "type": "Effect Monster",
@@ -176,6 +178,7 @@
     },
     {
       "id": 64756282, "ocgId": 64756282, "eraocgId": 2042, "category": 262148,
+      "eraCharacter": "era_duel_2042",
       "eraGender": "Female",
       "name": "Witchcrafter Genni",
       "type": "Effect Monster",
@@ -225,6 +228,7 @@
     },
     {
       "id": 58139997, "ocgId": 58139997, "eraocgId": 2047, "category": 262144,
+      "eraCharacter": "era_duel_2047",
       "eraGender": "Female",
       "name": "Witchcrafter Edel",
       "type": "Effect Monster",
@@ -343,6 +347,7 @@
     },
     {
       "id": 71074418, "ocgId": 71074418, "eraocgId": 2043, "category": 263184,
+      "eraCharacter": "era_duel_2043",
       "eraGender": "Female",
       "name": "Witchcrafter Golem Aruru",
       "type": "Effect Monster",

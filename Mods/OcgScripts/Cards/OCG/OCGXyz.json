@@ -1,73 +1,313 @@
-{"Cards":{"modules":{"OCGXyz":
 {
-  "order": 81,
-  "data": [
-    {
-      "id": 6195332, "ocgId": 6195332, "category": 33562656, "name": "Exstellarknight Constellar Ptolemy Ω7", "type": "XYZ Monster",
-      "references": {"tags": ["tellarknight", "Constellar"]},
-      "level": 7, "race": "Machine", "attribute": "LIGHT", "atk": 2700, "def": 2700,
-      "tags": ["tellarknight", "Constellar"], "recipe": { "kind": "Xyz", "min": 3, "max": 3 },
-      "abilities": [
-        {
-          "id": "shuffle", "from": "Monster", "timing": "Fast", "limit": "CopyTurn", "detach": 1,
-          "cost": { "zone": "Attached", "attachedToSelf": true }, "payTo": "Graveyard",
-          "target": { "zone": "Monster", "side": "Opponent" },
-          "steps": [{ "$type": "Rule", "kind": "ShuffleTargets" }]
-        }
-      ]
-    },
-    {
-      "id": 64626565, "ocgId": 64626565, "eraocgId": 54563, "category": 1090527232, "name": "Dark Ceruvim Irisfil", "type": "XYZ Monster",
-      "level": 8, "race": "Fairy", "attribute": "LIGHT", "atk": 800, "def": 2500, "tags": [],
-      "recipe": { "kind": "Xyz" },
-      "abilities": [
-        {
-          "id": "empower", "from": "Monster", "timing": "Trigger", "on": "Special",
-          "eventSelf": true, "requireProcedure": true,
-          "steps": [{ "$type": "Rule", "kind": "BoostXyz" }]
-        }
-      ]
-    },
-    {
-      "id": 28331069, "ocgId": 28331069, "eraocgId": 50544, "category": 2147745792, "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling", "type": "XYZ Monster",
-      "alternateArt": [28331070],
-      "level": 8, "race": "Dragon", "attribute": "LIGHT", "atk": 4500, "def": 3000, "tags": ["Photon", "Galaxy-Eyes"],
-      "recipe": { "kind": "Xyz", "min": 3, "max": 3 },
-      "abilities": [
-        {
-          "id": "photon", "from": "Monster", "timing": "Trigger", "on": "Special",
-          "eventSelf": true, "requireProcedure": true,
-          "steps": [{ "$type": "Overlay", "kind": "Photon", "use": "Choose",
-            "choice": { "zone": "Deck", "filter": { "tag": "Photon", "monster": true } } }]
-        },
-        {
-          "id": "silence", "from": "Monster", "timing": "Fast", "detach": 3,
-          "cost": { "zone": "Attached", "attachedToSelf": true }, "payTo": "Graveyard",
-          "steps": [{ "$type": "Overlay", "kind": "Tribute", "use": "Choose",
-            "choice": { "zone": "Monster", "faceUp": true, "excludeSelf": true } }]
-        }
-      ]
-    },
-    {
-      "id": 90448279, "ocgId": 90448279, "category": 1073741832, "name": "Divine Arsenal AA-ZEUS - Sky Thunder", "type": "XYZ Monster",
-      "alternateArt": [90448280, 90448281, 90448282],
-      "level": 12, "race": "Machine", "attribute": "LIGHT", "atk": 3000, "def": 3000, "tags": [],
-      "recipe": { "kind": "Xyz" },
-      "abilities": [
-        {
-          "id": "clear", "from": "Monster", "timing": "Fast", "detach": 2,
-          "requires": { "zone": "Monster", "also": ["BackRow"], "side": "Either", "excludeSelf": true },
-          "cost": { "zone": "Attached", "attachedToSelf": true }, "payTo": "Graveyard",
-          "steps": [{ "$type": "Rule", "kind": "ClearOthers" }]
-        },
-        {
-          "id": "attach", "from": "Monster", "timing": "Trigger", "on": "Destroyed",
-          "eventSide": "Mine", "destroyedOther": true, "limit": "CopyTurn",
-          "steps": [{ "$type": "Overlay", "kind": "Attach", "use": "Choose",
-            "choice": { "zone": "Deck", "also": ["Hand", "ExtraDeck"] } }]
-        }
-      ]
+  "Cards": {
+    "modules": {
+      "OCGXyz": {
+        "order": 81,
+        "data": [
+          {
+            "id": 6195332,
+            "ocgId": 6195332,
+            "category": 33562656,
+            "name": "Exstellarknight Constellar Ptolemy Ω7",
+            "type": "XYZ Monster",
+            "references": {
+              "tags": [
+                "tellarknight",
+                "Constellar"
+              ]
+            },
+            "level": 7,
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 2700,
+            "def": 2700,
+            "tags": [
+              "tellarknight",
+              "Constellar"
+            ],
+            "recipe": {
+              "kind": "Xyz",
+              "min": 3,
+              "max": 3
+            },
+            "abilities": [
+              {
+                "id": "shuffle",
+                "from": "Monster",
+                "timing": "Fast",
+                "limit": "CopyTurn",
+                "detach": 1,
+                "cost": {
+                  "zone": "Attached",
+                  "attachedToSelf": true
+                },
+                "payTo": "Graveyard",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "ShuffleTargets"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 64626565,
+            "ocgId": 64626565,
+            "eraocgId": 54563,
+            "category": 1090527232,
+            "name": "Dark Ceruvim Irisfil",
+            "type": "XYZ Monster",
+            "level": 8,
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 2500,
+            "tags": [],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": [
+              {
+                "id": "empower",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "BoostXyz"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 28331069,
+            "ocgId": 28331069,
+            "eraocgId": 50544,
+            "category": 2147745792,
+            "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
+            "type": "XYZ Monster",
+            "alternateArt": [
+              28331070
+            ],
+            "level": 8,
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 4500,
+            "def": 3000,
+            "tags": [
+              "Photon",
+              "Galaxy-Eyes"
+            ],
+            "recipe": {
+              "kind": "Xyz",
+              "min": 3,
+              "max": 3
+            },
+            "abilities": [
+              {
+                "id": "photon",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "steps": [
+                  {
+                    "$type": "Overlay",
+                    "kind": "Photon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Photon",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "silence",
+                "from": "Monster",
+                "timing": "Fast",
+                "detach": 3,
+                "cost": {
+                  "zone": "Attached",
+                  "attachedToSelf": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Overlay",
+                    "kind": "Tribute",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "faceUp": true,
+                      "excludeSelf": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 90448279,
+            "ocgId": 90448279,
+            "category": 1073741832,
+            "name": "Divine Arsenal AA-ZEUS - Sky Thunder",
+            "type": "XYZ Monster",
+            "alternateArt": [
+              90448280,
+              90448281,
+              90448282
+            ],
+            "level": 12,
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 3000,
+            "tags": [],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": [
+              {
+                "id": "clear",
+                "from": "Monster",
+                "timing": "Fast",
+                "detach": 2,
+                "requires": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either",
+                  "excludeSelf": true
+                },
+                "cost": {
+                  "zone": "Attached",
+                  "attachedToSelf": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "ClearOthers"
+                  }
+                ]
+              },
+              {
+                "id": "attach",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Mine",
+                "destroyedOther": true,
+                "limit": "CopyTurn",
+                "steps": [
+                  {
+                    "$type": "Overlay",
+                    "kind": "Attach",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Hand",
+                        "ExtraDeck"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 93039339,
+            "ocgId": 93039339,
+            "category": 1073741840,
+            "alternateArt": [
+              93039340
+            ],
+            "name": "Super Starslayer TY-PHON - Sky Crisis",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2900,
+            "def": 2900,
+            "level": 12,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 72167543,
+            "ocgId": 72167543,
+            "eraocgId": 41431,
+            "category": 24576,
+            "name": "Downerd Magician",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2100,
+            "def": 200,
+            "level": 4,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 62541668,
+            "ocgId": 62541668,
+            "eraocgId": 58077,
+            "category": 1090781188,
+            "name": "Number 77: The Seven Sins",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 4000,
+            "def": 3000,
+            "level": 12,
+            "tags": [
+              "Number"
+            ],
+            "archetype": "Number",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 91949988,
+            "ocgId": 91949988,
+            "eraocgId": 50630,
+            "category": 16384,
+            "name": "Gaia Dragon, the Thunder Charger",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 2600,
+            "def": 2100,
+            "level": 7,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          }
+        ]
+      }
     }
-  ]
+  }
 }
-}}}

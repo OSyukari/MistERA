@@ -18,6 +18,7 @@ public class CardDefinitionTests
     public void OcgTextAndEffects()
     {
         var catalog = DeckCatalog.Load(Path.Combine(Application.dataPath, "..", "Data", "Cards"));
+        DuelDeckChecks.CheckAlternatePrintResolution(catalog);
         var db = catalog.FromJson(@"{""main"":[],""extra"":[]}");
         DuelNameChecks.Run();
         DogmaSupportChecks.Run(db);
@@ -196,7 +197,9 @@ public class CardDefinitionTests
     public void DeckCopyOverlay()
     {
         EraSaveChecks.CheckCardImageSpritePortrait();
+        new DuelCanvasPrefabChecks().CatalogCardDragParentsGhostToRootCanvasOutsideNestedCanvasAndMask();
         RunDeckScreen();
+        DeckBuilderTextSearchAndClearQuery();
     }
 
     [Test]
@@ -208,6 +211,130 @@ public class CardDefinitionTests
         EndboardChecks.CheckActiveGoals(DuelCatalog.Current);
         RunDeckScreen(EndboardChecks.CheckNavigation);
     }
+
+    [Test]
+    public void DeckBuilderTextSearchAndClearQuery() => RunDeckScreen((builder, draft) =>
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var type = typeof(scr_Menu_DuelCanvas);
+        var ed = builder.editorSection;
+        var pageField = type.GetField("builderPage", flags);
+        pageField.SetValue(builder, System.Enum.Parse(pageField.FieldType, "Deck"));
+        type.GetMethod("SelectBuilderPage", flags).Invoke(builder, null);
+
+        scr_SelectableText tempClear = null;
+        if (ed.clearQueryButton == null)
+        {
+            tempClear = Object.Instantiate(ed.clearSearchButton, ed.clearSearchButton.transform.parent);
+            tempClear.optionID = 9999;
+            ed.clearQueryButton = tempClear;
+        }
+        try
+        {
+            type.GetMethod("DrawBuilderCatalog", flags).Invoke(builder, null);
+            Assert.AreEqual("搜索卡片", ed.searchSummaryLabel.replaceText);
+            Assert.AreEqual("搜索卡名字段与文字……", ((TMPro.TMP_Text)ed.searchBarInput.self_inputfield.placeholder).text);
+            Assert.AreEqual(ButtonValidator_States.Invalid, ed.clearQueryButton.Validator.State);
+
+            var catalog = DuelCatalog.Current;
+            var matchesName = type.GetMethod("MatchesBuilderText", flags);
+            var matchesText = type.GetMethod("MatchesBuilderCardText", flags);
+            var searchField = type.GetField("builderSearch", flags);
+            var dirtyField = type.GetField("catalogDirty", flags);
+            var cachedField = type.GetField("cachedCatalog", flags);
+            var searchingField = type.GetField("builderTextSearching", flags);
+            var tokenField = type.GetField("builderTextSearchToken", flags);
+            var conditionsField = type.GetField("conditions", flags);
+
+            // Find a deckable card with an English description phrase that does not match its name/fields.
+            CardsDB.CardInfo target = null;
+            string phrase = null;
+            foreach (var card in catalog.AllCards)
+            {
+                if (!DuelDecks.Deckable(card) || string.IsNullOrWhiteSpace(card.desc) || card.desc.Length < 18) continue;
+                string candidate = card.desc.Substring(0, System.Math.Min(18, card.desc.Length)).Trim();
+                if (candidate.Length < 8) continue;
+                searchField.SetValue(builder, candidate);
+                if (!(bool)matchesName.Invoke(builder, new object[] { card }) &&
+                    (bool)matchesText.Invoke(builder, new object[] { card, candidate }))
+                {
+                    target = card;
+                    phrase = candidate;
+                    break;
+                }
+            }
+            Assert.IsNotNull(target, "Expected at least one deckable card with searchable description text.");
+
+            // Run synchronous name/field pass first, then step the async card text search to completion.
+            searchField.SetValue(builder, phrase);
+            ed.searchBarInput.self_inputfield.SetTextWithoutNotify(phrase);
+            dirtyField.SetValue(builder, true);
+            type.GetMethod("DrawBuilderCatalog", flags).Invoke(builder, null);
+            Assert.AreEqual(ButtonValidator_States.Valid, ed.clearQueryButton.Validator.State);
+
+            var results = (List<CardsDB.CardInfo>)cachedField.GetValue(builder);
+            int initialCount = results.Count;
+            var initialIds = results.Select(c => c.id).ToArray();
+            CollectionAssert.DoesNotContain(initialIds, target.id);
+
+            int token = (int)tokenField.GetValue(builder);
+            searchingField.SetValue(builder, true);
+            var runText = type.GetMethod("RunBuilderTextSearch", flags);
+            var snapshot = type.GetMethod("SnapshotCardFilters", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new[] { conditionsField.GetValue(builder) });
+            var enumerator = (System.Collections.IEnumerator)runText.Invoke(builder,
+                new object[] { catalog, phrase, null, snapshot, token });
+            while (enumerator.MoveNext()) { }
+
+            Assert.IsFalse((bool)searchingField.GetValue(builder));
+            CollectionAssert.AreEqual(initialIds, results.Take(initialCount).Select(c => c.id).ToArray());
+            CollectionAssert.Contains(results.Skip(initialCount).Select(c => c.id).ToArray(), target.id);
+            CollectionAssert.AllItemsAreUnique(results.Select(c => c.id).ToArray());
+
+            // In zh-cn, standard OCG cards without inline card.desc still match English text from LocalCardText when available.
+            var albaz = catalog.AllCards.FirstOrDefault(c => c.id == 68468459 && string.IsNullOrEmpty(c.desc));
+            string cdbPath = Path.Combine(System.Environment.GetEnvironmentVariable("MDPRO3_HOME") ?? @"D:\Game\MDPro3",
+                "Data", "locales", "en-US", "cards.cdb");
+            if (albaz != null && File.Exists(cdbPath))
+            {
+                Assert.IsTrue((bool)matchesText.Invoke(builder, new object[] { albaz, "Fusion Summon" }),
+                    "Expected standard OCG card to match English card text while UI is zh-cn.");
+            }
+
+            // Changing the search text interrupts an in-progress text search.
+            int interruptedToken = (int)tokenField.GetValue(builder);
+            searchingField.SetValue(builder, true);
+            var interrupted = (System.Collections.IEnumerator)runText.Invoke(builder,
+                new object[] { catalog, phrase, null, snapshot, interruptedToken });
+            type.GetMethod("QueueBuilderSearch", flags).Invoke(builder, new object[] { "other" });
+            Assert.IsFalse((bool)searchingField.GetValue(builder));
+            Assert.IsFalse(interrupted.MoveNext());
+
+            // Clicking [ X ] clears the input and query while keeping active filters intact.
+            var conditions = (System.Collections.IDictionary)conditionsField.GetValue(builder);
+            var filterType = conditionsField.FieldType.GetGenericArguments()[0];
+            conditions[System.Enum.Parse(filterType, "Attribute")] = new HashSet<string> { "DARK" };
+            ed.searchBarInput.self_inputfield.SetTextWithoutNotify(phrase);
+            searchField.SetValue(builder, phrase);
+            type.GetMethod("BindBuilderClearQueryButton", flags).Invoke(builder, null);
+            Assert.AreEqual(ButtonValidator_States.Valid, ed.clearQueryButton.Validator.State);
+            ExecuteEvents.Execute(ed.clearQueryButton.gameObject,
+                new PointerEventData(null) { button = PointerEventData.InputButton.Left },
+                ExecuteEvents.pointerClickHandler);
+            Assert.AreEqual("", ed.searchBarInput.self_inputfield.text);
+            Assert.AreEqual("", (string)searchField.GetValue(builder));
+            Assert.AreEqual(ButtonValidator_States.Invalid, ed.clearQueryButton.Validator.State);
+            Assert.AreEqual(1, conditions.Count);
+        }
+        finally
+        {
+            if (tempClear != null)
+            {
+                ed.clearQueryButton = null;
+                Object.DestroyImmediate(tempClear.gameObject);
+            }
+        }
+    });
 
     private static void RunDeckScreen(System.Action<scr_Menu_DeckBuilder, DuelDecks.Draft> check = null)
     {

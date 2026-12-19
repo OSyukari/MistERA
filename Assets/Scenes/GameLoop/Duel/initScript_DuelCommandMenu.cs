@@ -12,9 +12,14 @@ public sealed class initScript_DuelCommandMenu : MonoBehaviour
     public RectTransform commandsContent;
     public RectTransform closeInfoRow;
 
+    [Tooltip("Short title in the close row (the card name). Hidden when the menu has none.")]
+    public scr_HoverableText title;
+
     [Header("Buttons")]
     public scr_SelectableText closeInfoButton;
     public scr_SelectableText confirmLeaveButton;
+    [Tooltip("Spawned once per command row in commandsContent.")]
+    public scr_SelectableText commandButtonPrefab;
 
     // MenuBounds supplies the maximum size. Measure only after binding rows at their final width.
     public void FitMatchCommands(RectTransform decisionTitle, RectTransform cardInfo, Vector2? click)

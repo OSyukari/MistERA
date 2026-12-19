@@ -43,6 +43,8 @@ public abstract partial class scr_Menu_DuelCanvas
     private int ocgDebugDstSeat = -1;
     private CardZone ocgDebugDstZone;
     private int ocgDebugDstColumn;
+    // The open command menu was opened from a pile view: the pile stays open behind it.
+    private bool ocgCommandOverPile;
 
     private void ClearOcgDebugFocus()
     {
@@ -168,7 +170,10 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     // Duels (Practice or NPC, normal or Dark) whose every card runs on the core use OcgDuelHost.
-    private bool TryStartOcgDuel(DuelDecks.Entry first, DuelDecks.Entry second, bool practice, bool dark, Character_Trainable opponent = null)
+    // An opening hand (the deck builder's test hand) makes seat 0 go first holding those cards, with
+    // openingSize - openingHand.Length more drawn at random, against a passive bot.
+    private bool TryStartOcgDuel(DuelDecks.Entry first, DuelDecks.Entry second, bool practice, bool dark, Character_Trainable opponent = null,
+        uint[] openingHand = null, int openingSize = 0)
     {
         if (first == null || second == null) return false;
         if (!EnsureOcgLibrary()) return false;
@@ -191,7 +196,7 @@ public abstract partial class scr_Menu_DuelCanvas
             mains[seat] = main.ToArray();
             extras[seat] = extra.ToArray();
         }
-        int firstSeat = firstChoice == 2 ? Random.Range(0, 2) : firstChoice;
+        int firstSeat = openingHand != null ? 0 : firstChoice == 2 ? Random.Range(0, 2) : firstChoice;
         var linkedGenders = duelRoster != null ? duelRoster.SnapshotGenderStrings() : null;
         var genders = OcgDuelHost.GenderTable(allCodes, linkedGenders);
         var duelistCodes = new int[2];
@@ -212,11 +217,15 @@ public abstract partial class scr_Menu_DuelCanvas
             if (g1 != OcgEraCards.GenderNone) genders[p1Card] = g1;
         }
         var host = new OcgDuelHost((uint)Random.Range(1, int.MaxValue), mains, extras, firstSeat, false, true,
-            genders: genders, dark: dark, duelistCodes: duelistCodes)
+            genders: genders, dark: dark, duelistCodes: duelistCodes,
+            startHands: openingHand != null ? new[] { openingSize, 5 } : null,
+            topCards: openingHand != null ? new[] { openingHand, null } : null)
         {
-            Practice = practice, OpponentRefId = opponent?.RefID ?? -1, FirstModule = deckChoice[0], SecondModule = deckChoice[1], Art = art
+            Practice = practice, Transient = openingHand != null,
+            OpponentRefId = opponent?.RefID ?? -1, FirstModule = deckChoice[0], SecondModule = deckChoice[1], Art = art
         };
-        host.Level[1] = PracticeBotLevel;       // practice setup's CPU strength button
+        // Practice setup's CPU strength button. The test hand opponent never acts.
+        host.Level[1] = openingHand != null ? OcgBotLevel.Passive : PracticeBotLevel;
         ocgHost = host;
         AttachOcgEvents(host);
         scr_System_CampaignManager.current.SetOcgDuelHost(host);    // saved and restored with the campaign
@@ -234,6 +243,20 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             duelRoster.BindDuelist(0, duelPlayer.RefID);
             if (host.OpponentRefId >= 0) duelRoster.BindDuelist(1, host.OpponentRefId);
+        }
+        if (host.Duel != null)
+        {
+            host.Duel.EraSource = (key, corePlayer, code) =>
+            {
+                if (key == "opp_permission_count")
+                {
+                    int ownerSeat = host.CoreToSeat(corePlayer);
+                    var owner = duelRoster?.ResolveDuelist(ownerSeat) ?? (ownerSeat == 0 ? duelPlayer : null);
+                    var opp = duelRoster?.ResolveDuelist(1 - ownerSeat);
+                    return PermissionService.CountGrantedPermissions(opp, owner);
+                }
+                return 0;
+            };
         }
     }
 
@@ -415,18 +438,15 @@ public abstract partial class scr_Menu_DuelCanvas
         set { PlayerPrefs.SetInt(PracticeBotLevelKey, (int)value); PlayerPrefs.Save(); }
     }
 
-    private void DrawPracticeBotLevel()
+    // Practice has no opponent to pick: the setup's opponent dropdown lists the CPU strengths instead.
+    private static int PracticeBotOptions(List<string> labels)
     {
-        var level = PracticeBotLevel;
-        string name = DuelText(level == OcgBotLevel.Easy ? "bot_easy" : "bot_medium");
-        BindButton(SetupCanvas.settings.settingsRoot, SetupCanvas.settings.selectDuelistButton,
-            string.Format(DuelText("bot_level"), name), () =>
-            {
-                int i = System.Array.IndexOf(PracticeBotLevels, PracticeBotLevel);
-                PracticeBotLevel = PracticeBotLevels[(i + 1) % PracticeBotLevels.Length];
-                DrawPracticeBotLevel();
-            }, DuelText("bot_level_hint"));
+        foreach (var level in PracticeBotLevels)
+            labels.Add(string.Format(DuelText("bot_level"), DuelText(level == OcgBotLevel.Easy ? "bot_easy" : "bot_medium")));
+        return System.Array.IndexOf(PracticeBotLevels, PracticeBotLevel);
     }
+
+    private static void SetPracticeBotLevel(int index) => PracticeBotLevel = PracticeBotLevels[index];
 
     // The bot plays one main action at a time with a pause and a redraw between, so the player can follow it.
     private const float OcgBotPause = 0.5f;
@@ -465,8 +485,12 @@ public abstract partial class scr_Menu_DuelCanvas
         DrawOcgSidebar(host);
         var board = BoardCanvas;
         board.matchActionsRow.gameObject.SetActive(true);
-        BindButton(board.matchActionsRow, board.matchBack, DuelText("step_away"), StepAwayFromDuel, DuelText("step_away_hint"));
+        // A test hand duel is not saved, so it cannot be left to resume later.
+        if (host.Transient) board.matchBack.gameObject.SetActive(false);
+        else BindButton(board.matchActionsRow, board.matchBack, DuelText("step_away"), StepAwayFromDuel, DuelText("step_away_hint"));
         if (host.Finished) BindButton(board.matchActionsRow, board.leave, DuelText("done"), EndDuel);
+        else if (host.Transient)
+            BindButton(board.matchActionsRow, board.leave, DuelText("end_test"), AskToSurrender, DuelText("end_test_hint"));
         else BindButton(board.matchActionsRow, board.leave, DuelText("leave"), AskToSurrender, DuelText("leave_hint"));
         if (host.BotTurn && !ocgPacing && runner != null) runner.StartCoroutine(PaceOcgBot(host));
     }
@@ -719,6 +743,130 @@ public abstract partial class scr_Menu_DuelCanvas
     private static string OcgEffectLabel(uint description) =>
         description >= 0x10 ? string.Format(CoreLabel("effect_n"), (description & 0xf) + 1) : Caption("effect");
 
+    // Effect yes/no. Descriptions 0 (single quick trigger) and 221 (single optional trigger) are the core's trigger asks:
+    // worded as ygopro does, with the event that raised it and the zone the card is in. Others keep the plain question.
+    private static string OcgEffectQuestion(OcgDuelHost host, OcgPrompt p)
+    {
+        if (p.Description != 0 && p.Description != 221) return OcgCardName(p.Card.Code) + " · " + CoreLabel("question");
+        string ask = string.Format(CoreLabel(p.Description == 221 ? "trigger_ask" : "effect_ask"), OcgZoneName(p.Card), OcgCardName(p.Card.Code));
+        string evt = OcgEventLine(host.LastEvent);
+        if (evt != null) ask = string.Format(CoreLabel("event_lead"), evt, ask);
+        return p.Description == 221 ? ask + "\n" + CoreLabel("trigger_later") : ask;
+    }
+
+    private static string OcgZoneName(OcgCardRef c)
+    {
+        switch (c.Location & ~OcgLocation.Overlay)
+        {
+            case OcgLocation.Hand: return CoreLabel("zone_hand");
+            case OcgLocation.MZone: return CoreLabel("zone_monster");
+            case OcgLocation.SZone: return CoreLabel(c.Sequence == 5 ? "zone_field" : "zone_spell");
+            case OcgLocation.Grave: return CoreLabel("zone_grave");
+            case OcgLocation.Removed: return CoreLabel("zone_banished");
+            case OcgLocation.Deck: return CoreLabel("zone_deck");
+            case OcgLocation.Extra: return CoreLabel("zone_extra");
+        }
+        return CoreLabel("zone_field_any");
+    }
+
+    private const uint ReasonDestroy = 0x1, ReasonRelease = 0x2, ReasonBattle = 0x20, ReasonDiscard = 0x4000;
+
+    // The host's latest event as a short sentence, or null when there is none to name.
+    private static string OcgEventLine(OcgEventInfo e)
+    {
+        string card = e.Code != 0 ? OcgCardName(e.Code) : null;
+        string seat = "P" + (e.Seat + 1);
+        switch (e.Kind)
+        {
+            case OcgMsg.Summoned: return CoreLabel("ev_summoned");
+            case OcgMsg.SpSummoned: return CoreLabel("ev_spsummoned");
+            case OcgMsg.FlipSummoned: return CoreLabel("ev_flipsummoned");
+            case OcgMsg.Chaining: return string.Format(CoreLabel("ev_chaining"), card);
+            case OcgMsg.PosChange: return string.Format(CoreLabel("ev_poschange"), card);
+            case OcgMsg.Draw: return string.Format(CoreLabel("ev_draw"), seat);
+            case OcgMsg.Attack: return CoreLabel("ev_attack");
+            case OcgMsg.Damage: return string.Format(CoreLabel("ev_damage"), seat, e.Value);
+            case OcgMsg.Recover: return string.Format(CoreLabel("ev_recover"), seat, e.Value);
+            case OcgMsg.NewPhase: return CoreLabel("ev_phase_" + OcgPhaseStage(e.Value));
+            case OcgMsg.Move:
+                if ((e.Reason & ReasonDestroy) != 0) return string.Format(CoreLabel((e.Reason & ReasonBattle) != 0 ? "ev_battle_destroyed" : "ev_destroyed"), card);
+                if ((e.Reason & ReasonRelease) != 0) return string.Format(CoreLabel("ev_released"), card);
+                if ((e.Reason & ReasonDiscard) != 0) return string.Format(CoreLabel("ev_discarded"), card);
+                switch (e.To)
+                {
+                    case OcgLocation.Grave: return string.Format(CoreLabel("ev_to_grave"), card);
+                    case OcgLocation.Removed:
+                        return (e.Position & OcgPosition.FaceDown) != 0 ? CoreLabel("ev_banished_facedown") : string.Format(CoreLabel("ev_banished"), card);
+                    case OcgLocation.Hand: return string.Format(CoreLabel("ev_to_hand"), card);
+                    case OcgLocation.Deck: return CoreLabel("ev_to_deck");
+                    case OcgLocation.Extra: return CoreLabel("ev_to_extra");
+                }
+                return null;
+        }
+        return null;
+    }
+
+    // An activation row's tooltip: the card's full effect text, as the sidebar shows it.
+    private static string OcgEffectTip(OcgCardRef c)
+    {
+        var card = OcgCard(c.Code);
+        return card != null ? Description(card) : null;
+    }
+
+    private static string OcgChainLinkLine(OcgDuelHost host, OcgChainLink link) =>
+        "P" + (host.CoreToSeat(link.Controller) + 1) + " · " + OcgCardName(link.Code) + " · " + OcgEffectLabel(link.Description);
+
+    // Every chain link, newest first, numbered as on the chain.
+    private static string OcgChainTip(OcgDuelHost host)
+    {
+        var chain = host.Board.Chain;
+        string tip = Caption("chain");
+        for (int i = chain.Count - 1; i >= 0; i--)
+            tip += "\n" + (i + 1) + " · " + OcgChainLinkLine(host, chain[i]);
+        return tip + "\n\n" + CoreLabel("source_hint");
+    }
+
+    // The newest chain link's card: its board slot when it is still there, plus the catalog card as a fallback.
+    private void OcgChainSource(OcgDuelHost host, out int slot, out Card card)
+    {
+        var chain = host.Board.Chain;
+        slot = -1;
+        card = null;
+        if (chain.Count == 0) return;
+        var top = chain[chain.Count - 1];
+        card = OcgCard(top.Code);
+        slot = OcgSlot(host, new OcgCardRef { Code = top.Code, Controller = top.Controller, Location = top.Location, Sequence = top.Sequence });
+    }
+
+    // What an open response answers: the newest chain link, else the latest summon this phase, else the timing.
+    // The core does not say why it opened the window, so the summon case is read back from the log.
+    private string OcgResponseTitle(OcgDuelHost host, BoardCard[] cards, int stage, out string tip, out int slot, out Card card)
+    {
+        tip = null;
+        slot = -1;
+        card = null;
+        var chain = host.Board.Chain;
+        if (chain.Count > 0)
+        {
+            tip = OcgChainTip(host);
+            OcgChainSource(host, out slot, out card);
+            return string.Format(CoreLabel("response_chain"), OcgChainLinkLine(host, chain[chain.Count - 1]));
+        }
+        for (int i = host.Log.Count - 1; i >= 0; i--)
+        {
+            var e = host.Log[i];
+            if (e.Kind == OcgMsg.NewTurn || e.Kind == OcgMsg.NewPhase || e.Kind == OcgMsg.Chaining) break;
+            if (e.Kind != OcgMsg.Summoning && e.Kind != OcgMsg.SpSummoning && e.Kind != OcgMsg.FlipSummoning) continue;
+            card = OcgCard(e.Code);
+            for (int s = 0; s < cards.Length; s++)
+                if (cards[s].zone == CardZone.Monster && cards[s].card != null && cards[s].card.id == (int)e.Code) { slot = s; break; }
+            string line = OcgLogLine(e);
+            tip = line + "\n\n" + CoreLabel("source_hint");
+            return string.Format(CoreLabel("response_event"), line);
+        }
+        return string.Format(CoreLabel("response_timing"), "P" + (host.CoreToSeat(host.Board.TurnPlayer) + 1), phaseCodes[stage]);
+    }
+
     private void SendOcgReply(OcgReply reply)
     {
         var host = ocgHost;
@@ -764,19 +912,22 @@ public abstract partial class scr_Menu_DuelCanvas
 
         // ---- read the prompt ----
         var commands = new Dictionary<int, List<(string label, OcgReply reply, string tip)>>();
+        var activations = new HashSet<int>();                // slots with an effect activation among their commands
         var phases = new (string label, OcgReply reply)[phaseCodes.Length];
         var hasPhase = new bool[phaseCodes.Length];
         var choices = new List<(string label, OcgReply reply)>();
+        var positions = new List<(string label, OcgReply reply)>();   // listed in the command menu, not the decision panel
         var pickSlots = new Dictionary<int, int>();       // slot -> index into Cards (or Cards.Count + Selected index)
         string prompt = null;
         bool picking = false, placing = false, responding = false;
 
-        void Command(OcgCardRef c, string label, OcgReply reply, string tip = null)
+        void Command(OcgCardRef c, string label, OcgReply reply, string tip = null, bool activates = false)
         {
             int slot = OcgSlot(host, c);
             if (slot < 0) return;
             if (!commands.TryGetValue(slot, out var list)) commands[slot] = list = new List<(string, OcgReply, string)>();
             list.Add((label, reply, tip));
+            if (activates) activations.Add(slot);
         }
         void Phase(int stage, OcgReply reply)
         {
@@ -790,18 +941,24 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 case OcgPromptKind.IdleCommand:
                     for (int i = 0; i < p.Summonable.Count; i++) Command(p.Summonable[i], BoardLabel("Normal summon"), p.Summon(i));
-                    for (int i = 0; i < p.SpSummonable.Count; i++) Command(p.SpSummonable[i], Caption("summon"), p.SpSummon(i));
+                    for (int i = 0; i < p.SpSummonable.Count; i++)
+                    {
+                        // Extra deck summons are highlighted like activations.
+                        int source = OcgSlot(host, p.SpSummonable[i]);
+                        Command(p.SpSummonable[i], Caption("summon"), p.SpSummon(i),
+                            activates: source >= 0 && cards[source].zone == CardZone.ExtraDeck);
+                    }
                     for (int i = 0; i < p.Repositionable.Count; i++) Command(p.Repositionable[i], BoardLabel("Change position"), p.Reposition(i));
                     for (int i = 0; i < p.MSettable.Count; i++) Command(p.MSettable[i], BoardLabel("Set"), p.SetMonster(i));
                     for (int i = 0; i < p.SSettable.Count; i++) Command(p.SSettable[i], BoardLabel("Set"), p.SetSpellTrap(i));
                     for (int i = 0; i < p.Activatable.Count; i++)
-                        Command(p.Activatable[i].Card, OcgEffectLabel(p.Activatable[i].Description), p.Activate(i));
+                        Command(p.Activatable[i].Card, OcgEffectLabel(p.Activatable[i].Description), p.Activate(i), OcgEffectTip(p.Activatable[i].Card), true);
                     if (p.CanBattlePhase) Phase(3, p.BattlePhase());
                     if (p.CanEndPhase) Phase(5, p.EndPhase());
                     break;
                 case OcgPromptKind.BattleCommand:
                     for (int i = 0; i < p.Activatable.Count; i++)
-                        Command(p.Activatable[i].Card, OcgEffectLabel(p.Activatable[i].Description), p.Activate(i));
+                        Command(p.Activatable[i].Card, OcgEffectLabel(p.Activatable[i].Description), p.Activate(i), OcgEffectTip(p.Activatable[i].Card), true);
                     for (int i = 0; i < p.Attackers.Count; i++)
                         Command(p.Attackers[i].Card, p.Attackers[i].DirectAttack ? BoardLabel("Direct attack") : Caption("attack"), p.Attack(i));
                     if (p.CanMain2) Phase(4, p.Main2());
@@ -810,7 +967,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 case OcgPromptKind.SelectChain:
                     responding = true;
                     for (int i = 0; i < p.Activatable.Count; i++)
-                        Command(p.Activatable[i].Card, OcgEffectLabel(p.Activatable[i].Description), p.Chain(i));
+                        Command(p.Activatable[i].Card, OcgEffectLabel(p.Activatable[i].Description), p.Chain(i), OcgEffectTip(p.Activatable[i].Card), true);
                     break;
                 case OcgPromptKind.SelectCard:
                 case OcgPromptKind.SelectTribute:
@@ -831,7 +988,7 @@ public abstract partial class scr_Menu_DuelCanvas
                     break;
                 case OcgPromptKind.EffectYesNo:
                 case OcgPromptKind.YesNo:
-                    prompt = (p.Kind == OcgPromptKind.EffectYesNo ? OcgCardName(p.Card.Code) + " · " : "") + CoreLabel("question");
+                    prompt = p.Kind == OcgPromptKind.EffectYesNo ? OcgEffectQuestion(host, p) : CoreLabel("question");
                     choices.Add((CoreLabel("yes"), p.Yes()));
                     choices.Add((CoreLabel("no"), p.No()));
                     break;
@@ -855,10 +1012,10 @@ public abstract partial class scr_Menu_DuelCanvas
                     break;
                 case OcgPromptKind.SelectPosition:
                     prompt = OcgCardName(p.Card.Code) + " · " + CoreLabel("position");
-                    if ((p.Mask & OcgPosition.FaceUpAttack) != 0) choices.Add((Caption("faceup attack"), p.Position(OcgPosition.FaceUpAttack)));
-                    if ((p.Mask & OcgPosition.FaceUpDefense) != 0) choices.Add((Caption("faceup defense"), p.Position(OcgPosition.FaceUpDefense)));
-                    if ((p.Mask & OcgPosition.FaceDownDefense) != 0) choices.Add((CoreLabel("facedown defense"), p.Position(OcgPosition.FaceDownDefense)));
-                    if ((p.Mask & OcgPosition.FaceDownAttack) != 0) choices.Add((CoreLabel("facedown attack"), p.Position(OcgPosition.FaceDownAttack)));
+                    if ((p.Mask & OcgPosition.FaceUpAttack) != 0) positions.Add((Caption("faceup attack"), p.Position(OcgPosition.FaceUpAttack)));
+                    if ((p.Mask & OcgPosition.FaceUpDefense) != 0) positions.Add((Caption("faceup defense"), p.Position(OcgPosition.FaceUpDefense)));
+                    if ((p.Mask & OcgPosition.FaceDownDefense) != 0) positions.Add((CoreLabel("facedown defense"), p.Position(OcgPosition.FaceDownDefense)));
+                    if ((p.Mask & OcgPosition.FaceDownAttack) != 0) positions.Add((CoreLabel("facedown attack"), p.Position(OcgPosition.FaceDownAttack)));
                     break;
                 case OcgPromptKind.RockPaperScissors:
                     prompt = CoreLabel("hand");
@@ -873,6 +1030,12 @@ public abstract partial class scr_Menu_DuelCanvas
                 decisionWindow = BoardWindow.Roles;
                 boardWindow = BoardWindow.Roles;
             }
+            // Positions open the command menu; closing a pile or the dismiss overlay returns to it.
+            if (positions.Count > 0)
+            {
+                decisionWindow = BoardWindow.Position;
+                if (boardWindow == BoardWindow.None) boardWindow = BoardWindow.Position;
+            }
             if (responding && decisionWindow == BoardWindow.None)
             {
                 decisionWindow = BoardWindow.Responses;
@@ -883,6 +1046,8 @@ public abstract partial class scr_Menu_DuelCanvas
 
         // ---- picking ----
         bool CanPick(int slot) => pickSlots.ContainsKey(slot);
+        // Pick refuses another card once a card selection holds its maximum; only its picks stay clickable.
+        bool PicksFull(int slot) => p.Kind == OcgPromptKind.SelectCard && ocgPicks.Count >= p.Max && Number(slot) == 0;
         int Number(int slot)
         {
             if (!pickSlots.TryGetValue(slot, out int index)) return 0;
@@ -958,9 +1123,25 @@ public abstract partial class scr_Menu_DuelCanvas
         void Reset()
         {
             if (boardWindow is BoardWindow.Pile or BoardWindow.Chain or BoardWindow.Exit) { CancelBoardInput(); return; }
+            // Closing a card's menu over a pile returns to the pile.
+            if (boardWindow == BoardWindow.Command && ocgCommandOverPile)
+            {
+                ocgCommandOverPile = false;
+                boardWindow = BoardWindow.Pile;
+                boardFocus = -1;
+                DrawBoard(true);
+                return;
+            }
             boardWindow = decisionFolded || decisionWindow == BoardWindow.None ? BoardWindow.None : decisionWindow;
             boardFocus = -1;
             DrawBoard(true);
+        }
+        void ClosePileUnderCommand()
+        {
+            ocgCommandOverPile = false;
+            boardWindow = BoardWindow.Pile;
+            boardFocus = -1;
+            CancelBoardInput();
         }
         void Show(BoardWindow window)
         {
@@ -969,12 +1150,14 @@ public abstract partial class scr_Menu_DuelCanvas
                 decisionWindow = window;
                 decisionFolded = false;
             }
+            if (window is BoardWindow.Pile or BoardWindow.Chain or BoardWindow.DebugBrowse) folderFolded = false;
             boardWindow = window;
             DrawBoard(window != BoardWindow.None);
         }
         void MenuAt(int slot)
         {
             if (!commands.ContainsKey(slot)) { PreviewBoardSlot(slot); return; }
+            if (boardWindow != BoardWindow.Command) ocgCommandOverPile = boardWindow == BoardWindow.Pile;
             boardFocus = slot;
             Show(BoardWindow.Command);
         }
@@ -1033,7 +1216,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
         void Decorate(GameObject tile, string frame, string icon, bool playable, bool eligible,
             int number, bool dim, string iconLabel = null, int side = 0, bool defending = false,
-            int? stat = null, CardZone zone = CardZone.None, bool thumbnail = false)
+            int? stat = null, CardZone zone = CardZone.None, bool thumbnail = false, bool activates = false)
         {
             var entry = boardTiles[tile];
             bool opponent = side == 1;
@@ -1041,7 +1224,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (zone != CardZone.None && (frame == "Monster" || frame == "Spell")) entry.SetZoneOwner(frame, opponent);
             foreach (string child in tileDecorations) entry.Visible(child, child == frame || child == icon);
             if (entry.view != null)
-                entry.view.transform.Find("ActivationContour").gameObject.SetActive(playable && !eligible && number == 0);
+                entry.view.SetPlayOutline(playable && !eligible && number == 0, activates);
             foreach (string marker in tileOutlines)
             {
                 bool show = !thumbnail && (marker == "Target" ? eligible && number == 0 : marker == "Chosen" && number > 0);
@@ -1097,17 +1280,19 @@ public abstract partial class scr_Menu_DuelCanvas
             Decorate(tile, frame, known ? null : "Concealed", !picking && !placing && commands.ContainsKey(slot),
                 legal, placing ? 0 : Number(slot), (placing || picking) && !legal,
                 side: item.seat, defending: item.defending, zone: item.zone,
-                stat: known && !item.set && item.zone == CardZone.Monster ? (item.defending ? item.defense : item.attack) : null);
+                stat: known && !item.set && item.zone == CardZone.Monster ? (item.defending ? item.defense : item.attack) : null,
+                activates: activations.Contains(slot));
         }
         void Pile(Transform row, int seat, CardZone zone)
         {
             int count = 0, preview = -1;
-            bool legal = false, target = false;
+            bool legal = false, target = false, activates = false;
             for (int i = 0; i < cards.Length; i++)
             {
                 if (cards[i].zone != zone || cards[i].seat != seat) continue;
                 count++;
                 legal |= commands.ContainsKey(i);
+                activates |= activations.Contains(i);
                 target |= picking && CanPick(i);
                 if ((zone == CardZone.Graveyard || zone == CardZone.Banished) && (preview < 0 || cards[preview].order < cards[i].order))
                     preview = i;
@@ -1126,7 +1311,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 concealed: preview >= 0 && (cards[preview].set || cards[preview].card == null), boardSlot: preview);
             string icon = zone == CardZone.Graveyard ? "Grave" : zone == CardZone.Banished ? "Exile" : "Stack";
             Decorate(tile, "Spell", preview >= 0 ? null : icon, legal && !picking && !placing, target, 0,
-                placing || picking && !target, label, seat, zone: zone);
+                placing || picking && !target, label, seat, zone: zone, activates: activates);
         }
         int FindSlot(int seat, CardZone zone, int column)
         {
@@ -1267,19 +1452,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 p.Min == p.Max ? p.Min.ToString() : p.Min + "–" + p.Max;
             return string.Format(Caption("choose"), ocgPicks.Count, need);
         }
-        void PickControls(Transform container, bool inPicker)
-        {
-            if (p.Kind != OcgPromptKind.SelectUnselect)
-            {
-                AddRow(container, PickCount());
-                if (CanConfirm()) BindButton(container, inPicker ? board.picker.pickConfirmButton : board.headerConfirm, Caption("ok"), Confirm);
-            }
-            else if (p.Finishable)
-                BindButton(container, inPicker ? board.picker.pickConfirmButton : board.headerConfirm, CoreLabel("finish"), () => SendOcgReply(p.Finish()));
-            if (inPicker && fieldPick) BindButton(container, board.picker.pickFieldButton, Caption("field"), () => CancelBoardInput());
-            if (!inPicker && listPick) BindButton(container, board.headerOptions, Caption("options"), () => Show(BoardWindow.Choices));
-            if (p.Cancelable) BindButton(container, inPicker ? board.picker.pickBackButton : board.headerBack, Caption("back"), () => SendOcgReply(p.Cancel()));
-        }
+        // Status only. Every prompt, its controls and its answers live in the decision panel.
         void DrawHeader()
         {
             var hdr = board.headerRow;
@@ -1298,107 +1471,196 @@ public abstract partial class scr_Menu_DuelCanvas
                 return;
             }
             if (!human) { AddRow(hdr, CoreLabel("core_waiting")); return; }
-            if (placing)
-            {
-                AddRow(hdr, ColorDuelSeats(prompt));
-                if (ocgPlaced.Count > 0) BindButton(hdr, board.undoPlacement, Caption("undo"), () => { ocgPlaced.Clear(); DrawBoard(); });
-                return;
-            }
-            if (picking)
-            {
-                AddRow(hdr, ColorDuelSeats(prompt ?? Caption("on field")));
-                PickControls(hdr, false);
-                return;
-            }
             var pb0 = host.Board.Players[host.SeatToCore(0)];
             var pb1 = host.Board.Players[host.SeatToCore(1)];
-            AddRow(hdr, ColorDuelSeats(prompt ?? BoardLabel("Turn") + " " + host.Board.Turn + " · P" + (host.CoreToSeat(host.Board.TurnPlayer) + 1) +
+            AddRow(hdr, ColorDuelSeats(BoardLabel("Turn") + " " + host.Board.Turn + " · P" + (host.CoreToSeat(host.Board.TurnPlayer) + 1) +
                 " · " + phaseCodes[stage] + " · LP " + pb0.LP + " / " + pb1.LP));
             if (host.Board.Chain.Count != 0)
                 BindButton(hdr, board.chain, Caption("chain") + " ×" + host.Board.Chain.Count, () => Show(BoardWindow.Chain));
-            if (choices.Count > 0 && boardWindow != BoardWindow.Roles)
-                BindButton(hdr, board.resolve, Caption("pending"), () => Show(BoardWindow.Roles));
         }
 
         // ---- windows ----
         var dismiss = board.dismissOverlay.gameObject;
         var pointer = dismiss.GetComponent<CardPointer>();
-        if (boardWindow == BoardWindow.Command && !commands.ContainsKey(boardFocus)) { boardWindow = BoardWindow.None; boardFocus = -1; }
-        bool commandWindow = boardWindow is BoardWindow.Command or BoardWindow.Roles or BoardWindow.Phases or BoardWindow.Exit or BoardWindow.DebugMenu;
+        if (boardWindow == BoardWindow.Command && !commands.ContainsKey(boardFocus))
+        {
+            boardWindow = ocgCommandOverPile ? BoardWindow.Pile : BoardWindow.None;
+            boardFocus = -1;
+        }
+        bool overPile = boardWindow == BoardWindow.Command && ocgCommandOverPile;
+        bool commandWindow = boardWindow is BoardWindow.Command or BoardWindow.Phases or BoardWindow.Exit or BoardWindow.DebugMenu or BoardWindow.Position;
         var cmdMenu = board.commandMenu;
         var pickerPopup = board.picker;
+        var decision = board.decision;
         ClearRows(cmdMenu.commandsContent);
-        ClearRows(pickerPopup.decisionTitleRow);
+        var windowPointer = decision.window.GetComponent<CardPointer>();
+        windowPointer.hover = null;
+        ClearRows(decision.titleRow);
         ClearRows(pickerPopup.pickTitleRow);
-        ClearRows(pickerPopup.pickButtonsRow);
+        ClearRows(decision.buttonsRow);
+        ClearRows(decision.optionsRow);
         // Buttons this flow has not bound yet keep their prefab state; hide them until bound below.
-        pickerPopup.pickConfirmButton.gameObject.SetActive(false);
-        pickerPopup.pickFieldButton.gameObject.SetActive(false);
-        pickerPopup.pickBackButton.gameObject.SetActive(false);
+        decision.HideControls();
         pickerPopup.pickCloseButton.gameObject.SetActive(false);
+        pickerPopup.foldButton.gameObject.SetActive(false);
         cmdMenu.confirmLeaveButton.gameObject.SetActive(false);    // bound only by the Exit window
-        if (commandWindow || boardWindow == BoardWindow.None) EndSections();
-        if (!pickerPopup.pickerRoot.gameObject.activeSelf) pickerPopup.choicesContent.anchoredPosition = Vector2.zero;
         bool folder = boardWindow is BoardWindow.Pile or BoardWindow.Chain or BoardWindow.DebugBrowse;
         bool body = boardWindow is BoardWindow.Responses or BoardWindow.Choices;
-        bool hasDecision = decisionWindow == BoardWindow.Responses || decisionWindow == BoardWindow.Choices;
-        pickerPopup.SetPickerLayout(hasDecision, body, folder);
+        // Yes / no, options and positions: answer buttons over a blocked board.
+        bool answers = boardWindow == BoardWindow.Roles;
+        // Field picks and zones keep the board clickable: title and buttons only.
+        bool boardPrompt = boardWindow == BoardWindow.None && (picking || placing);
+        bool foldable = decisionWindow is BoardWindow.Responses or BoardWindow.Choices or BoardWindow.Roles;
+        bool hasDecision = human && (foldable || picking || placing);
+        // A card's command menu opened from the list keeps the list showing behind it, unblocked:
+        // the dismiss overlay above the panel closes the menu and returns to the list.
+        bool underCommand = boardWindow == BoardWindow.Command && !decisionFolded &&
+            decisionWindow is BoardWindow.Responses or BoardWindow.Choices;
+        if (commandWindow && !underCommand || answers || boardWindow == BoardWindow.None) EndSections();
+        decision.SetState(hasDecision, body || answers || boardPrompt || underCommand, body || underCommand, body || answers);
+        // A card's menu opened from a pile keeps the pile open behind it.
+        pickerPopup.ShowFolder(folder || overPile, !folderFolded);
+        // Each window owns its card list.
+        var sectionHost = body ? decision.choicesContent : pickerPopup.choicesContent;
+        bool forced = false;
+        if (responding) foreach (var a in p.Activatable) forced |= a.Forced;
+        decisionCancel = null;
         if (hasDecision)
         {
-            string title = decisionWindow == BoardWindow.Responses ? Caption("response") : prompt ?? Caption("pick");
-            AddRow(pickerPopup.decisionTitleRow, ColorDuelSeats(title));
-            BindButton(pickerPopup.decisionTitleRow, pickerPopup.foldButton, body ? "△" : "▽", () =>
+            var row = decision.buttonsRow;
+            string title, tip = null;
+            int sourceSlot = -1;
+            Card sourceCard = null;
+            if (decisionWindow == BoardWindow.Responses)
             {
-                decisionFolded = body;
-                boardWindow = body ? BoardWindow.None : decisionWindow;
-                DrawBoard();
-            }, Caption(body ? "fold" : "unfold"));
+                title = OcgResponseTitle(host, cards, stage, out tip, out sourceSlot, out sourceCard);
+                if (!forced)
+                {
+                    BindButton(row, decision.passButton, BoardLabel("Pass"), () => SendOcgReply(p.Pass()), Caption("pass hint"));
+                    decisionCancel = () => SendOcgReply(p.Pass());
+                }
+            }
+            else if (choices.Count > 0)
+            {
+                title = prompt ?? CoreLabel("choose_option");
+                // Effect yes / no: the tooltip is the card's effect text; the card shows on launch and again
+                // whenever the pointer enters the window.
+                if (p.Kind == OcgPromptKind.EffectYesNo && p.Card.Code != 0)
+                {
+                    var askedCard = OcgCard(p.Card.Code);
+                    int askedSlot = OcgSlot(host, p.Card);
+                    sourceCard = askedCard;
+                    sourceSlot = askedSlot;
+                    tip = OcgEffectTip(p.Card);
+                    void ShowAsked()
+                    {
+                        if (askedSlot >= 0 && cards[askedSlot].card != null) PreviewBoardSlot(askedSlot);
+                        else if (askedCard != null) Preview(askedCard, CardActor(askedCard), OcgCardName(p.Card.Code));
+                    }
+                    ShowAsked();
+                    windowPointer.hover = ShowAsked;
+                }
+                foreach (var (label, reply) in choices)
+                    AddButtonRow(decision.optionsRow, decision.optionButtonPrefab, label, () => SendOcgReply(reply));
+            }
+            else if (placing)
+            {
+                title = prompt;
+                if (ocgPlaced.Count > 0)
+                    BindButton(row, decision.undoButton, Caption("undo"), () => { ocgPlaced.Clear(); DrawBoard(); });
+            }
+            else
+            {
+                title = prompt ?? Caption("on field");
+                if (p.Kind != OcgPromptKind.SelectUnselect)
+                {
+                    title += " · " + PickCount();
+                    if (CanConfirm()) BindButton(row, decision.confirmButton, Caption("ok"), Confirm);
+                }
+                else if (p.Finishable)
+                    BindButton(row, decision.confirmButton, CoreLabel("finish"), () => SendOcgReply(p.Finish()));
+                if (body && fieldPick) BindButton(row, decision.fieldButton, Caption("field"), () => CancelBoardInput());
+                if (p.Cancelable)
+                {
+                    BindButton(row, decision.passButton, Caption("back"), () => SendOcgReply(p.Cancel()));
+                    decisionCancel = () => SendOcgReply(p.Cancel());
+                }
+            }
+            BindSourceTitle(decision.titleRow, decision.title, title, tip, sourceSlot, sourceCard);
+            // Field picks and zones have nothing to fold; card lists and answers do.
+            if (foldable)
+            {
+                bool open = boardWindow == decisionWindow;
+                BindButton(decision.titleRow, decision.foldButton, open ? "▽" : "△", () =>
+                {
+                    decisionFolded = open;
+                    boardWindow = open ? BoardWindow.None : decisionWindow;
+                    DrawBoard();
+                }, Caption(open ? "fold" : "unfold"));
+            }
         }
-        pointer.click = pointer.right = body ? (Callback)(() => CancelBoardInput()) : Reset;
-        dismiss.SetActive(boardWindow != BoardWindow.None);
+        pointer.click = pointer.right = Reset;
+        // Modal prompts and folder views bring their own click catchers.
+        dismiss.SetActive(boardWindow != BoardWindow.None && !body && !folder && !answers);
         cmdMenu.commandPanel.gameObject.SetActive(commandWindow);
         ClearRows(cmdMenu.closeInfoRow);
+        cmdMenu.title.gameObject.SetActive(false);    // bound only by menus with a title
         if (commandWindow)
         {
             ResetDuelScroll(cmdMenu.commandsContent);
-            if (boardWindow != BoardWindow.Roles) BindButton(cmdMenu.closeInfoRow, cmdMenu.closeInfoButton, "X", Reset, Caption("back"));
+            // A position must be chosen: nothing to close.
+            if (boardWindow != BoardWindow.Position)
+                BindButton(cmdMenu.closeInfoRow, cmdMenu.closeInfoButton, "X", Reset, Caption("back"));
         }
-        if (!dismiss.activeSelf) return;
-
-        if (boardWindow == BoardWindow.Roles)
-        {
-            AddRow(cmdMenu.commandsContent, ColorDuelSeats(prompt ?? CoreLabel("choose_option")));
-            foreach (var (label, reply) in choices) AddRow(cmdMenu.commandsContent, label, () => SendOcgReply(reply));
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, null);
-            return;
-        }
+        // Answer windows are complete: their answers were bound with the decision panel above.
+        if (boardWindow == BoardWindow.None || answers) return;
         if (boardWindow == BoardWindow.Phases)
         {
-            AddRow(cmdMenu.commandsContent, BoardLabel(phaseNames[stage]));
+            BindLabel(cmdMenu.closeInfoRow, cmdMenu.title, BoardLabel(phaseNames[stage]));
             for (int i = 0; i < phases.Length; i++)
             {
                 if (!hasPhase[i]) continue;
                 var reply = phases[i].reply;
                 AddRow(cmdMenu.commandsContent, phases[i].label, () => SendOcgReply(reply));
             }
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, null);
+            cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, null);
+            return;
+        }
+        if (boardWindow == BoardWindow.Position)
+        {
+            int source = OcgSlot(host, p.Card);
+            var sourceCard = OcgCard(p.Card.Code);
+            if (source >= 0 && cards[source].card != null) PreviewBoardSlot(source);
+            else if (sourceCard != null) Preview(sourceCard, CardActor(sourceCard), OcgCardName(p.Card.Code));
+            if (p.Card.Code != 0) BindLabel(cmdMenu.closeInfoRow, cmdMenu.title, OcgCardName(p.Card.Code));
+            AddRow(cmdMenu.commandsContent, prompt);
+            foreach (var (label, reply) in positions)
+                AddRow(cmdMenu.commandsContent, label, () => SendOcgReply(reply));
+            cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, menuPoint);
             return;
         }
         if (boardWindow == BoardWindow.Exit)
         {
-            AddRow(cmdMenu.commandsContent, DuelText("leave"));
-            BindButton(cmdMenu.commandsContent, cmdMenu.confirmLeaveButton, DuelText("confirm"), EndDuel, DuelText("leave_hint"));
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, null);
+            bool test = ocgHost?.Transient == true;
+            AddRow(cmdMenu.commandsContent, DuelText(test ? "end_test" : "leave"));
+            BindButton(cmdMenu.commandsContent, cmdMenu.confirmLeaveButton, DuelText(test ? "end_test_confirm" : "confirm"),
+                EndDuel, DuelText(test ? "end_test_hint" : "leave_hint"));
+            cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, null);
             return;
         }
         if (boardWindow == BoardWindow.Command)
         {
-            if (cards[boardFocus].card != null) PreviewBoardSlot(boardFocus);
+            if (cards[boardFocus].card != null)
+            {
+                PreviewBoardSlot(boardFocus);
+                BindLabel(cmdMenu.closeInfoRow, cmdMenu.title, cards[boardFocus].name);
+            }
             else AddRow(cmdMenu.commandsContent, BoardLabel("Hidden"));
             foreach (var (label, reply, tip) in commands[boardFocus])
                 AddRow(cmdMenu.commandsContent, label, () => SendOcgReply(reply), tip);
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, menuPoint);
-            return;
+            cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, menuPoint);
+            // The pile behind the menu is redrawn below.
+            if (!overPile) return;
         }
         if (boardWindow == BoardWindow.DebugMenu)
         {
@@ -1436,14 +1698,16 @@ public abstract partial class scr_Menu_DuelCanvas
                 else if (boardWindow == BoardWindow.Chain) PreviewBoardSlot(slot);
                 else MenuAt(slot);
             }
-            Callback rightClick = DebugIdle() ? (Callback)(() => OpenDebugCard(slot)) : Reset;
+            Callback rightClick = DebugIdle() ? (Callback)(() => OpenDebugCard(slot)) : body ? (Callback)DismissDecision : Reset;
             var tile = Tile(section, debugCard, title, Click, rightClick,
                 liveActor: debugCard != null ? (item.card != null ? OcgBoardActor(item) : CardActor(debugCard)) : null,
                 liveName: debugCard != null ? title : null,
                 concealed: !debugBrowse && (item.card == null || item.set), boardSlot: slot);
             Decorate(tile, null, debugCard == null ? "Concealed" : null,
-                boardWindow != BoardWindow.Choices && !debugBrowse && commands.ContainsKey(slot), false,
-                choice ? Number(slot) : 0, !enabled, debugCard == null ? title : null, item.seat, thumbnail: true);
+                (boardWindow == BoardWindow.Pile || overPile) && commands.ContainsKey(slot), false,
+                choice ? Number(slot) : 0, !enabled, debugCard == null ? title : null, item.seat, thumbnail: true,
+                activates: activations.Contains(slot));
+            boardTiles[tile].Fade(choice && enabled && PicksFull(slot));
         }
         void Groups(IEnumerable<int> slots)
         {
@@ -1457,7 +1721,7 @@ public abstract partial class scr_Menu_DuelCanvas
             }
             foreach (var key in order)
             {
-                var section = BeginSection(DuelText(key.Item1 == 0 ? "p1" : "p2") + " · " + BoardLabel(key.Item2.ToString()));
+                var section = BeginSection(sectionHost, DuelText(key.Item1 == 0 ? "p1" : "p2") + " · " + BoardLabel(key.Item2.ToString()));
                 foreach (int slot in bySection[key]) GridCard(section, slot);
             }
         }
@@ -1465,34 +1729,33 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             Groups(gridSlots);
             EndSections();
-            PickControls(pickerPopup.pickButtonsRow, true);
             return;
         }
         if (boardWindow == BoardWindow.Chain)
         {
-            AddRow(pickerPopup.pickTitleRow, Caption("chain"));
+            var chain = host.Board.Chain;
+            OcgChainSource(host, out int chainSlot, out var chainCard);
+            BindSourceTitle(pickerPopup.pickTitleRow, pickerPopup.title,
+                Caption("chain") + (chain.Count > 0 ? " · " + OcgChainLinkLine(host, chain[chain.Count - 1]) : ""),
+                OcgChainTip(host), chainSlot, chainCard);
             for (int i = host.Board.Chain.Count - 1; i >= 0; i--)
             {
                 var link = host.Board.Chain[i];
                 int slot = OcgSlot(host, new OcgCardRef { Code = link.Code, Controller = link.Controller, Location = link.Location, Sequence = link.Sequence });
-                var section = BeginSection((i + 1) + " · " + OcgCardName(link.Code));
+                var section = BeginSection(sectionHost, (i + 1) + " · " + OcgCardName(link.Code));
                 if (slot >= 0) GridCard(section, slot);
             }
         }
         else if (boardWindow == BoardWindow.Responses)
         {
             Groups(commands.Keys);
-            bool forced = false;
-            foreach (var a in p.Activatable) forced |= a.Forced;
-            if (!forced)
-                BindButton(pickerPopup.pickButtonsRow, pickerPopup.pickBackButton, BoardLabel("Pass"), () => SendOcgReply(p.Pass()), BoardLabel("Pass"));
         }
         else if (boardWindow == BoardWindow.DebugBrowse)
         {
             var slots = new List<int>();
             if (ocgDebugBrowseForZone)
             {
-                AddRow(pickerPopup.pickTitleRow, DuelText("debug_pick_for_zone"));
+                BindButton(pickerPopup.pickTitleRow, pickerPopup.title, DuelText("debug_pick_for_zone"), null);
                 for (int i = 0; i < cards.Length && i < ocgSlotMeta.Count; i++)
                 {
                     if (ocgSlotMeta[i].info == null) continue;
@@ -1503,19 +1766,18 @@ public abstract partial class scr_Menu_DuelCanvas
             }
             else
             {
-                AddRow(pickerPopup.pickTitleRow, DuelText("debug_title") + " · " +
-                    DuelText(ocgDebugSeat == 0 ? "p1" : "p2") + " · " + BoardLabel(ocgDebugPileZone.ToString()));
+                BindButton(pickerPopup.pickTitleRow, pickerPopup.title, DuelText("debug_title") + " · " +
+                    DuelText(ocgDebugSeat == 0 ? "p1" : "p2") + " · " + BoardLabel(ocgDebugPileZone.ToString()), null);
                 for (int i = 0; i < cards.Length && i < ocgSlotMeta.Count; i++)
                     if (ocgSlotMeta[i].info != null && cards[i].seat == ocgDebugSeat && cards[i].zone == ocgDebugPileZone)
                         slots.Add(i);
             }
             Groups(slots);
         }
-        else if (boardWindow == BoardWindow.Pile)
+        else if (boardWindow == BoardWindow.Pile || overPile)
         {
             int hidden = 0;
             var visible = new List<int>();
-            AddRow(pickerPopup.pickTitleRow, DuelText(pileSeat == 0 ? "p1" : "p2") + " · " + BoardLabel(pileZone.ToString()));
             for (int i = 0; i < cards.Length; i++)
             {
                 if (cards[i].seat != pileSeat || cards[i].zone != pileZone) continue;
@@ -1523,10 +1785,27 @@ public abstract partial class scr_Menu_DuelCanvas
                 else visible.Add(i);
             }
             Groups(visible);
-            if (hidden > 0) AddRow(pickerPopup.pickTitleRow, BoardLabel("Hidden") + " ×" + hidden);
+            BindPileTitle(pickerPopup, visible, hidden);
         }
         EndSections();
-        if (folder) BindButton(pickerPopup.pickTitleRow, pickerPopup.pickCloseButton, "X", Reset, Caption("close"));
+        if (folder || overPile)
+        {
+            // Folded views show the title row only. Choosing a card for a debug zone is cancelled, not closed.
+            if (!folderFolded)
+            {
+                string closeLabel = boardWindow == BoardWindow.DebugBrowse && ocgDebugBrowseForZone ? Caption("back") :
+                    string.Format(CoreLabel("close_view"), boardWindow == BoardWindow.Chain ? Caption("chain") :
+                        BoardLabel((boardWindow == BoardWindow.DebugBrowse ? ocgDebugPileZone : pileZone).ToString()));
+                // Over a card's menu, closing the pile closes both.
+                BindButton(pickerPopup.pickTitleRow, pickerPopup.pickCloseButton, closeLabel,
+                    overPile ? (System.Action)ClosePileUnderCommand : Reset, CoreLabel("close_hint"));
+            }
+            BindButton(pickerPopup.pickTitleRow, pickerPopup.foldButton, folderFolded ? "▽" : "△", () =>
+            {
+                folderFolded = !folderFolded;
+                DrawBoard(true);
+            }, Caption(folderFolded ? "unfold" : "fold"));
+        }
     }
 
     private static (byte loc, int seq) OcgZoneToCore(int seat, CardZone zone, int column)
@@ -1557,6 +1836,7 @@ public abstract partial class scr_Menu_DuelCanvas
             AddRow(content, DuelText("debug_browse_pile"), () =>
             {
                 ocgDebugBrowseForZone = false;
+                folderFolded = false;
                 boardWindow = BoardWindow.DebugBrowse;
                 DrawBoard(true);
             }, DuelText("debug_browse_hint"));
@@ -1574,7 +1854,7 @@ public abstract partial class scr_Menu_DuelCanvas
             AddRow(content, string.Format(DuelText("debug_lp_sub"), sName), () => runOp(() => host.DebugSetLP(seat, pb.LP - 1000)));
             AddRow(content, string.Format(DuelText("debug_lp_8000"), sName), () => runOp(() => host.DebugSetLP(seat, 8000)));
             AddRow(content, string.Format(DuelText("debug_lp_100"), sName), () => runOp(() => host.DebugSetLP(seat, 100)));
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, menuPoint);
+            cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, menuPoint);
             return;
         }
 
@@ -1588,10 +1868,11 @@ public abstract partial class scr_Menu_DuelCanvas
         var cardObj = OcgCard(meta.info.Code);
         string cardName = OcgCardName(meta.info.Code);
         if (cardObj != null) Preview(cardObj, CardActor(cardObj), cardName, ocgDebugSlot);
+        BindLabel(cmdMenu.closeInfoRow, cmdMenu.title, cardName);
 
         if (ocgDebugKind == OcgDebugMenuKind.PlacePosition)
         {
-            AddRow(content, DuelText("debug_title") + " · " + cardName);
+            AddRow(content, DuelText("debug_title"));
             bool shared = ocgDebugDstSeat < 0;
             bool monsterZone = ocgDebugDstZone == CardZone.Monster;
             void AddPositionOptions(int targetSeat, string prefix)
@@ -1620,13 +1901,13 @@ public abstract partial class scr_Menu_DuelCanvas
                 AddPositionOptions(1, SeatName(1) + " · ");
             }
             else AddPositionOptions(ocgDebugDstSeat, "");
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, menuPoint);
+            cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, menuPoint);
             return;
         }
 
         if (ocgDebugKind == OcgDebugMenuKind.ChangePosition)
         {
-            AddRow(content, DuelText("debug_title") + " · " + cardName);
+            AddRow(content, DuelText("debug_title"));
             if (meta.location == OcgLocation.MZone)
             {
                 AddRow(content, DuelText("debug_pos_atk"), () => runOp(() => host.DebugSetPosition(meta.seat, meta.location, meta.sequence, OcgPosition.FaceUpAttack)));
@@ -1638,7 +1919,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 AddRow(content, DuelText("debug_pos_faceup"), () => runOp(() => host.DebugSetPosition(meta.seat, meta.location, meta.sequence, OcgPosition.FaceUp)));
                 AddRow(content, DuelText("debug_pos_set"), () => runOp(() => host.DebugSetPosition(meta.seat, meta.location, meta.sequence, OcgPosition.FaceDown)));
             }
-            cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, menuPoint);
+            cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, menuPoint);
             return;
         }
 
@@ -1646,7 +1927,7 @@ public abstract partial class scr_Menu_DuelCanvas
         bool onField = meta.location == OcgLocation.MZone || meta.location == OcgLocation.SZone;
         int ownerSeat = host.CoreToSeat(meta.info.Owner);
         int otherSeat = 1 - meta.seat;
-        AddRow(content, DuelText("debug_title") + " · " + cardName);
+        AddRow(content, DuelText("debug_title"));
 
         AddRow(content, DuelText("debug_spsummon_field"), () =>
         {
@@ -1703,6 +1984,6 @@ public abstract partial class scr_Menu_DuelCanvas
         AddRow(content, DuelText("debug_extra_up"), () => runOp(() =>
             host.DebugMoveCard(meta.seat, meta.location, meta.sequence, ownerSeat, OcgLocation.Extra, 0, OcgPosition.FaceUp)));
 
-        cmdMenu.FitMatchCommands(pickerPopup.decisionTitleRow, board.cardInfo.cardInfoRoot, menuPoint);
+        cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, menuPoint);
     }
 }

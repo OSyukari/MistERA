@@ -70,6 +70,70 @@ public static class PermissionService
         return HasPermanentPermission(granter, holder, ShareBedID);
     }
 
+    /// <summary>
+    /// Counts how many applicable permissions granter currently gives holder (including temporary grants, normal grants,
+    /// relationship grants, pride, voluntary service, and skill bypasses).
+    /// </summary>
+    public static int CountGrantedPermissions(Character_Trainable granter, Character_Trainable holder)
+    {
+        if (!IsLivePair(granter, holder)) return 0;
+        var list = scr_System_Serializer.current?.MasterList?.PermissionDefinitions?.list;
+        if (list == null || list.Count == 0) return 0;
+        var rel = granter.Relationships?.ReadPermissionRelationship(holder);
+        if (rel == null) return 0;
+        int count = 0;
+        for (int i = 0; i < list.Count; i++)
+        {
+            var def = list[i];
+            if (def == null || !IsApplicable(granter, def)) continue;
+            if (Query(rel, holder, def).HasPermission) count++;
+        }
+        return count;
+    }
+
+    /// <summary>
+    /// Mind-alteration helper: removes negative mood and stress deductions from target's active memories,
+    /// then reduces target's Badwill toward activator by a non-negative amount (guarded so Badwill never becomes negative).
+    /// </summary>
+    public static bool ApplyMindAlteration(Character_Trainable target, Character_Trainable activator, float badwillReduction)
+    {
+        if (target == null) return false;
+        bool changed = target.Memory != null && target.Memory.ClearActiveNegativeMoodAndStress();
+        float reduce = Math.Abs(badwillReduction);
+        if (activator != null && activator != target && reduce > 0f && target.Relationships != null)
+        {
+            var rel = target.Relationships.FindRelationshipWith(activator);
+            if (rel != null)
+            {
+                float before = rel.Badwill_Base;
+                if (before > 0f)
+                {
+                    rel.ModRelationValue(RelationshipScoreType.Badwill, -reduce, silent: false);
+                    changed = true;
+                }
+            }
+        }
+        return changed;
+    }
+
+    /// <summary>Restores target's Stamina and Energy bars to their maximum values.</summary>
+    public static bool FullRecoverStaminaAndEnergy(Character_Trainable target)
+    {
+        if (target?.Stats == null) return false;
+        bool changed = false;
+        if (target.Stats.Stamina != null)
+        {
+            float max = target.Stats.Stamina.MaxValue;
+            if (max > 0f) { target.Stats.Stamina.ModValue(max); changed = true; }
+        }
+        if (target.Stats.Energy != null)
+        {
+            float max = target.Stats.Energy.MaxValue;
+            if (max > 0f) { target.Stats.Energy.ModValue(max); changed = true; }
+        }
+        return changed;
+    }
+
     public static PermissionQueryResult Query(Character_Trainable granter, Character_Trainable holder, string permissionID)
     {
         var definition = scr_System_Serializer.current?.MasterList?.PermissionDefinitions?.GetByID(permissionID);

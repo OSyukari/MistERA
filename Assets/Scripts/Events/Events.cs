@@ -1952,7 +1952,18 @@ public class Event : I_SerializationCallbackReceiver
             /// StartRetailTradeCallback, opening is deferred: the request is consumed once the game is back in the room view.
             /// False when either side is missing or the duel system is unavailable.
             /// </summary>
-            StartDuel
+            StartDuel,
+            /// <summary>
+            /// [string targetKey, string activatorKey, float badwillReduction] <br/>
+            /// Calls PermissionService.ApplyMindAlteration for each target toward the first activator:
+            /// removes negative mood/stress deductions from active memories and reduces Badwill (clamped >= 0).
+            /// </summary>
+            MindAlterCalmAndReduceBadwill,
+            /// <summary>
+            /// [string targetKey, ...] <br/>
+            /// Calls PermissionService.FullRecoverStaminaAndEnergy for every resolved character across all argument keys.
+            /// </summary>
+            RecoverStaminaAndEnergy
 
         }
     }

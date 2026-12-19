@@ -68,6 +68,13 @@ public abstract partial class scr_Menu_DuelCanvas
             text.SetExternalTooltip(tip);
             return null;
         }
+        // Command menu rows use the menu's own button prefab.
+        if (liveBoard)
+        {
+            var menu = BoardCanvas.commandMenu;
+            if (menu != null && parent == menu.commandsContent && menu.commandButtonPrefab != null)
+                return AddButtonRow(parent, menu.commandButtonPrefab, title, action, tip);
+        }
         if (rows.buttonCount == rows.buttons.Count)
         {
             var prefab = CardPrefab(liveBoard ? "CardButton" : "DeckButton");
@@ -90,6 +97,27 @@ public abstract partial class scr_Menu_DuelCanvas
         return current;
     }
 
+    // A pooled runtime button spawned from the given prefab. One container always uses one prefab.
+    protected scr_SelectableText AddButtonRow(Transform parent, scr_SelectableText prefab, string title, System.Action action,
+        string tip = null)
+    {
+        if (!directRows.TryGetValue(parent, out var rows)) directRows.Add(parent, rows = new BoardRows());
+        if (rows.buttonCount == rows.buttons.Count)
+        {
+            var button = Instantiate(prefab, parent, false);
+            RegisterDynamicButton(button, new DuelButton(this, action, tip ?? title), pageButtons);
+            button.Hover.UseButtonBounds = true;
+            rows.buttons.Add(button);
+        }
+        var current = rows.buttons[rows.buttonCount++];
+        current.gameObject.SetActive(true);
+        PlaceDirectRow(current.transform, null);
+        ((DuelButton)current.Validator).Bind(action, tip ?? title);
+        current.Validate();
+        current.SetText(title);
+        return current;
+    }
+
     protected static void PlaceDirectRow(Transform row, Transform insertBefore)
     {
         row.SetAsLastSibling();
@@ -97,8 +125,9 @@ public abstract partial class scr_Menu_DuelCanvas
             row.SetSiblingIndex(insertBefore.GetSiblingIndex());
     }
 
+    // A conflict shows the button red and inert, for an action blocked by something to resolve first.
     protected scr_SelectableText BindButton(Transform group, scr_SelectableText button, string label, System.Action click,
-        string tooltip = null, bool? toggled = null)
+        string tooltip = null, bool? toggled = null, bool conflict = false)
     {
         if (button.Validator == null) RegisterPersistentButton(button);
         if (group != null)
@@ -113,10 +142,11 @@ public abstract partial class scr_Menu_DuelCanvas
             button.isButtonToggle = true;
             button.Toggle(true, toggled.Value);
         }
-        ((FixedDuelButton)button.Validator).Show(label, click, tooltip);
+        ((FixedDuelButton)button.Validator).Show(label, click, tooltip, conflict);
         return button;
     }
 
+    // A null text keeps the title authored in the prefab.
     protected void BindLabel(Transform group, scr_HoverableText label, string text, string tip = null)
     {
         if (group != null)
@@ -126,7 +156,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (!labels.Contains(label.gameObject)) labels.Add(label.gameObject);
         }
         label.gameObject.SetActive(true);
-        label.SetText(text);
+        if (text != null) label.SetText(text);
         label.SetExternalTooltip(tip);
     }
 
@@ -157,6 +187,7 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         var current = strip.tiles[strip.used++];
         if (!current.root.activeSelf) current.root.SetActive(true);
+        current.Fade(false);
         return current;
     }
     private int historyCount = -1, historyPage;
@@ -234,6 +265,19 @@ public abstract partial class scr_Menu_DuelCanvas
             var part = parts[name];
             if (part.activeSelf != show) part.SetActive(show);
         }
+
+        private CanvasGroup fade;
+        // Translucent while the selection is full and this card is not in it. The group is added on first use.
+        internal void Fade(bool faded)
+        {
+            if (fade == null)
+            {
+                if (!faded) return;
+                fade = root.AddComponent<CanvasGroup>();
+            }
+            float alpha = faded ? 0.45f : 1f;
+            if (fade.alpha != alpha) fade.alpha = alpha;
+        }
     }
 
     private sealed class TileStrip
@@ -255,9 +299,13 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     private readonly Dictionary<GameObject,BoardTile> boardTiles = new Dictionary<GameObject,BoardTile>();
-    private readonly List<(GameObject root, Transform cards, Transform location)> choiceSections =
-        new List<(GameObject, Transform, Transform)>();
-    private int usedSections;
+    // One pool per card list (decision panel, folder picker).
+    private sealed class SectionPool
+    {
+        internal readonly List<DuelChoiceSection> sections = new List<DuelChoiceSection>();
+        internal int used;
+    }
+    private readonly Dictionary<Transform, SectionPool> choiceSections = new Dictionary<Transform, SectionPool>();
     private Texture2D fallbackBack;
 
     private BoardTile TakeTile(Transform parent, TileStrip strip)
@@ -278,6 +326,7 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         var current = strip.tiles[strip.used++];
         if (!current.root.activeSelf) current.root.SetActive(true);
+        current.Fade(false);
         return current;
     }
 
@@ -295,15 +344,13 @@ public abstract partial class scr_Menu_DuelCanvas
         TrimStrip(ed.sideCards);
     }
 
-    private Transform BeginSection(string label, string tooltip = null)
+    private Transform BeginSection(Transform content, string label, string tooltip = null)
     {
-        if (usedSections == choiceSections.Count)
-        {
-            var section = Instantiate(CardPrefab("DuelChoiceSection"), BoardCanvas.picker.choicesContent, false);
-            choiceSections.Add((section, section.transform.Find("Cards"), section.transform.Find("Location")));
-        }
-        var group = choiceSections[usedSections++];
-        if (!group.root.activeSelf) group.root.SetActive(true);
+        if (!choiceSections.TryGetValue(content, out var pool)) choiceSections.Add(content, pool = new SectionPool());
+        if (pool.used == pool.sections.Count)
+            pool.sections.Add(Instantiate(BoardCanvas.choiceSectionPrefab, content, false));
+        var group = pool.sections[pool.used++];
+        if (!group.gameObject.activeSelf) group.gameObject.SetActive(true);
         ClearRows(group.location);
         AddRow(group.location, label, null, tooltip);
         return group.cards;
@@ -311,12 +358,15 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void EndSections()
     {
-        for (int i = 0; i < choiceSections.Count; i++)
+        foreach (var pool in choiceSections.Values)
         {
-            if (i >= usedSections) choiceSections[i].root.SetActive(false);
-            TrimStrip(choiceSections[i].cards);
+            for (int i = 0; i < pool.sections.Count; i++)
+            {
+                if (i >= pool.used) pool.sections[i].gameObject.SetActive(false);
+                TrimStrip(pool.sections[i].cards);
+            }
+            pool.used = 0;
         }
-        usedSections = 0;
     }
 
     private void ClearBoardPool()
@@ -330,7 +380,6 @@ public abstract partial class scr_Menu_DuelCanvas
         historyBlocks.Clear();
         boardTiles.Clear();
         choiceSections.Clear();
-        usedSections = 0;
         historyCount = -1;
         boardSnapshot = null;
         boardOptions = null;

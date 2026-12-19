@@ -83,6 +83,8 @@ public abstract partial class scr_Menu_DuelCanvas
         BindSearchClick(b.filtersSection.overlayRoot.gameObject, left: false);
         // Even a disabled clear button is part of the exposed search panel.
         BindSearchClick(b.editorSection.clearSearchButton.gameObject, right: false);
+        if (b.editorSection.clearQueryButton != null)
+            BindSearchClick(b.editorSection.clearQueryButton.gameObject, right: false);
     }
 
     private void ReleaseCardFilters()

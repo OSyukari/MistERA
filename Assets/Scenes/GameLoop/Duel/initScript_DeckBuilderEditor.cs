@@ -30,6 +30,7 @@ public sealed class initScript_DeckBuilderEditor : MonoBehaviour
     public scr_SelectableText filtersButton;
     public scr_SelectableText clearSearchButton;
     public scr_inputFieldLink searchBarInput;
+    public scr_SelectableText clearQueryButton;
     public RectTransform catalogPane;
     public RectTransform catalogContent;
 }

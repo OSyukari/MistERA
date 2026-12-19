@@ -1,0 +1,34 @@
+{
+    "baseID": "era_duel_6014",
+    "firstName": "era_duel_6014_name",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_human",
+    "raceTemplate": "humanRaceAddon_standard",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_default"
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "EraCards/(6014)(_[0-9]+)?[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_6014/eraocg_6014_icon.webp"
+            }
+        ],
+        "globalHandlerIcon": "eraocg_6014/eraocg_6014_icon.webp"
+    }
+}

@@ -83,7 +83,9 @@ public static class DeckCatalogChecks
         Assert.AreEqual(expected, catalog.FromJson(reordered.ToString()).ToJson());
         var imported = catalog.FromYdk(ydk.ToString());
         Assert.AreEqual(expected, imported.ToJson(), "Physical YDK copies fold back into stable slots");
-        Assert.AreEqual(new DuelDecks.Draft(imported).Json(), catalog.PreviewYdk(ydk.ToString()).Json());
+        var ydkPreview = JObject.Parse(catalog.PreviewYdk(ydk.ToString()).Json());
+        ydkPreview.Remove("art");
+        Assert.IsTrue(JToken.DeepEquals(JObject.Parse(new DuelDecks.Draft(imported).Json()), ydkPreview));
         reordered["name"] = " Preview ";
         reordered["description"] = " Preview description ";
         reordered["banlist"] = "Example";

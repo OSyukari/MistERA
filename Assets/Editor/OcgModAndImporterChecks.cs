@@ -29,10 +29,18 @@ public static class OcgModAndImporterChecks
 
         Assert.AreEqual("mist.ocg.scripts", ocgAbout.ModID);
         Assert.AreEqual(ArtImporter.KindMdpro3, ocgAbout.ArtImporter);
+        CollectionAssert.AreEqual(new[] { ArtImporter.KindMdpro3, ArtImporter.KindMasterDuel }, ocgAbout.GetArtImporters());
         Assert.IsTrue(ocgAbout.OptionalInSave, "OcgScripts must be OptionalInSave");
         Assert.AreEqual("mist.ocg.scripts.era", eraAbout.ModID);
         Assert.AreEqual(ArtImporter.KindEraOcg, eraAbout.ArtImporter);
+        CollectionAssert.AreEqual(new[] { ArtImporter.KindEraOcg }, eraAbout.GetArtImporters());
         Assert.IsTrue(eraAbout.OptionalInSave, "OcgScriptsEra must be OptionalInSave");
+
+        string cidMapPath = Path.Combine(ProjectRoot, "Data", "OcgCards", "cid_map.json");
+        Assert.IsTrue(File.Exists(cidMapPath), "Data/OcgCards/cid_map.json");
+        var cidMap = ArtImporter.LoadPasscodeToCidMap(cidMapPath);
+        Assert.IsTrue(cidMap.TryGetValue(89631139, out int bewdOrigCid) && bewdOrigCid == 3801, "Blue-Eyes 89631139 should map to CID 3801");
+        Assert.IsTrue(cidMap.TryGetValue(89631141, out int bewdAltCid) && bewdAltCid == 4007, "Blue-Eyes 89631141 should map to CID 4007");
         Assert.IsNotNull(eraAbout.dependency);
         Assert.Contains("mist.ocg.scripts", eraAbout.dependency);
 
@@ -102,7 +110,24 @@ public static class OcgModAndImporterChecks
     }
 
     [Test]
-    public static void ImportMdpro3CopiesOnlyTargetedFilesAndOverwritesOnReimport()
+    public static void DuelArtImporterMultiSourceAndMasterDuel()
+    {
+        var about = JsonConvert.DeserializeObject<ModAbout>(@"{""ModID"":""test"",""ArtImporter"":""mdpro3"",""ArtImporters"":[""mdpro3"",""masterduel""]}");
+        CollectionAssert.AreEqual(new[] { ArtImporter.KindMdpro3, ArtImporter.KindMasterDuel }, about.GetArtImporters());
+
+        string cidMapPath = Path.Combine(ProjectRoot, "Data", "OcgCards", "cid_map.json");
+        Assert.IsTrue(File.Exists(cidMapPath), "Data/OcgCards/cid_map.json");
+        var cidMap = ArtImporter.LoadPasscodeToCidMap(cidMapPath);
+        Assert.IsTrue(cidMap.TryGetValue(89631139, out int bewdOrigCid) && bewdOrigCid == 3801, "Blue-Eyes 89631139 should map to CID 3801");
+        Assert.IsTrue(cidMap.TryGetValue(89631141, out int bewdAltCid) && bewdAltCid == 4007, "Blue-Eyes 89631141 should map to CID 4007");
+        Assert.IsTrue(cidMap.TryGetValue(30328508, out int squamataCid) && squamataCid > 0, "Shaddoll Squamata passcode should map to a valid CID");
+
+        ImportMdpro3CopiesOnlyCatalogFilesAndSkipsExistingOnReimport();
+        PlanMasterDuelResolvesCrc32AndSkipsExistingCardArt();
+    }
+
+    [Test]
+    public static void ImportMdpro3CopiesOnlyCatalogFilesAndSkipsExistingOnReimport()
     {
         string tmp = Path.Combine(Path.GetTempPath(), "mistera-mdpro3-imp-" + Guid.NewGuid().ToString("N"));
         try
@@ -118,43 +143,99 @@ public static class OcgModAndImporterChecks
             Directory.CreateDirectory(packs);
 
             File.WriteAllBytes(Path.Combine(art, "89631139.jpg"), new byte[] { 1, 2, 3 });
-            File.WriteAllBytes(Path.Combine(art, "99999999.jpg"), new byte[] { 4, 5, 6 }); // another numeric card id -> imported when importing all
+            File.WriteAllBytes(Path.Combine(art, "99999999.jpg"), new byte[] { 4, 5, 6 }); // non-catalog id -> excluded when catalogCardIds is passed
             File.WriteAllBytes(Path.Combine(art, "not_a_card.jpg"), new byte[] { 6, 7 });  // non-numeric -> ignored
             File.WriteAllBytes(Path.Combine(art, "89631139.exe"), new byte[] { 7, 8, 9 }); // disallowed extension -> ignored
             File.WriteAllBytes(Path.Combine(vid, "89631139.mp4"), new byte[] { 10, 11 });
             File.WriteAllBytes(Path.Combine(frm, "card_frame00.png"), new byte[] { 12, 13 });
             File.WriteAllBytes(Path.Combine(frm, "evil.bat"), new byte[] { 14, 15 });
 
-            var res = ArtImporter.ImportMdpro3(src, packs);
+            var catalogIds = new[] { 89631139 };
+            var res = ArtImporter.ImportMdpro3(src, packs, catalogIds);
             Assert.IsTrue(res.Success, res.Error);
-            Assert.AreEqual(4, res.ImportedCount);
-            Assert.AreEqual(4, res.TotalFilesInDestination);
+            Assert.AreEqual(3, res.ImportedCount);
+            Assert.AreEqual(3, res.TotalFilesInDestination);
 
             string dest = Path.Combine(packs, ArtImporter.FolderMdpro3);
             Assert.IsTrue(File.Exists(Path.Combine(dest, "Cards", "89631139.jpg")));
-            Assert.IsTrue(File.Exists(Path.Combine(dest, "Cards", "99999999.jpg")));
+            Assert.IsFalse(File.Exists(Path.Combine(dest, "Cards", "99999999.jpg")), "non-catalog card must be excluded");
             Assert.IsTrue(File.Exists(Path.Combine(dest, "Cards", "89631139.mp4")));
             Assert.IsTrue(File.Exists(Path.Combine(dest, "Cards", "Frames", "Normal.png")));
             Assert.IsFalse(File.Exists(Path.Combine(dest, "Cards", "not_a_card.jpg")));
             Assert.IsFalse(File.Exists(Path.Combine(dest, "Cards", "89631139.exe")));
             Assert.IsFalse(File.Exists(Path.Combine(dest, "Cards", "Frames", "evil.bat")));
 
-            // Re-import skips unchanged files (same name & size), overwrites changed files, and preserves unrelated user files
+            // Re-import skips existing card art even if source bytes differ (shared-destination skip policy) and preserves unrelated user files
             File.WriteAllBytes(Path.Combine(dest, "user_note.txt"), new byte[] { 99 });
             File.WriteAllBytes(Path.Combine(art, "89631139.jpg"), new byte[] { 42, 43, 44, 45 });
-            var res2 = ArtImporter.ImportMdpro3(src, packs);
+            var res2 = ArtImporter.ImportMdpro3(src, packs, catalogIds);
             Assert.IsTrue(res2.Success, res2.Error);
-            Assert.AreEqual(1, res2.ImportedCount, "only the changed file should be copied");
-            Assert.AreEqual(3, res2.SkippedCount, "unchanged files should be skipped");
-            Assert.AreEqual(new byte[] { 42, 43, 44, 45 }, File.ReadAllBytes(Path.Combine(dest, "Cards", "89631139.jpg")));
+            Assert.AreEqual(0, res2.ImportedCount, "existing card art, video and frame should all be skipped");
+            Assert.AreEqual(3, res2.SkippedCount);
+            Assert.AreEqual(new byte[] { 1, 2, 3 }, File.ReadAllBytes(Path.Combine(dest, "Cards", "89631139.jpg")));
             Assert.IsTrue(File.Exists(Path.Combine(dest, "user_note.txt")));
-            Assert.AreEqual(5, ArtImporter.CountImportedFiles(dest));
+            Assert.AreEqual(4, ArtImporter.CountImportedFiles(dest));
 
             // Empty/wrong folder fails cleanly
             string emptySrc = Path.Combine(tmp, "Empty");
             Directory.CreateDirectory(emptySrc);
-            var bad = ArtImporter.ImportMdpro3(emptySrc, packs);
+            var bad = ArtImporter.ImportMdpro3(emptySrc, packs, catalogIds);
             Assert.IsFalse(bad.Success);
+        }
+        finally
+        {
+            if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
+        }
+    }
+
+    [Test]
+    public static void PlanMasterDuelResolvesCrc32AndSkipsExistingCardArt()
+    {
+        Assert.AreEqual("c7d4ad2a", ArtImporter.MasterDuelIllustHash("tcg", 4007));
+        Assert.AreEqual("000c16e8", ArtImporter.MasterDuelIllustHash("tcg", 18448));
+        Assert.AreEqual(ArtImporter.FolderMdpro3, ArtImporter.TargetFolderName(ArtImporter.KindMasterDuel));
+
+        string tmp = Path.Combine(Path.GetTempPath(), "mistera-md-imp-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            string mdRoot = Path.Combine(tmp, "MasterDuel");
+            string local0000 = Path.Combine(mdRoot, "LocalData", "acc12345", "0000");
+            string saBundles = Path.Combine(mdRoot, "masterduel_Data", "StreamingAssets", "AssetBundle");
+            string packs = Path.Combine(tmp, "Mods", "Assetpacks");
+            string destCards = Path.Combine(packs, ArtImporter.FolderMdpro3, "Cards");
+            Directory.CreateDirectory(destCards);
+
+            // Put 4007 (tcg) in StreamingAssets and 4698 (ocg) in LocalData/0000
+            string h4007 = ArtImporter.MasterDuelIllustHash("tcg", 4007);
+            string h4698 = ArtImporter.MasterDuelIllustHash("ocg", 4698);
+            string p4007 = Path.Combine(saBundles, h4007.Substring(0, 2), h4007);
+            string p4698 = Path.Combine(local0000, h4698.Substring(0, 2), h4698);
+            Directory.CreateDirectory(Path.GetDirectoryName(p4007));
+            Directory.CreateDirectory(Path.GetDirectoryName(p4698));
+            File.WriteAllBytes(p4007, new byte[] { 1, 2, 3, 4 });
+            File.WriteAllBytes(p4698, new byte[] { 5, 6, 7, 8 });
+
+            string cidMapPath = Path.Combine(tmp, "cid_map.json");
+            File.WriteAllText(cidMapPath, @"{""passcodeToCid"":{""89631139"":4007,""46986414"":4698}}");
+
+            // Pre-populate 89631139.png (e.g. from MDPro3) -> Master Duel must skip it without queuing its bundle
+            File.WriteAllBytes(Path.Combine(destCards, "89631139.png"), new byte[] { 9, 9 });
+
+            var plan = ArtImporter.PlanMasterDuelImport(mdRoot, packs, new[] { 89631139, 46986414 }, cidMapPath);
+            Assert.IsTrue(plan.Success, plan.Error);
+            Assert.AreEqual(1, plan.SkippedCount, "card already present in _DuelArt/Cards should be skipped");
+            Assert.AreEqual(1, plan.Items.Count, "only missing catalog card should be queued");
+            Assert.AreEqual(46986414, plan.Items[0].Passcode);
+            Assert.AreEqual(4698, plan.Items[0].Cid);
+            Assert.AreEqual(p4698, plan.Items[0].BundlePath);
+            Assert.AreEqual(Path.Combine(destCards, "46986414.jpg"), plan.Items[0].DestinationPath);
+
+            // Once 46986414.jpg exists too, planning succeeds with 0 items and 2 skipped
+            File.WriteAllBytes(Path.Combine(destCards, "46986414.jpg"), new byte[] { 8, 8 });
+            var plan2 = ArtImporter.PlanMasterDuelImport(mdRoot, packs, new[] { 89631139, 46986414 }, cidMapPath);
+            Assert.IsTrue(plan2.Success, plan2.Error);
+            Assert.AreEqual(0, plan2.Items.Count);
+            Assert.AreEqual(2, plan2.SkippedCount);
         }
         finally
         {

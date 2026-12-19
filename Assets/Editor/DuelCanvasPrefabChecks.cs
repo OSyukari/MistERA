@@ -3,6 +3,8 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public sealed class DuelCanvasPrefabChecks
 {
@@ -64,6 +66,82 @@ public sealed class DuelCanvasPrefabChecks
                     Assert.IsTrue(seen.Add(btn.optionID), $"{path}: duplicate optionID {btn.optionID} on {btn.name}");
                 }
             }
+        }
+    }
+
+    [Test]
+    public void CatalogCardDragParentsGhostToRootCanvasOutsideNestedCanvasAndMask()
+    {
+        var setTileDrag = typeof(scr_Menu_DuelCanvas).GetMethod("SetTileDrag",
+            BindingFlags.Static | BindingFlags.NonPublic);
+        Assert.IsNotNull(setTileDrag, "SetTileDrag method not found");
+        var cardDragType = typeof(scr_Menu_DuelCanvas).GetNestedType("CardDrag", BindingFlags.NonPublic);
+        Assert.IsNotNull(cardDragType, "CardDrag nested type not found");
+        var ghostField = cardDragType.GetField("ghost", BindingFlags.Instance | BindingFlags.NonPublic);
+        var dragKeyField = cardDragType.GetField("dragKey", BindingFlags.Instance | BindingFlags.Public);
+        Assert.IsNotNull(ghostField, "CardDrag.ghost field not found");
+        Assert.IsNotNull(dragKeyField, "CardDrag.dragKey field not found");
+
+        var root = new GameObject("RootDeckCanvas", typeof(RectTransform), typeof(Canvas));
+        try
+        {
+            var rootCanvas = root.GetComponent<Canvas>();
+            rootCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+
+            var catalogPane = new GameObject("CatalogPane", typeof(RectTransform), typeof(RectMask2D));
+            catalogPane.transform.SetParent(root.transform, false);
+
+            var catalog = new GameObject("Catalog", typeof(RectTransform), typeof(Canvas));
+            catalog.transform.SetParent(catalogPane.transform, false);
+
+            var tile = new GameObject("CardTile", typeof(RectTransform));
+            tile.transform.SetParent(catalog.transform, false);
+
+            setTileDrag.Invoke(null, new object[] { tile, "Catalog:1234" });
+            var dragger = tile.GetComponent(cardDragType);
+            Assert.IsNotNull(dragger, "SetTileDrag did not attach CardDrag");
+
+            var pointer = new PointerEventData(null)
+            {
+                button = PointerEventData.InputButton.Left,
+                position = new Vector2(320f, 240f),
+            };
+
+            ((IBeginDragHandler)dragger).OnBeginDrag(pointer);
+            var ghost = (RectTransform)ghostField.GetValue(dragger);
+            Assert.IsNotNull(ghost, "Drag ghost was not created");
+            Assert.AreEqual(root.transform, ghost.parent,
+                "Drag ghost should be parented to the root Canvas so it is not clipped by CatalogPane's RectMask2D");
+            Assert.IsNull(ghost.GetComponentInParent<RectMask2D>(), "Drag ghost must not be inside a RectMask2D");
+            Assert.AreEqual("Catalog:1234", dragKeyField.GetValue(dragger));
+            var group = ghost.GetComponent<CanvasGroup>();
+            Assert.IsNotNull(group);
+            Assert.IsFalse(group.blocksRaycasts);
+            Assert.AreEqual(new Vector3(320f, 240f, 0f), ghost.position);
+
+            pointer.position = new Vector2(500f, 300f);
+            ((IDragHandler)dragger).OnDrag(pointer);
+            Assert.AreEqual(new Vector3(500f, 300f, 0f), ghost.position);
+
+            ((IEndDragHandler)dragger).OnEndDrag(pointer);
+            Assert.IsNull(ghostField.GetValue(dragger));
+            Assert.IsNull(dragKeyField.GetValue(dragger));
+            Assert.IsTrue(ghost == null, "Drag ghost should be destroyed on OnEndDrag");
+
+            // Interrupted drag via OnDisable also cleans up the ghost.
+            ((IBeginDragHandler)dragger).OnBeginDrag(pointer);
+            var secondGhost = (RectTransform)ghostField.GetValue(dragger);
+            Assert.IsNotNull(secondGhost);
+            var onDisable = cardDragType.GetMethod("OnDisable", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(onDisable, "CardDrag.OnDisable method not found");
+            onDisable.Invoke(dragger, null);
+            Assert.IsNull(ghostField.GetValue(dragger));
+            Assert.IsNull(dragKeyField.GetValue(dragger));
+            Assert.IsTrue(secondGhost == null, "Drag ghost should be destroyed on OnDisable");
+        }
+        finally
+        {
+            Object.DestroyImmediate(root);
         }
     }
 }

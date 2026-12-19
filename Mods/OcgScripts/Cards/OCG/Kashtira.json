@@ -1,0 +1,222 @@
+{
+  "Cards": {
+    "modules": {
+      "Kashtira": {
+        "order": 816,
+        "data": [
+          {
+            "id": 33925864,
+            "ocgId": 33925864,
+            "category": 263172,
+            "name": "Kashtira Big Bang",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "abilities": []
+          },
+          {
+            "id": 34447918,
+            "ocgId": 34447918,
+            "category": 263168,
+            "name": "Kashtiratheosis",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "abilities": []
+          },
+          {
+            "id": 71832012,
+            "ocgId": 71832012,
+            "eraocgId": 71330,
+            "category": 8707,
+            "name": "Pressured Planet Wraitsoth",
+            "type": "Spell Card",
+            "race": "Field",
+            "abilities": []
+          },
+          {
+            "id": 8953369,
+            "ocgId": 8953369,
+            "category": 2147491844,
+            "name": "Kashtira Overlap",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "abilities": []
+          },
+          {
+            "id": 21639276,
+            "ocgId": 21639276,
+            "eraocgId": 91330,
+            "category": 262212,
+            "name": "Kashtira Preparations",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "abilities": []
+          },
+          {
+            "id": 31149212,
+            "ocgId": 31149212,
+            "eraocgId": 33333,
+            "category": 262148,
+            "name": "Kashtira Riseheart",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "FIRE",
+            "atk": 1500,
+            "def": 2100,
+            "level": 4,
+            "tags": [
+              "Kashtira",
+              "Heart"
+            ],
+            "archetype": "Kashtira",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 32909498,
+            "ocgId": 32909498,
+            "eraocgId": 33330,
+            "category": 262660,
+            "name": "Kashtira Fenrir",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "EARTH",
+            "atk": 2400,
+            "def": 2400,
+            "level": 7,
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 48626373,
+            "ocgId": 48626373,
+            "eraocgId": 52071,
+            "category": 1073741828,
+            "name": "Kashtira Arise-Heart",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 3000,
+            "level": 7,
+            "tags": [
+              "Kashtira",
+              "Heart"
+            ],
+            "archetype": "Kashtira",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 68304193,
+            "ocgId": 68304193,
+            "eraocgId": 33331,
+            "category": 262788,
+            "name": "Kashtira Unicorn",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 2500,
+            "def": 2100,
+            "level": 7,
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 69540484,
+            "ocgId": 69540484,
+            "eraocgId": 71331,
+            "category": 262148,
+            "name": "Kashtira Birth",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "abilities": []
+          },
+          {
+            "id": 73542331,
+            "ocgId": 73542331,
+            "eraocgId": 56500,
+            "category": 262144,
+            "name": "Kashtira Shangri-Ira",
+            "type": "XYZ Monster",
+            "race": "Psychic",
+            "attribute": "FIRE",
+            "atk": 0,
+            "def": 3000,
+            "level": 7,
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 82286798,
+            "ocgId": 82286798,
+            "category": 263172,
+            "name": "Kashtira Akstra",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "abilities": []
+          },
+          {
+            "id": 94392192,
+            "ocgId": 94392192,
+            "eraocgId": 33332,
+            "category": 262784,
+            "name": "Kashtira Ogre",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WATER",
+            "atk": 2800,
+            "def": 1000,
+            "level": 7,
+            "tags": [
+              "Kashtira"
+            ],
+            "archetype": "Kashtira",
+            "eraGender": "Male",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

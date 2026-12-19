@@ -2,24 +2,36 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
-        "ed_59530_doll_0": "薇茵妲的身体骤然化作无数漆黑黏腻的影线，死死缠绕进$receiver.firstname$的内心与躯体深处！",
-        "ed_59530_doll_1": "$receiver.firstname$起初露出痛苦挣扎的神情，很快便如同情感彻底抽空的人偶般僵住；过了一会儿，她那双空洞失焦的眸子猛地一颤，仿佛记忆被彻底篡改般机械地恢复了决斗……",
-        "ed_59532_torment_0": "无数漆黑锋利的影之丝线从E.R.A影依 拿非利全身翻涌而出，如潮水般扑向$receiver.firstname$并将她死死勒紧吊起！",
-        "ed_59532_torment_1": "这早已不能称之为决斗或调教，而是一场纯粹为了彻底击溃身心、榨干理智而施加的残酷凌辱折磨……",
-        "ed_59535_flame_0": "维斯塔娜的身姿化作影丝将$receiver.firstname$牢牢束缚，缠绕全身的诅咒影丝骤然燃起摇曳诡异的漆黑火焰！",
-        "ed_59535_flame_1": "惊慌挣扎的$receiver.firstname$却发现黑炎非但没有灼伤肌肤，反而散发着令人浑身发软、私处瞬间湿透的淫靡暖意——那是火焰魔术的极致，令肉体不断再生并在无尽高潮中沦陷的禁忌之炎……",
-        "ed_79530_pulsate_0": "张布在整个影牢中的漆黑影丝开始诡异地剧烈脉动，如波涛般翻涌着朝$receiver.firstname$扑杀而去！",
-        "ed_79530_pulsate_1": "影丝钻进衣衫剥光了$receiver.firstname$的肌肤，粗暴地勒紧她饱满的胸乳与大腿，将其彻底拖入影牢深处改造成只懂服从主人的「影牢咒缚牝奴隶」！"
+        "ed_59530_doll_0": "米德拉什抽动影丝化作凌厉的风鞭与绞索，瞬间缠住$receiver.firstname$裸露的肌肤猛力抽打勒紧！",
+        "ed_59530_doll_1": "狂风夹杂着漆黑影丝钻进衣缝肆意摩擦着$receiver.firstname$敏感的阴蒂与双腿，她在窒息与剧痛交织的颤栗中发出凄厉的娇喘……",
+        "ed_59530_reset_0": "米德拉什的身躯骤然化作无数漆黑黏腻的影丝，死死缠绕进$receiver.firstname$的身体与心智深处！",
+        "ed_59530_reset_1": "影丝渗入肌肤后，$receiver.firstname$痛苦挣扎的表情逐渐凝固成空洞的人偶；片刻后她轻轻一颤，仿佛负面记忆与抗拒都被强行抹去般麻木地恢复了决斗……",
+        "ed_59532_torment_0": "白翼黑天使拿非利全身翻涌出无数漆黑锋利的影丝，如潮水般扑向$receiver.firstname$并将她死死勒紧吊起！",
+        "ed_59532_torment_1": "这早已不再是决斗，而是纯粹为了击溃身心、榨干理智而施加的残酷凌辱与后庭侵犯……",
+        "ed_59535_flame_0": "维斯塔娜用影丝将$receiver.firstname$四肢反绑，滚烫的紫黑炎鞭与灼热烛泪接连落在她颤抖的胸乳与小腹上！",
+        "ed_59535_flame_1": "烈焰与影丝粗暴揉弄着$receiver.firstname$红肿敏感的乳尖与湿润秘穴，令她在灼痛与淫靡快感中不断扭腰哀鸣……",
+        "ed_59535_heal_0": "维斯塔娜的身姿化作影丝将双方牢牢缠绕，诅咒影丝骤然燃起摇曳诡异的漆黑再生圣炎！",
+        "ed_59535_heal_1": "惊慌挣扎的$receiver.firstname$发现黑炎并未灼伤肌肤，反而涌入全身迅速抚平了疲劳与消耗，令双方的体力与精力瞬间完全恢复……",
+        "ed_79530_pulsate_0": "张布在影牢中的漆黑影丝开始诡异地剧烈脉动，如波涛般翻涌着朝$receiver.firstname$扑去！",
+        "ed_79530_pulsate_1": "影丝钻进衣衫剥开$receiver.firstname$的肌肤，紧勒着她饱满的胸乳与大腿，将其彻底拖入影牢改造成只懂服从主人的「影牢咒缚的牝奴隶」！",
+        "ed_79530_slave_torment_0": "被影牢彻底洗脑的「影牢咒缚的牝奴隶」冷漠地俯视着$receiver.firstname$，顺从影丝的牵引挥舞漆黑长鞭抽打并蹂躏着她的私处！",
+        "ed_79530_reaction_0": "影牢中涌出的无数漆黑影丝如龟甲缚般死死勒紧$receiver.firstname$的娇躯与双乳，在持续挤压羞辱中迫使她漏出淫靡的娇喘……"
       },
       "en-us": {
-        "ed_59530_doll_0": "Winda's body dissolves into countless black shadow-threads, wrapping tightly around $receiver.firstname$'s mind and flesh!",
-        "ed_59530_doll_1": "At first writhing in pain, $receiver.firstname$ goes limp like an emotionless doll; moments later her hollow eyes twitch as her altered mind mechanically resumes the duel...",
-        "ed_59532_torment_0": "Countless dark shadow-threads erupt from E.R.A.ShadDOLL Construct, swarming and hoisting $receiver.firstname$ helplessly into the air!",
-        "ed_59532_torment_1": "This is no longer a duel or training—it is pure, merciless violation designed to shatter $receiver.firstname$'s body and mind completely...",
-        "ed_59535_flame_0": "Vestarna dissolves into binding shadow-threads that burst into flickering black flames around $receiver.firstname$!",
-        "ed_59535_flame_1": "Struggling in panic, $receiver.firstname$ realizes the black fire does not burn—instead it floods her body with eerie, arousing warmth that heals fatigue only to prolong endless ecstasy...",
+        "ed_59530_doll_0": "Midrash weaves her shadow-threads into a howling wind-whip and noose, lashing and cinching tightly around $receiver.firstname$'s bare skin!",
+        "ed_59530_doll_1": "Gale-wrapped threads slip beneath her clothes to grind relentlessly against $receiver.firstname$'s sensitive clit and thighs, drawing breathless whimpers of pain and arousal...",
+        "ed_59530_reset_0": "Midrash's body dissolves into countless black shadow-threads, wrapping tightly around $receiver.firstname$'s mind and flesh!",
+        "ed_59530_reset_1": "As the threads sink into her skin, $receiver.firstname$'s pained grimace freezes into an emotionless doll; moments later she twitches and numbly resumes the duel, her negative memories and hostility forcibly smoothed away...",
+        "ed_59532_torment_0": "Countless dark shadow-threads erupt from the black-winged angel Construct, swarming and hoisting $receiver.firstname$ helplessly into the air!",
+        "ed_59532_torment_1": "This is no longer a duel—it is pure, merciless violation designed to shatter $receiver.firstname$'s body and mind completely...",
+        "ed_59535_flame_0": "Vestarna binds $receiver.firstname$'s limbs with shadow-threads, lashing her trembling breasts and belly with flame-wreathed whips and dripping purple wax!",
+        "ed_59535_flame_1": "Scorching threads knead $receiver.firstname$'s flushed nipples and wet folds relentlessly, making her writhe and moan between searing pain and dark pleasure...",
+        "ed_59535_heal_0": "Vestarna dissolves into binding shadow-threads around both duelists, bursting into flickering black flames of regeneration!",
+        "ed_59535_heal_1": "Struggling in panic, $receiver.firstname$ realizes the black fire does not burn—instead it floods both duelists with eerie warmth, fully restoring their Stamina and Energy...",
         "ed_79530_pulsate_0": "The shadow-threads woven across the prison begin to pulsate eerily, surging like dark waves onto $receiver.firstname$!",
-        "ed_79530_pulsate_1": "Slipping beneath her clothes to strip her bare, the threads cinch tightly around $receiver.firstname$'s breasts and thighs, dragging her into the prison as a bound slave doll!"
+        "ed_79530_pulsate_1": "Slipping beneath her clothes to strip her bare, the threads cinch tightly around $receiver.firstname$'s breasts and thighs, dragging her into the prison as a bound slave doll!",
+        "ed_79530_slave_torment_0": "Coldly looking down on $receiver.firstname$, the brainwashed Shadow-Prison Bound Female Slave swings her black whip and torments her mercilessly at the threads' command!",
+        "ed_79530_reaction_0": "Countless shadow-threads surge from the prison to cinch tightly around $receiver.firstname$'s body and breasts in cruel bondage, wringing shameless gasps from her lips..."
       }
     }
   }

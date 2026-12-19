@@ -169,6 +169,25 @@ public class MemoryManager
         if (clearcache) ClearCache();
     }
 
+    /// <summary>
+    /// Removes negative mood and stress deductions from all active (non-expired) memories, preserving positive
+    /// moodlets and lust, and refreshes cached moodlets and attitudes.
+    /// </summary>
+    public bool ClearActiveNegativeMoodAndStress()
+    {
+        if (entries == null || entries.Count == 0) return false;
+        bool changed = false;
+        var values = entries.Values;
+        for (int i = 0; i < values.Count; i++)
+        {
+            var entry = values[i];
+            if (entry == null || entry.Duration == 0) continue;
+            if (entry.ClearNegativeMoodAndStress()) changed = true;
+        }
+        if (changed) ClearCacheKeepEntries();
+        return changed;
+    }
+
 
     /// <summary>
     /// Wipe all 0 duration memory entries

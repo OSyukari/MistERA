@@ -1,16 +1,17 @@
-﻿#Requires -Version 7.0
+#Requires -Version 7.0
 <#
 .SYNOPSIS
 Editor tool: generate the duel characters for the character art installed by Import-EraOCGArt.ps1.
 .DESCRIPTION
-Reads Mods/EraOCGArt/Assetpacks/eraocg_<n> (run Import-EraOCGArt.ps1 first) and writes game data:
+Reads Mods/Assetpacks/_EraOCGArt/eraocg_<n> (or legacy Mods/EraOCGArt/Assetpacks/eraocg_<n>) and writes game data:
 character definitions in Data/FactionDefs/Others_nsfw/EraDuel, "eraCharacter" in card JSON and
 names in era_duel_generated_loc.json. Not for players: the art import is the player-facing part.
 
 Characters the duel needs: each ERAOCG monster with a gender or character links (EraDuelRoster.Assignments)
 stands for its eraLinks numbers, else its own ID. The first card per number decides the fallback template
-(era_duel_<race>_<gender>). A character is made only when eraocg_<n> has UFUFU art (BODY/NUDE portrait or
-sex/outfit folder); icon-only (CHARA/FACE) and card-art-only (_DUEL) characters do not get a character.
+(era_duel_<race>_<gender>). A character is made when eraocg_<n> has UFUFU art (BODY/NUDE portrait or
+sex/outfit folder) or FACE icon art (eraocg_<n>_icon.<ext>); card-art-only (_DUEL) characters do not get a character.
+When BODY art is absent, the template falls back to EraCards/<n>, then _DuelArt Cards/<cardId>, then FACE icon.
 
 Definitions come from Tools/Templates/EraDuelCharacter.json. A string that is exactly "{{name}}" becomes that value
 (any JSON type); "{{name}}" inside a longer string is replaced by its text. Values:
@@ -46,16 +47,29 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $root = (Resolve-Path -LiteralPath $GameRoot).ProviderPath
-$packs = Join-Path $root 'Mods/EraOCGArt/Assetpacks'
-if (![IO.Directory]::Exists($packs)) { throw "No character art at $packs. Run Import-EraOCGArt.ps1 first." }
+$packs = Join-Path $root 'Mods/Assetpacks/_EraOCGArt'
+if (![IO.Directory]::Exists($packs)) {
+    $legacyPacks = Join-Path $root 'Mods/EraOCGArt/Assetpacks'
+    if ([IO.Directory]::Exists($legacyPacks)) { $packs = $legacyPacks }
+}
+if (![IO.Directory]::Exists($packs)) { throw "No character art at $packs. Import EraOCG art first." }
 if (![IO.File]::Exists($Template)) { throw "Missing character template $Template" }
 $characterTemplate = [IO.File]::ReadAllText($Template) | ConvertFrom-Json -AsHashtable
 $csvRoot = if (![string]::IsNullOrWhiteSpace($Source) -and [IO.Directory]::Exists((Join-Path $Source 'CSV'))) { Join-Path $Source 'CSV' } else { $null }
 if ($null -eq $csvRoot) { Write-Output "No eraOCG2 CSV folder under '$Source': ja-jp names are skipped." }
 
-$definitionDirs = @(Get-ChildItem -LiteralPath (Join-Path $root 'Data/Cards') -Directory -Filter 'ERAOCG*' |
-    ForEach-Object { $_.FullName })
-if ($definitionDirs.Count -eq 0) { throw "Missing ERAOCG card definitions under $root/Data/Cards" }
+$cardRoots = @(
+    (Join-Path $root 'Data/Cards'),
+    (Join-Path $root 'Mods/OcgScripts/Cards'),
+    (Join-Path $root 'Mods/OcgScriptsEra/Cards')
+) | Where-Object { [IO.Directory]::Exists($_) }
+$allCardDirs = @(foreach ($cardRoot in $cardRoots) {
+    Get-ChildItem -LiteralPath $cardRoot -Directory | Where-Object { $_.Name -ne 'Localization' } | ForEach-Object { $_.FullName }
+})
+$definitionDirs = @(foreach ($cardRoot in $cardRoots) {
+    Get-ChildItem -LiteralPath $cardRoot -Directory -Filter 'ERAOCG*' | ForEach-Object { $_.FullName }
+})
+if ($definitionDirs.Count -eq 0) { throw "Missing ERAOCG card definitions under Data/Cards or Mods/OcgScripts*/Cards" }
 
 # eraOCG numbers that are the same character: Templates/EraOCGArtRules.json "aliases" (shared with Import-EraOCGArt.ps1).
 if (![IO.File]::Exists($RulesPath)) { throw "Missing import rules $RulesPath" }
@@ -65,6 +79,12 @@ if ($rulesJson.ContainsKey('aliases')) { foreach ($pair in $rulesJson.aliases.Ge
 function Get-Character([int]$number) { if ($aliasOf.ContainsKey($number)) { return $aliasOf[$number] } else { return $number } }
 
 $characterCards = [Collections.Generic.SortedDictionary[int, object]]::new()
+$characterCardIds = @{}
+function Add-CharacterCardId([int]$key, [int]$cardId) {
+    if ($cardId -le 0) { return }
+    if (!$characterCardIds.ContainsKey($key)) { $characterCardIds[$key] = [Collections.Generic.SortedSet[int]]::new() }
+    [void]$characterCardIds[$key].Add($cardId)
+}
 foreach ($definitions in $definitionDirs) {
     foreach ($file in Get-ChildItem -LiteralPath $definitions -File -Filter '*.json') {
         $catalog = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable
@@ -80,13 +100,14 @@ foreach ($definitions in $definitionDirs) {
                 foreach ($key in $links) {
                     $key = Get-Character $key
                     if (!$characterCards.ContainsKey($key)) { $characterCards[$key] = @{ Card = $card; File = $file.FullName } }
+                    Add-CharacterCardId $key ([int]$card.id)
                 }
             }
         }
     }
 }
 # Every monster with an eraocgId (OCG cards included) stands for that eraOCG character, gender or not.
-foreach ($definitions in Get-ChildItem -LiteralPath (Join-Path $root 'Data/Cards') -Directory | Where-Object { $_.Name -ne 'Localization' } | ForEach-Object { $_.FullName }) {
+foreach ($definitions in $allCardDirs) {
     foreach ($file in Get-ChildItem -LiteralPath $definitions -File -Filter '*.json') {
         $catalog = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable
         if (!$catalog.ContainsKey('Cards') -or !$catalog.Cards.ContainsKey('modules')) { continue }
@@ -97,6 +118,7 @@ foreach ($definitions in Get-ChildItem -LiteralPath (Join-Path $root 'Data/Cards
                 if (!$card.ContainsKey('eraocgId') -or [int]$card.eraocgId -le 0) { continue }
                 $key = Get-Character ([int]$card.eraocgId)
                 if (!$characterCards.ContainsKey($key)) { $characterCards[$key] = @{ Card = $card; File = $file.FullName } }
+                Add-CharacterCardId $key ([int]$card.id)
             }
         }
     }
@@ -116,7 +138,7 @@ function Get-Identity($card) {
 $attached = @{}
 $named = @{}
 $allCards = [Collections.Generic.List[hashtable]]::new()
-foreach ($definitions in Get-ChildItem -LiteralPath (Join-Path $root 'Data/Cards') -Directory | Where-Object { $_.Name -ne 'Localization' } | ForEach-Object { $_.FullName }) {
+foreach ($definitions in $allCardDirs) {
     foreach ($file in Get-ChildItem -LiteralPath $definitions -File -Filter '*.json') {
         $catalog = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable
         if (!$catalog.ContainsKey('Cards') -or !$catalog.Cards.ContainsKey('modules')) { continue }
@@ -138,7 +160,7 @@ foreach ($definitions in Get-ChildItem -LiteralPath (Join-Path $root 'Data/Cards
 }
 
 $cardNames = @{ 'zh-cn' = @{}; 'en-us' = @{} }
-foreach ($definitions in Get-ChildItem -LiteralPath (Join-Path $root 'Data/Cards') -Directory | ForEach-Object { $_.FullName }) {
+foreach ($definitions in $allCardDirs) {
     foreach ($file in Get-ChildItem -LiteralPath (Join-Path $definitions 'Localization') -File -Filter '*.json' -ErrorAction SilentlyContinue) {
         $entries = ([IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable).Dictionary.Entries
         foreach ($language in @('zh-cn', 'en-us')) {
@@ -182,11 +204,21 @@ function Get-TemplateId($card) {
 
 # Installed image addresses, registered like scr_System_Serializer.BuildAddressables: name, dir/name, parent/dir/name.
 $imageKeys = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
-foreach ($file in [IO.DirectoryInfo]::new($packs).EnumerateFiles('*', [IO.SearchOption]::AllDirectories)) {
-    if ($file.Extension.ToLowerInvariant() -notin $imageExts) { continue }
-    $imageKeys.Add($file.Name) | Out-Null
-    $imageKeys.Add("$($file.Directory.Name)/$($file.Name)") | Out-Null
-    if ($null -ne $file.Directory.Parent) { $imageKeys.Add("$($file.Directory.Parent.Name)/$($file.Directory.Name)/$($file.Name)") | Out-Null }
+$imageRoots = [Collections.Generic.List[string]]::new()
+$imageRoots.Add($packs)
+$duelArtCards = Join-Path $root 'Mods/Assetpacks/_DuelArt/Cards'
+if (![IO.Directory]::Exists($duelArtCards)) {
+    $legacyDuelArtCards = Join-Path $root 'Mods/DuelArt/Assetpacks/Cards'
+    if ([IO.Directory]::Exists($legacyDuelArtCards)) { $duelArtCards = $legacyDuelArtCards }
+}
+if ([IO.Directory]::Exists($duelArtCards)) { $imageRoots.Add($duelArtCards) }
+foreach ($imgRoot in $imageRoots) {
+    foreach ($file in [IO.DirectoryInfo]::new($imgRoot).EnumerateFiles('*', [IO.SearchOption]::AllDirectories)) {
+        if ($file.Extension.ToLowerInvariant() -notin $imageExts) { continue }
+        $imageKeys.Add($file.Name) | Out-Null
+        $imageKeys.Add("$($file.Directory.Name)/$($file.Name)") | Out-Null
+        if ($null -ne $file.Directory.Parent) { $imageKeys.Add("$($file.Directory.Parent.Name)/$($file.Directory.Name)/$($file.Name)") | Out-Null }
+    }
 }
 
 # Same order as PortraitVariant.RebuildImagePaths: exact address, else folder, else anchored regex.
@@ -251,11 +283,15 @@ $script:missing = $false
 
 # The template filled for character <n>, with image handlers that have no installed image removed.
 function New-Definition([int]$number, $icon, $fallback) {
+    $cardIds = if ($characterCardIds.ContainsKey($number) -and $characterCardIds[$number].Count -gt 0) {
+        @($characterCardIds[$number]) -join '|'
+    } else { $null }
     $values = @{
         number = "$number"; folder = "eraocg_$number"
         # The character's eraOCG number and its aliases, as a regex alternation (card art of each: EraCards/<n>).
         numbers = (@($number) + @($aliasOf.Keys | Where-Object { $aliasOf[$_] -eq $number })) -join '|'
- baseID = "era_duel_$number"; nameKey = "era_duel_${number}_name"; icon = $icon
+        cardIds = $cardIds
+        baseID = "era_duel_$number"; nameKey = "era_duel_${number}_name"; icon = $icon
         race = if ($fallback) { $fallback.race } else { $null }
         raceTemplate = if ($fallback) { $fallback.raceTemplate } else { $null }
         Template = if ($fallback) { $fallback.Template } else { $null }
@@ -402,13 +438,12 @@ foreach ($pair in $characterCards.GetEnumerator()) {
     $cardFile = $pair.Value.File
     $folder = Join-Path $packs "eraocg_$n"
     if (![IO.Directory]::Exists($folder)) { continue }
-    $hasUfufu = Test-HasUfufuArt $n
-    if ($hasUfufu) { $charactersWithArt++ }
-
     $icon = $null
     foreach ($ext in $imageExts) {
         if ([IO.File]::Exists((Join-Path $folder "eraocg_${n}_icon$ext"))) { $icon = "eraocg_$n/eraocg_${n}_icon$ext"; break }
     }
+    $hasArt = (Test-HasUfufuArt $n) -or ($null -ne $icon)
+    if ($hasArt) { $charactersWithArt++ }
 
     $existingId = if ($named.ContainsKey($n)) { $named[$n] } else { "era_duel_$n" }
     $existingPath = Join-Path $eraDuel "$existingId.json"
@@ -422,7 +457,7 @@ foreach ($pair in $characterCards.GetEnumerator()) {
     }
 
     if ($named.ContainsKey($n)) { $characterOf[$n] = $named[$n]; continue }
-    if (!$hasUfufu -and ![IO.File]::Exists($existingPath)) { continue }
+    if (!$hasArt -and ![IO.File]::Exists($existingPath)) { continue }
     $baseId = "era_duel_$n"
     $definitionPath = Join-Path $eraDuel "$baseId.json"
     # Names for every unattached era_duel_<n>; only keys missing from the loc file are added, which also completes an interrupted run.
@@ -499,7 +534,7 @@ foreach ($language in @('zh-cn', 'en-us', 'ja-jp')) {
     }
 }
 
-Write-Output "Characters needed by ERAOCG cards: $($characterCards.Count) (with UFUFU art: $charactersWithArt)"
+Write-Output "Characters needed by ERAOCG cards: $($characterCards.Count) (with UFUFU or FACE art: $charactersWithArt)"
 Write-Output "Character definitions to generate: $($charDefs.Count) ($(@($charDefs | Where-Object { $_.Portrait }).Count) with portraits) | cards to attach: $($cardLinks.Count) | names to add: $addedNames"
 Write-Output "Existing definitions whose Portrait block is refreshed from the template: $($defPatches.Count)"
 foreach ($item in $defPatches) { Write-Output "  $([IO.Path]::GetFileName($item.Path))" }

@@ -5,7 +5,10 @@
         "order": 91,
         "data": [
           {
-            "id": 12375297, "ocgId": 12375297, "eraocgId": 28029, "category": 537133568,
+            "id": 12375297,
+            "ocgId": 12375297,
+            "eraocgId": 28029,
+            "category": 537133568,
             "name": "Elfnote Power Patron",
             "type": "Effect Monster",
             "tags": [
@@ -18,72 +21,14 @@
             "atk": 300,
             "def": 200,
             "tuner": true,
-            "abilities": [
-              {
-                "id": "tune",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Fast",
-                "phase": "Main",
-                "target": {
-                  "zone": "Monster",
-                  "faceUp": true,
-                  "center": true
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Level",
-                    "amount": 3
-                  },
-                  {
-                    "$type": "Fusion",
-                    "synchro": true,
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "ExtraDeck",
-                      "filter": {
-                        "anyTag": [
-                          "Elfnote",
-                          "Junora"
-                        ]
-                      }
-                    },
-                    "optional": true,
-                    "ifSuccess": true
-                  }
-                ]
-              },
-              {
-                "id": "search",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Trigger",
-                "eventSelf": true,
-                "on": "SentToGrave",
-                "synchroMaterial": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Hand",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Elfnote"
-                      }
-                    },
-                    "revealToOpponent": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 85976588, "ocgId": 85976588, "eraocgId": 1966, "category": 262160,
+            "id": 85976588,
+            "eraCharacter": "era_duel_1966",
+            "ocgId": 85976588,
+            "eraocgId": 1966,
+            "category": 262160,
             "eraGender": "Female",
             "name": "Elfnote Fortuna",
             "type": "Effect Monster",
@@ -95,76 +40,14 @@
             "race": "Spellcaster",
             "atk": 2200,
             "def": 1800,
-            "abilities": [
-              {
-                "id": "center",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "requireFaceUp": false,
-                "inherent": true,
-                "toCenter": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "place",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "BackRow",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Deck",
-                      "also": [
-                        "Hand"
-                      ],
-                      "filter": {
-                        "tag": "Elfnote",
-                        "type": "Trap Card",
-                        "race": "Continuous"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "swap",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Fast",
-                "opponentTurn": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Swap"
-                  },
-                  {
-                    "$type": "Move",
-                    "to": "Hand",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "BackRow",
-                      "side": "Either",
-                      "faceUp": true
-                    },
-                    "optional": true,
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 13597785, "ocgId": 13597785, "eraocgId": 1964, "category": 262672,
+            "id": 13597785,
+            "eraCharacter": "era_duel_1964",
+            "ocgId": 13597785,
+            "eraocgId": 1964,
+            "category": 262672,
             "eraGender": "Female",
             "name": "Elfnote Lucina",
             "type": "Effect Monster",
@@ -176,75 +59,14 @@
             "race": "Spellcaster",
             "atk": 2500,
             "def": 1800,
-            "abilities": [
-              {
-                "id": "center",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "requireFaceUp": false,
-                "inherent": true,
-                "toCenter": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "search",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Hand",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Elfnote",
-                        "monster": true,
-                        "exceptId": 13597785
-                      }
-                    },
-                    "revealToOpponent": true
-                  }
-                ]
-              },
-              {
-                "id": "swap",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Fast",
-                "opponentTurn": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Swap"
-                  },
-                  {
-                    "$type": "Move",
-                    "to": "Hand",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Monster",
-                      "side": "Opponent",
-                      "faceUp": true,
-                      "currentLevelLimit": 6
-                    },
-                    "optional": true,
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 59581480, "ocgId": 59581480, "eraocgId": 1965, "category": 262148,
+            "id": 59581480,
+            "eraCharacter": "era_duel_1965",
+            "ocgId": 59581480,
+            "eraocgId": 1965,
+            "category": 262148,
             "eraGender": "Female",
             "name": "Elfnote Tinia",
             "type": "Effect Monster",
@@ -256,67 +78,13 @@
             "race": "Spellcaster",
             "atk": 2400,
             "def": 1800,
-            "abilities": [
-              {
-                "id": "center",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "requireFaceUp": false,
-                "inherent": true,
-                "toCenter": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "place",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "BackRow",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Elfnote",
-                        "type": "Spell Card",
-                        "race": "Continuous"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "swap",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Fast",
-                "opponentTurn": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Swap"
-                  },
-                  {
-                    "$type": "Elfnote",
-                    "kind": "BanishHand",
-                    "optional": true,
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 56651978, "ocgId": 56651978, "eraocgId": 11962, "category": 263184,
+            "id": 56651978,
+            "ocgId": 56651978,
+            "eraocgId": 11962,
+            "category": 263184,
             "eraGender": "Female",
             "name": "Elfnote Regina",
             "type": "Effect Monster",
@@ -328,226 +96,39 @@
             "race": "Spellcaster",
             "atk": 2000,
             "def": 1800,
-            "abilities": [
-              {
-                "id": "call",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "requireFaceUp": false,
-                "timing": "Fast",
-                "cost": {
-                  "zone": "Hand",
-                  "also": [
-                    "Monster",
-                    "BackRow"
-                  ],
-                  "faceUpOnField": true,
-                  "excludeSelf": true,
-                  "filter": {
-                    "tag": "Elfnote"
-                  }
-                },
-                "payTo": "Graveyard",
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Call"
-                  }
-                ]
-              },
-              {
-                "id": "ensemble",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Trigger",
-                "eventSelf": true,
-                "on": "Summoned",
-                "fromCenter": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Monster",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Elfnote",
-                        "monster": true,
-                        "exceptId": 56651978
-                      }
-                    },
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "recover",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Trigger",
-                "eventSelf": true,
-                "on": "SentToGrave",
-                "synchroMaterial": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 64491754, "ocgId": 64491754, "eraocgId": 61964, "category": 17039360,
+            "id": 64491754,
+            "ocgId": 64491754,
+            "eraocgId": 61964,
+            "category": 17039360,
             "name": "Elfnotes: Welcome Home",
             "type": "Spell Card",
             "race": "Continuous",
             "tags": [
               "Elfnote"
             ],
-            "abilities": [
-              {
-                "id": "activate",
-                "from": "BackRow",
-                "play": true,
-                "continuous": true,
-                "alternateFrom": "Hand",
-                "steps": [
-                  {
-                    "$type": "Rule",
-                    "kind": "Remain"
-                  }
-                ]
-              },
-              {
-                "id": "welcome",
-                "from": "BackRow",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "continuous": true,
-                "cost": {
-                  "zone": "Hand",
-                  "also": [
-                    "Monster"
-                  ],
-                  "filter": {
-                    "monster": true
-                  }
-                },
-                "payTo": "Graveyard",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Monster",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Deck",
-                      "differentCostAttribute": true,
-                      "filter": {
-                        "monster": true,
-                        "tag": "Elfnote"
-                      }
-                    },
-                    "reason": "Summon"
-                  },
-                  {
-                    "$type": "Rule",
-                    "kind": "Restrict",
-                    "allow": {
-                      "type": "Synchro Monster"
-                    },
-                    "extraOnly": true
-                  }
-                ]
-              }
-            ],
-            "auras": [
-              {
-                "kind": "ProtectEffectDestroy",
-                "sourceZone": "BackRow",
-                "targetSide": "Mine",
-                "targetCenter": true
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 24092792, "ocgId": 24092792, "eraocgId": 81965, "category": 2147811328,
+            "id": 24092792,
+            "ocgId": 24092792,
+            "eraocgId": 81965,
+            "category": 2147811328,
             "name": "Elfnotes: Rhapsodia of Madness",
             "type": "Trap Card",
             "race": "Continuous",
             "tags": [
               "Elfnote"
             ],
-            "abilities": [
-              {
-                "id": "activate",
-                "from": "BackRow",
-                "play": true,
-                "continuous": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "Rule",
-                    "kind": "Remain"
-                  }
-                ]
-              },
-              {
-                "id": "revive",
-                "from": "BackRow",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Fast",
-                "continuous": true,
-                "cost": {
-                  "zone": "Hand",
-                  "also": [
-                    "Monster"
-                  ],
-                  "filter": {
-                    "monster": true
-                  }
-                },
-                "payTo": "Graveyard",
-                "target": {
-                  "zone": "Graveyard",
-                  "differentCostAttribute": true,
-                  "filter": {
-                    "monster": true,
-                    "tag": "Elfnote"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Monster",
-                    "use": "Target",
-                    "reason": "Summon"
-                  },
-                  {
-                    "$type": "Modify",
-                    "change": "Silence",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Monster",
-                      "also": [
-                        "BackRow"
-                      ],
-                      "side": "Opponent",
-                      "silenceable": true,
-                      "withSynchro": true
-                    },
-                    "optional": true,
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 42302563, "ocgId": 42302563, "eraocgId": 56001, "category": 270336,
+            "id": 42302563,
+            "ocgId": 42302563,
+            "eraocgId": 56001,
+            "category": 270336,
             "name": "Elfnote Seraphim Strelitzia",
             "type": "Synchro Monster",
             "tags": [
@@ -563,70 +144,14 @@
               "min": 2,
               "max": 6
             },
-            "abilities": [
-              {
-                "id": "chorus",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Fast",
-                "phase": "Main",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Monster",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Hand",
-                      "also": [
-                        "Graveyard"
-                      ],
-                      "filter": {
-                        "monster": true,
-                        "tag": "Elfnote",
-                        "minLevel": 1,
-                        "maxLevel": 6
-                      }
-                    },
-                    "reason": "Summon"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "All",
-                    "choice": {
-                      "zone": "Monster",
-                      "side": "Either",
-                      "faceUp": true,
-                      "minCurrentLevel": 4
-                    },
-                    "change": "Level",
-                    "amount": -3,
-                    "optional": true,
-                    "ifSuccess": true
-                  },
-                  {
-                    "$type": "Rule",
-                    "kind": "Restrict",
-                    "allow": {
-                      "type": "Synchro Monster"
-                    },
-                    "extraOnly": true
-                  }
-                ]
-              }
-            ],
-            "auras": [
-              {
-                "kind": "CenterBaseAttack",
-                "sourceZone": "Monster",
-                "targetSide": "Mine",
-                "targetCenter": true,
-                "amount": 3000
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 97556336, "ocgId": 97556336, "eraocgId": 1960, "category": 262688,
+            "id": 97556336,
+            "eraCharacter": "era_duel_1960",
+            "ocgId": 97556336,
+            "eraocgId": 1960,
+            "category": 262688,
             "eraGender": "Male",
             "name": "Medius the Pure",
             "type": "Effect Monster",
@@ -638,69 +163,13 @@
             "race": "Fairy",
             "atk": 1800,
             "def": 1800,
-            "abilities": [
-              {
-                "id": "patron",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "timing": "Trigger",
-                "eventSelf": true,
-                "on": "Summoned",
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Patron",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "monster": true,
-                        "tag": "Power Patron"
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Destination",
-                    "optional": true,
-                    "ifSuccess": true
-                  }
-                ]
-              },
-              {
-                "id": "revive",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "requireFaceUp": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Deck",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Hand",
-                      "also": [
-                        "Monster"
-                      ],
-                      "faceUpOnField": true,
-                      "filter": {
-                        "monster": true
-                      }
-                    },
-                    "shuffle": true
-                  },
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Revive",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 66532962, "ocgId": 66532962, "eraocgId": 50126, "category": 8208,
+            "id": 66532962,
+            "ocgId": 66532962,
+            "eraocgId": 50126,
+            "category": 8208,
             "name": "Magistus Chorozo",
             "type": "Fusion Monster",
             "level": 4,
@@ -738,37 +207,13 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "counterattack",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Attack",
-                "requireFaceUp": true,
-                "limit": "CopyTurn",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either"
-                },
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Chorozo",
-                    "use": "Target"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Hand",
-                    "ifSuccess": true,
-                    "optional": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 72336818, "ocgId": 72336818, "eraocgId": 57117, "category": 16384,
+            "id": 72336818,
+            "ocgId": 72336818,
+            "eraocgId": 57117,
+            "category": 16384,
             "name": "Pentestag",
             "type": "Link Monster",
             "race": "Cyberse",
@@ -789,10 +234,13 @@
                   ]
                 }
               ]
-            }
+            },
+            "abilities": []
           },
           {
-            "id": 84271823, "ocgId": 84271823, "category": 2,
+            "id": 84271823,
+            "ocgId": 84271823,
+            "category": 2,
             "name": "Puzzlomino, the Drop-n-Deleter",
             "type": "Link Monster",
             "race": "Spellcaster",
@@ -804,254 +252,26 @@
               "kind": "Link",
               "distinctLevels": true
             },
-            "abilities": [
-              {
-                "id": "level1",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Special",
-                "limit": "NameTurn",
-                "sharedLimit": "declare",
-                "requireFaceUp": true,
-                "alreadyPresent": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Declare",
-                    "use": "EventCard",
-                    "level": 1
-                  }
-                ]
-              },
-              {
-                "id": "level2",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Special",
-                "limit": "NameTurn",
-                "sharedLimit": "declare",
-                "requireFaceUp": true,
-                "alreadyPresent": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Declare",
-                    "use": "EventCard",
-                    "level": 2
-                  }
-                ]
-              },
-              {
-                "id": "level3",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Special",
-                "limit": "NameTurn",
-                "sharedLimit": "declare",
-                "requireFaceUp": true,
-                "alreadyPresent": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Declare",
-                    "use": "EventCard",
-                    "level": 3
-                  }
-                ]
-              },
-              {
-                "id": "level4",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Special",
-                "limit": "NameTurn",
-                "sharedLimit": "declare",
-                "requireFaceUp": true,
-                "alreadyPresent": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Declare",
-                    "use": "EventCard",
-                    "level": 4
-                  }
-                ]
-              },
-              {
-                "id": "level5",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Special",
-                "limit": "NameTurn",
-                "sharedLimit": "declare",
-                "requireFaceUp": true,
-                "alreadyPresent": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Declare",
-                    "use": "EventCard",
-                    "level": 5
-                  }
-                ]
-              },
-              {
-                "id": "level6",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Special",
-                "limit": "NameTurn",
-                "sharedLimit": "declare",
-                "requireFaceUp": true,
-                "alreadyPresent": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Declare",
-                    "use": "EventCard",
-                    "level": 6
-                  }
-                ]
-              },
-              {
-                "id": "level7",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Special",
-                "limit": "NameTurn",
-                "sharedLimit": "declare",
-                "requireFaceUp": true,
-                "alreadyPresent": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Declare",
-                    "use": "EventCard",
-                    "level": 7
-                  }
-                ]
-              },
-              {
-                "id": "level8",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Special",
-                "limit": "NameTurn",
-                "sharedLimit": "declare",
-                "requireFaceUp": true,
-                "alreadyPresent": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Declare",
-                    "use": "EventCard",
-                    "level": 8
-                  }
-                ]
-              },
-              {
-                "id": "delete",
-                "from": "Monster",
-                "requireFaceUp": true,
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Monster",
-                  "faceUp": true
-                },
-                "secondTarget": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "reason": "Destroy",
-                    "to": "Graveyard"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "SecondTarget",
-                    "reason": "Destroy",
-                    "to": "Graveyard"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 25661743, "ocgId": 25661743, "eraocgId": 71241, "category": 66060,
+            "id": 25661743,
+            "ocgId": 25661743,
+            "eraocgId": 71241,
+            "category": 66060,
             "name": "Prohibited Power Patron Portal - Terminus",
             "type": "Spell Card",
             "race": "Normal",
             "tags": [
               "Power Patron"
             ],
-            "abilities": [
-              {
-                "id": "portal",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "activationLimit": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "to": "Graveyard",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Deck",
-                      "also": [
-                        "ExtraDeck"
-                      ],
-                      "filter": {
-                        "tag": "Power Patron",
-                        "monster": true
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "to": "Hand",
-                    "use": "Choose",
-                    "optional": true,
-                    "ifSuccess": true,
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "attribute": "DARK",
-                        "race": "Fairy"
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Elfnote",
-                    "kind": "AttackLock"
-                  }
-                ]
-              },
-              {
-                "id": "intercept",
-                "from": "Graveyard",
-                "timing": "Trigger",
-                "on": "DamageStepStart",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Terminus"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
-            "id": 70488851, "ocgId": 70488851, "eraocgId": 16960, "category": 33825285,
+            "id": 70488851,
+            "ocgId": 70488851,
+            "eraocgId": 16960,
+            "category": 33825285,
             "eraGender": "Male",
             "name": "Vidolium the Unstable Power Patron of Unity",
             "type": "Pendulum Effect Monster",
@@ -1064,125 +284,90 @@
             "atk": 5000,
             "def": 0,
             "specialOnly": true,
-            "abilities": [
-              {
-                "id": "scale",
-                "from": "Hand",
-                "play": true,
-                "continuous": true,
-                "steps": [
-                  {
-                    "$type": "Rule",
-                    "kind": "Remain"
-                  }
-                ]
-              },
-              {
-                "id": "call",
-                "from": "BackRow",
-                "limit": "NameTurn",
-                "sharedLimit": "pendulum",
-                "requireFaceUp": true,
-                "requires": {
-                  "zone": "Hand",
-                  "also": [
-                    "Graveyard"
-                  ],
-                  "revivable": true,
-                  "filter": {
-                    "monster": true,
-                    "tag": "Power Patron"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "reason": "Destroy",
-                    "to": "Graveyard"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "reason": "Summon",
-                    "to": "Monster",
-                    "ifSuccess": true,
-                    "choice": {
-                      "zone": "Hand",
-                      "also": [
-                        "Graveyard"
-                      ],
-                      "filter": {
-                        "monster": true,
-                        "tag": "Power Patron"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "amplify",
-                "from": "BackRow",
-                "limit": "NameTurn",
-                "sharedLimit": "pendulum",
-                "continuous": true,
-                "requireFaceUp": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "reason": "Destroy",
-                    "to": "Graveyard"
-                  },
-                  {
-                    "$type": "Elfnote",
-                    "kind": "Boost"
-                  }
-                ]
-              },
-              {
-                "id": "search",
-                "from": "ExtraDeck",
-                "requireFaceUp": true,
-                "timing": "Trigger",
-                "eventSelf": true,
-                "on": "Moved",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Power Patron"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "clear",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Special",
-                "eventSelf": true,
-                "mandatory": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "All",
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Either"
-                    },
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "faceDown": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
+          },
+          {
+            "id": 5559570,
+            "ocgId": 5559570,
+            "eraocgId": 49164,
+            "category": 327712,
+            "name": "Elfnote June Pride",
+            "type": "Synchro Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 3100,
+            "def": 1800,
+            "level": 10,
+            "tags": [
+              "Elfnote"
+            ],
+            "archetype": "Elfnote",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 50590801,
+            "ocgId": 50590801,
+            "eraocgId": 81964,
+            "category": 2147483649,
+            "name": "Elfnotes: Aristeia of Trust",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Elfnote"
+            ],
+            "archetype": "Elfnote",
+            "abilities": []
+          },
+          {
+            "id": 58809685,
+            "ocgId": 58809685,
+            "eraocgId": 81966,
+            "category": 570949632,
+            "name": "Elfnotes: Quatrain of Succession",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Elfnote"
+            ],
+            "archetype": "Elfnote",
+            "generatedCards": [
+              58809686
+            ],
+            "abilities": []
+          },
+          {
+            "id": 58809686,
+            "ocgId": 58809686,
+            "name": "Elfnote Seraphim Token",
+            "type": "Token",
+            "race": "Plant",
+            "attribute": "FIRE",
+            "atk": 0,
+            "def": 0,
+            "level": 0,
+            "tuner": true,
+            "tags": [
+              "Elfnote"
+            ],
+            "archetype": "Elfnote",
+            "abilities": []
+          },
+          {
+            "id": 90880453,
+            "ocgId": 90880453,
+            "eraocgId": 61965,
+            "category": 16793600,
+            "name": "Elfnotes: A Plea for Help",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Elfnote"
+            ],
+            "archetype": "Elfnote",
+            "abilities": []
           }
         ]
       }

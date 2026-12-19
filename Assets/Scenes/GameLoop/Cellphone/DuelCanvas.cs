@@ -57,13 +57,10 @@ public abstract partial class scr_Menu_DuelCanvas
         categoryNameInput = null;
         handPickerInput = null;
         handPickerFilter = "";
-        libraryFiltersOpen = false;
         if (duelLibrary == library) duelLibrary = null;
         InvalidateDeckList();
-        deckPickerRows.Clear();
-        pickerPreview = null;
         deckNameInput = deckCommentInput = null;
-        rulesetDropdown = banlistDropdown = null;
+        rulesetDropdown = banlistDropdown = libraryBanDropdown = opponentDropdown = null;
         sidebarView = null;
         sidebarPortrait = null;
         ClearBoardPool();
@@ -83,6 +80,9 @@ public abstract partial class scr_Menu_DuelCanvas
     private void CloseCardPage(bool returnToRoom)
     {
         duelHost?.StopPracticePlanning();
+        // Leaving the board ends a test hand duel. It is never saved. Ending it from the board (EndDuel) has
+        // already discarded it and reopened the builder.
+        if (liveBoard && Session.DiscardTestDuel()) Session.builderResume = null;
         ResetLibraryFilters();
         if (listenedHost != null) listenedHost.Changed -= RefreshDuel;
         listenedHost = null;
@@ -170,6 +170,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 b.infoSection.copyNameInput.onValueChanged.AddListener(value => builderInput = value);
                 cardPage.SetActive(cardCampaign.CurrentViewMode == ViewMode.View_Duel);
                 BindFilterDismissal();
+                ResumeFromTestDuel();
             }
             artwork.BeginPage();
             fallbackBack = Resources.Load<Texture2D>("Duel/CelestialBack");
@@ -181,9 +182,20 @@ public abstract partial class scr_Menu_DuelCanvas
                 cardPage.SetActive(cardCampaign.CurrentViewMode == ViewMode.View_Duel);
                 if (board.dismissOverlay.GetComponent<CardPointer>() == null)
                     board.dismissOverlay.gameObject.AddComponent<CardPointer>();
+                // Swallows left clicks; a right click cancels the open decision when it can, else folds it.
+                var blockerPtr = board.decision.blocker.GetComponent<CardPointer>();
+                if (blockerPtr == null) blockerPtr = board.decision.blocker.gameObject.AddComponent<CardPointer>();
+                blockerPtr.right = DismissDecision;
+                // Any click outside the open pile or chain view closes it.
+                var pickerPtr = board.picker.blocker.GetComponent<CardPointer>();
+                if (pickerPtr == null) pickerPtr = board.picker.blocker.gameObject.AddComponent<CardPointer>();
+                pickerPtr.click = pickerPtr.right = () => CancelBoardInput();
                 var infoPtr = board.cardInfo.cardInfoRoot.GetComponent<CardPointer>() ??
                     board.cardInfo.cardInfoRoot.gameObject.AddComponent<CardPointer>();
                 infoPtr.hover = () => holdLinkedPreview = false;
+                // Entering the decision window shows the prompt's source card again (bound per prompt).
+                if (board.decision.window.GetComponent<CardPointer>() == null)
+                    board.decision.window.gameObject.AddComponent<CardPointer>();
             }
             else if (!builder)
             {
@@ -224,11 +236,12 @@ public abstract partial class scr_Menu_DuelCanvas
 
         public void SetCaption(string label) => control.SetText(label);
 
-        public void Show(string label, System.Action callback, string hint = null)
+        // A null label keeps the caption authored in the prefab.
+        public void Show(string label, System.Action callback, string hint = null, bool conflict = false)
         {
-            Bind(callback, hint ?? label);
+            Bind(callback, hint ?? label, conflict);
             control.Validate();
-            SetCaption(label);
+            if (label != null) SetCaption(label);
         }
 
         public void ShowCalculation(bool hasResults, string assumptions)
@@ -964,18 +977,10 @@ public abstract partial class scr_Menu_DuelCanvas
         var view = entry?.view;
         if (card != null || concealed)
         {
-            bool hand = parent != null && (parent.name == "Hand" || parent.name == "OppHand");
             if (view == null)
             {
                 view = DuelCardView.Create(area);
-                if (hand)
-                {
-                    var bounds = tile.GetComponent<LayoutElement>();
-                    bounds.preferredWidth = LayoutUtility.GetPreferredWidth(view.Rect);
-                    bounds.preferredHeight = LayoutUtility.GetPreferredHeight(view.Rect);
-                    bounds.flexibleWidth = bounds.flexibleHeight = 0;
-                }
-                else view.Fit();
+                view.Fit();
             }
             else HideCardPortrait(view);
             TileMark(ref mark, TileStep.View);
@@ -1071,7 +1076,7 @@ public abstract partial class scr_Menu_DuelCanvas
             input.exit = handler.NotifyExit;
         }
         // The full tile, including a label-only placeholder, comes forward in its original slot.
-        if (!liveBoard && tile.transform.parent.TryGetComponent<OpeningHandLayout>(out var deckLayout))
+        if (tile.transform.parent.TryGetComponent<OpeningHandLayout>(out var deckLayout))
         {
             var rect = (RectTransform)tile.transform;
             input.hover += () => input.coveredBy = deckLayout.Reveal(rect);
@@ -1162,10 +1167,14 @@ public abstract partial class scr_Menu_DuelCanvas
         public void OnBeginDrag(PointerEventData e)
         {
             if (e.button != PointerEventData.InputButton.Left) return;
+            ClearDrag();
             dragKey = key;
             var canvas = GetComponentInParent<Canvas>();
+            if (canvas != null) canvas = canvas.rootCanvas;
             ghost = (RectTransform)Instantiate(transform, canvas != null ? canvas.transform : transform.root, true);
-            ghost.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
+            var group = ghost.GetComponent<CanvasGroup>();
+            if (group == null) group = ghost.gameObject.AddComponent<CanvasGroup>();
+            group.blocksRaycasts = false;
             OnDrag(e);
         }
         public void OnDrag(PointerEventData e) { if (ghost != null) ghost.position = e.position; }
@@ -1174,7 +1183,11 @@ public abstract partial class scr_Menu_DuelCanvas
         private void ClearDrag()
         {
             dragKey = null;
-            if (ghost != null) Destroy(ghost.gameObject);
+            if (ghost != null)
+            {
+                if (Application.isPlaying) Destroy(ghost.gameObject);
+                else DestroyImmediate(ghost.gameObject);
+            }
             ghost = null;
         }
     }

@@ -1,0 +1,69 @@
+{
+    "baseID": "era_duel_1961",
+    "firstName": "era_duel_1961_name",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_human",
+    "raceTemplate": "humanRaceAddon_standard",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_default"
+    },
+    "Portrait": {
+        "portraitPriorityList": [
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "charaReq": {
+                    "requireConscious": false,
+                    "requireAction": false,
+                    "clothingRequirement": "None",
+                    "requireStatusValue": [
+                        {
+                            "statusID": "chara_status_lust",
+                            "checkSeverityIndex": true,
+                            "operand": "gte",
+                            "value": 3
+                        }
+                    ]
+                },
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "eraocg_1961_portrait/1961_body_aroused_[0-9]+[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1961/eraocg_1961_icon.webp"
+            },
+            {
+                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+                "portrait_offset_x": 0,
+                "portrait_offset_y": 0,
+                "portrait_offset_size": 0,
+                "icon_offset_x": 0,
+                "icon_offset_y": 0,
+                "icon_offset_size": 1,
+                "Variants": [
+                    {
+                        "PortraitVariantData": [
+                            "EraCards/(1961)(_[0-9]+)?[.](webp|png|jpg)"
+                        ]
+                    }
+                ],
+                "icon_path": "eraocg_1961/eraocg_1961_icon.webp"
+            }
+        ],
+        "useGlobalHandler": [
+            {
+                "path": "eraocg_1961/eraocg_1961_sex"
+            }
+        ],
+        "globalHandlerIcon": "eraocg_1961/eraocg_1961_icon.webp"
+    }
+}

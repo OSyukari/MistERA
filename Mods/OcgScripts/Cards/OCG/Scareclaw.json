@@ -1,0 +1,254 @@
+{
+  "Cards": {
+    "modules": {
+      "Scareclaw": {
+        "order": 815,
+        "data": [
+          {
+            "id": 5941982,
+            "ocgId": 5941982,
+            "name": "Scareclaw Alternative",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "abilities": []
+          },
+          {
+            "id": 7236721,
+            "ocgId": 7236721,
+            "eraocgId": 71602,
+            "category": 50331655,
+            "name": "Scareclaw Defanging",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "abilities": []
+          },
+          {
+            "id": 32152870,
+            "ocgId": 32152870,
+            "category": 3072,
+            "name": "Scareclaw Decline",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "abilities": []
+          },
+          {
+            "id": 41619242,
+            "ocgId": 41619242,
+            "eraocgId": 71603,
+            "category": 2147491840,
+            "name": "Scareclaw Straddle",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "abilities": []
+          },
+          {
+            "id": 56063182,
+            "ocgId": 56063182,
+            "eraocgId": 71600,
+            "name": "Primitive Planet Reichphobia",
+            "type": "Spell Card",
+            "race": "Field",
+            "abilities": []
+          },
+          {
+            "id": 79552283,
+            "ocgId": 79552283,
+            "eraocgId": 91601,
+            "name": "Scareclaw Sclash",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "abilities": []
+          },
+          {
+            "id": 83558891,
+            "ocgId": 83558891,
+            "eraocgId": 71601,
+            "name": "Scareclaw Arrival",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "abilities": []
+          },
+          {
+            "id": 95245571,
+            "ocgId": 95245571,
+            "eraocgId": 91600,
+            "category": 7,
+            "name": "Scareclaw Twinsaw",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "abilities": []
+          },
+          {
+            "id": 19882096,
+            "ocgId": 19882096,
+            "eraocgId": 25602,
+            "name": "Scareclaw Belone",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 1700,
+            "level": 3,
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 46877100,
+            "ocgId": 46877100,
+            "eraocgId": 25600,
+            "name": "Scareclaw Acro",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 2000,
+            "level": 3,
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 53776969,
+            "ocgId": 53776969,
+            "eraocgId": 11955,
+            "category": 262656,
+            "name": "Scareclaw Light-Heart",
+            "type": "Link Monster",
+            "race": "Beast-Warrior",
+            "attribute": "DARK",
+            "atk": 500,
+            "linkRating": 1,
+            "linkMarkers": 8,
+            "tags": [
+              "Scareclaw",
+              "Heart"
+            ],
+            "archetype": "Scareclaw",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 59120809,
+            "ocgId": 59120809,
+            "eraocgId": 41955,
+            "name": "Scareclaw Tri-Heart",
+            "type": "Link Monster",
+            "race": "Beast-Warrior",
+            "attribute": "DARK",
+            "atk": 3000,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "tags": [
+              "Scareclaw",
+              "Heart"
+            ],
+            "archetype": "Scareclaw",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link"
+            },
+            "abilities": []
+          },
+          {
+            "id": 78534861,
+            "ocgId": 78534861,
+            "eraocgId": 33335,
+            "category": 2147483652,
+            "name": "Scareclaw Kashtira",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 2600,
+            "level": 7,
+            "tags": [
+              "Scareclaw",
+              "Kashtira"
+            ],
+            "archetype": "Scareclaw",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 82361809,
+            "eraCharacter": "era_duel_1955",
+            "ocgId": 82361809,
+            "eraocgId": 1955,
+            "name": "Scareclaw Reichheart",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 2100,
+            "level": 4,
+            "tags": [
+              "Scareclaw",
+              "Heart"
+            ],
+            "archetype": "Scareclaw",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 83488497,
+            "ocgId": 83488497,
+            "eraocgId": 25601,
+            "name": "Scareclaw Astra",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 1300,
+            "level": 3,
+            "tags": [
+              "Scareclaw"
+            ],
+            "archetype": "Scareclaw",
+            "eraGender": "Male",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

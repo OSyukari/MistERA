@@ -26,89 +26,18 @@
               "kind": "Synchro",
               "min": 2,
               "max": 2,
-              "tunerCount": 1,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "tuner": true
-                },
-                {
-                  "min": 1,
-                  "max": 1,
-                  "tuner": false
-                }
-              ]
+              "tunerCount": 1
             },
-            "abilities": [
-              {
-                "id": "reviveLegatia",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "takeControl": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "also": [
-                        "Banished"
-                      ],
-                      "side": "Either",
-                      "filter": {
-                        "cardId": 15982593
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Summoned",
-                    "change": "Arousal",
-                    "duration": "UntilLeaves",
-                    "ifSuccess": true
-                  }
-                ]
-              },
-              {
-                "id": "arousePrimera",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Choose",
-                    "change": "Arousal",
-                    "duration": "Turn",
-                    "addMaterials": 2,
-                    "choice": {
-                      "zone": "Monster",
-                      "side": "Mine",
-                      "faceUp": true,
-                      "filter": {
-                        "cardId": 59791,
-                        "aroused": false
-                      }
-                    }
-                  }
-                ]
-              }
-            ],
-            "supportRules": {
-              "effectOnlyFromExtra": true
-            }
+            "abilities": []
           },
           {
             "id": 59791,
             "eraocgId": 59791,
+            "eraCharacter": "era_duel_2130",
             "name": "Beast Knight Primera",
-            "eraLinks": [15005145],
+            "eraLinks": [
+              15005145
+            ],
             "type": "XYZ Monster",
             "tags": [
               "Indecenturion",
@@ -127,72 +56,23 @@
             "recipe": {
               "kind": "Xyz",
               "min": 2,
-              "max": 2,
-              "roles": [
-                {
-                  "min": 2,
-                  "max": 2,
-                  "anyOf": [
-                    {
-                      "tag": "CenturIon",
-                      "minLevel": 12,
-                      "maxLevel": 12
-                    }
-                  ]
-                }
-              ]
+              "max": 2
             },
-            "abilities": [
-              {
-                "id": "milk",
-                "eraEvent": "milk",
-                "from": "Monster",
-                "timing": "Fast",
-                "phase": "Main",
-                "cost": {
-                  "zone": "Attached",
-                  "attachedToSelf": true
-                },
-                "payTo": "Graveyard",
-                "detach": 2,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "reason": "Destroy",
-                    "choice": {
-                      "zone": "Monster",
-                      "side": "Opponent"
-                    },
-                    "arousedRefund": true
-                  }
-                ],
-                "displayNumber": 2
-              }
-            ],
-            "supportRules": {
-              "aroused": true,
-              "condition": {
-                "zone": "Monster",
-                "side": "Opponent",
-                "faceUp": true,
-                "filter": {
-                  "eraGender": "Male"
-                }
-              }
-            }
+            "abilities": []
           },
           {
             "id": 59792,
             "eraocgId": 59792,
+            "eraCharacter": "era_duel_2131",
             "references": {
               "cards": [
                 79693
               ]
             },
             "name": "Magic Knight Trudea",
-            "eraLinks": [42493140],
+            "eraLinks": [
+              42493140
+            ],
             "type": "Link Monster",
             "tags": [
               "Indecenturion",
@@ -212,72 +92,9 @@
             "recipe": {
               "kind": "Link",
               "min": 1,
-              "max": 1,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "anyOf": [
-                    {
-                      "cardId": 15982593
-                    }
-                  ]
-                }
-              ]
+              "max": 1
             },
-            "abilities": [
-              {
-                "id": "search",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "anyTag": [
-                          "Indecenturion",
-                          "EraEmblema"
-                        ],
-                        "spellTrap": true
-                      }
-                    }
-                  }
-                ],
-                "requireProcedure": true
-              },
-              {
-                "id": "callRabbit",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "selfTribute": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "fromExtra": true,
-                    "choice": {
-                      "zone": "ExtraDeck",
-                      "filter": {
-                        "cardId": 59790
-                      }
-                    }
-                  }
-                ]
-              }
-            ],
-            "supportRules": {
-              "aroused": true
-            }
+            "abilities": []
           },
           {
             "id": 59793,
@@ -301,67 +118,12 @@
               "kind": "Synchro",
               "min": 2,
               "max": 2,
-              "tunerCount": 1,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "tuner": true
-                },
-                {
-                  "min": 1,
-                  "max": 1,
-                  "tuner": false
-                }
-              ]
+              "tunerCount": 1
             },
-            "abilities": [
-              {
-                "id": "wyvernToken",
-                "from": "Attached",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Moved",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "GenerateTokenToOppField",
-                    "param": 159793
-                  }
-                ]
-              },
-              {
-                "id": "boost",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Choose",
-                    "change": "Arousal",
-                    "duration": "Turn",
-                    "addMaterials": 2,
-                    "choice": {
-                      "zone": "Monster",
-                      "side": "Mine",
-                      "faceUp": true,
-                      "filter": {
-                        "cardId": 59794,
-                        "aroused": false
-                      }
-                    }
-                  }
-                ]
-              }
-            ],
             "generatedCards": [
               159793
             ],
-            "supportRules": {
-              "effectOnlyFromExtra": true
-            }
+            "abilities": []
           },
           {
             "id": 159793,
@@ -369,6 +131,7 @@
             "type": "Token",
             "tags": [
               "Indecenturion",
+              "CenturIon",
               "E.R.A"
             ],
             "archetype": "Indecenturion",
@@ -377,13 +140,16 @@
             "atk": 0,
             "def": 0,
             "level": 12,
-            "desc": "Special Summoned by the effect of \"Shadow-Fiend Wyvern\"."
+            "desc": "Special Summoned by the effect of \"Shadow-Fiend Wyvern\".",
+            "abilities": []
           },
           {
             "id": 59794,
             "eraocgId": 59794,
             "name": "Beast Knight Atriisade",
-            "eraLinks": [96030710],
+            "eraLinks": [
+              96030710
+            ],
             "type": "XYZ Monster",
             "tags": [
               "Indecenturion",
@@ -402,59 +168,17 @@
             "recipe": {
               "kind": "Xyz",
               "min": 2,
-              "max": 2,
-              "roles": [
-                {
-                  "min": 2,
-                  "max": 2,
-                  "anyOf": [
-                    {
-                      "tag": "CenturIon",
-                      "minLevel": 12,
-                      "maxLevel": 12
-                    }
-                  ]
-                }
-              ]
+              "max": 2
             },
-            "abilities": [
-              {
-                "id": "frenzy",
-                "eraEvent": "frenzy",
-                "from": "Monster",
-                "limit": "CopyTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "Battle",
-                "ownTurn": true,
-                "steps": [
-                  {
-                    "$type": "Rule",
-                    "kind": "DoubleAndAttackPerMaterial"
-                  }
-                ],
-                "displayNumber": 2,
-                "requireAroused": true
-              }
-            ],
-            "supportRules": {
-              "aroused": true,
-              "condition": {
-                "zone": "Monster",
-                "side": "Opponent",
-                "faceUp": true,
-                "filter": {
-                  "eraGender": "Male"
-                }
-              },
-              "detachSelfToPreventDestruction": true
-            }
+            "abilities": []
           },
           {
             "id": 59795,
             "eraocgId": 59795,
             "name": "Magic Knight Chimerea",
-            "eraLinks": [81696879],
+            "eraLinks": [
+              81696879
+            ],
             "type": "Link Monster",
             "tags": [
               "Indecenturion",
@@ -474,80 +198,9 @@
             "recipe": {
               "kind": "Link",
               "min": 1,
-              "max": 1,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "anyOf": [
-                    {
-                      "cardId": 71858682
-                    }
-                  ]
-                }
-              ]
+              "max": 1
             },
-            "abilities": [
-              {
-                "id": "reviveAuxila",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "takeControl": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "also": [
-                        "Banished"
-                      ],
-                      "side": "Either",
-                      "filter": {
-                        "cardId": 71858682
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Summoned",
-                    "change": "Arousal",
-                    "duration": "UntilLeaves",
-                    "ifSuccess": true
-                  }
-                ],
-                "requireProcedure": true
-              },
-              {
-                "id": "callWyvern",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "selfTribute": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "fromExtra": true,
-                    "choice": {
-                      "zone": "ExtraDeck",
-                      "filter": {
-                        "cardId": 59793
-                      }
-                    }
-                  }
-                ]
-              }
-            ],
-            "supportRules": {
-              "aroused": true
-            }
+            "abilities": []
           },
           {
             "id": 79693,
@@ -562,66 +215,7 @@
             ],
             "archetype": "Emblema",
             "desc": "You can only use effect ② of \"Emblema of Enslavement\" once per turn.\n① Choose 1 face-up, non-aroused female monster on either field. It becomes aroused until the end of this turn. If it was your opponent's monster, draw 2 cards.\n② During your Main Phase, if this card is in your GY: You can banish 1 face-up female card from either Spell & Trap Zone, and if you do, add this card to your hand.",
-            "abilities": [
-              {
-                "id": "brand",
-                "eraEvent": "brand",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Choose",
-                    "change": "Arousal",
-                    "duration": "Turn",
-                    "choice": {
-                      "zone": "Monster",
-                      "side": "Either",
-                      "faceUp": true,
-                      "filter": {
-                        "eraGender": "Female",
-                        "aroused": false
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Draw",
-                    "count": 2,
-                    "ifSuccess": true,
-                    "ifOpponentTarget": true
-                  }
-                ]
-              },
-              {
-                "id": "recover",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "choice": {
-                      "zone": "BackRow",
-                      "side": "Either",
-                      "faceUp": true,
-                      "filter": {
-                        "eraGender": "Female"
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99693,
@@ -636,93 +230,7 @@
             ],
             "archetype": "Indecenturion",
             "desc": "You can only use effect ② of \"Indecenturion Temptation\" once per turn.\n① While this card is already face-up, when your opponent activates a male monster's effect while you control a face-up \"Indecenturion\" monster: You can detach 1 Xyz Material from either field; negate the activation, and if you do, destroy that monster, then gain LP equal to its original ATK.\n② You can banish this face-up card from your Spell & Trap Zone or this card from your GY; return 1 \"Indecenturion\" Xyz Monster from your GY to the Extra Deck, and if you do, Special Summon 1 of your banished \"Indecenturion\" Synchro Monsters.",
-            "abilities": [
-              {
-                "id": "open",
-                "from": "BackRow",
-                "play": true,
-                "continuous": true,
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 0
-                  }
-                ],
-                "timing": "Fast",
-                "displayNumber": 0
-              },
-              {
-                "id": "temptNegate",
-                "eraEvent": "tempt",
-                "from": "BackRow",
-                "timing": "Response",
-                "opponentResponse": true,
-                "response": "Monster",
-                "requires": {
-                  "zone": "Monster",
-                  "side": "Mine",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "Indecenturion"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Negate",
-                    "activation": true,
-                    "destroy": true,
-                    "recoverDestroyedAttack": true
-                  }
-                ],
-                "displayNumber": 1,
-                "responseGender": "Male",
-                "cost": {
-                  "zone": "Attached",
-                  "side": "Either"
-                },
-                "payTo": "Graveyard",
-                "detach": 1,
-                "requireFaceUp": true,
-                "continuous": true
-              },
-              {
-                "id": "recycle",
-                "from": "Graveyard",
-                "alternateFrom": "BackRow",
-                "requireFaceUp": true,
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "ExtraDeck",
-                    "choice": {
-                      "zone": "Graveyard",
-                      "filter": {
-                        "tag": "Indecenturion",
-                        "type": "XYZ Monster"
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "ifSuccess": true,
-                    "choice": {
-                      "zone": "Banished",
-                      "filter": {
-                        "tag": "Indecenturion",
-                        "type": "Synchro Monster"
-                      }
-                    }
-                  }
-                ],
-                "displayNumber": 2
-              }
-            ]
+            "abilities": []
           }
         ]
       }

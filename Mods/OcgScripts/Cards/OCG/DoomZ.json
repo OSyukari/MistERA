@@ -1,0 +1,224 @@
+{
+  "Cards": {
+    "modules": {
+      "DoomZ": {
+        "order": 812,
+        "data": [
+          {
+            "id": 28877382,
+            "ocgId": 28877382,
+            "eraocgId": 24383,
+            "category": 1074004480,
+            "name": "DoomZ V Five - Amalthe",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 31010081,
+            "ocgId": 31010081,
+            "eraocgId": 52183,
+            "category": 523,
+            "name": "DoomZ Break - Diactorus",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "WIND",
+            "atk": 2400,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "DoomZ",
+              "Diactorus"
+            ],
+            "archetype": "DoomZ",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 32442017,
+            "ocgId": 32442017,
+            "eraocgId": 72184,
+            "category": 262659,
+            "name": "DoomZ Raiders",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "abilities": []
+          },
+          {
+            "id": 38007649,
+            "ocgId": 38007649,
+            "eraocgId": 72185,
+            "category": 263187,
+            "name": "DoomZ Change",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "abilities": []
+          },
+          {
+            "id": 54265980,
+            "eraCharacter": "era_duel_1967",
+            "ocgId": 54265980,
+            "eraocgId": 1967,
+            "category": 1074003968,
+            "name": "DoomZ VII Seven - Elara",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1400,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 65848113,
+            "ocgId": 65848113,
+            "eraocgId": 41963,
+            "category": 262659,
+            "name": "DoomZ XIII Over - Graflareio",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "WIND",
+            "atk": 2400,
+            "def": 1500,
+            "level": 5,
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 68831625,
+            "ocgId": 68831625,
+            "eraocgId": 72183,
+            "category": 4202499,
+            "name": "DoomZ Command \"D.O.O.M.D.U.R.G.\"",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "abilities": []
+          },
+          {
+            "id": 80320877,
+            "ocgId": 80320877,
+            "eraocgId": 92183,
+            "name": "DoomZ Destruction",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "abilities": []
+          },
+          {
+            "id": 81650695,
+            "ocgId": 81650695,
+            "eraocgId": 24185,
+            "category": 1074004480,
+            "name": "Power Patron DoomZ",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "WIND",
+            "atk": 300,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "DoomZ",
+              "Power Patron"
+            ],
+            "archetype": "DoomZ",
+            "abilities": []
+          },
+          {
+            "id": 84054556,
+            "ocgId": 84054556,
+            "eraocgId": 72186,
+            "category": 21233666,
+            "name": "DoomZ Command \"A.D.R.A.S.T.E.I.A.\"",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "abilities": []
+          },
+          {
+            "id": 92472273,
+            "ocgId": 92472273,
+            "eraocgId": 24384,
+            "category": 1074003971,
+            "name": "DoomZ XII Zero - Drastea",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2400,
+            "def": 1500,
+            "level": 8,
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 95626382,
+            "ocgId": 95626382,
+            "eraocgId": 52184,
+            "category": 2147483648,
+            "name": "DoomZ XII End - Drastrius",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "WIND",
+            "atk": 2700,
+            "def": 1500,
+            "level": 8,
+            "tags": [
+              "DoomZ"
+            ],
+            "archetype": "DoomZ",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

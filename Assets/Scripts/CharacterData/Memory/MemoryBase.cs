@@ -546,6 +546,26 @@ public class Memory_Entry
     }
 
     /// <summary>
+    /// Removes negative mood and stress deductions from this memory's interactions (and suppresses any raped stress
+    /// penalty) while preserving positive moodlets and lust. Rebuilds cached moodlets when modified.
+    /// </summary>
+    public bool ClearNegativeMoodAndStress()
+    {
+        bool changed = false;
+        foreach (var inst in interactions)
+        {
+            if (inst.ClearNegativeMoodAndStress()) changed = true;
+        }
+        if (selfTags.Contains("raped") && !selfTags.Contains("ignored"))
+        {
+            selfTags.Add("ignored");
+            changed = true;
+        }
+        if (changed) InternalUpdate();
+        return changed;
+    }
+
+    /// <summary>
     /// Splits original into chunks capped at max (positive) / min (negative), one moodlet per chunk. Existing
     /// moodlets in list are reused by index (Stat_Modifier.SetNumber keeps the value string cached), surplus removed.
     /// </summary>
@@ -1158,6 +1178,25 @@ public class MemInstance
         this.modMood += modMood;
         this.modLust += modLust;
         this.modStress += modStress;
+    }
+
+    /// <summary>Neutralizes negative Mood and Stress deductions on this interaction while preserving positive values and Lust.</summary>
+    public bool ClearNegativeMoodAndStress()
+    {
+        bool changed = false;
+        int curMood = Mood;
+        if (curMood < 0)
+        {
+            modMood -= curMood;
+            changed = true;
+        }
+        int curStress = Stress;
+        if (curStress < 0)
+        {
+            modStress -= curStress;
+            changed = true;
+        }
+        return changed;
     }
 
     public bool canMergeWith(in MemInstance mem)

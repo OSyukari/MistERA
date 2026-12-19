@@ -564,6 +564,7 @@
           },
           {
             "id": 73602965, "ocgId": 73602965, "eraocgId": 2113, "category": 262144,
+            "eraCharacter": "era_duel_2113",
             "eraGender": "Female",
             "name": "Arias the Labrynth Butler",
             "type": "Effect Monster",

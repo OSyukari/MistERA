@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using MistEra.Duels;
 using TMPro;
@@ -9,11 +10,18 @@ using Card = CardsDB.CardInfo;
 
 public abstract partial class scr_Menu_DuelCanvas
 {
+    private const double BuilderTextSearchFrameMs = 4.0;
+
     private TMP_InputField builderSearchInput;
     private Coroutine builderSearchDelay;
+    private Coroutine builderTextSearch;
+    private int builderTextSearchToken;
+    private bool builderTextSearching;
     private DeckCatalog builderSearchCatalog;
     private string builderSearchLanguage;
     private Dictionary<int, string[]> builderSearchTerms;
+    private Dictionary<int, (string localized, string english)> builderSearchDescriptions;
+    private Dictionary<int, Card> builderSearchById;
 
     private void BindBuilderSearch()
     {
@@ -30,17 +38,53 @@ public abstract partial class scr_Menu_DuelCanvas
         var catalog = DuelCatalog.Current;
         string language = LocalizeDictionary.Instance?.Index?.cachedLang;
         if (catalog == builderSearchCatalog && language == builderSearchLanguage) return;
+        CancelBuilderTextSearch();
         builderSearchCatalog = catalog;
         builderSearchLanguage = language;
         builderSearchTerms = null;
+        builderSearchDescriptions = null;
+        builderSearchById = null;
         ((TMP_Text)builderSearchInput.placeholder).SetText(BuilderText("query"));
         catalogDirty = true;
     }
 
-    private void QueueBuilderSearch(string value)
+    private void BindBuilderClearQueryButton()
+    {
+        var ed = BuilderCanvas?.editorSection;
+        if (ed == null || ed.clearQueryButton == null) return;
+        bool hasText = !string.IsNullOrEmpty(builderSearchInput != null ? builderSearchInput.text : builderSearch);
+        System.Action clearQuery = hasText ? ClearBuilderQuery : (System.Action)null;
+        BindButton(ed.editorPageRoot, ed.clearQueryButton, BuilderText("clear_query"),
+            clearQuery, BuilderText("clear_query_hint"));
+    }
+
+    private void ClearBuilderQuery()
     {
         CancelBuilderSearchDelay();
-        builderSearchDelay = runner.StartCoroutine(ApplyBuilderSearch());
+        CancelBuilderTextSearch();
+        if (builderSearchInput != null) builderSearchInput.SetTextWithoutNotify("");
+        bool changed = !string.IsNullOrEmpty(builderSearch);
+        builderSearch = "";
+        BindBuilderClearQueryButton();
+        if (changed)
+        {
+            catalogDirty = true;
+            if (liveBuilder && builderPage == BuilderPage.Deck) RefreshFilteredCards();
+        }
+    }
+
+    private void QueueBuilderSearch(string value)
+    {
+        bool interrupted = builderTextSearching;
+        CancelBuilderSearchDelay();
+        CancelBuilderTextSearch();
+        if (interrupted)
+        {
+            catalogDirty = true;
+            UpdateBuilderSearchDisplay(resetScroll: false, updateGrid: false);
+        }
+        BindBuilderClearQueryButton();
+        if (runner != null) builderSearchDelay = runner.StartCoroutine(ApplyBuilderSearch());
     }
 
     private IEnumerator ApplyBuilderSearch()
@@ -49,7 +93,7 @@ public abstract partial class scr_Menu_DuelCanvas
         builderSearchDelay = null;
         if (builderSearchInput == null || !liveBuilder || builderPage == BuilderPage.Library) yield break;
         string query = builderSearchInput.text.Trim().Replace("<", "").Replace(">", "");
-        if (query == builderSearch) yield break;
+        if (query == builderSearch && !catalogDirty) yield break;
         builderSearch = query;
         catalogDirty = true;
         if (builderPage == BuilderPage.Deck) Refresh();
@@ -61,18 +105,173 @@ public abstract partial class scr_Menu_DuelCanvas
         builderSearchDelay = null;
     }
 
+    private void CancelBuilderTextSearch()
+    {
+        builderTextSearchToken++;
+        if (builderTextSearch != null && runner != null) runner.StopCoroutine(builderTextSearch);
+        builderTextSearch = null;
+        builderTextSearching = false;
+    }
+
+    private void StartBuilderTextSearch(DeckCatalog catalog, string query, Card related,
+        Dictionary<CardFilter, HashSet<string>> filterConditions)
+    {
+        CancelBuilderTextSearch();
+        if (catalog == null || string.IsNullOrEmpty(query) || cachedCatalog == null || runner == null) return;
+        int token = builderTextSearchToken;
+        builderTextSearching = true;
+        builderTextSearch = runner.StartCoroutine(
+            RunBuilderTextSearch(catalog, query, related, SnapshotCardFilters(filterConditions), token));
+    }
+
+    private static Dictionary<CardFilter, HashSet<string>> SnapshotCardFilters(
+        Dictionary<CardFilter, HashSet<string>> source)
+    {
+        var copy = new Dictionary<CardFilter, HashSet<string>>(source.Count);
+        foreach (var pair in source)
+            copy[pair.Key] = new HashSet<string>(pair.Value, StringComparer.Ordinal);
+        return copy;
+    }
+
+    private IEnumerator RunBuilderTextSearch(DeckCatalog catalog, string query, Card related,
+        Dictionary<CardFilter, HashSet<string>> filterSnapshot, int token)
+    {
+        var shown = new HashSet<int>();
+        foreach (var card in cachedCatalog) shown.Add(card.id);
+
+        var cards = catalog.AllCards;
+        long budgetTicks = Math.Max(1L, (long)(Stopwatch.Frequency * (BuilderTextSearchFrameMs / 1000.0)));
+        long frameStart = Stopwatch.GetTimestamp();
+        bool addedThisFrame = false;
+
+        for (int i = 0; i < cards.Count; i++)
+        {
+            if (token != builderTextSearchToken || !liveBuilder || builderPage != BuilderPage.Deck || cachedCatalog == null)
+                yield break;
+
+            var card = cards[i];
+            if (DuelDecks.Deckable(card))
+            {
+                if (!shown.Contains(card.id) &&
+                    (related == null || RelatedCards(card, related)) &&
+                    MatchesCardFilters(card, catalog, filterSnapshot) &&
+                    MatchesBuilderCardText(card, query))
+                {
+                    shown.Add(card.id);
+                    cachedCatalog.Add(card);
+                    addedThisFrame = true;
+                }
+            }
+            else
+            {
+                var parents = catalog.Fields.ParentCards(card.id);
+                bool anyUnshownParent = false;
+                for (int p = 0; p < parents.Count; p++)
+                {
+                    if (!shown.Contains(parents[p])) { anyUnshownParent = true; break; }
+                }
+                if (anyUnshownParent && MatchesBuilderCardText(card, query))
+                {
+                    var byId = BuilderCardById(catalog);
+                    for (int p = 0; p < parents.Count; p++)
+                    {
+                        int parentId = parents[p];
+                        if (shown.Contains(parentId)) continue;
+                        if (!byId.TryGetValue(parentId, out var parent) || !DuelDecks.Deckable(parent)) continue;
+                        if ((related != null && !RelatedCards(parent, related)) ||
+                            !MatchesCardFilters(parent, catalog, filterSnapshot)) continue;
+                        shown.Add(parentId);
+                        cachedCatalog.Add(parent);
+                        addedThisFrame = true;
+                    }
+                }
+            }
+
+            if (Stopwatch.GetTimestamp() - frameStart >= budgetTicks)
+            {
+                if (addedThisFrame)
+                {
+                    addedThisFrame = false;
+                    UpdateBuilderSearchDisplay(resetScroll: false);
+                }
+                yield return null;
+                frameStart = Stopwatch.GetTimestamp();
+            }
+        }
+
+        if (token != builderTextSearchToken) yield break;
+        builderTextSearching = false;
+        builderTextSearch = null;
+        UpdateBuilderSearchDisplay(resetScroll: false, updateGrid: addedThisFrame);
+    }
+
+    private Dictionary<int, Card> BuilderCardById(DeckCatalog catalog)
+    {
+        if (builderSearchById != null && catalog == builderSearchCatalog) return builderSearchById;
+        var map = new Dictionary<int, Card>(catalog.AllCards.Count);
+        foreach (var card in catalog.AllCards) map[card.id] = card;
+        if (catalog == builderSearchCatalog) builderSearchById = map;
+        return map;
+    }
+
+    private (string localized, string english) BuilderCardText(Card card)
+    {
+        if (card == null) return (string.Empty, string.Empty);
+        if (builderSearchDescriptions == null)
+            builderSearchDescriptions = new Dictionary<int, (string localized, string english)>();
+        if (builderSearchDescriptions.TryGetValue(card.id, out var cached)) return cached;
+
+        string localized = DuelNames.Description(card) ?? string.Empty;
+        string english = string.Empty;
+        var entriesByLang = LocalizeDictionary.Instance?.Index?.Entries;
+        if (entriesByLang != null && entriesByLang.TryGetValue("en-us", out var enEntries) &&
+            enEntries.TryGetValue("duel_card_desc_" + card.id.ToString(CultureInfo.InvariantCulture), out string enText) &&
+            !string.IsNullOrWhiteSpace(enText))
+        {
+            english = enText;
+        }
+        else if (!string.IsNullOrEmpty(card.desc))
+        {
+            english = card.desc;
+        }
+        else
+        {
+            english = LocalCardText.GetEnglish(card.id);
+        }
+        if (english == localized) english = string.Empty;
+
+        var entry = (localized, english);
+        builderSearchDescriptions[card.id] = entry;
+        return entry;
+    }
+
+    private bool MatchesBuilderCardText(Card card, string query)
+    {
+        if (string.IsNullOrEmpty(query)) return false;
+        var text = BuilderCardText(card);
+        if (!string.IsNullOrEmpty(text.localized) &&
+            text.localized.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        if (!string.IsNullOrEmpty(text.english) &&
+            text.english.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        return false;
+    }
+
     private void ResetBuilderSearchInput()
     {
         CancelBuilderSearchDelay();
+        CancelBuilderTextSearch();
         if (builderSearchInput != null) builderSearchInput.SetTextWithoutNotify(builderSearch);
     }
 
     private void ReleaseBuilderSearch()
     {
         CancelBuilderSearchDelay();
+        CancelBuilderTextSearch();
         if (builderSearchInput != null) builderSearchInput.onValueChanged.RemoveListener(QueueBuilderSearch);
         builderSearchInput = null;
         builderSearchTerms = null;
+        builderSearchDescriptions = null;
+        builderSearchById = null;
         builderSearchCatalog = null;
         builderSearchLanguage = null;
     }

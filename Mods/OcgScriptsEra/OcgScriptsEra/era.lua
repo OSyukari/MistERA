@@ -48,12 +48,54 @@ SET_ALIVE=0xe15              --AliVe♡Twin (ERA archetype)
 SET_LIVEDO=0xe16             --Live♥Do (ERA archetype)
 SET_LIVE_WIN=0xe17           --Live☆Win (ERA archetype)
 SET_EVIL_WIN=0xe18           --Evil★Win (ERA archetype)
+SET_CENTURION=0x1a2          --センチュリオン (official OCG Centur-Ion setcode)
+SET_EMBLEMA=0x1b3            --エンブレーマ (official OCG Emblema setcode)
+SET_INDECENTURION=0xe19      --インディセンチュリオン (ERA Indecenturion archetype)
+SET_ARTMAGE=0x1cd            --アルトメギア (official OCG Artmage setcode)
+SET_POWER_PATRON=0x1ce       --獄神 (official OCG Power Patron setcode)
+SET_DOOMZ=0x1d2              --ドゥームズ (official OCG DoomZ setcode)
+SET_ELFNOTE=0x1d8            --エルフェンノーツ (official OCG Elfnote setcode)
+SET_THEOREALIZE=0x1e0        --予幻視 (official OCG Theorealize setcode)
+SET_ARS_MAGNA=0x1e6          --アルス＝マグナ (official OCG Ars Magna setcode)
+SET_DIACTORUS=0x1e7          --獄徒 (official OCG Diactorus setcode)
+SET_MEDIUS=0x1e8             --メディウス (official OCG Medius setcode)
+SET_SEX_PATRON=0xe1a         --性獄神 (ERA Sex-Patron archetype)
+SET_SEX_PATRON_DUELIST=0xe1b --性獄神の決闘者 (ERA Sex-Patron Duelist archetype: 666, 42504)
+SET_KNIGHTMARE=0x112 --幻崩 (official OCG setcode)
+SET_ORCUST=0x11b --自奏圣乐 (official OCG setcode)
+SET_UNCHAINED=0x130 --破械 (official OCG setcode)
+SET_UNCHAINEDSOUL=0x1130 --破械神 (official OCG setcode)
+SET_NUMBER=0x48 --No. (official OCG setcode)
+SET_HARPIE=0x64 --鹰身 (official OCG setcode)
+SET_FIREKING=0x81 --炎王 (official OCG setcode)
+SET_FIREKINGAVATAR=0x1081 --炎王兽 (official OCG setcode)
+SET_MAGISTUS=0x150 --大贤者 (official OCG setcode)
+SET_ARCHFIEND=0x45 --恶魔 (official OCG setcode)
+SET_HOLE=0x89 --洞 (official OCG setcode)
+SET_MAGICIAN=0x98 --魔术师 (official OCG setcode)
+SET_CHAOS=0xcf --混沌 (official OCG setcode)
+SET_DREAMMIRROR=0x131 --梦魔镜 (official OCG setcode)
+SET_BLACKLUSTERSOLDIER=0x10cf --混沌战士 (official OCG setcode)
+SET_SACREDBEAST=0x1144 --三幻魔 (official OCG setcode)
+SET_POLYMERIZATIONFUSION=0x46 --融合 (official OCG setcode)
+SET_RADIANTTYPHOON=0x1d1 --绚岚 (official OCG setcode)
+SET_AZAMINA=0x1bc --蓟花 (official OCG setcode)
+SET_SHADDOLL=0x9d --影依 (official OCG setcode)
+SET_SHADDOLL_ERA=0xe1c --ShadDOLL (ERA Shaddoll sub-archetype)
+SET_ZEFRA=0xc4 --神数 (official OCG setcode)
+SET_SCARECLAW=0x17a --恐吓爪牙族 (official OCG setcode)
+SET_TEARLAMENTS=0x181 --珠泪哀歌族 (official OCG setcode)
+SET_KASHTIRA=0x189 --俱舍怒威族 (official OCG setcode)
+SET_HEART=0x1a0 --哈特 (official OCG setcode)
+SET_SNAKEEYE=0x19c --蛇眼 (official OCG setcode)
+SET_DIABELLSTAR=0x119b --迪亚贝尔斯塔尔 (official OCG setcode)
 
 --Counters
 COUNTER_SEED=0x1e01          --種カウンター (Seed Counter for Branded Seedbags)
 COUNTER_APHRODISIAC=0x1e02   --媚薬カウンター (Aphrodisiac Counter)
 COUNTER_MADMACHINE_CASTLE=0x1e03 --個別カウンター (MadMachine Prison Castle Counter)
 COUNTER_CHIP=0x1e04          --チップカウンター (Chip Counter for 79674 Live☆Win Channel 777)
+COUNTER_MAGIC_STONE=0x1e05   --魔石カウンター (Magic Stone Counter for 79530 E.R.A.ShadDOLL.Pulsate)
 
 --Flags for 99674 Double Up★Challenge permanent duel pass
 ERA_FLAG_LIVEWIN_KISIKIL_PASS=0xe0e9
@@ -65,6 +107,7 @@ ERA_FLAG_SEEDBAG=0xe0e3
 ERA_FLAG_AROUSED=0xe0e5
 ERA_FLAG_AROUSED_CAN_ATTACK=0xe0e6
 ERA_FLAG_AROUSED_EFFECT=0xe0e7
+EFFECT_ERA_AROUSED=0xe0eb
 --Flag for MadMachine Punishment Cross (139911) in S/T Zone
 ERA_FLAG_PUNISHMENT_CROSS=0xe0e8
 SET_LABRYNTH=0x17e
@@ -139,7 +182,7 @@ end
 function Era.BaseGender(c)
 	local g=EraGenderTable and EraGenderTable[Era.OriginCode(c)]
 	if g then return g end
-	if c:IsSetCard(SET_SLAVE) then return ERA_GENDER_FEMALE end
+	if c:IsOriginalSetCard(SET_SLAVE) then return ERA_GENDER_FEMALE end
 	return ERA_GENDER_NONE
 end
 function Era.Gender(c)
@@ -280,10 +323,31 @@ function Era.DuelistCode(tp)
 	return (EraDuelistCode and EraDuelistCode[tp]) or 0
 end
 
+---True when core player tp's opponent is a valid (non-dummy) female or futanari duelist.
+function Era.IsFemaleOpponentDuelist(tp)
+	local code=Era.DuelistCode(1-tp)
+	if code<=0 then return false end
+	local g=EraGenderTable and EraGenderTable[code]
+	return g==ERA_GENDER_FEMALE or g==ERA_GENDER_FUTANARI
+end
+
+---EraShadDOLL helpers
+function Era.IsShadDOLL(c) return c:IsSetCard(SET_SHADDOLL_ERA) or c:IsCode(179530) end
+function Era.ShadDOLLDoer(tp,fallback,exclude)
+	local exCode=exclude and Era.OriginCode(exclude) or 0
+	local function ok(tc) return exCode==0 or Era.OriginCode(tc)~=exCode end
+	local g=Duel.GetMatchingGroup(function(tc) return tc:IsFaceup() and tc:IsSetCard(SET_SHADDOLL_ERA) and Era.IsFemale(tc) and ok(tc) end,tp,LOCATION_MZONE,0,nil)
+	if #g>0 then return g:GetFirst() end
+	g=Duel.GetMatchingGroup(function(tc) return tc:IsFaceup() and tc:IsSetCard(SET_SHADDOLL) and Era.IsFemale(tc) and ok(tc) end,tp,LOCATION_MZONE,0,nil)
+	if #g>0 then return g:GetFirst() end
+	return fallback
+end
+
 ---Arousal (発情) state on face-up monsters.
 ---Leaving the Monster Zone or flipping face-down clears the flag; Unity syncs Lust status from arousal_set / arousal_clear.
 function Era.IsAroused(c)
-	return c and c:IsFaceup() and c:IsLocation(LOCATION_MZONE) and c:GetFlagEffect(ERA_FLAG_AROUSED)>0
+	return c and c:IsFaceup() and c:IsLocation(LOCATION_MZONE)
+		and (c:GetFlagEffect(ERA_FLAG_AROUSED)>0 or c:IsHasEffect(EFFECT_ERA_AROUSED))
 end
 
 function Era.SetAroused(c,source,reset,canAttack,doer)
@@ -492,6 +556,7 @@ function Era.IsEraCard(c)
 		or c:IsSetCard(SET_VIRTUOUS_MAIDEN) or c:IsSetCard(SET_BYSTIAL_HOST)
 		or c:IsSetCard(SET_CRYSISTER) or c:IsSetCard(SET_CATHARSISTER) or c:IsSetCard(SET_EVIL_SPIRIT)
 		or c:IsSetCard(SET_MAD_MACHINE) or c:IsSetCard(SET_MC) or c:IsSetCard(SET_A_SKY_STRIKER) or c:IsSetCard(SET_DOT_ZIN)
+		or c:IsSetCard(SET_INDECENTURION) or c:IsSetCard(SET_SHADDOLL_ERA) or c:IsSetCard(SET_SEX_PATRON)
 end
 
 --Specific material summon events (eraOCG2 指定素材イベント.ERB) + generic ERA NSFW fallback.
@@ -914,4 +979,28 @@ function Era.LiveWinDice(tp,count,src)
 		end
 	end
 	return res
+end
+
+---Sex-Patron (45.性獄神) helpers
+function Era.IsSexPatronWorldFemale(c)
+	return c:IsType(TYPE_MONSTER) and (c:IsSetCard(SET_ARTMAGE) or c:IsSetCard(SET_DOOMZ) or c:IsSetCard(SET_ELFNOTE)) and Era.IsFemale(c)
+end
+function Era.SexPatronDuelistDoer(tp,fallback)
+	local g=Duel.GetMatchingGroup(function(tc) return tc:IsFaceup() and tc:IsSetCard(SET_SEX_PATRON_DUELIST) end,tp,LOCATION_MZONE,0,nil)
+	if #g>0 then return g:GetFirst() end
+	g=Duel.GetMatchingGroup(Era.MaleFilter,tp,LOCATION_MZONE,0,nil)
+	if #g>0 then return g:GetFirst() end
+	return fallback
+end
+function Era.CanSpawnSexPatronDuelist(tp)
+	return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
+		and Duel.IsPlayerCanSpecialSummonMonster(tp,666,SET_SEX_PATRON,TYPE_MONSTER+TYPE_NORMAL+TYPE_TUNER+TYPE_TOKEN,2000,2000,4,RACE_WARRIOR,ATTRIBUTE_LIGHT)
+end
+function Era.SpawnSexPatronDuelist(tp)
+	if not Era.CanSpawnSexPatronDuelist(tp) then return nil end
+	local tk=Duel.CreateToken(tp,666)
+	if Duel.SpecialSummon(tk,0,tp,tp,false,false,POS_FACEUP)>0 then
+		return tk
+	end
+	return nil
 end

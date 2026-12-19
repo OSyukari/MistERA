@@ -10,20 +10,25 @@ using UnityEngine;
 namespace MistEra.Duels
 {
     /// <summary>
-    /// Safe, dependency-free in-game importer for locally supplied MDPro3 and eraOCG2 art.
+    /// Safe, dependency-free in-game importer for locally supplied MDPro3, Master Duel, and eraOCG2 art.
     /// Read-only on user-selected source folders; writes strictly inside Mods/Assetpacks/_DuelArt or _EraOCGArt.
-    /// Overwrites matching target files on re-import and never deletes unrelated files.
+    /// Skips card IDs that already have artwork in the destination and never deletes unrelated files.
     /// </summary>
     public static class DuelArtImporter
     {
         public const string KindMdpro3 = "mdpro3";
+        public const string KindMasterDuel = "masterduel";
         public const string KindEraOcg = "eraocg";
 
         public const string FolderMdpro3 = "_DuelArt";
         public const string FolderEraOcg = "_EraOCGArt";
 
+        const int MasterDuelJpgQuality = 92;
+
         static readonly string[] ImageExtensions = { ".png", ".jpg", ".webp" };
         static readonly string[] MdproCardExtensions = { ".jpg", ".png" };
+        static readonly string[] MasterDuelRegions = { "tcg", "ocg" };
+        static readonly uint[] Crc32Table = BuildCrc32Table();
 
         static readonly KeyValuePair<string, string>[] FrameNames =
         {
@@ -68,14 +73,90 @@ namespace MistEra.Duels
         public static bool IsSupportedKind(string kind)
         {
             return string.Equals(kind, KindMdpro3, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kind, KindMasterDuel, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kind, KindEraOcg, StringComparison.OrdinalIgnoreCase);
         }
 
         public static string TargetFolderName(string kind)
         {
-            if (string.Equals(kind, KindMdpro3, StringComparison.OrdinalIgnoreCase)) return FolderMdpro3;
+            if (string.Equals(kind, KindMdpro3, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kind, KindMasterDuel, StringComparison.OrdinalIgnoreCase))
+                return FolderMdpro3;
             if (string.Equals(kind, KindEraOcg, StringComparison.OrdinalIgnoreCase)) return FolderEraOcg;
             return null;
+        }
+
+        /// <summary>
+        /// Collects all OCG card passcodes (and alternate prints) present in the currently loaded DuelCatalog.
+        /// Returns null when the catalog is not loaded.
+        /// </summary>
+        public static HashSet<int> CollectCatalogOcgCardIds()
+        {
+            var catalog = DuelCatalog.Current;
+            if (catalog == null || catalog.AllCards == null || catalog.AllCards.Count == 0) return null;
+            var ids = new HashSet<int>();
+            var cards = catalog.AllCards;
+            for (int i = 0; i < cards.Count; i++)
+            {
+                var card = cards[i];
+                if (card == null) continue;
+                if (card.ocgId > 0) ids.Add(card.ocgId);
+                if (card.id > 0 && card.eraocgId == 0) ids.Add(card.id);
+                if (card.alternateArt != null)
+                {
+                    for (int j = 0; j < card.alternateArt.Length; j++)
+                        if (card.alternateArt[j] > 0) ids.Add(card.alternateArt[j]);
+                }
+            }
+            return ids.Count > 0 ? ids : null;
+        }
+
+        /// <summary>
+        /// Scans a destination Cards/ directory once and returns the set of numeric card IDs that already have a
+        /// non-empty .jpg or .png image (used for O(1) cross-extractor skipping).
+        /// </summary>
+        public static HashSet<int> CollectExistingCardIds(string cardsDir)
+        {
+            var existing = new HashSet<int>();
+            if (string.IsNullOrEmpty(cardsDir) || !Directory.Exists(cardsDir) || IsReparsePoint(cardsDir))
+                return existing;
+            foreach (var file in new DirectoryInfo(cardsDir).EnumerateFiles())
+            {
+                if (!IsSafeNonEmptyFile(file)) continue;
+                var m = MdproNumericImageRegex.Match(file.Name);
+                if (!m.Success) continue;
+                if (int.TryParse(m.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id) && id > 0)
+                    existing.Add(id);
+            }
+            return existing;
+        }
+
+        static HashSet<int> CollectExistingVideoIds(string cardsDir)
+        {
+            var existing = new HashSet<int>();
+            if (string.IsNullOrEmpty(cardsDir) || !Directory.Exists(cardsDir) || IsReparsePoint(cardsDir))
+                return existing;
+            foreach (var file in new DirectoryInfo(cardsDir).EnumerateFiles("*.mp4"))
+            {
+                if (!IsSafeNonEmptyFile(file)) continue;
+                var m = MdproNumericVideoRegex.Match(file.Name);
+                if (!m.Success) continue;
+                if (int.TryParse(m.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id) && id > 0)
+                    existing.Add(id);
+            }
+            return existing;
+        }
+
+        static bool HasExistingFrame(string framesDir, string frameKey)
+        {
+            if (string.IsNullOrEmpty(framesDir) || !Directory.Exists(framesDir) || IsReparsePoint(framesDir))
+                return false;
+            for (int i = 0; i < ImageExtensions.Length; i++)
+            {
+                if (IsSafeNonEmptyFile(Path.Combine(framesDir, frameKey + ImageExtensions[i])))
+                    return true;
+            }
+            return false;
         }
 
         public static string TargetPath(string assetPacksRoot, string kind)
@@ -146,10 +227,15 @@ namespace MistEra.Duels
 
             string cardsDir = Path.Combine(destRoot, "Cards");
             string framesDir = Path.Combine(cardsDir, "Frames");
+            var existingCards = CollectExistingCardIds(cardsDir);
+            var existingVideos = CollectExistingVideoIds(cardsDir);
             var copies = new List<KeyValuePair<string, string>>();
+            int preSkipped = 0;
 
             // Card still images: strictly numeric <id>.jpg / <id>.png (.jpg preferred over .png per id).
+            // Any card ID that already has an image in _DuelArt/Cards/ (from MDPro3 or Master Duel) is skipped in O(1).
             var cardImages = new Dictionary<int, KeyValuePair<string, string>>();
+            var skippedCardIds = new HashSet<int>();
             foreach (var file in new DirectoryInfo(artDir).EnumerateFiles())
             {
                 if (!IsSafeNonEmptyFile(file)) continue;
@@ -157,6 +243,11 @@ namespace MistEra.Duels
                 if (!m.Success) continue;
                 if (!int.TryParse(m.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id) || id <= 0) continue;
                 if (filterIds != null && !filterIds.Contains(id)) continue;
+                if (existingCards.Contains(id))
+                {
+                    if (skippedCardIds.Add(id)) preSkipped++;
+                    continue;
+                }
                 string ext = "." + m.Groups["ext"].Value.ToLowerInvariant();
                 if (cardImages.TryGetValue(id, out var existing) && existing.Value == ".jpg") continue;
                 cardImages[id] = new KeyValuePair<string, string>(file.FullName, ext);
@@ -178,6 +269,11 @@ namespace MistEra.Duels
                     if (!m.Success) continue;
                     if (!int.TryParse(m.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id) || id <= 0) continue;
                     if (filterIds != null && !filterIds.Contains(id)) continue;
+                    if (existingVideos.Contains(id))
+                    {
+                        preSkipped++;
+                        continue;
+                    }
                     copies.Add(new KeyValuePair<string, string>(
                         file.FullName,
                         Path.Combine(cardsDir, id.ToString(CultureInfo.InvariantCulture) + ".mp4")));
@@ -193,6 +289,7 @@ namespace MistEra.Duels
             };
             foreach (var pair in FrameNames)
             {
+                bool alreadyPresent = HasExistingFrame(framesDir, pair.Key);
                 bool found = false;
                 foreach (string folder in frameSources)
                 {
@@ -205,7 +302,8 @@ namespace MistEra.Duels
                             string candidate = Path.Combine(folder, stem + ext);
                             if (IsSafeNonEmptyFile(candidate))
                             {
-                                copies.Add(new KeyValuePair<string, string>(candidate, Path.Combine(framesDir, pair.Key + ext)));
+                                if (alreadyPresent) preSkipped++;
+                                else copies.Add(new KeyValuePair<string, string>(candidate, Path.Combine(framesDir, pair.Key + ext)));
                                 found = true;
                                 break;
                             }
@@ -216,13 +314,19 @@ namespace MistEra.Duels
                 }
             }
 
-            if (copies.Count == 0)
+            if (copies.Count == 0 && preSkipped == 0)
             {
                 result.Error = "No matching MDPro3 card images, videos, or frames found in the selected folder.";
                 return result;
             }
 
-            ExecuteCopies(destRoot, copies, onProgress, out int copied, out int skipped);
+            int copied = 0;
+            int skipped = preSkipped;
+            if (copies.Count > 0)
+            {
+                ExecuteCopies(destRoot, copies, onProgress, out copied, out int execSkipped);
+                skipped += execSkipped;
+            }
             result.Success = true;
             result.ImportedCount = copied;
             result.SkippedCount = skipped;
@@ -304,7 +408,11 @@ namespace MistEra.Duels
             }
         }
 
-        static byte[] EncodeTextureToPng(Texture2D source)
+        static byte[] EncodeTextureToPng(Texture2D source) => EncodeTexture(source, asJpg: false, jpgQuality: 0);
+
+        static byte[] EncodeTextureToJpg(Texture2D source, int quality) => EncodeTexture(source, asJpg: true, jpgQuality: quality);
+
+        static byte[] EncodeTexture(Texture2D source, bool asJpg, int jpgQuality)
         {
             if (source == null || source.width <= 0 || source.height <= 0) return null;
             RenderTexture rt = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -317,7 +425,7 @@ namespace MistEra.Duels
                 readable = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false, false);
                 readable.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
                 readable.Apply(false, false);
-                return readable.EncodeToPNG();
+                return asJpg ? readable.EncodeToJPG(jpgQuality) : readable.EncodeToPNG();
             }
             finally
             {
@@ -325,6 +433,360 @@ namespace MistEra.Duels
                 RenderTexture.ReleaseTemporary(rt);
                 if (readable != null) UnityEngine.Object.DestroyImmediate(readable);
             }
+        }
+
+        public readonly struct MasterDuelBundleItem
+        {
+            public readonly int Passcode;
+            public readonly int Cid;
+            public readonly string BundlePath;
+            public readonly string DestinationPath;
+
+            public MasterDuelBundleItem(int passcode, int cid, string bundlePath, string destinationPath)
+            {
+                Passcode = passcode;
+                Cid = cid;
+                BundlePath = bundlePath;
+                DestinationPath = destinationPath;
+            }
+        }
+
+        public sealed class MasterDuelPlan
+        {
+            public bool Success;
+            public string Error;
+            public string DestinationPath;
+            public int SkippedCount;
+            public List<MasterDuelBundleItem> Items = new List<MasterDuelBundleItem>();
+        }
+
+        /// <summary>
+        /// Step-able main-thread extractor for Master Duel AssetBundles.
+        /// Call Step() once per frame from Update() so UI stays responsive while decoding textures.
+        /// </summary>
+        public sealed class MasterDuelImportSession
+        {
+            readonly string destRoot;
+            readonly string cardsDir;
+            readonly List<MasterDuelBundleItem> items;
+            int index;
+
+            public int Done => index;
+            public int Total => items.Count;
+            public int ImportedCount { get; private set; }
+            public int SkippedCount { get; private set; }
+            public bool IsComplete => index >= items.Count;
+
+            internal MasterDuelImportSession(MasterDuelPlan plan)
+            {
+                destRoot = Path.GetFullPath(plan.DestinationPath);
+                cardsDir = Path.Combine(destRoot, "Cards");
+                items = plan.Items ?? new List<MasterDuelBundleItem>();
+                SkippedCount = plan.SkippedCount;
+                if (items.Count > 0)
+                {
+                    Directory.CreateDirectory(cardsDir);
+                    if (IsReparsePoint(cardsDir))
+                        throw new InvalidOperationException("Refusing to write through a linked folder: " + cardsDir);
+                }
+            }
+
+            public void Step(int maxItemsPerStep = 6)
+            {
+                if (maxItemsPerStep < 1) maxItemsPerStep = 1;
+                int limit = Math.Min(items.Count, index + maxItemsPerStep);
+                while (index < limit)
+                {
+                    var item = items[index++];
+                    if (ExtractSingleMasterDuelCard(destRoot, item))
+                        ImportedCount++;
+                    else
+                        SkippedCount++;
+                }
+            }
+
+            public ImportResult BuildResult()
+            {
+                var res = new ImportResult
+                {
+                    DestinationPath = destRoot,
+                    ImportedCount = ImportedCount,
+                    SkippedCount = SkippedCount,
+                    TotalFilesInDestination = CountImportedFiles(destRoot)
+                };
+                if (ImportedCount > 0 || SkippedCount > 0)
+                {
+                    res.Success = true;
+                }
+                else
+                {
+                    res.Success = false;
+                    res.Error = "No Master Duel card textures could be extracted from the selected folder.";
+                }
+                return res;
+            }
+        }
+
+        public static string ComputeCrc32Hex(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return "00000000";
+            byte[] bytes = System.Text.Encoding.UTF8.GetBytes(text);
+            uint crc = 0xFFFFFFFFu;
+            for (int i = 0; i < bytes.Length; i++)
+                crc = (crc >> 8) ^ Crc32Table[(crc ^ bytes[i]) & 0xFFu];
+            crc ^= 0xFFFFFFFFu;
+            return crc.ToString("x8", CultureInfo.InvariantCulture);
+        }
+
+        public static string MasterDuelIllustHash(string region, int cid)
+        {
+            return ComputeCrc32Hex("Card/Images/Illust/" + region + "/" + cid.ToString(CultureInfo.InvariantCulture));
+        }
+
+        public static Dictionary<int, int> LoadPasscodeToCidMap(string cidMapPath)
+        {
+            var map = new Dictionary<int, int>();
+            if (string.IsNullOrEmpty(cidMapPath) || !File.Exists(cidMapPath) || IsReparsePoint(cidMapPath))
+                return map;
+            var root = JObject.Parse(File.ReadAllText(cidMapPath));
+            var obj = root["passcodeToCid"] as JObject ?? root;
+            foreach (var prop in obj.Properties())
+            {
+                if (int.TryParse(prop.Name, NumberStyles.None, CultureInfo.InvariantCulture, out int passcode) &&
+                    passcode > 0 &&
+                    prop.Value.Type == JTokenType.Integer)
+                {
+                    int cid = (int)prop.Value;
+                    if (cid > 0) map[passcode] = cid;
+                }
+            }
+            return map;
+        }
+
+        public static List<string> FindMasterDuelBundleRoots(string sourceRoot)
+        {
+            var roots = new List<string>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            void TryAdd(string dir)
+            {
+                if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir) || IsReparsePoint(dir)) return;
+                string full = Path.GetFullPath(dir);
+                if (seen.Add(full)) roots.Add(full);
+            }
+
+            if (!TryValidateSource(sourceRoot, out string srcFull, out _)) return roots;
+
+            // Standard Master Duel install root:
+            //   LocalData/<account>/0000
+            //   masterduel_Data/StreamingAssets/AssetBundle
+            string localData = Path.Combine(srcFull, "LocalData");
+            if (Directory.Exists(localData) && !IsReparsePoint(localData))
+            {
+                foreach (var accountDir in new DirectoryInfo(localData).EnumerateDirectories())
+                {
+                    if ((accountDir.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    TryAdd(Path.Combine(accountDir.FullName, "0000"));
+                }
+            }
+            TryAdd(Path.Combine(srcFull, "masterduel_Data", "StreamingAssets", "AssetBundle"));
+
+            // Also allow selecting LocalData, LocalData/<account>, 0000, or StreamingAssets/AssetBundle directly.
+            TryAdd(Path.Combine(srcFull, "0000"));
+            if (roots.Count == 0)
+            {
+                foreach (var sub in new DirectoryInfo(srcFull).EnumerateDirectories())
+                {
+                    if ((sub.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    string nested = Path.Combine(sub.FullName, "0000");
+                    if (Directory.Exists(nested) && !IsReparsePoint(nested))
+                        TryAdd(nested);
+                }
+            }
+            if (roots.Count == 0 && LooksLikeHashedBundleRoot(srcFull))
+                TryAdd(srcFull);
+
+            return roots;
+        }
+
+        static bool LooksLikeHashedBundleRoot(string dir)
+        {
+            int hexDirs = 0;
+            foreach (var sub in new DirectoryInfo(dir).EnumerateDirectories())
+            {
+                if (sub.Name.Length == 2 && IsHexByte(sub.Name))
+                {
+                    hexDirs++;
+                    if (hexDirs >= 4) return true;
+                }
+            }
+            return false;
+        }
+
+        static bool IsHexByte(string s)
+        {
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                bool hex = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
+                if (!hex) return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Plans a Master Duel card art import on any thread without touching Unity APIs.
+        /// Skips any catalog card ID already present in Mods/Assetpacks/_DuelArt/Cards/ in O(1).
+        /// </summary>
+        public static MasterDuelPlan PlanMasterDuelImport(
+            string sourceRoot,
+            string assetPacksRoot,
+            IEnumerable<int> catalogCardIds,
+            string cidMapPath)
+        {
+            var plan = new MasterDuelPlan();
+            if (!TryValidateSource(sourceRoot, out string srcFull, out string err))
+            {
+                plan.Error = err;
+                return plan;
+            }
+
+            string destRoot = TargetPath(assetPacksRoot, KindMasterDuel);
+            plan.DestinationPath = destRoot;
+            if (!TryValidateDestinationRoot(assetPacksRoot, destRoot, out err))
+            {
+                plan.Error = err;
+                return plan;
+            }
+
+            var bundleRoots = FindMasterDuelBundleRoots(srcFull);
+            if (bundleRoots.Count == 0)
+            {
+                plan.Error = "Selected folder does not contain Master Duel AssetBundles (LocalData/*/0000 or masterduel_Data/StreamingAssets/AssetBundle).";
+                return plan;
+            }
+
+            var cidMap = LoadPasscodeToCidMap(cidMapPath);
+            if (cidMap.Count == 0)
+            {
+                plan.Error = "Missing or empty Data/OcgCards/cid_map.json.";
+                return plan;
+            }
+
+            var targetIds = new SortedSet<int>();
+            if (catalogCardIds != null)
+            {
+                foreach (int id in catalogCardIds)
+                    if (id > 0) targetIds.Add(id);
+            }
+            if (targetIds.Count == 0)
+            {
+                plan.Error = "No card catalog IDs available to match.";
+                return plan;
+            }
+
+            string cardsDir = Path.Combine(destRoot, "Cards");
+            var existingCards = CollectExistingCardIds(cardsDir);
+            int skipped = 0;
+
+            foreach (int passcode in targetIds)
+            {
+                if (existingCards.Contains(passcode))
+                {
+                    skipped++;
+                    continue;
+                }
+                if (!cidMap.TryGetValue(passcode, out int cid) || cid <= 0) continue;
+
+                string bundlePath = FindMasterDuelCardBundle(bundleRoots, cid);
+                if (bundlePath == null) continue;
+
+                string dst = Path.GetFullPath(Path.Combine(cardsDir, passcode.ToString(CultureInfo.InvariantCulture) + ".jpg"));
+                if (!IsInsideRoot(destRoot, dst)) continue;
+                plan.Items.Add(new MasterDuelBundleItem(passcode, cid, bundlePath, dst));
+            }
+
+            plan.SkippedCount = skipped;
+            if (plan.Items.Count == 0 && skipped == 0)
+            {
+                plan.Error = "No matching Master Duel card bundles found in the selected folder.";
+                return plan;
+            }
+
+            plan.Success = true;
+            return plan;
+        }
+
+        public static MasterDuelImportSession StartMasterDuelSession(MasterDuelPlan plan)
+        {
+            if (plan == null || !plan.Success)
+                throw new InvalidOperationException(plan?.Error ?? "Invalid Master Duel import plan.");
+            return new MasterDuelImportSession(plan);
+        }
+
+        static string FindMasterDuelCardBundle(List<string> bundleRoots, int cid)
+        {
+            for (int r = 0; r < MasterDuelRegions.Length; r++)
+            {
+                string hash = MasterDuelIllustHash(MasterDuelRegions[r], cid);
+                string prefix = hash.Substring(0, 2);
+                for (int i = 0; i < bundleRoots.Count; i++)
+                {
+                    string candidate = Path.Combine(bundleRoots[i], prefix, hash);
+                    if (IsSafeNonEmptyFile(candidate))
+                        return candidate;
+                }
+            }
+            return null;
+        }
+
+        static bool ExtractSingleMasterDuelCard(string destRoot, MasterDuelBundleItem item)
+        {
+            if (!IsInsideRoot(destRoot, item.DestinationPath)) return false;
+            if (File.Exists(item.DestinationPath) && IsReparsePoint(item.DestinationPath)) return false;
+
+            AssetBundle bundle = null;
+            try
+            {
+                bundle = AssetBundle.LoadFromFile(item.BundlePath);
+                if (bundle == null) return false;
+
+                Texture2D tex = null;
+                string[] names = bundle.GetAllAssetNames();
+                for (int i = 0; i < names.Length; i++)
+                {
+                    tex = bundle.LoadAsset<Texture2D>(names[i]);
+                    if (tex != null) break;
+                }
+                if (tex == null) return false;
+
+                byte[] jpg = EncodeTextureToJpg(tex, MasterDuelJpgQuality);
+                if (jpg == null || jpg.Length == 0) return false;
+
+                File.WriteAllBytes(item.DestinationPath, jpg);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"Master Duel card {item.Passcode} (CID {item.Cid}) import skipped: {e.Message}");
+                return false;
+            }
+            finally
+            {
+                if (bundle != null) bundle.Unload(true);
+            }
+        }
+
+        static uint[] BuildCrc32Table()
+        {
+            var table = new uint[256];
+            for (uint i = 0; i < 256; i++)
+            {
+                uint c = i;
+                for (int k = 0; k < 8; k++)
+                    c = (c & 1u) != 0 ? (0xEDB88320u ^ (c >> 1)) : (c >> 1);
+                table[i] = c;
+            }
+            return table;
         }
 
         public static ImportResult ImportEraOcg(

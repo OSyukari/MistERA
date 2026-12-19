@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 32061192, "ocgId": 32061192, "eraocgId": 2173, "category": 17047556,
+            "eraCharacter": "era_duel_2173",
             "name": "Maliss <P> Dormouse",
             "type": "Effect Monster",
             "tags": [
@@ -79,6 +80,7 @@
           },
           {
             "id": 69272449, "ocgId": 69272449, "eraocgId": 2171, "category": 262144,
+            "eraCharacter": "era_duel_2171",
             "alternateArt": [69272450],
             "name": "Maliss <P> White Rabbit",
             "type": "Effect Monster",
@@ -157,6 +159,7 @@
           },
           {
             "id": 96676583, "ocgId": 96676583, "eraocgId": 2172, "category": 262404,
+            "eraCharacter": "era_duel_2172",
             "name": "Maliss <P> Chessy Cat",
             "type": "Effect Monster",
             "tags": [
@@ -235,6 +238,7 @@
           },
           {
             "id": 20938824, "ocgId": 20938824, "eraocgId": 2177, "category": 33817620,
+            "eraCharacter": "era_duel_2177",
             "name": "Maliss <P> March Hare",
             "type": "Effect Monster",
             "tags": [
@@ -746,6 +750,7 @@
           },
           {
             "id": 68059897, "ocgId": 68059897, "eraocgId": 2176, "category": 270868,
+            "eraCharacter": "era_duel_2176",
             "name": "Maliss <Q> Red Ransom",
             "type": "Link Monster",
             "tags": [
@@ -848,6 +853,7 @@
           },
           {
             "id": 95454996, "ocgId": 95454996, "eraocgId": 2174, "category": 262404,
+            "eraCharacter": "era_duel_2174",
             "name": "Maliss <Q> White Binder",
             "type": "Link Monster",
             "tags": [
@@ -949,6 +955,7 @@
           },
           {
             "id": 21848500, "ocgId": 21848500, "eraocgId": 2175, "category": 270372,
+            "eraCharacter": "era_duel_2175",
             "name": "Maliss <Q> Hearts Crypter",
             "type": "Link Monster",
             "tags": [

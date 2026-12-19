@@ -146,11 +146,12 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
         OpenSetup(from, prefab_Setup, practice);
     }
 
-    protected void SwitchDuelMode(bool practiceMode)
+    // A finished test hand duel hands back to the deck builder.
+    protected void SwitchToBuilder()
     {
         var from = opener;
         HandOver();
-        OpenDuel(from, prefab_Setup, new DuelSetupConfig { practice = practiceMode });
+        OpenBuilder(from, prefab_Builder);
     }
 
     private void HandOver()
@@ -213,7 +214,7 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
         }
         if (liveBoard)
         {
-            if (goalEditor == null || !goalEditor.activeSelf) CancelBoardInput();
+            if (goalEditor == null || !goalEditor.activeSelf) RightClickBoard();
             return;
         }
         GoBack();

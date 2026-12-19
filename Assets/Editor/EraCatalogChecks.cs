@@ -19,7 +19,7 @@ public static class EraCatalogChecks
         CardsDB Load(string deck) => catalog.FromJson(
             File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deck + ".json")));
 
-        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12) })
+        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12), ("EraIndecenturion", 8), ("EraSexPatron", 14), ("EraShadDOLL", 6) })
         {
             var deck = Load(module);
             Assert.AreEqual(40, deck.data.Where(c => c.recipe == null).Sum(c => c.copies), module);
@@ -34,7 +34,7 @@ public static class EraCatalogChecks
             }
         }
 
-        foreach (var deckName in new[] { "EraAlive", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL" })
+        foreach (var deckName in new[] { "EraAlive", "EraCrysisters" })
         {
             var deck = Load(deckName);
             Assert.AreEqual(40, deck.data.Where(c => c.recipe == null).Sum(c => c.copies), deckName);

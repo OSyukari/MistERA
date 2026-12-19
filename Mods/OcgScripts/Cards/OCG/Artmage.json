@@ -1,0 +1,247 @@
+{
+  "Cards": {
+    "modules": {
+      "Artmage": {
+        "order": 811,
+        "data": [
+          {
+            "id": 1122030,
+            "ocgId": 1122030,
+            "eraocgId": 71232,
+            "category": 268435968,
+            "name": "Artmage Vandalism -Assault-",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "abilities": []
+          },
+          {
+            "id": 17719582,
+            "ocgId": 17719582,
+            "eraocgId": 91231,
+            "category": 262192,
+            "name": "Artmage Peripeteia -Turmoil-",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "abilities": []
+          },
+          {
+            "id": 21720439,
+            "ocgId": 21720439,
+            "eraocgId": 71234,
+            "category": 262160,
+            "name": "Artmage Movement -Pedigree-",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "abilities": []
+          },
+          {
+            "id": 23599634,
+            "ocgId": 23599634,
+            "eraocgId": 91230,
+            "category": 268697651,
+            "name": "Artmage Pact -Awakening-",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "abilities": []
+          },
+          {
+            "id": 23829452,
+            "ocgId": 23829452,
+            "eraocgId": 36030,
+            "category": 268698112,
+            "name": "Artmage Power Patron",
+            "type": "Effect Monster",
+            "race": "Illusion",
+            "attribute": "EARTH",
+            "atk": 300,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "Artmage",
+              "Power Patron"
+            ],
+            "archetype": "Artmage",
+            "abilities": []
+          },
+          {
+            "id": 27184601,
+            "ocgId": 27184601,
+            "eraocgId": 54510,
+            "category": 2147747843,
+            "name": "Artmage Diactorus",
+            "type": "Fusion Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2800,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Artmage",
+              "Diactorus"
+            ],
+            "archetype": "Artmage",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 34541940,
+            "eraCharacter": "era_duel_1961",
+            "ocgId": 34541940,
+            "eraocgId": 1961,
+            "category": 2147754240,
+            "name": "Artmage Finmel",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 2400,
+            "def": 1500,
+            "level": 7,
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 37517035,
+            "ocgId": 37517035,
+            "eraocgId": 71231,
+            "category": 268705824,
+            "name": "Artmage Masterwork -Succession-",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "abilities": []
+          },
+          {
+            "id": 44654994,
+            "ocgId": 44654994,
+            "eraocgId": 91232,
+            "category": 2147483670,
+            "name": "Artmage Impasto -Recapture-",
+            "type": "Trap Card",
+            "race": "Counter",
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "abilities": []
+          },
+          {
+            "id": 60946049,
+            "eraCharacter": "era_duel_1963",
+            "ocgId": 60946049,
+            "eraocgId": 1963,
+            "category": 262145,
+            "name": "Artmage Graflare",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2100,
+            "def": 1500,
+            "level": 5,
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 74011784,
+            "ocgId": 74011784,
+            "eraocgId": 71233,
+            "category": 268698112,
+            "name": "Artmage Varnish -Alteration-",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "abilities": []
+          },
+          {
+            "id": 74631897,
+            "ocgId": 74631897,
+            "eraocgId": 41961,
+            "category": 268697600,
+            "name": "Artmage Non-Finito",
+            "type": "Fusion Monster",
+            "race": "Illusion",
+            "attribute": "EARTH",
+            "atk": 2400,
+            "def": 1500,
+            "level": 7,
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 74733322,
+            "ocgId": 74733322,
+            "eraocgId": 71230,
+            "category": 512,
+            "name": "Artmage Academic Arcane Arts Acropolis",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "abilities": []
+          },
+          {
+            "id": 97434754,
+            "eraCharacter": "era_duel_1962",
+            "ocgId": 97434754,
+            "eraocgId": 1962,
+            "category": 262160,
+            "name": "Artmage Litera",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 400,
+            "def": 1800,
+            "level": 3,
+            "tags": [
+              "Artmage"
+            ],
+            "archetype": "Artmage",
+            "eraGender": "Female",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

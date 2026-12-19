@@ -4,7 +4,8 @@ using System.IO;
 
 namespace MistEra.Duels.Ocg
 {
-    public enum OcgBotLevel { Simple, Easy, Medium }
+    // Passive takes no optional action (the deck builder's test hand opponent). New levels go last: saves store the value.
+    public enum OcgBotLevel { Simple, Easy, Medium, Passive }
 
     // A logged duel event. Seat is the table seat (0 = the human's side), not the core player. Text: Stage.Notify id.
     public struct OcgLogEntry
@@ -17,6 +18,17 @@ namespace MistEra.Duels.Ocg
         public int Turn;
     }
 
+    // The latest event a trigger can answer. Kind: OcgMsg id; From / To / Position / Reason: Move only; Value: amount or phase.
+    public struct OcgEventInfo
+    {
+        public byte Kind;
+        public int Seat;
+        public uint Code;
+        public byte From, To, Position;
+        public uint Reason;
+        public int Value;
+    }
+
     // Runs one core duel for the table: processes messages, answers bot seats with OcgSimpleBot, and stops at prompts
     // for human seats. Seats are table seats; the seat that moves first plays as core player 0.
     public sealed class OcgDuelHost : IDisposable
@@ -25,6 +37,10 @@ namespace MistEra.Duels.Ocg
         public readonly OcgBoard Board = new OcgBoard();
         public readonly OcgPrompt Prompt = new OcgPrompt();
         public readonly List<OcgLogEntry> Log = new List<OcgLogEntry>();
+        // The core's trigger yes/no prompt does not say which event raised it, so the board names the latest one
+        // (as ygopro's event string does).
+        public OcgEventInfo LastEvent;
+        OcgEventInfo summoning;
         public readonly List<OcgReply> Replies = new List<OcgReply>();    // every reply sent, in order (replay log)
         public readonly List<OcgDebugOp> DebugOps = new List<OcgDebugOp>();
         public int DebugVersion { get; private set; }
@@ -49,6 +65,8 @@ namespace MistEra.Duels.Ocg
 
         // Table metadata carried into saves (set by the table that starts the duel).
         public bool Practice;
+        // The deck builder's test hand duel: never saved, discarded when its board closes.
+        public bool Transient;
         public int OpponentRefId = -1;
         public string FirstModule, SecondModule;
         public Dictionary<int, string> Art;
@@ -62,6 +80,9 @@ namespace MistEra.Duels.Ocg
         readonly uint seed;
         readonly uint[][] mains, extras;
         readonly int lp, startHand, drawCount;
+        // Optional by seat: a starting hand size, and cards placed on top of the shuffled deck (first drawn first).
+        readonly int[] startHands;
+        readonly uint[][] topCards;
         List<OcgReply> replay;
         int replayPos;
         List<OcgDebugOp> replayDebug;
@@ -100,8 +121,10 @@ namespace MistEra.Duels.Ocg
         // mains / extras are indexed by seat. Decks are shuffled here with the seed (the core does not shuffle on start).
         public OcgDuelHost(uint seed, uint[][] mains, uint[][] extras, int firstSeat, bool bot0, bool bot1,
             int lp = 8000, int startHand = 5, int drawCount = 1, Dictionary<int, int> genders = null, bool dark = false,
-            int[] duelistCodes = null)
+            int[] duelistCodes = null, int[] startHands = null, uint[][] topCards = null)
         {
+            this.startHands = startHands;
+            this.topCards = topCards;
             Genders = genders ?? new Dictionary<int, int>();
             DuelistCodes = duelistCodes != null && duelistCodes.Length >= 2 ? new[] { duelistCodes[0], duelistCodes[1] } : new int[2];
             Dark = dark;
@@ -119,15 +142,29 @@ namespace MistEra.Duels.Ocg
             for (int seat = 0; seat < 2; seat++)
             {
                 int player = SeatToCore(seat);
-                Duel.SetPlayer(player, lp, startHand, drawCount);
+                int hand = startHands != null && seat < startHands.Length ? startHands[seat] : startHand;
+                Duel.SetPlayer(player, lp, hand, drawCount);
                 var main = (uint[])mains[seat].Clone();
                 for (int i = main.Length - 1; i > 0; i--) { int j = rng.Next(i + 1); uint t = main[i]; main[i] = main[j]; main[j] = t; }
+                if (topCards != null && seat < topCards.Length && topCards[seat] != null) StackTop(main, topCards[seat]);
                 Duel.AddDeck(player, main, extras[seat]);
                 foreach (var c in mains[seat]) announceCodes.Add(c);
             }
             Duel.Start();
             LoadGenders();
             if (Dark) LoadDarkMode();
+        }
+
+        // Moves one copy of each top card to the end of the shuffled deck, where the core draws first.
+        // Codes the deck does not hold are skipped.
+        static void StackTop(uint[] main, uint[] top)
+        {
+            var rest = new List<uint>(main);
+            var found = new List<uint>(top.Length);
+            foreach (uint code in top)
+                if (rest.Remove(code)) found.Add(code);
+            for (int i = found.Count - 1; i >= 0; i--) rest.Add(found[i]);
+            rest.CopyTo(main);
         }
 
         void LoadDarkMode()
@@ -191,7 +228,8 @@ namespace MistEra.Duels.Ocg
             {
                 seed = seed, mains = mains, extras = extras, firstSeat = FirstSeat, bots = new[] { Bot[0], Bot[1] },
                 levels = new[] { Level[0], Level[1] },
-                lp = lp, startHand = startHand, drawCount = drawCount, dark = Dark, genders = new Dictionary<int, int>(Genders),
+                lp = lp, startHand = startHand, drawCount = drawCount, startHands = startHands, topCards = topCards,
+                dark = Dark, genders = new Dictionary<int, int>(Genders),
                 duelistCodes = new[] { DuelistCodes[0], DuelistCodes[1] },
                 replies = new List<OcgReply>(Replies),
                 debugOps = DebugOps.Count > 0 ? new List<OcgDebugOp>(DebugOps) : null,
@@ -206,7 +244,8 @@ namespace MistEra.Duels.Ocg
         public static OcgDuelHost Restore(OcgDuelSave save, Func<string, int, uint, int> eraSource = null)
         {
             var host = new OcgDuelHost(save.seed, save.mains, save.extras, save.firstSeat, save.bots[0], save.bots[1],
-                save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes) { RestoredFrom = save };
+                save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes,
+                save.startHands, save.topCards) { RestoredFrom = save };
             host.CopyMeta(save);
             host.Duel.EraSource = eraSource;
             host.Duel.ReplayEra(save.eraLog ?? new List<int>());
@@ -232,7 +271,8 @@ namespace MistEra.Duels.Ocg
         public static OcgDuelHost Restart(OcgDuelSave save, uint newSeed)
         {
             var host = new OcgDuelHost(newSeed, save.mains, save.extras, save.firstSeat, save.bots[0], save.bots[1],
-                save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes);
+                save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes,
+                save.startHands, save.topCards);
             host.CopyMeta(save);
             host.Step();
             return host;
@@ -271,6 +311,7 @@ namespace MistEra.Duels.Ocg
             switch (Level[PromptSeat])
             {
                 case OcgBotLevel.Simple: return OcgSimpleBot.Choose(Prompt, Retries, actions, announceCodes);
+                case OcgBotLevel.Passive: return OcgSimpleBot.Passive(Prompt, Retries, announceCodes);
                 case OcgBotLevel.Medium: if (!Looping && Retries == 0 && TryPlanned(out var planned)) return planned; break;
             }
             return Planner.Choose(Duel, Prompt, Retries, actions, announceCodes);
@@ -509,8 +550,43 @@ namespace MistEra.Duels.Ocg
                     Retries = 0;
                     HasPrompt = true;
                 }
-                else LogMessage(b, o, id);
+                else
+                {
+                    TrackEvent(b, o, id);
+                    LogMessage(b, o, id);
+                }
                 o += len;
+            }
+        }
+
+        void TrackEvent(byte[] b, int o, byte id)
+        {
+            switch (id)
+            {
+                case OcgMsg.Summoning:
+                case OcgMsg.SpSummoning:
+                case OcgMsg.FlipSummoning:
+                    summoning = new OcgEventInfo { Seat = CoreToSeat(b[o + 5]), Code = U32(b, o + 1) }; break;
+                case OcgMsg.Summoned:
+                case OcgMsg.SpSummoned:
+                case OcgMsg.FlipSummoned:
+                    LastEvent = summoning;
+                    LastEvent.Kind = id;
+                    break;
+                case OcgMsg.Chaining: LastEvent = new OcgEventInfo { Kind = id, Seat = CoreToSeat(b[o + 9]), Code = U32(b, o + 1) }; break;
+                case OcgMsg.Move:
+                    // Overlay detaches write 0 as the destination; field arrivals are announced by the summon messages.
+                    if (b[o + 10] == 0 || (b[o + 10] & OcgLocation.OnField) != 0) break;
+                    LastEvent = new OcgEventInfo { Kind = id, Seat = CoreToSeat(b[o + 9]), Code = U32(b, o + 1),
+                        From = b[o + 6], To = b[o + 10], Position = b[o + 12], Reason = U32(b, o + 13) };
+                    break;
+                case OcgMsg.PosChange: LastEvent = new OcgEventInfo { Kind = id, Seat = CoreToSeat(b[o + 5]), Code = U32(b, o + 1) }; break;
+                case OcgMsg.Draw: LastEvent = new OcgEventInfo { Kind = id, Seat = CoreToSeat(b[o + 1]), Value = b[o + 2] }; break;
+                case OcgMsg.Attack: LastEvent = new OcgEventInfo { Kind = id, Seat = CoreToSeat(b[o + 1]) }; break;
+                case OcgMsg.Damage:
+                case OcgMsg.Recover:
+                    LastEvent = new OcgEventInfo { Kind = id, Seat = CoreToSeat(b[o + 1]), Value = (int)U32(b, o + 2) }; break;
+                case OcgMsg.NewPhase: LastEvent = new OcgEventInfo { Kind = id, Seat = -1, Value = b[o + 1] | (b[o + 2] << 8) }; break;
             }
         }
 

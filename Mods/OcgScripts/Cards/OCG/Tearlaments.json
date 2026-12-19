@@ -1,0 +1,285 @@
+{
+  "Cards": {
+    "modules": {
+      "Tearlaments": {
+        "order": 814,
+        "data": [
+          {
+            "id": 1329620,
+            "ocgId": 1329620,
+            "eraocgId": 81952,
+            "category": 2147484712,
+            "name": "Tearlaments Cryme",
+            "type": "Trap Card",
+            "race": "Counter",
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "abilities": []
+          },
+          {
+            "id": 6767771,
+            "ocgId": 6767771,
+            "eraocgId": 61950,
+            "category": 8712,
+            "name": "Tearlaments Scream",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "abilities": []
+          },
+          {
+            "id": 33878367,
+            "ocgId": 33878367,
+            "category": 263176,
+            "name": "Tearlaments Grief",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "abilities": []
+          },
+          {
+            "id": 34225426,
+            "ocgId": 34225426,
+            "category": 8200,
+            "name": "Tearlaments Perlegia",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "abilities": []
+          },
+          {
+            "id": 38436986,
+            "ocgId": 38436986,
+            "eraocgId": 81951,
+            "category": 3080,
+            "name": "Tearlaments Metanoise",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "abilities": []
+          },
+          {
+            "id": 60362066,
+            "ocgId": 60362066,
+            "eraocgId": 61952,
+            "category": 1064,
+            "name": "Tearlaments Heartbeat",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "abilities": []
+          },
+          {
+            "id": 74920585,
+            "ocgId": 74920585,
+            "eraocgId": 81950,
+            "category": 2147484168,
+            "name": "Tearlaments Sulliek",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "abilities": []
+          },
+          {
+            "id": 77103950,
+            "ocgId": 77103950,
+            "eraocgId": 61951,
+            "category": 8707,
+            "name": "Primeval Planet Perlereino",
+            "type": "Spell Card",
+            "race": "Field",
+            "abilities": []
+          },
+          {
+            "id": 572850,
+            "eraCharacter": "era_duel_1951",
+            "ocgId": 572850,
+            "eraocgId": 1951,
+            "category": 268697640,
+            "name": "Tearlaments Scheiren",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 1300,
+            "level": 4,
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 4928565,
+            "ocgId": 4928565,
+            "eraocgId": 33334,
+            "category": 262156,
+            "name": "Tearlaments Kashtira",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WATER",
+            "atk": 2300,
+            "def": 1200,
+            "level": 7,
+            "tags": [
+              "Tearlaments",
+              "Kashtira"
+            ],
+            "archetype": "Tearlaments",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 28226490,
+            "ocgId": 28226490,
+            "eraocgId": 54013,
+            "category": 262184,
+            "name": "Tearlaments Kaleido-Heart",
+            "type": "Fusion Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 3000,
+            "level": 9,
+            "tags": [
+              "Tearlaments",
+              "Heart"
+            ],
+            "archetype": "Tearlaments",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 37961969,
+            "eraCharacter": "era_duel_1953",
+            "ocgId": 37961969,
+            "eraocgId": 1953,
+            "category": 268697640,
+            "name": "Tearlaments Havnis",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 73956664,
+            "ocgId": 73956664,
+            "eraocgId": 31031,
+            "category": 262184,
+            "name": "Tearlaments Reinoheart",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 2100,
+            "level": 4,
+            "tags": [
+              "Tearlaments",
+              "Heart"
+            ],
+            "archetype": "Tearlaments",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 74078255,
+            "eraCharacter": "era_duel_1952",
+            "ocgId": 74078255,
+            "eraocgId": 1952,
+            "category": 268435496,
+            "name": "Tearlaments Merrli",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 2000,
+            "level": 2,
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 84330567,
+            "ocgId": 84330567,
+            "eraocgId": 41950,
+            "category": 2164523008,
+            "name": "Tearlaments Rulkallos",
+            "type": "Fusion Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 92731385,
+            "eraCharacter": "era_duel_1950",
+            "ocgId": 92731385,
+            "eraocgId": 1950,
+            "category": 262664,
+            "name": "Tearlaments Kitkallos",
+            "type": "Fusion Monster",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 2300,
+            "def": 1200,
+            "level": 5,
+            "tags": [
+              "Tearlaments"
+            ],
+            "archetype": "Tearlaments",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

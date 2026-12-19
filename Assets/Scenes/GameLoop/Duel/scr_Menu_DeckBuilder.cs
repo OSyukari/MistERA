@@ -9,7 +9,13 @@ public sealed class scr_Menu_DeckBuilder : scr_Menu_DuelCanvas
     public scr_SelectableText exitBuilder;
     public RectTransform cardInfoOverlay;
 
+    [Header("Library header")]
+    public RectTransform libraryHeaderRow;
+    public scr_HoverableText libraryHeaderTitle;
+    public scr_HoverableText libraryNoticeLabel;
+
     [Header("Sections")]
+    [Tooltip("The nested prefab_deckSelect.")]
     public initScript_DeckBuilderLibrary librarySection;
     public initScript_DeckBuilderEditor editorSection;
     public initScript_DeckBuilderFilters filtersSection;
@@ -18,8 +24,6 @@ public sealed class scr_Menu_DeckBuilder : scr_Menu_DuelCanvas
     public initScript_DeckBuilderTestHand testHandSection;
     public initScript_DuelGoals goalEditorSection;
 
-    protected override initScript_DuelLibraryFilters LibraryFiltersView =>
-        librarySection != null ? librarySection.libraryFilters : null;
     protected override initScript_DuelCalculator CalculatorView =>
         testHandSection != null ? testHandSection.calculator : null;
     protected override initScript_DuelGoals GoalsView => goalEditorSection;
@@ -43,12 +47,11 @@ public sealed class scr_Menu_DeckBuilder : scr_Menu_DuelCanvas
         if (cardInfoOverlay != null) cardInfoOverlay.gameObject.SetActive(false);
         if (goalEditorSection != null) goalEditorSection.gameObject.SetActive(false);
 
+        if (libraryHeaderRow != null) libraryHeaderRow.gameObject.SetActive(true);
         if (librarySection != null)
         {
             if (librarySection.libraryPageRoot != null) librarySection.libraryPageRoot.gameObject.SetActive(true);
-            if (librarySection.libraryHeaderRow != null) librarySection.libraryHeaderRow.gameObject.SetActive(true);
-            if (librarySection.libraryFilters != null && librarySection.libraryFilters.overlayRoot != null)
-                librarySection.libraryFilters.overlayRoot.gameObject.SetActive(false);
+            if (librarySection.closeButton != null) librarySection.closeButton.gameObject.SetActive(false);
         }
         if (editorSection != null)
         {

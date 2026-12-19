@@ -1,573 +1,817 @@
-{"Cards":{"modules":{"OCGTactics":
 {
-  "order": 81,
-  "data": [
-    {
-      "id": 25311006, "ocgId": 25311006, "eraocgId": 70333, "category": 4448,
-      "name": "Triple Tactics Talent",
-      "type": "Spell Card",
-      "race": "Normal",
-      "tags": [],
-      "abilities": [
-        {
-          "id": "draw",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Draw",
-              "count": 2
-            }
-          ],
-          "sharedLimit": "talent",
-          "opponentMainMonster": true,
-          "requires": {
-            "zone": "Deck"
-          },
-          "minimum": 2
-        },
-        {
-          "id": "control",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Tactics",
-              "kind": "Control",
-              "use": "Choose",
-              "choice": {
-                "zone": "Monster",
-                "side": "Opponent"
-              }
-            }
-          ],
-          "sharedLimit": "talent",
-          "opponentMainMonster": true
-        },
-        {
-          "id": "return",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Tactics",
-              "kind": "ReturnHand",
-              "use": "Choose",
-              "choice": {
-                "zone": "Hand",
-                "side": "Opponent"
-              }
-            }
-          ],
-          "sharedLimit": "talent",
-          "opponentMainMonster": true
-        }
-      ]
-    },
-    {
-      "id": 35269904, "ocgId": 35269904, "eraocgId": 70330, "category": 512,
-      "alternateArt": [35269905],
-      "name": "Triple Tactics Thrust",
-      "type": "Spell Card",
-      "race": "Normal",
-      "tags": [],
-      "abilities": [
-        {
-          "id": "search",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Tactics",
-              "kind": "Thrust",
-              "use": "Choose",
-              "choice": {
-                "zone": "Deck",
-                "side": "Mine",
-                "filter": {
-                  "spellTrap": true,
-                  "race": "Normal",
-                  "exceptId": 35269904
-                }
-              }
-            }
-          ],
-          "opponentMonster": true
-        }
-      ]
-    },
-    {
-      "id": 43262273, "ocgId": 43262273, "category": 4,
-      "name": "Appointer of the Red Lotus",
-      "type": "Trap Card",
-      "race": "Normal",
-      "tags": [],
-      "abilities": [
-        {
-          "id": "banish",
-          "timing": "Fast",
-          "from": "BackRow",
-          "play": true,
-          "dispose": true,
-          "payLife": 2000,
-          "revealHandCost": true,
-          "requires": {
-            "zone": "Hand"
-          },
-          "steps": [
-            {
-              "$type": "Tactics",
-              "kind": "Appoint",
-              "use": "Choose",
-              "choice": {
-                "zone": "Hand",
-                "side": "Opponent"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 24299458, "ocgId": 24299458, "eraocgId": 70115, "category": 2147491840,
-      "name": "Forbidden Droplet",
-      "type": "Spell Card",
-      "race": "Quick-Play",
-      "tags": [],
-      "abilities": [
-        {
-          "id": "disable",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Tactics",
-              "kind": "Droplet",
-              "use": "Choose",
-              "choice": {
-                "zone": "Monster",
-                "side": "Opponent",
-                "faceUp": true,
-                "filter": {
-                  "effectMonster": true
-                }
-              }
-            }
-          ],
-          "cost": {
-            "zone": "Hand",
-            "also": [
-              "Monster",
-              "BackRow"
-            ],
-            "excludeSelf": true
-          },
-          "payTo": "Graveyard",
-          "timing": "Fast"
-        }
-      ]
-    },
-    {
-      "id": 98829635, "ocgId": 98829635, "eraocgId": 71018, "category": 4076929024,
-      "name": "Forbidden Crown",
-      "type": "Spell Card",
-      "race": "Quick-Play",
-      "tags": [],
-      "abilities": [
-        {
-          "id": "protect",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Tactics",
-              "kind": "Crown",
-              "use": "Choose",
-              "choice": {
-                "zone": "Monster",
-                "side": "Either",
-                "faceUp": true
-              }
-            }
-          ],
-          "timing": "Fast"
-        }
-      ]
-    },
-    {
-      "id": 20508881, "ocgId": 20508881, "eraocgId": 61532, "category": 1360,
-      "references": {"tags": ["Radiant Typhoon"]},
-      "name": "Radiant Typhoon Vision",
-      "type": "Spell Card",
-      "race": "Quick-Play",
-      "tags": [
-        "Radiant Typhoon"
-      ],
-      "abilities": [
-        {
-          "id": "draw",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": false,
-          "steps": [
-            {
-              "$type": "Draw",
-              "count": 2
-            },
-            {
-              "$type": "Tactics",
-              "kind": "VisionDiscard",
-              "use": "Choose",
-              "choice": {
-                "zone": "Hand",
-                "side": "Mine"
+  "Cards": {
+    "modules": {
+      "OCGTactics": {
+        "order": 81,
+        "data": [
+          {
+            "id": 25311006,
+            "ocgId": 25311006,
+            "eraocgId": 70333,
+            "category": 4448,
+            "name": "Triple Tactics Talent",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [],
+            "abilities": [
+              {
+                "id": "draw",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Draw",
+                    "count": 2
+                  }
+                ],
+                "sharedLimit": "talent",
+                "opponentMainMonster": true,
+                "requires": {
+                  "zone": "Deck"
+                },
+                "minimum": 2
               },
-              "ifSuccess": true
-            }
-          ],
-          "requires": {
-            "zone": "Deck"
+              {
+                "id": "control",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Tactics",
+                    "kind": "Control",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent"
+                    }
+                  }
+                ],
+                "sharedLimit": "talent",
+                "opponentMainMonster": true
+              },
+              {
+                "id": "return",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Tactics",
+                    "kind": "ReturnHand",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Opponent"
+                    }
+                  }
+                ],
+                "sharedLimit": "talent",
+                "opponentMainMonster": true
+              }
+            ]
           },
-          "minimum": 2,
-          "timing": "Fast"
-        },
-        {
-          "id": "search",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": false,
-          "steps": [
-            {
-              "$type": "Tactics",
-              "kind": "Typhoon",
-              "use": "Choose",
-              "choice": {
-                "zone": "Deck",
-                "side": "Mine",
-                "also": [
-                  "Graveyard"
+          {
+            "id": 35269904,
+            "ocgId": 35269904,
+            "eraocgId": 70330,
+            "category": 512,
+            "alternateArt": [
+              35269905
+            ],
+            "name": "Triple Tactics Thrust",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Tactics",
+                    "kind": "Thrust",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "spellTrap": true,
+                        "race": "Normal",
+                        "exceptId": 35269904
+                      }
+                    }
+                  }
+                ],
+                "opponentMonster": true
+              }
+            ]
+          },
+          {
+            "id": 43262273,
+            "ocgId": 43262273,
+            "category": 4,
+            "name": "Appointer of the Red Lotus",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [],
+            "abilities": [
+              {
+                "id": "banish",
+                "timing": "Fast",
+                "from": "BackRow",
+                "play": true,
+                "dispose": true,
+                "payLife": 2000,
+                "revealHandCost": true,
+                "requires": {
+                  "zone": "Hand"
+                },
+                "steps": [
+                  {
+                    "$type": "Tactics",
+                    "kind": "Appoint",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Opponent"
+                    }
+                  }
                 ]
               }
-            }
-          ],
-          "timing": "Fast"
-        },
-        {
-          "id": "reset",
-          "from": "Graveyard",
-          "timing": "Trigger",
-          "on": "Destroyed",
-          "eventSelf": true,
-          "destroyedBy": 5318639,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "BackRow",
-              "reason": "Set"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 30271097, "ocgId": 30271097, "eraocgId": 61885, "category": 262147,
-      "references": {"cards": [68468459]},
-      "name": "The Fallen & The Virtuous",
-      "type": "Spell Card",
-      "race": "Quick-Play",
-      "tags": [
-        "Branded",
-        "Dogmatika",
-        "Mentions Albaz"
-      ],
-      "abilities": [
-        {
-          "id": "destroy",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "reason": "Destroy"
-            }
-          ],
-          "sharedLimit": "fallen",
-          "cost": {
-            "zone": "ExtraDeck",
-            "filter": {
-              "monster": true,
-              "tag": "Mentions Albaz"
-            }
+            ]
           },
-          "payTo": "Graveyard",
-          "target": {
-            "zone": "Monster",
-            "also": [
-              "BackRow"
-            ],
-            "side": "Either",
-            "faceUp": true,
-            "excludeSelf": true
-          },
-          "timing": "Fast"
-        },
-        {
-          "id": "revive",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "play": true,
-          "dispose": true,
-          "limit": "NameTurn",
-          "activationLimit": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Monster",
-              "reason": "Summon",
-              "takeControl": true
-            }
-          ],
-          "sharedLimit": "fallen",
-          "requires": {
-            "zone": "Monster",
-            "also": [
-              "Graveyard"
-            ],
-            "faceUp": true,
-            "filter": {
-              "tag": "Ecclesia",
-              "monster": true
-            }
-          },
-          "target": {
-            "zone": "Graveyard",
-            "side": "Either",
-            "revivable": true,
-            "filter": {
-              "monster": true
-            }
-          },
-          "timing": "Fast"
-        }
-      ]
-    },
-    {
-      "id": 87746184, "ocgId": 87746184, "eraocgId": 50601, "category": 268698116,
-      "eraGender": "Male",
-      "references": {"cards": [68468459]},
-      "name": "Albion the Branded Dragon",
-      "type": "Fusion Monster",
-      "race": "Dragon",
-      "tags": [
-        "Mentions Albaz",
-        "AlbazFusion",
-        "Branded"
-      ],
-      "abilities": [
-        {
-          "id": "fusion",
-          "from": "Monster",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "exceptDamageStep": true,
-          "requireProcedure": true,
-          "limit": "NameTurn",
-          "steps": [
-            {
-              "$type": "Fusion",
-              "use": "Choose",
-              "banishMaterials": true,
-              "choice": {
-                "zone": "ExtraDeck",
-                "filter": {
-                  "type": "Fusion Monster",
-                  "maxLevel": 8,
-                  "exceptId": 87746184
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "search",
-          "from": "Graveyard",
-          "timing": "Trigger",
-          "phase": "End",
-          "on": "PhaseStart",
-          "sentThisTurn": true,
-          "limit": "NameTurn",
-          "steps": [
-            {
-              "$type": "Tactics",
-              "kind": "Branded",
-              "use": "Choose",
-              "choice": {
-                "zone": "Deck",
-                "side": "Mine",
-                "filter": {
-                  "tag": "Branded",
-                  "spellTrap": true
-                }
-              }
-            }
-          ]
-        }
-      ],
-      "attribute": "DARK",
-      "level": 8,
-      "atk": 2500,
-      "def": 2000,
-      "recipe": {
-        "kind": "Fusion",
-        "roles": [
           {
-            "anyOf": [
+            "id": 24299458,
+            "ocgId": 24299458,
+            "eraocgId": 70115,
+            "category": 2147491840,
+            "name": "Forbidden Droplet",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [],
+            "abilities": [
               {
-                "tag": "Fallen of Albaz"
+                "id": "disable",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Tactics",
+                    "kind": "Droplet",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "faceUp": true,
+                      "filter": {
+                        "effectMonster": true
+                      }
+                    }
+                  }
+                ],
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Monster",
+                    "BackRow"
+                  ],
+                  "excludeSelf": true
+                },
+                "payTo": "Graveyard",
+                "timing": "Fast"
               }
             ]
           },
           {
-            "anyOf": [
+            "id": 98829635,
+            "ocgId": 98829635,
+            "eraocgId": 71018,
+            "category": 4076929024,
+            "name": "Forbidden Crown",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [],
+            "abilities": [
               {
-                "attribute": "LIGHT"
+                "id": "protect",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Tactics",
+                    "kind": "Crown",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either",
+                      "faceUp": true
+                    }
+                  }
+                ],
+                "timing": "Fast"
               }
             ]
+          },
+          {
+            "id": 20508881,
+            "ocgId": 20508881,
+            "eraocgId": 61532,
+            "category": 1360,
+            "references": {
+              "tags": [
+                "Radiant Typhoon"
+              ]
+            },
+            "name": "Radiant Typhoon Vision",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Radiant Typhoon"
+            ],
+            "abilities": [
+              {
+                "id": "draw",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": false,
+                "steps": [
+                  {
+                    "$type": "Draw",
+                    "count": 2
+                  },
+                  {
+                    "$type": "Tactics",
+                    "kind": "VisionDiscard",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine"
+                    },
+                    "ifSuccess": true
+                  }
+                ],
+                "requires": {
+                  "zone": "Deck"
+                },
+                "minimum": 2,
+                "timing": "Fast"
+              },
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": false,
+                "steps": [
+                  {
+                    "$type": "Tactics",
+                    "kind": "Typhoon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ],
+                "timing": "Fast"
+              },
+              {
+                "id": "reset",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "destroyedBy": 5318639,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 30271097,
+            "ocgId": 30271097,
+            "eraocgId": 61885,
+            "category": 262147,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "name": "The Fallen & The Virtuous",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Branded",
+              "Dogmatika",
+              "Mentions Albaz"
+            ],
+            "abilities": [
+              {
+                "id": "destroy",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ],
+                "sharedLimit": "fallen",
+                "cost": {
+                  "zone": "ExtraDeck",
+                  "filter": {
+                    "monster": true,
+                    "tag": "Mentions Albaz"
+                  }
+                },
+                "payTo": "Graveyard",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either",
+                  "faceUp": true,
+                  "excludeSelf": true
+                },
+                "timing": "Fast"
+              },
+              {
+                "id": "revive",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "takeControl": true
+                  }
+                ],
+                "sharedLimit": "fallen",
+                "requires": {
+                  "zone": "Monster",
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Ecclesia",
+                    "monster": true
+                  }
+                },
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "revivable": true,
+                  "filter": {
+                    "monster": true
+                  }
+                },
+                "timing": "Fast"
+              }
+            ]
+          },
+          {
+            "id": 87746184,
+            "ocgId": 87746184,
+            "eraocgId": 50601,
+            "category": 268698116,
+            "eraGender": "Male",
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "name": "Albion the Branded Dragon",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion",
+              "Branded"
+            ],
+            "abilities": [
+              {
+                "id": "fusion",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "exceptDamageStep": true,
+                "requireProcedure": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "banishMaterials": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "maxLevel": 8,
+                        "exceptId": 87746184
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "sentThisTurn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Tactics",
+                    "kind": "Branded",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Branded",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 2500,
+            "def": 2000,
+            "recipe": {
+              "kind": "Fusion",
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "Fallen of Albaz"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": 78397661,
+            "ocgId": 78397661,
+            "eraocgId": 41880,
+            "category": 262180,
+            "eraGender": "Female",
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
+            "name": "Ecclesia and the Dark Dragon",
+            "type": "Synchro Monster",
+            "race": "Spellcaster",
+            "tags": [
+              "Ecclesia",
+              "Mentions Albaz"
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Monster",
+                "timing": "Fast",
+                "phase": "Main",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Temporary",
+                    "use": "Source"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "cardId": 68468459,
+                        "hasLevel": true,
+                        "maxLevel": 4
+                      },
+                      "alternativeFilter": {
+                        "referencesCard": 68468459,
+                        "monster": true,
+                        "hasLevel": true,
+                        "maxLevel": 4
+                      }
+                    },
+                    "ifSuccess": true,
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "recycle",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "also": [
+                    "Banished"
+                  ],
+                  "faceUp": true,
+                  "filter": {
+                    "type": "Fusion Monster",
+                    "minLevel": 8,
+                    "maxLevel": 8
+                  }
+                },
+                "secondTarget": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Tactics",
+                    "kind": "Recycle",
+                    "use": "Source"
+                  }
+                ]
+              }
+            ],
+            "attribute": "LIGHT",
+            "level": 8,
+            "atk": 2500,
+            "def": 2500,
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 7
+            }
+          },
+          {
+            "id": 16922142,
+            "eraCharacter": "era_duel_1526",
+            "ocgId": 16922142,
+            "eraocgId": 1526,
+            "category": 17039872,
+            "name": "Radiant Typhoon Krosea",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 2200,
+            "def": 1200,
+            "level": 6,
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 25940932,
+            "ocgId": 25940932,
+            "eraocgId": 61533,
+            "category": 263680,
+            "name": "Radiant Typhoon Ascendance",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "abilities": []
+          },
+          {
+            "id": 27755794,
+            "eraCharacter": "era_duel_1525",
+            "ocgId": 27755794,
+            "eraocgId": 1525,
+            "category": 262144,
+            "name": "Radiant Typhoon Meghala",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "WIND",
+            "atk": 500,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 39341885,
+            "ocgId": 39341885,
+            "eraocgId": 11527,
+            "category": 1536,
+            "name": "Radiant Typhoon Varuroon, the Marine Eidolon",
+            "type": "Link Monster",
+            "race": "Aqua",
+            "attribute": "WIND",
+            "atk": 0,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 53813120,
+            "ocgId": 53813120,
+            "eraocgId": 81530,
+            "category": 2147484960,
+            "name": "Radiant Typhoon Mandate",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "abilities": []
+          },
+          {
+            "id": 53927851,
+            "eraCharacter": "era_duel_1527",
+            "ocgId": 53927851,
+            "eraocgId": 1527,
+            "category": 2147745794,
+            "name": "Radiant Typhoon Varuroon, the Vibrant Vortex",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WIND",
+            "atk": 0,
+            "def": 3000,
+            "level": 9,
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 54143349,
+            "ocgId": 54143349,
+            "eraocgId": 25120,
+            "category": 262656,
+            "name": "Radiant Typhoon Eldam",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "WIND",
+            "atk": 1300,
+            "def": 800,
+            "level": 3,
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 67115133,
+            "ocgId": 67115133,
+            "eraocgId": 61530,
+            "category": 1552,
+            "name": "Radiant Typhoon Chant",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "abilities": []
+          },
+          {
+            "id": 80538047,
+            "ocgId": 80538047,
+            "eraocgId": 25121,
+            "category": 262656,
+            "name": "Radiant Typhoon Swen",
+            "type": "Effect Monster",
+            "race": "Beast-Warrior",
+            "attribute": "WIND",
+            "atk": 1600,
+            "def": 400,
+            "level": 3,
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 85315450,
+            "ocgId": 85315450,
+            "eraocgId": 26120,
+            "category": 262176,
+            "name": "Radiant Typhoon Fonix, the Great Flame",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "WIND",
+            "atk": 3000,
+            "def": 0,
+            "level": 9,
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "abilities": []
+          },
+          {
+            "id": 94103142,
+            "ocgId": 94103142,
+            "eraocgId": 61531,
+            "category": 1560,
+            "name": "Radiant Typhoon Manifestation",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "RadiantTyphoon"
+            ],
+            "archetype": "RadiantTyphoon",
+            "abilities": []
           }
         ]
       }
-    },
-    {
-      "id": 78397661, "ocgId": 78397661, "eraocgId": 41880, "category": 262180,
-      "eraGender": "Female",
-      "references": {"cards": [68468459]},
-      "name": "Ecclesia and the Dark Dragon",
-      "type": "Synchro Monster",
-      "race": "Spellcaster",
-      "tags": [
-        "Ecclesia",
-        "Mentions Albaz"
-      ],
-      "abilities": [
-        {
-          "id": "summon",
-          "from": "Monster",
-          "timing": "Fast",
-          "phase": "Main",
-          "requireFaceUp": true,
-          "limit": "NameTurn",
-          "steps": [
-            {
-              "$type": "Temporary",
-              "use": "Source"
-            },
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "choice": {
-                "zone": "Deck",
-                "also": [
-                  "Graveyard"
-                ],
-                "filter": {
-                  "cardId": 68468459,
-                  "hasLevel": true,
-                  "maxLevel": 4
-                },
-                "alternativeFilter": {
-                  "referencesCard": 68468459,
-                  "monster": true,
-                  "hasLevel": true,
-                  "maxLevel": 4
-                }
-              },
-              "ifSuccess": true,
-              "to": "Monster",
-              "reason": "Summon"
-            }
-          ]
-        },
-        {
-          "id": "recycle",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "target": {
-            "zone": "Graveyard",
-            "also": [
-              "Banished"
-            ],
-            "faceUp": true,
-            "filter": {
-              "type": "Fusion Monster",
-              "minLevel": 8,
-              "maxLevel": 8
-            }
-          },
-          "secondTarget": {
-            "zone": "Monster",
-            "also": [
-              "BackRow"
-            ],
-            "side": "Either"
-          },
-          "steps": [
-            {
-              "$type": "Tactics",
-              "kind": "Recycle",
-              "use": "Source"
-            }
-          ]
-        }
-      ],
-      "attribute": "LIGHT",
-      "level": 8,
-      "atk": 2500,
-      "def": 2500,
-      "recipe": {
-        "kind": "Synchro",
-        "min": 2,
-        "max": 7
-      }
     }
-  ]
+  }
 }
-}}}
