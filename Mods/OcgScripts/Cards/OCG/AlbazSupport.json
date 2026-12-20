@@ -6,7 +6,9 @@
         "data": [
           {
             "id": 1906812, "ocgId": 1906812, "eraocgId": 52415, "category": 262656,
+
             "eraGender": "Male",
+            "eraCharacter": "era_duel_1884",
             "name": "Sprind the Irondash Dragon",
             "type": "Fusion Monster",
             "race": "Machine",
@@ -97,7 +99,9 @@
           },
           {
             "id": 3410461, "ocgId": 3410461, "eraocgId": 50606, "category": 33280,
+
             "eraGender": "Male",
+            "eraCharacter": "era_duel_1884",
             "name": "Alba-Lenatus the Abyss Dragon",
             "type": "Fusion Monster",
             "race": "Dragon",
@@ -859,6 +863,7 @@
                 68468459
               ]
             },
+            "eraCharacter": "era_duel_1891",
             "eraGender": "Female"
           },
           {
@@ -956,7 +961,9 @@
           },
           {
             "id": 34848821, "ocgId": 34848821, "eraocgId": 52651, "category": 50594304,
+            
             "eraGender": "Male",
+            "eraCharacter": "era_duel_1884",
             "name": "Brigrand the Glory Dragon",
             "type": "Fusion Monster",
             "race": "Beast",
@@ -1037,6 +1044,7 @@
           {
             "id": 37683547, "ocgId": 37683547, "category": 302260224,
             "name": "Albaz the Ashen",
+            "eraCharacter": "era_duel_1884",
             "type": "Effect Monster",
             "race": "Dragon",
             "attribute": "DARK",
@@ -1450,6 +1458,7 @@
           {
             "id": 73819701, "ocgId": 73819701, "eraocgId": 11884, "category": 262144,
             "name": "Fallen of the White Dragon",
+            "eraCharacter": "era_duel_1884",
             "type": "Effect Monster",
             "race": "Dragon",
             "attribute": "DARK",
@@ -1531,6 +1540,8 @@
           },
           {
             "id": 74405783, "ocgId": 74405783, "eraocgId": 21881, "category": 2147485187,
+
+            "eraCharacter": "era_duel_1881",
             "eraGender": "Female",
             "name": "The Three Champions of Swordsoul",
             "type": "Synchro Monster",
@@ -1643,6 +1654,9 @@
           },
           {
             "id": 76666602, "ocgId": 76666602, "eraocgId": 50605, "category": 33563168,
+            
+            "eraGender": "Male",
+            "eraCharacter": "era_duel_1884",
             "name": "The Dragon that Devours the Dogma",
             "type": "Fusion Monster",
             "race": "Beast",

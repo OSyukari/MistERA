@@ -115,9 +115,9 @@ namespace MistEra.Duels
         }
 
         // Outside duels, the still image of a defined character that does not exist yet: its template's last portrait
-        // handler, without building a portrait manager. An image handler's portrait_path, else a random pick from its
-        // random_portrait_folder, else from its variants' entries (resolved like PortraitVariant.RebuildImagePaths:
-        // exact file, folder, then regex). Full path, or "" when there is none. One pick per character.
+        // handler, without building a portrait manager. Uses portrait_path first (fixed still injected for generated
+        // ERAOCG characters), else a random pick from random_portrait_folder (campaign characters), else an exact
+        // literal entry in Variants. Regex patterns are intentionally not scanned here. Full path, or "" when none.
         private static readonly System.Collections.Generic.Dictionary<string, string> templateStills =
             new System.Collections.Generic.Dictionary<string, string>();
 
@@ -132,7 +132,8 @@ namespace MistEra.Duels
             if (list != null && list.Count > 0 && list[list.Count - 1] is PortraitManager.CharaPortrait_Image image &&
                 image.isValid())
             {
-                string key = image.portrait_path;
+                string key = !string.IsNullOrEmpty(image.portrait_path) && serializer.ImageFileExists(image.portrait_path)
+                    ? image.portrait_path : null;
                 if (string.IsNullOrEmpty(key) && !string.IsNullOrEmpty(image.random_portrait_folder))
                 {
                     var files = serializer.GetAllImageFilesInFolder(image.random_portrait_folder);
@@ -145,11 +146,7 @@ namespace MistEra.Duels
                         if (variant == null || !variant.Enable || variant.PortraitVariantData == null) continue;
                         foreach (var entry in variant.PortraitVariantData)
                         {
-                            if (string.IsNullOrEmpty(entry)) continue;
-                            if (serializer.ImageFileExists(entry)) { key = entry; break; }
-                            var files = serializer.GetAllImageFilesInFolder(entry.TrimEnd('/'));
-                            if (files.Count == 0) files = serializer.GetAllImageFilesByRegex(entry);
-                            if (files.Count > 0) { key = Utility.GetRandomElement(files); break; }
+                            if (!string.IsNullOrEmpty(entry) && serializer.ImageFileExists(entry)) { key = entry; break; }
                         }
                         if (!string.IsNullOrEmpty(key)) break;
                     }

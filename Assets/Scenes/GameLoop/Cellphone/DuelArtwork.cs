@@ -507,27 +507,31 @@ namespace MistEra.Duels
             }
         }
 
-        internal static string FrameName(CardsDB.CardInfo card) => card?.type switch
+        internal static string FrameName(CardsDB.CardInfo card) => FrameName(card?.type);
+
+        internal static string FrameName(string cardType) => cardType switch
         {
             "Normal Monster" => "Normal",
-            "Effect Monster" => "Effect",
+            "Effect Monster" or "Flip Effect Monster" => "Effect",
             "Ritual Monster" => "Ritual",
-            "Fusion Monster" => "Fusion",
-            "Synchro Monster" => "Synchro",
-            "XYZ Monster" => "Xyz",
+            "Fusion Monster" or "Pendulum Effect Fusion Monster" => "Fusion",
+            "Synchro Monster" or "Synchro Pendulum Effect Monster" => "Synchro",
+            "XYZ Monster" or "XYZ Pendulum Effect Monster" => "Xyz",
             "Link Monster" => "Link",
-            "Pendulum Effect Monster" => "Pendulum",
+            "Pendulum Effect Monster" or "Pendulum Normal Monster" => "Pendulum",
             "Token" => "Token",
             "Spell Card" => "Spell",
             "Trap Card" => "Trap",
             _ => null
         };
 
-        public Sprite Attribute(CardsDB.CardInfo card)
+        public Sprite Attribute(CardsDB.CardInfo card) =>
+            card == null ? null : Attribute(card.type, card.attribute);
+
+        public Sprite Attribute(string cardType, CardAttribute attr)
         {
-            if (card == null || card.type == "Spell Card" || card.type == "Trap Card" ||
-                card.attribute == CardAttribute.None) return null;
-            return FrameSprite(Path.Combine("Attributes", card.attribute.ToString()));
+            if (cardType == "Spell Card" || cardType == "Trap Card" || attr == CardAttribute.None) return null;
+            return FrameSprite(Path.Combine("Attributes", attr.ToString()));
         }
 
         public Sprite Back() => FrameSprite(Path.Combine("Frames", "Back"));
@@ -572,19 +576,27 @@ namespace MistEra.Duels
             return null;
         }
 
-        // Shared Resources textures belong to Unity. Only the sprite wrappers are ours.
+        Texture2D heartTexture, starTexture;
+
+        internal void SetPlaceholders(Texture2D heart, Texture2D star)
+        {
+            if (heart != null) heartTexture = heart;
+            if (star != null) starTexture = star;
+        }
+
+        // Shared textures belong to Unity. Only the sprite wrappers are ours.
         public Sprite Face(CardsDB.CardInfo card, Sprite loaded)
         {
             if (loaded != null || card == null) return loaded;
             return IsEra(card)
-                ? Placeholder(ref heartFace, "Duel/HeartFace")
-                : Placeholder(ref starFace, "Duel/StarFace");
+                ? Placeholder(ref heartFace, heartTexture, "Duel/HeartFace")
+                : Placeholder(ref starFace, starTexture, "Duel/StarFace");
         }
 
-        static Sprite Placeholder(ref Sprite sprite, string path)
+        static Sprite Placeholder(ref Sprite sprite, Texture2D direct, string fallbackPath)
         {
             if (sprite != null) return sprite;
-            var texture = Resources.Load<Texture2D>(path);
+            var texture = direct != null ? direct : Resources.Load<Texture2D>(fallbackPath);
             if (texture != null)
                 sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.one * .5f);
             return sprite;

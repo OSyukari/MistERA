@@ -26,7 +26,8 @@
                         ]
                     }
                 ],
-                "icon_path": "eraocg_6011/eraocg_6011_icon.webp"
+                "icon_path": "eraocg_6011/eraocg_6011_icon.webp",
+                "portrait_path": "EraCards/6011.webp"
             }
         ],
         "globalHandlerIcon": "eraocg_6011/eraocg_6011_icon.webp"

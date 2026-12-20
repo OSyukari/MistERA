@@ -1735,6 +1735,19 @@
             ],
             "desc": "If you control no monsters in your Main Monster Zone: Target 1 face-up monster on the field; destroy it, then, if you have 3 or more Spells in your GY, you can destroy 1 Spell/Trap on the field.",
             "abilities": []
+          },
+          {
+            "id": 5318639,
+            "ocgId": 5318639,
+            "eraocgId": 71002,
+            "category": 1,
+            "alternateArt": [
+              5318640
+            ],
+            "name": "Mystical Space Typhoon",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "abilities": []
           }
         ]
       }

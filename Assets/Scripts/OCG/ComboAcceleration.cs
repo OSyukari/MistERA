@@ -191,6 +191,8 @@ namespace MistEra.Duels
             passScale = 2;
         }
 
+        internal static ComputeShader RankShader;
+
         ComboAcceleration(CancellationToken token, Action<int> progress)
         {
             this.token = token;
@@ -200,7 +202,7 @@ namespace MistEra.Duels
             if (ForceCpu) return;
 #endif
             if (SystemInfo.supportsComputeShaders && SystemInfo.supportsAsyncGPUReadback)
-                shader = Resources.Load<ComputeShader>("Duel/ComboRank");
+                shader = RankShader != null ? RankShader : Resources.Load<ComputeShader>("Duel/ComboRank");
 #endif
         }
 

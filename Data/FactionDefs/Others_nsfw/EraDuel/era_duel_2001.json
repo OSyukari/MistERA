@@ -118,7 +118,8 @@
                         ]
                     }
                 ],
-                "icon_path": "eraocg_2001/eraocg_2001_icon.webp"
+                "icon_path": "eraocg_2001/eraocg_2001_icon.webp",
+                "portrait_path": "eraocg_2001_portrait/2001_body_1.webp"
             }
         ],
         "useGlobalHandler": [

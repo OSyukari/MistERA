@@ -38,7 +38,6 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     public scr_SelectableText debugToggle;
 
     [Header("Overlays")]
-    public RectTransform dismissOverlay;
     public RectTransform menuPane;
     public RectTransform menuContent;
 
@@ -52,9 +51,12 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     public initScript_DuelHistoryColumn historyColumn;
     public initScript_DuelGoals goalEditorSection;
 
-    [Header("Item prefabs")]
+    [Header("Item prefabs and board art")]
     [Tooltip("One labelled card group, spawned into the decision panel's and the picker's card lists.")]
     public DuelChoiceSection choiceSectionPrefab;
+    public Texture2D matTexture;
+    public GameObject cardButtonPrefab;
+    public GameObject duelLogBlockPrefab;
 
     protected override initScript_DuelCalculator CalculatorView => historyColumn != null ? historyColumn.calculator : null;
     protected override initScript_DuelGoals GoalsView => goalEditorSection;
@@ -74,18 +76,22 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     {
         if (menuPane != null) menuPane.gameObject.SetActive(false);
         if (debugRow != null) debugRow.gameObject.SetActive(false);
-        if (dismissOverlay != null) dismissOverlay.gameObject.SetActive(false);
         if (picker != null) picker.ShowFolder(false);
         if (decision != null)
         {
             decision.SetState(false, false, false, false);
             decision.HideControls();
         }
-        if (commandMenu != null && commandMenu.commandPanel != null)
-            commandMenu.commandPanel.gameObject.SetActive(false);
+        if (commandMenu != null)
+        {
+            if (commandMenu.menuBounds != null) commandMenu.menuBounds.gameObject.SetActive(true);
+            if (commandMenu.dismissOverlay != null) commandMenu.dismissOverlay.gameObject.SetActive(false);
+            if (commandMenu.commandPanel != null) commandMenu.commandPanel.gameObject.SetActive(false);
+        }
         if (cardInfo != null)
         {
-            if (cardInfo.cardInfoRoot != null) cardInfo.cardInfoRoot.gameObject.SetActive(true);
+            cardInfo.ResetFold(immediate: true);
+            if (cardInfo.cardInfoRoot != null) cardInfo.cardInfoRoot.gameObject.SetActive(false);
             if (cardInfo.switchRow != null) cardInfo.switchRow.gameObject.SetActive(false);
             if (cardInfo.detailsPane != null) cardInfo.detailsPane.gameObject.SetActive(false);
             if (cardInfo.duelEffectLabel != null) cardInfo.duelEffectLabel.gameObject.SetActive(false);
@@ -98,7 +104,11 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
         }
         if (goalEditorSection != null)
             goalEditorSection.gameObject.SetActive(false);
-        if (historyColumn != null && historyColumn.calculator != null)
-            historyColumn.calculator.gameObject.SetActive(false);
+        if (historyColumn != null)
+        {
+            historyColumn.SetExpanded(false, immediate: true);
+            if (historyColumn.calculator != null)
+                historyColumn.calculator.gameObject.SetActive(false);
+        }
     }
 }

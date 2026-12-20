@@ -19,11 +19,15 @@ namespace MistEra.Duels.Ocg
         public readonly List<uint> Overlay = new List<uint>();      // Xyz material codes
         public readonly List<uint> Counters = new List<uint>();     // counter type | count << 16
         public int Owner;
+        public const uint StatusDisabled = 0x0001, StatusProcComplete = 0x0008, StatusForbidden = 0x4000000;
+
         public uint Status;                      // STATUS_DISABLED | STATUS_FORBIDDEN | STATUS_PROC_COMPLETE subset
         public uint LeftScale, RightScale, Link, LinkMarker;
 
         public bool FaceUp => (Position & (OcgPosition.FaceUpAttack | OcgPosition.FaceUpDefense)) != 0;
         public bool Attacking => (Position & (OcgPosition.FaceUpAttack | OcgPosition.FaceDownAttack)) != 0;
+        public bool Disabled => (Status & StatusDisabled) != 0;
+        public bool Forbidden => (Status & StatusForbidden) != 0;
 
         internal void Reset()
         {
@@ -42,6 +46,26 @@ namespace MistEra.Duels.Ocg
             Owner = 0;
             Status = 0;
             LeftScale = RightScale = Link = LinkMarker = 0;
+        }
+    }
+
+    public sealed class OcgCardHints
+    {
+        public readonly List<uint> Descriptions = new List<uint>();
+        public int Turn;
+        public uint CardCode, Race, Attribute, Number;
+        public bool HasNumber;
+
+        public bool IsEmpty => Descriptions.Count == 0 && Turn == 0 && CardCode == 0 && Race == 0 && Attribute == 0 && !HasNumber;
+
+        public void ClearFieldHints()
+        {
+            Turn = 0;
+            CardCode = 0;
+            Race = 0;
+            Attribute = 0;
+            Number = 0;
+            HasNumber = false;
         }
     }
 

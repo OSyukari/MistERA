@@ -25,4 +25,9 @@ public sealed class initScript_DuelCalculator : MonoBehaviour
     [Header("Status")]
     public scr_HoverableText statusLabel;
     public scr_HoverableText reasonLabel;
+
+    [Header("Item prefabs and compute")]
+    public GameObject comboResultPrefab;
+    public GameObject comboOperationPrefab;
+    public ComputeShader comboRankShader;
 }

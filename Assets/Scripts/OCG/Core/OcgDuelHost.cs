@@ -68,6 +68,7 @@ namespace MistEra.Duels.Ocg
         // The deck builder's test hand duel: never saved, discarded when its board closes.
         public bool Transient;
         public int OpponentRefId = -1;
+        public string OpponentName;
         public string FirstModule, SecondModule;
         public Dictionary<int, string> Art;
 
@@ -88,8 +89,18 @@ namespace MistEra.Duels.Ocg
         List<OcgDebugOp> replayDebug;
         int replayDebugPos;
         readonly List<int> notifyValues = new List<int>();
+        readonly Dictionary<int, OcgCardHints> cardHints = new Dictionary<int, OcgCardHints>();
         byte[] promptBytes = new byte[0];
         int actionsThisTurn, actionTurn;
+
+        static int HintKey(byte corePlayer, byte location, byte sequence) => (corePlayer << 16) | (location << 8) | sequence;
+
+        public OcgCardHints GetCardHints(int seat, byte location, int sequence)
+        {
+            if (sequence < 0 || sequence > 255) return null;
+            return cardHints.TryGetValue(HintKey((byte)SeatToCore(seat), location, (byte)sequence), out var hints) && !hints.IsEmpty
+                ? hints : null;
+        }
 
         // A card can run on the core when its stats exist and it has a script (Normal non-Pendulum monsters need none).
         public static bool Supports(uint code)
@@ -235,7 +246,7 @@ namespace MistEra.Duels.Ocg
                 debugOps = DebugOps.Count > 0 ? new List<OcgDebugOp>(DebugOps) : null,
                 eraLog = new List<int>(Duel.EraLog),
                 fingerprint = Finished ? 0 : board.Fingerprint(), coreBuild = OcgNative.BuildId,
-                practice = Practice, opponentRefId = OpponentRefId, firstModule = FirstModule, secondModule = SecondModule, art = Art
+                practice = Practice, opponentRefId = OpponentRefId, opponentName = OpponentName, firstModule = FirstModule, secondModule = SecondModule, art = Art
             };
         }
 
@@ -283,6 +294,7 @@ namespace MistEra.Duels.Ocg
             if (save.levels != null && save.levels.Length == 2) { Level[0] = save.levels[0]; Level[1] = save.levels[1]; }
             Practice = save.practice;
             OpponentRefId = save.opponentRefId;
+            OpponentName = save.opponentName;
             FirstModule = save.firstModule;
             SecondModule = save.secondModule;
             Art = save.art;
@@ -552,11 +564,105 @@ namespace MistEra.Duels.Ocg
                 }
                 else
                 {
+                    TrackCardHints(b, o, id);
                     TrackEvent(b, o, id);
                     LogMessage(b, o, id);
                 }
                 o += len;
             }
+        }
+
+        void TrackCardHints(byte[] b, int o, byte id)
+        {
+            switch (id)
+            {
+                case OcgMsg.CardHint:
+                {
+                    byte p = b[o + 1], loc = b[o + 2], seq = b[o + 3];
+                    byte type = b[o + 5];
+                    uint value = U32(b, o + 6);
+                    int key = HintKey(p, loc, seq);
+                    if (type == OcgCardHintType.DescRemove)
+                    {
+                        if (cardHints.TryGetValue(key, out var existing))
+                        {
+                            existing.Descriptions.Remove(value);
+                            if (existing.IsEmpty) cardHints.Remove(key);
+                        }
+                        break;
+                    }
+                    if (!cardHints.TryGetValue(key, out var hints))
+                        cardHints[key] = hints = new OcgCardHints();
+                    switch (type)
+                    {
+                        case OcgCardHintType.DescAdd:
+                            if (value != 0 && !hints.Descriptions.Contains(value)) hints.Descriptions.Add(value);
+                            break;
+                        case OcgCardHintType.Turn: hints.Turn = (int)value; break;
+                        case OcgCardHintType.Card: hints.CardCode = value; break;
+                        case OcgCardHintType.Race: hints.Race = value; break;
+                        case OcgCardHintType.Attribute: hints.Attribute = value; break;
+                        case OcgCardHintType.Number: hints.Number = value; hints.HasNumber = true; break;
+                    }
+                    if (hints.IsEmpty) cardHints.Remove(key);
+                    break;
+                }
+                case OcgMsg.Move:
+                {
+                    byte fp = b[o + 5], fl = b[o + 6], fs = b[o + 7];
+                    byte tp = b[o + 9], tl = b[o + 10], ts = b[o + 11];
+                    int fromKey = HintKey(fp, fl, fs);
+                    OcgCardHints moved = null;
+                    if (cardHints.TryGetValue(fromKey, out moved))
+                        cardHints.Remove(fromKey);
+                    if (IsListZone(fl))
+                        ShiftListZoneHints(fp, fl, fs, -1);
+                    if (moved != null)
+                    {
+                        if (tl == 0 || (tl & OcgLocation.Overlay) != 0) break;
+                        if (fl != tl && (fl & OcgLocation.OnField) != 0 && (tl & OcgLocation.OnField) == 0)
+                            moved.ClearFieldHints();
+                        if (!moved.IsEmpty) cardHints[HintKey(tp, tl, ts)] = moved;
+                    }
+                    break;
+                }
+                case OcgMsg.Swap:
+                {
+                    int k1 = HintKey(b[o + 5], b[o + 6], b[o + 7]);
+                    int k2 = HintKey(b[o + 13], b[o + 14], b[o + 15]);
+                    bool h1 = cardHints.TryGetValue(k1, out var v1);
+                    bool h2 = cardHints.TryGetValue(k2, out var v2);
+                    cardHints.Remove(k1);
+                    cardHints.Remove(k2);
+                    if (h1 && v1 != null && !v1.IsEmpty) cardHints[k2] = v1;
+                    if (h2 && v2 != null && !v2.IsEmpty) cardHints[k1] = v2;
+                    break;
+                }
+            }
+        }
+
+        static bool IsListZone(byte loc) =>
+            loc == OcgLocation.Hand || loc == OcgLocation.Grave || loc == OcgLocation.Removed ||
+            loc == OcgLocation.Extra || loc == OcgLocation.Deck;
+
+        void ShiftListZoneHints(byte corePlayer, byte loc, byte removedSeq, int delta)
+        {
+            if (cardHints.Count == 0) return;
+            List<(int oldKey, int newKey, OcgCardHints val)> shifted = null;
+            foreach (var kv in cardHints)
+            {
+                byte p = (byte)(kv.Key >> 16);
+                byte l = (byte)((kv.Key >> 8) & 0xff);
+                byte s = (byte)(kv.Key & 0xff);
+                if (p == corePlayer && l == loc && s > removedSeq)
+                {
+                    if (shifted == null) shifted = new List<(int, int, OcgCardHints)>(4);
+                    shifted.Add((kv.Key, HintKey(p, l, (byte)(s + delta)), kv.Value));
+                }
+            }
+            if (shifted == null) return;
+            for (int i = 0; i < shifted.Count; i++) cardHints.Remove(shifted[i].oldKey);
+            for (int i = 0; i < shifted.Count; i++) cardHints[shifted[i].newKey] = shifted[i].val;
         }
 
         void TrackEvent(byte[] b, int o, byte id)

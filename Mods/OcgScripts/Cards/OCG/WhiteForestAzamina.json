@@ -177,6 +177,8 @@
               "WhiteForest",
               "Azamina"
             ],
+            "eraCharacter": "era_duel_1931",
+            "eraGender": "Female",
             "race": "Illusion",
             "attribute": "LIGHT",
             "atk": 0,
@@ -517,6 +519,8 @@
           {
             "id": 60145298,
             "ocgId": 60145298,
+            "eraCharacter": "era_duel_1921",
+            "eraGender": "Female",
             "eraocgId": 11921,
             "category": 17039368,
             "name": "Diabellze the White Witch",
@@ -589,6 +593,7 @@
             "ocgId": 23151193,
             "eraocgId": 11920,
             "category": 262147,
+            "eraCharacter": "era_duel_1920",
             "eraGender": "Female",
             "name": "Diabellstar Vengeance",
             "type": "Effect Monster",
@@ -1469,6 +1474,7 @@
             "ocgId": 77313225,
             "eraocgId": 41932,
             "category": 16785920,
+            "eraCharacter": "era_duel_1932",
             "eraGender": "Female",
             "name": "Rciela, Sinister Soul of the White Forest",
             "type": "Synchro Monster",
@@ -1530,6 +1536,7 @@
             "ocgId": 41924516,
             "eraocgId": 41933,
             "category": 26624,
+            "eraCharacter": "era_duel_1933",
             "eraGender": "Female",
             "name": "Silvera, Wolf Tamer of the White Forest",
             "type": "Synchro Monster",
@@ -1793,6 +1800,8 @@
             "tags": [
               "Azamina"
             ],
+            "eraCharacter": "era_duel_1933",
+            "eraGender": "Female",
             "race": "Illusion",
             "attribute": "DARK",
             "atk": 1900,
@@ -1876,6 +1885,8 @@
             "tags": [
               "Azamina"
             ],
+            "eraCharacter": "era_duel_1932",
+            "eraGender": "Female",
             "race": "Illusion",
             "attribute": "DARK",
             "atk": 2000,
@@ -2057,6 +2068,8 @@
             "ocgId": 85065943,
             "eraocgId": 41922,
             "category": 33816576,
+            "eraCharacter": "era_duel_1922",
+            "eraGender": "Female",
             "name": "Saint Azamina",
             "type": "Fusion Monster",
             "tags": [
@@ -2141,6 +2154,7 @@
           {
             "id": 53765052,
             "eraCharacter": "era_duel_1921",
+            "eraGender": "Female",
             "ocgId": 53765052,
             "eraocgId": 1921,
             "category": 262147,
@@ -2158,7 +2172,6 @@
               "Diabell"
             ],
             "archetype": "Diabell",
-            "eraGender": "Female",
             "abilities": []
           },
           {
@@ -2198,6 +2211,8 @@
           {
             "id": 17749468,
             "ocgId": 17749468,
+            "eraCharacter": "era_duel_1922",
+            "eraGender": "Female",
             "category": 16785408,
             "name": "Azamina",
             "type": "Fusion Monster",
@@ -2245,6 +2260,7 @@
           {
             "id": 65033975,
             "eraCharacter": "era_duel_1922",
+            "eraGender": "Female",
             "ocgId": 65033975,
             "eraocgId": 1922,
             "category": 263168,
@@ -2260,7 +2276,6 @@
               "SinfulSpoils"
             ],
             "archetype": "Azamina",
-            "eraGender": "Female",
             "abilities": []
           },
           {
@@ -2381,6 +2396,260 @@
               "SinfulSpoils"
             ],
             "archetype": "SinfulSpoils",
+            "abilities": []
+          },
+          {
+            "id": 19403423,
+            "ocgId": 19403423,
+            "eraocgId": 71921,
+            "category": 256,
+            "name": "Time-Tearing Morganite",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Morganite"
+            ],
+            "archetype": "Morganite",
+            "abilities": []
+          },
+          {
+            "id": 24027078,
+            "ocgId": 24027078,
+            "eraocgId": 23216,
+            "category": 2147483649,
+            "name": "Morgan, the Enchantress of Avalon",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1300,
+            "def": 1600,
+            "level": 3,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 29439831,
+            "eraCharacter": "era_duel_1923",
+            "ocgId": 29439831,
+            "eraocgId": 1923,
+            "category": 74240,
+            "name": "Morgana the Witch of Eyes",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 2100,
+            "level": 4,
+            "tags": [
+              "Morganite"
+            ],
+            "archetype": "Morganite",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 61822419,
+            "ocgId": 61822419,
+            "eraocgId": 71923,
+            "category": 288,
+            "name": "Guilt-Gripping Morganite",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Morganite"
+            ],
+            "archetype": "Morganite",
+            "abilities": []
+          },
+          {
+            "id": 81756619,
+            "ocgId": 81756619,
+            "eraocgId": 71922,
+            "category": 33280,
+            "name": "Succumbing-Song Morganite",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Morganite"
+            ],
+            "archetype": "Morganite",
+            "abilities": []
+          },
+          {
+            "id": 5837376,
+            "ocgId": 5837376,
+            "category": 2416181248,
+            "name": "Splendor of the Winter Raven Witch",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "WinterRaven"
+            ],
+            "archetype": "WinterRaven",
+            "abilities": []
+          },
+          {
+            "id": 16389132,
+            "ocgId": 16389132,
+            "category": 262144,
+            "name": "Anu, Knight of the Winter Raven",
+            "type": "Effect Monster",
+            "race": "Illusion",
+            "attribute": "LIGHT",
+            "atk": 1400,
+            "def": 900,
+            "level": 4,
+            "tuner": true,
+            "tags": [
+              "WinterRaven"
+            ],
+            "archetype": "WinterRaven",
+            "abilities": []
+          },
+          {
+            "id": 19954877,
+            "ocgId": 19954877,
+            "category": 16777728,
+            "name": "Deep Forest of the Winter Raven",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "WinterRaven"
+            ],
+            "archetype": "WinterRaven",
+            "abilities": []
+          },
+          {
+            "id": 31321471,
+            "ocgId": 31321471,
+            "category": 268697616,
+            "name": "Illusion of the Winter Raven Witch",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "WinterRaven"
+            ],
+            "archetype": "WinterRaven",
+            "abilities": []
+          },
+          {
+            "id": 42373771,
+            "ocgId": 42373771,
+            "name": "Sinful Spoils of the Winter Raven's Forest",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "eraGender": "Female",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "tuner": true,
+            "tags": [
+              "WinterRaven",
+              "SinfulSpoils"
+            ],
+            "archetype": "WinterRaven",
+            "abilities": []
+          },
+          {
+            "id": 43596329,
+            "ocgId": 43596329,
+            "category": 262656,
+            "name": "Purifire of the Winter Raven's Forest",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "FIRE",
+            "atk": 700,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "WinterRaven"
+            ],
+            "archetype": "WinterRaven",
+            "abilities": []
+          },
+          {
+            "id": 52806255,
+            "ocgId": 52806255,
+            "category": 1040,
+            "name": "Zaltys, Knight of the Winter Raven",
+            "type": "Synchro Monster",
+            "race": "Illusion",
+            "attribute": "FIRE",
+            "atk": 2600,
+            "def": 1700,
+            "level": 5,
+            "tags": [
+              "WinterRaven"
+            ],
+            "archetype": "WinterRaven",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 63928793,
+            "ocgId": 63928793,
+            "category": 8208,
+            "alternateArt": [
+              63928794
+            ],
+            "name": "Diabellze, Heiress of the Winter Raven's Forest",
+            "type": "Fusion Monster",
+            "race": "Illusion",
+            "eraCharacter": "era_duel_1921",
+            "eraGender": "Female",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2100,
+            "level": 8,
+            "tags": [
+              "WinterRaven",
+              "Diabell"
+            ],
+            "archetype": "WinterRaven",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 79980427,
+            "ocgId": 79980427,
+            "category": 262144,
+            "name": "Mart, Knight of the Winter Raven",
+            "type": "Effect Monster",
+            "race": "Illusion",
+            "attribute": "LIGHT",
+            "atk": 1700,
+            "def": 0,
+            "level": 4,
+            "tuner": true,
+            "tags": [
+              "WinterRaven"
+            ],
+            "archetype": "WinterRaven",
+            "abilities": []
+          },
+          {
+            "id": 95294854,
+            "ocgId": 95294854,
+            "category": 262192,
+            "name": "Aitvaras, Knight of the Winter Raven",
+            "type": "Synchro Monster",
+            "race": "Illusion",
+            "attribute": "FIRE",
+            "atk": 900,
+            "def": 2600,
+            "level": 5,
+            "tags": [
+              "WinterRaven"
+            ],
+            "archetype": "WinterRaven",
+            "recipe": {
+              "kind": "Synchro"
+            },
             "abilities": []
           }
         ]

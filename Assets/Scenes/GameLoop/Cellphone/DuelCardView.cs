@@ -55,6 +55,10 @@ public sealed class DuelCardView : MonoBehaviour
     [SerializeField] scr_HoverableText defense;
     [SerializeField] scr_HoverableText counters;
     [SerializeField] GameObject statBackground;
+    [SerializeField] GameObject pendulumLeftBadge;
+    [SerializeField] scr_HoverableText pendulumLeftScale;
+    [SerializeField] GameObject pendulumRightBadge;
+    [SerializeField] scr_HoverableText pendulumRightScale;
     [Header("Play outline")]
     [Tooltip("Stays enabled. Its Display toggle shows or hides it; size and style are set on the outline.")]
     [SerializeField] UIOutline playOutline;
@@ -79,23 +83,26 @@ public sealed class DuelCardView : MonoBehaviour
     int lastDeckCopies = -1;
     bool lastCopiesMaxed;
 
+    static void EnsurePalette(prefab_DuelCardView source)
+    {
+        if (palette.Count > 0 || source == null || source.Palette == null) return;
+        foreach (Transform sample in source.Palette)
+            palette.Add(sample.name, sample.GetComponent<Image>().color);
+    }
+
     static void EnsureTemplate()
     {
         if (template == null)
-        {
             template = Resources.Load<prefab_DuelCardView>("Duel/DuelCardView");
-            palette.Clear();
-            foreach (Transform sample in template.Palette)
-                palette.Add(sample.name, sample.GetComponent<Image>().color);
-        }
+        EnsurePalette(template);
     }
 
     // Instantiates the whole prefab so the root's arrow references stay inside the copy.
     // The root stretches over the parent, so the view lays out as if parented directly.
-    internal static DuelCardView Create(Transform parent, DisplayMode displayMode = DisplayMode.Small)
+    internal static DuelCardView CreateFrom(prefab_DuelCardView cardPrefab, Transform parent, DisplayMode displayMode = DisplayMode.Small)
     {
-        EnsureTemplate();
-        var root = Instantiate(template, parent, false);
+        EnsurePalette(cardPrefab);
+        var root = Instantiate(cardPrefab, parent, false);
         root.name = "DuelCardView(Clone)";
         var box = (RectTransform)root.transform;
         box.anchorMin = Vector2.zero;
@@ -107,6 +114,13 @@ public sealed class DuelCardView : MonoBehaviour
         view.gameObject.SetActive(true);
         view.SetMode(displayMode);
         return view;
+    }
+
+    // Legacy fallback used only by isolated EditMode tests without a canvas prefab.
+    internal static DuelCardView Create(Transform parent, DisplayMode displayMode = DisplayMode.Small)
+    {
+        EnsureTemplate();
+        return CreateFrom(template, parent, displayMode);
     }
 
     // Yellow when the card can activate an effect, blue for its other commands.
@@ -151,7 +165,10 @@ public sealed class DuelCardView : MonoBehaviour
         ActiveName.SetText(value);
     }
 
-    internal void SetAttributeIcon(Sprite icon)
+    internal void SetAttributeIcon(Sprite icon) =>
+        SetAttributeIcon(icon, boundCard?.type, boundCard?.attribute ?? CardAttribute.None);
+
+    internal void SetAttributeIcon(Sprite icon, string cardType, CardAttribute attr)
     {
         bool small = mode == DisplayMode.Small;
         var image = small ? smallAttributeIcon : attributeIcon;
@@ -162,13 +179,13 @@ public sealed class DuelCardView : MonoBehaviour
         bool showBadge = icon == null && boundCard != null;
         if (showBadge)
         {
-            showBadge = badge.TryColors(boundCard, out var fill, out var ink);
+            showBadge = badge.TryColors(cardType, attr, out var fill, out var ink);
             if (showBadge)
             {
                 badge.color = fill;
                 label.gameObject.SetActive(true);
                 label.GetComponent<TextMeshProUGUI>().color = ink;
-                label.SetText(DuelFaceLabels.Attribute(boundCard));
+                label.SetText(DuelFaceLabels.Attribute(cardType, attr));
             }
         }
         badge.enabled = showBadge;
@@ -288,7 +305,8 @@ public sealed class DuelCardView : MonoBehaviour
         if (!visible) SetMotion(null);
         SetPortrait(visible && portrait);
         if (!visible) return;
-        // A preplaced ace can be bound before the first dynamically created card.
+        // A preplaced card carries its own Palette on the prefab root.
+        if (palette.Count == 0) EnsurePalette(prefab);
         if (palette.Count == 0) EnsureTemplate();
         string type = DuelArtwork.FrameName(card);
         plate.color = type != null && palette.TryGetValue(type, out var tint) ? tint : palette["Default"];
@@ -316,6 +334,56 @@ public sealed class DuelCardView : MonoBehaviour
         defense.gameObject.SetActive(monster && !isLink);
         if (monster) attack.SetText(DuelFaceLabels.Attack(card.atk));
         if (monster && !isLink) defense.SetText(DuelFaceLabels.Defense(card.def));
+        bool showPendulum = DuelFaceLabels.TryPendulumScales(card, out int leftScale, out int rightScale);
+        if (pendulumLeftBadge != null) pendulumLeftBadge.SetActive(showPendulum);
+        if (pendulumRightBadge != null) pendulumRightBadge.SetActive(showPendulum);
+        if (showPendulum)
+        {
+            if (pendulumLeftScale != null) pendulumLeftScale.SetText(DuelFaceLabels.PendulumScale(leftScale));
+            if (pendulumRightScale != null) pendulumRightScale.SetText(DuelFaceLabels.PendulumScale(rightScale));
+        }
+    }
+
+    internal void ApplyLiveState(MistEra.Duels.Ocg.OcgCardInfo info, string liveGender, Sprite liveAttrIcon)
+    {
+        if (info == null || info.Type == 0 || boundCard == null) return;
+        string cardTypeName = MistEra.Duels.Ocg.OcgEraCards.CardTypeName(info.Type) ?? boundCard.type;
+        CardAttribute liveAttr = DuelFaceLabels.ParseAttribute(
+            MistEra.Duels.Ocg.OcgEraCards.PrimaryAttributeName(info.Attribute));
+        string frame = DuelArtwork.FrameName(cardTypeName);
+        if (palette.Count == 0) EnsurePalette(prefab);
+        if (palette.Count == 0) EnsureTemplate();
+        plate.color = frame != null && palette.TryGetValue(frame, out var tint) ? tint : palette["Default"];
+        SetAttributeIcon(liveAttrIcon, cardTypeName, liveAttr);
+        bool isMonster = boundCard.id != DuelState.MaterialTokenId &&
+            (info.Type & MistEra.Duels.Ocg.OcgEraCards.TypeMonster) != 0;
+        bool isLink = isMonster && (info.Type & MistEra.Duels.Ocg.OcgEraCards.TypeLink) != 0;
+        SetMarkers(isLink ? (int)info.LinkMarker : 0, false);
+        if (mode != DisplayMode.Large) return;
+
+        string gender = DuelFaceLabels.Gender(string.IsNullOrEmpty(liveGender) ? boundCard.eraGender : liveGender);
+        cardGender.gameObject.SetActive(!string.IsNullOrEmpty(gender));
+        cardGender.SetText(gender);
+        tunerBadge.SetActive(isMonster && (info.Type & MistEra.Duels.Ocg.OcgEraCards.TypeTuner) != 0);
+        cardType.SetText(DuelFaceLabels.LiveType(info, boundCard));
+        bool isXyz = isMonster && (info.Type & MistEra.Duels.Ocg.OcgEraCards.TypeXyz) != 0;
+        int starValue = !isMonster || isLink ? 0 : (int)(isXyz ? info.Rank : info.Level);
+        statBackground.SetActive(isMonster);
+        stars.Bind(starValue, isXyz);
+        link.gameObject.SetActive(isLink);
+        if (isLink) link.SetText(DuelFaceLabels.Link((int)info.Link));
+        attack.gameObject.SetActive(isMonster);
+        defense.gameObject.SetActive(isMonster && !isLink);
+        if (isMonster) attack.SetText(DuelFaceLabels.Attack(info.Attack));
+        if (isMonster && !isLink) defense.SetText(DuelFaceLabels.Defense(info.Defense));
+        bool showPendulum = (info.Type & MistEra.Duels.Ocg.OcgEraCards.TypePendulum) != 0;
+        if (pendulumLeftBadge != null) pendulumLeftBadge.SetActive(showPendulum);
+        if (pendulumRightBadge != null) pendulumRightBadge.SetActive(showPendulum);
+        if (showPendulum)
+        {
+            if (pendulumLeftScale != null) pendulumLeftScale.SetText(DuelFaceLabels.PendulumScale((int)info.LeftScale));
+            if (pendulumRightScale != null) pendulumRightScale.SetText(DuelFaceLabels.PendulumScale((int)info.RightScale));
+        }
     }
 
     internal void SetDeckCopies(int copies, bool maxed)

@@ -117,7 +117,8 @@
         "era_duel_1952_name": "珠泪哀歌族·梅洛人鱼",
         "era_duel_1953_name": "珠泪哀歌族·小美人鱼",
         "era_duel_1955_name": "恐吓爪牙族·莱希哈特",
-        "era_duel_2049_name": "圣魔之少女 阿耳特弥斯"
+        "era_duel_2049_name": "圣魔之少女 阿耳特弥斯",
+        "era_duel_1923_name": "瞳之魔女 梦根娜"
       },
       "en-us": {
         "era_duel_1890_name": "Ferrijit, Branded Slave Beast",
@@ -235,7 +236,8 @@
         "era_duel_1952_name": "Tearlaments Merrli",
         "era_duel_1953_name": "Tearlaments Havnis",
         "era_duel_1955_name": "Scareclaw Reichheart",
-        "era_duel_2049_name": "Artemis, the Magistus Moon Maiden"
+        "era_duel_2049_name": "Artemis, the Magistus Moon Maiden",
+        "era_duel_1923_name": "Morgana the Witch of Eyes"
       },
       "ja-jp": {
         "era_duel_1890_name": "フェリジット",
@@ -353,7 +355,8 @@
         "era_duel_1952_name": "メイルゥ",
         "era_duel_1953_name": "ハゥフニス",
         "era_duel_1955_name": "ライヒハート",
-        "era_duel_2049_name": "アルテミス"
+        "era_duel_2049_name": "アルテミス",
+        "era_duel_1923_name": "モルガナ"
       }
     }
   }

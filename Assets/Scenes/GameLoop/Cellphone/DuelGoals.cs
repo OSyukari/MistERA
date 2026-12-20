@@ -80,8 +80,7 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             goalEditor = g.gameObject;
             goalStrips.Clear();
-            var mat = Resources.Load<Texture2D>("Duel/Astrolabe");
-            g.finalBoardImage.texture = mat;
+            g.finalBoardImage.texture = g.matTexture;
             goalName = g.nameInput;
         }
         goalLive = live;
@@ -722,7 +721,7 @@ public abstract partial class scr_Menu_DuelCanvas
         var entry = TakeTile(row, strip);
         if (card != null && entry.view == null)
         {
-            entry.view = DuelCardView.Create(entry.parts["Art"].transform);
+            entry.view = DuelCardView.CreateFrom(duelCardViewPrefab, entry.parts["Art"].transform);
             entry.view.Fit();
         }
         Tile(row, card, card == null ? null : DuelNames.Card(card), click, right, drag: drag, drop: drop, preplaced: entry);

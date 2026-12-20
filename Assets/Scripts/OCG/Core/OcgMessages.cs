@@ -126,4 +126,9 @@ namespace MistEra.Duels.Ocg
         public const byte FaceUpAttack = 0x1, FaceDownAttack = 0x2, FaceUpDefense = 0x4, FaceDownDefense = 0x8;
         public const byte FaceUp = FaceUpAttack | FaceUpDefense, FaceDown = FaceDownAttack | FaceDownDefense;
     }
+
+    public static class OcgCardHintType
+    {
+        public const byte Turn = 1, Card = 2, Race = 3, Attribute = 4, Number = 5, DescAdd = 6, DescRemove = 7;
+    }
 }

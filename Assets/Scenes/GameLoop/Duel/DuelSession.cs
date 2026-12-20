@@ -32,6 +32,7 @@ public sealed class DuelSession
     public DuelDecks.Ruleset duelRule;
     public string duelBan;
     public Character_Trainable duelOpponent;
+    public bool onlineRandomOpponent;
 
     public void LoadSetupConfig(bool practice)
     {
@@ -58,7 +59,11 @@ public sealed class DuelSession
         if (campaign.ActiveDuel == null && duelHost == null && campaign.ActiveOcgDuelHost == null && ocgHost == null)
         {
             string practiceDeck = config.playerDeck;
-            if (!config.practice && config.opponent != null) duelOpponent = config.opponent;
+            if (!config.practice && config.opponent != null)
+            {
+                duelOpponent = config.opponent;
+                onlineRandomOpponent = false;
+            }
             duelPage = Page.Setup;
             LoadSetupConfig(config.practice);
             deckChoice[0] = practiceDeck ?? campaign.LastPlayerDeckKey ?? DefaultPlayerDeck;
@@ -153,6 +158,7 @@ public sealed class DuelSession
             firstChoice = 0;
             duelPage = Page.Setup;
             duelOpponent = null;
+            onlineRandomOpponent = false;
             deckChoice[0] = DefaultPlayerDeck;
             deckChoice[1] = DefaultOpponentDeck;
             duelLibrary = null;
@@ -187,6 +193,7 @@ public sealed class DuelSession
         if (!CanOppose(duelOpponent) || campaign == null ||
             !ReferenceEquals(campaign.FindInstanceByID(duelOpponent.RefID), duelOpponent))
             duelOpponent = null;
+            onlineRandomOpponent = false;
         return duelOpponent;
     }
 }

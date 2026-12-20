@@ -193,6 +193,7 @@ public static class OcgModAndImporterChecks
     {
         Assert.AreEqual("c7d4ad2a", ArtImporter.MasterDuelIllustHash("tcg", 4007));
         Assert.AreEqual("000c16e8", ArtImporter.MasterDuelIllustHash("tcg", 18448));
+        Assert.AreEqual("b5ad7058", ArtImporter.MasterDuelProtectorHash("tcg", 2));
         Assert.AreEqual(ArtImporter.FolderMdpro3, ArtImporter.TargetFolderName(ArtImporter.KindMasterDuel));
 
         string tmp = Path.Combine(Path.GetTempPath(), "mistera-md-imp-" + Guid.NewGuid().ToString("N"));
@@ -203,6 +204,7 @@ public static class OcgModAndImporterChecks
             string saBundles = Path.Combine(mdRoot, "masterduel_Data", "StreamingAssets", "AssetBundle");
             string packs = Path.Combine(tmp, "Mods", "Assetpacks");
             string destCards = Path.Combine(packs, ArtImporter.FolderMdpro3, "Cards");
+            string destFrames = Path.Combine(destCards, "Frames");
             Directory.CreateDirectory(destCards);
 
             // Put 4007 (tcg) in StreamingAssets and 4698 (ocg) in LocalData/0000
@@ -229,6 +231,7 @@ public static class OcgModAndImporterChecks
             Assert.AreEqual(4698, plan.Items[0].Cid);
             Assert.AreEqual(p4698, plan.Items[0].BundlePath);
             Assert.AreEqual(Path.Combine(destCards, "46986414.jpg"), plan.Items[0].DestinationPath);
+            Assert.AreEqual(ArtImporter.MasterDuelItemKind.CardIllust, plan.Items[0].Kind);
 
             // Once 46986414.jpg exists too, planning succeeds with 0 items and 2 skipped
             File.WriteAllBytes(Path.Combine(destCards, "46986414.jpg"), new byte[] { 8, 8 });
@@ -236,6 +239,40 @@ public static class OcgModAndImporterChecks
             Assert.IsTrue(plan2.Success, plan2.Error);
             Assert.AreEqual(0, plan2.Items.Count);
             Assert.AreEqual(2, plan2.SkippedCount);
+
+            // Fallback protector AssetBundle (ProtectorIcon1070002) is queued when Back.* is missing
+            string hBack2 = ArtImporter.MasterDuelProtectorHash("tcg", 2);
+            string pBack2 = Path.Combine(local0000, hBack2.Substring(0, 2), hBack2);
+            Directory.CreateDirectory(Path.GetDirectoryName(pBack2));
+            File.WriteAllBytes(pBack2, new byte[] { 10, 11, 12 });
+
+            var plan3 = ArtImporter.PlanMasterDuelImport(mdRoot, packs, new[] { 89631139, 46986414 }, cidMapPath);
+            Assert.IsTrue(plan3.Success, plan3.Error);
+            Assert.AreEqual(1, plan3.Items.Count, "missing card back should be queued even when all card art exists");
+            Assert.AreEqual(2, plan3.SkippedCount);
+            Assert.AreEqual(ArtImporter.MasterDuelItemKind.CardBackAssetBundle, plan3.Items[0].Kind);
+            Assert.AreEqual(pBack2, plan3.Items[0].BundlePath);
+            Assert.AreEqual(Path.Combine(destFrames, "Back.png"), plan3.Items[0].DestinationPath);
+
+            // Primary data.unity3d takes precedence with ProtectorIcon1070002 retained as fallback
+            string dataUnity3d = Path.Combine(mdRoot, "masterduel_Data", "data.unity3d");
+            File.WriteAllBytes(dataUnity3d, new byte[] { 20, 21, 22 });
+
+            var plan4 = ArtImporter.PlanMasterDuelImport(mdRoot, packs, new[] { 89631139, 46986414 }, cidMapPath);
+            Assert.IsTrue(plan4.Success, plan4.Error);
+            Assert.AreEqual(1, plan4.Items.Count);
+            Assert.AreEqual(ArtImporter.MasterDuelItemKind.CardBackDataUnity3d, plan4.Items[0].Kind);
+            Assert.AreEqual(dataUnity3d, plan4.Items[0].BundlePath);
+            Assert.AreEqual(pBack2, plan4.Items[0].FallbackBundlePath);
+            Assert.AreEqual(Path.Combine(destFrames, "Back.png"), plan4.Items[0].DestinationPath);
+
+            // Existing Cards/Frames/Back.png skips card back extraction
+            Directory.CreateDirectory(destFrames);
+            File.WriteAllBytes(Path.Combine(destFrames, "Back.png"), new byte[] { 30, 31 });
+            var plan5 = ArtImporter.PlanMasterDuelImport(mdRoot, packs, new[] { 89631139, 46986414 }, cidMapPath);
+            Assert.IsTrue(plan5.Success, plan5.Error);
+            Assert.AreEqual(0, plan5.Items.Count);
+            Assert.AreEqual(3, plan5.SkippedCount, "existing Back.png should be counted as skipped");
         }
         finally
         {
@@ -287,6 +324,9 @@ public static class OcgModAndImporterChecks
             Assert.IsTrue(File.Exists(Path.Combine(dest, "eraocg_100", "eraocg_100_icon.webp")));
             Assert.IsTrue(File.Exists(Path.Combine(dest, "eraocg_100", "eraocg_100_portrait", "100_body_1.png")));
             Assert.IsFalse(Directory.Exists(Path.Combine(tmp, "escaped")), "path traversal must be blocked");
+#if UNITY_EDITOR_WIN
+            NativeFolderPickerInitializesModernFileOpenDialog();
+#endif
         }
         finally
         {
@@ -324,4 +364,13 @@ public static class OcgModAndImporterChecks
         Assert.Throws<JsonSerializationException>(() => ocgOnlyCatalog.Preview(@"{""main"":[{""id"":59645,""copies"":1}],""extra"":[]}"),
             "Deck referencing missing ERA card IDs must throw JsonSerializationException so DuelDecks flags it with loadError");
     }
+
+#if UNITY_EDITOR_WIN
+    [Test]
+    public static void NativeFolderPickerInitializesModernFileOpenDialog()
+    {
+        bool ok = NativeFolderPicker.VerifyModernDialogSetup("Select Folder", ProjectRoot, out string error);
+        Assert.IsTrue(ok, error ?? "VerifyModernDialogSetup failed");
+    }
+#endif
 }

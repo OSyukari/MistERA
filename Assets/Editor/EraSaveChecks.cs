@@ -677,10 +677,12 @@ public static class EraSaveChecks
             AssertBehind(boardMenu.picker.blocker.transform, picker);
             Assert.IsFalse(boardMenu.picker.blocker.transform.IsChildOf(picker));
             Assert.AreSame(timing, boardMenu.timing.transform.parent);
-            Assert.Greater(timing.GetSiblingIndex(), boardMenu.dismissOverlay.GetSiblingIndex());
+            var dismiss = boardMenu.commandMenu.dismissOverlay;
+            Assert.AreSame(boardMenu.commandMenu.menuBounds, dismiss.parent);
+            AssertBehind(timing, boardMenu.commandMenu.menuBounds);
             // A card's command menu opens over a showing decision list; outside clicks close the menu first.
-            AssertBehind(decision.transform, boardMenu.dismissOverlay);
-            AssertBehind(boardMenu.dismissOverlay, boardMenu.commandMenu.menuBounds);
+            AssertBehind(decision.transform, boardMenu.commandMenu.menuBounds);
+            AssertBehind(dismiss, boardMenu.commandMenu.commandPanel);
             // Both card lists scroll horizontally through their own content.
             // Unity's ScrollRect only: the project has its own class with the same full name.
             UnityEngine.Component UnityScrollRect(UnityEngine.Transform from)
@@ -729,15 +731,15 @@ public static class EraSaveChecks
             {
                 boardMenu.cardInfo.detailsPane.gameObject.SetActive(initial);
                 boardMenu.commandMenu.commandPanel.gameObject.SetActive(initial);
-                boardMenu.dismissOverlay.gameObject.SetActive(initial);
+                boardMenu.commandMenu.dismissOverlay.gameObject.SetActive(initial);
                 boardMenu.picker.pickerRoot.gameObject.SetActive(initial);
                 decision.gameObject.SetActive(initial);
                 decision.window.gameObject.SetActive(initial);
                 boardMenu.PrepareInitialVisibility();
-                Assert.IsTrue(boardMenu.cardInfo.cardInfoRoot.gameObject.activeSelf);
+                Assert.IsFalse(boardMenu.cardInfo.cardInfoRoot.gameObject.activeSelf);
                 Assert.IsFalse(boardMenu.cardInfo.detailsPane.gameObject.activeSelf);
                 Assert.IsFalse(boardMenu.commandMenu.commandPanel.gameObject.activeSelf);
-                Assert.IsFalse(boardMenu.dismissOverlay.gameObject.activeSelf);
+                Assert.IsFalse(boardMenu.commandMenu.dismissOverlay.gameObject.activeSelf);
                 Assert.IsFalse(boardMenu.picker.pickerRoot.gameObject.activeSelf);
                 Assert.IsFalse(boardMenu.picker.blocker.blocksRaycasts);
                 Assert.IsFalse(title.gameObject.activeInHierarchy);
@@ -2264,7 +2266,7 @@ public static class EraSaveChecks
         Assert.IsNotNull(section);
         Assert.IsNotNull(section.location);
         Assert.IsNotNull(section.cards.GetComponent<UnityEngine.UI.GridLayoutGroup>());
-        foreach (string path in new[] { "Mat", "RightColumn/HistoryColumn/HistoryPane/History", "Dismiss",
+        foreach (string path in new[] { "Mat", "RightColumn/HistoryColumn/HistoryPane/History", "MenuBounds/Dismiss",
             "Phase", "TopPlate/TopLP", "BottomPlate/BottomCount",
             "MenuBounds/Command/CommandsPane/Commands" })
             Assert.IsNotNull(board.transform.Find(path), path);

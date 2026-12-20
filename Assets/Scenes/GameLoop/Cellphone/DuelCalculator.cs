@@ -284,7 +284,7 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         if (usedOperations == comboOperations.Count)
         {
-            var root = (RectTransform)Instantiate(CardPrefab("ComboResult"), CalculatorView.linesContent, false).transform;
+            var root = (RectTransform)Instantiate(CalculatorView.comboResultPrefab, CalculatorView.linesContent, false).transform;
             var header = root.Find("ResultHeader");
             comboOperations.Add(new ComboResult {
                 root = root, header = header,
@@ -539,7 +539,7 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         if (result.used == result.rows.Count)
         {
-            var root = (RectTransform)Instantiate(CardPrefab("ComboOperation"), parent, false).transform;
+            var root = (RectTransform)Instantiate(CalculatorView.comboOperationPrefab, parent, false).transform;
             result.rows.Add(new ComboOperation {
                 root = root,
                 label = root.Find("OperationLabel").GetComponent<scr_HoverableText>(),

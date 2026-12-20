@@ -55,6 +55,7 @@ public sealed class initScript_DuelGoals : MonoBehaviour
     public scr_SelectableText removeButton;
 
     [Header("Board column")]
+    public Texture2D matTexture;
     public RectTransform statusRow;
     public scr_HoverableText statusLabel;
     public RectTransform mirrorRow;

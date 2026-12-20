@@ -24,6 +24,8 @@ namespace MistEra.Duels
         public const string FolderEraOcg = "_EraOCGArt";
 
         const int MasterDuelJpgQuality = 92;
+        const int MasterDuelCardBackWidth = 480;
+        const int MasterDuelCardBackHeight = 700;
 
         static readonly string[] ImageExtensions = { ".png", ".jpg", ".webp" };
         static readonly string[] MdproCardExtensions = { ".jpg", ".png" };
@@ -408,22 +410,26 @@ namespace MistEra.Duels
             }
         }
 
-        static byte[] EncodeTextureToPng(Texture2D source) => EncodeTexture(source, asJpg: false, jpgQuality: 0);
+        static byte[] EncodeTextureToPng(Texture2D source, int targetWidth = 0, int targetHeight = 0) =>
+            EncodeTexture(source, asJpg: false, jpgQuality: 0, targetWidth: targetWidth, targetHeight: targetHeight);
 
-        static byte[] EncodeTextureToJpg(Texture2D source, int quality) => EncodeTexture(source, asJpg: true, jpgQuality: quality);
+        static byte[] EncodeTextureToJpg(Texture2D source, int quality) =>
+            EncodeTexture(source, asJpg: true, jpgQuality: quality, targetWidth: 0, targetHeight: 0);
 
-        static byte[] EncodeTexture(Texture2D source, bool asJpg, int jpgQuality)
+        static byte[] EncodeTexture(Texture2D source, bool asJpg, int jpgQuality, int targetWidth = 0, int targetHeight = 0)
         {
             if (source == null || source.width <= 0 || source.height <= 0) return null;
-            RenderTexture rt = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            int w = targetWidth > 0 ? targetWidth : source.width;
+            int h = targetHeight > 0 ? targetHeight : source.height;
+            RenderTexture rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             RenderTexture prev = RenderTexture.active;
             Texture2D readable = null;
             try
             {
                 Graphics.Blit(source, rt);
                 RenderTexture.active = rt;
-                readable = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false, false);
-                readable.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
+                readable = new Texture2D(w, h, TextureFormat.RGBA32, false, false);
+                readable.ReadPixels(new Rect(0, 0, w, h), 0, 0);
                 readable.Apply(false, false);
                 return asJpg ? readable.EncodeToJPG(jpgQuality) : readable.EncodeToPNG();
             }
@@ -435,19 +441,41 @@ namespace MistEra.Duels
             }
         }
 
+        public enum MasterDuelItemKind
+        {
+            CardIllust = 0,
+            CardBackDataUnity3d = 1,
+            CardBackAssetBundle = 2,
+        }
+
         public readonly struct MasterDuelBundleItem
         {
             public readonly int Passcode;
             public readonly int Cid;
             public readonly string BundlePath;
             public readonly string DestinationPath;
+            public readonly MasterDuelItemKind Kind;
+            public readonly string FallbackBundlePath;
 
             public MasterDuelBundleItem(int passcode, int cid, string bundlePath, string destinationPath)
+                : this(passcode, cid, bundlePath, destinationPath, MasterDuelItemKind.CardIllust, null)
+            {
+            }
+
+            public MasterDuelBundleItem(
+                int passcode,
+                int cid,
+                string bundlePath,
+                string destinationPath,
+                MasterDuelItemKind kind,
+                string fallbackBundlePath = null)
             {
                 Passcode = passcode;
                 Cid = cid;
                 BundlePath = bundlePath;
                 DestinationPath = destinationPath;
+                Kind = kind;
+                FallbackBundlePath = fallbackBundlePath;
             }
         }
 
@@ -498,7 +526,7 @@ namespace MistEra.Duels
                 while (index < limit)
                 {
                     var item = items[index++];
-                    if (ExtractSingleMasterDuelCard(destRoot, item))
+                    if (ExtractSingleMasterDuelItem(destRoot, item))
                         ImportedCount++;
                     else
                         SkippedCount++;
@@ -541,6 +569,13 @@ namespace MistEra.Duels
         public static string MasterDuelIllustHash(string region, int cid)
         {
             return ComputeCrc32Hex("Card/Images/Illust/" + region + "/" + cid.ToString(CultureInfo.InvariantCulture));
+        }
+
+        public static string MasterDuelProtectorHash(string region, int protectorNumber)
+        {
+            string num = protectorNumber.ToString("D4", CultureInfo.InvariantCulture);
+            string id = (1070000 + protectorNumber).ToString(CultureInfo.InvariantCulture);
+            return ComputeCrc32Hex("Protector/" + region + "/" + num + "/ProtectorIcon" + id);
         }
 
         public static Dictionary<int, int> LoadPasscodeToCidMap(string cidMapPath)
@@ -685,6 +720,7 @@ namespace MistEra.Duels
             }
 
             string cardsDir = Path.Combine(destRoot, "Cards");
+            string framesDir = Path.Combine(cardsDir, "Frames");
             var existingCards = CollectExistingCardIds(cardsDir);
             int skipped = 0;
 
@@ -705,6 +741,37 @@ namespace MistEra.Duels
                 plan.Items.Add(new MasterDuelBundleItem(passcode, cid, bundlePath, dst));
             }
 
+            // Card back (Back.png): prefer default ProtectorIcon1070001 from masterduel_Data/data.unity3d,
+            // with fallback to hashed ProtectorIcon AssetBundle (e.g. 0002 / 1070002) when data.unity3d is absent.
+            string dataUnity3d = FindMasterDuelDataUnity3d(srcFull);
+            string backBundle = FindMasterDuelCardBackBundle(bundleRoots);
+            if (!string.IsNullOrEmpty(dataUnity3d) || !string.IsNullOrEmpty(backBundle))
+            {
+                if (HasExistingFrame(framesDir, "Back"))
+                {
+                    skipped++;
+                }
+                else
+                {
+                    string backDst = Path.GetFullPath(Path.Combine(framesDir, "Back.png"));
+                    if (IsInsideRoot(destRoot, backDst))
+                    {
+                        if (!string.IsNullOrEmpty(dataUnity3d))
+                        {
+                            plan.Items.Add(new MasterDuelBundleItem(
+                                0, 1070001, dataUnity3d, backDst,
+                                MasterDuelItemKind.CardBackDataUnity3d, backBundle));
+                        }
+                        else
+                        {
+                            plan.Items.Add(new MasterDuelBundleItem(
+                                0, 1070002, backBundle, backDst,
+                                MasterDuelItemKind.CardBackAssetBundle));
+                        }
+                    }
+                }
+            }
+
             plan.SkippedCount = skipped;
             if (plan.Items.Count == 0 && skipped == 0)
             {
@@ -723,6 +790,35 @@ namespace MistEra.Duels
             return new MasterDuelImportSession(plan);
         }
 
+        static string FindMasterDuelDataUnity3d(string srcFull)
+        {
+            string candidate = Path.Combine(srcFull, "masterduel_Data", "data.unity3d");
+            if (IsSafeNonEmptyFile(candidate)) return candidate;
+            candidate = Path.Combine(srcFull, "data.unity3d");
+            if (IsSafeNonEmptyFile(candidate)) return candidate;
+            return null;
+        }
+
+        static string FindMasterDuelCardBackBundle(List<string> bundleRoots)
+        {
+            int[] protectorNumbers = { 1, 2 };
+            for (int p = 0; p < protectorNumbers.Length; p++)
+            {
+                for (int r = 0; r < MasterDuelRegions.Length; r++)
+                {
+                    string hash = MasterDuelProtectorHash(MasterDuelRegions[r], protectorNumbers[p]);
+                    string prefix = hash.Substring(0, 2);
+                    for (int i = 0; i < bundleRoots.Count; i++)
+                    {
+                        string candidate = Path.Combine(bundleRoots[i], prefix, hash);
+                        if (IsSafeNonEmptyFile(candidate))
+                            return candidate;
+                    }
+                }
+            }
+            return null;
+        }
+
         static string FindMasterDuelCardBundle(List<string> bundleRoots, int cid)
         {
             for (int r = 0; r < MasterDuelRegions.Length; r++)
@@ -737,6 +833,481 @@ namespace MistEra.Duels
                 }
             }
             return null;
+        }
+
+        static bool ExtractSingleMasterDuelItem(string destRoot, MasterDuelBundleItem item)
+        {
+            if (item.Kind == MasterDuelItemKind.CardBackDataUnity3d)
+            {
+                if (ExtractMasterDuelCardBackFromDataUnity3d(destRoot, item.BundlePath, item.DestinationPath))
+                    return true;
+                if (!string.IsNullOrEmpty(item.FallbackBundlePath))
+                    return ExtractMasterDuelCardBackFromBundle(destRoot, item.FallbackBundlePath, item.DestinationPath);
+                return false;
+            }
+            if (item.Kind == MasterDuelItemKind.CardBackAssetBundle)
+                return ExtractMasterDuelCardBackFromBundle(destRoot, item.BundlePath, item.DestinationPath);
+            return ExtractSingleMasterDuelCard(destRoot, item);
+        }
+
+        static bool EnsureSafeParentDir(string destRoot, string destinationPath)
+        {
+            if (!IsInsideRoot(destRoot, destinationPath)) return false;
+            if (File.Exists(destinationPath) && IsReparsePoint(destinationPath)) return false;
+            string parent = Path.GetDirectoryName(destinationPath);
+            if (string.IsNullOrEmpty(parent) || !IsInsideRoot(destRoot, parent)) return false;
+            Directory.CreateDirectory(parent);
+            return !IsReparsePoint(parent);
+        }
+
+        static bool ExtractMasterDuelCardBackFromBundle(string destRoot, string bundlePath, string destinationPath)
+        {
+            if (!EnsureSafeParentDir(destRoot, destinationPath)) return false;
+
+            AssetBundle bundle = null;
+            try
+            {
+                bundle = AssetBundle.LoadFromFile(bundlePath);
+                if (bundle == null) return false;
+
+                Texture2D tex = null;
+                string[] names = bundle.GetAllAssetNames();
+                for (int i = 0; i < names.Length; i++)
+                {
+                    tex = bundle.LoadAsset<Texture2D>(names[i]);
+                    if (tex != null) break;
+                }
+                if (tex == null) return false;
+
+                byte[] png = EncodeTextureToPng(tex, MasterDuelCardBackWidth, MasterDuelCardBackHeight);
+                if (png == null || png.Length == 0) return false;
+
+                File.WriteAllBytes(destinationPath, png);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"Master Duel card back bundle import skipped: {e.Message}");
+                return false;
+            }
+            finally
+            {
+                if (bundle != null) bundle.Unload(true);
+            }
+        }
+
+        readonly struct UnityFsBlock
+        {
+            public readonly long UncompOffset;
+            public readonly uint UncompSize;
+            public readonly long CompOffset;
+            public readonly uint CompSize;
+            public readonly ushort Flags;
+
+            public UnityFsBlock(long uncompOffset, uint uncompSize, long compOffset, uint compSize, ushort flags)
+            {
+                UncompOffset = uncompOffset;
+                UncompSize = uncompSize;
+                CompOffset = compOffset;
+                CompSize = compSize;
+                Flags = flags;
+            }
+        }
+
+        readonly struct UnityFsNode
+        {
+            public readonly string Name;
+            public readonly long Offset;
+            public readonly long Size;
+
+            public UnityFsNode(string name, long offset, long size)
+            {
+                Name = name;
+                Offset = offset;
+                Size = size;
+            }
+        }
+
+        /// <summary>
+        /// Extracts Master Duel's built-in default card back (ProtectorIcon1070001) from masterduel_Data/data.unity3d
+        /// without external dependencies by reading only the UnityFS slices needed for ResourceManager,
+        /// resources.assets metadata, and the Texture2D stream range in resources.assets.resS.
+        /// </summary>
+        static bool ExtractMasterDuelCardBackFromDataUnity3d(string destRoot, string dataUnity3dPath, string destinationPath)
+        {
+            if (!EnsureSafeParentDir(destRoot, destinationPath)) return false;
+
+            Texture2D tex = null;
+            try
+            {
+                using (var fs = new FileStream(dataUnity3dPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+                {
+                    if (!TryParseUnityFs(fs, out var blocks, out var nodes))
+                        return false;
+
+                    if (!TryFindNode(nodes, "globalgamemanagers", out var ggmNode) ||
+                        !TryFindNode(nodes, "resources.assets", out var raNode) ||
+                        !TryFindNode(nodes, "resources.assets.resS", out var resSNode))
+                        return false;
+
+                    byte[] ggm = ReadUnityFsRange(fs, blocks, ggmNode.Offset, (int)ggmNode.Size);
+                    if (ggm == null) return false;
+
+                    long pathId = 0;
+                    string[] resourceKeys =
+                    {
+                        "protector/tcg/0001/protectoricon1070001",
+                        "protector/ocg/0001/protectoricon1070001",
+                    };
+                    for (int k = 0; k < resourceKeys.Length; k++)
+                    {
+                        byte[] keyBytes = System.Text.Encoding.ASCII.GetBytes(resourceKeys[k]);
+                        int idx = IndexOfBytes(ggm, keyBytes, 0);
+                        if (idx >= 0)
+                        {
+                            int aligned = (idx + keyBytes.Length + 3) & ~3;
+                            if (aligned + 12 <= ggm.Length)
+                            {
+                                pathId = BitConverter.ToInt64(ggm, aligned + 4);
+                                if (pathId != 0) break;
+                            }
+                        }
+                    }
+                    if (pathId == 0) return false;
+
+                    byte[] raHdr = ReadUnityFsRange(fs, blocks, raNode.Offset, 64);
+                    if (raHdr == null || raHdr.Length < 40) return false;
+
+                    uint sfVer = ReadU32BE(raHdr, 8);
+                    long metaSize;
+                    long dataOffset;
+                    if (sfVer >= 22)
+                    {
+                        metaSize = ReadU32BE(raHdr, 20);
+                        dataOffset = (long)ReadU64BE(raHdr, 32);
+                    }
+                    else
+                    {
+                        metaSize = ReadU32BE(raHdr, 0);
+                        dataOffset = ReadU32BE(raHdr, 12);
+                    }
+                    if (metaSize <= 0 || metaSize > 64 * 1024 * 1024 || dataOffset <= 0 || dataOffset >= raNode.Size)
+                        return false;
+
+                    int metaReadLen = (int)Math.Min(raNode.Size, metaSize + 64);
+                    byte[] metaBytes = ReadUnityFsRange(fs, blocks, raNode.Offset, metaReadLen);
+                    if (metaBytes == null) return false;
+
+                    byte[] pidBytes = BitConverter.GetBytes(pathId);
+                    byte[] nameBytes = System.Text.Encoding.ASCII.GetBytes("ProtectorIcon1070001");
+                    byte[] resSNameBytes = System.Text.Encoding.ASCII.GetBytes("resources.assets.resS");
+
+                    int searchPos = 48;
+                    byte[] objBytes = null;
+                    while (searchPos >= 0 && searchPos + 24 <= metaBytes.Length)
+                    {
+                        int hit = IndexOfBytes(metaBytes, pidBytes, searchPos);
+                        if (hit < 0 || hit + 24 > metaBytes.Length) break;
+                        searchPos = hit + 1;
+
+                        long byteStart;
+                        uint byteSize;
+                        if (sfVer >= 22)
+                        {
+                            byteStart = (long)BitConverter.ToUInt64(metaBytes, hit + 8);
+                            byteSize = BitConverter.ToUInt32(metaBytes, hit + 16);
+                        }
+                        else
+                        {
+                            byteStart = BitConverter.ToUInt32(metaBytes, hit + 8);
+                            byteSize = BitConverter.ToUInt32(metaBytes, hit + 12);
+                        }
+
+                        if (byteSize < 64 || byteSize > 4096 || byteStart < 0 || dataOffset + byteStart + byteSize > raNode.Size)
+                            continue;
+
+                        byte[] candidate = ReadUnityFsRange(fs, blocks, raNode.Offset + dataOffset + byteStart, (int)byteSize);
+                        if (candidate != null && IndexOfBytes(candidate, nameBytes, 0) >= 0)
+                        {
+                            objBytes = candidate;
+                            break;
+                        }
+                    }
+                    if (objBytes == null) return false;
+
+                    int nameIdx = IndexOfBytes(objBytes, nameBytes, 0);
+                    int fieldsOff = (nameIdx + nameBytes.Length + 3) & ~3;
+                    if (fieldsOff + 28 > objBytes.Length) return false;
+
+                    // Unity 2020+/6 Texture2D layout after m_Name:
+                    //   int32 forcedFallback/downscale/alpha flags, int32 width, int32 height,
+                    //   int32 completeImageSize, int32 mipsStripped, int32 textureFormat, int32 mipCount
+                    int width = BitConverter.ToInt32(objBytes, fieldsOff + 4);
+                    int height = BitConverter.ToInt32(objBytes, fieldsOff + 8);
+                    int completeImageSize = BitConverter.ToInt32(objBytes, fieldsOff + 12);
+                    int textureFormat = BitConverter.ToInt32(objBytes, fieldsOff + 20);
+                    int mipCount = BitConverter.ToInt32(objBytes, fieldsOff + 24);
+                    if (width < 64 || width > 4096 || height < 64 || height > 4096 || completeImageSize <= 0)
+                        return false;
+
+                    int resSIdx = IndexOfBytes(objBytes, resSNameBytes, fieldsOff);
+                    if (resSIdx < 16) return false;
+                    int strLen = BitConverter.ToInt32(objBytes, resSIdx - 4);
+                    if (strLen != resSNameBytes.Length) return false;
+
+                    uint streamSize = BitConverter.ToUInt32(objBytes, resSIdx - 8);
+                    long streamOffset = (long)BitConverter.ToUInt64(objBytes, resSIdx - 16);
+                    if (streamSize != (uint)completeImageSize || streamOffset < 0 || streamOffset + streamSize > resSNode.Size)
+                        return false;
+
+                    byte[] rawTex = ReadUnityFsRange(fs, blocks, resSNode.Offset + streamOffset, (int)streamSize);
+                    if (rawTex == null || rawTex.Length != streamSize) return false;
+
+                    tex = new Texture2D(width, height, (TextureFormat)textureFormat, mipCount > 1, false);
+                    tex.LoadRawTextureData(rawTex);
+                    tex.Apply(false, false);
+
+                    byte[] png = EncodeTextureToPng(tex, MasterDuelCardBackWidth, MasterDuelCardBackHeight);
+                    if (png == null || png.Length == 0) return false;
+
+                    File.WriteAllBytes(destinationPath, png);
+                    return true;
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"Master Duel data.unity3d card back import skipped: {e.Message}");
+                return false;
+            }
+            finally
+            {
+                if (tex != null) UnityEngine.Object.DestroyImmediate(tex);
+            }
+        }
+
+        static bool TryParseUnityFs(FileStream fs, out List<UnityFsBlock> blocks, out List<UnityFsNode> nodes)
+        {
+            blocks = null;
+            nodes = null;
+
+            byte[] hdr = new byte[128];
+            fs.Seek(0, SeekOrigin.Begin);
+            int read = fs.Read(hdr, 0, hdr.Length);
+            if (read < 48) return false;
+            if (hdr[0] != 'U' || hdr[1] != 'n' || hdr[2] != 'i' || hdr[3] != 't' ||
+                hdr[4] != 'y' || hdr[5] != 'F' || hdr[6] != 'S' || hdr[7] != 0)
+                return false;
+
+            int pos = 8;
+            uint ver = ReadU32BE(hdr, pos); pos += 4;
+            while (pos < read && hdr[pos] != 0) pos++;
+            pos++;
+            while (pos < read && hdr[pos] != 0) pos++;
+            pos++;
+            if (pos + 20 > read) return false;
+
+            uint csize = ReadU32BE(hdr, pos + 8);
+            uint usize = ReadU32BE(hdr, pos + 12);
+            uint flags = ReadU32BE(hdr, pos + 16);
+            pos += 20;
+
+            if (csize == 0 || csize > 16 * 1024 * 1024 || usize == 0 || usize > 64 * 1024 * 1024)
+                return false;
+
+            if (ver >= 7) pos = (pos + 15) & ~15;
+
+            long blocksPos;
+            byte[] binfoRaw = new byte[csize];
+            if ((flags & 0x80u) != 0)
+            {
+                if (fs.Length < csize) return false;
+                fs.Seek(-csize, SeekOrigin.End);
+                if (!ReadExact(fs, binfoRaw, 0, (int)csize)) return false;
+                blocksPos = pos;
+            }
+            else
+            {
+                fs.Seek(pos, SeekOrigin.Begin);
+                if (!ReadExact(fs, binfoRaw, 0, (int)csize)) return false;
+                blocksPos = pos + csize;
+            }
+            if ((flags & 0x200u) != 0)
+                blocksPos = (blocksPos + 15) & ~15;
+
+            uint comp = flags & 0x3Fu;
+            byte[] binfo;
+            if (comp == 0) binfo = binfoRaw;
+            else if (comp == 2 || comp == 3) binfo = Lz4DecompressBlock(binfoRaw, (int)usize);
+            else return false;
+            if (binfo == null || binfo.Length < 24) return false;
+
+            int q = 16; // skip 16-byte uncompressedDataHash
+            uint nb = ReadU32BE(binfo, q); q += 4;
+            if (nb == 0 || q + (long)nb * 10 + 4 > binfo.Length) return false;
+
+            blocks = new List<UnityFsBlock>((int)nb);
+            long uOff = 0;
+            long cOff = blocksPos;
+            for (uint i = 0; i < nb; i++)
+            {
+                uint bu = ReadU32BE(binfo, q);
+                uint bc = ReadU32BE(binfo, q + 4);
+                ushort bf = ReadU16BE(binfo, q + 8);
+                q += 10;
+                blocks.Add(new UnityFsBlock(uOff, bu, cOff, bc, bf));
+                uOff += bu;
+                cOff += bc;
+            }
+
+            uint nn = ReadU32BE(binfo, q); q += 4;
+            nodes = new List<UnityFsNode>((int)nn);
+            for (uint i = 0; i < nn; i++)
+            {
+                if (q + 21 > binfo.Length) return false;
+                long no = (long)ReadU64BE(binfo, q);
+                long ns = (long)ReadU64BE(binfo, q + 8);
+                q += 20;
+                int end = Array.IndexOf<byte>(binfo, 0, q);
+                if (end < 0) return false;
+                string name = System.Text.Encoding.UTF8.GetString(binfo, q, end - q);
+                q = end + 1;
+                nodes.Add(new UnityFsNode(name, no, ns));
+            }
+            return true;
+        }
+
+        static bool TryFindNode(List<UnityFsNode> nodes, string name, out UnityFsNode found)
+        {
+            for (int i = 0; i < nodes.Count; i++)
+            {
+                if (string.Equals(nodes[i].Name, name, StringComparison.Ordinal))
+                {
+                    found = nodes[i];
+                    return true;
+                }
+            }
+            found = default;
+            return false;
+        }
+
+        static byte[] ReadUnityFsRange(FileStream fs, List<UnityFsBlock> blocks, long start, int length)
+        {
+            if (start < 0 || length < 0) return null;
+            byte[] result = new byte[length];
+            if (length == 0) return result;
+            long end = start + length;
+            int written = 0;
+
+            for (int i = 0; i < blocks.Count; i++)
+            {
+                var b = blocks[i];
+                long bEnd = b.UncompOffset + b.UncompSize;
+                if (bEnd <= start) continue;
+                if (b.UncompOffset >= end) break;
+
+                byte[] compBuf = new byte[b.CompSize];
+                fs.Seek(b.CompOffset, SeekOrigin.Begin);
+                if (!ReadExact(fs, compBuf, 0, (int)b.CompSize)) return null;
+
+                int c = b.Flags & 0x3F;
+                byte[] dec;
+                if (c == 0) dec = compBuf;
+                else if (c == 2 || c == 3) dec = Lz4DecompressBlock(compBuf, (int)b.UncompSize);
+                else return null;
+                if (dec == null) return null;
+
+                int s0 = (int)Math.Max(0, start - b.UncompOffset);
+                int s1 = (int)Math.Min(b.UncompSize, end - b.UncompOffset);
+                int copyLen = s1 - s0;
+                if (copyLen > 0)
+                {
+                    Buffer.BlockCopy(dec, s0, result, written, copyLen);
+                    written += copyLen;
+                }
+            }
+            return written == length ? result : null;
+        }
+
+        static byte[] Lz4DecompressBlock(byte[] src, int outLen)
+        {
+            if (src == null || outLen < 0) return null;
+            byte[] dst = new byte[outLen];
+            int i = 0, o = 0, n = src.Length;
+            while (i < n && o < outLen)
+            {
+                int tok = src[i++];
+                int lit = tok >> 4;
+                if (lit == 15)
+                {
+                    while (i < n)
+                    {
+                        int b = src[i++];
+                        lit += b;
+                        if (b != 255) break;
+                    }
+                }
+                if (lit < 0 || i + lit > n || o + lit > outLen) return null;
+                Buffer.BlockCopy(src, i, dst, o, lit);
+                i += lit;
+                o += lit;
+                if (o >= outLen || i >= n) break;
+
+                if (i + 2 > n) return null;
+                int off = src[i] | (src[i + 1] << 8);
+                i += 2;
+                if (off <= 0 || off > o) return null;
+
+                int match = (tok & 15) + 4;
+                if ((tok & 15) == 15)
+                {
+                    while (i < n)
+                    {
+                        int b = src[i++];
+                        match += b;
+                        if (b != 255) break;
+                    }
+                }
+                if (o + match > outLen) return null;
+                int start = o - off;
+                for (int k = 0; k < match; k++)
+                    dst[o++] = dst[start + k];
+            }
+            return o == outLen ? dst : null;
+        }
+
+        static bool ReadExact(FileStream fs, byte[] buf, int offset, int count)
+        {
+            int total = 0;
+            while (total < count)
+            {
+                int r = fs.Read(buf, offset + total, count - total);
+                if (r <= 0) return false;
+                total += r;
+            }
+            return true;
+        }
+
+        static ushort ReadU16BE(byte[] b, int o) => (ushort)((b[o] << 8) | b[o + 1]);
+
+        static uint ReadU32BE(byte[] b, int o) =>
+            ((uint)b[o] << 24) | ((uint)b[o + 1] << 16) | ((uint)b[o + 2] << 8) | b[o + 3];
+
+        static ulong ReadU64BE(byte[] b, int o) =>
+            ((ulong)ReadU32BE(b, o) << 32) | ReadU32BE(b, o + 4);
+
+        static int IndexOfBytes(byte[] haystack, byte[] needle, int startIndex)
+        {
+            if (haystack == null || needle == null || needle.Length == 0) return -1;
+            int limit = haystack.Length - needle.Length;
+            byte first = needle[0];
+            for (int i = startIndex; i <= limit; i++)
+            {
+                if (haystack[i] != first) continue;
+                int j = 1;
+                while (j < needle.Length && haystack[i + j] == needle[j]) j++;
+                if (j == needle.Length) return i;
+            }
+            return -1;
         }
 
         static bool ExtractSingleMasterDuelCard(string destRoot, MasterDuelBundleItem item)

@@ -359,7 +359,7 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 if (deck.custom != custom || !MatchesLibraryDeck(deck)) continue;
                 if (custom) anyCustom = true;
-                var root = Instantiate(CardPrefab("DeckEntry"), parent, false);
+                var root = Instantiate(DeckSelect.deckEntryPrefab, parent, false);
                 libraryRows.Add(root);
                 root.SetActive(true);
                 var entry = root.transform;
@@ -405,7 +405,9 @@ public abstract partial class scr_Menu_DuelCanvas
         if (librarySelection == deck) return;
         librarySelection = deck;
         librarySelectionKey = deck.key;
+        long start = BuilderClock();
         DrawLibraryDeckInfo(deck);
+        BuilderLog("SelectLibraryDeck", start, deck?.name);
     }
 
     private List<(Card card, bool side, string art)> DeckPreviewCards(DuelDecks.Entry deck)
@@ -428,6 +430,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void DrawLibraryIcons(DuelDecks.Entry deck)
     {
         var lib = DeckSelect;
+        ResetTileSteps();
         if (deck != null)
         {
             foreach (var (card, sideCard, art) in DeckPreviewCards(deck))
@@ -441,6 +444,7 @@ public abstract partial class scr_Menu_DuelCanvas
         TrimStrip(lib.previewExtraCards);
         TrimStrip(lib.previewSideCards);
         DrawSignaturePreview(lib.deckSidebar, deck?.signatures);
+        LogTileSteps("library");
     }
 
     private void DrawSignaturePreview(initScript_DeckBuilderSidebar sidebar, IReadOnlyList<int> signatures)

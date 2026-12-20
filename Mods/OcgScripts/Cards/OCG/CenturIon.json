@@ -10,6 +10,7 @@
             "eraocgId": 2130,
             "category": 17039872,
             "eraCharacter": "era_duel_2130",
+            "eraGender": "Female",
             "name": "Centur-Ion Primera",
             "type": "Effect Monster",
             "tags": [
@@ -22,7 +23,6 @@
             "def": 1600,
             "level": 4,
             "tuner": true,
-            "eraGender": "Female",
             "abilities": []
           },
           {
@@ -31,6 +31,7 @@
             "eraocgId": 2131,
             "category": 262144,
             "eraCharacter": "era_duel_2131",
+            "eraGender": "Female",
             "name": "Centur-Ion Trudea",
             "type": "Effect Monster",
             "tags": [
@@ -42,12 +43,12 @@
             "atk": 1000,
             "def": 2000,
             "level": 4,
-            "eraGender": "Female",
             "abilities": []
           },
           {
             "id": 96030710,
             "eraCharacter": "era_duel_2132",
+            "eraGender": "Female",
             "ocgId": 96030710,
             "eraocgId": 2132,
             "category": 262400,
@@ -63,7 +64,6 @@
             "def": 1400,
             "level": 4,
             "tuner": true,
-            "eraGender": "Female",
             "abilities": []
           },
           {
@@ -91,6 +91,7 @@
             "ocgId": 78888899,
             "eraocgId": 12131,
             "category": 262144,
+            "eraCharacter": "era_duel_2130",
             "eraGender": "Female",
             "name": "Centur-Ion Emeth VI",
             "type": "Effect Monster",
@@ -110,6 +111,7 @@
             "ocgId": 97698279,
             "eraocgId": 12132,
             "category": 262160,
+            "eraCharacter": "era_duel_2132",
             "eraGender": "Female",
             "name": "Centur-Ion Gargoyle II",
             "type": "Effect Monster",
@@ -288,6 +290,8 @@
             "atk": 3500,
             "def": 2000,
             "level": 12,
+
+            "eraCharacter": "era_duel_2130",
             "eraGender": "Female",
             "recipe": {
               "kind": "Synchro",
@@ -314,6 +318,7 @@
             "atk": 3000,
             "def": 3000,
             "level": 12,
+            "eraCharacter": "era_duel_2132",
             "eraGender": "Female",
             "recipe": {
               "kind": "Synchro",

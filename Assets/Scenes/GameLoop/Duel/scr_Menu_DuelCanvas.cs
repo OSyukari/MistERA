@@ -14,6 +14,19 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     [SerializeField] protected scr_Menu_DuelBoard prefab_Board;
     [SerializeField] protected scr_Menu_DeckBuilder prefab_Builder;
 
+    [Header("Card and tile prefabs")]
+    public prefab_DuelCardView duelCardViewPrefab;
+    public GameObject cardTextPrefab;
+    public GameObject deckButtonPrefab;
+    public GameObject cardTilePrefab;
+    public GameObject duelBoardTilePrefab;
+    public GameObject portraitPrefab;
+
+    [Header("Fallback card art")]
+    public Texture2D celestialBackTexture;
+    public Texture2D heartFaceTexture;
+    public Texture2D starFaceTexture;
+
     // The setup canvas's wired references, for the shared setup pages.
     private scr_Menu_DuelSetup SetupCanvas => (scr_Menu_DuelSetup)this;
     private scr_Menu_DuelBoard BoardCanvas => (scr_Menu_DuelBoard)this;
@@ -50,6 +63,9 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
         if (m_Canvas == null) m_Canvas = GetComponent<Canvas>();
         base.Awake();
         button_alwaysValid = new ButtonValidator_AlwaysTrue(this);
+        artwork.SetPlaceholders(heartFaceTexture, starFaceTexture);
+        if (CalculatorView != null && CalculatorView.comboRankShader != null)
+            MistEra.Duels.ComboAcceleration.RankShader = CalculatorView.comboRankShader;
     }
 
     public override void Initialize()
@@ -203,7 +219,7 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     internal void HandleRightClick(PointerEventData eventData)
     {
         if (eventData == null || eventData.button != PointerEventData.InputButton.Right) return;
-        if (!UtilityEX.isClickBelowDragThreshold(eventData)) return;
+        if (scr_System_CentralControl.current != null && !UtilityEX.isClickBelowDragThreshold(eventData)) return;
         if (liveBuilder && builderPage != BuilderPage.Library)
         {
             if (goalEditor != null && goalEditor.activeSelf) return;

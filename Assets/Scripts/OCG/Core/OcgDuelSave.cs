@@ -57,6 +57,7 @@ namespace MistEra.Duels.Ocg
         // Table metadata (UI)
         public bool practice;
         public int opponentRefId = -1;
+        public string opponentName;
         public string firstModule, secondModule;
         public Dictionary<int, string> art;
     }

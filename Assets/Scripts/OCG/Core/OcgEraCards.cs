@@ -45,8 +45,23 @@ namespace MistEra.Duels.Ocg
 
         static readonly Dictionary<string, ushort> archetypes = new Dictionary<string, ushort>();
 
+        static readonly (uint bit, string name)[] OfficialRaces =
+        {
+            (0x1, "Warrior"), (0x2, "Spellcaster"), (0x4, "Fairy"), (0x8, "Fiend"), (0x10, "Zombie"),
+            (0x20, "Machine"), (0x40, "Aqua"), (0x80, "Pyro"), (0x100, "Rock"), (0x200, "Winged Beast"),
+            (0x400, "Plant"), (0x800, "Insect"), (0x1000, "Thunder"), (0x2000, "Dragon"), (0x4000, "Beast"),
+            (0x8000, "Beast-Warrior"), (0x10000, "Dinosaur"), (0x20000, "Fish"), (0x40000, "Sea Serpent"),
+            (0x80000, "Reptile"), (0x100000, "Psychic"), (0x200000, "Divine-Beast"), (0x400000, "Creator God"),
+            (0x800000, "Wyrm"), (0x1000000, "Cyberse"), (0x2000000, "Illusion"),
+        };
+
+        static readonly (uint bit, string name)[] OrderedAttributes =
+        {
+            (0x1, "EARTH"), (0x2, "WATER"), (0x4, "FIRE"), (0x8, "WIND"), (0x10, "LIGHT"), (0x20, "DARK"), (0x40, "DIVINE"),
+        };
+
         // eraOCG races (Data/OcgCards/era_races.json): own bit + the official races they count as, both ways.
-        static readonly List<(uint eraBit, uint ocgMask)> eraRaces = new List<(uint, uint)>();
+        static readonly List<(uint eraBit, uint ocgMask, string name)> eraRaces = new List<(uint, uint, string)>();
 
         public static void LoadRaces(string path)
         {
@@ -64,7 +79,7 @@ namespace MistEra.Duels.Ocg
                     foreach (var r in also)
                         if (Races.TryGetValue((string)r ?? "", out uint ocg)) mask |= ocg;
                 Races[name] = eraBit;
-                eraRaces.Add((eraBit, mask));
+                eraRaces.Add((eraBit, mask, name));
             }
         }
 
@@ -72,13 +87,102 @@ namespace MistEra.Duels.Ocg
         public static uint ExpandRace(uint race)
         {
             uint result = race;
-            foreach (var (eraBit, ocgMask) in eraRaces)
+            foreach (var (eraBit, ocgMask, _) in eraRaces)
             {
                 if ((race & eraBit) != 0) result |= ocgMask;
                 if ((race & ocgMask) != 0) result |= eraBit;
             }
             return result;
         }
+
+        // Display names for a live race bitmask, collapsing automatic era_races.json bidirectional expansions.
+        public static List<string> RaceNames(uint race, string printedRace = null)
+        {
+            var result = new List<string>(2);
+            if (race == 0) return result;
+            uint remaining = race;
+            foreach (var (eraBit, ocgMask, name) in eraRaces)
+            {
+                if ((remaining & eraBit) == 0) continue;
+                bool printedIsEra = !string.IsNullOrEmpty(printedRace) &&
+                    string.Equals(printedRace, name, StringComparison.OrdinalIgnoreCase);
+                if (printedIsEra && (remaining & ocgMask) == ocgMask)
+                {
+                    result.Add(name);
+                    remaining &= ~(eraBit | ocgMask);
+                }
+                else if (ocgMask != 0 && (remaining & ocgMask) != 0)
+                {
+                    remaining &= ~eraBit;
+                }
+                else
+                {
+                    result.Add(name);
+                    remaining &= ~eraBit;
+                }
+            }
+            foreach (var (bit, name) in OfficialRaces)
+                if ((remaining & bit) != 0) result.Add(name);
+            return result;
+        }
+
+        public static List<string> AttributeNames(uint attribute)
+        {
+            var result = new List<string>(2);
+            if (attribute == 0) return result;
+            foreach (var (bit, name) in OrderedAttributes)
+                if ((attribute & bit) != 0) result.Add(name);
+            return result;
+        }
+
+        public static string PrimaryAttributeName(uint attribute)
+        {
+            if (attribute == 0) return null;
+            foreach (var (bit, name) in OrderedAttributes)
+                if ((attribute & bit) != 0) return name;
+            return null;
+        }
+
+        public static string CardTypeName(uint type)
+        {
+            if ((type & TypeMonster) == 0)
+            {
+                if ((type & TypeSpell) != 0) return "Spell Card";
+                if ((type & TypeTrap) != 0) return "Trap Card";
+                if ((type & TypeToken) != 0) return "Token";
+                return null;
+            }
+            bool pendulum = (type & TypePendulum) != 0;
+            if ((type & TypeLink) != 0) return "Link Monster";
+            if ((type & TypeXyz) != 0) return pendulum ? "XYZ Pendulum Effect Monster" : "XYZ Monster";
+            if ((type & TypeSynchro) != 0) return pendulum ? "Synchro Pendulum Effect Monster" : "Synchro Monster";
+            if ((type & TypeFusion) != 0) return pendulum ? "Pendulum Effect Fusion Monster" : "Fusion Monster";
+            if ((type & TypeRitual) != 0) return "Ritual Monster";
+            if ((type & TypeToken) != 0) return "Token";
+            if (pendulum) return (type & TypeEffect) != 0 ? "Pendulum Effect Monster" : "Pendulum Normal Monster";
+            if ((type & TypeFlip) != 0 && (type & TypeEffect) != 0) return "Flip Effect Monster";
+            if ((type & TypeEffect) != 0) return "Effect Monster";
+            return "Normal Monster";
+        }
+
+        public static string SpellTrapSubType(uint type)
+        {
+            if ((type & TypeField) != 0) return "Field";
+            if ((type & TypeEquip) != 0) return "Equip";
+            if ((type & TypeContinuous) != 0) return "Continuous";
+            if ((type & TypeQuickPlay) != 0) return "Quick-Play";
+            if ((type & TypeRitual) != 0) return "Ritual";
+            if ((type & TypeCounter) != 0) return "Counter";
+            return "Normal";
+        }
+
+        public static string GenderName(int gender) => gender switch
+        {
+            GenderFemale => "Female",
+            GenderMale => "Male",
+            GenderFutanari => "Futanari",
+            _ => null
+        };
 
         public static void LoadArchetypes(string path)
         {

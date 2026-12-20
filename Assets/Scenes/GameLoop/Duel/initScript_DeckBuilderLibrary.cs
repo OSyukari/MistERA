@@ -14,6 +14,7 @@ public sealed class initScript_DeckBuilderLibrary : MonoBehaviour
     public scr_SelectableText newDeckButton;
 
     [Header("Deck lists")]
+    public GameObject deckEntryPrefab;
     public scr_HoverableText customHeadingLabel;
     public RectTransform customDeckListContent;
     public scr_HoverableText presetHeadingLabel;

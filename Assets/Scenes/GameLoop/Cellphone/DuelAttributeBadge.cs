@@ -24,10 +24,16 @@ public sealed class DuelAttributeBadge : MaskableGraphic
 
     public bool TryColors(CardsDB.CardInfo card, out Color fill, out Color ink)
     {
+        if (card == null) { fill = ink = default; return false; }
+        return TryColors(card.type, card.attribute, out fill, out ink);
+    }
+
+    public bool TryColors(string cardType, CardAttribute attr, out Color fill, out Color ink)
+    {
         BadgeColors colors;
-        if (card.type == "Spell Card") colors = spell;
-        else if (card.type == "Trap Card") colors = trap;
-        else switch (card.attribute)
+        if (cardType == "Spell Card") colors = spell;
+        else if (cardType == "Trap Card") colors = trap;
+        else switch (attr)
         {
             case CardAttribute.DARK: colors = dark; break;
             case CardAttribute.LIGHT: colors = light; break;

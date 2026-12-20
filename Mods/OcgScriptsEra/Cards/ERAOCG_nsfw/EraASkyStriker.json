@@ -72,6 +72,7 @@
           },
           {
             "id": 39713,
+            "eraCharacter": "era_duel_2000",
             "eraocgId": 39713,
             "name": "A-Sky Striker Slave - Raye",
             "type": "Effect Monster",
@@ -95,6 +96,7 @@
           {
             "id": 39714,
             "eraocgId": 39714,
+            "eraCharacter": "era_duel_2001",
             "name": "A-Sky Striker Slave - Roze",
             "type": "Effect Monster",
             "tags": [
@@ -119,6 +121,7 @@
           },
           {
             "id": 139714,
+            "eraCharacter": "era_duel_2001",
             "name": "A-Sky Striker Slave - Roze Clone",
             "type": "Token",
             "typeline": [

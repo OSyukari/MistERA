@@ -1,16 +1,22 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Subsection of Canvas_Duel: floating command menu positioned under the pointer or centered in bounds.
+// Subsection of Canvas_Duel: full-screen overlay containing the click-catcher blocker and floating command menu.
 [DisallowMultipleComponent]
 public sealed class initScript_DuelCommandMenu : MonoBehaviour
 {
+    private static readonly Vector3[] WorldCorners = new Vector3[4];
+
     [Header("Containers")]
     public RectTransform menuBounds;
+    [Tooltip("Full-screen click catcher behind commandPanel inside menuBounds. Blocks interaction outside the command menu.")]
+    public RectTransform dismissOverlay;
     public RectTransform commandPanel;
     public RectTransform commandsPane;
     public RectTransform commandsContent;
     public RectTransform closeInfoRow;
+    [Tooltip("Maximum menu size used when sizing without a ContentSizeFitter.")]
+    public Vector2 maxMenuSize = new Vector2(308f, 412f);
 
     [Tooltip("Short title in the close row (the card name). Hidden when the menu has none.")]
     public scr_HoverableText title;
@@ -21,43 +27,183 @@ public sealed class initScript_DuelCommandMenu : MonoBehaviour
     [Tooltip("Spawned once per command row in commandsContent.")]
     public scr_SelectableText commandButtonPrefab;
 
-    // MenuBounds supplies the maximum size. Measure only after binding rows at their final width.
+    // Measure only after binding rows at their final width. Keeps commandPanel fully inside the visible canvas.
     public void FitMatchCommands(RectTransform decisionTitle, RectTransform cardInfo, Vector2? click)
     {
-        var canvas = (RectTransform)menuBounds.parent;
-        var room = canvas.rect;
-        if (decisionTitle != null && decisionTitle.gameObject.activeSelf)
-            room.yMax = canvas.InverseTransformPoint(decisionTitle.TransformPoint(decisionTitle.rect.min)).y;
-        if (click.HasValue && cardInfo != null)
-            room.xMin = canvas.InverseTransformPoint(cardInfo.TransformPoint(cardInfo.rect.max)).x;
-        float width = Mathf.Min(menuBounds.rect.width, room.width);
-        commandPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+        if (menuBounds == null || commandPanel == null) return;
+        var canvas = menuBounds.parent as RectTransform ?? menuBounds;
+        var visible = InsetForOutline(canvas.rect);
+
         commandsPane.gameObject.SetActive(true);
-        LayoutRebuilder.ForceRebuildLayoutImmediate(commandsContent);
         RectTransform first = null;
         foreach (RectTransform row in commandsContent)
             if (row.gameObject.activeSelf) { first = row; break; }
-        float rows = first == null ? 0 : LayoutUtility.GetPreferredHeight(commandsContent);
         if (first == null)
-        {
             commandsPane.gameObject.SetActive(false);
-            width = Mathf.Min(width, -closeInfoRow.offsetMin.x - closeInfoRow.offsetMax.x);
-            commandPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(commandsContent);
+        bool autoSized = commandPanel.TryGetComponent<ContentSizeFitter>(out var fitter) && fitter.enabled &&
+            (fitter.horizontalFit != ContentSizeFitter.FitMode.Unconstrained ||
+             fitter.verticalFit != ContentSizeFitter.FitMode.Unconstrained);
+        if (autoSized)
+        {
+            LayoutRebuilder.ForceRebuildLayoutImmediate(commandPanel);
         }
-        float height = Mathf.Min(Mathf.Min(menuBounds.rect.height, room.height),
-            commandsPane.offsetMin.y - commandsPane.offsetMax.y + rows);
-        commandPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+        else
+        {
+            float maxWidth = maxMenuSize.x > 0f ? Mathf.Min(maxMenuSize.x, visible.width) : visible.width;
+            float maxHeight = maxMenuSize.y > 0f ? Mathf.Min(maxMenuSize.y, visible.height) : visible.height;
+            float width = maxWidth;
+            commandPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(commandsContent);
+            float rows = first == null ? 0f : LayoutUtility.GetPreferredHeight(commandsContent);
+            if (first == null)
+            {
+                float closeWidth = -closeInfoRow.offsetMin.x - closeInfoRow.offsetMax.x;
+                if (closeWidth > 0f) width = Mathf.Min(width, closeWidth);
+                commandPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            }
+            float height = Mathf.Clamp(
+                commandsPane.offsetMin.y - commandsPane.offsetMax.y + rows,
+                closeInfoRow.rect.height,
+                maxHeight);
+            commandPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(commandPanel);
+        }
+
+        float panelWidth = commandPanel.rect.width;
+        float panelHeight = commandPanel.rect.height;
+
+        var rootCanvas = canvas.GetComponentInParent<Canvas>();
+        Camera cam = rootCanvas != null && rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay
+            ? rootCanvas.worldCamera : null;
+        Vector2 cursor = default;
+        bool hasCursor = click.HasValue &&
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas, click.Value, cam, out cursor);
+
+        var room = visible;
+        if (click.HasValue && cardInfo != null && cardInfo.gameObject.activeInHierarchy)
+        {
+            float sidebarRight = Mathf.Max(room.xMin, RectInCanvas(canvas, cardInfo).xMax);
+            if (room.xMax - sidebarRight >= panelWidth)
+                room.xMin = sidebarRight;
+        }
+
+        if (decisionTitle != null && decisionTitle.gameObject.activeInHierarchy)
+        {
+            if (decisionTitle.parent is RectTransform dtParent)
+                LayoutRebuilder.ForceRebuildLayoutImmediate(dtParent);
+            var titleRect = RectInCanvas(canvas, decisionTitle);
+            float aboveMin = Mathf.Max(room.yMin, titleRect.yMax);
+            float belowMax = Mathf.Min(room.yMax, titleRect.yMin);
+            float above = room.yMax - aboveMin;
+            float below = belowMax - room.yMin;
+
+            bool useAbove = false;
+            bool useBelow = false;
+            if (hasCursor)
+            {
+                if (cursor.y >= titleRect.yMax && above >= panelHeight) useAbove = true;
+                else if (cursor.y <= titleRect.yMin && below >= panelHeight) useBelow = true;
+            }
+            if (!useAbove && !useBelow)
+            {
+                if (above >= below && above >= panelHeight) useAbove = true;
+                else if (below > above && below >= panelHeight) useBelow = true;
+            }
+
+            if (useAbove) room.yMin = aboveMin;
+            else if (useBelow) room.yMax = belowMax;
+        }
+
         var center = room.center;
-        if (click.HasValue && RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            canvas, click.Value, null, out var cursor))
+        if (hasCursor)
         {
             center.x = cursor.x;
             var target = first == null ? closeInfoRow : first;
             var targetCenter = commandPanel.InverseTransformPoint(target.TransformPoint(target.rect.center));
             center.y = cursor.y - targetCenter.y;
         }
-        center.x = Mathf.Clamp(center.x, room.xMin + width / 2, room.xMax - width / 2);
-        center.y = Mathf.Clamp(center.y, room.yMin + height / 2, room.yMax - height / 2);
-        commandPanel.anchoredPosition = center - canvas.rect.center;
+
+        center.x = ClampRange(center.x, room.xMin + panelWidth * 0.5f, room.xMax - panelWidth * 0.5f);
+        center.y = ClampRange(center.y, room.yMin + panelHeight * 0.5f, room.yMax - panelHeight * 0.5f);
+        center.x = ClampRange(center.x, visible.xMin + panelWidth * 0.5f, visible.xMax - panelWidth * 0.5f);
+        center.y = ClampRange(center.y, visible.yMin + panelHeight * 0.5f, visible.yMax - panelHeight * 0.5f);
+
+        MovePanelCenterTo(canvas, center);
+    }
+
+    private void LateUpdate()
+    {
+        if (commandPanel == null || !commandPanel.gameObject.activeInHierarchy || menuBounds == null)
+            return;
+        ClampPanelIntoVisibleCanvas();
+    }
+
+    private void ClampPanelIntoVisibleCanvas()
+    {
+        var canvas = menuBounds.parent as RectTransform ?? menuBounds;
+        var visible = InsetForOutline(canvas.rect);
+        var panelRect = RectInCanvas(canvas, commandPanel);
+
+        float dx = 0f;
+        if (panelRect.width >= visible.width)
+            dx = visible.center.x - panelRect.center.x;
+        else if (panelRect.xMin < visible.xMin)
+            dx = visible.xMin - panelRect.xMin;
+        else if (panelRect.xMax > visible.xMax)
+            dx = visible.xMax - panelRect.xMax;
+
+        float dy = 0f;
+        if (panelRect.height >= visible.height)
+            dy = visible.center.y - panelRect.center.y;
+        else if (panelRect.yMin < visible.yMin)
+            dy = visible.yMin - panelRect.yMin;
+        else if (panelRect.yMax > visible.yMax)
+            dy = visible.yMax - panelRect.yMax;
+
+        if (Mathf.Abs(dx) > 0.01f || Mathf.Abs(dy) > 0.01f)
+            MovePanelCenterTo(canvas, panelRect.center + new Vector2(dx, dy));
+    }
+
+    private Rect InsetForOutline(Rect rect)
+    {
+        float margin = 0f;
+        if (commandPanel.TryGetComponent<UIOutline>(out var outline) &&
+            outline.enabled && outline.Display && outline.Outward && outline.Size > 0f)
+            margin = outline.Size;
+        if (margin > 0f)
+        {
+            if (rect.width > margin * 2f) { rect.xMin += margin; rect.xMax -= margin; }
+            if (rect.height > margin * 2f) { rect.yMin += margin; rect.yMax -= margin; }
+        }
+        return rect;
+    }
+
+    private void MovePanelCenterTo(RectTransform canvas, Vector2 canvasCenter)
+    {
+        Vector3 desiredWorld = canvas.TransformPoint(new Vector3(canvasCenter.x, canvasCenter.y, 0f));
+        Vector3 currentWorld = commandPanel.TransformPoint(commandPanel.rect.center);
+        Vector3 localDelta = menuBounds.InverseTransformVector(desiredWorld - currentWorld);
+        commandPanel.anchoredPosition += new Vector2(localDelta.x, localDelta.y);
+    }
+
+    private static float ClampRange(float value, float min, float max) =>
+        min <= max ? Mathf.Clamp(value, min, max) : (min + max) * 0.5f;
+
+    private static Rect RectInCanvas(RectTransform canvas, RectTransform target)
+    {
+        target.GetWorldCorners(WorldCorners);
+        float xMin = float.PositiveInfinity, yMin = float.PositiveInfinity;
+        float xMax = float.NegativeInfinity, yMax = float.NegativeInfinity;
+        for (int i = 0; i < 4; i++)
+        {
+            Vector3 p = canvas.InverseTransformPoint(WorldCorners[i]);
+            if (p.x < xMin) xMin = p.x;
+            if (p.y < yMin) yMin = p.y;
+            if (p.x > xMax) xMax = p.x;
+            if (p.y > yMax) yMax = p.y;
+        }
+        return Rect.MinMaxRect(xMin, yMin, xMax, yMax);
     }
 }

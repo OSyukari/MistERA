@@ -37,6 +37,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private int continuationTicket;
     private Vector2? menuPoint;
     private bool holdLinkedPreview;
+    private CardPointer hoveredBoardPointer;
     private DuelBoardSelection selection;
     private readonly List<int> gridSlots = new List<int>();
     private static readonly string[] phaseCodes = { "DP", "SP", "MP1", "BP", "MP2", "EP" };
@@ -60,6 +61,11 @@ public abstract partial class scr_Menu_DuelCanvas
         ClearOcgDebugFocus();
     }
 
+    private void RefreshBoardIfLive(bool popupOnly = false)
+    {
+        if (duelHost != null || OcgMatch) DrawBoard(popupOnly);
+    }
+
     private bool CancelBoardInput()
     {
         if (boardWindow is BoardWindow.Pile or BoardWindow.Chain or BoardWindow.Exit or BoardWindow.DebugMenu or BoardWindow.DebugBrowse)
@@ -67,30 +73,30 @@ public abstract partial class scr_Menu_DuelCanvas
             ClearOcgDebugFocus();
             boardWindow = boardWindow == BoardWindow.Exit ? beforeExit :
                 decisionFolded ? BoardWindow.None : decisionWindow;
-            DrawBoard();
+            RefreshBoardIfLive();
             return true;
         }
         if (ocgDebugPlacing)
         {
             ClearOcgDebugFocus();
-            DrawBoard();
+            RefreshBoardIfLive();
             return true;
         }
         if (boardWindow == decisionWindow && decisionWindow != BoardWindow.None)
         {
             decisionFolded = true;
             boardWindow = BoardWindow.None;
-            DrawBoard();
+            RefreshBoardIfLive();
             return true;
         }
         if (boardWindow == BoardWindow.None && selection == null && placement < 0 && pendingPick < 0)
             return false;
         ClearBoardFocus();
-        DrawBoard();
+        RefreshBoardIfLive();
         return true;
     }
 
-    // Right click on an open modal prompt: cancel it when the prompt allows, otherwise fold it.
+    // Right click on an open modal prompt: cancel it when the prompt allows, otherwise do nothing.
     // Callers: the decision blocker, cards in its list, and RightClickBoard while a modal prompt is open.
     private void DismissDecision()
     {
@@ -99,9 +105,7 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             decisionCancel = null;
             cancel();
-            return;
         }
-        CancelBoardInput();
     }
 
     // A popup title button: its text describes the window, a click shows the source card in the sidebar.
@@ -130,13 +134,26 @@ public abstract partial class scr_Menu_DuelCanvas
         BindSourceTitle(picker.pickTitleRow, picker.title, title, tip, newestFirst.Count > 0 ? newestFirst[0] : -1, null);
     }
 
-    // Right click that reached the canvas root.
+    // Right click that reached the canvas root or a board tile.
     private void RightClickBoard()
     {
         bool modal = boardWindow is BoardWindow.Roles or BoardWindow.Position ||
             decisionWindow != BoardWindow.None && boardWindow == decisionWindow;
-        if (modal) DismissDecision();
-        else CancelBoardInput();
+        if (modal)
+        {
+            DismissDecision();
+            return;
+        }
+        if (CancelBoardInput()) return;
+        if (boardWindow == BoardWindow.None && decisionFolded && decisionWindow != BoardWindow.None)
+        {
+            decisionFolded = false;
+            boardWindow = decisionWindow;
+            RefreshBoardIfLive(true);
+            return;
+        }
+        if (boardWindow == BoardWindow.None && decisionCancel != null)
+            DismissDecision();
     }
 
     private static bool CanOpenCardMenu(HashSet<int> sources, int slot, bool busy, bool finished)
@@ -554,7 +571,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 if (picking) { if (legal) Pick(slot); return; }
                 if (known || sources.Contains(slot)) MenuAt(slot);
             }
-            var tile = Tile(row, item.card, title, Click, Reset, liveActor: host.BoardActor(item), liveName: item.name,
+            var tile = Tile(row, item.card, title, Click, RightClickBoard, liveActor: host.BoardActor(item), liveName: item.name,
                 concealed: !known || item.set, boardSlot: slot);
             if (known && !item.set)
             {
@@ -643,7 +660,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 Show(BoardWindow.Pile);
             }
             string label = BoardLabel(zone.ToString()) + "  " + count;
-            var tile = Tile(row, preview < 0 ? null : cards[preview].card, label, OpenPile, Reset,
+            var tile = Tile(row, preview < 0 ? null : cards[preview].card, label, OpenPile, RightClickBoard,
                 liveActor: preview < 0 ? null : host.BoardActor(cards[preview]),
                 liveName: preview < 0 ? null : cards[preview].name,
                 concealed: preview >= 0 && (cards[preview].set || cards[preview].card == null), boardSlot: preview);
@@ -679,7 +696,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (slot >= 0) CardTile(row, slot, frame, legal ? column : -1, assigned);
             else
             {
-                var tile = Tile(row, null, label, () => { if (legal) Place(column, assigned); }, Reset);
+                var tile = Tile(row, null, label, () => { if (legal) Place(column, assigned); }, RightClickBoard);
                 Decorate(tile, frame, "Seal", false, legal, assigned, (placing || picking) && !legal && assigned == 0,
                     label, shared ? owner : seat, zone: zone);
             }
@@ -738,7 +755,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 if (i == 1 || i == 3) ZoneTile(board.sharedZones, -1, CardZone.Monster, i == 1 ? 5 : 6, "EMZ");
                 else
                 {
-                    var blank = Tile(board.sharedZones, null, "", null, Reset);
+                    var blank = Tile(board.sharedZones, null, "", null, RightClickBoard);
                     blank.GetComponent<Image>().enabled = false;
                     Decorate(blank, null, null, false, false, 0, false);
                 }
@@ -808,7 +825,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (links.Count != 0)
                 BindButton(hdr, board.chain, Caption("chain") + " ×" + links.Count, () => Show(BoardWindow.Chain));
         }
-        var dismiss = board.dismissOverlay.gameObject;
+        var dismiss = board.commandMenu.dismissOverlay.gameObject;
         var pointer = dismiss.GetComponent<CardPointer>();
         if (boardWindow == BoardWindow.Command && !CanOpenCardMenu(sources, boardFocus, host.Busy, host.Finished))
             ClearBoardFocus();

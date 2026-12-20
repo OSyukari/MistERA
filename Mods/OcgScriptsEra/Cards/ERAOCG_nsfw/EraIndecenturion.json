@@ -8,6 +8,7 @@
             "id": 59790,
             "eraocgId": 59790,
             "name": "Shadow-Fiend Almirabbit",
+            "eraGender": "Male",
             "type": "Synchro Monster",
             "tags": [
               "Indecenturion",
@@ -100,6 +101,7 @@
             "id": 59793,
             "eraocgId": 59793,
             "name": "Shadow-Fiend Wyvern",
+            "eraGender": "Male",
             "type": "Synchro Monster",
             "tags": [
               "Indecenturion",
@@ -128,6 +130,7 @@
           {
             "id": 159793,
             "name": "Shadow-Fiend Token",
+            "eraGender": "Male",
             "type": "Token",
             "tags": [
               "Indecenturion",

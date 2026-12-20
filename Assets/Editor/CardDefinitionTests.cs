@@ -197,7 +197,12 @@ public class CardDefinitionTests
     public void DeckCopyOverlay()
     {
         EraSaveChecks.CheckCardImageSpritePortrait();
-        new DuelCanvasPrefabChecks().CatalogCardDragParentsGhostToRootCanvasOutsideNestedCanvasAndMask();
+        var prefabChecks = new DuelCanvasPrefabChecks();
+        prefabChecks.CatalogCardDragParentsGhostToRootCanvasOutsideNestedCanvasAndMask();
+        prefabChecks.UILozengeDrawsFourCornerDiamondMeshAndUsesGraphicColor();
+        prefabChecks.DuelCardViewShowsPendulumScalesOnlyInLargeModeForPendulumCards();
+        prefabChecks.DuelCardViewLargeVariantInsetsApertureBelowHeaderAndWiresSidebars();
+        prefabChecks.DuelCardViewAndDetailsReflectLiveOcgCardState();
         RunDeckScreen();
         DeckBuilderTextSearchAndClearQuery();
     }

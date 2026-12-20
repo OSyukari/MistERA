@@ -347,7 +347,7 @@
                 "updates_mod_import_eraocg_title": "选择本地 eraOCG2 目录（或 resources/DUEL 目录）",
                 "updates_mod_import_mdpro3_tip": "从本地 MDPro3 安装目录导入目录内 OCG 卡图、动态卡图与卡框。已存在的卡图将自动跳过。",
                 "updates_mod_import_masterduel_tip": "从本地游戏王 Master Duel 安装目录提取目录内 OCG 卡图到共享决斗卡图目录。已存在的卡图将自动跳过。",
-                "updates_mod_import_eraocg_tip": "从本地 eraOCG2 安装目录导入全部 E.R.A 卡图与角色素材。除非本地 eraOCG2 更新了新素材，否则无需重新导入。",
+                "updates_mod_import_eraocg_tip": "从本地 eraOCG2 安装目录导入全部 E.R.A 卡图与角色素材。除非本地 eraOCG2 更新了新素材，否则无需重新导入。\n从ERAOCG导入比较耗时（需要数分钟）请耐心等待",
                 "updates_mod_import_existing_tip": "当前导入目录：$path$\n重新导入会补充缺失的目录卡图，并自动跳过已存在的卡图。",
                 "updates_status_import_done": "已导入 $n$ 个文件（跳过 $skipped$ 个未变化文件）到 $path$。",
                 "updates_status_import_failed": "素材导入失败：$error$",

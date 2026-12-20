@@ -32,7 +32,13 @@ param(
     [switch]$ComboGpu,
     [switch]$Machina,
     [switch]$DebugRoomPhone,
-    [switch]$HoverableText
+    [switch]$HoverableText,
+    [switch]$TournamentDecks,
+    [switch]$DuelCommandMenu,
+    [switch]$DuelRightClick,
+    [switch]$DuelCardInfoFold,
+    [switch]$DuelHistoryFold,
+    [switch]$DuelLiveCardDisplay
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -69,6 +75,12 @@ if ($DebugRoomPhone) { $testName = 'RemoteCommunicationTests.DebugRoomStart_Gran
 if ($ComboGpu) { $testName = 'CardDefinitionTests.ComboGpuParity' }
 if ($Machina) { $testName = 'CardDefinitionTests.MachinaCards' }
 if ($HoverableText) { $testName = 'EraSaveChecks.HoverableTextBeforeStart' }
+if ($TournamentDecks) { $testName = 'OcgTournamentChecks' }
+if ($DuelCommandMenu) { $testName = 'DuelCanvasPrefabChecks.DuelCommandMenuIntegratesDismissAndStaysFullyVisibleAcrossDecisionStates' }
+if ($DuelRightClick) { $testName = 'DuelCanvasPrefabChecks.DuelRightClickCancelsOpenDecisionDoesNotFoldMandatoryAndUnfoldsFoldedDecision' }
+if ($DuelCardInfoFold) { $testName = 'DuelCanvasPrefabChecks.DuelCardInfoFoldsViaRectMaskPaddingAndExpandsOnCardOrPanelHover' }
+if ($DuelHistoryFold) { $testName = 'DuelCanvasPrefabChecks.DuelHistoryColumnFoldsToDeckHeightAndExpandsOnHover' }
+if ($DuelLiveCardDisplay) { $testName = 'DuelCanvasPrefabChecks.DuelCardViewAndDetailsReflectLiveOcgCardState' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
 
 function Assert-PlainPath([string]$Path) {

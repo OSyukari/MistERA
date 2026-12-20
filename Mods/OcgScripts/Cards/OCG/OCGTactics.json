@@ -426,7 +426,9 @@
             "ocgId": 87746184,
             "eraocgId": 50601,
             "category": 268698116,
+
             "eraGender": "Male",
+            "eraCharacter": "era_duel_1884",
             "references": {
               "cards": [
                 68468459
@@ -520,6 +522,7 @@
             "ocgId": 78397661,
             "eraocgId": 41880,
             "category": 262180,
+            "eraCharacter": "era_duel_1880",
             "eraGender": "Female",
             "references": {
               "cards": [

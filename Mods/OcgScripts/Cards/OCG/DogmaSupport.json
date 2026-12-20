@@ -823,6 +823,7 @@
             "atk": 2500,
             "def": 2500,
             "level": 8,
+            "eraCharacter": "era_duel_1881",
             "eraGender": "Female",
             "abilities": [
               {

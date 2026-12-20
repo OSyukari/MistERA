@@ -1,0 +1,5212 @@
+{
+  "Cards": {
+    "modules": {
+      "TournamentPool": {
+        "order": 819,
+        "data": [
+          {
+            "id": 64865,
+            "ocgId": 64865,
+            "category": 262152,
+            "alternateArt": [
+              64866
+            ],
+            "name": "Cyberse Code Magician",
+            "type": "Effect Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "tags": [
+              "Cyber"
+            ],
+            "archetype": "Cyber",
+            "abilities": []
+          },
+          {
+            "id": 875572,
+            "ocgId": 875572,
+            "eraocgId": 20553,
+            "category": 268697600,
+            "name": "Crowley, the Gifted Magistus",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Magistus"
+            ],
+            "archetype": "Magistus",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 1259915,
+            "ocgId": 1259915,
+            "category": 16,
+            "name": "Sacred Beasts Thunderclap",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "SacredBeast"
+            ],
+            "archetype": "SacredBeast",
+            "abilities": []
+          },
+          {
+            "id": 1280391,
+            "ocgId": 1280391,
+            "eraocgId": 73517,
+            "category": 512,
+            "name": "Advent of Atlantis",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "abilities": []
+          },
+          {
+            "id": 1475311,
+            "ocgId": 1475311,
+            "eraocgId": 70032,
+            "category": 2097420,
+            "name": "Allure of Darkness",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 1621413,
+            "ocgId": 1621413,
+            "eraocgId": 50902,
+            "category": 2147753986,
+            "name": "Dark Requiem Xyz Dragon",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2500,
+            "level": 5,
+            "tags": [
+              "XyzDragon"
+            ],
+            "archetype": "XyzDragon",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 1710647,
+            "ocgId": 1710647,
+            "eraocgId": 20014,
+            "category": 512,
+            "name": "Yoa the Plague Ashtra",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WIND",
+            "atk": 2400,
+            "def": 1500,
+            "level": 7,
+            "tags": [
+              "Ashtra"
+            ],
+            "archetype": "Ashtra",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 1769875,
+            "ocgId": 1769875,
+            "eraocgId": 52805,
+            "category": 262208,
+            "name": "Chimera the King of Phantom Beasts",
+            "type": "Fusion Monster",
+            "race": "Beast",
+            "attribute": "WIND",
+            "atk": 2100,
+            "def": 1800,
+            "level": 6,
+            "tags": [
+              "PhantomBeast"
+            ],
+            "archetype": "PhantomBeast",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 1845204,
+            "ocgId": 1845204,
+            "eraocgId": 70009,
+            "category": 268697600,
+            "name": "Instant Fusion",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "PolymerizationFusion"
+            ],
+            "archetype": "PolymerizationFusion",
+            "abilities": []
+          },
+          {
+            "id": 2220237,
+            "ocgId": 2220237,
+            "name": "Secure Gardna",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "atk": 1000,
+            "linkRating": 1,
+            "linkMarkers": 32,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 2729965,
+            "ocgId": 2729965,
+            "category": 112,
+            "name": "Hey, Space Trunade!",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 2906939,
+            "ocgId": 2906939,
+            "eraocgId": 78210,
+            "category": 536,
+            "name": "Ashtrashen - Gate to the Worlds Beyond",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Ashtra"
+            ],
+            "archetype": "Ashtra",
+            "abilities": []
+          },
+          {
+            "id": 3723262,
+            "ocgId": 3723262,
+            "eraocgId": 34040,
+            "category": 264192,
+            "name": "Wizard @Ignister",
+            "type": "Effect Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Ignister"
+            ],
+            "archetype": "Ignister",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 4026187,
+            "ocgId": 4026187,
+            "eraocgId": 1288,
+            "category": 2168455171,
+            "name": "Teller of Fairy Tails",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "attribute": "EARTH",
+            "atk": 1850,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "FairyTail"
+            ],
+            "archetype": "FairyTail",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 4993187,
+            "ocgId": 4993187,
+            "eraocgId": 41335,
+            "category": 2147745796,
+            "name": "W:P Fancy Ball",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2400,
+            "linkRating": 3,
+            "linkMarkers": 133,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 5043010,
+            "ocgId": 5043010,
+            "eraocgId": 57150,
+            "category": 262160,
+            "alternateArt": [
+              5043011,
+              5043012,
+              5043013
+            ],
+            "name": "Firewall Dragon",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "linkRating": 4,
+            "linkMarkers": 170,
+            "tags": [
+              "Firewall"
+            ],
+            "archetype": "Firewall",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          },
+          {
+            "id": 5848934,
+            "ocgId": 5848934,
+            "eraocgId": 56564,
+            "category": 16,
+            "name": "Serene Psychic Sorceress",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "EARTH",
+            "atk": 2400,
+            "def": 2200,
+            "level": 6,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 6071005,
+            "ocgId": 6071005,
+            "eraocgId": 2052,
+            "category": 262660,
+            "name": "Witchcrafter Marka",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 0,
+            "level": 6,
+            "tags": [
+              "Witchcrafter"
+            ],
+            "archetype": "Witchcrafter",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 6325660,
+            "ocgId": 6325660,
+            "category": 262148,
+            "name": "Dominus Spark",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Dominus"
+            ],
+            "archetype": "Dominus",
+            "abilities": []
+          },
+          {
+            "id": 6387204,
+            "ocgId": 6387204,
+            "eraocgId": 58246,
+            "name": "Number C6: Chronomaly Chaos Atlandis",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 3300,
+            "def": 3300,
+            "level": 7,
+            "tags": [
+              "NumberC",
+              "Chronomaly"
+            ],
+            "archetype": "NumberC",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 6958567,
+            "ocgId": 6958567,
+            "eraocgId": 62048,
+            "category": 268698643,
+            "name": "Witchcrafter Celebration",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Witchcrafter"
+            ],
+            "archetype": "Witchcrafter",
+            "abilities": []
+          },
+          {
+            "id": 7044562,
+            "ocgId": 7044562,
+            "category": 512,
+            "name": "Card of the Soul",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 7293697,
+            "ocgId": 7293697,
+            "category": 516,
+            "name": "Perfect Toon World",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Toon"
+            ],
+            "archetype": "Toon",
+            "abilities": []
+          },
+          {
+            "id": 7428507,
+            "ocgId": 7428507,
+            "eraocgId": 33166,
+            "category": 50593796,
+            "name": "Trirealm Rift Gorging Gorge",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "EARTH",
+            "atk": 2400,
+            "def": 1200,
+            "level": 6,
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 7656689,
+            "ocgId": 7656689,
+            "eraocgId": 12042,
+            "category": 262148,
+            "name": "Genni, the Maid of Endymion",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "WIND",
+            "atk": 300,
+            "def": 500,
+            "level": 1,
+            "tags": [
+              "Endymion",
+              "Witchcrafter"
+            ],
+            "archetype": "Endymion",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 8165596,
+            "ocgId": 8165596,
+            "category": 3238003202,
+            "name": "Number 90: Galaxy-Eyes Photon Lord",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 3000,
+            "level": 8,
+            "tags": [
+              "Number",
+              "Galaxy-Eyes",
+              "Photon"
+            ],
+            "archetype": "Number",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 8240199,
+            "ocgId": 8240199,
+            "eraocgId": 21104,
+            "category": 262664,
+            "name": "Sage with Eyes of Blue",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 1500,
+            "level": 1,
+            "tuner": true,
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 8264361,
+            "ocgId": 8264361,
+            "eraocgId": 41255,
+            "category": 262656,
+            "name": "Dharc the Dark Charmer, Gloomy",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1850,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "Charmer",
+              "FamiliarPossessed"
+            ],
+            "archetype": "Charmer",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 8540055,
+            "ocgId": 8540055,
+            "eraocgId": 33163,
+            "category": 262148,
+            "name": "Trirealm Rift Blizzards",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WATER",
+            "atk": 300,
+            "def": 2000,
+            "level": 3,
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 8576764,
+            "ocgId": 8576764,
+            "category": 270336,
+            "name": "Gluttonous Reptolphin Greethys",
+            "type": "Effect Monster",
+            "race": "Fish",
+            "attribute": "WATER",
+            "atk": 1000,
+            "def": 1000,
+            "level": 3,
+            "tuner": true,
+            "abilities": []
+          },
+          {
+            "id": 8660395,
+            "ocgId": 8660395,
+            "eraocgId": 42043,
+            "category": 1073775633,
+            "name": "Ninaruru, the Magistus Glass Goddess",
+            "type": "XYZ Monster",
+            "race": "Rock",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 2400,
+            "level": 4,
+            "tags": [
+              "Magistus"
+            ],
+            "archetype": "Magistus",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 8915275,
+            "ocgId": 8915275,
+            "category": 262688,
+            "name": "Evil Box",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2300,
+            "def": 2000,
+            "level": 6,
+            "abilities": []
+          },
+          {
+            "id": 9362643,
+            "ocgId": 9362643,
+            "eraocgId": 82280,
+            "category": 1074004256,
+            "name": "The Bright Lights of Raise Moon",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "abilities": []
+          },
+          {
+            "id": 9453320,
+            "ocgId": 9453320,
+            "eraocgId": 41485,
+            "category": 262656,
+            "name": "Abysstrite, the Atlantean Spirit",
+            "type": "XYZ Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 2100,
+            "def": 2800,
+            "level": 7,
+            "tags": [
+              "Atlantean",
+              "Abyss"
+            ],
+            "archetype": "Atlantean",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 9464441,
+            "ocgId": 9464441,
+            "eraocgId": 55526,
+            "category": 2147483665,
+            "name": "Adamancipator Risen - Dragite",
+            "type": "Synchro Monster",
+            "race": "Rock",
+            "attribute": "WATER",
+            "atk": 3000,
+            "def": 2200,
+            "level": 8,
+            "tags": [
+              "Adamancipator"
+            ],
+            "archetype": "Adamancipator",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 9484285,
+            "ocgId": 9484285,
+            "eraocgId": 57543,
+            "category": 1073807392,
+            "name": "Squeeze, the Full Moon of Raise Moon - JACKPOT!",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 1400,
+            "def": 2800,
+            "level": 7,
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 9627299,
+            "ocgId": 9627299,
+            "eraocgId": 28152,
+            "category": 528,
+            "name": "Ichiki Sayori-Hime",
+            "type": "Effect Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 800,
+            "level": 4,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 9763474,
+            "ocgId": 9763474,
+            "eraocgId": 53522,
+            "category": 1057024,
+            "name": "Haggard Lizardose",
+            "type": "Link Monster",
+            "race": "Reptile",
+            "attribute": "WATER",
+            "atk": 800,
+            "linkRating": 2,
+            "linkMarkers": 34,
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 10019086,
+            "ocgId": 10019086,
+            "eraocgId": 53101,
+            "category": 12,
+            "name": "Tri-Brigade Arms Bucephalus II",
+            "type": "Link Monster",
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "atk": 3500,
+            "linkRating": 5,
+            "linkMarkers": 47,
+            "tags": [
+              "Tri-Brigade"
+            ],
+            "archetype": "Tri-Brigade",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 5
+            },
+            "abilities": []
+          },
+          {
+            "id": 10515412,
+            "ocgId": 10515412,
+            "category": 1025,
+            "name": "Lightstorm Dragon",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2700,
+            "def": 3000,
+            "level": 9,
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 10611873,
+            "ocgId": 10611873,
+            "eraocgId": 2284,
+            "category": 262432,
+            "name": "Kulshe, the Beacon of Raise Moon",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 2800,
+            "def": 700,
+            "level": 7,
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 11333460,
+            "ocgId": 11333460,
+            "eraocgId": 2281,
+            "category": 1074012416,
+            "name": "Carol, the Elegance of Raise Moon",
+            "type": "Effect Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 1400,
+            "def": 1400,
+            "level": 7,
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 11443677,
+            "ocgId": 11443677,
+            "eraocgId": 50708,
+            "category": 33817600,
+            "name": "Blue-Eyes Tyrant Dragon",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 3400,
+            "def": 2900,
+            "level": 8,
+            "tags": [
+              "BlueEyes"
+            ],
+            "archetype": "BlueEyes",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 11765832,
+            "ocgId": 11765832,
+            "eraocgId": 53000,
+            "category": 4194560,
+            "name": "Garura, Wings of Resonant Life",
+            "type": "Fusion Monster",
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 2400,
+            "level": 6,
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 12067160,
+            "ocgId": 12067160,
+            "eraocgId": 1678,
+            "category": 2164269056,
+            "name": "Gorgon of Zilofthonia",
+            "type": "Link Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 100,
+            "linkRating": 3,
+            "linkMarkers": 448,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 12172567,
+            "ocgId": 12172567,
+            "eraocgId": 1655,
+            "category": 4096,
+            "name": "Mind Castlin",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 2600,
+            "level": 6,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 12197223,
+            "ocgId": 12197223,
+            "eraocgId": 1725,
+            "category": 17039376,
+            "name": "Shiina, Twin Tempests of Celestial Thunder",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 2900,
+            "def": 1500,
+            "level": 9,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 12845564,
+            "ocgId": 12845564,
+            "category": 262404,
+            "name": "Angelechy Endgame Problem",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "abilities": []
+          },
+          {
+            "id": 12975671,
+            "ocgId": 12975671,
+            "eraocgId": 26211,
+            "category": 264704,
+            "name": "First Penguin",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WATER",
+            "atk": 100,
+            "def": 100,
+            "level": 1,
+            "tags": [
+              "Penguin"
+            ],
+            "archetype": "Penguin",
+            "abilities": []
+          },
+          {
+            "id": 13068112,
+            "ocgId": 13068112,
+            "category": 262688,
+            "name": "Angelechy Strategy Score",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "abilities": []
+          },
+          {
+            "id": 13117073,
+            "ocgId": 13117073,
+            "eraocgId": 52075,
+            "category": 16778256,
+            "name": "Barricadeborg Blocker",
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 1000,
+            "linkRating": 2,
+            "linkMarkers": 10,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 13203964,
+            "ocgId": 13203964,
+            "category": 54525954,
+            "name": "Perfectron Hydradrive Dragon",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "EARTH",
+            "atk": 5000,
+            "linkRating": 5,
+            "linkMarkers": 47,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 5
+            },
+            "abilities": []
+          },
+          {
+            "id": 13959634,
+            "ocgId": 13959634,
+            "eraocgId": 35339,
+            "category": 64,
+            "name": "Moulinglacia the Elemental Lord",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 2800,
+            "def": 2200,
+            "level": 8,
+            "tags": [
+              "ElementalLord"
+            ],
+            "archetype": "ElementalLord",
+            "abilities": []
+          },
+          {
+            "id": 14816857,
+            "ocgId": 14816857,
+            "eraocgId": 26521,
+            "category": 262660,
+            "name": "Tri-Brigade Nervall",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 0,
+            "def": 2000,
+            "level": 1,
+            "tags": [
+              "Tri-Brigade"
+            ],
+            "archetype": "Tri-Brigade",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 14883228,
+            "ocgId": 14883228,
+            "category": 1,
+            "name": "Typhoon",
+            "type": "Trap Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 14965712,
+            "ocgId": 14965712,
+            "eraocgId": 11700,
+            "category": 270848,
+            "alternateArt": [
+              14965713
+            ],
+            "name": "Kuriboh - Multiply!",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 200,
+            "level": 1,
+            "tags": [
+              "Kuriboh"
+            ],
+            "archetype": "Kuriboh",
+            "abilities": []
+          },
+          {
+            "id": 15291624,
+            "ocgId": 15291624,
+            "eraocgId": 55541,
+            "category": 16777220,
+            "name": "Thunder Dragon Colossus",
+            "type": "Fusion Monster",
+            "race": "Thunder",
+            "attribute": "DARK",
+            "atk": 2600,
+            "def": 2400,
+            "level": 8,
+            "tags": [
+              "ThunderDragon"
+            ],
+            "archetype": "ThunderDragon",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 16195942,
+            "ocgId": 16195942,
+            "eraocgId": 50900,
+            "category": 8192,
+            "alternateArt": [
+              16195943
+            ],
+            "name": "Dark Rebellion Xyz Dragon",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "Rebellion",
+              "XyzDragon"
+            ],
+            "archetype": "Rebellion",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 16237004,
+            "ocgId": 16237004,
+            "category": 1074004992,
+            "name": "Shamanite Shamanknight",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 1700,
+            "def": 2400,
+            "level": 3,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 16246535,
+            "ocgId": 16246535,
+            "eraocgId": 56554,
+            "category": 537133056,
+            "name": "Silent Psychic Magician",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "EARTH",
+            "atk": 2400,
+            "def": 500,
+            "level": 5,
+            "tuner": true,
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 17020474,
+            "ocgId": 17020474,
+            "eraocgId": 54027,
+            "category": 263220,
+            "name": "Ashtraja Susanoo",
+            "type": "Synchro Monster",
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "atk": 3300,
+            "def": 0,
+            "level": 9,
+            "tags": [
+              "Ashtra"
+            ],
+            "archetype": "Ashtra",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 17080584,
+            "ocgId": 17080584,
+            "eraocgId": 1480,
+            "category": 262912,
+            "name": "Abyssrhine, the Atlantean Spirit",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1600,
+            "def": 1600,
+            "level": 3,
+            "tags": [
+              "Atlantean",
+              "Mermail"
+            ],
+            "archetype": "Atlantean",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 17412721,
+            "ocgId": 17412721,
+            "eraocgId": 54495,
+            "category": 262144,
+            "name": "Elder Entity Norden",
+            "type": "Fusion Monster",
+            "race": "Fairy",
+            "attribute": "WATER",
+            "atk": 2000,
+            "def": 2200,
+            "level": 4,
+            "tags": [
+              "ElderEntity"
+            ],
+            "archetype": "ElderEntity",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 17725109,
+            "ocgId": 17725109,
+            "eraocgId": 72132,
+            "category": 268697600,
+            "name": "Roar of the Blue-Eyed Dragons",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 17782288,
+            "ocgId": 17782288,
+            "category": 262176,
+            "name": "Angelechy Problem",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "abilities": []
+          },
+          {
+            "id": 17947697,
+            "ocgId": 17947697,
+            "eraocgId": 1021,
+            "category": 262656,
+            "name": "Maiden of White",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tuner": true,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 18494511,
+            "ocgId": 18494511,
+            "eraocgId": 11902,
+            "category": 786432,
+            "name": "Icejade Ran Aegirine",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 2500,
+            "level": 7,
+            "tuner": true,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "eraGender": "Female",
+            "generatedCards": [
+              18494512
+            ],
+            "abilities": []
+          },
+          {
+            "id": 18494512,
+            "ocgId": 18494512,
+            "name": "Icejade Token",
+            "type": "Token",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 0,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "abilities": []
+          },
+          {
+            "id": 18789533,
+            "ocgId": 18789533,
+            "eraocgId": 34002,
+            "category": 262144,
+            "name": "Dotscaper",
+            "type": "Effect Monster",
+            "race": "Cyberse",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 2100,
+            "level": 1,
+            "abilities": []
+          },
+          {
+            "id": 19144622,
+            "ocgId": 19144622,
+            "eraocgId": 1285,
+            "category": 262656,
+            "name": "Fairy Tail - Matchgiru",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1850,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "FairyTail"
+            ],
+            "archetype": "FairyTail",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 19326613,
+            "ocgId": 19326613,
+            "eraocgId": 61281,
+            "category": 263168,
+            "name": "Once Upon a Fairy Tail",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "FairyTail"
+            ],
+            "archetype": "FairyTail",
+            "abilities": []
+          },
+          {
+            "id": 20714553,
+            "ocgId": 20714553,
+            "eraocgId": 50120,
+            "category": 16,
+            "name": "Endymion, the Crescent Magistus",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1850,
+            "linkRating": 2,
+            "linkMarkers": 12,
+            "tags": [
+              "Magistus",
+              "Endymion"
+            ],
+            "archetype": "Magistus",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 21565445,
+            "ocgId": 21565445,
+            "eraocgId": 35110,
+            "category": 262656,
+            "name": "Neptabyss, the Atlantean Prince",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 800,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Atlantean",
+              "Abyss"
+            ],
+            "archetype": "Atlantean",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 22446869,
+            "ocgId": 22446869,
+            "eraocgId": 35121,
+            "category": 262656,
+            "name": "Mermail Abyssteus",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1700,
+            "def": 2400,
+            "level": 7,
+            "tags": [
+              "Mermail",
+              "Abyss"
+            ],
+            "archetype": "Mermail",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 22623509,
+            "ocgId": 22623509,
+            "eraocgId": 12040,
+            "category": 270848,
+            "name": "Verre, the Maid of Endymion",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "Endymion",
+              "Witchcrafter"
+            ],
+            "archetype": "Endymion",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 22734799,
+            "ocgId": 22734799,
+            "category": 262208,
+            "name": "Summoner of the Sacred Beasts",
+            "type": "Effect Monster",
+            "race": "Thunder",
+            "attribute": "LIGHT",
+            "atk": 2300,
+            "def": 3000,
+            "level": 8,
+            "tags": [
+              "SacredBeast"
+            ],
+            "archetype": "SacredBeast",
+            "abilities": []
+          },
+          {
+            "id": 23856331,
+            "ocgId": 23856331,
+            "category": 8769,
+            "name": "Inferno of the Sacred Beasts - Uria, Lord of Searing Flames",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "FIRE",
+            "atk": 0,
+            "def": 0,
+            "level": 10,
+            "tags": [
+              "SacredBeast"
+            ],
+            "archetype": "SacredBeast",
+            "abilities": []
+          },
+          {
+            "id": 24203749,
+            "ocgId": 24203749,
+            "eraocgId": 23019,
+            "category": 2147485699,
+            "alternateArt": [
+              24203750
+            ],
+            "name": "The Great Gallant Bandit",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "WIND",
+            "atk": 2500,
+            "def": 2000,
+            "level": 10,
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 24361622,
+            "ocgId": 24361622,
+            "eraocgId": 50830,
+            "category": 262160,
+            "name": "Hieratic Seal of the Heavenly Spheres",
+            "type": "Link Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "Hieratic"
+            ],
+            "archetype": "Hieratic",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 24382602,
+            "ocgId": 24382602,
+            "eraocgId": 72130,
+            "category": 8704,
+            "name": "Mausoleum of White",
+            "type": "Spell Card",
+            "race": "Field",
+            "abilities": []
+          },
+          {
+            "id": 24461358,
+            "ocgId": 24461358,
+            "eraocgId": 70046,
+            "category": 528,
+            "name": "Ragged Records of Rites",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 24749710,
+            "ocgId": 24749710,
+            "eraocgId": 92008,
+            "category": 262736,
+            "name": "Mind Shuffle",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "abilities": []
+          },
+          {
+            "id": 24842059,
+            "ocgId": 24842059,
+            "eraocgId": 57000,
+            "category": 2147745796,
+            "name": "Linguriboh",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 300,
+            "linkRating": 1,
+            "linkMarkers": 1,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 24902348,
+            "ocgId": 24902348,
+            "category": 270336,
+            "name": "Archidux, the Squid Sorcerer",
+            "type": "Link Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1500,
+            "linkRating": 2,
+            "linkMarkers": 34,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 25224340,
+            "ocgId": 25224340,
+            "eraocgId": 73607,
+            "category": 262284,
+            "name": "Nightmare Hands",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "abilities": []
+          },
+          {
+            "id": 25538345,
+            "ocgId": 25538345,
+            "eraocgId": 23402,
+            "category": 262156,
+            "name": "The Phantom Knights of Torn Scales",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 600,
+            "def": 1600,
+            "level": 3,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 25542642,
+            "ocgId": 25542642,
+            "eraocgId": 92341,
+            "category": 2147811332,
+            "alternateArt": [
+              25542643
+            ],
+            "name": "Phantom Knights' Fog Blade",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "PhantomKnights"
+            ],
+            "archetype": "PhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 26237713,
+            "ocgId": 26237713,
+            "category": 512,
+            "name": "Pendulum Treasure",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Pendulum"
+            ],
+            "archetype": "Pendulum",
+            "abilities": []
+          },
+          {
+            "id": 26692769,
+            "ocgId": 26692769,
+            "eraocgId": 51751,
+            "category": 523,
+            "name": "The Phantom Knights of Rusty Bardiche",
+            "type": "Link Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 2100,
+            "linkRating": 3,
+            "linkMarkers": 37,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 27412542,
+            "ocgId": 27412542,
+            "eraocgId": 61440,
+            "category": 262656,
+            "name": "Abomination's Prison",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 27632520,
+            "ocgId": 27632520,
+            "eraocgId": 1286,
+            "category": 33816712,
+            "name": "Fairy Tail - Wiccat",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1850,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "FairyTail"
+            ],
+            "archetype": "FairyTail",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 28776350,
+            "ocgId": 28776350,
+            "eraocgId": 1432,
+            "category": 16,
+            "name": "Akashic Magician",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1700,
+            "linkRating": 2,
+            "linkMarkers": 130,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 28781003,
+            "ocgId": 28781003,
+            "eraocgId": 51752,
+            "category": 1074003970,
+            "name": "Raider's Knight",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "ThePhantomKnights",
+              "Raidraptor"
+            ],
+            "archetype": "ThePhantomKnights",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 28904860,
+            "ocgId": 28904860,
+            "category": 16777220,
+            "name": "Angelechy Bastion",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 29095457,
+            "ocgId": 29095457,
+            "eraocgId": 70141,
+            "category": 2147483652,
+            "name": "Primite Drillbeam",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Primite"
+            ],
+            "archetype": "Primite",
+            "abilities": []
+          },
+          {
+            "id": 30118811,
+            "ocgId": 30118811,
+            "eraocgId": 11200,
+            "category": 262656,
+            "name": "Backup @Ignister",
+            "type": "Effect Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 800,
+            "level": 3,
+            "tuner": true,
+            "tags": [
+              "Ignister"
+            ],
+            "archetype": "Ignister",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 30397786,
+            "ocgId": 30397786,
+            "eraocgId": 21114,
+            "category": 2147745794,
+            "alternateArt": [
+              30397787
+            ],
+            "name": "Blue-Eyes White Dragon, the White Phantom Beast",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "PhantomBeast",
+              "BlueEyes"
+            ],
+            "archetype": "PhantomBeast",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 30581601,
+            "ocgId": 30581601,
+            "eraocgId": 52585,
+            "category": 537133056,
+            "alternateArt": [
+              30581602
+            ],
+            "name": "Yummy★Snatchy",
+            "type": "Link Monster",
+            "race": "Beast",
+            "attribute": "LIGHT",
+            "atk": 600,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "tags": [
+              "Yummy"
+            ],
+            "archetype": "Yummy",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 30674956,
+            "ocgId": 30674956,
+            "eraocgId": 41251,
+            "category": 262656,
+            "name": "Wynn the Wind Charmer, Verdant",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "WIND",
+            "atk": 1850,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "Charmer",
+              "FamiliarPossessed"
+            ],
+            "archetype": "Charmer",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 31114334,
+            "ocgId": 31114334,
+            "category": 536928256,
+            "name": "Assault Blackwing - Kusanagi the Gathering Storm",
+            "type": "Synchro Monster",
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 1000,
+            "level": 9,
+            "tags": [
+              "AssaultBlackwing"
+            ],
+            "archetype": "AssaultBlackwing",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 32236916,
+            "ocgId": 32236916,
+            "category": 512,
+            "name": "Rainbow Bridge Bifrost",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 32353566,
+            "ocgId": 32353566,
+            "eraocgId": 62049,
+            "category": 576,
+            "name": "Witchcrafter Walpurgis",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Witchcrafter"
+            ],
+            "archetype": "Witchcrafter",
+            "abilities": []
+          },
+          {
+            "id": 32995276,
+            "ocgId": 32995276,
+            "eraocgId": 57170,
+            "category": 288,
+            "name": "Link Disciple",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "LIGHT",
+            "atk": 500,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 33113958,
+            "ocgId": 33113958,
+            "eraocgId": 57312,
+            "name": "LeVirtue Dragon",
+            "type": "XYZ Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 2000,
+            "def": 0,
+            "level": 3,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 33166263,
+            "ocgId": 33166263,
+            "eraocgId": 50139,
+            "category": 2097156,
+            "name": "Hyperinvoked Aeon",
+            "type": "Fusion Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3800,
+            "def": 3200,
+            "level": 10,
+            "tags": [
+              "Invoked"
+            ],
+            "archetype": "Invoked",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 33467872,
+            "ocgId": 33467872,
+            "eraocgId": 57546,
+            "category": 2367488,
+            "name": "Deep Sea Repetiteur",
+            "type": "Synchro Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 1800,
+            "def": 1500,
+            "level": 5,
+            "tuner": true,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 33599853,
+            "ocgId": 33599853,
+            "eraocgId": 72023,
+            "category": 263188,
+            "name": "Light and Darkness Ritual",
+            "type": "Spell Card",
+            "race": "Ritual",
+            "abilities": []
+          },
+          {
+            "id": 33698022,
+            "ocgId": 33698022,
+            "eraocgId": 50571,
+            "category": 16,
+            "name": "Black Rose Moonlight Dragon",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2400,
+            "def": 1800,
+            "level": 7,
+            "tags": [
+              "Rose"
+            ],
+            "archetype": "Rose",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 33700664,
+            "ocgId": 33700664,
+            "eraocgId": 73325,
+            "category": 1024,
+            "name": "Trirealm Rift Vilvortex",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 33781156,
+            "ocgId": 33781156,
+            "eraocgId": 11890,
+            "category": 2056,
+            "name": "Tri-Brigade Arms Mouser",
+            "type": "Link Monster",
+            "race": "Beast",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "Tri-Brigade"
+            ],
+            "archetype": "Tri-Brigade",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 33822112,
+            "ocgId": 33822112,
+            "eraocgId": 33167,
+            "category": 263460,
+            "name": "Trirealm Rift Savage Storms",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 2100,
+            "def": 2800,
+            "level": 7,
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 34041788,
+            "ocgId": 34041788,
+            "category": 262656,
+            "name": "Empire of Endymion",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Endymion"
+            ],
+            "archetype": "Endymion",
+            "abilities": []
+          },
+          {
+            "id": 34242278,
+            "ocgId": 34242278,
+            "eraocgId": 23230,
+            "category": 768,
+            "name": "Noble Knight's Shield-Bearer",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 1300,
+            "level": 4,
+            "tags": [
+              "Noble Knight"
+            ],
+            "archetype": "Noble Knight",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 34293667,
+            "ocgId": 34293667,
+            "eraocgId": 90350,
+            "name": "Ice Barrier",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "IceBarrier"
+            ],
+            "archetype": "IceBarrier",
+            "abilities": []
+          },
+          {
+            "id": 34298391,
+            "ocgId": 34298391,
+            "category": 2147483648,
+            "name": "Mind Scan",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "abilities": []
+          },
+          {
+            "id": 34314989,
+            "ocgId": 34314989,
+            "category": 17039376,
+            "name": "Dark-Eyes Illusionist Faceless Mage",
+            "type": "Effect Monster",
+            "race": "Illusion",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 4,
+            "abilities": []
+          },
+          {
+            "id": 34645790,
+            "ocgId": 34645790,
+            "eraocgId": 33164,
+            "category": 262148,
+            "name": "Trirealm Rift Blaze",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "FIRE",
+            "atk": 1700,
+            "def": 400,
+            "level": 4,
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 35103106,
+            "ocgId": 35103106,
+            "eraocgId": 53532,
+            "category": 2181038080,
+            "name": "Evolzar Lars",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 2500,
+            "def": 1500,
+            "level": 6,
+            "tags": [
+              "Evolzar"
+            ],
+            "archetype": "Evolzar",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 35761342,
+            "ocgId": 35761342,
+            "eraocgId": 33161,
+            "category": 263172,
+            "name": "Trirealm Rift Hollows",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "DARK",
+            "atk": 100,
+            "def": 1000,
+            "level": 1,
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 35877582,
+            "ocgId": 35877582,
+            "eraocgId": 54255,
+            "category": 12288,
+            "name": "Aiwass, the Magistus Spell Spirit",
+            "type": "Fusion Monster",
+            "race": "Fiend",
+            "attribute": "WIND",
+            "atk": 2000,
+            "def": 2800,
+            "level": 8,
+            "tags": [
+              "Magistus"
+            ],
+            "archetype": "Magistus",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 36426778,
+            "ocgId": 36426778,
+            "eraocgId": 23401,
+            "category": 262664,
+            "name": "The Phantom Knights of Silent Boots",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 200,
+            "def": 1200,
+            "level": 3,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 37092104,
+            "ocgId": 37092104,
+            "eraocgId": 35141,
+            "category": 2147745792,
+            "name": "Monster Arms of Atlantis",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 1200,
+            "level": 4,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 37104630,
+            "ocgId": 37104630,
+            "eraocgId": 35113,
+            "category": 1048579,
+            "name": "Atlantean Heavy Infantry",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 0,
+            "def": 1600,
+            "level": 2,
+            "tags": [
+              "Atlantean"
+            ],
+            "archetype": "Atlantean",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 37192109,
+            "ocgId": 37192109,
+            "eraocgId": 56556,
+            "category": 1028,
+            "name": "PSY-Framelord Zeta",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 1800,
+            "level": 7,
+            "tags": [
+              "PSY-Frame"
+            ],
+            "archetype": "PSY-Frame",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 37260677,
+            "ocgId": 37260677,
+            "eraocgId": 50124,
+            "category": 2147483651,
+            "name": "Zoroa, the Magistus Verethragna",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "atk": 2900,
+            "def": 2900,
+            "level": 8,
+            "tags": [
+              "Magistus"
+            ],
+            "archetype": "Magistus",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 37458564,
+            "ocgId": 37458564,
+            "eraocgId": 41203,
+            "category": 262656,
+            "alternateArt": [
+              37458565
+            ],
+            "name": "Cyberse Contract Witch",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 800,
+            "linkRating": 2,
+            "linkMarkers": 3,
+            "tags": [
+              "Cyber"
+            ],
+            "archetype": "Cyber",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 37706769,
+            "ocgId": 37706769,
+            "eraocgId": 54528,
+            "category": 3584,
+            "name": "The Executor of the Underworld - Pluto",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 2300,
+            "def": 0,
+            "level": 5,
+            "tuner": true,
+            "tags": [
+              "TheAgent"
+            ],
+            "archetype": "TheAgent",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 37839434,
+            "ocgId": 37839434,
+            "eraocgId": 81777,
+            "category": 2684616704,
+            "name": "Ashtra's Domain",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Ashtra"
+            ],
+            "archetype": "Ashtra",
+            "abilities": []
+          },
+          {
+            "id": 38114652,
+            "ocgId": 38114652,
+            "eraocgId": 1777,
+            "category": 536872448,
+            "name": "Mikumari the Banisher Ashtra",
+            "type": "Effect Monster",
+            "race": "Wyrm",
+            "attribute": "WATER",
+            "atk": 2000,
+            "def": 2500,
+            "level": 7,
+            "tags": [
+              "Ashtra"
+            ],
+            "archetype": "Ashtra",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 38331244,
+            "ocgId": 38331244,
+            "eraocgId": 28033,
+            "category": 2560,
+            "name": "Akasuna the Battle Ashtra",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "atk": 3000,
+            "def": 300,
+            "level": 8,
+            "tags": [
+              "Ashtra"
+            ],
+            "archetype": "Ashtra",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 38391684,
+            "ocgId": 38391684,
+            "eraocgId": 73515,
+            "name": "Atlantis, City of the Sea Dragon",
+            "type": "Spell Card",
+            "race": "Field",
+            "abilities": []
+          },
+          {
+            "id": 38776201,
+            "ocgId": 38776201,
+            "category": 576,
+            "name": "Sacred Beasts Released",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "SacredBeast"
+            ],
+            "archetype": "SacredBeast",
+            "abilities": []
+          },
+          {
+            "id": 38943357,
+            "ocgId": 38943357,
+            "eraocgId": 76030,
+            "category": 67109376,
+            "name": "Spell Power Mastery",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 39138610,
+            "ocgId": 39138610,
+            "eraocgId": 57038,
+            "category": 2147753984,
+            "name": "Allied Code Talker @Ignister",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2300,
+            "linkRating": 5,
+            "linkMarkers": 47,
+            "tags": [
+              "CodeTalker",
+              "Ignister"
+            ],
+            "archetype": "CodeTalker",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 5
+            },
+            "abilities": []
+          },
+          {
+            "id": 40041559,
+            "ocgId": 40041559,
+            "eraocgId": 1738,
+            "category": 1311760,
+            "name": "Genia of the Ring",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "EARTH",
+            "atk": 1850,
+            "def": 1850,
+            "level": 4,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 40366667,
+            "ocgId": 40366667,
+            "category": 2147483651,
+            "alternateArt": [
+              40366668
+            ],
+            "name": "Dominus Impulse",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Dominus"
+            ],
+            "archetype": "Dominus",
+            "abilities": []
+          },
+          {
+            "id": 41350417,
+            "ocgId": 41350417,
+            "eraocgId": 72006,
+            "category": 262656,
+            "alternateArt": [
+              41350418
+            ],
+            "name": "Dark Magical Curtain",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Prophecy"
+            ],
+            "archetype": "Prophecy",
+            "abilities": []
+          },
+          {
+            "id": 41570943,
+            "ocgId": 41570943,
+            "eraocgId": 57556,
+            "category": 262152,
+            "name": "Azure Ocean Dragon Lord - Neo-Daedalus Rage",
+            "type": "Link Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 2900,
+            "linkRating": 4,
+            "linkMarkers": 135,
+            "tags": [
+              "Daedalus"
+            ],
+            "archetype": "Daedalus",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          },
+          {
+            "id": 41999284,
+            "ocgId": 41999284,
+            "eraocgId": 54010,
+            "category": 270336,
+            "name": "Linkuriboh",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 300,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "tags": [
+              "Kuriboh"
+            ],
+            "archetype": "Kuriboh",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 42097666,
+            "ocgId": 42097666,
+            "eraocgId": 50707,
+            "category": 262664,
+            "name": "Spirit with Eyes of Blue",
+            "type": "Link Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 300,
+            "linkRating": 1,
+            "linkMarkers": 1,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 42410161,
+            "ocgId": 42410161,
+            "category": 516,
+            "name": "Angelechy Shatranga",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 0,
+            "level": 10,
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 42544773,
+            "ocgId": 42544773,
+            "eraocgId": 20554,
+            "category": 8704,
+            "name": "Spenta, the Magistus Sealer",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1000,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Magistus"
+            ],
+            "archetype": "Magistus",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 43219114,
+            "ocgId": 43219114,
+            "eraocgId": 90101,
+            "category": 262147,
+            "name": "Majesty of the White Dragons",
+            "type": "Trap Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 43321985,
+            "ocgId": 43321985,
+            "eraocgId": 50561,
+            "category": 768,
+            "name": "Ancient Fairy Life Dragon",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 3300,
+            "level": 8,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 43419178,
+            "ocgId": 43419178,
+            "eraocgId": 41777,
+            "category": 1032,
+            "name": "Ashtraya Mikumari-no-Mikoto",
+            "type": "Synchro Monster",
+            "race": "Wyrm",
+            "attribute": "WATER",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Ashtra"
+            ],
+            "archetype": "Ashtra",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 44694191,
+            "ocgId": 44694191,
+            "eraocgId": 36009,
+            "category": 18087944,
+            "name": "Fleeting Phantom Mask Master",
+            "type": "Effect Monster",
+            "race": "Illusion",
+            "attribute": "EARTH",
+            "atk": 2400,
+            "def": 0,
+            "level": 8,
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 45536531,
+            "ocgId": 45536531,
+            "category": 512,
+            "name": "Funny Dark Rabbit",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "DARK",
+            "atk": 1100,
+            "def": 1500,
+            "level": 4,
+            "abilities": []
+          },
+          {
+            "id": 45725480,
+            "ocgId": 45725480,
+            "category": 256,
+            "name": "Sacred Sword of Seven Stars",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 45819647,
+            "ocgId": 45819647,
+            "eraocgId": 42049,
+            "category": 67371008,
+            "name": "Selene, Queen of the Master Magicians",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1850,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 46072770,
+            "ocgId": 46072770,
+            "eraocgId": 23405,
+            "category": 1074004480,
+            "name": "The Phantom Knights of Decayed Cloak",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 300,
+            "level": 3,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 46772449,
+            "ocgId": 46772449,
+            "eraocgId": 54314,
+            "category": 2,
+            "name": "Evilswarm Exciton Knight",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 1900,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 46947713,
+            "ocgId": 46947713,
+            "eraocgId": 57105,
+            "category": 270336,
+            "name": "Transcode Talker",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "EARTH",
+            "atk": 2300,
+            "linkRating": 3,
+            "linkMarkers": 162,
+            "tags": [
+              "CodeTalker"
+            ],
+            "archetype": "CodeTalker",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 46983930,
+            "ocgId": 46983930,
+            "eraocgId": 62281,
+            "category": 256,
+            "name": "Stars of Raise Moon",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "abilities": []
+          },
+          {
+            "id": 47163170,
+            "ocgId": 47163170,
+            "eraocgId": 53103,
+            "category": 262688,
+            "name": "Tri-Brigade Bearbrumm the Rampant Rampager",
+            "type": "Link Monster",
+            "race": "Beast",
+            "attribute": "FIRE",
+            "atk": 1700,
+            "linkRating": 2,
+            "linkMarkers": 12,
+            "tags": [
+              "Tri-Brigade"
+            ],
+            "archetype": "Tri-Brigade",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 47605577,
+            "ocgId": 47605577,
+            "eraocgId": 35051,
+            "category": 1073742080,
+            "name": "Squeeze, the New Moon of Raise Moon",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 700,
+            "def": 1400,
+            "level": 7,
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "abilities": []
+          },
+          {
+            "id": 47828069,
+            "ocgId": 47828069,
+            "eraocgId": 2282,
+            "category": 1074004224,
+            "name": "Lapi, the Wings of Raise Moon",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "EARTH",
+            "atk": 700,
+            "def": 2100,
+            "level": 7,
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 48130397,
+            "ocgId": 48130397,
+            "eraocgId": 70010,
+            "category": 268697608,
+            "alternateArt": [
+              48130398
+            ],
+            "name": "Super Polymerization",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "PolymerizationFusion"
+            ],
+            "archetype": "PolymerizationFusion",
+            "abilities": []
+          },
+          {
+            "id": 48340269,
+            "ocgId": 48340269,
+            "category": 2147483660,
+            "name": "Angelechy Verdict",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "abilities": []
+          },
+          {
+            "id": 49105782,
+            "ocgId": 49105782,
+            "eraocgId": 53035,
+            "category": 9248,
+            "name": "Hraesvelgr, the Desperate Doom Eagle",
+            "type": "Link Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 2400,
+            "linkRating": 3,
+            "linkMarkers": 133,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 49238328,
+            "ocgId": 49238328,
+            "eraocgId": 70021,
+            "category": 260,
+            "alternateArt": [
+              49238329
+            ],
+            "name": "Pot of Extravagance",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 50147815,
+            "ocgId": 50147815,
+            "category": 2416181251,
+            "name": "Sacred Beasts Combined Assault",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "SacredBeast"
+            ],
+            "archetype": "SacredBeast",
+            "abilities": []
+          },
+          {
+            "id": 50251045,
+            "ocgId": 50251045,
+            "category": 4194880,
+            "name": "Calamity of the Sacred Beasts - Hamon, Lord of Striking Thunder",
+            "type": "Effect Monster",
+            "race": "Thunder",
+            "attribute": "LIGHT",
+            "atk": 4000,
+            "def": 4000,
+            "level": 10,
+            "tags": [
+              "SacredBeast"
+            ],
+            "archetype": "SacredBeast",
+            "abilities": []
+          },
+          {
+            "id": 50284408,
+            "ocgId": 50284408,
+            "category": 140,
+            "name": "Angelechy Castellan",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2000,
+            "def": 2500,
+            "level": 7,
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 50793215,
+            "ocgId": 50793215,
+            "eraocgId": 57545,
+            "category": 33818144,
+            "name": "Deep Sea Prima Donna",
+            "type": "Synchro Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 2700,
+            "level": 7,
+            "tuner": true,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 52145422,
+            "ocgId": 52145422,
+            "eraocgId": 55550,
+            "category": 2147745795,
+            "name": "Graydle Dragon",
+            "type": "Synchro Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 3000,
+            "def": 2000,
+            "level": 8,
+            "tags": [
+              "Graydle"
+            ],
+            "archetype": "Graydle",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 52159691,
+            "ocgId": 52159691,
+            "eraocgId": 26611,
+            "category": 1074003968,
+            "name": "Raider's Wing",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "ThePhantomKnights",
+              "Raidraptor"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 52445243,
+            "ocgId": 52445243,
+            "category": 536871171,
+            "name": "Tri-Edge Master",
+            "type": "Synchro Monster",
+            "race": "Warrior",
+            "attribute": "LIGHT",
+            "atk": 2100,
+            "def": 1800,
+            "level": 6,
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 52698008,
+            "ocgId": 52698008,
+            "eraocgId": 1202,
+            "category": 16777732,
+            "name": "Cyberse Wicckid",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 800,
+            "linkRating": 2,
+            "linkMarkers": 6,
+            "tags": [
+              "Cyber"
+            ],
+            "archetype": "Cyber",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 53085623,
+            "ocgId": 53085623,
+            "category": 262144,
+            "name": "Mermail Shadow Squad",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 0,
+            "def": 1900,
+            "level": 3,
+            "tags": [
+              "Mermail",
+              "Atlantean"
+            ],
+            "archetype": "Mermail",
+            "abilities": []
+          },
+          {
+            "id": 53904087,
+            "ocgId": 53904087,
+            "eraocgId": 54580,
+            "category": 288,
+            "name": "Rahamu, Envoy of the Sacred Tome",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 1400,
+            "linkRating": 2,
+            "linkMarkers": 12,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 54171327,
+            "ocgId": 54171327,
+            "category": 2147488256,
+            "name": "Angelechy Disturbance",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "abilities": []
+          },
+          {
+            "id": 54757758,
+            "ocgId": 54757758,
+            "eraocgId": 50660,
+            "name": "Mudragon of the Swamp",
+            "type": "Fusion Monster",
+            "race": "Wyrm",
+            "attribute": "WATER",
+            "atk": 1900,
+            "def": 1600,
+            "level": 4,
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 55393975,
+            "ocgId": 55393975,
+            "category": 4194820,
+            "name": "Angelechy Destrier",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 55623480,
+            "ocgId": 55623480,
+            "eraocgId": 1281,
+            "category": 264192,
+            "name": "Fairy Tail - Snow",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1850,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "FairyTail"
+            ],
+            "archetype": "FairyTail",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 56506740,
+            "ocgId": 56506740,
+            "eraocgId": 70140,
+            "category": 270848,
+            "name": "Primite Lordly Lode",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Primite"
+            ],
+            "archetype": "Primite",
+            "abilities": []
+          },
+          {
+            "id": 56532353,
+            "ocgId": 56532353,
+            "eraocgId": 50701,
+            "category": 2415951883,
+            "name": "Neo Blue-Eyes Ultimate Dragon",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 4500,
+            "def": 3800,
+            "level": 12,
+            "tags": [
+              "BlueEyes"
+            ],
+            "archetype": "BlueEyes",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 56725612,
+            "ocgId": 56725612,
+            "eraocgId": 61280,
+            "category": 2147616256,
+            "name": "Fairy Tail Ball",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "FairyTail"
+            ],
+            "archetype": "FairyTail",
+            "abilities": []
+          },
+          {
+            "id": 56910167,
+            "ocgId": 56910167,
+            "eraocgId": 52100,
+            "category": 4194304,
+            "name": "Superdreadnought Rail Cannon Gustav Max",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 3000,
+            "def": 3000,
+            "level": 10,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 57103969,
+            "ocgId": 57103969,
+            "eraocgId": 70013,
+            "category": 1057280,
+            "alternateArt": [
+              57103970
+            ],
+            "name": "Fire Formation - Tenki",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "FireFormation"
+            ],
+            "archetype": "FireFormation",
+            "abilities": []
+          },
+          {
+            "id": 58083496,
+            "ocgId": 58083496,
+            "category": 2147746051,
+            "name": "Odd-Eyes Override Dragon",
+            "type": "Link Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "tags": [
+              "OddEyes"
+            ],
+            "archetype": "OddEyes",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 58471134,
+            "ocgId": 58471134,
+            "category": 2097664,
+            "name": "Mermail Abysspike",
+            "type": "Effect Monster",
+            "race": "Fish",
+            "attribute": "WATER",
+            "atk": 1600,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Mermail",
+              "Abyss"
+            ],
+            "archetype": "Mermail",
+            "abilities": []
+          },
+          {
+            "id": 58699500,
+            "ocgId": 58699500,
+            "eraocgId": 54521,
+            "category": 16785416,
+            "name": "Cherubini, Ebon Angel of the Burning Abyss",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 500,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "BurningAbyss"
+            ],
+            "archetype": "BurningAbyss",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 59138498,
+            "ocgId": 59138498,
+            "category": 262160,
+            "name": "Martyr of the Sacred Beasts",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "SacredBeast"
+            ],
+            "archetype": "SacredBeast",
+            "abilities": []
+          },
+          {
+            "id": 59822133,
+            "ocgId": 59822133,
+            "eraocgId": 50705,
+            "category": 2147745792,
+            "name": "Blue-Eyes Spirit Dragon",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 3000,
+            "level": 9,
+            "tags": [
+              "BlueEyes"
+            ],
+            "archetype": "BlueEyes",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 60303245,
+            "ocgId": 60303245,
+            "eraocgId": 57144,
+            "category": 17039360,
+            "name": "Salamangreat Almiraj",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "FIRE",
+            "atk": 0,
+            "linkRating": 1,
+            "linkMarkers": 4,
+            "tags": [
+              "Salamangreat"
+            ],
+            "archetype": "Salamangreat",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 60517697,
+            "ocgId": 60517697,
+            "eraocgId": 57650,
+            "category": 262160,
+            "name": "Poseidra Abyss, the Atlantean Dragon Lord",
+            "type": "XYZ Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 3000,
+            "def": 1800,
+            "level": 7,
+            "tags": [
+              "Atlantean",
+              "Abyss"
+            ],
+            "archetype": "Atlantean",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 60811211,
+            "ocgId": 60811211,
+            "eraocgId": 33168,
+            "category": 16778247,
+            "name": "Trirealm Rift Darkness",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2400,
+            "level": 8,
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 61033809,
+            "ocgId": 61033809,
+            "eraocgId": 33165,
+            "category": 2147746820,
+            "name": "Trirealm Rift Havocs",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "LIGHT",
+            "atk": 1000,
+            "def": 2500,
+            "level": 5,
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 61665245,
+            "ocgId": 61665245,
+            "eraocgId": 1679,
+            "category": 262144,
+            "name": "Summon Sorceress",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2400,
+            "linkRating": 3,
+            "linkMarkers": 133,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 62089826,
+            "ocgId": 62089826,
+            "eraocgId": 81020,
+            "category": 33817090,
+            "name": "True Light",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "abilities": []
+          },
+          {
+            "id": 62104532,
+            "ocgId": 62104532,
+            "eraocgId": 72339,
+            "category": 1074003968,
+            "name": "The Phantom Knights' Rank-Up-Magic Requiem",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "ThePhantomKnights",
+              "RUM"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 62606805,
+            "ocgId": 62606805,
+            "eraocgId": 33012,
+            "category": 537133568,
+            "name": "Mind Procedure",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "LIGHT",
+            "atk": 1100,
+            "def": 1100,
+            "level": 3,
+            "tuner": true,
+            "abilities": []
+          },
+          {
+            "id": 62709239,
+            "ocgId": 62709239,
+            "eraocgId": 51750,
+            "category": 262147,
+            "name": "The Phantom Knights of Break Sword",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 63101468,
+            "ocgId": 63101468,
+            "eraocgId": 54527,
+            "category": 4,
+            "name": "Masterflare Hyperion",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 3200,
+            "def": 2600,
+            "level": 10,
+            "tags": [
+              "Hyperion"
+            ],
+            "archetype": "Hyperion",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 63198739,
+            "ocgId": 63198739,
+            "eraocgId": 21141,
+            "category": 1032,
+            "name": "Primite Dragon Ether Beryl",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "EARTH",
+            "atk": 1600,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Primite"
+            ],
+            "archetype": "Primite",
+            "abilities": []
+          },
+          {
+            "id": 63481713,
+            "ocgId": 63481713,
+            "eraocgId": 1779,
+            "category": 262152,
+            "name": "Siren Vortex of Atlantis",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 1400,
+            "def": 1800,
+            "level": 4,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 63731062,
+            "ocgId": 63731062,
+            "eraocgId": 57603,
+            "category": 536870912,
+            "name": "White Aura Monoceros",
+            "type": "Synchro Monster",
+            "race": "Fish",
+            "attribute": "WATER",
+            "atk": 2500,
+            "def": 1500,
+            "level": 7,
+            "tags": [
+              "WhiteAura"
+            ],
+            "archetype": "WhiteAura",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 63767246,
+            "ocgId": 63767246,
+            "eraocgId": 58038,
+            "category": 3221233664,
+            "name": "Number 38: Hope Harbinger Dragon Titanic Galaxy",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Number",
+              "Galaxy"
+            ],
+            "archetype": "Number",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 63821877,
+            "ocgId": 63821877,
+            "eraocgId": 23403,
+            "category": 1073750024,
+            "name": "The Phantom Knights of Ragged Gloves",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 500,
+            "level": 3,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 64276752,
+            "ocgId": 64276752,
+            "eraocgId": 50901,
+            "category": 2197823488,
+            "name": "Arc Rebellion Xyz Dragon",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2500,
+            "level": 5,
+            "tags": [
+              "XyzDragon",
+              "Rebellion"
+            ],
+            "archetype": "XyzDragon",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 64455720,
+            "ocgId": 64455720,
+            "eraocgId": 81778,
+            "category": 537133056,
+            "name": "Ashtra's Web",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Ashtra"
+            ],
+            "archetype": "Ashtra",
+            "abilities": []
+          },
+          {
+            "id": 64603351,
+            "ocgId": 64603351,
+            "eraocgId": 35140,
+            "category": 262664,
+            "name": "Levia-Dragon of Atlantis - Daedalus",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 2600,
+            "def": 1500,
+            "level": 7,
+            "tags": [
+              "Daedalus"
+            ],
+            "archetype": "Daedalus",
+            "abilities": []
+          },
+          {
+            "id": 65195679,
+            "ocgId": 65195679,
+            "eraocgId": 93325,
+            "category": 271360,
+            "name": "Trirealm Rift Verdict",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 65711558,
+            "ocgId": 65711558,
+            "eraocgId": 52555,
+            "category": 8728,
+            "name": "Ancient Warriors Oath - Double Dragon Lords",
+            "type": "Link Monster",
+            "race": "Beast-Warrior",
+            "attribute": "WIND",
+            "atk": 1100,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "tags": [
+              "AncientWarriors"
+            ],
+            "archetype": "AncientWarriors",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 65861210,
+            "ocgId": 65861210,
+            "category": 262408,
+            "name": "Fallen Paradise of the Sacred Beasts",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "SacredBeast"
+            ],
+            "archetype": "SacredBeast",
+            "abilities": []
+          },
+          {
+            "id": 66236707,
+            "ocgId": 66236707,
+            "eraocgId": 70111,
+            "category": 20,
+            "name": "Gordian Slicer",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 66403530,
+            "ocgId": 66403530,
+            "eraocgId": 57162,
+            "category": 270340,
+            "name": "Topologic Zeroboros",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 3000,
+            "linkRating": 4,
+            "linkMarkers": 325,
+            "tags": [
+              "Topologic"
+            ],
+            "archetype": "Topologic",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          },
+          {
+            "id": 67723438,
+            "ocgId": 67723438,
+            "eraocgId": 70012,
+            "category": 1310724,
+            "name": "Emergency Teleport",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Teleport"
+            ],
+            "archetype": "Teleport",
+            "abilities": []
+          },
+          {
+            "id": 67750322,
+            "ocgId": 67750322,
+            "category": 2147483648,
+            "name": "Skull Meister",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1700,
+            "def": 400,
+            "level": 4,
+            "abilities": []
+          },
+          {
+            "id": 67886895,
+            "ocgId": 67886895,
+            "eraocgId": 21113,
+            "category": 270848,
+            "alternateArt": [
+              67886896
+            ],
+            "name": "Deep-Eyes White Dragon, the Blue Abyss",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 10,
+            "tags": [
+              "BlueEyes"
+            ],
+            "archetype": "BlueEyes",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 69946549,
+            "ocgId": 69946549,
+            "eraocgId": 56051,
+            "category": 2214592512,
+            "name": "Predaplant Dragostapelia",
+            "type": "Fusion Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 2700,
+            "def": 1900,
+            "level": 8,
+            "tags": [
+              "Predaplant"
+            ],
+            "archetype": "Predaplant",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 69964858,
+            "ocgId": 69964858,
+            "eraocgId": 42046,
+            "category": 520,
+            "name": "Witchcrafter Pupils",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "atk": 1800,
+            "def": 2100,
+            "level": 8,
+            "tags": [
+              "Witchcrafter"
+            ],
+            "archetype": "Witchcrafter",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 70686400,
+            "ocgId": 70686400,
+            "eraocgId": 12044,
+            "category": 268697616,
+            "name": "Witchcrafter Terracottan",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 2000,
+            "level": 2,
+            "tags": [
+              "Witchcrafter"
+            ],
+            "archetype": "Witchcrafter",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 71068247,
+            "ocgId": 71068247,
+            "eraocgId": 53031,
+            "category": 2147491841,
+            "name": "Totem Bird",
+            "type": "XYZ Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1900,
+            "def": 1400,
+            "level": 3,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 71155456,
+            "ocgId": 71155456,
+            "eraocgId": 33162,
+            "category": 263172,
+            "name": "Trirealm Rift Heavens",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "LIGHT",
+            "atk": 1200,
+            "def": 200,
+            "level": 2,
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 71166481,
+            "ocgId": 71166481,
+            "eraocgId": 58075,
+            "category": 1073742080,
+            "name": "Number 75: Bamboozling Gossip Shadow",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "WIND",
+            "atk": 1000,
+            "def": 2600,
+            "level": 3,
+            "tags": [
+              "Number"
+            ],
+            "archetype": "Number",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 71197066,
+            "ocgId": 71197066,
+            "eraocgId": 24300,
+            "category": 262150,
+            "name": "Gizmek Orochi, the Serpentron Sky Slasher",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 2450,
+            "def": 2450,
+            "level": 8,
+            "abilities": []
+          },
+          {
+            "id": 71607202,
+            "ocgId": 71607202,
+            "eraocgId": 1312,
+            "category": 1310784,
+            "name": "Muckraker From the Underworld",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1000,
+            "linkRating": 2,
+            "linkMarkers": 10,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 71978434,
+            "ocgId": 71978434,
+            "eraocgId": 35106,
+            "category": 1068,
+            "name": "Deep Sea Minstrel",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 1200,
+            "def": 1500,
+            "level": 3,
+            "tuner": true,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 72498838,
+            "ocgId": 72498838,
+            "eraocgId": 2048,
+            "category": 1540,
+            "name": "Rilliona, the Magistus of Verre",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Magistus"
+            ],
+            "archetype": "Magistus",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 72529749,
+            "ocgId": 72529749,
+            "eraocgId": 57159,
+            "category": 4194308,
+            "name": "Topologic Trisbaena",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2500,
+            "linkRating": 3,
+            "linkMarkers": 133,
+            "tags": [
+              "Topologic"
+            ],
+            "archetype": "Topologic",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 72921536,
+            "ocgId": 72921536,
+            "category": 262144,
+            "name": "Animimicat",
+            "type": "Effect Monster",
+            "race": "Beast",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "abilities": []
+          },
+          {
+            "id": 73082255,
+            "ocgId": 73082255,
+            "eraocgId": 51102,
+            "category": 33816712,
+            "name": "The Zombie Vampire",
+            "type": "XYZ Monster",
+            "race": "Zombie",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2800,
+            "level": 8,
+            "tags": [
+              "Vampire"
+            ],
+            "archetype": "Vampire",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 73090586,
+            "ocgId": 73090586,
+            "eraocgId": 42280,
+            "category": 33554688,
+            "name": "Cielo, the Night Sky of Raise Moon - No More Bets!",
+            "type": "XYZ Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2100,
+            "def": 2100,
+            "level": 7,
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 73104892,
+            "ocgId": 73104892,
+            "eraocgId": 1672,
+            "category": 3,
+            "name": "Maple Maiden",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "WIND",
+            "atk": 2100,
+            "def": 2600,
+            "level": 7,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 73218989,
+            "ocgId": 73218989,
+            "eraocgId": 50563,
+            "category": 71565315,
+            "name": "Black-Winged Assault Dragon",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 3200,
+            "def": 2800,
+            "level": 10,
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 73664385,
+            "ocgId": 73664385,
+            "eraocgId": 72059,
+            "category": 262152,
+            "name": "Verre Magic - Lacrima of Light",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Magistus",
+              "Witchcrafter"
+            ],
+            "archetype": "Magistus",
+            "abilities": []
+          },
+          {
+            "id": 74212164,
+            "ocgId": 74212164,
+            "eraocgId": 2283,
+            "category": 262432,
+            "name": "Sharna, the Blade of Raise Moon",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "WIND",
+            "atk": 2800,
+            "def": 1400,
+            "level": 7,
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 74311226,
+            "ocgId": 74311226,
+            "eraocgId": 35111,
+            "category": 1180160,
+            "name": "Atlantean Dragoons",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 1800,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Atlantean"
+            ],
+            "archetype": "Atlantean",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 74371660,
+            "ocgId": 74371660,
+            "eraocgId": 57652,
+            "category": -2147418112,
+            "name": "Mermail Abyssgaios",
+            "type": "XYZ Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 2800,
+            "def": 1600,
+            "level": 7,
+            "tags": [
+              "Mermail",
+              "Abyss"
+            ],
+            "archetype": "Mermail",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 74892653,
+            "ocgId": 74892653,
+            "eraocgId": 51542,
+            "category": 262146,
+            "name": "Stardust Warrior",
+            "type": "Synchro Monster",
+            "race": "Warrior",
+            "attribute": "WIND",
+            "atk": 3000,
+            "def": 2500,
+            "level": 10,
+            "tags": [
+              "Stardust",
+              "Warrior"
+            ],
+            "archetype": "Stardust",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 75286621,
+            "ocgId": 75286621,
+            "eraocgId": 50130,
+            "category": 2147483652,
+            "alternateArt": [
+              75286622
+            ],
+            "name": "Invoked Mechaba",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2100,
+            "level": 9,
+            "tags": [
+              "Invoked"
+            ],
+            "archetype": "Invoked",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 75500286,
+            "ocgId": 75500286,
+            "eraocgId": 70033,
+            "category": 1044,
+            "name": "Gold Sarcophagus",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 75934716,
+            "ocgId": 75934716,
+            "eraocgId": 2280,
+            "category": 262432,
+            "name": "Cielo, the Veil of Raise Moon",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2100,
+            "def": 2100,
+            "level": 7,
+            "tags": [
+              "RaiseMoon"
+            ],
+            "archetype": "RaiseMoon",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 76636978,
+            "ocgId": 76636978,
+            "eraocgId": 50554,
+            "category": 2684616707,
+            "alternateArt": [
+              76636979
+            ],
+            "name": "Stardust Dragon - Victim Sanctuary",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 2500,
+            "def": 2000,
+            "level": 8,
+            "tags": [
+              "Stardust"
+            ],
+            "archetype": "Stardust",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 78010363,
+            "ocgId": 78010363,
+            "eraocgId": 1647,
+            "category": 512,
+            "name": "Witch of the Black Forest",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1100,
+            "def": 1200,
+            "level": 4,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 78021082,
+            "ocgId": 78021082,
+            "eraocgId": 1287,
+            "category": 2148794368,
+            "name": "Weaver of Fairy Tails",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "attribute": "EARTH",
+            "atk": 1850,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "FairyTail"
+            ],
+            "archetype": "FairyTail",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 78449284,
+            "ocgId": 78449284,
+            "eraocgId": 51753,
+            "category": 262672,
+            "name": "The Phantom Knights of Malevolent Scythe",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 1900,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 78579058,
+            "ocgId": 78579058,
+            "eraocgId": 57555,
+            "category": 262464,
+            "name": "Levia-Dragoon - Daedalus",
+            "type": "Link Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 2600,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "tags": [
+              "Daedalus"
+            ],
+            "archetype": "Daedalus",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3
+            },
+            "abilities": []
+          },
+          {
+            "id": 78868119,
+            "ocgId": 78868119,
+            "eraocgId": 35103,
+            "category": 1310720,
+            "name": "Deep Sea Diva",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 200,
+            "def": 400,
+            "level": 2,
+            "tuner": true,
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 79130389,
+            "ocgId": 79130389,
+            "eraocgId": 1222,
+            "category": 263184,
+            "name": "Marincess Coral Anemone",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "WATER",
+            "atk": 2000,
+            "linkRating": 2,
+            "linkMarkers": 10,
+            "tags": [
+              "Marincess"
+            ],
+            "archetype": "Marincess",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 80326401,
+            "ocgId": 80326401,
+            "eraocgId": 61020,
+            "category": 8704,
+            "name": "Wishes for Eyes of Blue",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 80565021,
+            "ocgId": 80565021,
+            "category": 537133056,
+            "name": "Angelechy Opening to e4",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "abilities": []
+          },
+          {
+            "id": 80773359,
+            "ocgId": 80773359,
+            "category": 553656320,
+            "name": "Assault Blackwing - Onimaru the Divine Thunder",
+            "type": "Synchro Monster",
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2000,
+            "level": 12,
+            "tags": [
+              "AssaultBlackwing"
+            ],
+            "archetype": "AssaultBlackwing",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 81275309,
+            "ocgId": 81275309,
+            "eraocgId": 21804,
+            "category": 2147483712,
+            "name": "General Raiho of the Ice Barrier",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "WATER",
+            "atk": 2100,
+            "def": 2300,
+            "level": 6,
+            "tags": [
+              "IceBarrier"
+            ],
+            "archetype": "IceBarrier",
+            "abilities": []
+          },
+          {
+            "id": 81439173,
+            "ocgId": 81439173,
+            "eraocgId": 70016,
+            "category": 8,
+            "alternateArt": [
+              81439174,
+              81439175
+            ],
+            "name": "Foolish Burial",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 81797573,
+            "ocgId": 81797573,
+            "category": 266276,
+            "name": "Angelechy Enlisted",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 2,
+            "tuner": true,
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 82119326,
+            "ocgId": 82119326,
+            "eraocgId": 61283,
+            "category": 268705792,
+            "name": "Tails of the Fairy Tails",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "FairyTail"
+            ],
+            "archetype": "FairyTail",
+            "abilities": []
+          },
+          {
+            "id": 83566725,
+            "ocgId": 83566725,
+            "eraocgId": 23406,
+            "category": 1074003968,
+            "name": "The Phantom Knights of Doomed Soleret",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 400,
+            "def": 1400,
+            "level": 3,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 84211599,
+            "ocgId": 84211599,
+            "eraocgId": 70022,
+            "category": 516,
+            "name": "Pot of Prosperity",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 85257384,
+            "ocgId": 85257384,
+            "eraocgId": 92343,
+            "category": 1074006016,
+            "name": "The Phantom Knights of Umbrage Veil",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 86066372,
+            "ocgId": 86066372,
+            "eraocgId": 57100,
+            "category": 8199,
+            "alternateArt": [
+              86066373
+            ],
+            "name": "Accesscode Talker",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2300,
+            "linkRating": 4,
+            "linkMarkers": 170,
+            "tags": [
+              "CodeTalker"
+            ],
+            "archetype": "CodeTalker",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          },
+          {
+            "id": 86457955,
+            "ocgId": 86457955,
+            "category": 262176,
+            "name": "Angelechy Opposition",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "abilities": []
+          },
+          {
+            "id": 86673403,
+            "ocgId": 86673403,
+            "category": 2147749888,
+            "name": "Angelechy Seneschal",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 0,
+            "level": 10,
+            "tags": [
+              "Angelechy"
+            ],
+            "archetype": "Angelechy",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 86937530,
+            "ocgId": 86937530,
+            "eraocgId": 1280,
+            "category": 2147484176,
+            "name": "Fairy Tail - Luna",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1850,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "FairyTail"
+            ],
+            "archetype": "FairyTail",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 87188910,
+            "ocgId": 87188910,
+            "eraocgId": 57600,
+            "category": 8451,
+            "name": "Ravenous Crocodragon Archethys",
+            "type": "Synchro Monster",
+            "race": "Fish",
+            "attribute": "WATER",
+            "atk": 1000,
+            "def": 1000,
+            "level": 9,
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 87209160,
+            "ocgId": 87209160,
+            "eraocgId": 26520,
+            "category": 262156,
+            "name": "Tri-Brigade Fraktall",
+            "type": "Effect Monster",
+            "race": "Beast-Warrior",
+            "attribute": "FIRE",
+            "atk": 1900,
+            "def": 1600,
+            "level": 4,
+            "tags": [
+              "Tri-Brigade"
+            ],
+            "archetype": "Tri-Brigade",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 87837090,
+            "ocgId": 87837090,
+            "eraocgId": 50836,
+            "category": 65539,
+            "name": "Kuibelt the Blade Dragon",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 1900,
+            "level": 7,
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 88139289,
+            "ocgId": 88139289,
+            "eraocgId": 56552,
+            "category": 8650756,
+            "name": "Psychic Blaster Mk-II",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "EARTH",
+            "atk": 3200,
+            "def": 2700,
+            "level": 9,
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 88307361,
+            "ocgId": 88307361,
+            "eraocgId": 35050,
+            "category": 2148859915,
+            "name": "Superancient Deepsea King Coelacanth",
+            "type": "Effect Monster",
+            "race": "Fish",
+            "attribute": "WATER",
+            "atk": 2800,
+            "def": 2200,
+            "level": 7,
+            "abilities": []
+          },
+          {
+            "id": 88544390,
+            "ocgId": 88544390,
+            "eraocgId": 23404,
+            "category": 262148,
+            "name": "The Phantom Knights of Stained Greaves",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 600,
+            "level": 3,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 89604813,
+            "ocgId": 89604813,
+            "eraocgId": 50706,
+            "category": 2147753984,
+            "name": "Blue-Eyes Ultimate Spirit Dragon",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 3500,
+            "def": 4000,
+            "level": 12,
+            "tags": [
+              "BlueEyes"
+            ],
+            "archetype": "BlueEyes",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 89631139,
+            "ocgId": 89631139,
+            "eraocgId": 21000,
+            "alternateArt": [
+              89631140,
+              89631141,
+              89631142,
+              89631143,
+              89631144,
+              89631145,
+              89631146,
+              89631147,
+              89631148,
+              89631149,
+              89631150,
+              89631151,
+              89631152,
+              89631153,
+              89631154,
+              89631155,
+              89631156,
+              89631157
+            ],
+            "name": "Blue-Eyes White Dragon",
+            "type": "Normal Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "BlueEyes"
+            ],
+            "archetype": "BlueEyes",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 89753095,
+            "ocgId": 89753095,
+            "eraocgId": 70044,
+            "category": 512,
+            "name": "Lightning Crash",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 90091224,
+            "ocgId": 90091224,
+            "eraocgId": 50903,
+            "category": 1074003971,
+            "alternateArt": [
+              90091225
+            ],
+            "name": "Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 4,
+            "tags": [
+              "Rebellion",
+              "XyzDragon",
+              "ThePhantomKnights"
+            ],
+            "archetype": "Rebellion",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 90098000,
+            "ocgId": 90098000,
+            "eraocgId": 35142,
+            "category": 262656,
+            "name": "Warchief of Atlantis",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 2100,
+            "def": 1400,
+            "level": 5,
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 90432163,
+            "ocgId": 90432163,
+            "eraocgId": 23400,
+            "category": 10752,
+            "name": "The Phantom Knights of Ancient Cloak",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 1000,
+            "level": 3,
+            "tags": [
+              "ThePhantomKnights"
+            ],
+            "archetype": "ThePhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 90512490,
+            "ocgId": 90512490,
+            "eraocgId": 55010,
+            "category": 9216,
+            "name": "Greatfly",
+            "type": "Link Monster",
+            "race": "Insect",
+            "attribute": "WIND",
+            "atk": 1400,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 90809975,
+            "ocgId": 90809975,
+            "eraocgId": 55540,
+            "category": 2147746832,
+            "name": "Toadally Awesome",
+            "type": "XYZ Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 2200,
+            "def": 0,
+            "level": 2,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 91444835,
+            "ocgId": 91444835,
+            "eraocgId": 91450,
+            "category": 537133058,
+            "name": "Ashtra's Howl",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Ashtra"
+            ],
+            "archetype": "Ashtra",
+            "abilities": []
+          },
+          {
+            "id": 92015800,
+            "ocgId": 92015800,
+            "eraocgId": 58076,
+            "category": 1090519040,
+            "name": "Number 76: Harmonizer Gradielle",
+            "type": "XYZ Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2700,
+            "def": 2100,
+            "level": 7,
+            "tags": [
+              "Number"
+            ],
+            "archetype": "Number",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 92359409,
+            "ocgId": 92359409,
+            "eraocgId": 52102,
+            "category": 3225419842,
+            "name": "Superdreadnought Rail Cannon Gustav Rocket",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 5000,
+            "def": 3000,
+            "level": 10,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 92517928,
+            "ocgId": 92517928,
+            "eraocgId": 50543,
+            "category": 32776,
+            "name": "Galaxy-Eyes Antimatter Dragon",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 4000,
+            "def": 0,
+            "level": 9,
+            "tags": [
+              "Galaxy-Eyes"
+            ],
+            "archetype": "Galaxy-Eyes",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 93437091,
+            "ocgId": 93437091,
+            "eraocgId": 72134,
+            "category": 2147483904,
+            "name": "Bingo Machine, Go!!!",
+            "type": "Spell Card",
+            "race": "Normal",
+            "abilities": []
+          },
+          {
+            "id": 93483212,
+            "ocgId": 93483212,
+            "eraocgId": 54590,
+            "category": 33816836,
+            "name": "Odin, Father of the Aesir",
+            "type": "Synchro Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 4000,
+            "def": 3500,
+            "level": 10,
+            "tags": [
+              "Aesir"
+            ],
+            "archetype": "Aesir",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 94259633,
+            "ocgId": 94259633,
+            "eraocgId": 50202,
+            "category": 8192,
+            "name": "Relinquished Anima",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 0,
+            "linkRating": 1,
+            "linkMarkers": 128,
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "abilities": []
+          },
+          {
+            "id": 95113856,
+            "ocgId": 95113856,
+            "eraocgId": 52194,
+            "category": 4,
+            "name": "Phantom Fortress Enterblathnir",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "attribute": "WIND",
+            "atk": 2900,
+            "def": 2500,
+            "level": 9,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 96113307,
+            "ocgId": 96113307,
+            "eraocgId": 56532,
+            "category": 4,
+            "name": "Ritual Beast Ulti-Reirautari",
+            "type": "Link Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 2600,
+            "linkRating": 4,
+            "linkMarkers": 135,
+            "tags": [
+              "RitualBeastUlti"
+            ],
+            "archetype": "RitualBeastUlti",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          },
+          {
+            "id": 96205925,
+            "ocgId": 96205925,
+            "eraocgId": 73326,
+            "category": 262148,
+            "name": "Trirealm Rift Delectation",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "TrirealmRift"
+            ],
+            "archetype": "TrirealmRift",
+            "abilities": []
+          },
+          {
+            "id": 96228804,
+            "ocgId": 96228804,
+            "category": 17039872,
+            "name": "Regulus, the Prince of Endymion",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1700,
+            "def": 1300,
+            "level": 4,
+            "tags": [
+              "Endymion"
+            ],
+            "archetype": "Endymion",
+            "abilities": []
+          },
+          {
+            "id": 96345184,
+            "ocgId": 96345184,
+            "category": 8706,
+            "name": "Infinity of the Sacred Beasts - Raviel, Lord of Phantasms",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 4000,
+            "def": 4000,
+            "level": 10,
+            "tags": [
+              "SacredBeast"
+            ],
+            "archetype": "SacredBeast",
+            "abilities": []
+          },
+          {
+            "id": 96402918,
+            "ocgId": 96402918,
+            "eraocgId": 50653,
+            "category": 537135104,
+            "name": "Lancea, Ancestral Dragon of the Ice Mountain",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "WATER",
+            "atk": 3300,
+            "def": 2700,
+            "level": 10,
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 97045737,
+            "ocgId": 97045737,
+            "category": 2147483651,
+            "alternateArt": [
+              97045738
+            ],
+            "name": "Dominus Purge",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "DominusPurgeDominus"
+            ],
+            "archetype": "DominusPurgeDominus",
+            "abilities": []
+          },
+          {
+            "id": 97462632,
+            "ocgId": 97462632,
+            "eraocgId": 28026,
+            "name": "Griffoh",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 300,
+            "def": 200,
+            "level": 1,
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 98127546,
+            "ocgId": 98127546,
+            "eraocgId": 1645,
+            "category": 2181038080,
+            "alternateArt": [
+              98127547
+            ],
+            "name": "Underworld Goddess of the Closed World",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "linkRating": 5,
+            "linkMarkers": 422,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 5
+            },
+            "abilities": []
+          },
+          {
+            "id": 98431356,
+            "ocgId": 98431356,
+            "eraocgId": 92342,
+            "category": 17047556,
+            "name": "Phantom Knights' Wing",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "PhantomKnights"
+            ],
+            "archetype": "PhantomKnights",
+            "abilities": []
+          },
+          {
+            "id": 98684220,
+            "ocgId": 98684220,
+            "eraocgId": 20034,
+            "category": 33554436,
+            "name": "Black Chaos",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Chaos"
+            ],
+            "archetype": "Chaos",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 99193444,
+            "ocgId": 99193444,
+            "eraocgId": 35114,
+            "category": 327696,
+            "name": "Poseidra, the Storming Atlantean",
+            "type": "Effect Monster",
+            "race": "Sea Serpent",
+            "attribute": "WATER",
+            "atk": 2800,
+            "def": 1600,
+            "level": 7,
+            "tags": [
+              "Atlantean"
+            ],
+            "archetype": "Atlantean",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 99726621,
+            "ocgId": 99726621,
+            "eraocgId": 53100,
+            "category": 516,
+            "name": "Tri-Brigade Shuraig the Ominous Omen",
+            "type": "Link Monster",
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "atk": 3000,
+            "linkRating": 4,
+            "linkMarkers": 45,
+            "tags": [
+              "Tri-Brigade"
+            ],
+            "archetype": "Tri-Brigade",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

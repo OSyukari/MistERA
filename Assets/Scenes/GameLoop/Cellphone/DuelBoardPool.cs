@@ -60,7 +60,7 @@ public abstract partial class scr_Menu_DuelCanvas
         if (action == null)
         {
             if (rows.labelCount == rows.labels.Count)
-                rows.labels.Add(Instantiate(CardPrefab("CardText"), parent, false).GetComponent<scr_HoverableText>());
+                rows.labels.Add(Instantiate(cardTextPrefab, parent, false).GetComponent<scr_HoverableText>());
             var text = rows.labels[rows.labelCount++];
             text.gameObject.SetActive(true);
             PlaceDirectRow(text.transform, insertBefore);
@@ -77,7 +77,7 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         if (rows.buttonCount == rows.buttons.Count)
         {
-            var prefab = CardPrefab(liveBoard ? "CardButton" : "DeckButton");
+            var prefab = liveBoard ? BoardCanvas.cardButtonPrefab : deckButtonPrefab;
             var button = Instantiate(prefab, parent, false).GetComponent<scr_SelectableText>();
             RegisterDynamicButton(button, new DuelButton(this, action, tip ?? title), pageButtons);
             button.Hover.UseButtonBounds = true;
@@ -170,7 +170,7 @@ public abstract partial class scr_Menu_DuelCanvas
         if (!directStrips.TryGetValue(parent, out var strip)) directStrips[parent] = strip = new TileStrip();
         if (strip.used == strip.tiles.Count)
         {
-            var root = Instantiate(CardPrefab(boardStyle ? "DuelBoardTile" : "CardTile"), parent, false);
+            var root = Instantiate(boardStyle ? duelBoardTilePrefab : cardTilePrefab, parent, false);
             var tile = new BoardTile { root = root, input = root.AddComponent<CardPointer>() };
             if (boardStyle)
             {
@@ -312,7 +312,7 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         if (strip.used == strip.tiles.Count)
         {
-            var root = Instantiate(CardPrefab("DuelBoardTile"), parent, false);
+            var root = Instantiate(duelBoardTilePrefab, parent, false);
             var tile = new BoardTile { root = root, input = root.AddComponent<CardPointer>() };
             foreach (Transform child in root.transform) tile.parts.Add(child.name, child.gameObject);
             var stat = tile.parts["ActiveStat"].transform;

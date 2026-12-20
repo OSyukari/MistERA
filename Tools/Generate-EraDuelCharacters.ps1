@@ -41,7 +41,8 @@ param(
     [string]$Source = $(if (![string]::IsNullOrWhiteSpace($env:ERAOCG_HOME)) { $env:ERAOCG_HOME } else { 'D:\Era Repository\[本体]eraOCG2' }),
     [string]$GameRoot = (Split-Path -Parent $PSScriptRoot),
     [string]$Template = (Join-Path $PSScriptRoot 'Templates/EraDuelCharacter.json'),
-    [string]$RulesPath = (Join-Path $PSScriptRoot 'Templates/EraOCGArtRules.json')
+    [string]$RulesPath = (Join-Path $PSScriptRoot 'Templates/EraOCGArtRules.json'),
+    [switch]$RefreshPortraitsOnly
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -232,6 +233,22 @@ function Test-ImageRef([string]$entry) {
     return $false
 }
 
+# First matching image address for an entry (exact address, else folder, else anchored regex), sorted deterministically.
+function Resolve-FirstImageRef([string]$entry) {
+    if ([string]::IsNullOrEmpty($entry)) { return $null }
+    if ($imageKeys.Contains($entry)) { return $entry }
+    $folder = $entry.TrimEnd('/') + '/'
+    $matches = [Collections.Generic.List[string]]::new()
+    foreach ($key in $imageKeys) { if ($key.Contains($folder)) { $matches.Add($key) } }
+    if ($matches.Count -eq 0) {
+        try { $regex = [regex]::new("^(?:$entry)$", 'IgnoreCase, CultureInvariant') } catch { return $null }
+        foreach ($key in $imageKeys) { if ($regex.IsMatch($key)) { $matches.Add($key) } }
+    }
+    if ($matches.Count -eq 0) { return $null }
+    $matches.Sort([StringComparer]::OrdinalIgnoreCase)
+    return $matches[0]
+}
+
 function Test-HandlerHasImages($handler) {
     $type = if ($handler.Contains('$type')) { [string]$handler['$type'] } else { '' }
     if (!$type.StartsWith('PortraitManager+CharaPortrait_Image,')) { return $true }
@@ -309,7 +326,27 @@ function New-Definition([int]$number, $icon, $fallback) {
             }
             !$skip -and (Test-HandlerHasImages $_)
         })
-        if ($kept.Count -gt 0) { $definition.Portrait.portraitPriorityList = $kept } else { $definition.Portrait.Remove('portraitPriorityList') }
+        if ($kept.Count -gt 0) {
+            # Inject a fixed still (portrait_path) on the last fallback handler so deck edit never regex-scans.
+            # Normal gameplay still resolves Variants before portrait_path, so cycling is unchanged.
+            $last = $kept[$kept.Count - 1]
+            $lastType = if ($last.Contains('$type')) { [string]$last['$type'] } else { '' }
+            if ($lastType.StartsWith('PortraitManager+CharaPortrait_Image,') -and
+                (!$last.Contains('portrait_path') -or [string]::IsNullOrEmpty([string]$last['portrait_path'])) -and
+                $last.Contains('Variants')) {
+                $fixed = $null
+                foreach ($variant in $last.Variants) {
+                    if (!$variant.Contains('PortraitVariantData')) { continue }
+                    foreach ($entry in $variant.PortraitVariantData) {
+                        $fixed = Resolve-FirstImageRef ([string]$entry)
+                        if ($null -ne $fixed) { break }
+                    }
+                    if ($null -ne $fixed) { break }
+                }
+                if ($null -ne $fixed) { $last['portrait_path'] = $fixed }
+            }
+            $definition.Portrait.portraitPriorityList = $kept
+        } else { $definition.Portrait.Remove('portraitPriorityList') }
     }
     # Global handler entries (disabled ones too) read their folder from disk: an entry whose folder has no image is dropped.
     if ($definition.Contains('Portrait') -and $definition.Portrait.Contains('useGlobalHandler')) {
@@ -456,6 +493,7 @@ foreach ($pair in $characterCards.GetEnumerator()) {
         $charactersSkipped.Add("$n (portrait not added: $existingId is not defined in EraDuel)")
     }
 
+    if ($RefreshPortraitsOnly) { continue }
     if ($named.ContainsKey($n)) { $characterOf[$n] = $named[$n]; continue }
     if (!$hasArt -and ![IO.File]::Exists($existingPath)) { continue }
     $baseId = "era_duel_$n"
@@ -496,6 +534,7 @@ foreach ($pair in $characterCards.GetEnumerator()) {
 $counterpartConflicts = [Collections.Generic.List[string]]::new()
 $queued = [Collections.Generic.HashSet[string]]::new()
 foreach ($link in $cardLinks) { $queued.Add("$($link.Path)|$($link.Id)") | Out-Null }
+if (!$RefreshPortraitsOnly) {
 foreach ($entry in $allCards) {
     $card = $entry.Card
     if (!$card.ContainsKey('eraocgId') -or $null -eq $card.eraocgId) { continue }
@@ -518,6 +557,7 @@ foreach ($entry in $allCards) {
     $cardLinks.Add(@{ Path = $entry.File; Id = [int]$card.id; BaseId = $characterOf[$n] })
     $queued.Add("$($entry.File)|$($card.id)") | Out-Null
     $counterpartLinks++
+}
 }
 
 # Generated names keep any edits: only missing keys are added.
