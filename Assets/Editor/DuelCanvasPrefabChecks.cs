@@ -611,14 +611,9 @@ public sealed class DuelCanvasPrefabChecks
             mRightClickBoard.Invoke(board, null);
             Assert.AreEqual(4, canceled, "Third right click should cancel decision");
 
-            // 6. Right click inside the decision panel's ScrollRect (with hover-only CardPointer on decision.window)
-            // must forward to HandleRightClick instead of being swallowed.
-            var ptrType = baseType.GetNestedType("CardPointer", BindingFlags.NonPublic);
-            Assert.IsNotNull(ptrType, "CardPointer not found");
+            // 6. Right click inside the decision panel's ScrollRect must reach HandleRightClick.
             baseType.GetField("liveBoard", flags).SetValue(board, true);
             board.decision.SetState(true, true, true, true);
-            if (board.decision.window.GetComponent(ptrType) == null)
-                board.decision.window.gameObject.AddComponent(ptrType);
             fDecisionWindow.SetValue(board, winResponses);
             fBoardWindow.SetValue(board, winResponses);
             fDecisionFolded.SetValue(board, false);
@@ -696,6 +691,312 @@ public sealed class DuelCanvasPrefabChecks
         finally
         {
             Object.DestroyImmediate(copy);
+        }
+    }
+
+    [Test]
+    public void OcgHistoryPresentation()
+    {
+        DuelHistoryColumnFoldsToDeckHeightAndExpandsOnHover();
+        var copy = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPaths[1]));
+        var old = LocalizeDictionary.Instance;
+        var instance = typeof(LocalizeDictionary).GetProperty("Instance");
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.NonPublic | BindingFlags.Static);
+        var previousCache = cache.GetValue(null);
+        try
+        {
+            var language = copy.AddComponent<LocalizeDictionary>();
+            foreach (string file in new[] { "Duel", "DuelBoard", "Phone" })
+            {
+                string path = Path.Combine(Application.dataPath, "..", "Data", "Dictionary_UI", "dictionary_" + file + ".json");
+                var source = Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(path)).Dictionary;
+                foreach (string lang in new[] { "zh-cn", "en-us" })
+                    foreach (var pair in source.Entries[lang]) language.Index.Entries[lang][pair.Key] = pair.Value;
+            }
+            instance.SetValue(null, language);
+            cache.SetValue(null, new Dictionary<string, string>());
+            var board = copy.GetComponent<scr_Menu_DuelBoard>();
+            var col = board.historyColumn;
+            Assert.IsNotNull(col.eventPrefab);
+            Assert.AreEqual("Assets/Scenes/GameLoop/Duel/DuelHistoryMovement.prefab", AssetDatabase.GetAssetPath(col.movementPrefab));
+            Assert.IsEmpty(col.eventPrefab.GetComponentsInChildren<DuelHistoryIcon>(true));
+            Assert.IsNotNull(col.transitionPrefab);
+            var type = typeof(scr_Menu_DuelCanvas);
+            var render = type.GetMethod("RenderHistoryEvents", BindingFlags.Instance | BindingFlags.NonPublic);
+            var page = type.GetMethod("HistoryStart", BindingFlags.Static | BindingFlags.NonPublic);
+            var format = type.GetMethod("OcgHistoryText", BindingFlags.Static | BindingFlags.NonPublic);
+            var tooltip = type.GetMethod("OcgHistoryTip", BindingFlags.Static | BindingFlags.NonPublic);
+            var hand = new OcgCardRef { Controller = 1, Location = OcgLocation.Hand };
+            var grave = new OcgCardRef { Controller = 1, Location = OcgLocation.Grave };
+            var log = new List<OcgLogEntry> { new() { Kind = OcgMsg.NewPhase, Value = 4 } };
+            for (int n = 1; n <= 3; n++)
+            {
+                log.Add(new OcgLogEntry { Kind = OcgMsg.Chaining, Group = 2, Link = n, Seat = 1, From = hand, Code = 23434538 });
+                log.Add(new OcgLogEntry { Kind = OcgMsg.Move, Group = 2, Link = n, Seat = 1,
+                    From = hand, To = grave, Code = 23434538, Reason = 0x80 });
+            }
+            log.Add(new OcgLogEntry { Kind = OcgMsg.ChainEnd, Group = 2, Seat = -1 });
+            for (int i = 0; i < 28; i++) log.Add(new OcgLogEntry { Kind = OcgMsg.Recover, Value = 100 });
+            Assert.AreEqual(1, page.Invoke(null, new object[] { log, log.Count }));
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            foreach (bool active in new[] { false, true, false })
+            {
+                language.Index.cachedLang = active ? "en-us" : "zh-cn";
+                LocalizeDictionary.ClearCache();
+                var selected = new OcgLogEntry { Kind = OcgMsg.Hint, Seat = 1, To = new OcgCardRef {
+                    Controller = 0, Location = OcgLocation.MZone, Sequence = 2 } };
+                string zoneLabel = (string)format.Invoke(null, new object[] { selected });
+                StringAssert.Contains("P1", zoneLabel);
+                StringAssert.DoesNotContain("P2", zoneLabel);
+                StringAssert.Contains(active ? "Selected zone" : "已选区域", zoneLabel);
+                var draw = new OcgLogEntry { Kind = OcgMsg.Draw, Value = 2, Seat = 0 };
+                string countOnly = (string)format.Invoke(null, new object[] { draw });
+                StringAssert.Contains(active ? "Draws 2" : "抽2张卡", countOnly);
+                Assert.IsNull(tooltip.Invoke(null, new object[] { draw }));
+                draw.Cards = new uint[] { 23434538, 5318639 };
+                Assert.AreEqual(countOnly, format.Invoke(null, new object[] { draw }));
+                string names = (string)tooltip.Invoke(null, new object[] { draw });
+                Assert.AreEqual(2, names.Split('\n').Length);
+                draw.Cards[1] = 0;
+                Assert.AreEqual(names.Split('\n')[0], tooltip.Invoke(null, new object[] { draw }));
+                int stage = 0;
+                foreach (int phase in new[] { 1, 2, 4, 8, 256, 512 })
+                {
+                    string expected = language.Index.Entries[language.Index.cachedLang]["duel_Board_ev_phase_" + stage++];
+                    Assert.AreEqual(expected, format.Invoke(null, new object[] {
+                        new OcgLogEntry { Kind = OcgMsg.NewPhase, Value = phase, Seat = -1 } }));
+                }
+                col.historyContent.gameObject.SetActive(active);
+                foreach (var row in col.historyContent.GetComponentsInChildren<DuelHistoryRow>(true))
+                    row.gameObject.SetActive(active);
+                render.Invoke(board, new object[] { col, log, 0, 8 });
+                var rows = (List<DuelHistoryRow>)type.GetField("eventRows", fields).GetValue(board);
+                var moves = (List<DuelHistoryMovement>)type.GetField("movementRows", fields).GetValue(board);
+                var headings = (List<scr_HoverableText>)type.GetField("transitions", fields).GetValue(board);
+                StringAssert.Contains(active ? "Main Phase 1" : "主要阶段1", headings[0].replaceText);
+                StringAssert.Contains(active ? "Activate" : "发动效果", rows[0].message.replaceText);
+                StringAssert.DoesNotContain(active ? "hand" : "手牌", rows[0].message.replaceText);
+                Assert.IsFalse(moves[0].heading.gameObject.activeSelf);
+                Assert.AreEqual(active ? "hand" : "手牌", moves[0].sourceLabel.replaceText);
+                Assert.AreEqual(active ? "GY" : "墓地", moves[0].destinationLabel.replaceText);
+                Assert.AreEqual("→", moves[0].arrow.replaceText);
+                StringAssert.Contains(active ? "Cost" : "代价", moves[0].position.replaceText);
+                Assert.IsTrue(moves[0].destination.gameObject.activeSelf);
+                Assert.IsTrue(moves[0].source.gameObject.activeSelf);
+                Assert.AreSame(moves[0].sourceGroup, moves[0].source.transform.parent);
+                Assert.AreSame(moves[0].destinationGroup, moves[0].destinationLabel.transform.parent);
+                foreach (var icon in new[] { moves[0].source, moves[0].destination })
+                {
+                    var slot = icon.GetComponent<LayoutElement>();
+                    Assert.Greater(slot.minWidth, 0);
+                    Assert.AreEqual(slot.minWidth, slot.preferredWidth);
+                    Assert.AreEqual(0, slot.flexibleWidth);
+                }
+                Assert.Greater(rows[0].indentedActions.GetComponent<VerticalLayoutGroup>().padding.left, 0);
+                Assert.AreSame(rows[0].indentedActions, moves[0].transform.parent);
+                foreach (int i in new[] { 1, 2 })
+                {
+                    Assert.AreSame(rows[0].indentedActions, rows[i].transform.parent);
+                    Assert.AreSame(rows[i].flatActions, moves[i].transform.parent);
+                    Assert.AreEqual(0, rows[i].flatActions.GetComponent<VerticalLayoutGroup>().padding.left);
+                }
+                Assert.AreSame(rows[0].indentedActions, rows[3].transform.parent);
+                var monster = new OcgCardRef { Location = OcgLocation.MZone, Controller = 1, Position = OcgPosition.FaceUpAttack };
+                var summon = new List<OcgLogEntry>
+                {
+                    new() { Kind = OcgMsg.Move, From = hand, To = monster, Code = 23434538, Seat = 1 },
+                    new() { Kind = OcgMsg.Summoning, From = hand, To = monster, Code = 23434538, Seat = 1 }
+                };
+                render.Invoke(board, new object[] { col, summon, 0, 2 });
+                StringAssert.Contains("P2", rows[0].message.replaceText);
+                StringAssert.DoesNotContain(active ? "Monster Zone" : "怪兽区", rows[0].message.replaceText);
+                Assert.IsFalse(moves[0].heading.gameObject.activeSelf);
+                Assert.AreEqual(active ? "MZ1" : "怪兽区1", moves[0].destinationLabel.replaceText);
+                Assert.AreEqual(active ? "Attack Position" : "攻击表示", moves[0].position.replaceText);
+                render.Invoke(board, new object[] { col, summon, 0, 1 });
+                Assert.IsTrue(moves[0].heading.gameObject.activeSelf);
+                StringAssert.Contains("P2", moves[0].heading.replaceText);
+                Assert.AreSame(col.historyContent, moves[0].transform.parent);
+                if (active)
+                {
+                    var zone = new OcgCardRef { Location = OcgLocation.SZone, Sequence = 2, Controller = 1,
+                        Position = OcgPosition.FaceUpAttack };
+                    var spell = new List<OcgLogEntry>
+                    {
+                        log[1],
+                        new() { Kind = OcgMsg.Move, Group = 2, Link = 1, From = hand, To = zone, Code = 5318639, Seat = 1 },
+                        new() { Kind = OcgMsg.Chaining, Group = 2, Link = 2, From = zone, Code = 5318639, Seat = 1 }
+                    };
+                    render.Invoke(board, new object[] { col, spell, 0, spell.Count });
+                    StringAssert.Contains("Activate", rows[1].message.replaceText);
+                    StringAssert.Contains("Chain 2", rows[1].message.replaceText);
+                    Assert.AreEqual("hand", moves[0].sourceLabel.replaceText);
+                    Assert.IsFalse(moves[0].heading.gameObject.activeSelf);
+                    Assert.AreSame(rows[1].flatActions, moves[0].transform.parent);
+                    CheckHistoryBoard(moves[0].destination);
+                }
+                render.Invoke(board, new object[] { col, log, 8, 9 });
+                Assert.IsFalse(moves[0].gameObject.activeSelf);
+                Assert.IsFalse(rows[0].indentedActions.gameObject.activeSelf);
+                Assert.IsFalse(rows[1].gameObject.activeSelf);
+                Assert.IsFalse(headings[0].gameObject.activeSelf);
+            }
+        }
+        finally
+        {
+            instance.SetValue(null, old);
+            cache.SetValue(null, previousCache);
+            Object.DestroyImmediate(copy);
+        }
+    }
+
+    [Test]
+    public void DuelPrompts()
+    {
+        var copy = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPaths[1]));
+        var tile = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/Scenes/GameLoop/Duel/Board/DuelBoardTile.prefab"));
+        var old = LocalizeDictionary.Instance;
+        var instance = typeof(LocalizeDictionary).GetProperty("Instance");
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", flags);
+        var previousCache = cache.GetValue(null);
+        try
+        {
+            var language = copy.AddComponent<LocalizeDictionary>();
+            var path = Path.Combine(Application.dataPath, "..", "Data", "Dictionary_UI", "dictionary_DuelBoard.json");
+            var source = Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(path)).Dictionary;
+            instance.SetValue(null, language);
+            cache.SetValue(null, new Dictionary<string, string>());
+            var type = typeof(scr_Menu_DuelCanvas);
+            var choice = type.GetMethod("OcgChoiceText", flags);
+            foreach (var lang in new[] { "zh-cn", "en-us" })
+            {
+                foreach (var pair in source.Entries[lang]) language.Index.Entries[lang][pair.Key] = pair.Value;
+                language.Index.cachedLang = lang;
+                LocalizeDictionary.ClearCache();
+                string Ask(uint n) => (string)choice.Invoke(null, new object[] { (41350417u << 4) | n });
+                StringAssert.Contains(lang == "zh-cn" ? "特殊召唤" : "Special Summon", Ask(1));
+                StringAssert.Contains(lang == "zh-cn" ? "加入手牌" : "to your hand", Ask(2));
+                StringAssert.Contains(lang == "zh-cn" ? "破坏" : "destruction",
+                    (string)choice.Invoke(null, new object[] { 96u }));
+            }
+            var log = new List<OcgLogEntry> {
+                new() { Kind = OcgMsg.Chaining, Link = 2, Seat = 0 },
+                new() { Kind = OcgMsg.ChainSolving, Link = 1, Seat = 1, Code = 41350417 },
+                new() { Kind = OcgMsg.SpSummoning, Seat = 1 }
+            };
+            OcgLogEntry Pending() => (OcgLogEntry)type.GetMethod("OcgPendingEffect", flags).Invoke(null, new object[] { log });
+            Assert.AreEqual(41350417u, Pending().Code);
+            Assert.AreEqual(1, Pending().Seat);
+            log.Add(new OcgLogEntry { Kind = OcgMsg.ChainSolved });
+            Assert.Zero(Pending().Code);
+            log.Add(new OcgLogEntry { Kind = OcgMsg.Move, Code = 0 });
+            var hidden = new OcgEventInfo { Kind = OcgMsg.Move, Seat = 1, Code = 41350417, To = OcgLocation.Hand };
+            Assert.IsNull(type.GetMethod("OcgEventLine", flags).Invoke(null, new object[] { hidden, log }));
+            var timing = type.GetMethod("OcgSummonTiming", flags);
+            Assert.AreEqual(true, timing.Invoke(null, new object[] { 0x80u, OcgMsg.SpSummoning }));
+            Assert.AreEqual(false, timing.Invoke(null, new object[] { 0u, OcgMsg.SpSummoning }));
+
+            var panel = copy.GetComponent<scr_Menu_DuelBoard>().decision;
+            Assert.AreSame(panel.questionContent, panel.context.transform.parent);
+            Assert.AreSame(panel.questionContent, panel.title.transform.parent);
+            Assert.IsNull(panel.questionContent.GetComponentInChildren<scr_SelectableText>(true));
+            var highlight = tile.GetComponent<DuelSourceHighlight>();
+            var frame = (RectTransform)new SerializedObject(highlight).FindProperty("frame").objectReferenceValue;
+            foreach (var image in frame.GetComponentsInChildren<Image>(true)) Assert.IsFalse(image.raycastTarget);
+            panel.SetState(true, true, false, true);
+            panel.titleHover.Bind(inside =>
+            {
+                panel.SetSourcePreview(inside);
+                highlight.SetHighlighted(inside);
+            });
+            panel.titleHover.OnPointerEnter(null);
+            Assert.IsTrue(frame.gameObject.activeSelf);
+            Assert.IsTrue(panel.blocker.blocksRaycasts);
+            Assert.Zero(panel.blocker.alpha);
+            panel.HideControls();
+            Assert.AreEqual(1f, panel.blocker.alpha);
+            Assert.IsFalse(frame.gameObject.activeSelf);
+            panel.titleHover.Bind(highlight.SetHighlighted);
+            Assert.IsTrue(frame.gameObject.activeSelf);
+            panel.titleHover.OnPointerExit(null);
+            Assert.IsFalse(frame.gameObject.activeSelf);
+            VerifyCurtainPrompt(copy.GetComponent<scr_Menu_DuelBoard>());
+        }
+        finally
+        {
+            instance.SetValue(null, old);
+            cache.SetValue(null, previousCache);
+            Object.DestroyImmediate(tile);
+            Object.DestroyImmediate(copy);
+        }
+    }
+
+    private static void VerifyCurtainPrompt(scr_Menu_DuelBoard board)
+    {
+        OcgLibrary.InitializeDefault(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Data")));
+        const uint curtain = 41350417, magician = 46986414;
+        uint[] main = { curtain, magician, magician, magician, magician, magician };
+        var empty = System.Array.Empty<uint>();
+        using var host = new OcgDuelHost(73, new[] { main, main }, new[] { empty, empty },
+            1, false, false, startHand: 1, topCards: new[] { empty, new[] { curtain } });
+        host.Step();
+        for (int i = 0; i < 16 && !host.Finished; ++i)
+        {
+            var p = host.Prompt;
+            if (p.Kind == OcgPromptKind.YesNo)
+            {
+                if (host.PromptSeat == 1) { host.Reply(p.No()); continue; }
+                const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+                var type = typeof(scr_Menu_DuelCanvas);
+                type.GetMethod("BuildOcgSnapshot", hidden).Invoke(board, new object[] { host });
+                object[] args = { host, p, 0, null, null, -1, null };
+                var question = (string)type.GetMethod("OcgQuestion", hidden).Invoke(board, args);
+                StringAssert.Contains("Special Summon", question);
+                StringAssert.Contains("P2", (string)args[3]);
+                StringAssert.Contains("Resolving", (string)args[3]);
+                Assert.IsNotNull(args[6]);
+                Assert.GreaterOrEqual((int)args[5], 0, "Curtain should still be on the field");
+                type.GetMethod("BindDecisionTitle", hidden).Invoke(board,
+                    new[] { board.decision, args[3], question, args[4], args[5], args[6] });
+                Assert.IsTrue(board.decision.context.gameObject.activeSelf);
+                return;
+            }
+            int index = p.Activatable.FindIndex(a => a.Card.Code == curtain);
+            if (p.Kind == OcgPromptKind.SelectChain) host.Reply(index < 0 ? p.Pass() : p.Chain(index));
+            else if (p.Kind == OcgPromptKind.IdleCommand && index >= 0) host.Reply(p.Activate(index));
+            else if (p.Kind == OcgPromptKind.SelectPlace)
+            {
+                var places = new List<OcgPlace>();
+                p.AvailablePlaces(places);
+                host.Reply(p.Place(new[] { places[0] }));
+            }
+            else Assert.Fail("Unexpected Curtain prompt " + p.Kind);
+        }
+        Assert.Fail("Missing P1 choice during P2's Curtain. " + host.Error);
+    }
+
+    private static void CheckHistoryBoard(DuelHistoryIcon icon)
+    {
+        var draw = typeof(DuelHistoryIcon).GetMethod("OnPopulateMesh", BindingFlags.NonPublic | BindingFlags.Instance,
+            null, new[] { typeof(VertexHelper) }, null);
+        icon.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 32);
+        icon.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 20);
+        using var mesh = new VertexHelper();
+        foreach (bool opponent in new[] { true, false })
+        {
+            icon.Bind(OcgLocation.SZone, 2, opponent, null);
+            draw.Invoke(icon, new object[] { mesh });
+            Assert.AreEqual(16 * 4, mesh.currentVertCount, "15 cells plus one highlighted center");
+            var vertex = new UIVertex();
+            mesh.PopulateUIVertex(ref vertex, 0);
+            Assert.AreEqual(opponent, vertex.color.r > vertex.color.b);
+            int faded = vertex.color.a;
+            Assert.Greater(faded, 0);
+            mesh.PopulateUIVertex(ref vertex, 5 * 4);
+            Assert.Greater((int)vertex.color.a, faded, "Third Spell/Trap slot");
+            Assert.Less(vertex.position.y, 0f);
         }
     }
 

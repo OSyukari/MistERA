@@ -1,0 +1,287 @@
+{
+  "Cards": {
+    "modules": {
+      "EraWaterKin": {
+        "order": 290,
+        "data": [
+          {
+            "id": 15951,
+            "eraocgId": 15951,
+            "eraCharacter": "era_duel_1951",
+            "eraLinks": [
+              1951
+            ],
+            "name": "Joy-Song Waterkin - Scheiren",
+            "type": "Effect Monster",
+            "tags": [
+              "JoySongWaterKin",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "JoySongWaterKin",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 1000,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "You can only use each of the ① and ② effects of \"Joy-Song Waterkin - Scheiren\" once per turn.\n① When your opponent activates a card or effect while this card is in your hand (Quick Effect): You can Special Summon this card in Defense Position.\n② If this card is Normal or Special Summoned: You can add 1 \"Waterkin Lewdgear\" Spell from your Deck to your hand.\n③ Once per turn: You can equip 1 \"Waterkin Lewdgear\" Spell from your GY to this card as an Equip Spell.",
+            "abilities": []
+          },
+          {
+            "id": 15952,
+            "eraocgId": 15952,
+            "eraCharacter": "era_duel_1952",
+            "eraLinks": [
+              1952
+            ],
+            "name": "Joy-Song Waterkin - Merrli",
+            "type": "Effect Monster",
+            "tags": [
+              "JoySongWaterKin",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "JoySongWaterKin",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 2000,
+            "level": 2,
+            "eraGender": "Female",
+            "desc": "You can only use each of the ① and ② effects of \"Joy-Song Waterkin - Merrli\" once per turn.\n① If you control no monsters, or all monsters you control are \"Waterkin\" monsters: You can Special Summon this card from your hand.\n② If this card is Normal or Special Summoned: You can send 1 \"Waterkin Lewdgear\" Spell from your Deck to the GY.\n③ Once per turn: You can equip 1 \"Waterkin Lewdgear\" Spell from your GY to this card as an Equip Spell.",
+            "abilities": []
+          },
+          {
+            "id": 15953,
+            "eraocgId": 15953,
+            "eraCharacter": "era_duel_1953",
+            "eraLinks": [
+              1953
+            ],
+            "name": "Joy-Song Waterkin - Havnis",
+            "type": "Effect Monster",
+            "tags": [
+              "JoySongWaterKin",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "JoySongWaterKin",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1000,
+            "level": 3,
+            "eraGender": "Female",
+            "desc": "You can only use the ① effect of \"Joy-Song Waterkin - Havnis\" once per turn.\n① If this card is Normal or Special Summoned: You can Special Summon 1 \"Joy-Song Waterkin\" monster from your Deck in Defense Position.\n② Once per turn: You can equip 1 \"Waterkin Lewdgear\" Spell from your GY to this card as an Equip Spell.",
+            "abilities": []
+          },
+          {
+            "id": 44951,
+            "eraocgId": 44951,
+            "eraCharacter": "era_duel_1950",
+            "eraLinks": [
+              1950
+            ],
+            "name": "Lewd-Song Waterkin - Kitkallos",
+            "type": "Fusion Monster",
+            "tags": [
+              "LewdSongWaterKin",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "LewdSongWaterKin",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 2800,
+            "def": 2300,
+            "level": 8,
+            "specialOnly": true,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3
+            },
+            "desc": "3 \"Waterkin\" monsters\nCannot be Fusion Summoned. Must be Special Summoned (from your Extra Deck) by sending all face-up \"Waterkin Lewdgear\" cards in your Spell & Trap Zone to the GY while you control 5 or more \"Waterkin Lewdgear\" cards with different names there. Your opponent cannot activate cards or effects in response to this card's effect activations. You can only use the ① effect of \"Lewd-Song Waterkin - Kitkallos\" once per turn.\n① If this card is Special Summoned from the Extra Deck: You can equip up to 5 \"Waterkin Lewdgear\" Spells with different names from your Deck and/or GY to this card as Equip Spells.\n② Gains the following effects based on the number of \"Waterkin Lewdgear\" Spells equipped to this card:\n● 3+: Once per turn (Quick Effect): You can Special Summon 1 \"Waterkin\" monster from your GY.\n● 4+: When your opponent activates a monster effect, or a Spell/Trap Card (Quick Effect): You can send 1 \"Waterkin Lewdgear\" Spell equipped to this card to the GY; negate the activation, and if you do, destroy it.\n● 5+: Your opponent cannot activate Spell/Trap Cards or effects.",
+            "abilities": []
+          },
+          {
+            "id": 45951,
+            "eraocgId": 45951,
+            "eraCharacter": "era_duel_1952",
+            "eraLinks": [
+              1952
+            ],
+            "name": "Lewd-Song Waterkin - Merrli",
+            "type": "Link Monster",
+            "tags": [
+              "LewdSongWaterKin",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "LewdSongWaterKin",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 1300,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "desc": "1 \"Joy-Song Waterkin\" monster\nYou can only use each of the ① and ② effects of \"Lewd-Song Waterkin - Merrli\" once per turn.\n① If this card is Link Summoned: You can send 2 \"Waterkin Lewdgear\" Spells from your Deck to the GY.\n② During your Main Phase: You can equip up to 2 \"Waterkin Lewdgear\" Spells from your GY to this card as Equip Spells.",
+            "abilities": []
+          },
+          {
+            "id": 45952,
+            "eraocgId": 45952,
+            "eraCharacter": "era_duel_1953",
+            "eraLinks": [
+              1953
+            ],
+            "name": "Lewd-Song Waterkin - Havnis",
+            "type": "Link Monster",
+            "tags": [
+              "LewdSongWaterKin",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "LewdSongWaterKin",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 1500,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 DARK monsters, including a \"Waterkin\" monster\nYou can only use each of the ①, ②, and ③ effects of \"Lewd-Song Waterkin - Havnis\" once per turn.\n① If this card is Link Summoned: You can equip up to 2 \"Waterkin Lewdgear\" Spells from your GY to this card as Equip Spells, then you can destroy 1 card your opponent controls.\n② During your Main Phase: You can send 1 \"Waterkin Lewdgear\" Spell equipped to this card to the GY; add 1 \"Waterkin Lewdgear\" Spell from your Deck or GY to your hand.\n③ During your Main Phase: You can send 1 \"Waterkin Lewdgear\" Spell equipped to this card to the GY; Special Summon 1 \"Joy-Song Waterkin\" monster from your Deck.",
+            "abilities": []
+          },
+          {
+            "id": 45953,
+            "eraocgId": 45953,
+            "eraCharacter": "era_duel_1951",
+            "eraLinks": [
+              1951
+            ],
+            "name": "Lewd-Song Waterkin - Scheiren",
+            "type": "Link Monster",
+            "tags": [
+              "LewdSongWaterKin",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "LewdSongWaterKin",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 2500,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3
+            },
+            "desc": "2+ DARK monsters, including a \"Waterkin\" monster\nYou can only Special Summon \"Lewd-Song Waterkin - Scheiren\" once per turn. You can only use each of the ①, ②, and ③ effects of \"Lewd-Song Waterkin - Scheiren\" once per turn.\n① If this card is Link Summoned: You can destroy all Spells and Traps your opponent controls.\n② Once while face-up on the field, when a card or effect is activated (Quick Effect): You can negate the activation, and if you do, destroy it.\n③ During your Main Phase: You can equip up to 2 \"Waterkin Lewdgear\" Spells from your GY to this card as Equip Spells.\n④ During your Standby Phase: You can return this card to the Extra Deck, and if you do, Special Summon 1 \"Waterkin\" monster from your GY.",
+            "abilities": []
+          },
+          {
+            "id": 51961,
+            "eraocgId": 51961,
+            "name": "Waterkin Lewdgear - Semen Mask",
+            "type": "Spell Card",
+            "tags": [
+              "WaterKinLewdGear",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "WaterKinLewdGear",
+            "race": "Quick-Play",
+            "desc": "You can only use the ① effect of \"Waterkin Lewdgear - Semen Mask\" once per turn.\n① Special Summon 1 \"Joy-Song Waterkin\" monster from your Deck or GY, then you can equip this card to that monster as an Equip Spell.\n② Once per turn, while this card is equipped to a monster (Quick Effect): You can target 1 face-up Effect Monster your opponent controls; send this card to the GY, and if you do, negate that monster's effects until the end of this turn.",
+            "abilities": []
+          },
+          {
+            "id": 51962,
+            "eraocgId": 51962,
+            "name": "Waterkin Lewdgear - Semen Panties",
+            "type": "Spell Card",
+            "tags": [
+              "WaterKinLewdGear",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "WaterKinLewdGear",
+            "race": "Normal",
+            "desc": "You can only use the ① effect of \"Waterkin Lewdgear - Semen Panties\" once per turn.\n① Add 1 \"Joy-Song Waterkin\" monster from your Deck to your hand, then you can send 1 \"Waterkin Lewdgear\" card from your Deck to the GY.\n② While this card is equipped to a monster, that monster cannot be targeted by, or destroyed by, card effects.",
+            "abilities": []
+          },
+          {
+            "id": 51963,
+            "eraocgId": 51963,
+            "name": "Waterkin Lewdgear - Semen Gloves",
+            "type": "Spell Card",
+            "tags": [
+              "WaterKinLewdGear",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "WaterKinLewdGear",
+            "race": "Quick-Play",
+            "desc": "① If you control a \"Waterkin\" monster: Destroy 1 card your opponent controls.\n② While this card is equipped to a monster, it gains 1000 ATK and cannot be destroyed by battle.",
+            "abilities": []
+          },
+          {
+            "id": 51964,
+            "eraocgId": 51964,
+            "name": "Waterkin Lewdgear - Semen Boots",
+            "type": "Spell Card",
+            "tags": [
+              "WaterKinLewdGear",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "WaterKinLewdGear",
+            "race": "Quick-Play",
+            "desc": "You can only use the ① effect of \"Waterkin Lewdgear - Semen Boots\" once per turn.\n① If you control a \"Waterkin\" monster: Send 1 \"Waterkin\" monster you control to the GY, and if you do, Special Summon 1 \"Lewd-Song Waterkin\" Link Monster from your Extra Deck, ignoring its Summoning conditions (this is treated as a Link Summon).\n② Once per turn, while this card is equipped to a monster (Quick Effect): You can send this card to the GY; shuffle 1 card your opponent controls into the Deck.",
+            "abilities": []
+          },
+          {
+            "id": 51965,
+            "eraocgId": 51965,
+            "name": "Waterkin Lewdgear - Condom Charm",
+            "type": "Spell Card",
+            "tags": [
+              "WaterKinLewdGear",
+              "WaterKin",
+              "Tearlaments",
+              "E.R.A"
+            ],
+            "archetype": "WaterKinLewdGear",
+            "race": "Quick-Play",
+            "desc": "You can only use each of the ① and ② effects of \"Waterkin Lewdgear - Condom Charm\" once per turn.\n① Set 1 \"Waterkin Lewdgear\" Spell directly from your Deck or GY. It can be activated this turn.\n② During your Main Phase, while this card is equipped to a monster: You can send this card to the GY; Special Summon 1 \"Joy-Song Waterkin\" monster from your Deck.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

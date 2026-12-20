@@ -160,6 +160,27 @@
     "Galaxy-Eyes": "0x107B",
     "Noble Knight": "0x107A",
     "PSY-Frame": "0xC1",
-    "RUM": "0x95"
+    "RUM": "0x95",
+    "Dragonmaid": "0x133",
+    "DragonmaidNight": "0xE1D",
+    "Maid": "0xE1E",
+    "Argostars": "0x1C1",
+    "BlueArchive": "0xE20",
+    "Millennium": "0xE21",
+    "CC": "0xE22",
+    "Seminar": "0xE23",
+    "Trinity": "0xE24",
+    "JusticeTaskForce": "0xE25",
+    "RemedialKnights": "0xE26",
+    "Sisterhood": "0xE27",
+    "TeaParty": "0xE28",
+    "Gehenna": "0xE29",
+    "GourmetResearch": "0xE2A",
+    "HotSpringsDept": "0xE2B",
+    "PrefectTeam": "0xE2C",
+    "WaterKin": "0xE2D",
+    "JoySongWaterKin": "0x1E2D",
+    "LewdSongWaterKin": "0x2E2D",
+    "WaterKinLewdGear": "0x3E2D"
   }
 }

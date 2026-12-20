@@ -58,6 +58,7 @@ public:
 	static int32_t card_get_ritual_level(lua_State *L);
 	static int32_t card_get_origin_level(lua_State *L);
 	static int32_t card_get_origin_rank(lua_State *L);
+	static int32_t card_get_origin_link(lua_State *L);
 	static int32_t card_is_xyz_level(lua_State *L);
 	static int32_t card_get_lscale(lua_State *L);
 	static int32_t card_get_origin_lscale(lua_State *L);
@@ -103,6 +104,7 @@ public:
 	static int32_t card_get_previous_defense_onfield(lua_State *L);
 	static int32_t card_get_previous_overlay_count_onfield(lua_State *L);
 	static int32_t card_get_owner(lua_State *L);
+	static int32_t card_transfer_ownership_to_controller(lua_State *L);
 	static int32_t card_get_controler(lua_State *L);
 	static int32_t card_get_previous_controler(lua_State *L);
 	static int32_t card_set_reason(lua_State *L);

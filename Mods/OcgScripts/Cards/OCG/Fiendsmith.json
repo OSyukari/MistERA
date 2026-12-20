@@ -842,6 +842,9 @@
             "name": "Fiendsmith's Sanct",
             "type": "Spell Card",
             "race": "Quick-Play",
+            "generatedCards": [
+              35552986
+            ],
             "tags": [
               "Fiendsmith"
             ],

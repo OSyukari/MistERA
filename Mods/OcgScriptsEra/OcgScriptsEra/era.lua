@@ -3,6 +3,40 @@
 --(Stage.Notify / Stage.Ask); this file adds to them.
 Era=Era or {}
 
+--Blue Archive schools and clubs are distinct from similarly named OCG series.
+Era.SET_BLUEARCHIVE=0xe20
+Era.SET_MILLENNIUM=0xe21
+Era.SET_CC=0xe22
+Era.SET_SEMINAR=0xe23
+Era.SET_TRINITY=0xe24
+Era.SET_JUSTICETASKFORCE=0xe25
+Era.SET_REMEDIALKNIGHTS=0xe26
+Era.SET_SISTERHOOD=0xe27
+Era.SET_TEAPARTY=0xe28
+Era.SET_GEHENNA=0xe29
+Era.SET_GOURMETRESEARCH=0xe2a
+Era.SET_HOTSPRINGSDEPT=0xe2b
+Era.SET_PREFECTTEAM=0xe2c
+
+--Native EFFECT_CHANGE_LINK. This changes the live rating, preserving the printed arrows.
+EFFECT_CHANGE_LINK=382
+EFFECT_CANNOT_BE_RITUAL_MATERIAL=383
+function Era.BASetCost(c,value)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+	e:SetCode(c:IsType(TYPE_LINK) and EFFECT_CHANGE_LINK or c:IsType(TYPE_XYZ) and EFFECT_CHANGE_RANK or EFFECT_CHANGE_LEVEL)
+	e:SetValue(value)
+	e:SetReset(RESET_EVENT+RESETS_STANDARD)
+	c:RegisterEffect(e)
+end
+
+function Era.BACost(c)
+	if c:IsType(TYPE_LINK) then return c:GetLink() end
+	if c:IsType(TYPE_XYZ) then return c:GetRank() end
+	return c:GetLevel()
+end
+
 --Archetypes (Data/OcgCards/era_archetypes.json). The card reader assigns these from catalog tags.
 SET_GOBLIN=0xac
 SET_GOBLIN_RIDER=0x10ac      --counts as SET_GOBLIN (official OCG Goblin Biker setcode)
@@ -61,6 +95,278 @@ SET_DIACTORUS=0x1e7          --獄徒 (official OCG Diactorus setcode)
 SET_MEDIUS=0x1e8             --メディウス (official OCG Medius setcode)
 SET_SEX_PATRON=0xe1a         --性獄神 (ERA Sex-Patron archetype)
 SET_SEX_PATRON_DUELIST=0xe1b --性獄神の決闘者 (ERA Sex-Patron Duelist archetype: 666, 42504)
+SET_TEARLAMENTS=0x181        --ティアラメンツ (official OCG Tearlaments setcode)
+SET_WATERKIN=0xe2d           --水眷 (ERA Waterkin umbrella archetype)
+SET_JOY_SONG_WATERKIN=0x1e2d --歡歌水眷 (ERA Joy-Song Waterkin, counts as SET_WATERKIN)
+SET_LEWD_SONG_WATERKIN=0x2e2d --淫歌水眷 (ERA Lewd-Song Waterkin, counts as SET_WATERKIN)
+SET_WATERKIN_LEWDGEAR=0x3e2d --水眷淫装 (ERA Waterkin Lewdgear, counts as SET_WATERKIN)
+-- Blue Archive: Gehenna. Only install a destruction listener for duels that use it.
+Era.Gehenna={}
+do
+	local G=Era.Gehenna
+	function G.track()
+		if G.tracking then return end
+		G.tracking=true
+		local e=Effect.GlobalEffect()
+		e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+		e:SetCode(EVENT_DESTROYED)
+		e:SetOperation(function(e,tp,eg)
+			G.count=G.destroyed()+#eg
+			G.turn=Duel.GetTurnCount()
+		end)
+		Duel.RegisterEffect(e,0)
+	end
+	function G.destroyed()
+		return G.turn==Duel.GetTurnCount() and G.count or 0
+	end
+	function G.effect(c,n,kind,code,zone,category,condition,cost,target,operation,flags,limit)
+		local id=c:GetOriginalCode()
+		local e=Effect.CreateEffect(c)
+		e:SetDescription(aux.Stringid(id,n))
+		e:SetType(kind)
+		if code then e:SetCode(code) end
+		if zone then e:SetRange(zone) end
+		if category then e:SetCategory(category) end
+		if condition then e:SetCondition(condition) end
+		if cost then e:SetCost(cost) end
+		if target then e:SetTarget(target) end
+		e:SetOperation(operation)
+		if flags then e:SetProperty(flags) end
+		e:SetCountLimit(1,id+(n-1)*100000+(limit or 0))
+		c:RegisterEffect(e)
+		return e
+	end
+	function G.single(c,source,code,value,reset)
+		local e=Effect.CreateEffect(source)
+		e:SetType(EFFECT_TYPE_SINGLE)
+		e:SetCode(code)
+		if value then e:SetValue(value) end
+		e:SetReset(reset or RESET_EVENT+RESETS_STANDARD)
+		c:RegisterEffect(e)
+	end
+	function G.zero(c,source)
+		G.single(c,source,EFFECT_SET_ATTACK_FINAL,0)
+		G.single(c,source,EFFECT_SET_DEFENSE_FINAL,0)
+	end
+	function G.changed(c)
+		return c:IsFaceup() and c:IsType(TYPE_MONSTER) and
+			(c:GetAttack()~=c:GetTextAttack() or (not c:IsType(TYPE_LINK) and c:GetDefense()~=c:GetTextDefense())
+			or c:GetLevel()~=c:GetOriginalLevel() or c:GetRank()~=c:GetOriginalRank()
+			or (c:IsType(TYPE_LINK) and c:GetLink()~=c:GetOriginalLink()))
+	end
+	function G.detach(e,tp,eg,ep,ev,re,r,rp,chk)
+		local c=e:GetHandler()
+		if chk==0 then return c:CheckRemoveOverlayCard(tp,1,REASON_COST) end
+		c:RemoveOverlayCard(tp,1,1,REASON_COST)
+	end
+	function G.destroyOwn(tp,reason)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+		local g=Duel.SelectMatchingCard(tp,Card.IsDestructable,tp,LOCATION_HAND+LOCATION_ONFIELD,0,1,1,nil)
+		return #g>0 and Duel.Destroy(g,reason or REASON_EFFECT)>0
+	end
+	function G.st(c)
+		return c:IsSetCard(Era.SET_GEHENNA) and c:IsType(TYPE_SPELL+TYPE_TRAP)
+	end
+	function G.spring(c)
+		return c:IsFaceup() and c:IsSetCard(Era.SET_HOTSPRINGSDEPT) and c:IsType(TYPE_SPELL+TYPE_TRAP)
+	end
+	function G.token(tp)
+		if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return end
+		local tc=Duel.CreateToken(tp,106030)
+		Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true)
+	end
+	function G.backrow(c)
+		return c:GetSequence()<5
+	end
+	function G.backrowTarget(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+		if chkc then return chkc:IsLocation(LOCATION_SZONE) and G.backrow(chkc) end
+		if chk==0 then return Duel.IsExistingTarget(G.backrow,tp,LOCATION_SZONE,LOCATION_SZONE,1,nil) end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+		local g=Duel.SelectTarget(tp,G.backrow,tp,LOCATION_SZONE,LOCATION_SZONE,1,1,nil)
+		Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
+	end
+	function G.endPhase(c,tp,banish)
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+		e:SetRange(LOCATION_MZONE)
+		e:SetCode(EVENT_PHASE+PHASE_END)
+		e:SetCountLimit(1)
+		e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+		e:SetOperation(function(e)
+			if banish then Duel.Remove(e:GetHandler(),POS_FACEUP,REASON_EFFECT)
+			else Duel.Destroy(e:GetHandler(),REASON_EFFECT) end
+		end)
+		e:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+		c:RegisterEffect(e,true)
+	end
+	-- The three main-deck Gourmet members share the level increase and revival.
+	function G.gourmet(c,id)
+		local loc=id==6027 and LOCATION_GRAVE or LOCATION_DECK
+		local function filter(tc)
+			if id==6025 then return tc:IsSetCard(Era.SET_GEHENNA) and tc:IsType(TYPE_MONSTER) and tc:IsDestructable() end
+			if id==6026 then return tc:IsSetCard(Era.SET_GOURMETRESEARCH) and tc:IsType(TYPE_MONSTER) and tc:IsAbleToHand() end
+			return tc:IsSetCard(Era.SET_GEHENNA) and tc:IsAbleToHand()
+		end
+		local function target(e,tp,eg,ep,ev,re,r,rp,chk)
+			if chk==0 then return Duel.IsExistingMatchingCard(filter,tp,loc,0,1,nil) end
+			Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,1,tp,id==6025 and loc or LOCATION_HAND+LOCATION_ONFIELD)
+			if id~=6025 then Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,loc) end
+		end
+		local function operation(e,tp)
+			Duel.Hint(HINT_SELECTMSG,tp,id==6025 and HINTMSG_DESTROY or HINTMSG_ATOHAND)
+			local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(filter),tp,loc,0,1,1,nil)
+			if #g==0 then return end
+			if id==6025 then
+				if Duel.Destroy(g,REASON_EFFECT)==0 then return end
+			else
+				if Duel.SendtoHand(g,nil,REASON_EFFECT)==0 then return end
+				Duel.ConfirmCards(1-tp,g)
+				if not G.destroyOwn(tp) then return end
+			end
+			if c:IsFaceup() and c:IsRelateToEffect(e) then
+				Duel.BreakEffect()
+				G.single(c,c,EFFECT_UPDATE_LEVEL,2)
+			end
+		end
+		G.effect(c,1,EFFECT_TYPE_IGNITION,nil,LOCATION_MZONE,CATEGORY_DESTROY+(id==6025 and 0 or CATEGORY_TOHAND),
+			nil,nil,target,operation)
+		local function revive(tc,e,tp)
+			return tc:IsCode(id) and tc:IsCanBeSpecialSummoned(e,0,tp,false,false)
+		end
+		local function condition(e,tp)
+			return Duel.GetTurnPlayer()==tp and c:IsReason(REASON_BATTLE+REASON_EFFECT)
+		end
+		local function sptg(e,tp,eg,ep,ev,re,r,rp,chk)
+			if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
+				and Duel.IsExistingMatchingCard(revive,tp,LOCATION_GRAVE,0,1,nil,e,tp) end
+			Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_GRAVE)
+		end
+		local function spop(e,tp)
+			if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return end
+			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+			local tc=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(revive),tp,LOCATION_GRAVE,0,1,1,nil,e,tp):GetFirst()
+			if tc and Duel.SpecialSummonStep(tc,0,tp,tp,false,false,POS_FACEUP) then
+				G.zero(tc,c)
+				Duel.SpecialSummonComplete()
+			end
+		end
+		G.effect(c,2,EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O,EVENT_DESTROYED,nil,CATEGORY_SPECIAL_SUMMON,
+			condition,nil,sptg,spop,EFFECT_FLAG_DELAY)
+	end
+end
+
+SET_ARGOSTARS=0x1c1 --阿尔戈☆群星 (official OCG setcode)
+SET_DRAGONMAID=0x133 --半龙女仆 (official OCG setcode)
+
+-- Millennium Science School. A Monster Card placed as a Continuous Spell keeps its printed type
+-- for "Monster Card" filters, but is not a monster in the Monster Zone.
+function Era.MillenniumMonster(c,setcode)
+	return (not c:IsOnField() or c:IsFaceup()) and (c:GetOriginalType()&TYPE_MONSTER)~=0
+		and c:IsSetCard(setcode or Era.SET_MILLENNIUM)
+end
+function Era.MillenniumLink(c,setcode)
+	return Era.MillenniumMonster(c,setcode) and (c:GetOriginalType()&TYPE_LINK)~=0
+end
+function Era.MillenniumPlaceable(c,tp)
+	return Era.MillenniumMonster(c) and c:IsCanBePlacedOnField(tp)
+end
+function Era.MillenniumPlace(e,tp,c)
+	if not c or Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or c:IsImmuneToEffect(e)
+		or not c:IsCanBePlacedOnField(tp) or not Duel.MoveToField(c,tp,tp,LOCATION_SZONE,POS_FACEUP,true) then return false end
+	local ec=Effect.CreateEffect(e:GetHandler())
+	ec:SetType(EFFECT_TYPE_SINGLE)
+	ec:SetCode(EFFECT_CHANGE_TYPE)
+	ec:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+	ec:SetValue(TYPE_SPELL+TYPE_CONTINUOUS)
+	ec:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_MSCHANGE-RESET_TURN_SET)
+	c:RegisterEffect(ec)
+	return true
+end
+function Era.MillenniumSelectPlace(e,tp,loc,filter,exclude,max,...)
+	local free=Duel.GetLocationCount(tp,LOCATION_SZONE) -- Ignore the second result (occupied zones).
+	local n=math.min(max or 1,free)
+	if n<=0 then return end
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOFIELD)
+	local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(filter),tp,loc,0,1,n,exclude,tp,...)
+	for tc in aux.Next(g) do Era.MillenniumPlace(e,tp,tc) end
+end
+function Era.MillenniumSelfTarget(e,tp,eg,ep,ev,re,r,rp,chk)
+	local c=e:GetHandler()
+	if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
+		and c:IsCanBeSpecialSummoned(e,0,tp,false,false) end
+	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,tp,c:GetLocation())
+end
+function Era.MillenniumSelfSummon(e,tp)
+	local c=e:GetHandler()
+	if c:IsRelateToEffect(e) and Duel.GetLocationCount(tp,LOCATION_MZONE)>0 then
+		return Duel.SpecialSummon(c,0,tp,tp,false,false,POS_FACEUP)>0
+	end
+	return false
+end
+function Era.CCSummon(c,id)
+	local e=Effect.CreateEffect(c)
+	e:SetDescription(aux.Stringid(id,2))
+	e:SetCategory(CATEGORY_SPECIAL_SUMMON)
+	e:SetType(EFFECT_TYPE_IGNITION)
+	e:SetRange(LOCATION_SZONE)
+	e:SetCountLimit(1,id+200000)
+	e:SetTarget(Era.MillenniumSelfTarget)
+	e:SetOperation(Era.MillenniumSelfSummon)
+	c:RegisterEffect(e)
+end
+function Era.MillenniumTrigger(c,id,operation,target,category,normal,mandatory,number)
+	local e=Effect.CreateEffect(c)
+	e:SetDescription(aux.Stringid(id,number or 0))
+	e:SetType(EFFECT_TYPE_SINGLE+(mandatory and EFFECT_TYPE_TRIGGER_F or EFFECT_TYPE_TRIGGER_O))
+	if not mandatory then e:SetProperty(EFFECT_FLAG_DELAY) end
+	e:SetCode(EVENT_SPSUMMON_SUCCESS)
+	e:SetCountLimit(1,id+(number or 0)*100000)
+	if category then e:SetCategory(category) end
+	if target then e:SetTarget(target) end
+	e:SetOperation(operation)
+	c:RegisterEffect(e)
+	if normal then
+		local n=e:Clone()
+		n:SetCode(EVENT_SUMMON_SUCCESS)
+		c:RegisterEffect(n)
+	end
+	return e
+end
+local function seminarMaterial(g)
+	return g:IsExists(Card.IsLinkSetCard,1,nil,Era.SET_MILLENNIUM)
+end
+local function seminarCopy(c,tp,id)
+	return c:IsCode(id) and c:IsCanBePlacedOnField(tp)
+end
+function Era.SeminarLink(c,id)
+	c:EnableReviveLimit()
+	aux.AddLinkProcedure(c,nil,2,c:GetLink(),seminarMaterial)
+	local e=Effect.CreateEffect(c)
+	e:SetDescription(aux.Stringid(id,id==6005 and 1 or 2))
+	e:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+	e:SetProperty(EFFECT_FLAG_DELAY)
+	e:SetCode(EVENT_BE_MATERIAL)
+	e:SetCondition(function(e) return e:GetHandler():IsReason(REASON_LINK) end)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.GetLocationCount(tp,LOCATION_SZONE)>0
+			and Duel.IsExistingMatchingCard(seminarCopy,tp,LOCATION_GRAVE,0,1,nil,tp,id) end
+	end)
+	e:SetOperation(function(e,tp)
+		Era.MillenniumSelectPlace(e,tp,LOCATION_GRAVE,seminarCopy,nil,1,id)
+	end)
+	if id==6005 then
+		e:SetCountLimit(1,id+100000)
+		local d=e:Clone()
+		d:SetCode(EVENT_DESTROYED)
+		d:SetCondition(function(e) return e:GetHandler():IsReason(REASON_BATTLE+REASON_EFFECT) end)
+		d:SetCountLimit(1,id+300000)
+		c:RegisterEffect(d)
+	end
+	c:RegisterEffect(e)
+end
+
+SET_DRAGONMAID_NIGHT=0xe1d --ドラゴンメイドの夜の (ERA Dragonmaid's Night sub-archetype)
+SET_MAID=0xe1e --メイド (ERA Maid tag added by 39785)
 SET_CYBER=0x93 --电子 (official OCG setcode)
 SET_XYZDRAGON=0x2073 --超量龙 (official OCG setcode)
 SET_ASHTRA=0x1e4 --艮神鬼 (official OCG setcode)
@@ -170,6 +476,7 @@ COUNTER_APHRODISIAC=0x1e02   --媚薬カウンター (Aphrodisiac Counter)
 COUNTER_MADMACHINE_CASTLE=0x1e03 --個別カウンター (MadMachine Prison Castle Counter)
 COUNTER_CHIP=0x1e04          --チップカウンター (Chip Counter for 79674 Live☆Win Channel 777)
 COUNTER_MAGIC_STONE=0x1e05   --魔石カウンター (Magic Stone Counter for 79530 E.R.A.ShadDOLL.Pulsate)
+COUNTER_VOLTAGE=0x1e06       --ボルテージカウンター (Voltage Counter for 79545 E.R.ARG☆S-H.EroineStage)
 
 --Flags for 99674 Double Up★Challenge permanent duel pass
 ERA_FLAG_LIVEWIN_KISIKIL_PASS=0xe0e9
@@ -184,6 +491,10 @@ ERA_FLAG_AROUSED_EFFECT=0xe0e7
 EFFECT_ERA_AROUSED=0xe0eb
 --Flag for MadMachine Punishment Cross (139911) in S/T Zone
 ERA_FLAG_PUNISHMENT_CROSS=0xe0e8
+--Flag for Awakened Lewd Dragonmaid Xyz (効追条達)
+ERA_FLAG_DRAGONMAID_AWAKENED=0xe0ec
+--Flag for Awakened ARG☆S-Victory Athlethes (stores 1st Xyz Material OriginCode)
+ERA_FLAG_ARGOSTARS_AWAKENED=0xe0ed
 SET_LABRYNTH=0x17e
 
 --eraOCG races (Data/OcgCards/era_races.json). The card reader adds the races each one counts as, both ways.
@@ -1077,4 +1388,316 @@ function Era.SpawnSexPatronDuelist(tp)
 		return tk
 	end
 	return nil
+end
+
+---Lewd Dragonmaid (13.ルードラゴンメイド) shared helpers
+function Era.IsDragonmaidAwakened(c)
+	return c and c:GetFlagEffect(ERA_FLAG_DRAGONMAID_AWAKENED)>0
+end
+
+---Registers the shared Lewd Dragonmaid Xyz mechanics on c:
+---  - Always treated as a "Dragonmaid" card even while storing a captured monster's identity
+---  - Alt Xyz Summon (HOPT, Main Phase, LP > lpCost): attach 1 face-up attr Dragon on either field (except code id)
+---    as Xyz Material (preserving any overlay materials), take lpCost LP damage, Xyz Summon in Defense Position.
+---    If mat is awakenId, marks Awakened; if mat is not in ownIds, stores mat's character identity.
+---  - ③ Continuous: cannot be Tributed for a Tribute Summon or used as Fusion/Synchro/Xyz/Link Material.
+function Era.InitLewdDragonmaid(c,id,attr,lpCost,ownIds,awakenId)
+	c:EnableReviveLimit()
+	--Always treated as a "Dragonmaid" card even while copying a captured monster's name
+	local es=Effect.CreateEffect(c)
+	es:SetType(EFFECT_TYPE_SINGLE)
+	es:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+	es:SetCode(EFFECT_ADD_SETCODE)
+	es:SetValue(SET_DRAGONMAID)
+	c:RegisterEffect(es)
+	--Alt Xyz Summon from Extra Deck (1/turn per card name)
+	local e0=Effect.CreateEffect(c)
+	e0:SetDescription(aux.Stringid(id,0))
+	e0:SetCategory(CATEGORY_DAMAGE+CATEGORY_SPECIAL_SUMMON)
+	e0:SetType(EFFECT_TYPE_IGNITION)
+	e0:SetRange(LOCATION_EXTRA)
+	e0:SetCountLimit(1,id+200000)
+	local function matfilter(tc,tp,sc)
+		return tc:IsFaceup() and tc:IsRace(RACE_DRAGON) and tc:IsAttribute(attr)
+			and not tc:IsCode(id) and tc:IsCanBeXyzMaterial(sc)
+			and Duel.GetLocationCountFromEx(tp,tp,tc,sc)>0
+	end
+	e0:SetCondition(function(e,tp,eg,ep,ev,re,r,rp)
+		return Duel.GetLP(tp)>lpCost
+	end)
+	e0:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		local sc=e:GetHandler()
+		if chk==0 then return sc:IsCanBeSpecialSummoned(e,SUMMON_TYPE_XYZ,tp,true,false,POS_FACEUP_DEFENSE)
+			and Duel.IsExistingMatchingCard(matfilter,tp,LOCATION_MZONE,LOCATION_MZONE,1,nil,tp,sc) end
+		Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,tp,lpCost)
+		Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,sc,1,0,0)
+	end)
+	e0:SetOperation(function(e,tp,eg,ep,ev,re,r,rp)
+		local sc=e:GetHandler()
+		if not sc:IsRelateToEffect(e) or Duel.GetLP(tp)<=lpCost then return end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_XMATERIAL)
+		local g=Duel.SelectMatchingCard(tp,matfilter,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,nil,tp,sc)
+		local tc=g:GetFirst()
+		if not tc then return end
+		local matCode=Era.OriginCode(tc)
+		local matOwner=Era.OriginOwner(tc)
+		local matCtrl=tc:GetControler()
+		local rawCode=tc:GetOriginalCode()
+		local isOwn=false
+		for _,oid in ipairs(ownIds) do
+			if rawCode==oid or matCode==oid then isOwn=true break end
+		end
+		local isAwaken=awakenId and (rawCode==awakenId or matCode==awakenId)
+		--Overlay the selected Dragon (and any existing materials under it) onto sc
+		local mg=tc:GetOverlayGroup()
+		if #mg>0 then
+			Duel.Overlay(sc,mg)
+		end
+		sc:SetMaterial(Group.FromCards(tc))
+		Duel.Overlay(sc,Group.FromCards(tc))
+		Duel.Damage(tp,lpCost,REASON_EFFECT)
+		if Duel.SpecialSummon(sc,SUMMON_TYPE_XYZ,tp,tp,true,false,POS_FACEUP_DEFENSE)>0 then
+			sc:CompleteProcedure()
+			if isAwaken then
+				sc:RegisterFlagEffect(ERA_FLAG_DRAGONMAID_AWAKENED,RESET_EVENT+RESETS_STANDARD,EFFECT_FLAG_CLIENT_HINT,1,0,0)
+			end
+			if not isOwn then
+				Era.SetStoredCharacter(sc,sc,matCode,matOwner)
+			end
+			if isOwn and matCtrl==tp then
+				Era.Trigger(sc,"summon_self",sc,0,sc)
+			else
+				Era.Trigger(sc,"summon_other",sc,0,sc)
+			end
+		end
+	end)
+	c:RegisterEffect(e0)
+	--③ Cannot be Tributed for a Tribute Summon or used as Extra Deck material
+	local e3=Effect.CreateEffect(c)
+	e3:SetType(EFFECT_TYPE_SINGLE)
+	e3:SetProperty(EFFECT_FLAG_SINGLE_RANGE+EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+	e3:SetRange(LOCATION_MZONE)
+	e3:SetCode(EFFECT_UNRELEASABLE_SUM)
+	e3:SetValue(1)
+	c:RegisterEffect(e3)
+	for _,code in ipairs({EFFECT_CANNOT_BE_FUSION_MATERIAL,EFFECT_CANNOT_BE_SYNCHRO_MATERIAL,EFFECT_CANNOT_BE_XYZ_MATERIAL,EFFECT_CANNOT_BE_LINK_MATERIAL}) do
+		local em=Effect.CreateEffect(c)
+		em:SetType(EFFECT_TYPE_SINGLE)
+		em:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+		em:SetCode(code)
+		em:SetValue(1)
+		c:RegisterEffect(em)
+	end
+end
+
+---ERARgOS helpers
+---True when c is a Continuous Trap that can Special Summon itself as a monster.
+function Era.IsTrapMonster(c)
+	if not (c and c:IsType(TYPE_TRAP) and c:IsType(TYPE_CONTINUOUS)) then return false end
+	if c:IsSetCard(SET_ARGOSTARS) then return true end
+	return c:GetOriginalLevel()>0
+end
+
+---Sets tc into tp's Spell & Trap Zone; if tc is an Argostars Continuous Trap, fires the locker-room
+---training event and enables same-turn activation when its linked character has Affection/Submission.
+function Era.ArgostarsSetTrap(source,tc,tp)
+	if not tc or Duel.SSet(tp,tc)==0 then return false end
+	if tc:IsSetCard(SET_ARGOSTARS) and tc:IsType(TYPE_TRAP) and tc:IsType(TYPE_CONTINUOUS) then
+		Era.Trigger(source,"train",tc,0,source)
+		if Era.Get("argostars_fallen",tp,Era.OriginCode(tc))>=1 then
+			local e1=Effect.CreateEffect(source)
+			e1:SetType(EFFECT_TYPE_SINGLE)
+			e1:SetCode(EFFECT_TRAP_ACT_IN_SET_TURN)
+			e1:SetProperty(EFFECT_FLAG_SET_AVAILABLE)
+			e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+			tc:RegisterEffect(e1)
+		end
+	end
+	return true
+end
+
+-- Trinity General School. Use the same cost and timing rules across all four clubs.
+Era.Trinity={}
+local tr=Era.Trinity
+tr.extra=TYPE_SYNCHRO+TYPE_XYZ+TYPE_LINK+TYPE_FUSION
+tr.trigger=EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O
+tr.watch=EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O
+function tr.effect(c,slot,kind,event,range,op,check,condition,cost,flags,limit)
+	local e=Effect.CreateEffect(c)
+	local id=c:GetOriginalCode()
+	e:SetDescription(aux.Stringid(id,slot-1))
+	e:SetType(kind)
+	if event then e:SetCode(event) end
+	if range then e:SetRange(range) end
+	if limit~=false then e:SetCountLimit(1,limit or id+(slot-1)*100000) end
+	if not flags and (kind==tr.trigger or kind==tr.watch) then flags=EFFECT_FLAG_DELAY end
+	if flags then e:SetProperty(flags) end
+	if condition then e:SetCondition(condition) end
+	if cost then e:SetCost(cost) end
+	if check then
+		e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+			if chk==0 then return check(e,tp,eg,ep,ev,re,r,rp) end
+		end)
+	end
+	if op then e:SetOperation(op) end
+	return e
+end
+function tr.apply(source,tc,code,value,reset)
+	local e=Effect.CreateEffect(source)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetCode(code)
+	if value then e:SetValue(value) end
+	e:SetReset(reset or (RESET_EVENT+RESETS_STANDARD))
+	tc:RegisterEffect(e)
+end
+function tr.negate(c,tc)
+	tr.apply(c,tc,EFFECT_DISABLE)
+	tr.apply(c,tc,EFFECT_DISABLE_EFFECT)
+end
+function tr.returnLater(c,tc,tp)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e:SetCode(EVENT_PHASE+PHASE_END)
+	e:SetReset(RESET_PHASE+PHASE_END)
+	e:SetCountLimit(1)
+	e:SetLabelObject(tc)
+	e:SetOperation(function(e)
+		local m=e:GetLabelObject()
+		if m:IsRelateToEffect(e) and m:IsLocation(LOCATION_MZONE) then
+			Duel.SendtoDeck(m,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
+		end
+	end)
+	tc:CreateEffectRelation(e)
+	Duel.RegisterEffect(e,tp)
+end
+function tr.lock(c,tp,byCost)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD)
+	e:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+	e:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+	e:SetTargetRange(1,0)
+	e:SetTarget(function(e,tc)
+		if not tc:IsLocation(LOCATION_EXTRA) then return false end
+		if not byCost then return not tc:IsRace(RACE_FAIRY) end
+		local v=Era.BACost(tc)
+		return v~=3 and v~=6 and v~=9
+	end)
+	e:SetReset(RESET_PHASE+PHASE_END)
+	Duel.RegisterEffect(e,tp)
+end
+function tr.search(tp,filter)
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+	local g=Duel.SelectMatchingCard(tp,filter,tp,LOCATION_DECK,0,1,1,nil)
+	if #g==0 or Duel.SendtoHand(g,nil,REASON_EFFECT)==0 then return false end
+	Duel.ConfirmCards(1-tp,g)
+	return true
+end
+function tr.nonExtra(c) return c:GetOriginalType()&tr.extra==0 end
+function tr.fromGY(c) return c:IsSummonLocation(LOCATION_GRAVE) end
+function tr.hasRevival(e,tp,eg) return eg:IsExists(tr.fromGY,1,nil) end
+function tr.canSelf(e,tp)
+	return Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and e:GetHandler():IsCanBeSpecialSummoned(e,0,tp,false,false)
+end
+function tr.self(e,tp)
+	local c=e:GetHandler()
+	return c:IsRelateToEffect(e) and Duel.GetLocationCount(tp,LOCATION_MZONE)>0
+		and Duel.SpecialSummon(c,0,tp,tp,false,false,POS_FACEUP)>0
+end
+function tr.bounce(c)
+	return c:IsFaceup() and (c:IsCode(65908) or c:IsType(TYPE_MONSTER) and c:IsLevel(3))
+		and c:IsAbleToHandAsCost()
+end
+function tr.bounceCost(e,tp,eg,ep,ev,re,r,rp,chk)
+	local filter=function(c) return tr.bounce(c) and Duel.GetMZoneCount(tp,c)>0 end
+	if chk==0 then return Duel.IsExistingMatchingCard(filter,tp,LOCATION_ONFIELD,0,1,nil) end
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RTOHAND)
+	Duel.SendtoHand(Duel.SelectMatchingCard(tp,filter,tp,LOCATION_ONFIELD,0,1,1,nil),nil,REASON_COST)
+end
+function tr.sister(c)
+	c:RegisterEffect(tr.effect(c,1,EFFECT_TYPE_IGNITION,nil,LOCATION_HAND,tr.self,
+		function(e,tp) return e:GetHandler():IsCanBeSpecialSummoned(e,0,tp,false,false) end,nil,tr.bounceCost))
+end
+function tr.tea(c)
+	c:EnableReviveLimit()
+	local function material(tc) return tc:IsFusionSetCard(Era.SET_TRINITY) end
+	aux.AddFusionProcMix(c,true,true,function(tc) return material(tc) and tc:IsFusionType(tr.extra) end,material,material)
+end
+function tr.types(tp,both)
+	local loc=LOCATION_ONFIELD+LOCATION_GRAVE
+	local n=0
+	local function check(c,t) return (c:IsLocation(LOCATION_GRAVE) or c:IsFaceup()) and c:GetOriginalType()&t~=0 end
+	for _,t in ipairs({TYPE_SYNCHRO,TYPE_XYZ,TYPE_LINK}) do
+		if Duel.IsExistingMatchingCard(check,tp,loc,both and loc or 0,1,nil,t) then n=n+1 end
+	end
+	return n
+end
+function tr.fusionSummoned(e) return e:GetHandler():IsSummonType(SUMMON_TYPE_FUSION) end
+function tr.place(c,tp)
+	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or not Duel.MoveToField(c,tp,tp,LOCATION_SZONE,POS_FACEUP,true) then return false end
+	tr.apply(c,c,EFFECT_CHANGE_TYPE,TYPE_SPELL+TYPE_CONTINUOUS,RESET_EVENT+RESETS_STANDARD+RESET_MSCHANGE)
+	return true
+end
+function tr.placeCost(e,tp,eg,ep,ev,re,r,rp,chk)
+	if chk==0 then return Duel.GetLocationCount(tp,LOCATION_SZONE)>0 end
+	tr.place(e:GetHandler(),tp)
+end
+function tr.fusionOptions(e,tp,loc)
+	local mats=Duel.GetMatchingGroup(function(c)
+		return c:IsCanBeFusionMaterial() and not c:IsImmuneToEffect(e)
+	end,tp,loc+LOCATION_MZONE,0,nil)
+	local options=Duel.GetMatchingGroup(function(c)
+		return c:IsType(TYPE_FUSION) and c:IsSetCard(Era.SET_TEAPARTY)
+			and c:IsCanBeSpecialSummoned(e,SUMMON_TYPE_FUSION,tp,false,false)
+			and c:CheckFusionMaterial(mats,nil,tp)
+	end,tp,LOCATION_EXTRA,0,nil)
+	return options,mats
+end
+function tr.fuse(e,tp,loc)
+	local options,mats=tr.fusionOptions(e,tp,loc)
+	if #options==0 then return end
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+	local tc=options:Select(tp,1,1,nil):GetFirst()
+	local g=Duel.SelectFusionMaterial(tp,tc,mats,nil,tp)
+	if #g==0 then return end
+	local all=g:IsExists(Card.IsType,1,nil,TYPE_SYNCHRO) and g:IsExists(Card.IsType,1,nil,TYPE_XYZ)
+		and g:IsExists(Card.IsType,1,nil,TYPE_LINK)
+	tc:SetMaterial(g)
+	Duel.SendtoGrave(g,REASON_EFFECT+REASON_MATERIAL+REASON_FUSION)
+	Duel.BreakEffect()
+	if Duel.SpecialSummon(tc,SUMMON_TYPE_FUSION,tp,tp,false,false,POS_FACEUP)>0 then
+		tc:CompleteProcedure()
+		return all
+	end
+end
+
+--Waterkin (淫歌水眷 / 水眷淫装) shared equip helpers
+function Era.WaterKinEquipFilter(c)
+	return c:IsSetCard(SET_WATERKIN_LEWDGEAR) and c:IsType(TYPE_SPELL) and not c:IsForbidden()
+end
+
+function Era.WaterKinCountEquipped(c)
+	if not c or not c:IsFaceup() then return 0 end
+	return c:GetEquipGroup():FilterCount(function(ec)
+		return ec:IsFaceup() and ec:IsSetCard(SET_WATERKIN_LEWDGEAR) and ec:IsType(TYPE_SPELL)
+	end,nil)
+end
+
+function Era.WaterKinEquip(tp,tc,ec,fromActive)
+	if not tc or not tc:IsFaceup() or not tc:IsLocation(LOCATION_MZONE) then return false end
+	if not ec or ec:IsForbidden() then return false end
+	if not fromActive and Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return false end
+	if fromActive then ec:CancelToGrave() end
+	if not Duel.Equip(tp,ec,tc,true) then return false end
+	local e1=Effect.CreateEffect(tc)
+	e1:SetType(EFFECT_TYPE_SINGLE)
+	e1:SetCode(EFFECT_EQUIP_LIMIT)
+	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+	e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+	e1:SetLabelObject(tc)
+	e1:SetValue(function(e,c) return c==e:GetLabelObject() end)
+	ec:RegisterEffect(e1)
+	if ec:IsSetCard(SET_WATERKIN_LEWDGEAR) then
+		Era.Trigger(ec,"equip",tc)
+	end
+	return true
 end

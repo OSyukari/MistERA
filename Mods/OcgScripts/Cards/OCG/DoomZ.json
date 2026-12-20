@@ -41,6 +41,7 @@
             ],
             "archetype": "DoomZ",
             "eraGender": "Male",
+            "eraCharacter": "era_duel_1960",
             "recipe": {
               "kind": "Xyz"
             },
@@ -111,6 +112,7 @@
             ],
             "archetype": "DoomZ",
             "eraGender": "Male",
+            "eraCharacter": "era_duel_1963",
             "recipe": {
               "kind": "Xyz"
             },

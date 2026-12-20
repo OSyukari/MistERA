@@ -1,0 +1,508 @@
+{
+  "Cards": {
+    "modules": {
+      "dragonmaid": {
+        "order": 820,
+        "data": [
+          {
+            "id": 12163590,
+            "ocgId": 12163590,
+            "eraocgId": 12058,
+            "category": 17039376,
+            "name": "Dragonmaid Cehrmba",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2800,
+            "def": 1800,
+            "level": 9,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraCharacter": "era_duel_2058",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 13171876,
+            "eraCharacter": "era_duel_2060",
+            "ocgId": 13171876,
+            "eraocgId": 2060,
+            "category": 262168,
+            "alternateArt": [
+              13171877
+            ],
+            "name": "Laundry Dragonmaid",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WATER",
+            "atk": 500,
+            "def": 1600,
+            "level": 2,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 14625090,
+            "ocgId": 14625090,
+            "eraocgId": 62057,
+            "category": 33563664,
+            "name": "Dragonmaid Welcome",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "abilities": []
+          },
+          {
+            "id": 15754711,
+            "ocgId": 15754711,
+            "category": 17039376,
+            "name": "Dragonmaid Send-Off",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "abilities": []
+          },
+          {
+            "id": 15848542,
+            "ocgId": 15848542,
+            "eraocgId": 12057,
+            "category": 17039376,
+            "name": "Dragonmaid Lorpar",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 2700,
+            "def": 1700,
+            "level": 8,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraCharacter": "era_duel_2057",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 16960120,
+            "eraCharacter": "era_duel_2056",
+            "ocgId": 16960120,
+            "eraocgId": 2056,
+            "category": 262680,
+            "name": "Kitchen Dragonmaid",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 500,
+            "def": 1700,
+            "level": 3,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 24799107,
+            "ocgId": 24799107,
+            "eraocgId": 42055,
+            "category": 2147745827,
+            "name": "Dragonmaid Sheou",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 3500,
+            "def": 2000,
+            "level": 10,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_2055",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 32600024,
+            "eraCharacter": "era_duel_2058",
+            "eraGender": "Female",
+            "ocgId": 32600024,
+            "eraocgId": 2058,
+            "category": 262672,
+            "name": "Chamber Dragonmaid",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 500,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "abilities": []
+          },
+          {
+            "id": 40110009,
+            "ocgId": 40110009,
+            "eraocgId": 62055,
+            "category": 268698640,
+            "name": "Dragonmaid Changeover",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "abilities": []
+          },
+          {
+            "id": 40398073,
+            "eraCharacter": "era_duel_2059",
+            "ocgId": 40398073,
+            "eraocgId": 2059,
+            "category": 262168,
+            "name": "Nurse Dragonmaid",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "EARTH",
+            "atk": 500,
+            "def": 1600,
+            "level": 2,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 41232647,
+            "eraCharacter": "era_duel_2055",
+            "ocgId": 41232647,
+            "eraocgId": 2055,
+            "category": 262146,
+            "alternateArt": [
+              41232648
+            ],
+            "name": "House Dragonmaid",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 2000,
+            "level": 9,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 42055234,
+            "ocgId": 42055234,
+            "eraocgId": 12056,
+            "category": 17047568,
+            "name": "Dragonmaid Tinkhec",
+            "eraCharacter": "era_duel_2056",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 2700,
+            "def": 1700,
+            "level": 8,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 48658295,
+            "eraCharacter": "era_duel_2061",
+            "ocgId": 48658295,
+            "eraocgId": 2061,
+            "category": 268697632,
+            "name": "Lady's Dragonmaid",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2000,
+            "def": 3000,
+            "level": 8,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 49575521,
+            "ocgId": 49575521,
+            "eraocgId": 12060,
+            "category": 17040440,
+            "name": "Dragonmaid Nudyarl",
+            "eraCharacter": "era_duel_2060",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WATER",
+            "atk": 2600,
+            "def": 1600,
+            "level": 7,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 57416183,
+            "ocgId": 57416183,
+            "eraocgId": 82056,
+            "category": 262164,
+            "name": "Dragonmaid Tidying",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "abilities": []
+          },
+          {
+            "id": 76782778,
+            "ocgId": 76782778,
+            "eraocgId": 12059,
+            "category": 17039376,
+            "name": "Dragonmaid Ernus",
+            "eraCharacter": "era_duel_2059",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "EARTH",
+            "atk": 2600,
+            "def": 1600,
+            "level": 7,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 77515704,
+            "ocgId": 77515704,
+            "eraocgId": 82057,
+            "category": 528,
+            "name": "Dragonmaid Downtime",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "abilities": []
+          },
+          {
+            "id": 78231355,
+            "ocgId": 78231355,
+            "eraocgId": 62056,
+            "category": 262152,
+            "alternateArt": [
+              78231356
+            ],
+            "name": "Dragonmaid Hospitality",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "abilities": []
+          },
+          {
+            "id": 88453933,
+            "eraCharacter": "era_duel_2057",
+            "ocgId": 88453933,
+            "eraocgId": 2057,
+            "category": 262168,
+            "name": "Parlor Dragonmaid",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 500,
+            "def": 1700,
+            "level": 3,
+            "tags": [
+              "Dragonmaid"
+            ],
+            "archetype": "Dragonmaid",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 2674965,
+            "ocgId": 2674965,
+            "eraocgId": 61680,
+            "category": 2151678976,
+            "name": "Argostars - Home Stadium",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Argostars"
+            ],
+            "archetype": "Argostars",
+            "abilities": []
+          },
+          {
+            "id": 21050476,
+            "eraCharacter": "era_duel_1684",
+            "ocgId": 21050476,
+            "eraocgId": 1684,
+            "category": 270352,
+            "name": "Argostars - Fierce Parthe",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "atk": 1400,
+            "def": 1400,
+            "level": 4,
+            "tags": [
+              "Argostars"
+            ],
+            "archetype": "Argostars",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 30964246,
+            "ocgId": 30964246,
+            "eraocgId": 61681,
+            "category": 528,
+            "name": "Argostars - Giantslaying",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Argostars"
+            ],
+            "archetype": "Argostars",
+            "abilities": []
+          },
+          {
+            "id": 38379052,
+            "ocgId": 38379052,
+            "eraocgId": 1683,
+            "category": 17039376,
+            "name": "Argostars - Slayer Eteo",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Argostars"
+            ],
+            "archetype": "Argostars",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 40706444,
+            "ocgId": 40706444,
+            "eraocgId": 41680,
+            "category": 512,
+            "name": "Argostars - Adventurous Arion",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 2200,
+            "level": 4,
+            "tags": [
+              "Argostars"
+            ],
+            "archetype": "Argostars",
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_1680",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 65889305,
+            "ocgId": 65889305,
+            "eraocgId": 1681,
+            "category": 270848,
+            "name": "Argostars - Lightning Tydeu",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Argostars"
+            ],
+            "archetype": "Argostars",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 91284003,
+            "ocgId": 91284003,
+            "eraocgId": 1682,
+            "category": 25427968,
+            "name": "Argostars - Swift Capane",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Argostars"
+            ],
+            "archetype": "Argostars",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 91438674,
+            "eraCharacter": "era_duel_1680",
+            "ocgId": 91438674,
+            "eraocgId": 1680,
+            "category": 8192,
+            "name": "Argostars - Glorious Adra",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Argostars"
+            ],
+            "archetype": "Argostars",
+            "eraGender": "Female",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

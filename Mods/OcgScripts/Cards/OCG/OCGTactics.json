@@ -243,14 +243,14 @@
             "category": 1360,
             "references": {
               "tags": [
-                "Radiant Typhoon"
+                "RadiantTyphoon"
               ]
             },
             "name": "Radiant Typhoon Vision",
             "type": "Spell Card",
             "race": "Quick-Play",
             "tags": [
-              "Radiant Typhoon"
+              "RadiantTyphoon"
             ],
             "abilities": [
               {

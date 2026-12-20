@@ -1,23 +1,89 @@
 {
   "name": "碧蓝档案·千年科学学园",
-  "ruleset": "NoRules",
-  "description": "30-card ERAOCG Millennium Science School (Seminar + C&C). Cycle C&C monsters through the S/T Zone, climb Seminar Links to fill your BackRow, and protect System: Abi-Eshuh Toki with Rio -> Neru and hand-trap Thus Spoke the Rationalist.",
-  "signatures": [16003, 6008, 6007],
+  "ruleset": "MasterRule",
+  "description": "Asuna + a discard. Special Summon Asuna and send Karin. Discard to place Karin, summon her and find Rationalist. Link both into Koyuki, place Asuna and summon her again. Link into Noa and put Koyuki in the back row. Search Akane, discard her to place Toki, then summon Toki to place and summon Akane. Link Noa and Toki into Abi-Eshuh. Return Noa to the back row and hold Rationalist to negate from hand.\n\nWith Fabled Lurrie as the discard, search Rapid Action instead and place Neru. Use Lurrie in place of Karin for Koyuki. Link Noa and Akane into Rio. On the opponent’s turn, swap Toki for Neru to disable a face-up monster on a new Chain.\n\nWith Engage and Asuna, open with Hornet Drones, make Kagari and reuse Drones before Karin locks summons to Millennium. Normal Summon Asuna, send Karin and link Kagari and Asuna into Koyuki. Place and summon Karin for Rationalist. Use Koyuki and the second Token for Noa, then follow the Abi-Eshuh line with Karin still on the field.",
+  "signatures": [16003, 6008, 6000],
   "goals": [
     {
-      "name": "Abi-Eshuh + Seminar Backrow",
+      "name": "Asuna + discard → Abi-Eshuh with Rationalist in hand",
       "requirements": [
-        { "cardId": 16003, "count": 1, "zone": "Monster", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 6008, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 6007, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 6004, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 }
+        { "cardId": 16003, "zone": "Monster" },
+        { "cardId": 6002, "zone": "Monster" },
+        { "cardId": 6005, "zone": "BackRow", "position": "FaceUp" },
+        { "cardId": 6006, "zone": "BackRow", "position": "FaceUp" },
+        { "cardId": 85900, "zone": "Hand" }
       ],
       "actionHints": [
+        { "cardId": 6000, "effectId": "ssNoMonster" },
+        { "cardId": 6000, "effectId": "foolishSpecial", "targetId": 6001 },
+        { "cardId": 6001, "effectId": "placeSelf" },
+        { "cardId": 6001, "effectId": "deployFromBackRow" },
+        { "cardId": 6001, "effectId": "searchSTSpecial", "targetId": 85900 },
+        { "cardId": 6005, "effectId": "mandatoryPlace", "targetId": 6000 },
+        { "cardId": 6000, "effectId": "deployFromBackRow" },
+        { "cardId": 6005, "effectId": "linkMaterialPlace", "targetId": 6005 },
+        { "cardId": 6006, "effectId": "searchOrRecover", "targetId": 6002 },
         { "cardId": 6002, "effectId": "placeCC", "targetId": 6003 },
-        { "cardId": 6003, "effectId": "deployFromBackRow", "targetId": 0 },
-        { "cardId": 6001, "effectId": "searchST", "targetId": 0 },
-        { "cardId": 65901, "effectId": "placeLv10Fairy", "targetId": 6004 },
-        { "cardId": 6008, "effectId": "linkMaterialPlace", "targetId": 6008 }
+        { "cardId": 6003, "effectId": "deployFromBackRow" },
+        { "cardId": 6003, "effectId": "placeMillenniumSpecial", "targetId": 6002 },
+        { "cardId": 6002, "effectId": "deployFromBackRow" },
+        { "cardId": 6006, "effectId": "linkMaterialPlace", "targetId": 6006 }
+      ]
+    },
+    {
+      "name": "Asuna + Lurrie → Rio with Neru ready to swap",
+      "requirements": [
+        { "cardId": 6008, "zone": "Monster" },
+        { "cardId": 6003, "zone": "Monster" },
+        { "cardId": 6001, "zone": "Monster" },
+        { "cardId": 6004, "zone": "BackRow", "position": "FaceUp" },
+        { "cardId": 6005, "zone": "BackRow", "position": "FaceUp" },
+        { "cardId": 6006, "zone": "BackRow", "position": "FaceUp" }
+      ],
+      "actionHints": [
+        { "cardId": 6000, "effectId": "ssNoMonster" },
+        { "cardId": 6000, "effectId": "foolishSpecial", "targetId": 6001 },
+        { "cardId": 6001, "effectId": "placeSelf" },
+        { "cardId": 97651498, "effectId": "revive" },
+        { "cardId": 6001, "effectId": "deployFromBackRow" },
+        { "cardId": 6001, "effectId": "searchSTSpecial", "targetId": 65900 },
+        { "cardId": 65900, "effectId": "placeMillennium", "targetId": 6004 },
+        { "cardId": 6005, "effectId": "mandatoryPlace", "targetId": 6000 },
+        { "cardId": 6000, "effectId": "deployFromBackRow" },
+        { "cardId": 6005, "effectId": "linkMaterialPlace", "targetId": 6005 },
+        { "cardId": 6006, "effectId": "searchOrRecover", "targetId": 6002 },
+        { "cardId": 6002, "effectId": "placeCC", "targetId": 6003 },
+        { "cardId": 6003, "effectId": "deployFromBackRow" },
+        { "cardId": 6003, "effectId": "placeMillenniumSpecial", "targetId": 6002 },
+        { "cardId": 6002, "effectId": "deployFromBackRow" },
+        { "cardId": 6006, "effectId": "linkMaterialPlace", "targetId": 6006 }
+      ]
+    },
+    {
+      "name": "Engage + Asuna → Abi-Eshuh, Karin and Rationalist",
+      "requirements": [
+        { "cardId": 16003, "zone": "Monster" },
+        { "cardId": 6001, "zone": "Monster" },
+        { "cardId": 6002, "zone": "Monster" },
+        { "cardId": 6005, "zone": "BackRow", "position": "FaceUp" },
+        { "cardId": 6006, "zone": "BackRow", "position": "FaceUp" },
+        { "cardId": 85900, "zone": "Hand" }
+      ],
+      "actionHints": [
+        { "cardId": 63166095, "effectId": "engage", "targetId": 52340444 },
+        { "cardId": 52340444, "effectId": "drones" },
+        { "cardId": 63288573, "effectId": "retrieve", "targetId": 52340444 },
+        { "cardId": 6000, "effectId": "foolish", "targetId": 6001 },
+        { "cardId": 6005, "effectId": "mandatoryPlace", "targetId": 6001 },
+        { "cardId": 6001, "effectId": "deployFromBackRow" },
+        { "cardId": 6001, "effectId": "searchSTSpecial", "targetId": 85900 },
+        { "cardId": 6005, "effectId": "linkMaterialPlace", "targetId": 6005 },
+        { "cardId": 6006, "effectId": "searchOrRecover", "targetId": 6002 },
+        { "cardId": 6002, "effectId": "placeCC", "targetId": 6003 },
+        { "cardId": 6003, "effectId": "deployFromBackRow" },
+        { "cardId": 6003, "effectId": "placeMillenniumSpecial", "targetId": 6002 },
+        { "cardId": 6002, "effectId": "deployFromBackRow" },
+        { "cardId": 6006, "effectId": "linkMaterialPlace", "targetId": 6006 }
       ]
     }
   ],
@@ -26,19 +92,31 @@
     { "id": 6001, "copies": 3 },
     { "id": 6002, "copies": 3 },
     { "id": 6003, "copies": 2 },
-    { "id": 6004, "copies": 2 },
+    { "id": 6004, "copies": 1 },
     { "id": 65900, "copies": 3 },
-    { "id": 65901, "copies": 3 },
+    { "id": 65901, "copies": 2 },
     { "id": 85900, "copies": 2 },
-    { "id": 14558128, "copies": 3 },
+    { "id": 63166095, "copies": 3 },
+    { "id": 52340444, "copies": 1 },
+    { "id": 98338152, "copies": 1 },
+    { "id": 97651498, "copies": 2 },
+    { "id": 81439173, "copies": 1 },
+    { "id": 14558127, "copies": 3 },
     { "id": 10045474, "copies": 3 },
-    { "id": 97268402, "copies": 3 }
+    { "id": 42141493, "copies": 3 },
+    { "id": 97268402, "copies": 2 },
+    { "id": 24299458, "copies": 2 }
   ],
   "extra": [
     { "id": 6005, "copies": 2 },
     { "id": 6006, "copies": 2 },
     { "id": 6007, "copies": 2 },
     { "id": 6008, "copies": 2 },
-    { "id": 16003, "copies": 2 }
+    { "id": 16003, "copies": 2 },
+    { "id": 63288573, "copies": 1 },
+    { "id": 65741786, "copies": 1 },
+    { "id": 29301450, "copies": 1 },
+    { "id": 38342335, "copies": 1 },
+    { "id": 86066372, "copies": 1 }
   ]
 }

@@ -56,7 +56,7 @@ public static class EraActorChecks
         Assert.AreEqual("era_duel_1880", EraDuelActors.Character(1880));
         CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_1880"), 60303688);
         CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_1880"), 39630);
-        Assert.IsNull(EraDuelActors.Character(6003));
+        Assert.AreEqual("era_duel_6003", EraDuelActors.Character(6003));
         Assert.IsNull(EraDuelActors.Character(39771));
         Assert.IsEmpty(EraDuelActors.CardsOf("missing"));
     }

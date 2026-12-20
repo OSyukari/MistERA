@@ -1,0 +1,570 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59596_train",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59596"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "train"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "owner"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "athlete"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59596_train_0",
+            "UISpec": {
+              "portraitRefKey": "athlete"
+            },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_argostars_train_prompt",
+            "UISpec": {
+              "portraitRefKey": "athlete"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "ed_argostars_opt_vaginal",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_finger_insert_V",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "ARGOSTARS_DUEL_TRAIN.ERB | [2] 前穴をマッサージする -> CALL EROTIC_MOVE(\"前穴凌辱\", キャラ番号, MASTER, 300)"
+              },
+              {
+                "option": "ed_argostars_opt_breast",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_finger_caress_B_force",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "ARGOSTARS_DUEL_TRAIN.ERB | [1] 胸をマッサージする -> CALL EROTIC_MOVE(\"バスト調教\", キャラ番号, MASTER, 200)"
+              },
+              {
+                "option": "ed_argostars_opt_anal",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_finger_insert_A",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "ARGOSTARS_DUEL_TRAIN.ERB | [3] 後穴をマッサージする -> CALL EROTIC_MOVE(\"後穴凌辱\", キャラ番号, MASTER, 300)"
+              },
+              {
+                "option": "ed_argostars_opt_kiss",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_oral_kiss_tongue",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "ARGOSTARS_DUEL_TRAIN.ERB | [11] ディープキスさせる -> CALL EROTIC_MOVE(\"ディープキス\", キャラ番号, MASTER, 200)"
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_train",
+            "line": "ed_argostars_train_after",
+            "UISpec": {
+              "portraitRefKey": "athlete"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79545_train",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79545"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "train"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "owner"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "athlete"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79545_train_0",
+            "UISpec": {
+              "portraitRefKey": "athlete"
+            },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_argostars_train_prompt",
+            "UISpec": {
+              "portraitRefKey": "athlete"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "ed_argostars_opt_vaginal",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_finger_insert_V",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79545_E.R.ARG☆S-H.EroineStage.ERB -> ARGOSTARS_DUEL_TRAIN"
+              },
+              {
+                "option": "ed_argostars_opt_breast",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_finger_caress_B_force",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79545_E.R.ARG☆S-H.EroineStage.ERB -> ARGOSTARS_DUEL_TRAIN"
+              },
+              {
+                "option": "ed_argostars_opt_anal",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_finger_insert_A",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79545_E.R.ARG☆S-H.EroineStage.ERB -> ARGOSTARS_DUEL_TRAIN"
+              },
+              {
+                "option": "ed_argostars_opt_kiss",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_oral_kiss_tongue",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79545_E.R.ARG☆S-H.EroineStage.ERB -> ARGOSTARS_DUEL_TRAIN"
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_train",
+            "line": "ed_argostars_train_after",
+            "UISpec": {
+              "portraitRefKey": "athlete"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79546_train",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79546"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "train"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "owner"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "athlete"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79546_train_0",
+            "UISpec": {
+              "portraitRefKey": "athlete"
+            },
+            "nextEntryLabel": "line_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_argostars_train_prompt",
+            "UISpec": {
+              "portraitRefKey": "athlete"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "ed_argostars_opt_vaginal",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_finger_insert_V",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79546_E.R.ARG☆S-BreedingTimeOut.ERB -> ARGOSTARS_DUEL_TRAIN"
+              },
+              {
+                "option": "ed_argostars_opt_breast",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_finger_caress_B_force",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79546_E.R.ARG☆S-BreedingTimeOut.ERB -> ARGOSTARS_DUEL_TRAIN"
+              },
+              {
+                "option": "ed_argostars_opt_anal",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_finger_insert_A",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79546_E.R.ARG☆S-BreedingTimeOut.ERB -> ARGOSTARS_DUEL_TRAIN"
+              },
+              {
+                "option": "ed_argostars_opt_kiss",
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "athlete",
+                    "com": "com_sex_oral_kiss_tongue",
+                    "repeat": 1,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "after_train",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79546_E.R.ARG☆S-BreedingTimeOut.ERB -> ARGOSTARS_DUEL_TRAIN"
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_train",
+            "line": "ed_argostars_train_after",
+            "UISpec": {
+              "portraitRefKey": "athlete"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  }
+}

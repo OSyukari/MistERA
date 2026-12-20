@@ -18,6 +18,9 @@ public sealed class initScript_DuelHistoryColumn : MonoBehaviour, IPointerEnterH
     public RectTransform historyHeaderRow;
     public scr_SelectableText debugHistoryButton;
     public RectTransform historyContent;
+    public DuelHistoryRow eventPrefab;
+    public DuelHistoryMovement movementPrefab;
+    public scr_HoverableText transitionPrefab;
     public LayoutElement historyPaneLayout;
     public scr_SelectableText newerButton;
     public scr_SelectableText olderButton;

@@ -96,6 +96,7 @@
               "Diactorus"
             ],
             "archetype": "Artmage",
+            "eraCharacter": "era_duel_1960",
             "eraGender": "Male",
             "recipe": {
               "kind": "Fusion"
@@ -201,6 +202,7 @@
             ],
             "archetype": "Artmage",
             "eraGender": "Female",
+            "eraCharacter": "era_duel_1961",
             "recipe": {
               "kind": "Fusion"
             },
@@ -238,6 +240,136 @@
             ],
             "archetype": "Artmage",
             "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 23133136,
+            "ocgId": 23133136,
+            "category": 270364,
+            "name": "Ars Magna Elfnote",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "linkRating": 2,
+            "linkMarkers": 36,
+            "tags": [
+              "ArsMagna",
+              "Elfnote"
+            ],
+            "archetype": "ArsMagna",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 60344723,
+            "ocgId": 60344723,
+            "category": 33817088,
+            "name": "Ars Magna Artmage",
+            "type": "Link Monster",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "linkRating": 4,
+            "linkMarkers": 170,
+            "tags": [
+              "ArsMagna",
+              "Artmage"
+            ],
+            "archetype": "ArsMagna",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 4
+            },
+            "abilities": []
+          },
+          {
+            "id": 82833574,
+            "ocgId": 82833574,
+            "category": 33816576,
+            "name": "Ars Magna Academic Arcane Apparition Acropolis",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "ArsMagna",
+              "Artmage"
+            ],
+            "archetype": "ArsMagna",
+            "abilities": []
+          },
+          {
+            "id": 96749437,
+            "ocgId": 96749437,
+            "category": 262183,
+            "name": "Ars Magna DoomZ",
+            "type": "Link Monster",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "linkRating": 2,
+            "linkMarkers": 9,
+            "tags": [
+              "ArsMagna",
+              "DoomZ"
+            ],
+            "archetype": "ArsMagna",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 56349876,
+            "ocgId": 56349876,
+            "category": 73728,
+            "name": "Power Patron Portal Plugging -Sword of Mutual Destruction-",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "abilities": []
+          },
+          {
+            "id": 90917401,
+            "ocgId": 90917401,
+            "category": 2449735716,
+            "name": "Omega Vidolium the Power Patron of Heaven's End",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 4000,
+            "def": 4000,
+            "level": 12,
+            "tags": [
+              "Power Patron"
+            ],
+            "archetype": "Power Patron",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 78716089,
+            "ocgId": 78716089,
+            "category": 262148,
+            "name": "Theorealize Ephemeral Lull",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Theorealize",
+              "Power Patron"
+            ],
+            "archetype": "Theorealize",
             "abilities": []
           }
         ]

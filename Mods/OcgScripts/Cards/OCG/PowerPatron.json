@@ -12,6 +12,8 @@
             "name": "Medicurius the Power Patron of Illusions",
             "type": "Link Monster",
             "race": "Fairy",
+            "eraCharacter": "era_duel_1960",
+            "eraGender": "Male",
             "attribute": "WATER",
             "atk": 3000,
             "linkRating": 3,
@@ -114,6 +116,7 @@
             ],
             "archetype": "Power Patron",
             "eraGender": "Female",
+            "eraCharacter": "era_duel_1961",
             "recipe": {
               "kind": "Link"
             },
@@ -202,6 +205,8 @@
             "category": 262660,
             "name": "Theorealize Medius",
             "type": "Effect Monster",
+            "eraCharacter": "era_duel_1960",
+            "eraGender": "Male",
             "race": "Fairy",
             "attribute": "DARK",
             "atk": 1800,

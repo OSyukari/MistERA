@@ -58,8 +58,16 @@ public static class DuelNameChecks
             ["en-us"] = new Dictionary<string, string>()
         };
         string data = Path.Combine(Application.dataPath, "..", "Data");
-        foreach (string file in Directory.GetFiles(Path.Combine(data, "Dictionary_UI"), "*.json")
-                     .Concat(Directory.GetFiles(data, "*.json", SearchOption.AllDirectories)).Distinct())
+        var dictFiles = Directory.GetFiles(Path.Combine(data, "Dictionary_UI"), "*.json")
+            .Concat(Directory.GetFiles(data, "*.json", SearchOption.AllDirectories))
+            .Concat(new[]
+            {
+                Path.Combine(ocgRoot, "OCG", "Localization", "duel_cards_loc.json"),
+                Path.Combine(eraRoot, "ERAOCG_nsfw", "Localization", "duel_cards_nsfw_loc.json"),
+                Path.Combine(eraRoot, "ERAOCG_original", "Localization", "duel_cards_original_loc.json")
+            }.Where(File.Exists))
+            .Distinct();
+        foreach (string file in dictFiles)
         {
             var languages = JObject.Parse(File.ReadAllText(file))?["Dictionary"]?["Entries"] as JObject;
             if (languages == null) continue;
@@ -112,6 +120,7 @@ public static class DuelNameChecks
             }
             if (card.tags?.Contains("E.R.A") != true)
             {
+                officialCount++;
                 if (card.id == 27204312)
                 {
                     Assert.IsFalse(translation.HasKey("duel_card_desc_27204312"));
@@ -120,7 +129,6 @@ public static class DuelNameChecks
                 else
                 {
                     Description(card.id);
-                    officialCount++;
                 }
                 continue;
             }
@@ -128,9 +136,9 @@ public static class DuelNameChecks
             string eraDesc = Description(card.id);
             if (card.type != "Token") StringAssert.Contains("①：", eraDesc, card.name);
         }
-        Assert.AreEqual(309, eraCount);
-        Assert.AreEqual(960, officialCount);
-        Assert.AreEqual(53, originalCount);
+        Assert.AreEqual(337, eraCount);
+        Assert.AreEqual(994, officialCount);
+        Assert.AreEqual(59, originalCount);
         Assert.AreEqual("公主•哥布林", translation.QueryThenParse("duel_card_59652"));
         Assert.AreEqual("淫教导的天使", translation.QueryThenParse("duel_card_39770"));
         Assert.AreEqual("淫教导之欲 衍生物", translation.QueryThenParse("duel_card_159773"));

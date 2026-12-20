@@ -188,9 +188,6 @@ public abstract partial class scr_Menu_DuelCanvas
                 var infoPtr = board.cardInfo.cardInfoRoot.GetComponent<CardPointer>() ??
                     board.cardInfo.cardInfoRoot.gameObject.AddComponent<CardPointer>();
                 infoPtr.hover = () => holdLinkedPreview = false;
-                // Entering the decision window shows the prompt's source card again (bound per prompt).
-                if (board.decision.window.GetComponent<CardPointer>() == null)
-                    board.decision.window.gameObject.AddComponent<CardPointer>();
             }
             else if (!builder)
             {

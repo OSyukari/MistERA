@@ -1,46 +1,107 @@
 {
   "name": "碧蓝档案·格赫娜学园",
-  "ruleset": "NoRules",
-  "description": "30-card ERAOCG Gehenna Academy (Gourmet Research + Hot Springs Dept + Prefect Team). Destroy cards in Deck/Hand/Field to level-boost into Rank 6 Xyz (Ako, Haruna, Kasumi), hit 5+ destructions to summon Hina & Awaken Ako, and back it up with Finale: Destroyer.",
-  "signatures": [6034, 6033, 6028],
+  "ruleset": "MasterRule",
+  "description": "Gehenna Academy • Rank 6 Fiends\nNormal Summon Akari to destroy Junko in the Deck. Revive Junko, search and destroy Izumi, then revive her. Overlay Akari and Junko for Ako. Detach Akari to find Starting a Hot Spring Begins with Explosions! Use Izumi to recover Akari, destroy her and revive her. That makes three destructions.\nUse the Hot Spring Spell to summon Megu. Set Wings with Megu and destroy it. Destroy the spare Akari to Set Wings from the GY for the fifth destruction. Overlay Megu and Izumi for Wave High King Caesar. Destroy the face-up Hot Spring Spell to summon Hina. Awaken Ako and use Hina’s boost. Six materials and the Hot Spring Token put Hina at 6100 ATK. Only Hina can attack. In the End Phase, return the banished Hina to summon Haruna and Kasumi for monster and Spell/Trap negation.\nShort lines • Megu can Set and destroy the Hot Spring Spell to make a Token, then become Kasumi by herself. Or discard Chinatsu for Iori, summon Iori and destroy her. Discard another card to revive both as Level 6s. Make Ako, search Finale and Set it. From the next turn, use it after a destruction to summon Hina.\nSharvara can destroy a Set card or Fiend to join a Level 6. Detach it from Ako to Set Abominable Chamber.",
+  "signatures": [6034, 6033, 6025],
   "goals": [
     {
-      "name": "Awakened Ako + Rank 6 Xyz + Destroyer",
+      "name": "Akari • Hina + awakened Ako + Caesar",
       "requirements": [
-        { "cardId": 6033, "count": 1, "zone": "Monster", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 6028, "count": 1, "zone": "Monster", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 6030, "count": 1, "zone": "Monster", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 85905, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 }
+        { "cardId": 6034, "count": 1, "zone": "Monster", "position": "FaceUp" },
+        { "cardId": 6033, "count": 1, "zone": "Monster", "position": "FaceUp" },
+        { "cardId": 79559912, "count": 1, "zone": "Monster", "position": "FaceUp" }
+      ],
+      "actionHints": [
+        { "cardId": 6025, "effectId": "destroyDeckBoost", "targetId": 0 },
+        { "cardId": 6026, "effectId": "reviveZero", "targetId": 0 },
+        { "cardId": 6026, "effectId": "searchPopBoost", "targetId": 0 },
+        { "cardId": 6027, "effectId": "reviveZero", "targetId": 0 },
+        { "cardId": 6033, "effectId": "searchGehennaST", "targetId": 0 },
+        { "cardId": 6027, "effectId": "recoverPopBoost", "targetId": 0 },
+        { "cardId": 6025, "effectId": "reviveZero", "targetId": 0 },
+        { "cardId": 65916, "effectId": "openSummon", "targetId": 0 },
+        { "cardId": 6029, "effectId": "setLockedSpecial", "targetId": 0 },
+        { "cardId": 6029, "effectId": "popST", "targetId": 65917 },
+        { "cardId": 65917, "effectId": "resetFromGrave", "targetId": 0 },
+        { "cardId": 6033, "effectId": "awaken", "targetId": 0 },
+        { "cardId": 6034, "effectId": "powerUp", "targetId": 0 }
+      ]
+    },
+    {
+      "name": "Akari • End Phase Haruna + Kasumi + Ako + Caesar",
+      "requirements": [
+        { "cardId": 6028, "count": 1, "zone": "Monster", "position": "FaceUp" },
+        { "cardId": 6030, "count": 1, "zone": "Monster", "position": "FaceUp" },
+        { "cardId": 6033, "count": 1, "zone": "Monster", "position": "FaceUp" },
+        { "cardId": 79559912, "count": 1, "zone": "Monster", "position": "FaceUp" }
       ],
       "actionHints": [
         { "cardId": 6025, "effectId": "destroyDeckBoost", "targetId": 0 },
         { "cardId": 6026, "effectId": "searchPopBoost", "targetId": 0 },
         { "cardId": 6033, "effectId": "searchGehennaST", "targetId": 0 },
+        { "cardId": 6027, "effectId": "recoverPopBoost", "targetId": 0 },
         { "cardId": 65916, "effectId": "openSummon", "targetId": 0 },
-        { "cardId": 6029, "effectId": "popST", "targetId": 0 },
-        { "cardId": 6034, "effectId": "powerUp", "targetId": 0 }
+        { "cardId": 6029, "effectId": "popST", "targetId": 65917 },
+        { "cardId": 65917, "effectId": "resetFromGrave", "targetId": 0 },
+        { "cardId": 6034, "effectId": "powerUp", "targetId": 0 },
+        { "cardId": 6034, "effectId": "floatBanished", "targetId": 0 }
+      ]
+    },
+    {
+      "name": "Megu • Kasumi with a Spell/Trap negate",
+      "requirements": [
+        { "cardId": 6030, "count": 1, "zone": "Monster", "position": "FaceUp" },
+        { "cardId": 106030, "count": 1, "zone": "BackRow", "position": "FaceUp" }
+      ],
+      "actionHints": [
+        { "cardId": 6029, "effectId": "setLocked", "targetId": 0 },
+        { "cardId": 6029, "effectId": "popST", "targetId": 65916 },
+        { "cardId": 65916, "effectId": "onDestroyed", "targetId": 0 }
+      ]
+    },
+    {
+      "name": "Chinatsu + discard • Ako + Set Finale",
+      "requirements": [
+        { "cardId": 6033, "count": 1, "zone": "Monster", "position": "FaceUp" },
+        { "cardId": 85905, "count": 1, "zone": "BackRow", "position": "FaceDown" }
+      ],
+      "actionHints": [
+        { "cardId": 6031, "effectId": "discardSearch", "targetId": 0 },
+        { "cardId": 6032, "effectId": "ssNoMonster", "targetId": 0 },
+        { "cardId": 6031, "effectId": "revivePair", "targetId": 0 },
+        { "cardId": 6033, "effectId": "searchGehennaST", "targetId": 0 }
       ]
     }
   ],
   "main": [
     { "id": 6025, "copies": 3 },
     { "id": 6026, "copies": 3 },
-    { "id": 6027, "copies": 1 },
+    { "id": 6027, "copies": 2 },
     { "id": 6029, "copies": 2 },
     { "id": 6031, "copies": 3 },
     { "id": 6032, "copies": 2 },
-    { "id": 65915, "copies": 2 },
+    { "id": 65915, "copies": 3 },
     { "id": 65916, "copies": 3 },
-    { "id": 65917, "copies": 2 },
+    { "id": 65917, "copies": 3 },
     { "id": 85905, "copies": 1 },
-    { "id": 14558128, "copies": 3 },
+    { "id": 41165831, "copies": 3 },
+    { "id": 80801743, "copies": 1 },
+    { "id": 14558127, "copies": 3 },
+    { "id": 24299458, "copies": 2 },
     { "id": 10045474, "copies": 3 },
-    { "id": 97268402, "copies": 2 }
+    { "id": 40366667, "copies": 3 }
   ],
   "extra": [
     { "id": 6028, "copies": 2 },
     { "id": 6030, "copies": 2 },
     { "id": 6033, "copies": 2 },
-    { "id": 6034, "copies": 2 }
+    { "id": 6034, "copies": 2 },
+    { "id": 79559912, "copies": 1 },
+    { "id": 35103106, "copies": 1 },
+    { "id": 90448279, "copies": 1 },
+    { "id": 93039339, "copies": 1 },
+    { "id": 24269961, "copies": 1 },
+    { "id": 67680512, "copies": 1 },
+    { "id": 29479265, "copies": 1 }
   ]
 }

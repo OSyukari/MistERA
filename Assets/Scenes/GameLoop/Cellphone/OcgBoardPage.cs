@@ -317,12 +317,47 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             host.Duel.EraSource = (key, corePlayer, code) =>
             {
+                int ownerSeat = host.CoreToSeat(corePlayer);
+                var owner = duelRoster?.ResolveDuelist(ownerSeat) ?? (ownerSeat == 0 ? duelPlayer : null);
                 if (key == "opp_permission_count")
                 {
-                    int ownerSeat = host.CoreToSeat(corePlayer);
-                    var owner = duelRoster?.ResolveDuelist(ownerSeat) ?? (ownerSeat == 0 ? duelPlayer : null);
                     var opp = duelRoster?.ResolveDuelist(1 - ownerSeat);
                     return PermissionService.CountGrantedPermissions(opp, owner);
+                }
+                if (key == "argostars_bond" || key == "argostars_fallen")
+                {
+                    if (owner == null || code == 0) return 0;
+                    var actor = duelRoster?.Resolve((int)code);
+                    if (actor == null)
+                    {
+                        var card = OcgCard(code);
+                        if (card != null) actor = EraDuelActors.FindProjection(EraDuelActors.Identity(card));
+                    }
+                    if (actor == null || actor == owner) return 0;
+                    int perms = PermissionService.CountGrantedPermissions(actor, owner);
+                    var rel = actor.Relationships?.PeekRelationshipWith(owner);
+                    if (key == "argostars_fallen")
+                        return (rel != null && rel.HasPermission_Intimacy_High()) || perms >= 4 ? 1 : 0;
+                    int bond = System.Math.Min(8, perms);
+                    if (rel != null)
+                    {
+                        float peak = System.Math.Max(rel.Goodwill, rel.Fear);
+                        if (peak >= 100f) bond += 5;
+                        else if (peak >= 80f) bond += 4;
+                        else if (peak >= 60f) bond += 3;
+                        else if (peak >= 40f) bond += 2;
+                        else if (peak >= 20f) bond += 1;
+                        if (rel.Trust >= 70f) bond += 2;
+                        else if (rel.Trust >= 30f) bond += 1;
+                        if (rel.Desire >= 70f) bond += 2;
+                        else if (rel.Desire >= 30f) bond += 1;
+                        if (rel.HasPermission_Intimacy_High()) bond += 2;
+                        if (rel.HasPermission_Intimacy_Medium()) bond += 2;
+                    }
+                    int corruption = actor.Relationships != null ? actor.Relationships.Corruption : 0;
+                    if (corruption >= 70) bond += 2;
+                    else if (corruption >= 30) bond += 1;
+                    return System.Math.Max(0, System.Math.Min(20, bond));
                 }
                 return 0;
             };
@@ -574,17 +609,7 @@ public abstract partial class scr_Menu_DuelCanvas
         col.historyColumnRoot.gameObject.SetActive(true);
         col.calculator.gameObject.SetActive(false);
         col.historyHeaderRow.gameObject.SetActive(false);
-        col.olderButton.gameObject.SetActive(false);
-        col.newerButton.gameObject.SetActive(false);
-        ClearRows(col.historyContent);
-        foreach (var block in historyBlocks) block.root.gameObject.SetActive(false);
-        int start = Mathf.Max(0, host.Log.Count - HistoryPageSize * 2);
-        for (int i = start; i < host.Log.Count; i++)
-        {
-            string line = OcgLogLine(host.Log[i]);
-            if (line != null) AddRow(col.historyContent, ColorDuelSeats(line));
-        }
-        ResetDuelScroll(col.historyContent);
+        DrawOcgHistory(host);
     }
 
     private static string OcgLogLine(OcgLogEntry e)
@@ -840,15 +865,87 @@ public abstract partial class scr_Menu_DuelCanvas
     private static string OcgEffectLabel(uint description) =>
         description >= 0x10 ? string.Format(CoreLabel("effect_n"), (description & 0xf) + 1) : Caption("effect");
 
-    // Effect yes/no. Descriptions 0 (single quick trigger) and 221 (single optional trigger) are the core's trigger asks:
-    // worded as ygopro does, with the event that raised it and the zone the card is in. Others keep the plain question.
-    private static string OcgEffectQuestion(OcgDuelHost host, OcgPrompt p)
+    // A yes/no string index identifies a choice in the script, not an effect number.
+    private static string OcgChoiceText(uint desc)
     {
-        if (p.Description != 0 && p.Description != 221) return OcgCardName(p.Card.Code) + " · " + CoreLabel("question");
-        string ask = string.Format(CoreLabel(p.Description == 221 ? "trigger_ask" : "effect_ask"), OcgZoneName(p.Card), OcgCardName(p.Card.Code));
-        string evt = OcgEventLine(host.LastEvent);
-        if (evt != null) ask = string.Format(CoreLabel("event_lead"), evt, ask);
-        return p.Description == 221 ? ask + "\n" + CoreLabel("trigger_later") : ask;
+        if (desc == 0 || desc == 200 || desc == 221) return null;
+        string key = desc < 10000 ? "ask_system_" + desc : "ask_" + (desc >> 4) + "_" + (desc & 15);
+        if (LocalizeDictionary.HasKey("duel_Board_" + key)) return CoreLabel(key);
+        string text = LocalCardText.GetHintDescription(desc);
+        return string.IsNullOrWhiteSpace(text) || text.Contains("%ls") || text.Contains("%d") ? null : text;
+    }
+
+    // A resolution can open a prompt after several intervening moves, including a summon.
+    private static OcgLogEntry OcgPendingEffect(List<OcgLogEntry> log)
+    {
+        for (int i = log.Count - 1; i >= 0; --i)
+        {
+            switch (log[i].Kind)
+            {
+                case OcgMsg.ChainSolving:
+                case OcgMsg.Chaining: return log[i];
+                case OcgMsg.ChainEnd:
+                case OcgMsg.ChainSolved:
+                case OcgMsg.NewTurn:
+                case OcgMsg.NewPhase: return default;
+            }
+        }
+        return default;
+    }
+
+    private int OcgHandlerSlot(OcgDuelHost host, OcgChainLink link)
+    {
+        uint info = link.InfoLocation;
+        if (info == 0) return -1;
+        return OcgSlot(host, new OcgCardRef { Controller = (byte)info, Location = (byte)(info >> 8),
+            Sequence = (byte)(info >> 16), Position = (byte)(info >> 24) });
+    }
+
+    private string OcgQuestion(OcgDuelHost host, OcgPrompt p, int stage, out string context,
+        out string tip, out int slot, out Card source)
+    {
+        tip = null;
+        slot = -1;
+        source = null;
+        var chain = host.Board.Chain;
+        if (p.Kind == OcgPromptKind.EffectYesNo)
+        {
+            source = OcgCard(p.Card.Code);
+            if (source != null) slot = OcgSlot(host, p.Card);
+            context = chain.Count > 0 ? OcgChainLinkLine(host, chain[chain.Count - 1])
+                : OcgEventLine(host.LastEvent, host.Log) ?? CoreLabel("ev_phase_" + stage);
+            string name = OcgCardName(p.Card.Code);
+            string zone = OcgZoneName(p.Card);
+            if (p.Description == 221) tip = CoreLabel("trigger_later");
+            if (p.Description != 0 && p.Description != 221 && OcgChoiceText(p.Description) is string choice)
+            {
+                context += " · " + zone + " · " + name;
+                return choice;
+            }
+            return string.Format(CoreLabel(p.Description == 221 ? "trigger_ask" : "effect_ask"), zone, name);
+        }
+
+        var pending = OcgPendingEffect(host.Log);
+        if (pending.Code != 0)
+        {
+            source = OcgCard(pending.Code);
+            if (source != null && pending.Link > 0 && pending.Link <= chain.Count)
+            {
+                var link = chain[pending.Link - 1];
+                if (link.Code == pending.Code) slot = OcgHandlerSlot(host, link);
+            }
+            context = string.Format(CoreLabel(pending.Kind == OcgMsg.ChainSolving ? "resolving" : "activating"),
+                "P" + (pending.Seat + 1), OcgCardName(pending.Code));
+        }
+        else
+        {
+            // SELECT_YESNO has no card reference. A card-specific string can identify the
+            // card, but never a particular copy. Small IDs belong to the system dictionary.
+            uint code = p.Description >> 4;
+            if (p.Description >= 10000) source = OcgCard(code);
+            context = source != null ? OcgCardName(code) : CoreLabel("ev_phase_" + stage);
+        }
+        return OcgChoiceText(p.Description) ?? CoreLabel("apply_choice");
     }
 
     private static string OcgZoneName(OcgCardRef c)
@@ -869,8 +966,15 @@ public abstract partial class scr_Menu_DuelCanvas
     private const uint ReasonDestroy = 0x1, ReasonRelease = 0x2, ReasonBattle = 0x20, ReasonDiscard = 0x4000;
 
     // The host's latest event as a short sentence, or null when there is none to name.
-    private static string OcgEventLine(OcgEventInfo e)
+    private static string OcgEventLine(OcgEventInfo e, List<OcgLogEntry> log)
     {
+        // LastEvent contains raw identities, including the opponent's private draws and searches.
+        if (e.Kind == OcgMsg.Move || e.Kind == OcgMsg.PosChange)
+        {
+            if (log.Count == 0) return null;
+            var visible = log[log.Count - 1];
+            if (visible.Kind != e.Kind || visible.Code == 0 || visible.Code != e.Code) return null;
+        }
         string card = e.Code != 0 ? OcgCardName(e.Code) : null;
         string seat = "P" + (e.Seat + 1);
         switch (e.Kind)
@@ -914,13 +1018,13 @@ public abstract partial class scr_Menu_DuelCanvas
         "P" + (host.CoreToSeat(link.Controller) + 1) + " · " + OcgCardName(link.Code) + " · " + OcgEffectLabel(link.Description);
 
     // Every chain link, newest first, numbered as on the chain.
-    private static string OcgChainTip(OcgDuelHost host)
+    private static string OcgChainTip(OcgDuelHost host, bool clickable = true)
     {
         var chain = host.Board.Chain;
         string tip = Caption("chain");
         for (int i = chain.Count - 1; i >= 0; i--)
             tip += "\n" + (i + 1) + " · " + OcgChainLinkLine(host, chain[i]);
-        return tip + "\n\n" + CoreLabel("source_hint");
+        return clickable ? tip + "\n\n" + CoreLabel("source_hint") : tip;
     }
 
     // The newest chain link's card: its board slot when it is still there, plus the catalog card as a fallback.
@@ -935,9 +1039,8 @@ public abstract partial class scr_Menu_DuelCanvas
         slot = OcgSlot(host, new OcgCardRef { Code = top.Code, Controller = top.Controller, Location = top.Location, Sequence = top.Sequence });
     }
 
-    // What an open response answers: the newest chain link, else the latest summon this phase, else the timing.
-    // The core does not say why it opened the window, so the summon case is read back from the log.
-    private string OcgResponseTitle(OcgDuelHost host, BoardCard[] cards, int stage, out string tip, out int slot, out Card card)
+    private string OcgResponseTitle(OcgDuelHost host, int stage, out string context, out string tip,
+        out int slot, out Card card)
     {
         tip = null;
         slot = -1;
@@ -945,24 +1048,32 @@ public abstract partial class scr_Menu_DuelCanvas
         var chain = host.Board.Chain;
         if (chain.Count > 0)
         {
-            tip = OcgChainTip(host);
-            OcgChainSource(host, out slot, out card);
-            return string.Format(CoreLabel("response_chain"), OcgChainLinkLine(host, chain[chain.Count - 1]));
+            var top = chain[chain.Count - 1];
+            card = OcgCard(top.Code);
+            if (card != null) slot = OcgHandlerSlot(host, top);
+            if (chain.Count > 1) tip = OcgChainTip(host, false);
+            context = OcgChainLinkLine(host, top);
+            return CoreLabel("ask_chain");
         }
-        for (int i = host.Log.Count - 1; i >= 0; i--)
+        var last = host.Log.Count == 0 ? default : host.Log[host.Log.Count - 1];
+        if (OcgSummonTiming(host.Prompt.HintTiming | host.Prompt.OpponentHintTiming, last.Kind))
         {
-            var e = host.Log[i];
-            if (e.Kind == OcgMsg.NewTurn || e.Kind == OcgMsg.NewPhase || e.Kind == OcgMsg.Chaining) break;
-            if (e.Kind != OcgMsg.Summoning && e.Kind != OcgMsg.SpSummoning && e.Kind != OcgMsg.FlipSummoning) continue;
-            card = OcgCard(e.Code);
-            for (int s = 0; s < cards.Length; s++)
-                if (cards[s].zone == CardZone.Monster && cards[s].card != null && cards[s].card.id == (int)e.Code) { slot = s; break; }
-            string line = OcgLogLine(e);
-            tip = line + "\n\n" + CoreLabel("source_hint");
-            return string.Format(CoreLabel("response_event"), line);
+            card = OcgCard(last.Code);
+            var to = last.To;
+            if (card != null && ocgSlots.TryGetValue(OcgKey(to.Controller, to.Location, to.Sequence), out int exact))
+                slot = exact;
+            context = OcgLogLine(last);
+            return CoreLabel("ask_response");
         }
-        return string.Format(CoreLabel("response_timing"), "P" + (host.CoreToSeat(host.Board.TurnPlayer) + 1), phaseCodes[stage]);
+        context = "P" + (host.CoreToSeat(host.Board.TurnPlayer) + 1) + " · " + CoreLabel("ev_phase_" + stage);
+        return CoreLabel("ask_timing");
     }
+
+    // TIMING_SUMMON / TIMING_SPSUMMON / TIMING_FLIPSUMMON in constant.lua.
+    private static bool OcgSummonTiming(uint timing, byte kind) =>
+        (kind == OcgMsg.Summoning && (timing & 0x40) != 0) ||
+        (kind == OcgMsg.SpSummoning && (timing & 0x80) != 0) ||
+        (kind == OcgMsg.FlipSummoning && (timing & 0x100) != 0);
 
     private void SendOcgReply(OcgReply reply)
     {
@@ -1015,7 +1126,10 @@ public abstract partial class scr_Menu_DuelCanvas
         var choices = new List<(string label, OcgReply reply)>();
         var positions = new List<(string label, OcgReply reply)>();   // listed in the command menu, not the decision panel
         var pickSlots = new Dictionary<int, int>();       // slot -> index into Cards (or Cards.Count + Selected index)
-        string prompt = null;
+        int stage = OcgPhaseStage(host.Board.Phase);
+        string prompt = null, questionContext = null, questionTip = null;
+        int questionSlot = -1;
+        Card questionSource = null;
         bool picking = false, placing = false, responding = false;
 
         void Command(OcgCardRef c, string label, OcgReply reply, string tip = null, bool activates = false)
@@ -1085,7 +1199,7 @@ public abstract partial class scr_Menu_DuelCanvas
                     break;
                 case OcgPromptKind.EffectYesNo:
                 case OcgPromptKind.YesNo:
-                    prompt = p.Kind == OcgPromptKind.EffectYesNo ? OcgEffectQuestion(host, p) : CoreLabel("question");
+                    prompt = OcgQuestion(host, p, stage, out questionContext, out questionTip, out questionSlot, out questionSource);
                     choices.Add((CoreLabel("yes"), p.Yes()));
                     choices.Add((CoreLabel("no"), p.No()));
                     break;
@@ -1490,7 +1604,6 @@ public abstract partial class scr_Menu_DuelCanvas
             Pile(rear, seat, top ? CardZone.ExtraDeck : CardZone.Deck);
         }
 
-        int stage = OcgPhaseStage(host.Board.Phase);
         bool anyPhase = false;
         foreach (bool h in hasPhase) anyPhase |= h;
         if (!popupOnly)
@@ -1593,8 +1706,6 @@ public abstract partial class scr_Menu_DuelCanvas
         var pickerPopup = board.picker;
         var decision = board.decision;
         ClearRows(cmdMenu.commandsContent);
-        var windowPointer = decision.window.GetComponent<CardPointer>();
-        windowPointer.hover = null;
         ClearRows(decision.titleRow);
         ClearRows(pickerPopup.pickTitleRow);
         ClearRows(decision.buttonsRow);
@@ -1628,12 +1739,10 @@ public abstract partial class scr_Menu_DuelCanvas
         if (hasDecision)
         {
             var row = decision.buttonsRow;
-            string title, tip = null;
-            int sourceSlot = -1;
-            Card sourceCard = null;
+            string title;
             if (decisionWindow == BoardWindow.Responses)
             {
-                title = OcgResponseTitle(host, cards, stage, out tip, out sourceSlot, out sourceCard);
+                title = OcgResponseTitle(host, stage, out questionContext, out questionTip, out questionSlot, out questionSource);
                 if (!forced)
                 {
                     BindButton(row, decision.passButton, BoardLabel("Pass"), () => SendOcgReply(p.Pass()), Caption("pass hint"));
@@ -1645,23 +1754,6 @@ public abstract partial class scr_Menu_DuelCanvas
                 title = prompt ?? CoreLabel("choose_option");
                 if (p.Kind is OcgPromptKind.EffectYesNo or OcgPromptKind.YesNo)
                     decisionCancel = () => SendOcgReply(p.No());
-                // Effect yes / no: the tooltip is the card's effect text; the card shows on launch and again
-                // whenever the pointer enters the window.
-                if (p.Kind == OcgPromptKind.EffectYesNo && p.Card.Code != 0)
-                {
-                    var askedCard = OcgCard(p.Card.Code);
-                    int askedSlot = OcgSlot(host, p.Card);
-                    sourceCard = askedCard;
-                    sourceSlot = askedSlot;
-                    tip = OcgEffectTip(p.Card);
-                    void ShowAsked()
-                    {
-                        if (askedSlot >= 0 && cards[askedSlot].card != null) PreviewBoardSlot(askedSlot);
-                        else if (askedCard != null) Preview(askedCard, CardActor(askedCard), OcgCardName(p.Card.Code));
-                    }
-                    ShowAsked();
-                    windowPointer.hover = ShowAsked;
-                }
                 foreach (var (label, reply) in choices)
                     AddButtonRow(decision.optionsRow, decision.optionButtonPrefab, label, () => SendOcgReply(reply));
             }
@@ -1688,7 +1780,7 @@ public abstract partial class scr_Menu_DuelCanvas
                     decisionCancel = () => SendOcgReply(p.Cancel());
                 }
             }
-            BindSourceTitle(decision.titleRow, decision.title, title, tip, sourceSlot, sourceCard);
+            BindDecisionTitle(decision, questionContext, title, questionTip, questionSlot, questionSource);
             // Field picks and zones have nothing to fold; card lists and answers do.
             if (foldable)
             {

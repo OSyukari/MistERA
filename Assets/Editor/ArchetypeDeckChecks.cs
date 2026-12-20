@@ -7,7 +7,7 @@ using UnityEngine;
 
 public static class ArchetypeDeckChecks
 {
-    public static void Run()
+    public static void CheckPresets()
     {
         string presets = DuelCatalog.PresetRoot;
         var catalog = DuelCatalog.Current;
@@ -19,6 +19,13 @@ public static class ArchetypeDeckChecks
             Assert.Greater(db.data.Where(c => c.recipe != null).Sum(c => c.copies), 0, name + " extra deck");
         }
 
+    }
+
+    public static void Run()
+    {
+        CheckPresets();
+        string presets = DuelCatalog.PresetRoot;
+        var catalog = DuelCatalog.Current;
         CheckWitchcrafter(catalog, presets);
         CheckDracotail(catalog, presets);
         CheckMaliss(catalog, presets);

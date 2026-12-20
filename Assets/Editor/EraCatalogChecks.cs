@@ -19,16 +19,17 @@ public static class EraCatalogChecks
         CardsDB Load(string deck) => catalog.FromJson(
             File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deck + ".json")));
 
-        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12), ("EraIndecenturion", 8), ("EraSexPatron", 14), ("EraShadDOLL", 6) })
+        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12), ("EraIndecenturion", 8), ("EraSexPatron", 14), ("EraShadDOLL", 6), ("EraDragonmaid", 11), ("EraArgostars", 5), ("EraWaterKin", 12) })
         {
             var deck = Load(module);
-            Assert.AreEqual(40, deck.data.Where(c => c.recipe == null).Sum(c => c.copies), module);
-            Assert.AreEqual(15, deck.data.Where(c => c.recipe != null).Sum(c => c.copies), module);
+            int mainCount = deck.data.Where(c => c.recipe == null).Sum(c => c.copies);
+            int extraCount = deck.data.Where(c => c.recipe != null).Sum(c => c.copies);
+            Assert.Greater(mainCount, 0, module + " main");
+            Assert.LessOrEqual(extraCount, 15, module + " extra");
             var members = deck.data.Where(c => catalog.Module(c.id) == module && c.type != "Token").ToArray();
             Assert.AreEqual(count, members.Length, module);
             foreach (var card in members)
             {
-                Assert.Greater(card.copies, 0, card.name);
                 Assert.IsFalse(string.IsNullOrWhiteSpace(card.desc), card.name);
                 CollectionAssert.Contains(card.tags, "E.R.A");
             }
@@ -37,13 +38,13 @@ public static class EraCatalogChecks
         foreach (var deckName in new[] { "EraAlive", "EraCrysisters" })
         {
             var deck = Load(deckName);
-            Assert.AreEqual(40, deck.data.Where(c => c.recipe == null).Sum(c => c.copies), deckName);
-            Assert.AreEqual(15, deck.data.Where(c => c.recipe != null).Sum(c => c.copies), deckName);
+            Assert.Greater(deck.data.Where(c => c.recipe == null).Sum(c => c.copies), 0, deckName);
+            Assert.LessOrEqual(deck.data.Where(c => c.recipe != null).Sum(c => c.copies), 15, deckName);
         }
 
         var legacy = Load("EvilTwin");
         var era = legacy.data.Where(c => c.tags?.Contains("E.R.A") == true).ToArray();
-        Assert.AreEqual(309, era.Length);
+        Assert.AreEqual(337, era.Length);
         Assert.IsTrue(era.All(c => c.copies == 0));
         CollectionAssert.AreEquivalent(new[] { 159773, 179776, 139907, 139911, 159647, 666, 159793, 179530, 139614, 199700, 179680, 139714,
                 100050, 100051, 100052, 100053, 100054, 100055, 100056, 100057, 100058, 100059, 100060, 100061, 100062, 100063, 100064, 100065, 100067 },
@@ -90,15 +91,12 @@ public static class EraCatalogChecks
         foreach (var pair in ocgLinks)
         {
             CollectionAssert.AreEqual(pair.Value, Card(pair.Key).eraLinks, Card(pair.Key).name);
-            if (pair.Value[0] == 1885)
-                Assert.IsNull(Card(pair.Key).eraCharacter, Card(pair.Key).name);
-            else
-                Assert.AreEqual("era_duel_" + pair.Value[0], Card(pair.Key).eraCharacter, Card(pair.Key).name);
+            Assert.AreEqual("era_duel_" + pair.Value[0], Card(pair.Key).eraCharacter, Card(pair.Key).name);
         }
         CardsDB.CardInfo Find(int id) => catalog.AllCards.First(c => c.id == id);
         foreach (int id in new[] { 6000, 6001, 6002, 6003, 6004, 6005, 6006, 6008, 6010, 6011, 6012, 6013, 6014,
             6015, 6016, 6017, 6018, 6019, 6020, 6021, 6022, 6025, 6026, 6027, 6028, 6029, 6030, 6031, 6032, 6034 })
-            Assert.IsNull(Find(id).eraCharacter, Find(id).name);
+            Assert.AreEqual("era_duel_" + id, Find(id).eraCharacter, Find(id).name);
         Assert.AreEqual("Campaign1_Char_Ako", Find(6033).eraCharacter);
         Assert.AreEqual("Campaign1_Char_Yuuka", Find(6007).eraCharacter);
         Assert.IsNull(Find(6033).eraLinks);

@@ -1,0 +1,252 @@
+{
+  "Cards": {
+    "modules": {
+      "EraDragonmaid": {
+        "order": 295,
+        "data": [
+          {
+            "id": 39785,
+            "eraCharacter": "era_duel_2055",
+            "eraocgId": 39785,
+            "eraLinks": [
+              2055
+            ],
+            "name": "Lewd Dragonmaid \"House\"",
+            "type": "XYZ Monster",
+            "tags": [
+              "Dragonmaid",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2800,
+            "def": 1800,
+            "level": 9,
+            "eraGender": "Female",
+            "desc": "1 face-up LIGHT Dragon monster on either field (except \"Lewd Dragonmaid \\\"House\\\"\") + 900 damage to yourself\nOnce per turn, during your Main Phase, if your LP is higher than 900, you can Xyz Summon this card in Defense Position by attaching 1 of the above monsters as material and taking 900 damage. You can only use the ① and ② effects of this card's name once per turn each.\n①: If this card is Xyz Summoned: You can Special Summon 1 \"Dragonmaid\" Xyz Monster from your Extra Deck, except \"Lewd Dragonmaid \\\"House\\\"\", but its effects are negated this turn.\n②: When your opponent activates a monster effect (Quick Effect): You can increase this card's Xyz materials by 1, negate the activation, and destroy that monster. If the destroyed monster was Female and this card had 2 or more Xyz materials when this effect was activated, you can also Special Summon 1 monster with the same name from your opponent's GY to your field, and it is also treated as a \"Maid\" monster.\n③: Cannot be Tributed for a Tribute Summon, nor used as Fusion, Synchro, Xyz, or Link Material.",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 39786,
+            "eraCharacter": "era_duel_2056",
+            "eraocgId": 39786,
+            "eraLinks": [
+              2056
+            ],
+            "name": "Lewd Dragonmaid \"Kitchen\"",
+            "type": "XYZ Monster",
+            "tags": [
+              "Dragonmaid",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 2700,
+            "def": 1700,
+            "level": 8,
+            "eraGender": "Female",
+            "desc": "1 face-up FIRE Dragon monster on either field (except \"Lewd Dragonmaid \\\"Kitchen\\\"\") + 800 damage to yourself\nOnce per turn, during your Main Phase, if your LP is higher than 800, you can Xyz Summon this card in Defense Position by attaching 1 of the above monsters as material and taking 800 damage. If Xyz Summoned using \"Dragonmaid Tinkhec\" as material, this card becomes Awakened. You can only use the ① and ② effects of this card's name once per turn each.\n①: If this card is Xyz Summoned: You can Special Summon 1 \"Dragonmaid\" monster from your GY.\n②: During the Battle Phase (Quick Effect): You can increase this card's Xyz materials by 1, and all Dragon monsters you currently control gain 1000 ATK. If this card is Awakened, all monsters your opponent currently controls also lose 1000 ATK.\n③: Cannot be Tributed for a Tribute Summon, nor used as Fusion, Synchro, Xyz, or Link Material.",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 39787,
+            "eraCharacter": "era_duel_2057",
+            "eraocgId": 39787,
+            "eraLinks": [
+              2057
+            ],
+            "name": "Lewd Dragonmaid \"Parlor\"",
+            "type": "XYZ Monster",
+            "tags": [
+              "Dragonmaid",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 2700,
+            "def": 1700,
+            "level": 8,
+            "eraGender": "Female",
+            "desc": "1 face-up WIND Dragon monster on either field (except \"Lewd Dragonmaid \\\"Parlor\\\"\") + 800 damage to yourself\nOnce per turn, during your Main Phase, if your LP is higher than 800, you can Xyz Summon this card in Defense Position by attaching 1 of the above monsters as material and taking 800 damage. If Xyz Summoned using \"Dragonmaid Lorpar\" as material, this card becomes Awakened. You can only use the ① and ② effects of this card's name once per turn each.\n①: If this card is Xyz Summoned: You can add 1 \"Dragonmaid\" card from your GY to your hand.\n②: During the Main Phase (Quick Effect): You can target 1 face-up monster your opponent controls (or if this card is Awakened, 1 face-up card your opponent controls); increase this card's Xyz materials by 1, and negate that target's effects until the end of this turn.\n③: Cannot be Tributed for a Tribute Summon, nor used as Fusion, Synchro, Xyz, or Link Material.",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 39788,
+            "eraCharacter": "era_duel_2058",
+            "eraocgId": 39788,
+            "eraLinks": [
+              2058
+            ],
+            "name": "Lewd Dragonmaid \"Chamber\"",
+            "type": "XYZ Monster",
+            "tags": [
+              "Dragonmaid",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2800,
+            "def": 1800,
+            "level": 9,
+            "eraGender": "Female",
+            "desc": "1 face-up DARK Dragon monster on either field (except \"Lewd Dragonmaid \\\"Chamber\\\"\") + 900 damage to yourself\nOnce per turn, during your Main Phase, if your LP is higher than 900, you can Xyz Summon this card in Defense Position by attaching 1 of the above monsters as material and taking 900 damage. If Xyz Summoned using \"Dragonmaid Cehrmba\" as material, this card becomes Awakened. You can only use the ① and ② effects of this card's name once per turn each.\n①: If this card is Xyz Summoned: You can place 1 Continuous Spell or Continuous Trap from your hand or GY face-up on your field.\n②: During the Main Phase, or during any phase if this card is Awakened (Quick Effect): You can increase this card's Xyz materials by 1, banish 1 \"Dragonmaid\" Normal Spell or Normal Trap from your GY, and apply that card's effect when activated.\n③: Cannot be Tributed for a Tribute Summon, nor used as Fusion, Synchro, Xyz, or Link Material.",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 39789,
+            "eraCharacter": "era_duel_2059",
+            "eraocgId": 39789,
+            "eraLinks": [
+              2059
+            ],
+            "name": "Lewd Dragonmaid \"Nurse\"",
+            "type": "XYZ Monster",
+            "tags": [
+              "Dragonmaid",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "race": "Dragon",
+            "attribute": "EARTH",
+            "atk": 2600,
+            "def": 1600,
+            "level": 7,
+            "eraGender": "Female",
+            "desc": "1 face-up EARTH Dragon monster on either field (except \"Lewd Dragonmaid \\\"Nurse\\\"\") + 700 damage to yourself\nOnce per turn, during your Main Phase, if your LP is higher than 700, you can Xyz Summon this card in Defense Position by attaching 1 of the above monsters as material and taking 700 damage. If Xyz Summoned using \"Dragonmaid Ernus\" as material, this card becomes Awakened. You can only use the ① and ② effects of this card's name once per turn each.\n①: If this card is Xyz Summoned while you control another \"Dragonmaid\" monster: You can draw 1 card.\n②: During the Main Phase (Quick Effect): You can increase this card's Xyz materials by 1, and Special Summon 1 Level 4 or lower Dragon monster from your Deck (if this card is Awakened, you can also Special Summon a Level 5 or higher Dragon monster).\n③: Cannot be Tributed for a Tribute Summon, nor used as Fusion, Synchro, Xyz, or Link Material.",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 39790,
+            "eraCharacter": "era_duel_2060",
+            "eraocgId": 39790,
+            "eraLinks": [
+              2060
+            ],
+            "name": "Lewd Dragonmaid \"Laundry\"",
+            "type": "XYZ Monster",
+            "tags": [
+              "Dragonmaid",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "race": "Dragon",
+            "attribute": "WATER",
+            "atk": 2600,
+            "def": 1600,
+            "level": 7,
+            "eraGender": "Female",
+            "desc": "1 face-up WATER Dragon monster on either field (except \"Lewd Dragonmaid \\\"Laundry\\\"\") + 700 damage to yourself\nOnce per turn, during your Main Phase, if your LP is higher than 700, you can Xyz Summon this card in Defense Position by attaching 1 of the above monsters as material and taking 700 damage. If Xyz Summoned using \"Dragonmaid Nudyarl\" as material, this card becomes Awakened. You can only use the ① and ② effects of this card's name once per turn each.\n①: If this card is Xyz Summoned: You can shuffle up to 2 cards from the GYs into the Deck.\n②: During the Main Phase (Quick Effect): You can increase this card's Xyz materials by 1, and shuffle 1 card your opponent controls into the Deck (if this card is Awakened, you can shuffle 1 more card your opponent controls into the Deck), then if this card has 2 or fewer Xyz materials, destroy this card.\n③: Cannot be Tributed for a Tribute Summon, nor used as Fusion, Synchro, Xyz, or Link Material.",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 39791,
+            "eraCharacter": "era_duel_2061",
+            "eraocgId": 39791,
+            "eraLinks": [
+              2061
+            ],
+            "name": "Lewd Dragonmaid \"Lady's\"",
+            "type": "XYZ Monster",
+            "tags": [
+              "Dragonmaid",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2000,
+            "def": 3000,
+            "level": 8,
+            "eraGender": "Female",
+            "desc": "1 face-up LIGHT Dragon monster on either field (except \"Lewd Dragonmaid \\\"Lady's\\\"\") + 800 damage to yourself\nOnce per turn, during your Main Phase, if your LP is higher than 800, you can Xyz Summon this card in Defense Position by attaching 1 of the above monsters as material and taking 800 damage. If Xyz Summoned using \"Lady's Dragonmaid\" as material, this card becomes Awakened. You can only use the ① and ② effects of this card's name once per turn each.\n①: If this card is Xyz Summoned: You can banish 1 card your opponent controls.\n②: During the Standby Phase: You can increase this card's Xyz materials by 1, and add 1 card from your GY to your hand. If this card is Awakened, you can also return 1 of your banished cards to your GY.\n③: Cannot be Tributed for a Tribute Summon, nor used as Fusion, Synchro, Xyz, or Link Material.",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 79690,
+            "eraocgId": 79690,
+            "name": "Dragonmaid's Nightly Service",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Dragonmaid",
+              "DragonmaidNight",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "desc": "You can only activate 1 \"Dragonmaid's Nightly Service\" per turn.\n①: When this card is activated: You can add 1 \"Dragonmaid\" monster from your Deck to your hand.\n②: Once per turn, during your End Phase: You can increase the Xyz materials of all face-up \"Dragonmaid\" Xyz Monsters you control by 1, and change them to Attack Position.",
+            "abilities": []
+          },
+          {
+            "id": 79691,
+            "eraocgId": 79691,
+            "name": "Dragonmaid's Nightly Reward",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Dragonmaid",
+              "DragonmaidNight",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "desc": "You can only use the ① effect of this card's name once per turn.\n①: During the End Phase: Detach all Xyz materials from 1 \"Dragonmaid\" Xyz Monster you control, then apply the following effects in sequence based on the number of materials detached.\n● 1+: Inflict 300 damage to your opponent for each detached material.\n● 2+: Add 1 \"Dragonmaid's Nightly Reward\" from your GY (or this resolving card) to your hand.\n● 3+: Destroy 1 card your opponent controls.\n● 4+: Set 1 \"Dragonmaid\" Trap from your Deck or GY to your field.",
+            "abilities": []
+          },
+          {
+            "id": 99690,
+            "eraocgId": 99690,
+            "name": "Dragonmaid's Nightly Punishment",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Dragonmaid",
+              "DragonmaidNight",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "desc": "You can only use the ① and ② effects of this card's name once per turn each.\n①: During the End Phase: You can return all \"Dragonmaid\" Xyz Monsters in your GY to the Extra Deck, then apply the following effects in sequence based on the number returned.\n● 1+: Gain 600 LP for each monster returned.\n● 2+: Shuffle \"Dragonmaid\" cards from your GY and/or banishment into the Deck, up to the number returned.\n● 4+: Special Summon 1 \"Dragonmaid\" monster from your Deck.\n②: If this card is sent to the GY: You can place 1 \"Dragonmaid's Nightly Punishment\" from your GY face-up on your field.",
+            "abilities": []
+          },
+          {
+            "id": 99691,
+            "eraocgId": 99691,
+            "name": "Dragonmaid's Morning Greeting",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Dragonmaid",
+              "E.R.A"
+            ],
+            "archetype": "Dragonmaid",
+            "desc": "You can only use the ① and ② effects of this card's name once per turn each. If you control no cards, you can activate this card from your hand.\n①: During your Standby Phase: Special Summon 1 Level 4 or lower \"Dragonmaid\" monster from your Deck in Defense Position with its effects negated, then Xyz Summon 1 \"Dragonmaid\" Xyz Monster with the same Attribute from your Extra Deck in Attack Position by using that monster as material, then gain 600 LP. For the rest of this turn after this card resolves, you cannot Special Summon monsters, except \"Dragonmaid\" monsters.\n②: If you activate a \"Dragonmaid's Night\" Spell/Trap while this card is in your GY: You can Set this card to your field.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -15,6 +15,10 @@ param(
     [switch]$Indecenturion,
     [switch]$PowerPatron,
     [switch]$Shaddoll,
+    [switch]$Dragonmaid,
+    [switch]$Argostars,
+    [switch]$WaterKin,
+    [switch]$BlueArchive,
     [switch]$DuelArtImporter,
     [switch]$DuelDiagnostics,
     [switch]$DuelSexRequests,
@@ -38,6 +42,9 @@ param(
     [switch]$DuelRightClick,
     [switch]$DuelCardInfoFold,
     [switch]$DuelHistoryFold,
+    [switch]$OcgHistory,
+    [switch]$OcgHistoryView,
+    [switch]$DuelPrompts,
     [switch]$DuelLiveCardDisplay
 )
 $ErrorActionPreference = 'Stop'
@@ -57,6 +64,10 @@ if ($DuelRoster) { $testName = 'EraRosterChecks.SharedBindingsSurviveReload' }
 if ($Indecenturion) { $testName = 'EraRosterChecks.IndecenturionEffects' }
 if ($PowerPatron) { $testName = 'OcgPowerPatronChecks' }
 if ($Shaddoll) { $testName = 'OcgShaddollChecks' }
+if ($Dragonmaid) { $testName = 'OcgDragonmaidChecks' }
+if ($Argostars) { $testName = 'OcgArgostarsChecks' }
+if ($WaterKin) { $testName = 'OcgWaterKinChecks' }
+if ($BlueArchive) { $testName = 'OcgBlueArchiveChecks.PresetDuels' }
 if ($DuelArtImporter) { $testName = 'OcgModAndImporterChecks.DuelArtImporterMultiSourceAndMasterDuel' }
 if ($DuelDiagnostics) { $testName = 'EraPracticeChecks.DuelDiagnostics' }
 if ($DuelSexRequests) { $testName = 'EraEventChecks.DuelSexRequestsIgnoreCoverageAndForceAcceptance' }
@@ -80,6 +91,9 @@ if ($DuelCommandMenu) { $testName = 'DuelCanvasPrefabChecks.DuelCommandMenuInteg
 if ($DuelRightClick) { $testName = 'DuelCanvasPrefabChecks.DuelRightClickCancelsOpenDecisionDoesNotFoldMandatoryAndUnfoldsFoldedDecision' }
 if ($DuelCardInfoFold) { $testName = 'DuelCanvasPrefabChecks.DuelCardInfoFoldsViaRectMaskPaddingAndExpandsOnCardOrPanelHover' }
 if ($DuelHistoryFold) { $testName = 'DuelCanvasPrefabChecks.DuelHistoryColumnFoldsToDeckHeightAndExpandsOnHover' }
+if ($OcgHistory) { $testName = 'OcgHistoryChecks.VerifyHistory' }
+if ($OcgHistoryView) { $testName = 'DuelCanvasPrefabChecks.OcgHistoryPresentation' }
+if ($DuelPrompts) { $testName = 'DuelCanvasPrefabChecks.DuelPrompts' }
 if ($DuelLiveCardDisplay) { $testName = 'DuelCanvasPrefabChecks.DuelCardViewAndDetailsReflectLiveOcgCardState' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
 
@@ -193,6 +207,7 @@ function Invoke-EditorStep([string]$Step) {
     } elseif ($Step -eq 'Test') {
         if ($ComboGpu) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
         $exact = '^'+[regex]::Escape($testName)+'$'
+        if ($BlueArchive) { $exact = '^Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+$' }
         $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
     } else {
         $method = if ($Step -eq 'Timeout') { 'Compile' } else { $Step }
@@ -241,8 +256,38 @@ function Invoke-EditorStep([string]$Step) {
         if ($Step -eq 'Test') {
             [xml]$doc = Get-Content -Raw $xml
             $cases = $doc.SelectNodes('//test-case')
-            if ($cases.Count -ne 1 -or $cases[0].fullname -cne $testName -or $cases[0].result -ne 'Passed' -or
-                $doc.DocumentElement.result -ne 'Passed') { throw "Unexpected test result. See $xml" }
+            $expected = @($testName)
+            if ($BlueArchive) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+)$') { $Matches[1] }
+                })
+                $minimum = @{ Millennium = 13; Trinity = 18; Gehenna = 14 }
+                foreach ($school in $minimum.Keys) {
+                    if (@($expected -clike "Ocg${school}DeckChecks.*").Count -lt 3) {
+                        throw "Incomplete $school opening route discovery"
+                    }
+                    if (@($expected -clike "Ocg${school}Checks.*").Count -lt $minimum[$school]) {
+                        throw "Incomplete $school test discovery"
+                    }
+                }
+            }
+            if ($testName -ceq 'OcgDragonmaidChecks') {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (OcgDragonmaidChecks\..+)$') { $Matches[1] }
+                })
+                if ($expected.Count -lt 8) { throw 'Incomplete Dragonmaid discovery' }
+            }
+            if ($testName -ceq 'OcgWaterKinChecks') {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (OcgWaterKinChecks\..+)$') { $Matches[1] }
+                })
+                if ($expected.Count -lt 6) { throw 'Incomplete WaterKin discovery' }
+            }
+            if ($cases.Count -ne $expected.Count -or $doc.DocumentElement.result -ne 'Passed' -or
+                @($cases | Where-Object { $_.result -ne 'Passed' }).Count -or
+                (Compare-Object -CaseSensitive $expected @($cases | ForEach-Object { $_.fullname }))) {
+                throw "Unexpected test result. See $xml"
+            }
             $result.test = $testName
         } else {
             if ($body -notmatch 'MISTERA_ISOLATED' -or $body -notmatch "MISTERA_OK $Step\b") { throw "Missing evidence in $log" }

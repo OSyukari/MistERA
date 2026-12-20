@@ -140,6 +140,8 @@
           {
             "id": 58071334,
             "ocgId": 58071334,
+            "eraCharacter": "era_duel_1921",
+            "eraGender": "Female",
             "name": "Snake-Eyes Doomed Dragon",
             "type": "Fusion Monster",
             "race": "Dragon",
@@ -173,6 +175,8 @@
             "id": 79415624,
             "ocgId": 79415624,
             "category": 3,
+            "eraCharacter": "era_duel_1920",
+            "eraGender": "Female",
             "name": "Snake-Eyes Vengeance Dragon",
             "type": "Synchro Monster",
             "race": "Dragon",

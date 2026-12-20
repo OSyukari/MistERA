@@ -19,8 +19,9 @@ static class EndboardChecks
 
     static void CheckEditorLayout()
     {
-        var prefab = UnityEngine.Resources.Load<UnityEngine.GameObject>("Duel/DuelGoals");
-        Assert.IsNotNull(prefab);
+        const string path = "Assets/Scenes/GameLoop/Duel/Board/DuelGoals.prefab";
+        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(path);
+        Assert.IsNotNull(prefab, path);
         var root = prefab.transform;
         Assert.IsNull(root.Find("GoalSide"));
         var left = (UnityEngine.RectTransform)root.Find("GoalLeftColumn");

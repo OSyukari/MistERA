@@ -542,6 +542,8 @@ const std::map<uint64_t, uint64_t> category_checklist{
 #define EFFECT_REMOVE_CARD_TYPE		378
 #define EFFECT_CHANGE_CARD_TYPE		379
 #define EFFECT_OPPO_SELECT_SPSUMMON_ZONE	380
+#define EFFECT_CHANGE_LINK			382 // Mist Era: current rating only, never the arrows
+#define EFFECT_CANNOT_BE_RITUAL_MATERIAL	383
 
 //#define EVENT_STARTUP		1000
 #define EVENT_FLIP			1001

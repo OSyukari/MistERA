@@ -378,6 +378,12 @@ public abstract partial class scr_Menu_DuelCanvas
         directFixedLabels.Clear();
         directStrips.Clear();
         historyBlocks.Clear();
+        eventRows.Clear();
+        movementRows.Clear();
+        movementCount = 0;
+        transitions.Clear();
+        eventCount = transitionCount = 0;
+        ReleaseOcgHistory();
         boardTiles.Clear();
         choiceSections.Clear();
         historyCount = -1;

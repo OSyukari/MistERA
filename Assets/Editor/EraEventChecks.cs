@@ -121,7 +121,7 @@ public class EraEventChecks
             .ToHashSet();
         int totalEvents = 0;
         foreach (var prefix in new[] { "EraDogmarra", "EraMindControl", "EraGoblin", "EraMachines",
-            "EraAlive", "EraLiveWin", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL", "EraGeneric", "EraTentacle", "EraSealedToys", "EraSugarRush",
+            "EraAlive", "EraLiveWin", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL", "EraDragonmaid", "EraArgostars", "EraWaterKin", "EraGeneric", "EraTentacle", "EraSealedToys", "EraSugarRush",
             "EraASkyStriker", "EraSlime", "EraMIA", "EraBranded", "EraMatEvents" })
         {
             var evDoc = JObject.Parse(File.ReadAllText(Path.Combine(EraDuelEventsDir(), $"{prefix}_Events.json")));
@@ -181,8 +181,10 @@ public class EraEventChecks
                         }
                     }
                 }
-                // Narration-only events (99693_tempt and SFW material dialogues) have no character sex AP.
-                if (id == "EraDuel_99693_tempt" || id.StartsWith("EraMat_Sfw_")) Assert.AreEqual(0, apCalls, id);
+                // Narration-only events (99693_tempt, SFW material dialogues) and utility-effect events (59530_reset, 59535_heal) have no sex AP.
+                if (id == "EraDuel_99693_tempt" || id.StartsWith("EraMat_Sfw_")
+                    || id == "EraDuel_59530_reset" || id == "EraDuel_59535_heal")
+                    Assert.AreEqual(0, apCalls, id);
                 else Assert.GreaterOrEqual(apCalls, 1, $"{id} missing ExecuteAPOnSingleChara");
             }
         }

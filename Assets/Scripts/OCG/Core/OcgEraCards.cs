@@ -225,6 +225,13 @@ namespace MistEra.Duels.Ocg
                 row.atk = row.def = 0;
                 row.level = 0;
             }
+            else if (Has("Token") && race == "Continuous")
+            {
+                // Kasumi's Hot Spring occupies a Spell & Trap Zone and vanishes on leaving play.
+                row.type = TypeToken | TypeSpell | TypeContinuous;
+                row.atk = row.def = 0;
+                row.level = 0;
+            }
             else if (Has("Token") && Has("Overlay"))
             {
                 // Pure Xyz Material Token: counts only as a card / overlay material (no Monster/Spell/Trap bit),

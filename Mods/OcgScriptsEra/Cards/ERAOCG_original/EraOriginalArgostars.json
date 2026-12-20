@@ -1,0 +1,50 @@
+{
+  "Cards": {
+    "modules": {
+      "EraOriginalArgostars": {
+        "order": 410,
+        "data": [
+          {
+            "id": 59595,
+            "eraocgId": 59595,
+            "name": "ARG☆S-Victory Athlethes",
+            "type": "XYZ Monster",
+            "archetype": "Argostars",
+            "tags": [
+              "Argostars",
+              "ゲームオリジナル"
+            ],
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2500,
+            "level": 4,
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_1680",
+            "recipe": {
+              "kind": "Xyz",
+              "min": 2,
+              "max": 5
+            },
+            "desc": "2+ Level 4 monsters\nYou can only control 1 \"ARG☆S-Victory Athlethes\". If this card is Xyz Summoned using an \"Argostars\" card as the 1st Xyz Material, it becomes Awakened.\n①: While Awakened, your opponent cannot target this card with card effects, and this card gains ATK/DEF equal to the Bond Level (0–20) between you and the 1st Xyz Material \"Argostars\" card × 100. If that Bond Level is 20, your opponent cannot activate cards or effects during the Battle Phase.\n②: If this card is Xyz Summoned: During this turn, this card can attack up to the number of \"Argostars\" Continuous Traps with different names in your field and GY.\n③: At the start of the Battle Phase: You can detach all materials from this card; place \"Argostars\" Continuous Traps from your hand, GY, and/or banishment face-up in your Spell & Trap Zone, up to the number of materials detached.",
+            "abilities": []
+          },
+          {
+            "id": 61684,
+            "eraocgId": 61684,
+            "name": "ARG☆S-GoldMatch",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "Argostars",
+            "tags": [
+              "Argostars",
+              "ゲームオリジナル"
+            ],
+            "desc": "①: Place 1 \"Argostars\" Continuous Trap from your hand, Deck, or GY face-up in your Spell & Trap Zone, then banish 1 card from your hand or field (if your opponent controls a card, you can banish 1 card from your Deck or Extra Deck instead). If you banished a non-\"Argostars\" card by this effect, neither player can activate the effects of cards with that name for the rest of this turn.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

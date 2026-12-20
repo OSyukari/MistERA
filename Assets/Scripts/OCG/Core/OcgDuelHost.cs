@@ -16,6 +16,14 @@ namespace MistEra.Duels.Ocg
         public int Value;           // amount / count / phase / reason
         public string Text;
         public int Turn;
+        // Event-time snapshots, already filtered for the human. Controllers here are table seats.
+        // A zero location means no card (e.g. a direct attack), a zero code means unknown.
+        public OcgCardRef From, To;
+        public uint Reason, Description;
+        public uint[] Cards;        // visible draw identities, null when the entire draw was private
+        public int DefenderValue;   // Battle: opposing ATK/DEF used against Value
+        public int Group, Link;     // one-based index of the chain root in Log and chain link number
+        public bool Child;
     }
 
     // The latest event a trigger can answer. Kind: OcgMsg id; From / To / Position / Reason: Move only; Value: amount or phase.
@@ -696,46 +704,311 @@ namespace MistEra.Duels.Ocg
             }
         }
 
+        // A prompt refresh can be many messages after an attack/target. Keep the public state
+        // of fixed slots in wire order instead of consulting Board (stale, or already changed).
+        readonly OcgCardRef[] historyField = new OcgCardRef[32];
+        readonly List<uint>[] historyPiles = new List<uint>[4];
+        readonly List<int> historyLinks = new List<int>(4);
+        int historyLink;
+
+        static int HistorySlot(OcgCardRef c)
+        {
+            if (c.Controller > 1 || c.Sequence > 7) return -1;
+            int i = c.Controller * 16 + c.Sequence;
+            return c.Location == OcgLocation.MZone ? i : c.Location == OcgLocation.SZone ? i + 8 : -1;
+        }
+
+        static int HistoryPile(OcgCardRef c)
+        {
+            if (c.Controller > 1) return -1;
+            return c.Location == OcgLocation.Grave ? c.Controller :
+                c.Location == OcgLocation.Removed ? c.Controller + 2 : -1;
+        }
+
+        // These piles are ordered. Removing an earlier card shifts the sequence of every later target.
+        // Leave gaps for unknown cards after a reload or grave/deck exchange.
+        void MoveHistoryPile(OcgCardRef from, OcgCardRef to)
+        {
+            int src = HistoryPile(from), dst = HistoryPile(to);
+            if (src >= 0 && historyPiles[src] is List<uint> old && from.Sequence < old.Count)
+                old.RemoveAt(from.Sequence);
+            if (dst < 0) return;
+            var pile = historyPiles[dst] ??= new List<uint>();
+            while (pile.Count < to.Sequence) pile.Add(0);
+            pile.Insert(to.Sequence, to.Code);
+        }
+
+        static bool Known(OcgCardRef c)
+        {
+            if (c.Location == 0 || c.Location == OcgLocation.Deck) return false;
+            if (c.Controller == 0 || c.Location == OcgLocation.Grave || (c.Location & OcgLocation.Overlay) != 0)
+                return true;
+            // A normal hand move is private. Public draws/reveals have their own explicit messages.
+            return c.Location != OcgLocation.Hand && (c.Position & (OcgPosition.FaceUp | 0x80)) != 0;
+        }
+
+        OcgCardRef HistoryRef(byte[] b, int i, bool hasPosition = true)
+        {
+            return new OcgCardRef { Controller = (byte)CoreToSeat(b[i]), Location = b[i + 1],
+                Sequence = b[i + 2], Position = hasPosition ? b[i + 3] : (byte)0 };
+        }
+
+        OcgCardRef LookupHistoryRef(byte[] b, int i, bool hasPosition = true)
+        {
+            var c = HistoryRef(b, i, hasPosition);
+            int slot = HistorySlot(c);
+            if (slot >= 0)
+            {
+                if (!hasPosition) c.Position = historyField[slot].Position;
+                if (Known(c)) c.Code = historyField[slot].Code;
+            }
+            else
+            {
+                int pile = HistoryPile(c);
+                if (pile >= 0 && historyPiles[pile] is List<uint> cards && c.Sequence < cards.Count && Known(c))
+                    c.Code = cards[c.Sequence];
+            }
+            return c;
+        }
+
+        void RememberField(OcgCardRef c, uint code)
+        {
+            int slot = HistorySlot(c);
+            if (slot < 0) return;
+            c.Code = Known(c) ? code : 0;
+            historyField[slot] = c;
+        }
+
         void LogMessage(byte[] b, int o, byte id)
         {
             switch (id)
             {
-                case OcgMsg.NewTurn: Add(id, CoreToSeat(b[o + 1]), 0, 0); break;
-                case OcgMsg.NewPhase: Add(id, -1, 0, b[o + 1] | (b[o + 2] << 8)); break;
+                case OcgMsg.Hint:
+                {
+                    if (b[o + 1] != 11 || b[o + 2] > 1) break; // HINT_ZONE, relative to the selecting player
+                    int seat = CoreToSeat(b[o + 2]);
+                    uint mask = U32(b, o + 3);
+                    for (int bit = 0; mask != 0; ++bit, mask >>= 1)
+                    {
+                        if ((mask & 1) == 0 || (bit & 15) == 7) continue;
+                        var zone = new OcgCardRef { Controller = (byte)(seat ^ (bit >> 4)),
+                            Location = (bit & 8) == 0 ? OcgLocation.MZone : OcgLocation.SZone,
+                            Sequence = (byte)(bit & 7) };
+                        Add(id, seat, 0, 0, to: zone);
+                    }
+                    break;
+                }
+                case OcgMsg.ReloadField:
+                    Array.Clear(historyField, 0, historyField.Length);
+                    foreach (var pile in historyPiles) pile?.Clear();
+                    historyLinks.Clear();
+                    historyLink = 0;
+                    break;
+                case OcgMsg.NewTurn:
+                case OcgMsg.NewPhase:
+                    historyLinks.Clear();
+                    historyLink = 0;
+                    if (id == OcgMsg.NewTurn) Add(id, CoreToSeat(b[o + 1]), 0, 0);
+                    else Add(id, -1, 0, b[o + 1] | (b[o + 2] << 8));
+                    break;
+                case OcgMsg.Move:
+                case OcgMsg.PosChange:
+                {
+                    var from = HistoryRef(b, o + 5);
+                    var to = id == OcgMsg.Move ? HistoryRef(b, o + 9) : from;
+                    if (id == OcgMsg.PosChange) to.Position = b[o + 9];
+                    uint code = U32(b, o + 1);
+                    if (Known(from)) from.Code = code;
+                    if (Known(to)) to.Code = code;
+                    RememberField(from, 0);
+                    RememberField(to, code);
+                    if (id == OcgMsg.Move) MoveHistoryPile(from, to);
+                    Add(id, from.Location != 0 ? from.Controller : to.Controller, from.Code != 0 ? from.Code : to.Code, 0,
+                        from, to, reason: id == OcgMsg.Move ? U32(b, o + 13) : 0);
+                    break;
+                }
+                case OcgMsg.Swap:
+                {
+                    var a = HistoryRef(b, o + 5);
+                    var z = HistoryRef(b, o + 13);
+                    uint first = U32(b, o + 1), second = U32(b, o + 9);
+                    if (Known(a)) a.Code = first;
+                    if (Known(z)) z.Code = second;
+                    Add(id, a.Controller, a.Code, 0, a, z);
+                    byte pos = a.Position;
+                    a.Position = z.Position;
+                    z.Position = pos;
+                    RememberField(a, second);
+                    RememberField(z, first);
+                    break;
+                }
                 case OcgMsg.Summoning:
                 case OcgMsg.SpSummoning:
                 case OcgMsg.FlipSummoning:
-                    Add(id, CoreToSeat(b[o + 5]), U32(b, o + 1), 0); break;
-                case OcgMsg.Set: Add(id, CoreToSeat(b[o + 5]), U32(b, o + 1), 0); break;
-                case OcgMsg.Chaining: Add(id, CoreToSeat(b[o + 9]), U32(b, o + 1), b[o + 16]); break;
+                case OcgMsg.Set:
+                {
+                    var to = HistoryRef(b, o + 5);
+                    if (Known(to)) to.Code = U32(b, o + 1);
+                    RememberField(to, to.Code);
+                    var previous = Log.Count > 0 ? Log[Log.Count - 1] : default;
+                    var from = previous.Kind == OcgMsg.Move && HistorySlot(previous.To) == HistorySlot(to)
+                        ? previous.From : default;
+                    Add(id, to.Controller, to.Code, 0, from, to);
+                    break;
+                }
+                case OcgMsg.Chaining:
+                {
+                    // The handler's current location (+5) can differ from its triggering location (+9).
+                    var from = HistoryRef(b, o + 9, false);
+                    from.Code = U32(b, o + 1);
+                    if (b[o + 6] == from.Location && b[o + 7] == from.Sequence) from.Position = b[o + 8];
+                    historyLink = b[o + 16];
+                    if (historyLink == 1) historyLinks.Clear();
+                    historyLinks.Add(Log.Count);
+                    Add(id, from.Controller, from.Code, historyLink, from, description: U32(b, o + 12));
+                    break;
+                }
+                case OcgMsg.ChainSolving:
+                case OcgMsg.ChainSolved:
                 case OcgMsg.ChainNegated:
                 case OcgMsg.ChainDisabled:
-                    Add(id, -1, 0, b[o + 1]); break;
-                case OcgMsg.Draw: Add(id, CoreToSeat(b[o + 1]), 0, b[o + 2]); break;
+                {
+                    int n = b[o + 1];
+                    if (id == OcgMsg.ChainSolving) historyLink = n;
+                    // Negating an earlier link does not change which link is currently resolving.
+                    var source = n > 0 && n <= historyLinks.Count ? Log[historyLinks[n - 1]] : new OcgLogEntry { Seat = -1 };
+                    Add(id, source.Seat, source.Code, n, source.From, description: source.Description, link: n);
+                    break;
+                }
+                case OcgMsg.ChainEnd:
+                    Add(id, -1, 0, 0, link: 0);
+                    historyLinks.Clear();
+                    historyLink = 0;
+                    break;
+                case OcgMsg.Draw:
+                {
+                    byte seat = (byte)CoreToSeat(b[o + 1]);
+                    int count = b[o + 2];
+                    uint[] cards = null;
+                    for (int i = 0; i < count; ++i)
+                    {
+                        uint code = U32(b, o + 3 + i * 4);
+                        if (seat != 0 && (code & 0x80000000) == 0) continue;
+                        if (cards == null) cards = new uint[count];
+                        cards[i] = code & 0x7fffffff;
+                    }
+                    Add(id, seat, 0, count, new OcgCardRef { Controller = seat, Location = OcgLocation.Deck },
+                        new OcgCardRef { Controller = seat, Location = OcgLocation.Hand }, cards: cards);
+                    break;
+                }
+                case OcgMsg.ConfirmCards:
+                case OcgMsg.ConfirmDecktop:
+                case OcgMsg.ConfirmExtratop:
+                {
+                    int countAt = o + (id == OcgMsg.ConfirmCards ? 3 : 2);
+                    for (int i = 0; i < b[countAt]; ++i)
+                    {
+                        int offset = countAt + 1 + i * 7;
+                        var c = HistoryRef(b, offset + 4, false);
+                        // ConfirmCards is addressed to the inspecting player. Never reveal the
+                        // opponent's private inspection of their own hand, sets or deck.
+                        if (id != OcgMsg.ConfirmCards || CoreToSeat(b[o + 1]) == 0 || Known(c))
+                            c.Code = U32(b, offset);
+                        Add(id, c.Controller, c.Code, 0, c);
+                    }
+                    break;
+                }
+                case OcgMsg.ShuffleDeck:
+                case OcgMsg.ShuffleHand:
+                case OcgMsg.ShuffleExtra:
+                case OcgMsg.SwapGraveDeck:
+                    if (id == OcgMsg.SwapGraveDeck && b[o + 1] < 2) historyPiles[CoreToSeat(b[o + 1])]?.Clear();
+                    Add(id, CoreToSeat(b[o + 1]), 0, 0);
+                    break;
+                case OcgMsg.ShuffleSetCard:
+                    for (int i = 0; i < b[o + 2]; ++i) RememberField(HistoryRef(b, o + 3 + i * 4), 0);
+                    Add(id, b[o + 2] == 0 ? -1 : CoreToSeat(b[o + 3]), 0, b[o + 2]);
+                    break;
+                case OcgMsg.ReverseDeck:
+                case OcgMsg.AttackDisabled:
+                case OcgMsg.DamageStepStart:
+                case OcgMsg.DamageStepEnd:
+                    Add(id, -1, 0, 0);
+                    break;
+                case OcgMsg.AddCounter:
+                case OcgMsg.RemoveCounter:
+                {
+                    var c = LookupHistoryRef(b, o + 3, false);
+                    Add(id, c.Controller, c.Code, b[o + 6] | b[o + 7] << 8, c,
+                        description: (uint)(b[o + 1] | b[o + 2] << 8));
+                    break;
+                }
+                case OcgMsg.TossCoin:
+                case OcgMsg.TossDice:
+                    for (int i = 0; i < b[o + 2]; ++i) Add(id, CoreToSeat(b[o + 1]), 0, b[o + 3 + i]);
+                    break;
+                case OcgMsg.BecomeTarget:
+                case OcgMsg.RandomSelected:
+                {
+                    int countAt = o + (id == OcgMsg.BecomeTarget ? 1 : 2);
+                    for (int i = 0; i < b[countAt]; ++i)
+                    {
+                        var c = LookupHistoryRef(b, countAt + 1 + 4 * i);
+                        Add(id, c.Controller, c.Code, 0, c);
+                    }
+                    break;
+                }
+                case OcgMsg.MissedEffect:
+                {
+                    var c = HistoryRef(b, o + 1);
+                    if (Known(c)) c.Code = U32(b, o + 5);
+                    Add(id, c.Controller, c.Code, 0, c);
+                    break;
+                }
+                case OcgMsg.Attack:
+                case OcgMsg.Battle:
+                case OcgMsg.Equip:
+                case OcgMsg.CardTarget:
+                case OcgMsg.CancelTarget:
+                {
+                    var from = LookupHistoryRef(b, o + 1);
+                    bool battle = id == OcgMsg.Battle;
+                    var to = LookupHistoryRef(b, o + (battle ? 14 : 5));
+                    int defense = (to.Position & OcgPosition.FaceUpDefense) != 0 ? 22 : 18;
+                    Add(id, from.Controller, from.Code, battle ? (int)U32(b, o + 5) : 0, from, to,
+                        defenderValue: battle && to.Location != 0 ? (int)U32(b, o + defense) : 0);
+                    break;
+                }
                 case OcgMsg.Damage:
                 case OcgMsg.Recover:
+                case OcgMsg.LpUpdate:
                 case OcgMsg.PayLpCost:
                     Add(id, CoreToSeat(b[o + 1]), 0, (int)U32(b, o + 2)); break;
-                case OcgMsg.Attack: Add(id, CoreToSeat(b[o + 1]), 0, 0); break;
                 case OcgMsg.WinIntercepted: Add(id, CoreToSeat(b[o + 1]), 0, b[o + 2]); break;
                 case OcgMsg.StageNotify:
                 {
                     string text = OcgStage.ReadNotify(b, o, out int player, notifyValues);
-                    var e = new OcgLogEntry { Kind = id, Seat = player > 1 ? -1 : CoreToSeat(player), Text = text, Turn = Duel.Turn,
-                        Value = notifyValues.Count > 0 ? notifyValues[0] : 0 };
-                    Log.Add(e);
-                    Logged?.Invoke(e);
+                    int seat = player > 1 ? -1 : CoreToSeat(player);
+                    Add(id, seat, 0, notifyValues.Count > 0 ? notifyValues[0] : 0, text: text);
                     if (StageNotified != null && replay == null)
-                        StageNotified.Invoke(text, e.Seat, notifyValues.Count > 0 ? notifyValues.ToArray() : Array.Empty<int>());
+                        StageNotified.Invoke(text, seat, notifyValues.Count > 0 ? notifyValues.ToArray() : Array.Empty<int>());
                     break;
                 }
                 case OcgMsg.Win: Finish(CoreToSeat(b[o + 1]), b[o + 2], null); break;
             }
         }
 
-        void Add(byte kind, int seat, uint code, int value)
+        void Add(byte kind, int seat, uint code, int value, OcgCardRef from = default, OcgCardRef to = default,
+            uint reason = 0, uint description = 0, int link = -1, uint[] cards = null, string text = null, int defenderValue = 0)
         {
-            var e = new OcgLogEntry { Kind = kind, Seat = seat, Code = code, Value = value, Turn = Duel.Turn };
+            int group = historyLinks.Count == 0 || kind == OcgMsg.Win ? 0 : historyLinks[0] + 1;
+            var e = new OcgLogEntry
+            {
+                Kind = kind, Seat = seat, Code = code, Value = value, Turn = Duel.Turn,
+                From = from, To = to, Description = description, Reason = reason, Cards = cards, Text = text,
+                Group = group, Child = group != 0 && group <= Log.Count, DefenderValue = defenderValue,
+                Link = group == 0 ? 0 : link < 0 ? historyLink : link
+            };
             Log.Add(e);
             Logged?.Invoke(e);
         }

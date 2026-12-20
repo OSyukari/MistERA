@@ -108,6 +108,58 @@ public abstract partial class scr_Menu_DuelCanvas
         }
     }
 
+    private readonly List<DuelSourceHighlight> decisionFrames = new List<DuelSourceHighlight>();
+
+    private void BindDecisionTitle(initScript_DuelDecisionPanel panel, string context, string question,
+        string tip, int slot, Card fallback)
+    {
+        panel.questionContent.gameObject.SetActive(true);
+        panel.title.gameObject.SetActive(true);
+        panel.context.gameObject.SetActive(!string.IsNullOrEmpty(context));
+        panel.context.SetText(string.IsNullOrEmpty(context) ? "" : ColorDuelSeats(context));
+        panel.title.SetText(ColorDuelSeats(question));
+
+        var live = (uint)slot < (uint)boardSnapshot.Length ? boardSnapshot[slot].card : null;
+        if (fallback != null && live?.id != fallback.id) live = null;
+        var source = live ?? fallback;
+        if (live == null) slot = -1;
+        var effect = BoardDescription(source, slot);
+        if (!string.IsNullOrEmpty(tip)) tip = ColorDuelSeats(tip);
+        if (!string.IsNullOrEmpty(effect) && effect != tip)
+            tip = string.IsNullOrEmpty(tip) ? effect : tip + "\n\n" + effect;
+        panel.context.SetExternalTooltip(tip);
+        panel.title.SetExternalTooltip(tip);
+        if (source == null) return;
+
+        panel.titleHover.Bind(inside =>
+        {
+            panel.SetSourcePreview(inside);
+            if (!inside)
+            {
+                // A pooled tile may have been reassigned before the old prompt is dismissed.
+                foreach (var old in decisionFrames)
+                    if (old != null) old.SetHighlighted(false);
+                decisionFrames.Clear();
+                if (hoveredBoardPointer == null) BoardCanvas?.cardInfo?.SetCardHovered(false);
+                return;
+            }
+            if (slot >= 0)
+            {
+                foreach (var tile in boardTiles.Values)
+                    if (tile.root != null && tile.root.activeInHierarchy && tile.input != null && tile.input.board == this &&
+                        tile.input.boardSlot == slot && tile.card == live && !tile.hidden &&
+                        tile.root.TryGetComponent<DuelSourceHighlight>(out var frame))
+                    {
+                        frame.SetHighlighted(true);
+                        decisionFrames.Add(frame);
+                    }
+                PreviewBoardSlot(slot);
+            }
+            else Preview(source);
+            BoardCanvas.cardInfo.SetCardHovered(true);
+        });
+    }
+
     // A popup title button: its text describes the window, a click shows the source card in the sidebar.
     // The board slot is preferred (live art and actor); the catalog card covers cards that left it.
     private void BindSourceTitle(Transform group, scr_SelectableText button, string text, string tip, int slot, Card card)
@@ -869,11 +921,11 @@ public abstract partial class scr_Menu_DuelCanvas
             }
         }
         // Newest link first, numbered as on the chain.
-        string ChainTip()
+        string ChainTip(bool clickable = true)
         {
             string tip = Caption("chain");
             for (int i = 0; i < links.Count; i++) tip += "\n" + (links.Count - i) + " · " + links[i].label;
-            return tip + "\n\n" + CoreLabel("source_hint");
+            return clickable ? tip + "\n\n" + CoreLabel("source_hint") : tip;
         }
         void Answer(string label, Callback run, string tip = null) =>
             AddButtonRow(decision.optionsRow, decision.optionButtonPrefab, label, run, tip);
@@ -956,9 +1008,9 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 title += " · " + links[0].label;
                 titleSlot = links[0].slot;
-                tip = (tip == null ? "" : tip + "\n\n") + ChainTip();
+                tip = (tip == null ? "" : tip + "\n\n") + ChainTip(false);
             }
-            BindSourceTitle(decision.titleRow, decision.title, title, tip, titleSlot, null);
+            BindDecisionTitle(decision, null, title, tip, titleSlot, null);
             // Only prompts with a card list fold; the others stay until answered.
             if (decisionWindow != BoardWindow.None)
             {

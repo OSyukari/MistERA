@@ -70,6 +70,8 @@ public static class DuelDeckChecks
         CollectionAssert.AreEquivalent(vineParents, Results(c => c.id == 199700));
         CollectionAssert.AreEquivalent(new[] { 27204312 }, fields.ChildCards(27204311));
         CollectionAssert.AreEquivalent(new[] { 27204311 }, Results(c => c.id == 27204312));
+        CollectionAssert.AreEquivalent(new[] { 35552986 }, fields.ChildCards(35552985));
+        CollectionAssert.AreEquivalent(new[] { 35552985 }, Results(c => c.id == 35552986));
 
         // Multiple matching children and a direct match must never duplicate a parent.
         var generators = new[] { 59539, 99665, 99666 };
@@ -357,7 +359,7 @@ public static class DuelDeckChecks
 
         var names = new HashSet<string> { sample.name };
         var identities = new HashSet<int> { sample.alias > 0 ? sample.alias : sample.id };
-        var unique = catalog.AllCards.Where(c => DuelDecks.Deckable(c) && names.Add(c.name) &&
+        var unique = catalog.AllCards.Where(c => DuelDecks.Deckable(c) && c.tags?.Contains("E.R.A") != true && names.Add(c.name) &&
             identities.Add(c.alias > 0 ? c.alias : c.id)).ToArray();
         var main = unique.Where(c => c.recipe == null).Take(74).ToArray();
         var extra = unique.Where(c => c.recipe != null).Take(16).ToArray();
@@ -515,7 +517,7 @@ public static class DuelDeckChecks
             Assert.AreEqual(counts.Extra, counts.Fusion + counts.Synchro + counts.Xyz + counts.Link + counts.OtherExtra, entry.key);
         }
         var bundled = DeckCatalog.PresetFiles(DuelCatalog.PresetRoot).ToArray();
-        CollectionAssert.IsSubsetOf(new[] { "EraGoblin.json", "SkyStriker.ydk", "EvilTwin.json" },
+        CollectionAssert.IsSubsetOf(new[] { "EraGoblin.json", "SkyStriker.json", "EvilTwin.json" },
             bundled.Select(path => Path.GetFileName(path)).ToArray());
         Assert.AreEqual(library.Count, library.Select(entry => entry.key).Distinct(StringComparer.OrdinalIgnoreCase).Count());
         Assert.IsNull(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "../EraGoblin.json"));
@@ -523,24 +525,36 @@ public static class DuelDeckChecks
         {
             var entry = library.Single(e => e.key == key);
             Assert.IsFalse(entry.custom);
-            Assert.IsTrue(entry.legal);
-            Assert.AreEqual(40, entry.main);
-            Assert.AreEqual(15, entry.extra);
+            Assert.AreEqual(DuelDecks.Ruleset.NoRules, entry.ruleset, key);
+            Assert.IsTrue(entry.legal, key);
+            var preset = JObject.Parse(File.ReadAllText(DeckCatalog.FindPreset(
+                DuelCatalog.PresetRoot, Path.GetFileName(key) + ".json")));
+            int main = preset["main"].Sum(slot => (int)slot["copies"]);
+            Assert.AreEqual(main, entry.main, key);
+            Assert.AreEqual(preset["extra"].Sum(slot => (int)slot["copies"]), entry.extra, key);
             var db = catalog.FromJson(entry.json);
-            var deck = new DuelDecks.Draft(db);
+            var deck = new DuelDecks.Draft(db, entry.json);
             Assert.AreEqual(entry.json, deck.Json());
-            Assert.IsTrue(deck.Remove(db.data.First(c => c.recipe == null && c.copies > 0).id));
-            Assert.AreEqual(39, deck.Main);
+            // Trim only the draft to exercise the NoRules minimum regardless of preset size.
+            Assert.GreaterOrEqual(main, 30, key);
+            for (int size = main; size >= 30; size--)
+            {
+                Assert.IsTrue(deck.Legal, key);
+                Assert.IsTrue(deck.Remove(db.data.First(c => c.recipe == null && deck.Count(c.id) > 0).id));
+                Assert.AreEqual(size - 1, deck.Main, key);
+            }
             Assert.IsFalse(deck.Legal);
-            Assert.AreEqual(40, entry.main);
+            Assert.AreEqual(DuelDecks.DeckIssue.EraMain, deck.Issue, key);
+            Assert.AreEqual(main, entry.main, key);
             Assert.Throws<InvalidOperationException>(() => DuelDecks.Delete(entry));
             Assert.Throws<InvalidOperationException>(() => DuelDecks.Rename(entry, "Renamed"));
         }
         var partial = library.Single(e => e.key == "Default/Dracotail");
         Assert.IsFalse(partial.legal);
-        var ydk = library.Single(e => e.key == "Default/SkyStriker");
-        Assert.AreEqual(ydk.json, new DuelDecks.Draft(catalog.FromJson(ydk.json)).Json());
-        var sample = catalog.AllCards.Single(c => c.id == 39650);
+        var skyStriker = library.Single(e => e.key == "Default/SkyStriker");
+        Assert.AreEqual(skyStriker.json, new DuelDecks.Draft(catalog.FromJson(skyStriker.json), skyStriker.json).Json());
+        // The size and copy-limit fixtures must also be valid under Master Rule.
+        var sample = catalog.AllCards.Single(c => c.id == 62962630);
         CheckDraftLimits(catalog, sample);
         CheckCardBanlists();
         var albaz = catalog.AllCards.Single(c => c.id == 68468459);
@@ -602,6 +616,11 @@ public static class DuelDeckChecks
         editable.Ruleset = DuelDecks.Ruleset.NoRules;
         Assert.AreEqual(metaJson, editable.Json());
         reloaded.Ruleset = DuelDecks.Ruleset.MasterRule;
+        Assert.IsTrue(reloaded.Legal);
+        var eraCard = catalog.AllCards.Single(c => c.id == 39650);
+        Assert.IsTrue(reloaded.Add(eraCard));
+        Assert.AreEqual(DuelDecks.DeckIssue.EraCards, reloaded.Issue);
+        Assert.IsTrue(reloaded.Remove(eraCard.id));
         Assert.IsTrue(reloaded.Legal);
         Assert.IsTrue(reloaded.Remove(otherCards[0].id));
         Assert.IsFalse(reloaded.IsSignature(otherCards[0].id), "Removing last copy clears signature");

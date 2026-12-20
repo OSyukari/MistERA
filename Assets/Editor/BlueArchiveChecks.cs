@@ -23,21 +23,41 @@ public static class BlueArchiveChecks
         Assert.AreEqual("Campaign1_Char_Ako", EraDuelActors.TemplateId(6033, ako));
         CollectionAssert.AreEqual(new[] { 6003 }, abiToki.eraLinks);
 
-        // 2. Preset decks load cleanly as 30-card ERAOCG (NoRules) decks with endboard goals and action hints
+        // 2. The school originals are legal in Master Rule, including their OCG support.
+        CheckPresets(catalog);
+        CheckLegacyEffects(db);
+    }
+
+    public static void CheckPresets(DeckCatalog catalog)
+    {
         foreach (string deckName in new[] { "BlueArchiveMillennium", "BlueArchiveTrinity", "BlueArchiveGehenna" })
         {
             string path = DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deckName + ".json");
             Assert.IsNotNull(path, "Missing preset deck " + deckName);
             string json = File.ReadAllText(path);
             var deck = catalog.FromJson(json);
-            Assert.AreEqual(30, deck.data.Where(c => c.recipe == null).Sum(c => c.copies), deckName + " main deck count");
+            Assert.AreEqual(40, deck.data.Where(c => c.recipe == null).Sum(c => c.copies), deckName + " main deck count");
+            Assert.AreEqual(15, deck.data.Where(c => c.recipe != null).Sum(c => c.copies), deckName + " extra deck count");
             var draft = catalog.Preview(json);
-            Assert.AreEqual(DuelDecks.Ruleset.NoRules, draft.Ruleset, deckName + " ruleset");
-            Assert.IsTrue(draft.Goals.Count > 0, deckName + " endboard goals");
-            Assert.IsTrue(draft.Goals[0].Requirements.Count > 0, deckName + " goal requirements");
-            Assert.IsTrue(draft.Goals[0].Hints.Count > 0, deckName + " action hints");
+            Assert.AreEqual(DuelDecks.Ruleset.MasterRule, draft.Ruleset, deckName + " ruleset");
+            Assert.IsTrue(draft.Legal, deckName + " " + draft.Issue);
+            Assert.GreaterOrEqual(draft.Goals.Count, 3, deckName + " endboard goals");
+            foreach (var goal in draft.Goals)
+            {
+                Assert.IsNotEmpty(goal.Requirements, goal.Name);
+                Assert.IsNotEmpty(goal.Hints, goal.Name);
+                foreach (var hint in goal.Hints)
+                {
+                    var card = deck.GetDefinition(hint.CardId);
+                    Assert.IsTrue(card.abilities.Any(a => a.id == hint.EffectId),
+                        goal.Name + " missing effect " + hint.CardId + "/" + hint.EffectId);
+                }
+            }
         }
+    }
 
+    static void CheckLegacyEffects(CardsDB db)
+    {
         // 3. Millennium: Asuna SS, Akane discard -> place Toki in BackRow -> Toki SS -> Abi-Eshuh Toki toggle + ATK boost
         {
             var duel = new DuelState(db);

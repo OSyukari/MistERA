@@ -12,8 +12,10 @@ public sealed class initScript_DuelDecisionPanel : MonoBehaviour
 
     [Header("Title")]
     public RectTransform titleRow;
-    [Tooltip("Describes what is being answered. Click: shows the source card in the card info sidebar.")]
-    public scr_SelectableText title;
+    public RectTransform questionContent;
+    public scr_HoverableText context;
+    public scr_HoverableText title;
+    public DuelDecisionHover titleHover;
     public scr_SelectableText foldButton;
 
     [Header("Window")]
@@ -45,14 +47,19 @@ public sealed class initScript_DuelDecisionPanel : MonoBehaviour
         window.gameObject.SetActive(visible && expanded);
         choicesPane.gameObject.SetActive(list);
         bool block = visible && expanded && blocking;
-        blocker.alpha = block ? 1f : 0f;
         blocker.interactable = block;
         blocker.blocksRaycasts = block;
+        SetSourcePreview(false);
     }
+
+    // Let the player read the card through the modal overlay. Input stays blocked.
+    public void SetSourcePreview(bool previewing) =>
+        blocker.alpha = blocker.blocksRaycasts && !previewing ? 1f : 0f;
 
     // Fixed controls stay hidden until a prompt binds them.
     public void HideControls()
     {
+        titleHover.Bind(null);
         foldButton.gameObject.SetActive(false);
         confirmButton.gameObject.SetActive(false);
         fieldButton.gameObject.SetActive(false);

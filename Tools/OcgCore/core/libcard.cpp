@@ -351,6 +351,13 @@ int32_t scriptlib::card_get_origin_level(lua_State *L) {
 		lua_pushinteger(L, pcard->data.level);
 	return 1;
 }
+int32_t scriptlib::card_get_origin_link(lua_State *L) {
+	check_param_count(L, 1);
+	check_param(L, PARAM_TYPE_CARD, 1);
+	card* pcard = *(card**) lua_touserdata(L, 1);
+	lua_pushinteger(L, (pcard->data.type & TYPE_LINK) ? pcard->data.level : 0);
+	return 1;
+}
 int32_t scriptlib::card_get_origin_rank(lua_State *L) {
 	check_param_count(L, 1);
 	check_param(L, PARAM_TYPE_CARD, 1);
@@ -775,6 +782,19 @@ int32_t scriptlib::card_get_owner(lua_State *L) {
 	check_param(L, PARAM_TYPE_CARD, 1);
 	card* pcard = *(card**) lua_touserdata(L, 1);
 	lua_pushinteger(L, pcard->owner);
+	return 1;
+}
+// Transfer only after a face-up Spell has reached its new controller's zone.
+int32_t scriptlib::card_transfer_ownership_to_controller(lua_State *L) {
+	check_action_permission(L);
+	check_param_count(L, 1);
+	check_param(L, PARAM_TYPE_CARD, 1);
+	card* pcard = *(card**) lua_touserdata(L, 1);
+	bool valid = pcard->current.location == LOCATION_SZONE && pcard->current.controler <= 1
+		&& pcard->is_position(POS_FACEUP) && (pcard->data.type & TYPE_SPELL);
+	if (valid)
+		pcard->owner = pcard->current.controler;
+	lua_pushboolean(L, valid);
 	return 1;
 }
 int32_t scriptlib::card_get_controler(lua_State *L) {
@@ -3463,6 +3483,7 @@ static const struct luaL_Reg cardlib[] = {
 	{ "GetRitualLevel", scriptlib::card_get_ritual_level },
 	{ "GetOriginalLevel", scriptlib::card_get_origin_level },
 	{ "GetOriginalRank", scriptlib::card_get_origin_rank },
+	{ "GetOriginalLink", scriptlib::card_get_origin_link },
 	{ "IsXyzLevel", scriptlib::card_is_xyz_level },
 	{ "GetLeftScale", scriptlib::card_get_lscale },
 	{ "GetOriginalLeftScale", scriptlib::card_get_origin_lscale },
@@ -3508,6 +3529,7 @@ static const struct luaL_Reg cardlib[] = {
 	{ "GetPreviousDefenseOnField", scriptlib::card_get_previous_defense_onfield },
 	{ "GetPreviousOverlayCountOnField", scriptlib::card_get_previous_overlay_count_onfield },
 	{ "GetOwner", scriptlib::card_get_owner },
+	{ "TransferOwnershipToController", scriptlib::card_transfer_ownership_to_controller },
 	{ "GetControler", scriptlib::card_get_controler },
 	{ "GetPreviousControler", scriptlib::card_get_previous_controler },
 	{ "SetReason", scriptlib::card_set_reason },

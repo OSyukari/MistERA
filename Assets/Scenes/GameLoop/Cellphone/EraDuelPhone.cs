@@ -688,6 +688,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void DrawHistory()
     {
+        ReleaseOcgHistory();
         var col = BoardCanvas.historyColumn;
         if (historyCount != duelHost.Save.log.Count) logPage = 0;
         if (historyCount == duelHost.Save.log.Count && historyPage == logPage && historyDebug == debugHistory)

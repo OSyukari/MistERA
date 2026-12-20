@@ -1,0 +1,64 @@
+{
+  "Cards": {
+    "modules": {
+      "EraOriginalTearlaments": {
+        "order": 410,
+        "data": [
+          {
+            "id": 11950,
+            "eraocgId": 11950,
+            "alias": 73956664,
+            "eraCharacter": "era_duel_1950",
+            "eraLinks": [
+              1950
+            ],
+            "name": "Tearlaments Rukalos",
+            "type": "Effect Monster",
+            "archetype": "Tearlaments",
+            "tags": [
+              "Tearlaments",
+              "ゲームオリジナル"
+            ],
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 2100,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "(This card's name is always treated as \"Tearlaments Reinoheart\".)\nYou can only use each of the ① and ② effects of \"Tearlaments Rukalos\" once per turn.\n① If this card is Normal or Special Summoned: You can send 1 \"Tearlaments\" monster from your Deck to the GY, except \"Tearlaments Reinoheart\".\n② If this card is sent from your Deck to the GY: You can Special Summon 1 \"Tearlaments Reinoheart\" from your GY (but banish it when it leaves the field), and if you do, place 1 \"Tearlaments\" card from your hand on top of the Deck.",
+            "abilities": []
+          },
+          {
+            "id": 41951,
+            "eraocgId": 41951,
+            "alias": 28226490,
+            "eraCharacter": "era_duel_1951",
+            "eraLinks": [
+              1951
+            ],
+            "name": "Tearlaments Tri-Kaleido",
+            "type": "Fusion Monster",
+            "archetype": "Tearlaments",
+            "tags": [
+              "Tearlaments",
+              "ゲームオリジナル"
+            ],
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 2400,
+            "def": 3000,
+            "level": 9,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3
+            },
+            "desc": "3 \"Tearlaments\" monsters\n(This card's name is always treated as \"Tearlaments Kaleido-Heart\".)\nCannot be used as Fusion, Synchro, Xyz, or Link Material while on the field. You can only use the ① effect of \"Tearlaments Tri-Kaleido\" once per turn, and you can only use its ② effect once per Duel.\n① If this card is Special Summoned, or if a \"Tearlaments\" card is sent to your GY by card effect while this card is on the field: You can shuffle 1 card your opponent controls into the Deck.\n② If this card is sent from the field to the GY: You can Special Summon 1 \"Tearlaments Kaleido-Heart\" from your GY, and if you do, send 1 \"Tearlaments\" card from your Deck to the GY.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

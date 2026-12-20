@@ -1,6 +1,6 @@
 {
   "ModID": "mist.ocg.scripts.era",
-  "version": "261217",
+  "version": "261220",
   "name": "mod_ocg_scripts_era_name",
   "description": "mod_ocg_scripts_era_desc",
   "author": "MistEra",
@@ -12,10 +12,12 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
+        "mist.ocg.scripts.era.261220": "新增碧蓝档案千年、圣三一和格赫娜的45张卡与3种衍生物的决斗脚本。需要支持连接数值变更和持有者转移的决斗核心。",
         "mod_ocg_scripts_era_name": "ERA OCG 决斗脚本",
         "mod_ocg_scripts_era_desc": "提供 E.R.A 卡牌所需的 Lua 脚本与规则扩展。启用后可从本地 eraOCG2 导入卡图与角色素材。"
       },
       "en-us": {
+        "mist.ocg.scripts.era.261220": "Added duel scripts for 45 Blue Archive cards and three tokens across Millennium, Trinity and Gehenna. Requires the updated duel core for Link Rating changes and ownership transfers.",
         "mod_ocg_scripts_era_name": "ERA OCG Duel Scripts",
         "mod_ocg_scripts_era_desc": "Provides E.R.A card Lua scripts and rule extensions. When enabled, lets you import card art and character assets from a local eraOCG2 installation."
       }

@@ -1,0 +1,102 @@
+{
+  "Cards": {
+    "modules": {
+      "EraArgostars": {
+        "order": 296,
+        "data": [
+          {
+            "id": 59596,
+            "eraocgId": 59596,
+            "name": "E.R.ARG☆S-Medea of Calamity",
+            "type": "XYZ Monster",
+            "archetype": "Argostars",
+            "tags": [
+              "Argostars",
+              "E.R.A"
+            ],
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_1680",
+            "recipe": {
+              "kind": "Xyz",
+              "min": 2,
+              "max": 2
+            },
+            "desc": "2 Level 4 monsters\nOnce per turn, you can also Xyz Summon \"E.R.ARG☆S-Medea of Calamity\" by using 1 Trap Monster in your Monster Zone as material, also you cannot Special Summon monsters for the rest of this turn, except \"Argostars\" monsters. You can only use 1 of the ① and ② effects of this card's name per turn, and only once that turn.\n①: You can detach 1 material from this card and banish 1 \"Argostars\" card from your Deck or GY; add 1 Female \"Argostars\" card from your GY or banishment to your hand.\n②: If a monster is Special Summoned from your Spell & Trap Zone to your Monster Zone: You can banish this card from your field or GY; Set 1 Continuous Trap that can Special Summon itself as a monster directly from your Deck. If you Set an \"Argostars\" Continuous Trap whose linked character has Affection or Submission toward you, it can be activated this turn.",
+            "abilities": []
+          },
+          {
+            "id": 79545,
+            "eraocgId": 79545,
+            "name": "E.R.ARG☆S-H.EroineStage",
+            "type": "Spell Card",
+            "race": "Field",
+            "archetype": "Argostars",
+            "tags": [
+              "Argostars",
+              "E.R.A"
+            ],
+            "desc": "You can only use the ② and ④ effects of this card's name once per turn each.\n①: Monsters you control gain 100 ATK/DEF for each Voltage Counter on this card.\n②: During your Main Phase: You can pay 1000 LP; add 1 Female \"Argostars\" card from your Deck, GY, or banishment to your hand, then if you added it from your Deck, banish 1 card from your hand.\n③: Each time a card or effect other than \"E.R.ARG☆S-H.EroineStage\" is activated, place 1 Voltage Counter on this card (max. 10).\n④: When the number of Voltage Counters on this card becomes 10: You can send this card to the GY; Set 1 \"Argostars\" Spell or 1 Continuous Trap that can Special Summon itself as a monster from your Deck, GY, or banishment. If you Set an \"Argostars\" Continuous Trap whose linked character has Affection or Submission toward you, it can be activated this turn.",
+            "abilities": []
+          },
+          {
+            "id": 79546,
+            "eraocgId": 79546,
+            "name": "E.R.ARG☆S-BreedingTimeOut",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "Argostars",
+            "tags": [
+              "Argostars",
+              "E.R.A"
+            ],
+            "desc": "You can only activate 1 \"E.R.ARG☆S-BreedingTimeOut\" per turn. You can only use the ③ effect of this card's name once per turn.\n①: When this card is activated: You can banish 1 Female \"Argostars\" card from your hand, Deck, or GY.\n②: While a Female \"Argostars\" card is banished, face-up \"Argostars\" cards in your Spell & Trap Zone cannot be destroyed by card effects.\n③: During your Main Phase: You can pay 1000 LP; Set 1 Female \"Argostars\" Continuous Trap from your hand, GY, or banishment. If its linked character has Affection or Submission toward you, it can be activated this turn.",
+            "abilities": []
+          },
+          {
+            "id": 99578,
+            "eraocgId": 99578,
+            "eraLinks": [
+              1684
+            ],
+            "name": "E.R.ARG☆S-Fierce Parthe",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "archetype": "Argostars",
+            "tags": [
+              "Argostars",
+              "E.R.A"
+            ],
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_1684",
+            "desc": "You can only use the ② and ③ effects of this card's name once per turn each.\n①: While this card is face-up on the field, if a Warrior monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent.\n②: Once per turn (Quick Effect): You can Special Summon this card from your Spell & Trap Zone as an Effect Monster (Warrior/LIGHT/Level 4/ATK 1900/DEF 1900) with the ③ and ④ effects (this card is also still a Trap).\n③: While this card is in the Monster Zone (Quick Effect): You can banish this card, then you can place 1 \"Argostars\" Continuous Trap from your GY or banishment face-up in your Spell & Trap Zone, except \"E.R.ARG☆S-Fierce Parthe\".\n④: If another monster is Special Summoned from your Spell & Trap Zone to your Monster Zone while this card is in the Monster Zone: You can target 1 card your opponent controls; destroy it.",
+            "abilities": []
+          },
+          {
+            "id": 99579,
+            "eraocgId": 99579,
+            "eraLinks": [
+              1680
+            ],
+            "name": "E.R.ARG☆S-Glorious Adra",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "archetype": "Argostars",
+            "tags": [
+              "Argostars",
+              "E.R.A"
+            ],
+            "eraGender": "Female",
+            "eraCharacter": "era_duel_1680",
+            "desc": "You can only use the ② and ③ effects of this card's name once per turn each.\n①: While this card is face-up on the field, \"Argostars\" monsters in your Monster Zone are unaffected by Trap effects.\n②: If you control a face-up \"Argostars\" Spell (Quick Effect): You can Special Summon this card from your Spell & Trap Zone as an Effect Monster (Warrior/LIGHT/Level 4/ATK 1800/DEF 1800) with the ③ effect (this card is also still a Trap), then you can apply 1 of the following effects.\n● Place 1 \"Argostars\" Continuous Trap from your Deck face-up in your Spell & Trap Zone, except \"E.R.ARG☆S-Glorious Adra\".\n● Negate the effects of 1 face-up card your opponent controls until the end of this turn.\n③: While this card is in the Monster Zone (Quick Effect): You can banish 1 face-up \"Argostars\" Continuous Trap you control, then place 1 \"Argostars\" Continuous Trap from your GY or banishment face-up in your Spell & Trap Zone.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

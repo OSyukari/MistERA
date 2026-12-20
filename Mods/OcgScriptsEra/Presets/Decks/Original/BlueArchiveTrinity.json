@@ -1,50 +1,96 @@
 {
   "name": "碧蓝档案·圣三一综合学园",
-  "ruleset": "NoRules",
-  "description": "30-card ERAOCG Trinity General School (Justice Task Force + Remedial Knights + Sisterhood + Tea Party). Chain Ichika/Serina/Hinata through Tsurugi (Xyz), Mine (Link), and Sakurako (Synchro), then fuse all three via Noblesse oblige into Nagisa + Set Benedictio for a Standby Phase explosion.",
-  "signatures": [6022, 6021, 6013],
+  "ruleset": "MasterRule",
+  "description": "Mari turns a returned card into a second Level 3. Fetch Ichika in Attack Position, send Mashiro for a Token, then Synchro Summon Sakurako with Mari, Ichika and the Token. Keep Sweet Fruit face-up to pay for Sakurako's control effect.\n\nEmergency Teleport + Mari — Return Ghost Ogre to hand for Mari. Mashiro finds a second Ichika. Sakurako becomes Level 3 and finds Sweet Fruit. Revive Ichika, Normal Summon the second copy and overlay both for Gossip Shadow. Save Ghost Ogre for a face-up threat.\n\nSweet Fruit + Mari — Return Fruit for Mari and reveal Sakurako to find Hinata. Mashiro finds Hasumi. Search Noblesse oblige with Sakurako and fuse her with Hinata and Hasumi in hand. Move Seia to the back row, revive Sakurako and replay Fruit. In the End Phase put Mashiro on top and draw her. Seia answers a Spell or Trap.\n\nIchika + Mari — Normal Summon Ichika first. Send Mashiro for the Token and find Hasumi. Return Ichika for Mari, fetch Serina and use her with Mari and the Token for Sakurako. Search Noblesse oblige and fuse Sakurako with Ichika and Hasumi for Nagisa. Place Nagisa in the back row. Next Standby Phase revive Sakurako, draw and fuse her with two Trinity monsters from the Deck for Seia. Move Seia to the back row to revive Sakurako again.\n\nMake Gossip Shadow or Break Sword before summoning Hasumi by her own effect or resolving Dress Code’s search. Both restrict further Extra Deck summons to Fairies.",
+  "signatures": [6017, 6019, 6020, 6021],
   "goals": [
     {
-      "name": "Tea Party Standby Setup",
+      "name": "Emergency Teleport + Mari → Sakurako and Gossip Shadow",
       "requirements": [
-        { "cardId": 6021, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 65910, "count": 1, "zone": "BackRow", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 6013, "count": 1, "zone": "Graveyard", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 6016, "count": 1, "zone": "Graveyard", "column": -1, "position": "Any", "hostId": 0 },
-        { "cardId": 6019, "count": 1, "zone": "Graveyard", "column": -1, "position": "Any", "hostId": 0 }
+        { "cardId": 6019, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp", "hostId": 0 },
+        { "cardId": 71166481, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp", "hostId": 0 },
+        { "cardId": 65908, "count": 1, "zone": "BackRow", "column": -1, "position": "FaceUp", "hostId": 0 },
+        { "cardId": 59438930, "count": 1, "zone": "Hand", "column": -1, "position": "Any", "hostId": 0 }
       ],
       "actionHints": [
-        { "cardId": 6010, "effectId": "summonToken", "targetId": 0 },
-        { "cardId": 6013, "effectId": "deckDestroyBoth", "targetId": 0 },
-        { "cardId": 6018, "effectId": "bounceSearch", "targetId": 0 },
-        { "cardId": 6019, "effectId": "reduceAndSearch", "targetId": 0 },
-        { "cardId": 65909, "effectId": "fusionTeaParty", "targetId": 0 },
+        { "cardId": 6017, "effectId": "bounceSummon", "targetId": 59438930 },
+        { "cardId": 6017, "effectId": "summonLv3", "targetId": 6010 },
+        { "cardId": 6010, "effectId": "summonToken", "targetId": 6011 },
+        { "cardId": 6011, "effectId": "searchJtf", "targetId": 6010 },
+        { "cardId": 6019, "effectId": "reduceAndSearch", "targetId": 65908 },
+        { "cardId": 6010, "effectId": "revive", "targetId": 0 },
+        { "cardId": 65908, "effectId": "open", "targetId": 0 }
+      ]
+    },
+    {
+      "name": "Sweet Fruit + Mari → Seia, Sakurako and Mashiro",
+      "requirements": [
+        { "cardId": 6020, "count": 1, "zone": "BackRow", "column": -1, "position": "FaceUp", "hostId": 0 },
+        { "cardId": 6019, "count": 1, "zone": "Monster", "column": -1, "position": "FaceUp", "hostId": 0 },
+        { "cardId": 65908, "count": 1, "zone": "BackRow", "column": -1, "position": "FaceUp", "hostId": 0 },
+        { "cardId": 6011, "count": 1, "zone": "Hand", "column": -1, "position": "Any", "hostId": 0 }
+      ],
+      "actionHints": [
+        { "cardId": 65908, "effectId": "open", "targetId": 0 },
+        { "cardId": 6017, "effectId": "bounceSummon", "targetId": 65908 },
+        { "cardId": 65908, "effectId": "searchSisterhood", "targetId": 6018 },
+        { "cardId": 6017, "effectId": "summonLv3", "targetId": 6010 },
+        { "cardId": 6010, "effectId": "summonToken", "targetId": 6011 },
+        { "cardId": 6011, "effectId": "searchJtf", "targetId": 6012 },
+        { "cardId": 6019, "effectId": "reduceAndSearch", "targetId": 65909 },
+        { "cardId": 65909, "effectId": "fusionTeaParty", "targetId": 6020 },
+        { "cardId": 6020, "effectId": "placeAndSummon", "targetId": 6019 },
+        { "cardId": 6020, "effectId": "endRecycleDraw", "targetId": 6011 }
+      ]
+    },
+    {
+      "name": "Ichika + Mari → Nagisa's Standby Phase Fusion",
+      "requirements": [
+        { "cardId": 6021, "count": 1, "zone": "BackRow", "column": -1, "position": "FaceUp", "hostId": 0 },
+        { "cardId": 6019, "count": 1, "zone": "Graveyard", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 6014, "count": 1, "zone": "Graveyard", "column": -1, "position": "Any", "hostId": 0 },
+        { "cardId": 65909, "count": 1, "zone": "Graveyard", "column": -1, "position": "Any", "hostId": 0 }
+      ],
+      "actionHints": [
+        { "cardId": 6010, "effectId": "summonToken", "targetId": 6011 },
+        { "cardId": 6011, "effectId": "searchJtf", "targetId": 6012 },
+        { "cardId": 6017, "effectId": "bounceSummon", "targetId": 6010 },
+        { "cardId": 6017, "effectId": "summonLv3", "targetId": 6014 },
+        { "cardId": 6019, "effectId": "reduceAndSearch", "targetId": 65909 },
+        { "cardId": 65909, "effectId": "fusionTeaParty", "targetId": 6021 },
         { "cardId": 6021, "effectId": "scheduleStandby", "targetId": 0 }
       ]
     }
   ],
   "main": [
     { "id": 6010, "copies": 3 },
-    { "id": 6011, "copies": 2 },
+    { "id": 6011, "copies": 3 },
     { "id": 6012, "copies": 1 },
-    { "id": 6014, "copies": 3 },
+    { "id": 6014, "copies": 2 },
     { "id": 6015, "copies": 2 },
-    { "id": 6017, "copies": 2 },
+    { "id": 6017, "copies": 3 },
     { "id": 6018, "copies": 3 },
-    { "id": 65906, "copies": 2 },
-    { "id": 65907, "copies": 2 },
-    { "id": 65908, "copies": 2 },
+    { "id": 65906, "copies": 3 },
+    { "id": 65907, "copies": 1 },
+    { "id": 65908, "copies": 3 },
     { "id": 65909, "copies": 2 },
     { "id": 65910, "copies": 1 },
-    { "id": 14558128, "copies": 3 },
-    { "id": 59438930, "copies": 2 }
+    { "id": 67723438, "copies": 2 },
+    { "id": 59438930, "copies": 2 },
+    { "id": 14558127, "copies": 3 },
+    { "id": 10045474, "copies": 3 },
+    { "id": 81439173, "copies": 1 },
+    { "id": 24224830, "copies": 1 },
+    { "id": 24299458, "copies": 1 }
   ],
   "extra": [
     { "id": 6013, "copies": 2 },
     { "id": 6016, "copies": 2 },
-    { "id": 6019, "copies": 2 },
+    { "id": 6019, "copies": 3 },
     { "id": 6020, "copies": 2 },
     { "id": 6021, "copies": 2 },
-    { "id": 6022, "copies": 2 }
+    { "id": 6022, "copies": 2 },
+    { "id": 71166481, "copies": 1 },
+    { "id": 62709239, "copies": 1 }
   ]
 }
