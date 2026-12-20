@@ -14,6 +14,7 @@
                 "phone_duel_era_art": "ERA art",
                 "phone_duel_next_era_art": "Next ERA art ({0}/{1})",
                 "phone_duel_era_art_hint": "Show the ERAOCG artwork. While it is showing, click to switch to the next ERA artwork.",
+                "phone_duel_era_char_variants_hint": "Character-specific art: {0}",
                 "phone_duel_era_art_none": "No ERA artwork is available for this card.",
                 "phone_duel_era_art_only": "This card has only one ERA artwork, and it is already in use.",
                 "phone_duel_use_portrait": "Use character portrait",

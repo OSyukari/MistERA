@@ -36,6 +36,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void ClearCardPage()
     {
+        CancelPlayback();
         if (liveBoard) duelHost?.LeaveCombo();
         artwork.CancelPending();
         ReleaseBuilderGrid();
@@ -283,12 +284,13 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     // A card with its own OCG or ERA art keeps it when it inherits another card's actor; only an artless one borrows.
+    // Cards with eraVariantArtHost (e.g. Pinzhen Xyz) prefer character-bound ERA variant art (<host>_char_<baseId>)
+    // when storing a character, and fall back to the stored character's own art/portrait when no variant exists.
     private bool HasOwnArt(Card card) => artwork.OcgCount(card) > 0 || artwork.EraCount(card) > 0;
 
-    private Card EffectiveArtCard(Card card, int slot)
+    private Card StoredActorCard(Card card, int slot)
     {
-        if (!liveBoard || card == null || boardSnapshot == null || (uint)slot >= (uint)boardSnapshot.Length ||
-            HasOwnArt(card)) return card;
+        if (!liveBoard || card == null || boardSnapshot == null || (uint)slot >= (uint)boardSnapshot.Length) return null;
         int actorId = boardSnapshot[slot].actorId;
         if (actorId > 0 && actorId != card.id && DuelCatalog.Current != null)
         {
@@ -296,6 +298,15 @@ public abstract partial class scr_Menu_DuelCanvas
             for (int i = 0; i < all.Count; i++)
                 if (all[i].id == actorId) return all[i];
         }
+        return null;
+    }
+
+    private Card EffectiveArtCard(Card card, int slot)
+    {
+        var stored = StoredActorCard(card, slot);
+        if (stored == null) return card;
+        if (artwork.CharacterVariantChoice(card, stored) != null) return card;
+        if (!HasOwnArt(card) || card.eraVariantArtHost > 0) return stored;
         return card;
     }
 
@@ -345,7 +356,17 @@ public abstract partial class scr_Menu_DuelCanvas
     private string TileArt(Card card, Card artCard, int slot, string art)
     {
         if (artCard != card) return null;
-        return liveBoard && slot >= 0 ? BoardArt(slot) : art;
+        if (liveBoard && slot >= 0)
+        {
+            var stored = StoredActorCard(card, slot);
+            if (stored != null)
+            {
+                string charVariant = artwork.CharacterVariantChoice(card, stored);
+                if (charVariant != null) return charVariant;
+            }
+            return BoardArt(slot);
+        }
+        return art;
     }
 
     private void ClearArtTarget()
@@ -513,41 +534,34 @@ public abstract partial class scr_Menu_DuelCanvas
             bool hasPreview = previewCard != null;
             if (info.cardInfoRoot != null) info.cardInfoRoot.gameObject.SetActive(hasPreview);
             info.detailsPane.gameObject.SetActive(hasPreview);
-            if (!hasPreview) return;
+            if (!hasPreview)
+            {
+                info.SetStatus(null, null);
+                return;
+            }
             // The card's full details come first. Board state follows as rows after the fixed slots.
             bool hasLive = TryGetOcgLivePreview(previewSlot, out var liveInfo, out var liveHints, out string liveGender);
             DrawCardSlots(previewCard, PreviewRelatedCard, null, hasLive ? liveInfo : null, hasLive ? liveGender : null);
-            int counters = previewSlot >= 0 ? boardSnapshot[previewSlot].counters : 0;
             string section = null;
-            if (hasLive)
+            DrawStatus(detailsRoot, hasLive ? liveInfo : null, hasLive ? liveHints : null);
+            if (hasLive && liveHints != null)
             {
-                if (liveInfo.Disabled) AddRow(detailsRoot, BuilderText("live_negated"));
-                if (liveInfo.Forbidden) AddRow(detailsRoot, BuilderText("live_forbidden"));
-                if (liveHints != null)
+                if (liveHints.Turn > 0) AddRow(detailsRoot, BuilderText("live_turn_count", liveHints.Turn));
+                if (liveHints.CardCode != 0) AddRow(detailsRoot, BuilderText("live_hint_card", OcgCardName(liveHints.CardCode)));
+                if (liveHints.Race != 0)
                 {
-                    if (liveHints.Turn > 0) AddRow(detailsRoot, BuilderText("live_turn_count", liveHints.Turn));
-                    if (liveHints.CardCode != 0) AddRow(detailsRoot, BuilderText("live_hint_card", OcgCardName(liveHints.CardCode)));
-                    if (liveHints.Race != 0)
-                    {
-                        var races = MistEra.Duels.Ocg.OcgEraCards.RaceNames(liveHints.Race);
-                        for (int i = 0; i < races.Count; i++) races[i] = BuilderValue(races[i]);
-                        if (races.Count > 0) AddRow(detailsRoot, BuilderText("live_hint_race", string.Join("/", races)));
-                    }
-                    if (liveHints.Attribute != 0)
-                    {
-                        var attrs = MistEra.Duels.Ocg.OcgEraCards.AttributeNames(liveHints.Attribute);
-                        for (int i = 0; i < attrs.Count; i++) attrs[i] = BuilderValue(attrs[i]);
-                        if (attrs.Count > 0) AddRow(detailsRoot, BuilderText("live_hint_attr", string.Join("/", attrs)));
-                    }
-                    if (liveHints.HasNumber) AddRow(detailsRoot, BuilderText("live_hint_number", liveHints.Number));
-                    for (int i = 0; i < liveHints.Descriptions.Count; i++)
-                        AddRow(detailsRoot, BuilderText("effect_added", OcgCardHintDescText(liveHints.Descriptions[i])));
+                    var races = MistEra.Duels.Ocg.OcgEraCards.RaceNames(liveHints.Race);
+                    for (int i = 0; i < races.Count; i++) races[i] = BuilderValue(races[i]);
+                    if (races.Count > 0) AddRow(detailsRoot, BuilderText("live_hint_race", string.Join("/", races)));
                 }
+                if (liveHints.Attribute != 0)
+                {
+                    var attrs = MistEra.Duels.Ocg.OcgEraCards.AttributeNames(liveHints.Attribute);
+                    for (int i = 0; i < attrs.Count; i++) attrs[i] = BuilderValue(attrs[i]);
+                    if (attrs.Count > 0) AddRow(detailsRoot, BuilderText("live_hint_attr", string.Join("/", attrs)));
+                }
+                if (liveHints.HasNumber) AddRow(detailsRoot, BuilderText("live_hint_number", liveHints.Number));
             }
-            if (previewSlot >= 0 && boardSnapshot[previewSlot].aroused)
-                AddRow(detailsRoot, DuelText("aroused"));
-            if (counters > 0)
-                AddRow(detailsRoot, BoardLabel("Counters") + " ×" + counters);
             if (previewSlot >= 0)
             {
                 foreach (var link in LinkedCards(boardSnapshot, previewSlot))
@@ -902,8 +916,22 @@ public abstract partial class scr_Menu_DuelCanvas
         int ocg = artwork.OcgCount(artCard);
         int era = artwork.EraCount(artCard);
         bool hasPortrait = HasCardPortrait(previewCard, previewActor);
-        // A card with a single art choice has nothing to pick, so the art buttons stay hidden.
-        if (ArtLocked || ocg + era + (hasPortrait ? 1 : 0) <= 1)
+        int[] charVariants = artwork.CharacterVariantIds(artCard);
+        List<string> charVariantNames = null;
+        if (charVariants.Length > 0)
+        {
+            charVariantNames = new List<string>(charVariants.Length);
+            for (int i = 0; i < charVariants.Length; i++)
+            {
+                string fullName = EraDuelActors.CharacterFullName(charVariants[i]);
+                if (!string.IsNullOrEmpty(fullName) && !charVariantNames.Contains(fullName))
+                    charVariantNames.Add(fullName);
+            }
+        }
+        bool hasCharVariants = charVariantNames != null && charVariantNames.Count > 0;
+        // A card with a single art choice has nothing to pick, so the art buttons stay hidden
+        // unless it has character-specific ERA art variants to advertise in the ERA button tooltip.
+        if ((ArtLocked && !hasCharVariants) || (!hasCharVariants && ocg + era + (hasPortrait ? 1 : 0) <= 1))
         {
             HideArtButtons();
             return;
@@ -916,19 +944,23 @@ public abstract partial class scr_Menu_DuelCanvas
         ArtButton(s.builderSwitch, s.useOcgArt,
             (showingOcg && ocg > 1 ? string.Format(DuelText("next_ocg_art"), resolved.index + 1, ocg)
                 : DuelText(showingOcg ? "ocg_art" : "use_ocg_art")) + motionTag,
-            ocg > 0, showingOcg, DuelText("ocg_art_hint") + "\n" + scope,
+            !ArtLocked && ocg > 0, !ArtLocked && showingOcg, DuelText("ocg_art_hint") + "\n" + scope,
             () => resolved.source == ArtSource.Ocg && !showingOcg
                 ? artwork.IllustrationChoice(artCard, copyArt) : artwork.NextOcg(artCard, copyArt));
 
         bool showingEra = !showActor && resolved.source == ArtSource.Era;
+        string eraHint = DuelText("era_art_hint") + "\n" + scope;
+        if (hasCharVariants)
+            eraHint += "\n" + string.Format(DuelText("era_char_variants_hint"), string.Join(" / ", charVariantNames));
         ArtButton(s.builderSwitch, s.useEraArt,
             showingEra && era > 1 ? string.Format(DuelText("next_era_art"), resolved.index + 1, era)
                 : DuelText(showingEra ? "era_art" : "use_era_art"),
-            era > 0, showingEra, DuelText("era_art_hint") + "\n" + scope,
-            () => resolved.source == ArtSource.Era && !showingEra
-                ? artwork.IllustrationChoice(artCard, copyArt) : artwork.NextEra(artCard, copyArt));
+            era > 0 || hasCharVariants, showingEra, eraHint,
+            () => era <= 0 ? null
+                : resolved.source == ArtSource.Era && !showingEra
+                    ? artwork.IllustrationChoice(artCard, copyArt) : artwork.NextEra(artCard, copyArt));
 
-        ArtButton(s.builderSwitch, s.usePortrait, DuelText("use_portrait"), hasPortrait, showActor,
+        ArtButton(s.builderSwitch, s.usePortrait, DuelText("use_portrait"), !ArtLocked && hasPortrait, !ArtLocked && showActor,
             DuelText("portrait_hint") + "\n" + scope, () => DuelArtwork.PortraitChoice);
     }
 
@@ -1244,11 +1276,13 @@ public abstract partial class scr_Menu_DuelCanvas
         public System.Action<string> drop;
         public void OnPointerEnter(PointerEventData e)
         {
+            if (board != null && board.playbackHost != null) return;
             hovering = true;
             hover?.Invoke();
         }
         public void OnPointerClick(PointerEventData e)
         {
+            if (board != null && board.playbackHost != null) return;
             if (e.dragging) return;
             bool leftClick = e.button == PointerEventData.InputButton.Left;
             bool rightClick = e.button == PointerEventData.InputButton.Right;

@@ -208,6 +208,84 @@ public class CardDefinitionTests
     }
 
     [Test]
+    public void DeckFieldShortcuts() => RunDeckScreen(CheckFieldShortcuts);
+
+    private static void CheckFieldShortcuts(scr_Menu_DeckBuilder builder, DuelDecks.Draft draft)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var type = typeof(scr_Menu_DuelCanvas);
+        var page = type.GetField("builderPage", flags);
+        page.SetValue(builder, System.Enum.Parse(page.FieldType, "Deck"));
+        type.GetMethod("SelectBuilderPage", flags).Invoke(builder, null);
+        type.GetMethod("DrawBuilderCatalog", flags).Invoke(builder, null);
+        var f = builder.filtersSection;
+        Assert.IsTrue(f.TryGetSection("Series", out var series));
+        var buttons = new[] { f.eraButton, f.originalButton, f.gameOriginalButton };
+        var keys = new[] { "E.R.A", "MistEraOriginal", "ゲームオリジナル" };
+        var fields = DuelCatalog.Current.Fields;
+        var catalog = type.GetField("cachedCatalog", flags);
+        IEnumerable<int> VisibleIds() => ((List<CardsDB.CardInfo>)catalog.GetValue(builder)).Select(c => c.id);
+        var unfiltered = VisibleIds().ToArray();
+        Assert.IsNotEmpty(unfiltered);
+        void Click(scr_SelectableText button)
+        {
+            Assert.IsTrue(button.gameObject.activeInHierarchy, button.name);
+            Assert.AreEqual(ButtonValidator_States.Valid, button.Validator.State, button.name);
+            ExecuteEvents.Execute(button.gameObject,
+                new PointerEventData(null) { button = PointerEventData.InputButton.Left },
+                ExecuteEvents.pointerClickHandler);
+        }
+        void Check(int selected)
+        {
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                Assert.IsTrue(buttons[i].gameObject.activeInHierarchy);
+                Assert.AreEqual(DuelCatalog.Current.Fields.Label(keys[i]), buttons[i].Text.text);
+                Assert.AreEqual(i == selected, buttons[i].IsToggled, keys[i]);
+            }
+            if (selected < 0)
+            {
+                CollectionAssert.AreEquivalent(unfiltered, VisibleIds());
+                return;
+            }
+            Assert.AreEqual(buttons[selected].Text.text, f.seriesSelectedLabel.replaceText);
+            string key = keys[selected];
+            var expected = unfiltered.Where(id => fields.Members(id).Contains(key) ||
+                fields.References(id).Contains(key) || fields.Exclusions(id).Contains(key));
+            CollectionAssert.AreEquivalent(expected, VisibleIds());
+        }
+        foreach (bool active in new[] { false, true })
+        {
+            foreach (var button in buttons) button.gameObject.SetActive(active);
+            Click(builder.editorSection.filtersButton);
+            Check(-1);
+            var input = f.seriesSearchInput.self_inputfield;
+            input.text = "no-such-field-987654321";
+            Assert.IsTrue(f.seriesEmptyLabel.gameObject.activeInHierarchy);
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                Click(buttons[i]);
+                Check(i);
+            }
+            Click(f.closeFiltersButton);
+            Click(builder.editorSection.filtersButton);
+            Check(2);
+            Click(buttons[2]);
+            Check(-1);
+            input.text = "E.R.A";
+            var row = series.optionsContainer.GetComponentsInChildren<scr_SelectableText>()
+                .Single(b => b.Text.text == buttons[0].Text.text);
+            Click(row);
+            Check(0);
+            Assert.IsTrue(row.IsToggled);
+            Click(series.resetButton);
+            Check(-1);
+            Assert.AreEqual("", input.text);
+            Click(f.closeFiltersButton);
+        }
+    }
+
+    [Test]
     public void RightClickNavigation() => RunDeckScreen(CheckRightClickNavigation);
 
     [Test]

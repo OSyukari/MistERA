@@ -12,12 +12,15 @@ param(
     [switch]$SleepVisitors,
     [switch]$CardDefinitions,
     [switch]$DuelRoster,
+    [switch]$DuelSetup,
     [switch]$Indecenturion,
     [switch]$PowerPatron,
     [switch]$Shaddoll,
     [switch]$Dragonmaid,
     [switch]$Argostars,
     [switch]$WaterKin,
+    [switch]$Pinzhen,
+    [switch]$EraGeneric,
     [switch]$BlueArchive,
     [switch]$DuelArtImporter,
     [switch]$DuelDiagnostics,
@@ -30,6 +33,7 @@ param(
     [switch]$DeckCopyName,
     [switch]$DeckCopyIme,
     [switch]$DeckCopyOverlay,
+    [switch]$DeckFieldShortcuts,
     [switch]$RightClickNavigation,
     [switch]$EndboardEditor,
     [switch]$ComboParity,
@@ -45,6 +49,7 @@ param(
     [switch]$OcgHistory,
     [switch]$OcgHistoryView,
     [switch]$DuelPrompts,
+    [switch]$DuelStatus,
     [switch]$DuelLiveCardDisplay
 )
 $ErrorActionPreference = 'Stop'
@@ -60,6 +65,7 @@ if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedAct
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
 if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
+if ($DuelSetup) { $testName = 'EraPracticeChecks.DuelSetupMemoryAndControls' }
 if ($DuelRoster) { $testName = 'EraRosterChecks.SharedBindingsSurviveReload' }
 if ($Indecenturion) { $testName = 'EraRosterChecks.IndecenturionEffects' }
 if ($PowerPatron) { $testName = 'OcgPowerPatronChecks' }
@@ -67,6 +73,8 @@ if ($Shaddoll) { $testName = 'OcgShaddollChecks' }
 if ($Dragonmaid) { $testName = 'OcgDragonmaidChecks' }
 if ($Argostars) { $testName = 'OcgArgostarsChecks' }
 if ($WaterKin) { $testName = 'OcgWaterKinChecks' }
+if ($Pinzhen) { $testName = 'OcgPinzhenChecks' }
+if ($EraGeneric) { $testName = 'OcgEraGenericChecks' }
 if ($BlueArchive) { $testName = 'OcgBlueArchiveChecks.PresetDuels' }
 if ($DuelArtImporter) { $testName = 'OcgModAndImporterChecks.DuelArtImporterMultiSourceAndMasterDuel' }
 if ($DuelDiagnostics) { $testName = 'EraPracticeChecks.DuelDiagnostics' }
@@ -79,6 +87,7 @@ if ($DeckPreset) { $testName = 'CardDefinitionTests.DeckPresetPersistence' }
 if ($DeckCopyName) { $testName = 'CardDefinitionTests.DeckCopyNameBackspace' }
 if ($DeckCopyIme) { $testName = 'CardDefinitionTests.DeckCopyNameComposition' }
 if ($DeckCopyOverlay) { $testName = 'CardDefinitionTests.DeckCopyOverlay' }
+if ($DeckFieldShortcuts) { $testName = 'CardDefinitionTests.DeckFieldShortcuts' }
 if ($RightClickNavigation) { $testName = 'CardDefinitionTests.RightClickNavigation' }
 if ($EndboardEditor) { $testName = 'CardDefinitionTests.EndboardEditor' }
 if ($ComboParity) { $testName = 'CardDefinitionTests.DuelLabOpeningParity' }
@@ -96,6 +105,11 @@ if ($OcgHistoryView) { $testName = 'DuelCanvasPrefabChecks.OcgHistoryPresentatio
 if ($DuelPrompts) { $testName = 'DuelCanvasPrefabChecks.DuelPrompts' }
 if ($DuelLiveCardDisplay) { $testName = 'DuelCanvasPrefabChecks.DuelCardViewAndDetailsReflectLiveOcgCardState' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
+if ($DuelStatus) {
+    if ($Action -ne 'Test') { throw 'DuelStatus requires Test' }
+    $testName = 'OcgStatusChecks.InspectDuel'
+    $statusFilter = '^(OcgStatusChecks|OcgScriptAnalysisChecks|DuelStatusOverlayChecks|OcgHistoryChecks)\..+$|^DuelCanvasPrefabChecks\.(DuelPrompts|DuelCardViewAndDetailsReflectLiveOcgCardState|DuelPrefabsHaveCleanScriptsWiredFieldsAndUniqueOptionIds|DuelCardInfoFoldsViaRectMaskPaddingAndExpandsOnCardOrPanelHover|OcgHistoryPresentation)$'
+}
 
 function Assert-PlainPath([string]$Path) {
     while ($Path) {
@@ -207,6 +221,7 @@ function Invoke-EditorStep([string]$Step) {
     } elseif ($Step -eq 'Test') {
         if ($ComboGpu) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
         $exact = '^'+[regex]::Escape($testName)+'$'
+        if ($DuelStatus) { $exact = $statusFilter }
         if ($BlueArchive) { $exact = '^Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+$' }
         $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
     } else {
@@ -257,6 +272,14 @@ function Invoke-EditorStep([string]$Step) {
             [xml]$doc = Get-Content -Raw $xml
             $cases = $doc.SelectNodes('//test-case')
             $expected = @($testName)
+            if ($DuelStatus) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $statusFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 17 -or $expected -cnotcontains $testName) { throw 'Incomplete duel status discovery' }
+            }
             if ($BlueArchive) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
                     if ($_ -cmatch '^MISTERA_TEST (Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+)$') { $Matches[1] }
@@ -282,6 +305,18 @@ function Invoke-EditorStep([string]$Step) {
                     if ($_ -cmatch '^MISTERA_TEST (OcgWaterKinChecks\..+)$') { $Matches[1] }
                 })
                 if ($expected.Count -lt 6) { throw 'Incomplete WaterKin discovery' }
+            }
+            if ($testName -ceq 'OcgPinzhenChecks') {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (OcgPinzhenChecks\..+)$') { $Matches[1] }
+                })
+                if ($expected.Count -lt 6) { throw 'Incomplete Pinzhen discovery' }
+            }
+            if ($testName -ceq 'OcgEraGenericChecks') {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (OcgEraGenericChecks\..+)$') { $Matches[1] }
+                })
+                if ($expected.Count -lt 7) { throw 'Incomplete EraGeneric discovery' }
             }
             if ($cases.Count -ne $expected.Count -or $doc.DocumentElement.result -ne 'Passed' -or
                 @($cases | Where-Object { $_.result -ne 'Passed' }).Count -or
@@ -342,7 +377,7 @@ try {
     $status = 'Failed'
     try {
         Assert-EditorIdle
-        $summary = & $sync -RunnerLock $lock
+        $summary = & $sync -RunnerLock $lock -InspectionCore:$DuelStatus
         $summary | ConvertTo-Json | Set-Content "$run\Sync.json"
         $summary
         Set-ProjectIdentity

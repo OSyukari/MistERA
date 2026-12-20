@@ -299,6 +299,11 @@ public static class OcgModAndImporterChecks
             File.WriteAllBytes(Path.Combine(duel, "100_DUEL.png"), new byte[] { 1, 2, 3 });
             File.WriteAllBytes(Path.Combine(duel, "100_DUEL (1).png"), new byte[] { 1, 2, 3 }); // duplicate -> skipped
             File.WriteAllBytes(Path.Combine(duel, "100_DUEL_2.png"), new byte[] { 4, 5, 6 });   // distinct variant
+            File.WriteAllBytes(Path.Combine(duel, "59725_DUEL.webp"), new byte[] { 13, 14 });
+            File.WriteAllBytes(Path.Combine(duel, "59725_DUEL_1881.webp"), new byte[] { 15, 16 }); // character-bound variant
+            string duelSub = Path.Combine(duel, "59725");
+            Directory.CreateDirectory(duelSub);
+            File.WriteAllBytes(Path.Combine(duelSub, "59725_DUEL_1000.webp"), new byte[] { 17, 18 }); // subfolder char variant
             File.WriteAllBytes(Path.Combine(duel, "readme.txt"), new byte[] { 9 });             // ignored
             File.WriteAllBytes(Path.Combine(chara, "100_FACE.webp"), new byte[] { 7, 8 });
             File.WriteAllBytes(Path.Combine(ufufu, "100_BODY.png"), new byte[] { 9, 10 });
@@ -321,6 +326,10 @@ public static class OcgModAndImporterChecks
             Assert.IsTrue(File.Exists(Path.Combine(dest, "EraCards", "100.png")));
             Assert.IsTrue(File.Exists(Path.Combine(dest, "EraCards", "100_1.png")));
             Assert.IsFalse(File.Exists(Path.Combine(dest, "EraCards", "100_2.png")), "duplicate copy should be skipped");
+            Assert.IsTrue(File.Exists(Path.Combine(dest, "EraCards", "59725.webp")));
+            Assert.IsTrue(File.Exists(Path.Combine(dest, "EraCards", "59725_char_1881.webp")), "character-bound variant should map to <id>_char_<charId>");
+            Assert.IsTrue(File.Exists(Path.Combine(dest, "EraCards", "59725_char_1000.webp")), "subfolder character-bound variant should map to <id>_char_<charId>");
+            Assert.IsFalse(File.Exists(Path.Combine(dest, "EraCards", "59725_1.webp")), "character-bound variants must not pollute sequential variants");
             Assert.IsTrue(File.Exists(Path.Combine(dest, "eraocg_100", "eraocg_100_icon.webp")));
             Assert.IsTrue(File.Exists(Path.Combine(dest, "eraocg_100", "eraocg_100_portrait", "100_body_1.png")));
             Assert.IsFalse(Directory.Exists(Path.Combine(tmp, "escaped")), "path traversal must be blocked");

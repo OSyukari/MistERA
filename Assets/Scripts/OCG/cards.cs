@@ -101,6 +101,7 @@ public partial class CardsDB : I_SerializationCallbackReceiver
         public string eraGender;
         public int[] eraLinks;
         public string eraCharacter;
+        public int eraVariantArtHost;
         public string ygoprodeck_url;
         public JToken card_sets, card_images, card_prices, banlist_info;
         [NonSerialized, JsonIgnore] internal Dictionary<string, int> deckLimits;

@@ -24,6 +24,14 @@ namespace MistEra.Duels.Ocg
         public int DefenderValue;   // Battle: opposing ATK/DEF used against Value
         public int Group, Link;     // one-based index of the chain root in Log and chain link number
         public bool Child;
+        // One immutable snapshot per public chain link. Keep the larger descriptor
+        // out of movement entries and never serialize native effect identities.
+        [NonSerialized] internal LinkEffect Effect;
+        internal sealed class LinkEffect
+        {
+            internal readonly OcgEffectInfo Info;
+            internal LinkEffect(OcgEffectInfo info) => Info = info;
+        }
     }
 
     // The latest event a trigger can answer. Kind: OcgMsg id; From / To / Position / Reason: Move only; Value: amount or phase.
@@ -88,6 +96,9 @@ namespace MistEra.Duels.Ocg
         readonly List<uint> announceCodes = new List<uint>();
         readonly uint seed;
         readonly uint[][] mains, extras;
+        internal int InitialDeckCount(int seat, bool extra) => (extra ? extras : mains)[seat].Length;
+        // Set only by the live creation path. Restored hosts never replay their journal.
+        internal bool OpeningPending;
         readonly int lp, startHand, drawCount;
         // Optional by seat: a starting hand size, and cards placed on top of the shuffled deck (first drawn first).
         readonly int[] startHands;
@@ -918,8 +929,20 @@ namespace MistEra.Duels.Ocg
                     }
                     break;
                 }
-                case OcgMsg.ShuffleDeck:
                 case OcgMsg.ShuffleHand:
+                {
+                    int seat = CoreToSeat(b[o + 1]);
+                    uint[] cards = null;
+                    if (seat == 0 && !Bot[0])
+                    {
+                        cards = new uint[b[o + 2]];
+                        for (int i = 0; i < cards.Length; i++)
+                            cards[i] = U32(b, o + 3 + i * 4) & 0x7fffffff;
+                    }
+                    Add(id, seat, 0, 0, cards: cards);
+                    break;
+                }
+                case OcgMsg.ShuffleDeck:
                 case OcgMsg.ShuffleExtra:
                 case OcgMsg.SwapGraveDeck:
                     if (id == OcgMsg.SwapGraveDeck && b[o + 1] < 2) historyPiles[CoreToSeat(b[o + 1])]?.Clear();
@@ -1009,6 +1032,12 @@ namespace MistEra.Duels.Ocg
                 Group = group, Child = group != 0 && group <= Log.Count, DefenderValue = defenderValue,
                 Link = group == 0 ? 0 : link < 0 ? historyLink : link
             };
+            if (kind == OcgMsg.Chaining && !Bot[0] && code != 0 &&
+                OcgInspection.Chain(this, historyLink - 1, out var info, 0) && info.Description == description)
+                e.Effect = new OcgLogEntry.LinkEffect(info);
+            else if ((kind == OcgMsg.ChainSolving || kind == OcgMsg.ChainSolved ||
+                kind == OcgMsg.ChainNegated || kind == OcgMsg.ChainDisabled) && link > 0 && link <= historyLinks.Count)
+                e.Effect = Log[historyLinks[link - 1]].Effect;
             Log.Add(e);
             Logged?.Invoke(e);
         }

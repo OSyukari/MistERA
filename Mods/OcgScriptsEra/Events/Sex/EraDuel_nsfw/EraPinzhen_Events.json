@@ -1,0 +1,742 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_39726_summon",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "39726" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "summon" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_39726_summon_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pinzhen_gu_poison",
+                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_gu_poison", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_WUGONGGU_SUMMON -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_39726_activate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "39726" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "activate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "jiangshi" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_39726_activate_0", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_WUGONGGU_ACTIVATE -> 蠱毒絶頂 + KOJO_PINZHEN_JIANGSHI_SUMMON"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59725_summon_1", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_39727_summon",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "39727" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "summon" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_39727_summon_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pinzhen_gu_poison",
+                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_gu_poison", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_SHEGU_SUMMON -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_39728_summon",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "39728" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "summon" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_39728_summon_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pinzhen_gu_poison",
+                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_gu_poison", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_XIAMAGU_SUMMON -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_59725_summon",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59725" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "summon" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "jiangshi" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59725_summon_0", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_SUMMON -> EROTIC_MOVE(\"自発騎乗位\", キャラID, 術師ID, 200)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59725_summon_1", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_59725_activate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59725" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "activate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "jiangshi" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelSource" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59725_activate_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_V",
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_oral_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "fallback_kiss",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_ACTIVATE -> キス/クンニ/貝合わせ/顔面騎乗"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_kiss" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "fallback_kiss",
+            "options": [
+              {
+                "option": "execute com_sex_oral_kiss_tongue",
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_59726_summon",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59726" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "summon" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "talong" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59726_summon_0", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "owner", "receiver": "talong", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_TALONG_SUMMON -> 3体キョンシー召龍の儀"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59726_summon_1", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_59726_negate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59726" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "negate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "talong" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelSource" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59725_activate_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_tribadism",
+                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_tribadism", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "fallback_kiss",
+                "_comment_eraocg": "59726_ピン・ツェン・ターロン.ERB ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_kiss" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "fallback_kiss",
+            "options": [
+              {
+                "option": "execute com_sex_oral_kiss_tongue",
+                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_59726_activate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59726" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "activate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "talong" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59726_activate_0", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apPreviews": [ { "doer": "talong", "receiver": "owner", "com": "com_sex_oral_P", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_TALONG_ACTIVATE -> 屈曲位/自発フェラ"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_59727_summon",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59727" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "summon" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "hanba" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59727_summon_0", "UISpec": { "portraitRefKey": "hanba" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "owner", "receiver": "hanba", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HANBA_SUMMON -> 濃密榨精昇格"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59727_summon_1", "UISpec": { "portraitRefKey": "hanba" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_59727_activate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59727" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "activate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "hanba" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelSource" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59725_activate_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_V",
+                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_oral_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "fallback_kiss",
+                "_comment_eraocg": "59727_ピン・ツェン・ハンバー.ERB ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_kiss" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "fallback_kiss",
+            "options": [
+              {
+                "option": "execute com_sex_oral_kiss_tongue",
+                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_59727_turnend",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59727" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "turnend" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "hanba" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59727_turnend_0", "UISpec": { "portraitRefKey": "hanba" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apPreviews": [ { "doer": "hanba", "receiver": "owner", "com": "com_sex_P_cowgirl", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HANBA_TURNEND -> 自発騎乗位/69"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79746_turnend",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79746" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "turnend" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "jiangshi" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79746_turnend_0", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy",
+                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_doggy", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_GEJU_TURNEND -> キョンシー尻並べ後背位注入"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79747_luling",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79747" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "luling" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79747_luling_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pinzhen_talisman_bind",
+                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_talisman_bind", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_LULING_3 -> EROTIC_MOVE(\"晒しもの\", キャラID, , 200)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79748_activate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79748" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "activate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "jiangshi" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79748_activate_0", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_GANSHI_ACTIVATE -> 魔符絶頂 + KOJO_PINZHEN_JIANGSHI_SUMMON"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59725_summon_1", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_99635_activate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "99635" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "activate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99635_activate_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pinzhen_pot_smoke",
+                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_pot_smoke", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HU_ACTIVATE -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_99635_trigger",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "99635" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "trigger" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99635_trigger_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pinzhen_talisman_drain",
+                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_talisman_drain", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HU_TRIGGER -> EROTIC_MOVE(\"淫紋の疼き\") + RECOVER_PERMIL(術師, 1000)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "RecoverStaminaAndEnergy", "arguments": [ "owner" ], "_comment_eraocg": "99635_ピン・ツェン・フー.ERB ② | RECOVER_PERMIL(MASTER/OPPOSER, 1000, 体力/気力)" },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_99635_gaineffect",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "99635" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "gaineffect" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99635_gaineffect_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pinzhen_pot_seal",
+                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_pot_seal", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HU_GAINEFFECT -> 壺毒絶頂＋精気封印"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_99636_negate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "99636" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "negate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99636_negate_0", "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pinzhen_roar_recover",
+                "apPreviews": [ { "doer": "owner", "receiver": "owner", "com": "com_eraduel_pinzhen_roar_recover", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": false, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "99636_ピン・ツェン・ホゥリャオ.ERB ① | RECOVER_PERMIL(MASTER/OPPOSER, 1000, 体力/気力)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "RecoverStaminaAndEnergy", "arguments": [ "owner" ], "_comment_eraocg": "99636_ピン・ツェン・ホゥリャオ.ERB ① | RECOVER_PERMIL(MASTER/OPPOSER, 1000, 体力/気力)" },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_99637_graveactivate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "99637" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "graveactivate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "talong" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99637_graveactivate_0", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "owner", "receiver": "talong", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_LONGHE_GRAVEACTIVATE -> 2体キョンシー召龍の儀"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59726_summon_1", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      }
+    ]
+  }
+}

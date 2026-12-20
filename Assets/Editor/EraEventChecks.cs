@@ -121,7 +121,7 @@ public class EraEventChecks
             .ToHashSet();
         int totalEvents = 0;
         foreach (var prefix in new[] { "EraDogmarra", "EraMindControl", "EraGoblin", "EraMachines",
-            "EraAlive", "EraLiveWin", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL", "EraDragonmaid", "EraArgostars", "EraWaterKin", "EraGeneric", "EraTentacle", "EraSealedToys", "EraSugarRush",
+            "EraAlive", "EraLiveWin", "EraCrysisters", "EraSexPatron", "EraIndecenturion", "EraShadDOLL", "EraDragonmaid", "EraArgostars", "EraWaterKin", "EraPinzhen", "EraGeneric", "EraTentacle", "EraSealedToys", "EraSugarRush",
             "EraASkyStriker", "EraSlime", "EraMIA", "EraBranded", "EraMatEvents" })
         {
             var evDoc = JObject.Parse(File.ReadAllText(Path.Combine(EraDuelEventsDir(), $"{prefix}_Events.json")));

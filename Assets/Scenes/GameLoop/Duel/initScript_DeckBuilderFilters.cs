@@ -25,6 +25,9 @@ public sealed class initScript_DeckBuilderFilters : MonoBehaviour
     public scr_inputFieldLink seriesSearchInput;
     public scr_HoverableText seriesSelectedLabel;
     public scr_HoverableText seriesEmptyLabel;
+    public scr_SelectableText eraButton;
+    public scr_SelectableText originalButton;
+    public scr_SelectableText gameOriginalButton;
 
     [Header("Attack / Defense range inputs")]
     public scr_HoverableText attackLowerLabel;

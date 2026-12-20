@@ -11,6 +11,8 @@ Spike build of the duel engine described in `Docs/OCG/Plan_OcgCoreMigration.md`.
 | `arena.patch` | Diff of the changed / added `core/` files against upstream (13 files). Re-apply after updating upstream. |
 | `lua_det.h` | Forced-include for Lua: fixed string-hash seed, so `pairs` order is deterministic |
 | `build.cmd` | MSVC build → `build/ocgcore.dll` (+ `build/build_id.txt`) |
+| `core/inspection.cpp` | Read-only card, activation and chain metadata exported by `inspect_effects_v1` |
+| `test_inspection.py` | Regression tests for the isolated plugin, including unchanged arena snapshots |
 | `build_id.ps1` | Computes the automatic build id (hash of sources + flags) |
 | `msvcenv.cmd` | Compiler / SDK paths for this machine (`vcvars64.bat` fails here: `vswhere.exe` not found) |
 | `export_cdb.py` | Exports card stats from a `cards.cdb` to `cards.bin` for the harness |
@@ -69,6 +71,12 @@ Not handled yet: WebGL (module-local `operator new` does not hold when linked in
 Built binaries are not tracked by git (`Assets/Plugins` and `build/` are ignored). A fresh checkout must run
 `build.cmd` before the duel engine works. Release builds copy the DLL into the Demo build (step added when the
 Demo packaging gets there).
+
+For an isolated native check from the checkout root, run `Tools/OcgCore/build.cmd isolated`
+then `python -B Tools/OcgCore/test_inspection.py` with 64-bit Python. This builds into the sibling
+`MistEra_workspace/OcgInspectionBuild` and skips Unity deployment. The test requires the local OcgScripts mod.
+Keep the inspection record layout synchronized with `OcgInspection.cs`. Inspection reads the currently paused
+duel without invoking Lua callbacks. Script-dependent protections are reported as conditional.
 
 Game data used by the Unity side: `Data/OcgScripts/` (upstream scripts, GPL-2.0, LICENSE inside) and
 `Data/OcgCards/cards.json` (card stats exported from a `cards.cdb` `datas` table).

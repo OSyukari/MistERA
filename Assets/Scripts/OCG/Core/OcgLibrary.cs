@@ -212,6 +212,9 @@ namespace MistEra.Duels.Ocg
             }
         }
 
+        // Analyze exactly the bytes selected by the duel's script search order, including mod overrides.
+        internal static byte[] CardScript(uint code) => code == 0 ? null : GetScript("./script/c" + code + ".lua");
+
         static byte[] GetScript(string name)
         {
             lock (gate)

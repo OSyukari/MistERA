@@ -19,6 +19,51 @@ public static class EraSaveChecks
         return prefab;
     }
 
+    internal static void CheckSetupControls()
+    {
+        var prefab = LoadDuelCanvas("Canvas_DuelSetup");
+        CheckFixedControls(prefab);
+        var setupMenu = prefab.GetComponent<scr_Menu_DuelSetup>();
+        Assert.IsNotNull(setupMenu);
+        Assert.IsNotNull(setupMenu.settings.rulesSelect.template);
+        Assert.IsNotNull(setupMenu.settings.banlistSelect.template);
+        var opponent = setupMenu.settings.opponentSelect;
+        Assert.IsTrue(opponent != null && opponent.template != null, "settings.opponentSelect");
+        Assert.IsTrue(opponent.transform.IsChildOf(setupMenu.settings.settingsRoot), "settings.opponentSelect");
+        var difficulty = setupMenu.settings.difficultySelect;
+        Assert.IsTrue(difficulty != null && difficulty.template != null, "settings.difficultySelect");
+        Assert.IsTrue(difficulty.transform.IsChildOf(setupMenu.settings.settingsRoot), "settings.difficultySelect");
+        Assert.AreNotSame(opponent, difficulty);
+        Assert.AreNotSame(opponent.template, difficulty.template);
+        Assert.IsTrue(difficulty.template.IsChildOf(difficulty.transform));
+        var randomDeck = setupMenu.settings.randomDeckButton;
+        Assert.IsNotNull(randomDeck);
+        Assert.AreNotSame(setupMenu.seat1.selectDeckButton, randomDeck);
+        Assert.AreSame(setupMenu.seat1.playerRow, randomDeck.transform.parent);
+
+        var root = new UnityEngine.GameObject("Setup visibility check");
+        root.SetActive(false);
+        try
+        {
+            var menu = UnityEngine.Object.Instantiate(setupMenu, root.transform, false);
+            var settings = menu.settings;
+            var controls = new UnityEngine.Component[] { menu.setupPanel, settings.settingsRoot,
+                settings.opponentSelect, settings.difficultySelect, menu.seat1.playerRow,
+                menu.seat1.selectDeckButton, settings.randomDeckButton };
+            foreach (bool active in new[] { false, true, false })
+            {
+                foreach (var control in controls) control.gameObject.SetActive(active);
+                settings.opponentSelect.template.gameObject.SetActive(active);
+                settings.difficultySelect.template.gameObject.SetActive(active);
+                menu.PrepareInitialVisibility();
+                foreach (var control in controls) Assert.IsTrue(control.gameObject.activeSelf, control.name);
+                Assert.IsFalse(settings.opponentSelect.template.gameObject.activeSelf);
+                Assert.IsFalse(settings.difficultySelect.template.gameObject.activeSelf);
+            }
+        }
+        finally { UnityEngine.Object.DestroyImmediate(root); }
+    }
+
     static void CheckFixedControls(UnityEngine.GameObject prefab)
     {
         var menu = prefab.GetComponent<scr_Menu_DuelCanvas>();
@@ -88,6 +133,11 @@ public static class EraSaveChecks
             Assert.IsTrue(filt.TryGetSection(key, out var sec), key);
             string prefix = "Filter" + key;
             var heading = content.GetChild(next++);
+            if (key == "Series")
+            {
+                Assert.AreEqual(2, heading.childCount);
+                heading = heading.GetChild(0);
+            }
             Assert.AreEqual(prefix + "Header", heading.name);
             Assert.AreSame(sec.titleLabel.transform, heading.GetChild(0));
             Assert.AreSame(heading, sec.resetButton.transform.parent, prefix + "Reset");
@@ -118,12 +168,19 @@ public static class EraSaveChecks
             }
             if (key == "Series")
             {
-                Assert.AreEqual(5, heading.childCount, key);
-                Assert.AreSame(filt.seriesSelectedLabel.transform, heading.GetChild(1));
+                Assert.AreEqual(6, heading.childCount, key);
+                Assert.AreSame(filt.eraButton.transform, heading.GetChild(1));
+                Assert.AreSame(filt.originalButton.transform, heading.GetChild(2));
+                Assert.AreSame(filt.gameOriginalButton.transform, heading.GetChild(3));
+                Assert.AreSame(filt.seriesSelectedLabel.transform, heading.GetChild(4));
                 Assert.AreEqual(TMPro.TextOverflowModes.Ellipsis,
                     filt.seriesSelectedLabel.GetComponent<TMPro.TMP_Text>().overflowMode);
-                CheckInput(heading.GetChild(2), "FilterSeriesSearch");
-                var results = heading.GetChild(3);
+                var search = heading.parent.GetChild(1);
+                Assert.AreEqual(2, search.childCount);
+                CheckInput(search.GetChild(0), "FilterSeriesSearch");
+                Assert.AreSame(search.GetChild(0), filt.seriesSearchInput.transform.parent);
+                var results = search.GetChild(1);
+                Assert.AreSame(results.Find("SeriesEmpty"), filt.seriesEmptyLabel.transform);
                 Assert.AreEqual("SeriesResults", results.name);
                 var scroll = results.GetComponent<UnityEngine.EventSystems.IScrollHandler>();
                 object ScrollProperty(string property) => scroll.GetType().GetProperty(property).GetValue(scroll);
@@ -2338,13 +2395,8 @@ public static class EraSaveChecks
                 Assert.IsNotNull(prefab.transform.Find(zone), page + "/" + zone);
             if (page == "Canvas_DuelSetup")
             {
+                CheckSetupControls();
                 var setupMenu = prefab.GetComponent<scr_Menu_DuelSetup>();
-                Assert.IsNotNull(setupMenu);
-                Assert.IsNotNull(setupMenu.settings.rulesSelect.template);
-                Assert.IsNotNull(setupMenu.settings.banlistSelect.template);
-                var opponent = setupMenu.settings.opponentSelect;
-                Assert.IsTrue(opponent != null && opponent.template != null, "settings.opponentSelect");
-                Assert.IsTrue(opponent.transform.IsChildOf(setupMenu.settings.settingsRoot), "settings.opponentSelect");
                 CheckDeckSelect(setupMenu.deckSelect, setupMenu.transform);
                 Assert.IsFalse(setupMenu.deckSelect.libraryPageRoot.gameObject.activeSelf);
                 Assert.AreEqual(0.9f, setupMenu.deckSelect.libraryPageRoot.localScale.x, 0.001f);

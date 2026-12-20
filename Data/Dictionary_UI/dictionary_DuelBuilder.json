@@ -3,6 +3,7 @@
     "Entries": {
       "zh-cn": {
         "deck_value_Machina": "机甲",
+        "deck_value_Ninja": "忍者",
         "deck_value_Ace": "闪刀姬",
         "deck_value_AlbazFusion": "阿不思融合怪兽",
         "deck_value_Azamina": "蓟花",
@@ -648,10 +649,14 @@
         "deck_value_JoySongWaterKin": "欢歌水眷",
         "deck_value_LewdSongWaterKin": "淫歌水眷",
         "deck_value_WaterKinLewdGear": "水眷淫装",
-        "phone_duel_EraWaterKin": "淫歌水眷"
+        "phone_duel_EraWaterKin": "淫歌水眷",
+        "deck_value_Pinzhen": "嫔镇",
+        "deck_value_Sea Creature": "海生族",
+        "phone_duel_EraPinzhen": "嫔镇"
       },
       "en-us": {
         "deck_value_Machina": "Machina",
+        "deck_value_Ninja": "Ninja",
         "deck_value_Ace": "Ace",
         "deck_value_AlbazFusion": "AlbazFusion",
         "deck_value_Azamina": "Azamina",
@@ -1297,7 +1302,10 @@
         "deck_value_JoySongWaterKin": "Joy-Song Waterkin",
         "deck_value_LewdSongWaterKin": "Lewd-Song Waterkin",
         "deck_value_WaterKinLewdGear": "Waterkin Lewdgear",
-        "phone_duel_EraWaterKin": "Lewd-Song Waterkin"
+        "phone_duel_EraWaterKin": "Lewd-Song Waterkin",
+        "deck_value_Pinzhen": "Pinzhen",
+        "deck_value_Sea Creature": "Sea Creature",
+        "phone_duel_EraPinzhen": "Pinzhen"
       }
     }
   }

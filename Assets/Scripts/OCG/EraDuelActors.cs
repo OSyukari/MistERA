@@ -186,6 +186,40 @@ namespace MistEra.Duels
             return DuelNames.Card(card);
         }
 
+        // Localized character full name for a numeric eraOCG identity / base ID (e.g. 1881 -> Fleurdelis),
+        // checking live campaign actors, Character_Bases templates (dedicated or "era_duel_<id>"), then catalog cards.
+        public static string CharacterFullName(int charId)
+        {
+            if (charId <= 0) return "";
+            var actor = FindProjection(charId);
+            if (actor != null && !string.IsNullOrEmpty(actor.FullName)) return actor.FullName;
+            var bases = scr_System_Serializer.current?.MasterList?.Character_Bases;
+            if (bases != null)
+            {
+                string dedicatedId = Dedicated(charId);
+                var template = !string.IsNullOrEmpty(dedicatedId) ? bases.GetByID(dedicatedId) : null;
+                if (template == null) template = bases.GetByID("era_duel_" + charId);
+                if (template != null && !string.IsNullOrEmpty(template.FullName)) return template.FullName;
+            }
+            var catalog = DuelCatalog.Current;
+            if (catalog != null)
+            {
+                var all = catalog.AllCards;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    var c = all[i];
+                    if (c == null) continue;
+                    if ((c.eraLinks != null && c.eraLinks.Length > 0 && c.eraLinks[0] == charId) ||
+                        c.eraocgId == charId || c.id == charId)
+                    {
+                        string cardName = DuelNames.Card(c);
+                        if (!string.IsNullOrEmpty(cardName)) return cardName;
+                    }
+                }
+            }
+            return null;
+        }
+
         public static Character_Trainable CreateTemporary(int identity, CardsDB.CardInfo card)
         {
             string id = TemplateId(identity, card);

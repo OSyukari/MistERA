@@ -350,6 +350,7 @@ public abstract partial class scr_Menu_DuelCanvas
         if (pool.used == pool.sections.Count)
             pool.sections.Add(Instantiate(BoardCanvas.choiceSectionPrefab, content, false));
         var group = pool.sections[pool.used++];
+        group.cardsLayoutGroup.constraintCount = content == BoardCanvas.decision.choicesContent ? 1 : 3;
         if (!group.gameObject.activeSelf) group.gameObject.SetActive(true);
         ClearRows(group.location);
         AddRow(group.location, label, null, tooltip);

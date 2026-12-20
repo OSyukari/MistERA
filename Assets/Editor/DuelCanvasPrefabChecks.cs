@@ -923,6 +923,7 @@ public sealed class DuelCanvasPrefabChecks
             panel.titleHover.OnPointerExit(null);
             Assert.IsFalse(frame.gameObject.activeSelf);
             VerifyCurtainPrompt(copy.GetComponent<scr_Menu_DuelBoard>());
+            VerifyChoiceRows(copy.GetComponent<scr_Menu_DuelBoard>());
         }
         finally
         {
@@ -931,6 +932,31 @@ public sealed class DuelCanvasPrefabChecks
             Object.DestroyImmediate(tile);
             Object.DestroyImmediate(copy);
         }
+    }
+
+    private static void VerifyChoiceRows(scr_Menu_DuelBoard board)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var begin = typeof(scr_Menu_DuelCanvas).GetMethod("BeginSection", flags);
+        var end = typeof(scr_Menu_DuelCanvas).GetMethod("EndSections", flags);
+        DuelChoiceSection Show(Transform host, int rows)
+        {
+            var cards = (Transform)begin.Invoke(board, new object[] { host, "Cards", null });
+            var section = cards.GetComponentInParent<DuelChoiceSection>(true);
+            Assert.IsTrue(section.gameObject.activeSelf);
+            Assert.AreSame(cards.GetComponent<GridLayoutGroup>(), section.cardsLayoutGroup);
+            Assert.AreEqual(GridLayoutGroup.Constraint.FixedRowCount, section.cardsLayoutGroup.constraint);
+            Assert.AreEqual(rows, section.cardsLayoutGroup.constraintCount);
+            end.Invoke(board, null);
+            return section;
+        }
+
+        var decision = Show(board.decision.choicesContent, 1);
+        var picker = Show(board.picker.choicesContent, 3);
+        Assert.IsFalse(decision.gameObject.activeSelf);
+        Assert.AreSame(decision, Show(board.decision.choicesContent, 1));
+        Assert.IsFalse(picker.gameObject.activeSelf);
+        Assert.AreSame(picker, Show(board.picker.choicesContent, 3));
     }
 
     private static void VerifyCurtainPrompt(scr_Menu_DuelBoard board)

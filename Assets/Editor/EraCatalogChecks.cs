@@ -19,7 +19,7 @@ public static class EraCatalogChecks
         CardsDB Load(string deck) => catalog.FromJson(
             File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deck + ".json")));
 
-        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12), ("EraIndecenturion", 8), ("EraSexPatron", 14), ("EraShadDOLL", 6), ("EraDragonmaid", 11), ("EraArgostars", 5), ("EraWaterKin", 12) })
+        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12), ("EraIndecenturion", 8), ("EraSexPatron", 14), ("EraShadDOLL", 6), ("EraDragonmaid", 11), ("EraArgostars", 5), ("EraWaterKin", 12), ("EraPinzhen", 12) })
         {
             var deck = Load(module);
             int mainCount = deck.data.Where(c => c.recipe == null).Sum(c => c.copies);
@@ -44,7 +44,7 @@ public static class EraCatalogChecks
 
         var legacy = Load("EvilTwin");
         var era = legacy.data.Where(c => c.tags?.Contains("E.R.A") == true).ToArray();
-        Assert.AreEqual(337, era.Length);
+        Assert.AreEqual(349, era.Length);
         Assert.IsTrue(era.All(c => c.copies == 0));
         CollectionAssert.AreEquivalent(new[] { 159773, 179776, 139907, 139911, 159647, 666, 159793, 179530, 139614, 199700, 179680, 139714,
                 100050, 100051, 100052, 100053, 100054, 100055, 100056, 100057, 100058, 100059, 100060, 100061, 100062, 100063, 100064, 100065, 100067 },

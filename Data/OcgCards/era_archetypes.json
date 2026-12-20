@@ -181,6 +181,12 @@
     "WaterKin": "0xE2D",
     "JoySongWaterKin": "0x1E2D",
     "LewdSongWaterKin": "0x2E2D",
-    "WaterKinLewdGear": "0x3E2D"
+    "WaterKinLewdGear": "0x3E2D",
+    "Pinzhen": "0xE2E",
+    "LustCarving": "0xE2F",
+    "Parasite": "0xE30",
+    "Ninja": "0x2B",
+    "Machina": "0x36",
+    "Maliss": "0x1BF"
   }
 }

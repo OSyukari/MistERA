@@ -1,7 +1,7 @@
 #requires -Version 7.2
 # The caller holds the same exclusive lock until its Unity process has exited.
 [CmdletBinding()]
-param([switch]$Inspect, [IO.FileStream]$RunnerLock)
+param([switch]$Inspect, [IO.FileStream]$RunnerLock, [switch]$InspectionCore)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $source = [IO.Path]::GetFullPath("$PSScriptRoot\..\..")
@@ -54,11 +54,20 @@ function Assert-PlainTree([string]$Root) {
     }
 }
 
+function Get-InputPath([string]$Key) {
+    if ($InspectionCore -and $Key -eq 'Assets\Plugins\x86_64\ocgcore.dll') {
+        Assert-PlainPath "$workspace\OcgInspectionBuild"
+        Assert-PlainPath "$workspace\OcgInspectionBuild\ocgcore.dll"
+        return "$workspace\OcgInspectionBuild\ocgcore.dll"
+    }
+    return "$source\$Key"
+}
+
 function Copy-VerifiedInput([string]$Key, [string]$Hash) {
     $target = "$project\$Key"
     $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target))
     $temp = "$workspace\$([guid]::NewGuid()).tmp"
-    [IO.File]::Copy("$source\$Key", $temp)
+    [IO.File]::Copy((Get-InputPath $Key), $temp)
     if ((Get-ContentHash $temp) -ne $Hash) { throw "Input changed while copying $Key" }
     # Replace the directory entry instead of writing through a possible hard link.
     [IO.File]::Move($temp, $target, $true)
@@ -103,7 +112,7 @@ $changed = [Collections.Generic.List[string]]::new()
 $stale = [Collections.Generic.List[string]]::new()
 $files = @('Assets','Packages','ProjectSettings','Data','FontAssets','Presets','Mods\OcgScripts','Mods\OcgScriptsEra' | Where-Object { Test-Path -LiteralPath "$source\$_" } | ForEach-Object { Get-SourceFiles $_ })
 foreach ($key in ($files + $template)) {
-    $hash = Get-ContentHash "$source\$key"
+    $hash = Get-ContentHash (Get-InputPath $key)
     $inputs.Add($key, $hash)
     $target = "$project\$key"
     if (![IO.File]::Exists($target) -or (Get-ContentHash $target) -ne $hash) {

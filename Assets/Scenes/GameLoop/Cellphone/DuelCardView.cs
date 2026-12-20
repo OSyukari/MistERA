@@ -268,7 +268,7 @@ public sealed class DuelCardView : MonoBehaviour
 
     void OnDisable()
     {
-        if (motionPlayer != null && motionPath != null) motionPlayer.Pause();
+        if (motionPlayer != null && motionPlayer.isActiveAndEnabled && motionPath != null) motionPlayer.Pause();
     }
 
     internal void SetPortrait(bool portrait)

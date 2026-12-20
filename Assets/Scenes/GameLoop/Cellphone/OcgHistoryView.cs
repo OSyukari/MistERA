@@ -62,11 +62,12 @@ public abstract partial class scr_Menu_DuelCanvas
         var col = BoardCanvas.historyColumn;
         col.historyPaneLayout.gameObject.SetActive(true);
         col.historyContent.gameObject.SetActive(true);
-        if (historyHost != host || latestCount != host.Log.Count)
+        int visibleCount = playbackHost == host ? playbackHistoryEnd : host.Log.Count;
+        if (historyHost != host || latestCount != visibleCount)
         {
             newerEnds.Clear();
             historyHost = host;
-            latestCount = historyEnd = host.Log.Count;
+            latestCount = historyEnd = visibleCount;
         }
         historyCount = -1;
         ClearRows(col.historyContent);

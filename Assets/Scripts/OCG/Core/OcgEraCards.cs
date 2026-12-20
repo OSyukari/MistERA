@@ -256,7 +256,8 @@ namespace MistEra.Duels.Ocg
                 if (Has("Spirit")) row.type |= TypeSpirit;
                 if (Has("Toon")) row.type |= TypeToon;
                 if (Has("Gemini")) row.type |= TypeGemini;
-                if (Has("Normal Monster") || Has("Normal") || Has("Persistent") || Has("Token")) row.type |= TypeNormal;
+                if (Has("Effect")) row.type |= TypeEffect;
+                else if (Has("Normal Monster") || Has("Normal") || Has("Persistent") || Has("Token")) row.type |= TypeNormal;
                 else if ((row.type & TypeToken) == 0) row.type |= TypeEffect;
                 if (Races.TryGetValue(race, out uint r)) row.race = r;
                 if (Attributes.TryGetValue(c.attribute ?? "", out uint a)) row.attribute = a;

@@ -136,7 +136,7 @@ public static class DuelNameChecks
             string eraDesc = Description(card.id);
             if (card.type != "Token") StringAssert.Contains("①：", eraDesc, card.name);
         }
-        Assert.AreEqual(337, eraCount);
+        Assert.AreEqual(349, eraCount);
         Assert.AreEqual(994, officialCount);
         Assert.AreEqual(59, originalCount);
         Assert.AreEqual("公主•哥布林", translation.QueryThenParse("duel_card_59652"));

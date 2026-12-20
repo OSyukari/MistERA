@@ -167,6 +167,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 return HistoryJoin(CompactHistoryAction(e), HistoryJoin(HistoryZone(e.To, e.Seat), HistoryPosition(e.To)));
             case OcgMsg.Chaining:
                 line = string.Format(HistoryLabel("activate"), HistoryZone(e.From, e.Seat), HistoryCard(e.Code));
+                if (e.Effect != null) line = HistoryJoin(line, DescribeEffect(e.Effect.Info).name);
                 break;
             case OcgMsg.ChainSolving: line = string.Format(HistoryLabel("resolve"), HistoryCard(e.Code)); break;
             case OcgMsg.ChainSolved: line = string.Format(HistoryLabel("resolved"), HistoryCard(e.Code)); break;
@@ -207,7 +208,7 @@ public abstract partial class scr_Menu_DuelCanvas
             case OcgMsg.AddCounter:
             case OcgMsg.RemoveCounter:
                 line = string.Format(HistoryLabel(e.Kind == OcgMsg.AddCounter ? "put" : "remove"), e.Value);
-                line = HistoryJoin(HistoryJoin(line + " #" + e.Description, HistoryCard(e.Code)), HistoryZone(e.From, e.Seat));
+                line = HistoryJoin(HistoryJoin(line + " · " + CounterName(e.Description), HistoryCard(e.Code)), HistoryZone(e.From, e.Seat));
                 break;
             case OcgMsg.TossCoin: line = HistoryLabel(e.Value == 1 ? "heads" : "tails"); break;
             case OcgMsg.TossDice: line = string.Format(HistoryLabel("dice"), e.Value); break;
@@ -249,7 +250,8 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         bool effect = e.Kind == OcgMsg.Chaining || e.Kind == OcgMsg.ChainSolving || e.Kind == OcgMsg.ChainSolved ||
             e.Kind == OcgMsg.ChainDisabled || e.Kind == OcgMsg.ChainNegated;
-        string tip = HistoryCardTip(e.Code, effect ? e.Description : 0);
+        string tip = HistoryCardTip(e.Code, effect && e.Effect == null ? e.Description : 0);
+        if (effect && e.Effect != null) tip = DescribeEffect(e.Effect.Info).tip + "\n\n" + tip;
         if (e.To.Code == 0 || e.To.Code == e.Code) return tip;
         string second = HistoryCardTip(e.To.Code);
         return tip == null ? second : tip + "\n\n" + second;

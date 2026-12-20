@@ -815,10 +815,122 @@ public static class EraPracticeChecks
         }
     }
 
+    [Test]
+    public static void DuelSetupMemoryAndControls()
+    {
+        EraSaveChecks.CheckSetupControls();
+        var first = EraDuelHost.LoadDeck("EraGoblin");
+        var second = EraDuelHost.LoadDeck("EraMachines");
+        CheckCampaignDeckKeys(
+            new EraDuelHost(first, first, new EraDuelRoster(), "Default/EraGoblin", "Default/EraGoblin"),
+            new EraDuelHost(second, first, new EraDuelRoster(), "Default/EraMachines", "Default/EraGoblin", true, false));
+    }
+
+    static void CheckSetupMemory(System.Action reload)
+    {
+        var player = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            var practice = new scr_Menu_DuelCanvas.DuelSetupConfig { practice = true };
+            var match = new scr_Menu_DuelCanvas.DuelSetupConfig();
+            var session = new DuelSession();
+            session.PrepareSession(player, practice);
+            Assert.IsNull(session.SelectedDeck(0));
+            Assert.IsNull(session.SelectedDeck(1));
+            Assert.IsTrue(string.IsNullOrEmpty(session.practiceBotBaseID));
+            Assert.IsFalse(session.randomDeck);
+
+            // No match starts between these menu choices and the campaign save.
+            session.SelectDeck(0, "Default/EraGoblin", true);
+            session.SelectDeck(1, "Default/EraMachines", true);
+            session.SetPracticeBot("era_duel_2000"); // Raye
+            session.SetFirstChoice(2, true);
+            session.SetRandomDeck(true, true);
+            reload();
+            session = new DuelSession();
+            session.PrepareSession(player, match);
+            Assert.AreEqual("Default/EraGoblin", session.SelectedDeck(0)?.key);
+            Assert.IsNull(session.SelectedDeck(1));
+            session.SelectDeck(0, "Default/EraDogmarra", false);
+            session.SelectDeck(1, "Default/EraGoblin", false);
+            session.SetFirstChoice(1, false);
+            session.SetRandomDeck(false, false);
+            reload();
+            session = new DuelSession();
+            session.PrepareSession(player, practice);
+            Assert.AreEqual("Default/EraDogmarra", session.SelectedDeck(0)?.key);
+            Assert.AreEqual("era_duel_2000", session.practiceBotBaseID);
+            Assert.AreEqual(2, session.firstChoice);
+            Assert.IsTrue(session.randomDeck);
+            session.SetRandomDeck(false, true);
+            Assert.AreEqual("Default/EraMachines", session.SelectedDeck(1)?.key);
+
+            session.SetPracticeBot(null);
+            session.SelectDeck(0, "Custom/MissingDuelSetupFixtureA", true);
+            session.SelectDeck(1, "Custom/MissingDuelSetupFixtureB", true);
+            reload();
+            session = new DuelSession();
+            session.PrepareSession(player, practice);
+            Assert.IsTrue(string.IsNullOrEmpty(session.practiceBotBaseID));
+            Assert.IsFalse(session.randomDeck);
+            Assert.IsNull(session.SelectedDeck(0));
+            Assert.IsNull(session.SelectedDeck(1));
+        }
+        finally { UnityEngine.Object.DestroyImmediate(player); }
+    }
+
+    static void CheckPracticeBotRoster(scr_System_CampaignManager campaign,
+        System.Action<scr_System_CampaignManager_Serializable> load)
+    {
+        const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+        var actors = new Dictionary<int, Character_Trainable>();
+        typeof(scr_System_CampaignManager).GetField("Index_referenceID", fields).SetValue(campaign, actors);
+        try
+        {
+            foreach (int id in new[] { 42, 43 })
+            {
+                var actor = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+                actors.Add(id, actor);
+                typeof(Character_Trainable).GetField("referenceID", fields).SetValue(actor, id);
+                actor.BaseID = "era_duel_2000";
+            }
+            actors[43].isTemporaryActor = true;
+            var cards = new[] { new CardsDB.CardInfo { id = 26077387, type = "Monster", eraLinks = new[] { 2000 } } };
+            var roster = new EraDuelRoster();
+            roster.Configure(cards);
+            roster.BindDuelist(1, 42);
+            roster.Prepare(cards, _ => actors[42], null);
+            Assert.AreSame(actors[42], roster.Resolve(26077387));
+            int copies = 0;
+            roster.IsolatePractice(source => { copies++; return actors[43]; });
+            Assert.AreEqual(1, copies);
+            var save = new scr_System_CampaignManager_Serializable
+            {
+                ActiveOcgDuel = new MistEra.Duels.Ocg.OcgDuelSave { practice = true, opponentRefId = 42 },
+                ActiveOcgRoster = roster
+            };
+            load(JsonConvert.DeserializeObject<scr_System_CampaignManager_Serializable>(JsonConvert.SerializeObject(save)));
+            var restored = (EraDuelRoster)typeof(scr_System_CampaignManager).GetProperty("ActiveOcgRoster", fields).GetValue(campaign);
+            restored.Configure(cards);
+            Assert.AreSame(actors[43], restored.ResolveDuelist(1));
+            Assert.AreSame(restored.ResolveDuelist(1), restored.Resolve(26077387));
+            CollectionAssert.AreEqual(new[] { 42 }, campaign.FindRefIDByBaseID("era_duel_2000"));
+            var released = new List<Character_Trainable>();
+            restored.Release(released.Add);
+            CollectionAssert.AreEqual(new[] { actors[43] }, released);
+        }
+        finally
+        {
+            foreach (var actor in actors.Values) UnityEngine.Object.DestroyImmediate(actor);
+            actors.Clear();
+        }
+    }
+
     static void CheckCampaignDeckKeys(EraDuelHost manual, EraDuelHost practice)
     {
         var root = new UnityEngine.GameObject("Duel deck key checks");
         root.SetActive(false);
+        var previousCampaign = scr_System_CampaignManager.current;
         try
         {
             var campaign = root.AddComponent<scr_System_CampaignManager>();
@@ -849,8 +961,21 @@ public static class EraPracticeChecks
             Call("LoadDuelState", JsonConvert.DeserializeObject<scr_System_CampaignManager_Serializable>("{}"));
             Assert.IsNull(Capture().LastPlayerDeckKey);
             Assert.IsNull(Capture().LastOpponentDeckKey);
+            scr_System_CampaignManager.current = campaign;
+            CheckPracticeBotRoster(campaign, state => Call("LoadDuelState", state));
+            Call("LoadDuelState", null);
+            CheckSetupMemory(() =>
+            {
+                string json = JsonConvert.SerializeObject(Capture());
+                Call("LoadDuelState", null);
+                Call("LoadDuelState", JsonConvert.DeserializeObject<scr_System_CampaignManager_Serializable>(json));
+            });
         }
-        finally { UnityEngine.Object.DestroyImmediate(root); }
+        finally
+        {
+            scr_System_CampaignManager.current = previousCampaign;
+            UnityEngine.Object.DestroyImmediate(root);
+        }
     }
 
     public static void Run()

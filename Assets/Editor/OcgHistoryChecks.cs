@@ -20,6 +20,8 @@ public static class OcgHistoryChecks
     [Test]
     public static void VerifyHistory()
     {
+        OcgPlaybackStateChecks.Run();
+        DuelCardAnimationChecks.Run();
         using (var host = Open())
         {
             host.Step();

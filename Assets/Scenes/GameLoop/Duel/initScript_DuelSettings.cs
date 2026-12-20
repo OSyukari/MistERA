@@ -15,8 +15,10 @@ public sealed class initScript_DuelSettings : MonoBehaviour
     public TMP_Dropdown banlistSelect;
 
     [Header("Opponent")]
-    [Tooltip("Duelist 2 of a duel, or the CPU strength in practice.")]
+    public RectTransform opponentLabelRow;
     public TMP_Dropdown opponentSelect;
+    public TMP_Dropdown difficultySelect;
+    public scr_SelectableText randomDeckButton;
 
     [Header("Buttons")]
     public scr_SelectableText firstTurnButton;

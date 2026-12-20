@@ -37,7 +37,15 @@ public sealed class scr_Menu_DuelSetup : scr_Menu_DuelCanvas
         {
             if (settings.rulesSelect != null) settings.rulesSelect.template.gameObject.SetActive(false);
             if (settings.banlistSelect != null) settings.banlistSelect.template.gameObject.SetActive(false);
-            if (settings.opponentSelect != null) settings.opponentSelect.template.gameObject.SetActive(false);
+            settings.settingsRoot.gameObject.SetActive(true);
+            settings.opponentLabelRow.gameObject.SetActive(true);
+            settings.opponentSelect.gameObject.SetActive(true);
+            settings.opponentSelect.template.gameObject.SetActive(false);
+            settings.difficultySelect.gameObject.SetActive(true);
+            settings.difficultySelect.template.gameObject.SetActive(false);
+            seat1.playerRow.gameObject.SetActive(true);
+            seat1.selectDeckButton.gameObject.SetActive(true);
+            settings.randomDeckButton.gameObject.SetActive(true);
         }
     }
 }

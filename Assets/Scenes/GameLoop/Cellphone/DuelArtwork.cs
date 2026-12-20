@@ -21,7 +21,7 @@ namespace MistEra.Duels
         const int TrimTargetSprites = 256;
         const int MaxEraVariants = 32;
         internal const string PortraitChoice = "portrait";
-        const string OcgPrefix = "ocg:", EraPrefix = "era:", AnimatedSuffix = ":anim";
+        const string OcgPrefix = "ocg:", EraPrefix = "era:", EraCharPrefix = "erachar:", AnimatedSuffix = ":anim";
         const string EraFolder = "EraCards";
 
         // Index counts OCG options or ERA variants. The path is always a still image, shown
@@ -58,6 +58,7 @@ namespace MistEra.Duels
         readonly Dictionary<int, int[]> ocgPrints = new Dictionary<int, int[]>();
         readonly Dictionary<int, OcgOption[]> ocgOptions = new Dictionary<int, OcgOption[]>();
         readonly Dictionary<int, string[]> eraFiles = new Dictionary<int, string[]>();
+        readonly Dictionary<int, int[]> eraCharVariantIds = new Dictionary<int, int[]>();
         readonly Dictionary<int, string> defaults = new Dictionary<int, string>();
         static string Preference(int id) => "Duel.ArtChoice." + id;
         static string LegacyPreference(int id) => "Duel.Art." + id;
@@ -335,7 +336,65 @@ namespace MistEra.Duels
             EffectiveChoice(card, copyChoice) == PortraitChoice;
 
         // A copy that chose an illustration overrides an inherited actor portrait.
-        internal static bool IsIllustration(string choice) => Parse(choice, out _, out _, out _);
+        internal static bool IsIllustration(string choice) =>
+            Parse(choice, out _, out _, out _) ||
+            (!string.IsNullOrEmpty(choice) && choice.StartsWith(EraCharPrefix, StringComparison.Ordinal));
+
+        // Sorted character base IDs that have character-bound ERA variant art (EraCards/<hostId>_char_<charId>.*).
+        public int[] CharacterVariantIds(CardsDB.CardInfo card)
+        {
+            if (card == null) return Array.Empty<int>();
+            int hostId = card.eraVariantArtHost > 0 ? card.eraVariantArtHost : card.id;
+            if (hostId <= 0) return Array.Empty<int>();
+            if (eraCharVariantIds.TryGetValue(hostId, out var cached)) return cached;
+            var era = ModFiles(EraFolder, Extensions);
+            if (era.Count == 0) return eraCharVariantIds[hostId] = Array.Empty<int>();
+            string prefix = hostId.ToString(CultureInfo.InvariantCulture) + "_char_";
+            var ids = new List<int>();
+            foreach (var key in era.Keys)
+            {
+                if (!key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
+                string suffix = key.Substring(prefix.Length);
+                if (int.TryParse(suffix, NumberStyles.None, CultureInfo.InvariantCulture, out int charId) && charId > 0)
+                    ids.Add(charId);
+            }
+            ids.Sort();
+            return eraCharVariantIds[hostId] = ids.Count > 0 ? ids.ToArray() : Array.Empty<int>();
+        }
+
+        // Character-bound ERA variant art: EraCards/<hostId>_char_<charBaseId>.<ext>.
+        // Resolves hostId from hostCard.eraVariantArtHost (if set) or hostCard.id, and tries storedCard's
+        // eraLinks[0], eraocgId, and id as charBaseId.
+        public string CharacterVariantChoice(CardsDB.CardInfo hostCard, CardsDB.CardInfo storedCard)
+        {
+            if (hostCard == null || storedCard == null) return null;
+            int hostId = hostCard.eraVariantArtHost > 0 ? hostCard.eraVariantArtHost : hostCard.id;
+            if (hostId <= 0) return null;
+            var era = ModFiles(EraFolder, Extensions);
+            if (era.Count == 0) return null;
+            string prefix = hostId.ToString(CultureInfo.InvariantCulture) + "_char_";
+            if (storedCard.eraLinks != null)
+            {
+                for (int i = 0; i < storedCard.eraLinks.Length; i++)
+                {
+                    int linkId = storedCard.eraLinks[i];
+                    if (linkId <= 0) continue;
+                    string key = prefix + linkId.ToString(CultureInfo.InvariantCulture);
+                    if (era.ContainsKey(key)) return EraCharPrefix + hostId.ToString(CultureInfo.InvariantCulture) + ":" + linkId.ToString(CultureInfo.InvariantCulture);
+                }
+            }
+            if (storedCard.eraocgId > 0)
+            {
+                string key = prefix + storedCard.eraocgId.ToString(CultureInfo.InvariantCulture);
+                if (era.ContainsKey(key)) return EraCharPrefix + hostId.ToString(CultureInfo.InvariantCulture) + ":" + storedCard.eraocgId.ToString(CultureInfo.InvariantCulture);
+            }
+            if (storedCard.id > 0)
+            {
+                string key = prefix + storedCard.id.ToString(CultureInfo.InvariantCulture);
+                if (era.ContainsKey(key)) return EraCharPrefix + hostId.ToString(CultureInfo.InvariantCulture) + ":" + storedCard.id.ToString(CultureInfo.InvariantCulture);
+            }
+            return null;
+        }
 
         Resolved OcgResolved(CardsDB.CardInfo card, int index)
         {
@@ -347,6 +406,21 @@ namespace MistEra.Duels
         bool TryResolve(CardsDB.CardInfo card, string choice, out Resolved resolved)
         {
             resolved = default;
+            if (!string.IsNullOrEmpty(choice) && choice.StartsWith(EraCharPrefix, StringComparison.Ordinal))
+            {
+                string rest = choice.Substring(EraCharPrefix.Length);
+                int sep = rest.IndexOf(':');
+                if (sep > 0 && sep < rest.Length - 1)
+                {
+                    string key = rest.Substring(0, sep) + "_char_" + rest.Substring(sep + 1);
+                    if (ModFiles(EraFolder, Extensions).TryGetValue(key, out var charPath))
+                    {
+                        resolved = new Resolved(ArtSource.Era, 0, charPath);
+                        return true;
+                    }
+                }
+                return false;
+            }
             if (!Parse(choice, out var source, out int value, out bool animated)) return false;
             if (source == ArtSource.Ocg)
             {

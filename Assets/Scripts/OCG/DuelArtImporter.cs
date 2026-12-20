@@ -52,6 +52,10 @@ namespace MistEra.Duels
             @"^(?<id>\d+)(?<suffix>_DUEL.*)?\.(?<ext>png|jpg|webp)$",
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+        static readonly Regex EraDuelCharVariantSuffixRegex = new Regex(
+            @"^_DUEL_(?<charId>\d{3,})$",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
         static readonly Regex MdproNumericImageRegex = new Regex(
             @"^(?<id>\d+)\.(?<ext>jpg|png)$",
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
@@ -1392,26 +1396,94 @@ namespace MistEra.Duels
             var copies = new List<KeyValuePair<string, string>>();
             var hashCache = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-            // 1. Card art: <id>_DUEL*.{png,jpg,webp} -> EraCards/<id>[_<n>].<ext>
+            // 1. Card art:
+            //    <id>_DUEL_<charId(3+ digits)>.{png,jpg,webp} -> EraCards/<id>_char_<charId>.<ext> (character-bound variant)
+            //    <id>_DUEL*.{png,jpg,webp}                    -> EraCards/<id>[_<n>].<ext>
+            //    Scan both DUEL/ and immediate numeric subfolders DUEL/<id>/.
             var duelGroups = new SortedDictionary<int, List<EraDuelCandidate>>();
-            foreach (var file in new DirectoryInfo(duelDir).EnumerateFiles())
+            var charVariantCopies = new Dictionary<string, EraDuelCandidate>(StringComparer.OrdinalIgnoreCase);
+            void ScanDuelFolder(DirectoryInfo dir)
             {
-                if (!IsSafeNonEmptyFile(file)) continue;
-                var m = EraDuelFileRegex.Match(file.Name);
-                if (!m.Success) continue;
-                if (!int.TryParse(m.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id)) continue;
-                if (!duelGroups.TryGetValue(id, out var list))
-                    duelGroups[id] = list = new List<EraDuelCandidate>();
-                list.Add(new EraDuelCandidate
+                foreach (var file in dir.EnumerateFiles())
                 {
-                    FullPath = file.FullName,
-                    FileName = file.Name,
-                    Suffix = m.Groups["suffix"].Value,
-                    Ext = m.Groups["ext"].Value.ToLowerInvariant()
-                });
+                    if (!IsSafeNonEmptyFile(file)) continue;
+                    var m = EraDuelFileRegex.Match(file.Name);
+                    if (!m.Success) continue;
+                    if (!int.TryParse(m.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int id)) continue;
+                    string suffix = m.Groups["suffix"].Value;
+                    string ext = m.Groups["ext"].Value.ToLowerInvariant();
+                    var cm = EraDuelCharVariantSuffixRegex.Match(suffix);
+                    if (cm.Success)
+                    {
+                        string charKey = id.ToString(CultureInfo.InvariantCulture) + "_char_" + cm.Groups["charId"].Value;
+                        if (!charVariantCopies.ContainsKey(charKey))
+                        {
+                            charVariantCopies[charKey] = new EraDuelCandidate
+                            {
+                                FullPath = file.FullName,
+                                FileName = file.Name,
+                                Suffix = suffix,
+                                Ext = ext
+                            };
+                        }
+                        continue;
+                    }
+                    if (!duelGroups.TryGetValue(id, out var list))
+                        duelGroups[id] = list = new List<EraDuelCandidate>();
+                    list.Add(new EraDuelCandidate
+                    {
+                        FullPath = file.FullName,
+                        FileName = file.Name,
+                        Suffix = suffix,
+                        Ext = ext
+                    });
+                }
+            }
+            var duelDirInfo = new DirectoryInfo(duelDir);
+            ScanDuelFolder(duelDirInfo);
+            foreach (var sub in duelDirInfo.EnumerateDirectories())
+            {
+                if (IsReparsePoint(sub.FullName)) continue;
+                if (int.TryParse(sub.Name, NumberStyles.None, CultureInfo.InvariantCulture, out _))
+                    ScanDuelFolder(sub);
             }
 
             string eraCardsDir = Path.Combine(destRoot, "EraCards");
+            var charVariantHashes = new Dictionary<int, HashSet<string>>();
+            foreach (var kv in charVariantCopies)
+            {
+                copies.Add(new KeyValuePair<string, string>(
+                    kv.Value.FullPath,
+                    Path.Combine(eraCardsDir, kv.Key + "." + kv.Value.Ext)));
+                int sep = kv.Key.IndexOf("_char_", StringComparison.Ordinal);
+                if (sep > 0 && int.TryParse(kv.Key.Substring(0, sep), NumberStyles.None, CultureInfo.InvariantCulture, out int hostId))
+                {
+                    if (!charVariantHashes.TryGetValue(hostId, out var set))
+                        charVariantHashes[hostId] = set = new HashSet<string>(StringComparer.Ordinal);
+                    set.Add(GetSha256(kv.Value.FullPath, hashCache));
+                }
+            }
+
+            // Clean up legacy numbered EraCards/<id>_<n>.<ext> files that are byte-identical to newly separated
+            // <id>_char_<charId>.<ext> variants so re-importing upgrades existing _EraOCGArt folders cleanly.
+            if (charVariantHashes.Count > 0 && Directory.Exists(eraCardsDir) && !IsReparsePoint(eraCardsDir))
+            {
+                foreach (var kv in charVariantHashes)
+                {
+                    string prefix = kv.Key.ToString(CultureInfo.InvariantCulture) + "_";
+                    foreach (var existing in new DirectoryInfo(eraCardsDir).EnumerateFiles(prefix + "*.*"))
+                    {
+                        if (!IsSafeNonEmptyFile(existing)) continue;
+                        string stem = Path.GetFileNameWithoutExtension(existing.Name);
+                        string suffix = stem.Substring(prefix.Length);
+                        if (!int.TryParse(suffix, NumberStyles.None, CultureInfo.InvariantCulture, out _)) continue;
+                        if (kv.Value.Contains(GetSha256(existing.FullName, hashCache)))
+                        {
+                            try { existing.Delete(); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                        }
+                    }
+                }
+            }
             foreach (var kv in duelGroups)
             {
                 int number = kv.Key;

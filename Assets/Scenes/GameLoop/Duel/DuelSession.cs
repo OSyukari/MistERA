@@ -8,8 +8,6 @@ public sealed class DuelSession
 {
     public enum Page { Setup, PickDeck, Match }
 
-    public const string DefaultPlayerDeck = "Default/EraGoblin";
-    public const string DefaultOpponentDeck = "Default/EraDogmarra";
     public const string PracticeRuleKey = "Duel.Practice.Ruleset";
     public const string PracticeBanKey = "Duel.Practice.Banlist";
     public const string DuelRuleKey = "Duel.Match.Ruleset";
@@ -33,6 +31,44 @@ public sealed class DuelSession
     public string duelBan;
     public Character_Trainable duelOpponent;
     public bool onlineRandomOpponent;
+    public string practiceBotBaseID { get; private set; }
+    public bool randomDeck { get; private set; }
+    private bool matchRandomDeck;
+    private int matchFirstChoice;
+
+    public void SetPracticeBot(string baseID)
+    {
+        practiceBotBaseID = baseID;
+        scr_System_CampaignManager.current.PracticeBotBaseID = baseID;
+    }
+
+    public void SetFirstChoice(int choice, bool practice)
+    {
+        firstChoice = choice;
+        if (practice) scr_System_CampaignManager.current.PracticeFirstChoice = choice;
+        else matchFirstChoice = choice;
+    }
+
+    public void SetRandomDeck(bool enabled, bool practice)
+    {
+        randomDeck = enabled;
+        if (practice) scr_System_CampaignManager.current.PracticeRandomDeck = enabled;
+        else matchRandomDeck = enabled;
+    }
+
+    public void SelectDeck(int seat, string key, bool practice)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        deckChoice[seat] = key;
+        duelLibrary = null;
+        if (seat == 0) campaign.LastPlayerDeckKey = key;
+        else
+        {
+            if (practice) campaign.LastOpponentDeckKey = key;
+            else campaign.LastMatchOpponentDeckKey = key;
+            SetRandomDeck(false, practice);
+        }
+    }
 
     public void LoadSetupConfig(bool practice)
     {
@@ -41,6 +77,17 @@ public sealed class DuelSession
             ? DuelDecks.Ruleset.NoRules : DuelDecks.Ruleset.MasterRule;
         duelBan = DuelDecks.NormalizeBanlist(PlayerPrefs.GetString(practice ? PracticeBanKey : DuelBanKey,
             DuelDecks.CampaignDefaultBanlist()));
+
+        var campaign = scr_System_CampaignManager.current;
+        practiceBotBaseID = campaign.PracticeBotBaseID;
+        firstChoice = practice ? campaign.PracticeFirstChoice : matchFirstChoice;
+        randomDeck = practice ? campaign.PracticeRandomDeck : matchRandomDeck;
+        deckChoice[0] = campaign.LastPlayerDeckKey;
+        deckChoice[1] = practice ? campaign.LastOpponentDeckKey : campaign.LastMatchOpponentDeckKey;
+        duelLibrary = null;
+        // Retain readable selections across rule changes, but leave missing slots empty.
+        for (int seat = 0; seat < deckChoice.Length; seat++)
+            if (SelectedDeck(seat) == null) deckChoice[seat] = null;
     }
 
     public void SaveSetupConfig(bool practice, DuelDecks.Ruleset rule, string ban)
@@ -58,29 +105,22 @@ public sealed class DuelSession
         if (duelPlayer != player) LoadDuelSession(player);
         if (campaign.ActiveDuel == null && duelHost == null && campaign.ActiveOcgDuelHost == null && ocgHost == null)
         {
-            string practiceDeck = config.playerDeck;
             if (!config.practice && config.opponent != null)
             {
                 duelOpponent = config.opponent;
                 onlineRandomOpponent = false;
             }
             duelPage = Page.Setup;
+            if (config.playerDeck != null) SelectDeck(0, config.playerDeck, config.practice);
             LoadSetupConfig(config.practice);
-            deckChoice[0] = practiceDeck ?? campaign.LastPlayerDeckKey ?? DefaultPlayerDeck;
-            deckChoice[1] = campaign.LastOpponentDeckKey ?? DefaultOpponentDeck;
-            // Keep readable selections visible when switching rules so players can see why they fail.
-            duelLibrary = DuelDecks.List(deckChoice[0], deckChoice[1]);
-            bool restoreFirst = practiceDeck == null && deckChoice[0] != DefaultPlayerDeck && SelectedDeck(0) == null;
-            bool restoreSecond = deckChoice[1] != DefaultOpponentDeck && SelectedDeck(1) == null;
-            if (restoreFirst) deckChoice[0] = DefaultPlayerDeck;
-            if (restoreSecond) deckChoice[1] = DefaultOpponentDeck;
-            if (restoreFirst || restoreSecond) duelLibrary = null;
         }
     }
 
     public DuelDecks.Entry SelectedDeck(int seat)
     {
-        duelLibrary ??= DuelDecks.List(deckChoice[0], deckChoice[1]);
+        if (string.IsNullOrEmpty(deckChoice[seat])) return null;
+        // A null first argument asks List to parse the entire library.
+        duelLibrary ??= DuelDecks.List(deckChoice[0] ?? deckChoice[1], deckChoice[1]);
         return duelLibrary.Find(d => d.loadError == null && d.key == deckChoice[seat]);
     }
 
@@ -134,14 +174,28 @@ public sealed class DuelSession
         return true;
     }
 
+    // A character BOT can be a reserve resident even when neither deck contains its card.
+    public void SetParticipantsAwake(scr_System_CampaignManager campaign, bool awake)
+    {
+        void Set(Character_Trainable actor)
+        {
+            if (actor == null) return;
+            if (awake) campaign.WakeInReserve(actor);
+            else campaign.ParkInReserve(actor);
+        }
+        Set(duelRoster.ResolveDuelist(1));
+        foreach (var actor in duelRoster.CardActors()) Set(actor);
+    }
+
     public void ReleaseDuelActors()
     {
         var campaign = scr_System_CampaignManager.current;
-        if (campaign == null || campaign.Player != duelPlayer || campaign.ActiveDuel?.roster != duelRoster) return;
-        if (duelRoster != null)
-            foreach (var actor in duelRoster.CardActors()) campaign.ParkInReserve(actor);
-        duelRoster?.Release(campaign.RemoveDuelActor);
-        campaign.SetDuelHost(null);
+        if (campaign == null || campaign.Player != duelPlayer || duelRoster == null) return;
+        bool legacy = campaign.ActiveDuel?.roster == duelRoster;
+        if (!legacy && (ocgHost == null || campaign.ActiveOcgDuelHost != ocgHost)) return;
+        SetParticipantsAwake(campaign, false);
+        duelRoster.Release(campaign.RemoveDuelActor);
+        if (legacy) campaign.SetDuelHost(null);
     }
 
     public void LoadDuelSession(Character_Trainable player)
@@ -153,14 +207,15 @@ public sealed class DuelSession
             DetachDuel();
             duelPlayer = player;
             duelHost = scr_System_CampaignManager.current.ActiveDuelHost;
-            duelRoster = duelHost?.Save.roster ?? new EraDuelRoster();
+            duelRoster = duelHost?.Save.roster ?? scr_System_CampaignManager.current.ActiveOcgRoster ?? new EraDuelRoster();
             duelRoster.Configure(DuelCatalog.Current.AllCards);
-            firstChoice = 0;
+            firstChoice = matchFirstChoice = 0;
+            randomDeck = matchRandomDeck = false;
+            practiceBotBaseID = null;
             duelPage = Page.Setup;
             duelOpponent = null;
             onlineRandomOpponent = false;
-            deckChoice[0] = DefaultPlayerDeck;
-            deckChoice[1] = DefaultOpponentDeck;
+            deckChoice[0] = deckChoice[1] = null;
             duelLibrary = null;
             decks[0] = decks[1] = null;
             if (duelHost != null)
@@ -193,7 +248,6 @@ public sealed class DuelSession
         if (!CanOppose(duelOpponent) || campaign == null ||
             !ReferenceEquals(campaign.FindInstanceByID(duelOpponent.RefID), duelOpponent))
             duelOpponent = null;
-            onlineRandomOpponent = false;
         return duelOpponent;
     }
 }

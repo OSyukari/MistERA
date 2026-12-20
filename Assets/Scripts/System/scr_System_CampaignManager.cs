@@ -38,9 +38,17 @@ public class scr_System_CampaignManager_Serializable
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public MistEra.Duels.Ocg.OcgDuelSave ActiveOcgDuel;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public MistEra.Duels.EraDuelRoster ActiveOcgRoster;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public string LastPlayerDeckKey;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public string LastOpponentDeckKey;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public string LastMatchOpponentDeckKey;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public string PracticeBotBaseID;
+    public int PracticeFirstChoice;
+    public bool PracticeRandomDeck;
     public PermissionGrantDatabase PermissionGrants;
     public QuestStateDatabase QuestStates;
     // LogsManager? dont need serializing, logs are throwaway lines anyway
@@ -53,8 +61,22 @@ public class scr_System_CampaignManager : MonoBehaviour
 {
     [NonSerialized] public MistEra.Duels.EraDuelSave ActiveDuel;
     internal MistEra.Duels.EraDuelHost ActiveDuelHost { get; private set; }
-    internal string LastPlayerDeckKey { get; private set; }
-    internal string LastOpponentDeckKey { get; private set; }
+    internal string LastPlayerDeckKey { get; set; }
+    // Keep the original opponent key for Practice so existing saves retain their selection.
+    internal string LastOpponentDeckKey { get; set; }
+    internal string LastMatchOpponentDeckKey { get; set; }
+    internal string PracticeBotBaseID { get; set; }
+    internal int PracticeFirstChoice { get; set; }
+    internal bool PracticeRandomDeck { get; set; }
+
+    private void RememberDuelDecks(string player, string opponent, bool practice)
+    {
+        LastPlayerDeckKey = player;
+        // A random tournament deck has no module and must leave the manual choice alone.
+        if (string.IsNullOrEmpty(opponent)) return;
+        if (practice) LastOpponentDeckKey = opponent;
+        else LastMatchOpponentDeckKey = opponent;
+    }
 
     internal void SetDuelHost(MistEra.Duels.EraDuelHost host)
     {
@@ -62,29 +84,37 @@ public class scr_System_CampaignManager : MonoBehaviour
         ActiveDuel = host?.Save;
         if (host == null) return;
         if (Application.isPlaying) host.OpenDiagnostics(Application.persistentDataPath);
-        LastPlayerDeckKey = host.Save.firstModule;
-        LastOpponentDeckKey = host.Save.secondModule;
+        RememberDuelDecks(host.Save.firstModule, host.Save.secondModule, host.Save.practice);
     }
 
     // Core (ocgcore) duel. The campaign owns it: saved as replay (OcgDuelSave), rebuilt once on load.
     internal MistEra.Duels.Ocg.OcgDuelHost ActiveOcgDuelHost { get; private set; }
     [NonSerialized] private MistEra.Duels.Ocg.OcgDuelSave pendingOcgDuel;
 
-    internal void SetOcgDuelHost(MistEra.Duels.Ocg.OcgDuelHost host)
+    // Keep campaign participants with the save, separate from the engine's replay.
+    internal MistEra.Duels.EraDuelRoster ActiveOcgRoster { get; private set; }
+    internal MistEra.Duels.EraDuelRoster ActiveRoster => ActiveDuel?.roster ?? ActiveOcgRoster;
+
+    internal void SetOcgDuelHost(MistEra.Duels.Ocg.OcgDuelHost host, MistEra.Duels.EraDuelRoster roster = null)
     {
         if (ActiveOcgDuelHost != null && ActiveOcgDuelHost != host) ActiveOcgDuelHost.Dispose();
         ActiveOcgDuelHost = host;
+        ActiveOcgRoster = host == null ? null : roster;
         if (host == null || host.Transient) return;
-        LastPlayerDeckKey = host.FirstModule;
-        LastOpponentDeckKey = host.SecondModule;
+        RememberDuelDecks(host.FirstModule, host.SecondModule, host.Practice);
     }
 
     private void SaveDuelState(scr_System_CampaignManager_Serializable obj)
     {
         obj.ActiveDuel = ActiveDuel;
         obj.ActiveOcgDuel = ActiveOcgDuelHost != null && !ActiveOcgDuelHost.Transient ? ActiveOcgDuelHost.CreateSave() : null;
+        obj.ActiveOcgRoster = obj.ActiveOcgDuel == null ? null : ActiveOcgRoster;
         obj.LastPlayerDeckKey = LastPlayerDeckKey;
         obj.LastOpponentDeckKey = LastOpponentDeckKey;
+        obj.LastMatchOpponentDeckKey = LastMatchOpponentDeckKey;
+        obj.PracticeBotBaseID = PracticeBotBaseID;
+        obj.PracticeFirstChoice = PracticeFirstChoice;
+        obj.PracticeRandomDeck = PracticeRandomDeck;
     }
 
     private void LoadDuelState(scr_System_CampaignManager_Serializable obj)
@@ -92,10 +122,15 @@ public class scr_System_CampaignManager : MonoBehaviour
         ActiveOcgDuelHost?.Dispose();
         ActiveOcgDuelHost = null;
         pendingOcgDuel = obj?.ActiveOcgDuel;
+        ActiveOcgRoster = pendingOcgDuel == null ? null : obj.ActiveOcgRoster;
         ActiveDuelHost = null;
         ActiveDuel = obj?.ActiveDuel;
         LastPlayerDeckKey = obj?.LastPlayerDeckKey;
         LastOpponentDeckKey = obj?.LastOpponentDeckKey;
+        LastMatchOpponentDeckKey = obj?.LastMatchOpponentDeckKey;
+        PracticeBotBaseID = obj?.PracticeBotBaseID;
+        PracticeFirstChoice = obj?.PracticeFirstChoice ?? 0;
+        PracticeRandomDeck = obj?.PracticeRandomDeck ?? false;
     }
 
     internal void RemoveDuelActor(Character_Trainable actor)
@@ -169,6 +204,17 @@ public class scr_System_CampaignManager : MonoBehaviour
         {
             ActiveOcgDuelHost = null;
             Debug.LogError($"Discarded core duel during campaign load. {ex.Message}");
+        }
+        finally
+        {
+            if (ActiveOcgDuelHost == null && ActiveOcgRoster != null)
+            {
+                var roster = ActiveOcgRoster;
+                ActiveOcgRoster = null;
+                if (roster.ResolveDuelist(1) is Character_Trainable opponent) ParkInReserve(opponent);
+                foreach (var actor in roster.CardActors()) ParkInReserve(actor);
+                roster.Release(RemoveDuelActor);
+            }
         }
     }
 
@@ -438,7 +484,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         {
             var chara = FindInstanceByID(i);
             if (chara == null) continue;
-            if (ActiveDuel?.roster?.Owns(i) == true) continue;
+            if (ActiveRoster?.Owns(i) == true) continue;
             if (chara.CurrentJob == null) Unregister(chara);
         }
         PartyCleanup();
@@ -542,7 +588,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         Index_referenceID = obj.Characters;
         pendingInheritance = obj.PendingInheritance;
         foreach (var actor in Index_referenceID.Values)
-            if (actor != null && ActiveDuel?.roster?.Owns(actor.RefID) != true) CampaignRoles.Migrate(actor);
+            if (actor != null && ActiveRoster?.Owns(actor.RefID) != true) CampaignRoles.Migrate(actor);
         // Room reconciliation can evacuate to this saved orphan room, not the previous campaign's instance.
         debugRoomRef = obj.debugRoomRef;
         debugRoom = map.GetRoomByRef(debugRoomRef);
@@ -3650,7 +3696,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         {
             var c = entry.Value;
             if (c != null && (c.BaseID == baseID || c.baseTemplateID == baseID)
-                && ActiveDuel?.roster?.Owns(entry.Key) != true) list.Add(entry.Key);
+                && ActiveRoster?.Owns(entry.Key) != true) list.Add(entry.Key);
         }
         if (list.Count > 0) return list;
         else return null;
@@ -3795,7 +3841,7 @@ public class scr_System_CampaignManager : MonoBehaviour
 
     public void Unregister(Character_Trainable c)
     {
-        ActiveDuel?.roster?.Forget(c.RefID);
+        ActiveRoster?.Forget(c.RefID);
         var room = Map.FindRoomByChara(c.RefID);
         if (room != null) room.RemoveChara(c);
         pendingInheritance?.Forget(c.RefID);
@@ -5230,7 +5276,7 @@ public static class WorldManager
     public static void MeetPresetRelationships(Dictionary<int, Character_Trainable> characters)
     {
         if (characters == null || characters.Count == 0) return;
-        var roster = scr_System_CampaignManager.current?.ActiveDuel?.roster;
+        var roster = scr_System_CampaignManager.current?.ActiveRoster;
         var byBaseID = new Dictionary<string, List<Character_Trainable>>();
         foreach (var chara in characters.Values)
         {

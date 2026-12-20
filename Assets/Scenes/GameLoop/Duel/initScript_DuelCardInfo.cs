@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -14,6 +15,13 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
     public prefab_DuelCardView sidebarCard;
     public GameObject sidebarPortraitRoot;
     public scr_CharPortraitBox SidebarPortrait => sidebarPortraitRoot != null ? sidebarPortraitRoot.GetComponent<scr_CharPortraitBox>() : null;
+
+    [Header("Live card status")]
+    public RectTransform statusPanel;
+    public scr_HoverableText[] statusLines;
+    public scr_HoverableText statusUsage;
+    public RectTransform statusControl;
+    public scr_SelectableText statusToggle;
 
     [Header("Details")]
     public RectTransform detailsPane;
@@ -40,6 +48,53 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
     private float animStartHeight;
     private float animTargetHeight;
     private float animElapsed;
+
+    private bool showStatus;
+    private bool hasStatus;
+    private string moreFormat;
+    private System.Action<bool> bindToggle;
+
+    public void ResetStatus(string overflowFormat, System.Action<bool> bind)
+    {
+        moreFormat = overflowFormat;
+        bindToggle = bind;
+        showStatus = true;
+        hasStatus = false;
+        displayArea.gameObject.SetActive(true);
+        SetStatus(null, null);
+    }
+
+    public void SetStatus(IReadOnlyList<string> lines, string usage)
+    {
+        int count = lines?.Count ?? 0;
+        bool hasUsage = !string.IsNullOrEmpty(usage);
+        bool wasAvailable = hasStatus;
+        hasStatus = count > 0 || hasUsage;
+        // Never retain a reference to a pooled snapshot. Hidden rows must also be
+        // updated when changing cards so restoring the panel shows the new card.
+        for (int i = 0; i < statusLines.Length; i++)
+        {
+            var row = statusLines[i];
+            row.gameObject.SetActive(i < count);
+            if (i >= count) continue;
+            bool overflow = i == statusLines.Length - 1 && count > statusLines.Length;
+            row.SetText(overflow ? string.Format(moreFormat, count - i) : lines[i]);
+        }
+        statusUsage.gameObject.SetActive(hasUsage);
+        if (hasUsage) statusUsage.SetText(usage);
+        statusPanel.gameObject.SetActive(hasStatus && showStatus);
+        statusControl.gameObject.SetActive(hasStatus);
+        statusToggle.gameObject.SetActive(hasStatus);
+        if (hasStatus && !wasAvailable) bindToggle(showStatus);
+    }
+
+    public void ToggleStatus()
+    {
+        if (!hasStatus) return;
+        showStatus = !showStatus;
+        statusPanel.gameObject.SetActive(showStatus);
+        bindToggle(showStatus);
+    }
 
     public bool IsExpanded => cardHovered || pointerInPanel;
 

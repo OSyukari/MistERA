@@ -1,3 +1,4 @@
+using MistEra.Duels;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,6 +32,7 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     public scr_SelectableText timing;
 
     public RectTransform matchActionsRow;
+    public scr_SelectableText playbackSpeed;
     public scr_SelectableText matchBack;
     public scr_SelectableText leave;
 
@@ -38,6 +40,8 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     public scr_SelectableText debugToggle;
 
     [Header("Overlays")]
+    public DuelAnimationSettings animationSettings;
+    public RectTransform animationLayer;
     public RectTransform menuPane;
     public RectTransform menuContent;
 
@@ -71,9 +75,18 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
 
     public initScript_DuelPlate Plate(bool opponent) => opponent ? topPlate : bottomPlate;
 
+    private void BindStatusToggle(bool visible)
+    {
+        string key = visible ? "Board status_hide" : "Board status_show";
+        BindButton(null, cardInfo.statusToggle, EraDuelHost.BoardText(key),
+            cardInfo.ToggleStatus, EraDuelHost.BoardText(key + "_hint"));
+    }
+
     // Explicitly sets initial panel visibility on first open regardless of prefab preview state.
     public void PrepareInitialVisibility()
     {
+        if (animationLayer != null) animationLayer.gameObject.SetActive(true);
+        if (playbackSpeed != null) playbackSpeed.gameObject.SetActive(false);
         if (menuPane != null) menuPane.gameObject.SetActive(false);
         if (debugRow != null) debugRow.gameObject.SetActive(false);
         if (picker != null) picker.ShowFolder(false);
@@ -91,6 +104,7 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
         if (cardInfo != null)
         {
             cardInfo.ResetFold(immediate: true);
+            cardInfo.ResetStatus(EraDuelHost.BoardText("Board status_more"), BindStatusToggle);
             if (cardInfo.cardInfoRoot != null) cardInfo.cardInfoRoot.gameObject.SetActive(false);
             if (cardInfo.switchRow != null) cardInfo.switchRow.gameObject.SetActive(false);
             if (cardInfo.detailsPane != null) cardInfo.detailsPane.gameObject.SetActive(false);

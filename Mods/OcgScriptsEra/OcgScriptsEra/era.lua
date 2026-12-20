@@ -100,6 +100,13 @@ SET_WATERKIN=0xe2d           --水眷 (ERA Waterkin umbrella archetype)
 SET_JOY_SONG_WATERKIN=0x1e2d --歡歌水眷 (ERA Joy-Song Waterkin, counts as SET_WATERKIN)
 SET_LEWD_SONG_WATERKIN=0x2e2d --淫歌水眷 (ERA Lewd-Song Waterkin, counts as SET_WATERKIN)
 SET_WATERKIN_LEWDGEAR=0x3e2d --水眷淫装 (ERA Waterkin Lewdgear, counts as SET_WATERKIN)
+SET_PINZHEN=0xe2e            --嬪鎮 / 嫔镇 (ERA Pinzhen archetype)
+SET_LUST_CARVING=0xe2f       --刻淫 (ERA Lust-Carving archetype)
+SET_PARASITE=0xe30           --パラサイト (ERA Parasite archetype)
+SET_NINJA=0x2b               --忍者 (official OCG Ninja setcode)
+SET_MACHINA=0x36             --マシンナーズ (official OCG Machina setcode)
+SET_VAMPIRE=0x8e             --ヴァンパイア (official OCG Vampire setcode)
+SET_MALISS=0x1bf             --M∀LICE (official OCG Maliss setcode)
 -- Blue Archive: Gehenna. Only install a destruction listener for duels that use it.
 Era.Gehenna={}
 do
@@ -477,6 +484,7 @@ COUNTER_MADMACHINE_CASTLE=0x1e03 --個別カウンター (MadMachine Prison Cast
 COUNTER_CHIP=0x1e04          --チップカウンター (Chip Counter for 79674 Live☆Win Channel 777)
 COUNTER_MAGIC_STONE=0x1e05   --魔石カウンター (Magic Stone Counter for 79530 E.R.A.ShadDOLL.Pulsate)
 COUNTER_VOLTAGE=0x1e06       --ボルテージカウンター (Voltage Counter for 79545 E.R.ARG☆S-H.EroineStage)
+COUNTER_PINZHEN=0x1e07       --個別カウンター (Pinzhen Counter for 59726 Pinzhen Talong)
 
 --Flags for 99674 Double Up★Challenge permanent duel pass
 ERA_FLAG_LIVEWIN_KISIKIL_PASS=0xe0e9
@@ -942,6 +950,7 @@ function Era.IsEraCard(c)
 		or c:IsSetCard(SET_CRYSISTER) or c:IsSetCard(SET_CATHARSISTER) or c:IsSetCard(SET_EVIL_SPIRIT)
 		or c:IsSetCard(SET_MAD_MACHINE) or c:IsSetCard(SET_MC) or c:IsSetCard(SET_A_SKY_STRIKER) or c:IsSetCard(SET_DOT_ZIN)
 		or c:IsSetCard(SET_INDECENTURION) or c:IsSetCard(SET_SHADDOLL_ERA) or c:IsSetCard(SET_SEX_PATRON)
+		or c:IsSetCard(SET_PINZHEN)
 end
 
 --Specific material summon events (eraOCG2 指定素材イベント.ERB) + generic ERA NSFW fallback.
@@ -1699,5 +1708,168 @@ function Era.WaterKinEquip(tp,tc,ec,fromActive)
 	if ec:IsSetCard(SET_WATERKIN_LEWDGEAR) then
 		Era.Trigger(ec,"equip",tc)
 	end
+	return true
+end
+
+--Pinzhen (嬪鎮 / 嫔镇) shared helpers
+function Era.PinzhenIsNonZombieFemale(c)
+	return c and c:IsType(TYPE_MONSTER) and not c:IsRace(RACE_ZOMBIE) and Era.IsFemale(c)
+end
+
+function Era.PinzhenLockZombieEx(c,tp)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD)
+	e:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+	e:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+	e:SetTargetRange(1,0)
+	e:SetTarget(function(eff,sc) return sc:IsLocation(LOCATION_EXTRA) and not sc:IsRace(RACE_ZOMBIE) end)
+	e:SetReset(RESET_PHASE+PHASE_END)
+	Duel.RegisterEffect(e,tp)
+end
+
+function Era.PinzhenSendNoTrigger(tc,source)
+	if not tc then return false end
+	if Duel.SendtoGrave(tc,REASON_RULE)==0 then return false end
+	if tc:IsLocation(LOCATION_GRAVE) then
+		local e=Effect.CreateEffect(source or tc)
+		e:SetType(EFFECT_TYPE_SINGLE)
+		e:SetCode(EFFECT_CANNOT_TRIGGER)
+		e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+		e:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+		tc:RegisterEffect(e,true)
+	end
+	return true
+end
+
+function Era.PinzhenHasFaceupPot(tp)
+	return Duel.IsExistingMatchingCard(function(tc)
+		return tc:IsFaceup() and tc:IsCode(99635)
+	end,tp,LOCATION_SZONE,0,1,nil)
+end
+
+function Era.PinzhenCollectCopiedCodes(tc)
+	local list={}
+	local seen={}
+	if not tc then return list end
+	local orig=tc:GetOriginalCode()
+	local oc=Era.OriginCode(tc)
+	if oc>0 and oc~=orig and not seen[oc] then
+		seen[oc]=true
+		list[#list+1]=oc
+	end
+	local extra=Era._pinzhenExtra and Era._pinzhenExtra[tc]
+	if extra then
+		for _,code in ipairs(extra) do
+			if code>0 and code~=orig and not seen[code] then
+				seen[code]=true
+				list[#list+1]=code
+			end
+		end
+	end
+	return list
+end
+
+function Era.PinzhenHasCode(tc,code)
+	if not tc or not code or code<=0 then return false end
+	if tc:IsCode(code) or tc:GetOriginalCode()==code or Era.OriginCode(tc)==code then return true end
+	local extra=Era._pinzhenExtra and Era._pinzhenExtra[tc]
+	if extra then
+		for _,v in ipairs(extra) do
+			if v==code then return true end
+		end
+	end
+	return false
+end
+
+function Era.PinzhenApplyStored(sc,source,primaryCode,primaryOwner,extraCodes)
+	if not sc then return end
+	local ownCode=sc:GetOriginalCode()
+	if primaryCode and primaryCode>0 and primaryCode~=ownCode then
+		Era.SetStoredCharacter(sc,source or sc,primaryCode,primaryOwner or sc:GetOwner())
+	end
+	--Keep own printed name & Pinzhen setcode across all zones
+	local eOwn=Effect.CreateEffect(source or sc)
+	eOwn:SetType(EFFECT_TYPE_SINGLE)
+	eOwn:SetProperty(EFFECT_FLAG_SINGLE_RANGE+EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+	eOwn:SetCode(EFFECT_ADD_CODE)
+	eOwn:SetRange(LOCATION_MZONE+LOCATION_SZONE+LOCATION_HAND+LOCATION_GRAVE+LOCATION_REMOVED+LOCATION_EXTRA+LOCATION_DECK)
+	eOwn:SetValue(ownCode)
+	eOwn:SetReset(0)
+	sc:RegisterEffect(eOwn,true)
+	local eSet=Effect.CreateEffect(source or sc)
+	eSet:SetType(EFFECT_TYPE_SINGLE)
+	eSet:SetProperty(EFFECT_FLAG_SINGLE_RANGE+EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+	eSet:SetCode(EFFECT_ADD_SETCODE)
+	eSet:SetRange(LOCATION_MZONE+LOCATION_SZONE+LOCATION_HAND+LOCATION_GRAVE+LOCATION_REMOVED+LOCATION_EXTRA+LOCATION_DECK)
+	eSet:SetValue(SET_PINZHEN)
+	eSet:SetReset(0)
+	sc:RegisterEffect(eSet,true)
+	--Add all extra inherited names (e.g. Talong inheriting all 2 or 3 materials' copied names)
+	local saved={}
+	local seen={[ownCode]=true}
+	if primaryCode and primaryCode>0 then seen[primaryCode]=true end
+	if extraCodes then
+		for _,code in ipairs(extraCodes) do
+			if code and code>0 and not seen[code] then
+				seen[code]=true
+				saved[#saved+1]=code
+				local eAdd=Effect.CreateEffect(source or sc)
+				eAdd:SetType(EFFECT_TYPE_SINGLE)
+				eAdd:SetProperty(EFFECT_FLAG_SINGLE_RANGE+EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+				eAdd:SetCode(EFFECT_ADD_CODE)
+				eAdd:SetRange(LOCATION_MZONE+LOCATION_SZONE+LOCATION_HAND+LOCATION_GRAVE+LOCATION_REMOVED+LOCATION_EXTRA+LOCATION_DECK)
+				eAdd:SetValue(code)
+				eAdd:SetReset(0)
+				sc:RegisterEffect(eAdd,true)
+			end
+		end
+	end
+	Era._pinzhenExtra=Era._pinzhenExtra or {}
+	Era._pinzhenExtra[sc]=saved
+end
+
+function Era.PinzhenReviveVessel(source,tc,tp)
+	if not tc or Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return false end
+	if not Duel.SpecialSummonStep(tc,0,tp,tp,false,false,POS_FACEUP) then return false end
+	local e1=Effect.CreateEffect(source)
+	e1:SetType(EFFECT_TYPE_SINGLE)
+	e1:SetCode(EFFECT_DISABLE)
+	e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+	tc:RegisterEffect(e1,true)
+	local e2=Effect.CreateEffect(source)
+	e2:SetType(EFFECT_TYPE_SINGLE)
+	e2:SetCode(EFFECT_DISABLE_EFFECT)
+	e2:SetValue(RESET_TURN_SET)
+	e2:SetReset(RESET_EVENT+RESETS_STANDARD)
+	tc:RegisterEffect(e2,true)
+	local e3=Effect.CreateEffect(source)
+	e3:SetType(EFFECT_TYPE_SINGLE)
+	e3:SetCode(EFFECT_SET_ATTACK_FINAL)
+	e3:SetValue(0)
+	e3:SetReset(RESET_EVENT+RESETS_STANDARD)
+	tc:RegisterEffect(e3,true)
+	local e4=Effect.CreateEffect(source)
+	e4:SetType(EFFECT_TYPE_SINGLE)
+	e4:SetCode(EFFECT_SET_DEFENSE_FINAL)
+	e4:SetValue(0)
+	e4:SetReset(RESET_EVENT+RESETS_STANDARD)
+	tc:RegisterEffect(e4,true)
+	local e5=Effect.CreateEffect(source)
+	e5:SetType(EFFECT_TYPE_SINGLE)
+	e5:SetCode(EFFECT_ADD_SETCODE)
+	e5:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+	e5:SetValue(SET_PINZHEN)
+	e5:SetReset(RESET_EVENT+RESETS_STANDARD)
+	tc:RegisterEffect(e5,true)
+	local e6=Effect.CreateEffect(source)
+	e6:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e6:SetCode(EVENT_PHASE+PHASE_END)
+	e6:SetRange(LOCATION_MZONE)
+	e6:SetCountLimit(1)
+	e6:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
+	e6:SetOperation(function(eff) Duel.Destroy(eff:GetHandler(),REASON_EFFECT) end)
+	e6:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+	tc:RegisterEffect(e6,true)
+	Duel.SpecialSummonComplete()
 	return true
 end

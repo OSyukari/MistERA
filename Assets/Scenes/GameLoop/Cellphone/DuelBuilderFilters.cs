@@ -297,6 +297,17 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             string chosen = selected == null ? BuilderText("field_none") : FilterLabel(section, selected.Single());
             SetBuilderLabel(f.seriesSelectedLabel, chosen, chosen + "\n" + BuilderText("field_select_hint"));
+
+            void BindShortcut(scr_SelectableText button, string key)
+            {
+                string label = FilterLabel(section, key);
+                button.useDisabledColorWhenUntoggled = true;
+                BindButton(f.overlayRoot, button, label, () => ToggleCardFilter(section, key),
+                    BuilderText("field_hint", label), toggled: selected?.Contains(key) == true);
+            }
+            BindShortcut(f.eraButton, "E.R.A");
+            BindShortcut(f.originalButton, "MistEraOriginal");
+            BindShortcut(f.gameOriginalButton, "ゲームオリジナル");
         }
         ClearRows(sec.optionsContainer);
         string query = fields ? fieldQueryInput.text.Trim() : null;

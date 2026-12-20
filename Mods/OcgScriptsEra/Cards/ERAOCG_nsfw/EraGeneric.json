@@ -19,23 +19,8 @@
             "def": 0,
             "eraGender": "Futanari",
             "specialOnly": true,
-            "desc": "Cannot be Normal Summoned/Set. If Special Summoned: For the rest of this duel, all face-up monsters on the field become Futanari, and when a Futanari monster's effect resolves, roll a die (1/2 chance to negate it); then both players Special Summon as many E.R.A or gendered monsters from their hand, Deck, and Extra Deck as possible (effects negated).",
-            "abilities": [
-              {
-                "id": "summon",
-                "eraEvent": "summon",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "AngyResolve"
-                  }
-                ]
-              }
-            ]
+            "desc": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) during a turn you have not Special Summoned, by Tributing 1 face-up genderless, 1 face-up female, and 1 face-up male monster from either field. Your opponent cannot activate cards or effects in response to this card's Special Summon or effect activation.\n① If this card is Special Summoned: For the rest of this duel, all monsters on the field are treated as Futanari and Aroused, and whenever an opponent's aroused monster activates an effect, flip a coin and if heads negate that effect. Then both players Special Summon as many \"E.R.A\" or gendered monsters from their hand, Deck, and Extra Deck as possible, ignoring their Summoning conditions, with their effects negated. You cannot Special Summon monsters for the rest of this turn.",
+            "abilities": []
           },
           {
             "id": 39490,
@@ -52,59 +37,8 @@
             "atk": 2000,
             "def": 2000,
             "eraGender": "Female",
-            "desc": "You can discard this card: Add 1 'Lust-Carving' Spell from your Deck to your hand. During the Standby Phase: You can Set 1 'E.R.A' Spell/Trap from your Deck.",
-            "abilities": [
-              {
-                "id": "search",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Hand",
-                  "self": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Discard",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "LustCarving",
-                        "type": "Spell Card"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "setEra",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "Standby",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "BackRow",
-                    "reason": "Set",
-                    "faceDown": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "E.R.A",
-                        "spellTrap": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ③ effects of \"Lust-Carving Succubus\" once per turn.\n① During your Main Phase: You can discard this card; add 1 \"Lust-Carving\" Spell from your Deck to your hand.\n② While \"Contract of Lust-Carving\" is in your GY, this card cannot be destroyed by battle or card effects, and your opponent cannot target it with card effects.\n③ During either player's Standby Phase: You can Set 1 \"E.R.A\" Spell/Trap directly from your Deck. It can be activated the turn it is Set.",
+            "abilities": []
           },
           {
             "id": 39599,
@@ -121,47 +55,8 @@
             "atk": 300,
             "def": 300,
             "eraGender": "Male",
-            "desc": "Banish this card from your hand or GY and pay 1000 LP: Add 1 Female monster from your Deck to your hand. During the End Phase while banished: Return this card to your hand.",
-            "abilities": [
-              {
-                "id": "search",
-                "from": "Hand",
-                "alternateFrom": "Graveyard",
-                "limit": "NameTurn",
-                "payLife": 1000,
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "eraGender": "Female",
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "returnBanished",
-                "from": "Banished",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ② effects of \"Outsider Scientist\" once per turn.\n① You can banish this card from your hand or GY and pay 1000 LP; add 1 \"Parasite\" monster OR 1 female Fairy, Spellcaster, Winged Beast, or Beast monster from your Deck to your hand.\n② If this card is banished: Immediately (if you have a \"Parasite\" card on your field or in your GY) or during the End Phase, apply 1 of these effects (then if you have no \"Parasite\" monster card on your field or in your GY, you lose 1000 LP):\n● Shuffle 1 of your banished \"Outsider Scientist\" into the Deck, and Set 1 \"Parasite\" Trap from your Deck or GY.\n● Add 1 of your banished \"Outsider Scientist\" to your hand.",
+            "abilities": []
           },
           {
             "id": 39600,
@@ -176,47 +71,8 @@
             "level": 6,
             "atk": 1750,
             "def": 2000,
-            "desc": "When this card declares an attack: It gains 1750 ATK until end of turn. When a monster is destroyed: Equip 1 Female monster from your opponent's GY to this card.",
-            "abilities": [
-              {
-                "id": "attackFemale",
-                "eraEvent": "assault",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Attack",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Source",
-                    "change": "Attack",
-                    "amount": 1750,
-                    "duration": "Turn"
-                  }
-                ]
-              },
-              {
-                "id": "capture",
-                "eraEvent": "capture",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Destroyed",
-                "steps": [
-                  {
-                    "$type": "Equip",
-                    "use": "Choose",
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Opponent",
-                      "filter": {
-                        "eraGender": "Female",
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "① When this card declares an attack on a female monster: You can double this card's ATK until the end of this turn.\n② When this card destroys a female monster by battle and sends it to the GY: You can equip that monster from your opponent's GY to this card.\n③ Cannot be destroyed by battle, and gains 500 ATK for each Spell/Trap you control.",
+            "abilities": []
           },
           {
             "id": 39610,
@@ -231,70 +87,8 @@
             "level": 1,
             "atk": 0,
             "def": 0,
-            "desc": "When opponent activates a monster effect: Send this card from hand to GY and target 1 face-up Female monster opponent controls; negate that activation, negate the target's effects this turn, and take control of it. If a Level 1 LIGHT monster is sent to GY while this card is in GY: Add this card to hand.",
-            "abilities": [
-              {
-                "id": "hypnotize",
-                "eraEvent": "hypnotize",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "timing": "Response",
-                "opponentResponse": true,
-                "response": "Monster",
-                "cost": {
-                  "zone": "Hand",
-                  "self": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Negate",
-                    "activation": true
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence",
-                    "duration": "Turn"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  }
-                ]
-              },
-              {
-                "id": "recover",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "SentToGrave",
-                "eventFilter": {
-                  "minLevel": 1,
-                  "maxLevel": 1,
-                  "attribute": "LIGHT",
-                  "monster": true
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ② effects of \"Hypnotic Pendulum\" once per turn.\n① When an opponent's face-up female monster activates its effect (Quick Effect): You can send this card from your hand to the GY; negate that effect (and your opponent cannot resolve effects of cards with that name during this chain), and if you do, take control of that monster until the end of your next turn.\n② If a Level 1 LIGHT monster is sent to the GY while this card is in your GY: You can add this card to your hand.",
+            "abilities": []
           },
           {
             "id": 39611,
@@ -309,70 +103,8 @@
             "level": 1,
             "atk": 0,
             "def": 0,
-            "desc": "When an opponent's Female monster declares an attack: Send this card from hand to GY and target 1 face-up Female monster opponent controls; negate its effects this turn and take control of it. If a Level 1 DARK monster is sent to GY while this card is in GY: Add this card to hand.",
-            "abilities": [
-              {
-                "id": "charm",
-                "eraEvent": "charm",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Attack",
-                "eventSide": "Opponent",
-                "eventFilter": {
-                  "eraGender": "Female",
-                  "monster": true
-                },
-                "cost": {
-                  "zone": "Hand",
-                  "self": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence",
-                    "duration": "Turn"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  }
-                ]
-              },
-              {
-                "id": "recover",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "SentToGrave",
-                "eventFilter": {
-                  "minLevel": 1,
-                  "maxLevel": 1,
-                  "attribute": "DARK",
-                  "monster": true
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ② effects of \"Alluring Mirror\" once per turn.\n① When an opponent's female monster declares an attack: You can send this card from your hand to the GY; negate that attack, and if you do, take control of that monster until the end of your next turn.\n② If a Level 1 DARK monster is sent to the GY while this card is in your GY: You can add this card to your hand.",
+            "abilities": []
           },
           {
             "id": 39612,
@@ -387,37 +119,8 @@
             "level": 1,
             "atk": 0,
             "def": 0,
-            "desc": "Requires a valid non-dummy opponent duelist. Banish from hand: Special Summon the opponent duelist's card (or bound-duelist token) to their field (effects negated). If Summoned: Copy opponent duelist's gender and reset your Normal Summon for this turn.",
-            "abilities": [
-              {
-                "id": "summonDuelist",
-                "eraEvent": "summon_duelist",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "CopyLoveDollSummonDuelist"
-                  }
-                ]
-              },
-              {
-                "id": "transform",
-                "eraEvent": "transform",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "CopyLoveDollTransform"
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ② effects of \"Copy Love Doll\" once per turn. Your opponent cannot activate cards or effects in response to this card's effect activations.\n① During your Main Phase, if your opponent is a valid duelist with a card: You can remove this card from your hand from the duel; Special Summon the opponent duelist's card to their field, with its effects negated.\n② If this card is Normal or Special Summoned while your opponent is a valid duelist with a card: This card transforms into the opponent duelist's card (copying their identity and effects), and you can conduct 1 additional Normal Summon this turn.",
+            "abilities": []
           },
           {
             "id": 39613,
@@ -433,49 +136,8 @@
             "atk": 2500,
             "def": 2000,
             "eraGender": "Male",
-            "desc": "Reveal this card in your hand: Both players reveal the top card of their Deck and shuffle it back; if your card's Level >= opponent's (Spell/Trap = 0), Summon this card and draw 1, else send this card to GY. Start of Battle Phase: Other monsters you control cannot attack, and this card gains half their combined ATK until end of turn. If this card destroys a monster by battle: Gain half its original ATK and (once per turn) attack again.",
-            "abilities": [
-              {
-                "id": "revealSummon",
-                "eraEvent": "reveal",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "KaiserRevealSummon"
-                  }
-                ]
-              },
-              {
-                "id": "battleBoost",
-                "eraEvent": "battle_boost",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "Battle",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "KaiserBattleBoost"
-                  }
-                ]
-              },
-              {
-                "id": "destroyBoost",
-                "eraEvent": "destroy_boost",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Destroyed",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "KaiserDestroyBoost"
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ② effects of \"Twin Dosukebe Ecchi Kaiser\" once per turn.\n① During your Main Phase: You can reveal this card in your hand; both players reveal the top card of their Deck and shuffle it back (Spells/Traps count as Level 0). If your revealed card's Level/Rank/Link is greater than or equal to your opponent's, Normal Summon this card without Tributing and draw 1 card; otherwise, send this card to the GY.\n② At the start of your Battle Phase: You can make other monsters you control unable to attack this turn, and this card gains half the combined ATK of all other face-up monsters you control until the end of this turn.\n③ If this card destroys a monster by battle: This card permanently gains half that monster's original ATK, and the first time this effect activates each turn, this card can make a second attack in a row.",
+            "abilities": []
           },
           {
             "id": 39614,
@@ -495,44 +157,8 @@
             "generatedCards": [
               139614
             ],
-            "desc": "If Summoned: Generate 1 'Lewd Parasite Paracide' into the opponent's Deck and shuffle it. If added from Deck to hand: Gain 400 LP and Special Summon this card.",
-            "abilities": [
-              {
-                "id": "parasite",
-                "eraEvent": "parasite",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "ParasidoteGenerate"
-                  }
-                ]
-              },
-              {
-                "id": "drawSummon",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Added",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 400
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ② effects of \"Parasidote Wasp\" once per turn.\n① If this card is Normal or Special Summoned: You can generate 1 \"Lewd Parasite Paracide\" into your opponent's Deck and shuffle it, then place 1 \"Parasite\" Continuous Spell from your Deck or GY face-up in your Spell & Trap Zone.\n② If this card is added from your Deck to your hand: Gain 400 LP, and Special Summon this card in Attack Position.\n③ While this Special Summoned card is in the Monster Zone, Level 2 or lower \"Parasite Paracide\", \"Lewd Parasite Paracide\", and \"Needle Burrower\" your opponent controls cannot be used as material for a Special Summon and cannot be targeted for attacks.",
+            "abilities": []
           },
           {
             "id": 139614,
@@ -547,37 +173,11 @@
             "level": 2,
             "atk": 0,
             "def": 0,
-            "desc": "Generated by 'Parasidote Wasp'. If added to hand: Place this card in your S&T Zone. If sent to GY: Shuffle it back into the Deck.",
-            "abilities": [
-              {
-                "id": "drawParasite",
-                "eraEvent": "parasite_draw",
-                "from": "Hand",
-                "timing": "Trigger",
-                "on": "Added",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "BackRow"
-                  }
-                ]
-              },
-              {
-                "id": "recycle",
-                "from": "Graveyard",
-                "timing": "Trigger",
-                "on": "SentToGrave",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Deck"
-                  }
-                ]
-              }
+            "desc": "This card's name is also treated as \"Parasite Paracide\".\n① While this card is face-up on the field, if \"Parasite Paracide\" or \"Needle Burrower\" activates its effect: Inflict pleasure damage.\n② If this card is added from the Deck to the hand: Place this card face-up in your Spell & Trap Zone as a Continuous Spell.\n③ While this card is face-up in your Spell & Trap Zone (not equipped), if you Special Summon a non-Insect monster: Equip this card to 1 face-up non-Insect monster you control. The equipped monster becomes Insect, and if it is not a \"Parasite\" monster, its effects are negated and it cannot attack.\n④ If this card is sent to the GY: Shuffle all \"Lewd Parasite Paracide\" in your GY into the Deck.\n⑤ Your opponent cannot target this card with card effects.",
+            "abilities": [],
+            "typeline": [
+              "Effect",
+              "Persistent"
             ]
           },
           {
@@ -586,6 +186,7 @@
             "name": "Tempting Kunoichi",
             "type": "Effect Monster",
             "tags": [
+              "Ninja",
               "E.R.A"
             ],
             "race": "Warrior",
@@ -594,59 +195,8 @@
             "atk": 2200,
             "def": 2200,
             "eraGender": "Female",
-            "desc": "Send this card from your hand to the GY: Add 1 Female Warrior monster from your Deck to your hand, except 'Tempting Kunoichi'. Banish this card from your GY: Take control of 1 Male monster your opponent controls.",
-            "abilities": [
-              {
-                "id": "search",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Hand",
-                  "self": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "eraGender": "Female",
-                        "race": "Warrior",
-                        "exceptId": 39660
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "seduce",
-                "eraEvent": "seduce",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Male",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ② effects of \"Tempting Kunoichi\" once per turn.\n① During your Main Phase: You can send this card from your hand to the GY; you can add 1 female Warrior monster from your Deck to your hand, except \"Tempting Kunoichi\".\n② During your Main Phase: You can banish this card from your GY; take control of 1 male monster your opponent controls.",
+            "abilities": []
           },
           {
             "id": 39669,
@@ -654,6 +204,7 @@
             "name": "Parasite Device Mailfactor",
             "type": "Effect Monster",
             "tags": [
+              "Machina",
               "Parasite",
               "E.R.A"
             ],
@@ -662,86 +213,8 @@
             "level": 1,
             "atk": 500,
             "def": 0,
-            "desc": "Discard this card: Destroy 1 Machine monster on the field and add 1 Genderless DARK Machine monster from your Deck to your hand, except 'Parasite Device Mailfactor'. From GY: Take control of 1 opponent's Machine monster and equip this card to it (+500 ATK).",
-            "abilities": [
-              {
-                "id": "discardSearch",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Hand",
-                  "self": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Discard",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "race": "Machine"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Graveyard",
-                    "reason": "Destroy"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "ifSuccess": true,
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "eraGender": "Genderless",
-                        "race": "Machine",
-                        "attribute": "DARK",
-                        "exceptId": 39669
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "hijack",
-                "eraEvent": "hijack",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "race": "Machine"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  },
-                  {
-                    "$type": "Equip",
-                    "use": "Target",
-                    "ifSuccess": true
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Attack",
-                    "amount": 500,
-                    "duration": "WhileSource",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ② effects of \"Parasite Device Mailfactor\" once per turn.\n① During your Main Phase: You can discard this card; destroy 1 Machine monster card on the field, and if you do, add 1 genderless Machine monster from your Deck to your hand, except \"Parasite Device Mailfactor\".\n② During your Main Phase, if this card is in your GY: You can take control of 1 face-up Machine monster your opponent controls and equip this card to it (+500 ATK). If this card leaves the field, destroy the equipped monster.",
+            "abilities": []
           },
           {
             "id": 39670,
@@ -758,72 +231,8 @@
             "atk": 1550,
             "def": 1550,
             "eraGender": "Female",
-            "desc": "Discard this card: Send up to 2 Female Zombie monsters from your Deck to the GY, except 'Alluring Vampire Lady'. Banish this card from your GY: Special Summon 1 Male monster from your opponent's GY to your field.",
-            "abilities": [
-              {
-                "id": "mill",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Hand",
-                  "self": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Discard",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "eraGender": "Female",
-                        "race": "Zombie",
-                        "exceptId": 39670
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "eraGender": "Female",
-                        "race": "Zombie",
-                        "exceptId": 39670
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "reviveMale",
-                "eraEvent": "revive_male",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "target": {
-                  "zone": "Graveyard",
-                  "side": "Opponent",
-                  "filter": {
-                    "eraGender": "Male",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use each of the ① and ② effects of \"Alluring Vampire Lady\" once per turn.\n① During your Main Phase: You can discard this card; you can send up to 2 female Zombie monsters with different names from your Deck to the GY, except \"Alluring Vampire Lady\".\n② During your Main Phase: You can banish this card from your GY; Special Summon 1 male monster from your opponent's GY to your field, and if you do, it is treated as a Zombie \"Vampire\" monster.",
+            "abilities": []
           },
           {
             "id": 59539,
@@ -852,7 +261,7 @@
               79847,
               79848
             ],
-            "desc": "1 Level 4 or lower Cyberse monster. If Link Summoned: Banish 1 card from hand/GY; add 1 'Maliss' card from Deck to hand. Once per turn, while in GY when a Spell activates: Generate 1 random 'Mind Control' Spell into opponent's Deck and draw 1. Your End Phase: Negate opponent's face-up monsters and set their ATK to 0 (and banish their S/Ts if you control a 'Maliss' monster).",
+            "desc": "1 Level 4 or lower Cyberse monster\nYou can only Special Summon \"E.R.ANSOM Maliss <P> Burble Dropper\" once per turn. You can only use its ② effect up to thrice per turn.\n① If this card is Link Summoned: You can banish 1 card from your hand or GY, and if you do, add 1 \"Maliss\" card from your Deck to your hand.\n② While this card is in your GY, if a Spell Card or effect resolves: Generate 1 random \"MC\" Normal Spell into your Deck, then draw 1 card.\n③ During your End Phase, while this card is on the field, in the GY, or banished: Your opponent chooses 1 of these effects to apply (or BOTH if you control a \"Maliss\" monster):\n● All monsters you control have their ATK become 0 and their effects negated.\n● Banish all Spells/Traps you control.",
             "recipe": {
               "kind": "Link",
               "min": 1,
@@ -870,68 +279,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "linkSearch",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "cost": {
-                  "zone": "Hand",
-                  "also": [
-                    "Graveyard"
-                  ]
-                },
-                "payTo": "Banished",
-                "payAs": "Banish",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Maliss"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "ransom",
-                "eraEvent": "ransom",
-                "from": "Graveyard",
-                "limit": "CopyTurn",
-                "timing": "Response",
-                "respondsToType": "Spell Card",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "BurbleDropperGenerateMC"
-                  }
-                ]
-              },
-              {
-                "id": "endPhase",
-                "eraEvent": "end_phase",
-                "from": "Monster",
-                "alternateFrom": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "BurbleDropperEndPhase"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 59880,
@@ -949,7 +297,7 @@
             "linkRating": 1,
             "linkMarkers": 2,
             "eraGender": "Male",
-            "desc": "1 monster. Once per turn: Place 1 'Nightmare Training Room' from your hand or Deck (or generate one from outside the Deck) face-up in your S&T Zone.",
+            "desc": "1 monster\nCan only be Link Summoned while your opponent's LP is 0 or less.\n① During your Main Phase, if you control fewer than 3 \"Nightmare Training Room\": You can send up to 1 other card from your Spell & Trap Zone to the GY, and place 1 \"Nightmare Training Room\" from your hand or Deck (or generated from outside the Deck) face-up in your Spell & Trap Zone.\n② This card's ATK becomes the original ATK of the monster used as its Link Material.\n③ While this card is in the Monster Zone, remove the pleasure damage decay cap of \"Nightmare Training Room\".",
             "recipe": {
               "kind": "Link",
               "min": 1,
@@ -966,20 +314,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "placeRoom",
-                "eraEvent": "place_room",
-                "from": "Monster",
-                "limit": "CopyTurn",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "NightmareTrainerPlaceRoom"
-                  }
-                ]
-              }
-            ],
+            "abilities": [],
             "generatedCards": [
               79608
             ]
@@ -999,7 +334,7 @@
             "linkRating": 1,
             "linkMarkers": 2,
             "eraGender": "Female",
-            "desc": "1 'E.R.A' monster. If Link Summoned: Take control of 1 face-up Female monster your opponent controls. When opponent activates an effect: Tribute 1 other Female monster you control; this card cannot be destroyed this turn.",
+            "desc": "1 \"E.R.A\" monster\nYou can only use each of the ① and ② effects of \"Alluring Songstress Mermaid\" once per turn.\n① If this card is Link Summoned: You can have your opponent Special Summon 1 female monster from their Deck, then you can take control of 1 female monster your opponent controls.\n② When your opponent activates a card or effect (Quick Effect): You can Tribute 1 other female monster you control; \"E.R.A\" cards you control cannot be destroyed by card effects until the end of this turn.",
             "recipe": {
               "kind": "Link",
               "min": 1,
@@ -1017,58 +352,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "steal",
-                "eraEvent": "steal",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  }
-                ]
-              },
-              {
-                "id": "protect",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Response",
-                "opponentResponse": true,
-                "cost": {
-                  "zone": "Monster",
-                  "excludeSelf": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "payTo": "Graveyard",
-                "payAs": "Tribute",
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Source",
-                    "change": "ProtectDestruction",
-                    "duration": "Turn"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 59891,
@@ -1086,7 +370,7 @@
             "linkRating": 2,
             "linkMarkers": 6,
             "eraGender": "Male",
-            "desc": "2 monsters with different names, including an 'E.R.A' monster. If Link Summoned: Special Summon 1 Female monster from your opponent's GY to your field.",
+            "desc": "2 monsters with different names, including an \"E.R.A\" monster\nYou can only use each of the ① and ② effects of \"Alluring Imp Goblin\" once per turn.\n① If this card is Link Summoned: You can Special Summon 1 female monster from your opponent's GY to your field.\n② When your opponent activates a card or effect while you control a female monster (Quick Effect): You can immediately after this effect resolves, Link Summon 1 \"E.R.A\" Link Monster using monsters you control.",
             "recipe": {
               "kind": "Link",
               "min": 2,
@@ -1114,33 +398,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "reviveOppFemale",
-                "eraEvent": "revive",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "target": {
-                  "zone": "Graveyard",
-                  "side": "Opponent",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 59892,
@@ -1157,7 +415,7 @@
             "linkRating": 3,
             "linkMarkers": 7,
             "eraGender": "Futanari",
-            "desc": "2+ monsters with different names, including an 'E.R.A' monster. If Link Summoned: Equip 1 Female monster from opponent's field or GY to this card. When opponent activates an effect: Send 1 Female monster from your S&T Zone to the GY; negate the activation and destroy it.",
+            "desc": "2+ monsters with different names, including an \"E.R.A\" monster\nYou can only use each of the ① and ② effects of \"Alluring Dark Beast Bicorn\" once per turn.\n① If this card is Link Summoned: You can equip 1 female monster from your opponent's field or GY to this card. If this card would be destroyed by battle or card effect, you can send that equipped card to the GY instead.\n② When your opponent activates a card or effect (Quick Effect): You can send 1 female card from your Spell & Trap Zone to the GY; negate the activation, and if you do, destroy it.",
             "recipe": {
               "kind": "Link",
               "min": 2,
@@ -1185,56 +443,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "equipFemale",
-                "eraEvent": "capture",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "target": {
-                  "zone": "Monster",
-                  "also": [
-                    "Graveyard"
-                  ],
-                  "side": "Opponent",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Equip",
-                    "use": "Target"
-                  }
-                ]
-              },
-              {
-                "id": "negate",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Response",
-                "opponentResponse": true,
-                "cost": {
-                  "zone": "BackRow",
-                  "filter": {
-                    "eraGender": "Female"
-                  }
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Negate",
-                    "activation": true,
-                    "destroy": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 59920,
@@ -1251,7 +460,7 @@
             "linkRating": 1,
             "linkMarkers": 2,
             "eraGender": "Female",
-            "desc": "1 monster. If Link Summoned: Add 1 'Brainwash Alteration' from your Deck to your hand.",
+            "desc": "1 monster whose original owner is your opponent\nYou can only use each of the ① and ② effects of \"Brain Pod\" once per turn.\n① If this card is Link Summoned: You can add 1 \"Brainwash Alteration\" from your Deck to your hand, then Special Summon 1 monster from your opponent's GY to your opponent's field, with its effects negated.\n② If an \"E.R.A\" Continuous Spell/Trap you control would be destroyed by a card effect, you can banish this card from your field or GY instead.",
             "recipe": {
               "kind": "Link",
               "min": 1,
@@ -1268,31 +477,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "searchBrainwash",
-                "eraEvent": "brainwash",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Brainwash"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79490,
@@ -1305,41 +490,7 @@
               "E.R.A"
             ],
             "desc": "For the rest of this duel you cannot activate monster effects from hand; place 1 arousal counter on yourself, and Special Summon 1 'Lust-Carving Succubus' from hand/Deck/GY if you control no monsters (or boost one you control by +500/+500). Banish from GY and discard 1 'Contract of Lust-Carving': Draw 1.",
-            "abilities": [
-              {
-                "id": "contract",
-                "eraEvent": "contract",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "ContractIncubusApply"
-                  }
-                ]
-              },
-              {
-                "id": "gyDraw",
-                "from": "Graveyard",
-                "selfBanish": true,
-                "cost": {
-                  "zone": "Hand",
-                  "filter": {
-                    "cardId": 79490
-                  }
-                },
-                "payTo": "Graveyard",
-                "payAs": "Discard",
-                "steps": [
-                  {
-                    "$type": "Draw",
-                    "count": 1
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79491,
@@ -1352,47 +503,7 @@
               "E.R.A"
             ],
             "desc": "Strike the opponent duelist (narrates Dark Duel attack stub) and inflict 500 damage. During your Standby Phase, if you control 'Nightmare Trainer' or 'Nightmare Training Room': Return this card from GY to hand.",
-            "abilities": [
-              {
-                "id": "whip",
-                "eraEvent": "whip",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "NightmareWhipBurn"
-                  }
-                ]
-              },
-              {
-                "id": "recover",
-                "from": "Graveyard",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "Standby",
-                "ownTurn": true,
-                "requires": {
-                  "zone": "Monster",
-                  "also": [
-                    "BackRow"
-                  ],
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "Nightmare"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79520,
@@ -1405,43 +516,7 @@
               "E.R.A"
             ],
             "desc": "Inspect opponent's Extra Deck, Deck, and hand; if E.R.A cards are found, send 1 card each from their EX/Deck/hand to GY (with body-check event). Banish from GY: Add 1 'MAPPO' card from Deck to hand.",
-            "abilities": [
-              {
-                "id": "inspect",
-                "eraEvent": "inspect",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "BodyCheckInspect"
-                  }
-                ]
-              },
-              {
-                "id": "searchMappo",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "MAPPO"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79549,
@@ -1452,32 +527,8 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 Female or Male monster in opponent's GY: Banish it and negate same-name monster effects this turn.",
-            "abilities": [
-              {
-                "id": "calledAnus",
-                "eraEvent": "called",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "timing": "Fast",
-                "target": {
-                  "zone": "Graveyard",
-                  "side": "Opponent",
-                  "filter": {
-                    "eraGender": "AnyGender",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "CalledByAnusResolve"
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only use the ② effect of \"Called by the Anus\" up to thrice per turn.\n① Activate 1 of these effects:\n● Target 1 gendered card in your opponent's GY; banish it, and negate the effects of cards with that name until the end of the next turn.\n● When your opponent chains the effect of a gendered card in their hand to your card or effect: Negate that effect, banish that card from their hand, and negate the effects of cards with that name until the end of the next turn.\n② During your Main Phase, if this card is in your GY: You can return the card banished by this card to your opponent's GY, and if you do, add this card to your hand. For the rest of this duel, \"Called by the Anus\" can only target cards with that name.",
+            "abilities": []
           },
           {
             "id": 79600,
@@ -1488,39 +539,8 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Equip only to a face-up Female monster opponent controls. It loses 700 ATK.",
-            "abilities": [
-              {
-                "id": "equip",
-                "eraEvent": "beads",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Equip",
-                    "use": "Target"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Attack",
-                    "amount": -700,
-                    "duration": "WhileSource"
-                  }
-                ]
-              }
-            ]
+            "desc": "Equip only to a face-up female monster on the field.\n① The equipped monster cannot attack.\n② Each time your opponent activates a card or effect, the equipped monster permanently loses 700 ATK.\n③ If the equipped monster's ATK becomes 0 by this effect, destroy it and inflict damage to its controller equal to its original ATK.",
+            "abilities": []
           },
           {
             "id": 79601,
@@ -1532,38 +552,7 @@
               "E.R.A"
             ],
             "desc": "Equip only to a face-up Female monster. It gains 1000 ATK.",
-            "abilities": [
-              {
-                "id": "equip",
-                "eraEvent": "blessing_futa",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Equip",
-                    "use": "Target"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Attack",
-                    "amount": 1000,
-                    "duration": "WhileSource"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79602,
@@ -1575,44 +564,7 @@
               "E.R.A"
             ],
             "desc": "Equip only to a face-up Female monster. It loses 700 ATK and cannot be destroyed.",
-            "abilities": [
-              {
-                "id": "equip",
-                "eraEvent": "kiss",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Equip",
-                    "use": "Target"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Attack",
-                    "amount": -700,
-                    "duration": "WhileSource"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "ProtectDestruction",
-                    "duration": "WhileSource"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79603,
@@ -1624,67 +576,7 @@
               "E.R.A"
             ],
             "desc": "Equipped monster gains 500 ATK/DEF and cannot be targeted or destroyed. If this card is destroyed: Return it from GY to hand.",
-            "abilities": [
-              {
-                "id": "equip",
-                "eraEvent": "lust_mark",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Equip",
-                    "use": "Target"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Attack",
-                    "amount": 500,
-                    "duration": "WhileSource"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Defense",
-                    "amount": 500,
-                    "duration": "WhileSource"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "PreventTarget",
-                    "duration": "WhileSource"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "ProtectDestruction",
-                    "duration": "WhileSource"
-                  }
-                ]
-              },
-              {
-                "id": "recover",
-                "from": "Graveyard",
-                "timing": "Trigger",
-                "on": "Destroyed",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79604,
@@ -1696,29 +588,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 Spell/Trap opponent controls; destroy it.",
-            "abilities": [
-              {
-                "id": "updraft",
-                "eraEvent": "updraft",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "timing": "Fast",
-                "target": {
-                  "zone": "BackRow",
-                  "side": "Opponent"
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Graveyard",
-                    "reason": "Destroy"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79605,
@@ -1730,35 +600,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 face-up monster on the field: Add 1 monster from your Deck to your hand.",
-            "abilities": [
-              {
-                "id": "oviposition",
-                "eraEvent": "oviposition",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79606,
@@ -1770,23 +612,7 @@
               "E.R.A"
             ],
             "desc": "Pay 2000 LP: After 20 turns pass, your opponent's LP becomes 0.",
-            "abilities": [
-              {
-                "id": "countdown",
-                "eraEvent": "countdown",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "payLife": 2000,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "ClimaxCountdownStart"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79607,
@@ -1798,48 +624,7 @@
               "E.R.A"
             ],
             "desc": "If a monster you control is destroyed: Tribute 1 opponent's monster and Special Summon 1 Level 5+ monster from your hand or GY.",
-            "abilities": [
-              {
-                "id": "revenge",
-                "eraEvent": "vore",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "timing": "Trigger",
-                "on": "Destroyed",
-                "eventSide": "Mine",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent"
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Graveyard",
-                    "reason": "Tribute"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "ifSuccess": true,
-                    "choice": {
-                      "zone": "Hand",
-                      "also": [
-                        "Graveyard"
-                      ],
-                      "filter": {
-                        "monster": true,
-                        "minLevel": 5
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79608,
@@ -1851,33 +636,8 @@
               "Nightmare",
               "E.R.A"
             ],
-            "desc": "When activated: Add 1 'E.R.A' Spell/Trap from your Deck to your hand and trigger the Nightmare Training Room event.",
-            "abilities": [
-              {
-                "id": "activate",
-                "eraEvent": "training_room",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "E.R.A",
-                        "spellTrap": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "You can only activate 1 \"Nightmare Training Room\" per turn.\n① When this card is activated: You can add 1 \"E.R.A\" Spell from your Deck to your hand.\n② While this card is face-up in your Spell & Trap Zone, whenever your opponent takes damage, they also take pleasure damage equal to that damage (capped unless you control \"Nightmare Trainer\").",
+            "abilities": []
           },
           {
             "id": 79609,
@@ -1889,61 +649,7 @@
               "E.R.A"
             ],
             "desc": "Move 1 Female monster from opponent's GY to your GY. Banish this card and 1 'Change of Heart (ERA)' from GY: Add 1 Female monster from your GY to hand.",
-            "abilities": [
-              {
-                "id": "interrogate",
-                "eraEvent": "interrogate",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Graveyard",
-                  "side": "Opponent",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Graveyard"
-                  }
-                ]
-              },
-              {
-                "id": "gyRecover",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "cost": {
-                  "zone": "Graveyard",
-                  "filter": {
-                    "cardId": 79610
-                  }
-                },
-                "payTo": "Banished",
-                "payAs": "Banish",
-                "target": {
-                  "zone": "Graveyard",
-                  "side": "Mine",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79610,
@@ -1956,32 +662,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 face-up Female monster opponent controls: Take control of it.",
-            "abilities": [
-              {
-                "id": "stealFemale",
-                "eraEvent": "change_heart",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79611,
@@ -1993,38 +674,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 face-up Female monster on the field: Negate its effects and draw 1 card.",
-            "abilities": [
-              {
-                "id": "shaveHorn",
-                "eraEvent": "horn_shave",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence",
-                    "duration": "UntilLeaves"
-                  },
-                  {
-                    "$type": "Draw",
-                    "count": 1
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79612,
@@ -2036,29 +686,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 face-up opponent's monster: Place it face-up in your S&T Zone.",
-            "abilities": [
-              {
-                "id": "display",
-                "eraEvent": "display",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "BackRow"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79613,
@@ -2069,54 +697,8 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Field Spell. Once per turn: Place 1 arousal counter on yourself and either draw 1 or place 2 arousal counters on opponent. At 5+ counters, climax, send this card to GY, and clear your counters.",
-            "abilities": [
-              {
-                "id": "activate",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "BackRow"
-                  }
-                ],
-                "displayNumber": 0
-              },
-              {
-                "id": "edgeDraw",
-                "eraEvent": "edge",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "limit": "CopyTurn",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "EdgeRaceAction",
-                    "param": 0
-                  }
-                ],
-                "displayNumber": 1
-              },
-              {
-                "id": "edgePush",
-                "eraEvent": "edge",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "limit": "CopyTurn",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "EdgeRaceAction",
-                    "param": 1
-                  }
-                ],
-                "displayNumber": 1
-              }
-            ]
+            "desc": "① When this card is activated: Place 1 \"Edging Race\" from your hand, Deck, GY, or banishment face-up in your opponent's Field Zone.\n② Cannot be destroyed by card effects.\n③ Once per turn, during your Main Phase: You can place 1 Arousal Counter on yourself, then apply 1 of these effects:\n● Draw 1 card.\n● Attempt to destroy this card (if you have 7 or more Arousal Counters, climax: send this card to the GY and reset your Arousal Counters to 0).\n● Place 2 Arousal Counters on your opponent.\n④ While your opponent has more Arousal Counters than you, you take no battle damage.",
+            "abilities": []
           },
           {
             "id": 79614,
@@ -2128,31 +710,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 non-Female monster on the field: Change its gender to Female; it cannot attack this turn.",
-            "abilities": [
-              {
-                "id": "forceFem",
-                "eraEvent": "fem",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "NonFemale",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "ForceFemaleGender"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79615,
@@ -2164,32 +722,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 face-up gendered monster on the field: Negate its effects until end of turn.",
-            "abilities": [
-              {
-                "id": "soulSwap",
-                "eraEvent": "swap",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "timing": "Fast",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "AnyGender",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "SoulSwapLock"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79616,
@@ -2201,39 +734,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 Female monster in either GY: Special Summon it to your field with effects negated (treated as Zombie).",
-            "abilities": [
-              {
-                "id": "desecrate",
-                "eraEvent": "desecrate",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "target": {
-                  "zone": "Graveyard",
-                  "side": "Either",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence",
-                    "duration": "UntilLeaves",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79618,
@@ -2245,22 +746,7 @@
               "E.R.A"
             ],
             "desc": "Look at opponent's hand and choose 1 card: If Female, add it to your hand; otherwise return it to Deck and both players draw 1.",
-            "abilities": [
-              {
-                "id": "sentry",
-                "eraEvent": "steal_female",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "LewdSentryInspect"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79619,
@@ -2271,24 +757,8 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Field Spell. Activate by paying half your LP.",
-            "abilities": [
-              {
-                "id": "activate",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "payHalf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "BackRow"
-                  }
-                ]
-              }
-            ]
+            "desc": "Activate by paying half your LP. Your opponent cannot activate cards or effects in response to this card's activation or effects.\n① Once per turn, when a genderless monster activates an effect: Negate the activation, and if you do, place it on the bottom of its owner's Deck.\n② All face-up genderless monsters on the field have their ATK and DEF become 0.",
+            "abilities": []
           },
           {
             "id": 79620,
@@ -2300,39 +770,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 Female you control and 1 Male opponent controls: Randomly either take control of the Male or destroy it and boost your Female by half its original ATK.",
-            "abilities": [
-              {
-                "id": "honeypot",
-                "eraEvent": "honeypot",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "requires": {
-                  "zone": "Monster",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Male",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "SubmissiveHoneyPot"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79621,
@@ -2344,23 +782,7 @@
               "E.R.A"
             ],
             "desc": "Trigger the timed touch-only Pot of Lust event on your opponent; draw 2 cards if they climax, otherwise banish up to 3 cards from your Extra Deck.",
-            "abilities": [
-              {
-                "id": "lustPot",
-                "eraEvent": "lust_pot",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "PotOfLust"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79622,
@@ -2372,50 +794,7 @@
               "E.R.A"
             ],
             "desc": "Add up to 2 Female monsters from either GY to your hand, then lose 1200 LP.",
-            "abilities": [
-              {
-                "id": "slaveMarket",
-                "eraEvent": "market",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Either",
-                      "filter": {
-                        "eraGender": "Female",
-                        "monster": true
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Either",
-                      "filter": {
-                        "eraGender": "Female",
-                        "monster": true
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -1200
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79623,
@@ -2427,28 +806,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 face-up monster you control: Permanently rewrite its owner to yourself.",
-            "abilities": [
-              {
-                "id": "negotiate",
-                "eraEvent": "hostage",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Mine",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "HostageNegotiation"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79624,
@@ -2460,40 +818,7 @@
               "E.R.A"
             ],
             "desc": "Declare Female or Male: Special Summon 1 random monster of that gender from the loaded catalog onto opponent's field in Defense Position (cannot be destroyed by battle).",
-            "abilities": [
-              {
-                "id": "slotFemale",
-                "eraEvent": "slot",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "GirlsSlotSummon",
-                    "param": 0
-                  }
-                ]
-              },
-              {
-                "id": "slotMale",
-                "eraEvent": "slot",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "GirlsSlotSummon",
-                    "param": 1
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79630,
@@ -2505,39 +830,7 @@
               "E.R.A"
             ],
             "desc": "Continuous Spell. Triggers the No Underwear Zone exposure event; sent to GY during opponent's End Phase.",
-            "abilities": [
-              {
-                "id": "activate",
-                "eraEvent": "no_panties",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "BackRow"
-                  }
-                ]
-              },
-              {
-                "id": "expire",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "opponentTurn": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Graveyard"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79631,
@@ -2549,39 +842,7 @@
               "E.R.A"
             ],
             "desc": "Continuous Spell. Triggers the Forced Dance Zone exposure event; sent to GY during opponent's End Phase.",
-            "abilities": [
-              {
-                "id": "activate",
-                "eraEvent": "forced_dance",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "BackRow"
-                  }
-                ]
-              },
-              {
-                "id": "expire",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "opponentTurn": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Graveyard"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79637,
@@ -2593,45 +854,7 @@
               "E.R.A"
             ],
             "desc": "If opponent controls a monster: Draw 3 cards, then discard 2 cards.",
-            "abilities": [
-              {
-                "id": "honeyDraw",
-                "eraEvent": "honey_trap",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "requires": {
-                  "zone": "Monster",
-                  "side": "Opponent"
-                },
-                "steps": [
-                  {
-                    "$type": "Draw",
-                    "count": 3
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "reason": "Discard",
-                    "choice": {
-                      "zone": "Hand"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "reason": "Discard",
-                    "choice": {
-                      "zone": "Hand"
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79650,
@@ -2643,38 +866,7 @@
               "E.R.A"
             ],
             "desc": "Equip only to a face-up Female monster. It gains 1000 ATK.",
-            "abilities": [
-              {
-                "id": "equip",
-                "eraEvent": "glass_dress",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Equip",
-                    "use": "Target"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Attack",
-                    "amount": 1000,
-                    "duration": "WhileSource"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79655,
@@ -2687,31 +879,7 @@
               "E.R.A"
             ],
             "desc": "When activated: You can add 1 'Change of Heart (ERA)' from your GY to your hand.",
-            "abilities": [
-              {
-                "id": "activate",
-                "eraEvent": "brainwash_alt",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "filter": {
-                        "tag": "BrainwashTarget"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79667,
@@ -2723,35 +891,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 Female monster in your hand, GY, or S&T Zone: Draw floor((target's granted permissions + relationship obedience) / 3) cards.",
-            "abilities": [
-              {
-                "id": "sellSpirit",
-                "eraEvent": "sell",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Hand",
-                  "also": [
-                    "Graveyard",
-                    "BackRow"
-                  ],
-                  "side": "Mine",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "SpiritSellerDraw"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79668,
@@ -2763,40 +903,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 face-up Female monster on the field: Add 1 'E.R.A' card from your Deck to your hand.",
-            "abilities": [
-              {
-                "id": "prepEra",
-                "eraEvent": "prep",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "E.R.A"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79669,
@@ -2808,58 +915,7 @@
               "E.R.A"
             ],
             "desc": "Add 1 Female monster from either Deck to your hand, then lose 1000 LP. Banish 1 Female monster you control: Return this card from GY to hand.",
-            "abilities": [
-              {
-                "id": "ruleSearch",
-                "eraEvent": "rule_event",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "side": "Either",
-                      "filter": {
-                        "eraGender": "Female",
-                        "monster": true
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -1000
-                  }
-                ]
-              },
-              {
-                "id": "gyRecover",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Monster",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "payTo": "Banished",
-                "payAs": "Banish",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79670,
@@ -2871,46 +927,7 @@
               "E.R.A"
             ],
             "desc": "Draw 2 cards. End Phase: Banish 1 Female card from either GY; return this card from GY to hand.",
-            "abilities": [
-              {
-                "id": "rescue",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Draw",
-                    "count": 2
-                  }
-                ]
-              },
-              {
-                "id": "gyRecover",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "cost": {
-                  "zone": "Graveyard",
-                  "side": "Either",
-                  "filter": {
-                    "eraGender": "Female"
-                  }
-                },
-                "payTo": "Banished",
-                "payAs": "Banish",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79671,
@@ -2924,83 +941,7 @@
               "E.R.A"
             ],
             "desc": "Treated as 'Toon World'. Pay 1000 LP: Generate 1 'Comic Hand' or 1 'P-Toon Bookmark' (179671/279671/379671) into your hand.",
-            "abilities": [
-              {
-                "id": "activate",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "BackRow"
-                  }
-                ],
-                "displayNumber": 0
-              },
-              {
-                "id": "genComicHand",
-                "eraEvent": "generate",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "payLife": 1000,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "PornToonGenerate",
-                    "param": 0
-                  }
-                ],
-                "displayNumber": 1
-              },
-              {
-                "id": "genBookmarkWife",
-                "eraEvent": "generate",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "payLife": 1000,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "PornToonGenerate",
-                    "param": 1
-                  }
-                ],
-                "displayNumber": 1
-              },
-              {
-                "id": "genBookmarkBitch",
-                "eraEvent": "generate",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "payLife": 1000,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "PornToonGenerate",
-                    "param": 2
-                  }
-                ],
-                "displayNumber": 1
-              },
-              {
-                "id": "genBookmarkChain",
-                "eraEvent": "generate",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "payLife": 1000,
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "PornToonGenerate",
-                    "param": 3
-                  }
-                ],
-                "displayNumber": 1
-              }
-            ],
+            "abilities": [],
             "generatedCards": [
               179671,
               279671,
@@ -3018,51 +959,7 @@
               "E.R.A"
             ],
             "desc": "Generated by 'Porno Toon World'. While you control 'Toon World', equip to an opponent's Female monster: Take control of it and make it untargetable.",
-            "abilities": [
-              {
-                "id": "equip",
-                "eraEvent": "bookmark_wife",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "requires": {
-                  "zone": "BackRow",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "ToonWorld"
-                  }
-                },
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  },
-                  {
-                    "$type": "Equip",
-                    "use": "Target",
-                    "ifSuccess": true
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "PreventTarget",
-                    "duration": "WhileSource",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 279671,
@@ -3074,72 +971,7 @@
               "E.R.A"
             ],
             "desc": "Generated by 'Porno Toon World'. While you control 'Toon World', equip to an opponent's Female monster: Take control of it and make it untargetable. OPT pay 1000 LP: Give 1 monster you control +1000 ATK.",
-            "abilities": [
-              {
-                "id": "equip",
-                "eraEvent": "bookmark_bitch",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "requires": {
-                  "zone": "BackRow",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "ToonWorld"
-                  }
-                },
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  },
-                  {
-                    "$type": "Equip",
-                    "use": "Target",
-                    "ifSuccess": true
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "PreventTarget",
-                    "duration": "WhileSource",
-                    "ifSuccess": true
-                  }
-                ]
-              },
-              {
-                "id": "boost",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "limit": "NameTurn",
-                "payLife": 1000,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Mine",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Attack",
-                    "amount": 1000,
-                    "duration": "UntilLeaves"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 379671,
@@ -3151,51 +983,7 @@
               "E.R.A"
             ],
             "desc": "Generated by 'Porno Toon World'. While you control 'Toon World', equip to opponent's Female monster: Take control of it (untargetable); OPT Special Summon 1 Female from opponent's Deck/GY to their field (negated).",
-            "abilities": [
-              {
-                "id": "equip",
-                "eraEvent": "bookmark_chain",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "requires": {
-                  "zone": "BackRow",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "ToonWorld"
-                  }
-                },
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  },
-                  {
-                    "$type": "Equip",
-                    "use": "Target",
-                    "ifSuccess": true
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "PreventTarget",
-                    "duration": "WhileSource",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79672,
@@ -3207,30 +995,7 @@
               "E.R.A"
             ],
             "desc": "When opponent activates a card or effect: Negate the activation, destroy it, and inflict 1000 damage.",
-            "abilities": [
-              {
-                "id": "penetrate",
-                "eraEvent": "penetrate",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "timing": "Response",
-                "opponentResponse": true,
-                "steps": [
-                  {
-                    "$type": "Negate",
-                    "activation": true,
-                    "destroy": true
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -1000,
-                    "opponent": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79673,
@@ -3242,33 +1007,7 @@
               "E.R.A"
             ],
             "desc": "When activated: You can add 1 Futanari monster from your Deck to your hand. Futanari monsters you control gain 500 ATK.",
-            "abilities": [
-              {
-                "id": "activate",
-                "eraEvent": "futa_stone",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "optional": true,
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "eraGender": "Futanari",
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ],
+            "abilities": [],
             "auras": [
               {
                 "kind": "AttackBonus",
@@ -3292,56 +1031,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 face-up opponent's monster: Negate its effects this turn, and you can take control of it. Banish from GY: Return 1 'Parasite' card from your S&T Zone to hand.",
-            "abilities": [
-              {
-                "id": "violate",
-                "eraEvent": "violate",
-                "from": "BackRow",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence",
-                    "duration": "Turn"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster",
-                    "optional": true
-                  }
-                ],
-                "play": true
-              },
-              {
-                "id": "gyBounce",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "target": {
-                  "zone": "BackRow",
-                  "side": "Mine",
-                  "filter": {
-                    "tag": "Parasite"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99600,
@@ -3353,33 +1043,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 face-up Female monster on the field: Negate its effects.",
-            "abilities": [
-              {
-                "id": "strip",
-                "eraEvent": "strip",
-                "from": "BackRow",
-                "dispose": true,
-                "timing": "Fast",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence",
-                    "duration": "UntilLeaves"
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99601,
@@ -3391,35 +1055,7 @@
               "E.R.A"
             ],
             "desc": "When an opponent's monster declares an attack: Negate the effects of all face-up Female monsters opponent controls this turn.",
-            "abilities": [
-              {
-                "id": "hypnoForce",
-                "eraEvent": "hypno_force",
-                "from": "BackRow",
-                "dispose": true,
-                "timing": "Trigger",
-                "on": "Attack",
-                "eventSide": "Opponent",
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "All",
-                    "change": "Silence",
-                    "duration": "Turn",
-                    "choice": {
-                      "zone": "Monster",
-                      "side": "Opponent",
-                      "faceUp": true,
-                      "filter": {
-                        "eraGender": "Female",
-                        "monster": true
-                      }
-                    }
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99602,
@@ -3430,37 +1066,8 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Discard 1 card and target 1 Female monster on the field: Lock it (unaffected/battle-proof/negated/no material) and generate 1 'Release Button (TSP)' into your hand.",
-            "abilities": [
-              {
-                "id": "timeStop",
-                "eraEvent": "timestop",
-                "from": "BackRow",
-                "dispose": true,
-                "timing": "Fast",
-                "cost": {
-                  "zone": "Hand"
-                },
-                "payTo": "Graveyard",
-                "payAs": "Discard",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "TimeStopLock"
-                  }
-                ],
-                "play": true
-              }
-            ],
+            "desc": "① Discard 1 card, then target 1 face-up female monster on the field; it becomes unaffected by other card effects, cannot be destroyed by battle, cannot attack, cannot change its battle position, has its effects negated, and cannot be Tributed or used as material for a Special Summon. Also, generate 1 \"Release Button (TSP)\" into your hand.",
+            "abilities": [],
             "generatedCards": [
               199602
             ]
@@ -3474,32 +1081,7 @@
               "E.R.A"
             ],
             "desc": "Generated by 'Time Stop Switch (T.S.P)'. Can be activated from hand on either turn (vanishes after activation): Release 1 monster locked by 'Time Stop Switch'.",
-            "abilities": [
-              {
-                "id": "releaseTsp",
-                "eraEvent": "release",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "timing": "Fast",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "TimeStopRelease"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99603,
@@ -3510,41 +1092,8 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Continuous Trap. Enhance all Female monsters you control with either +1000 ATK or targeting protection while this card is face-up.",
-            "abilities": [
-              {
-                "id": "surgeryAtk",
-                "eraEvent": "surgery",
-                "from": "BackRow",
-                "continuous": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "DnaSurgeryApply",
-                    "param": 0
-                  }
-                ],
-                "play": true,
-                "displayNumber": 1
-              },
-              {
-                "id": "surgeryTarget",
-                "eraEvent": "surgery",
-                "from": "BackRow",
-                "continuous": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "DnaSurgeryApply",
-                    "param": 1
-                  }
-                ],
-                "play": true,
-                "displayNumber": 1
-              }
-            ]
+            "desc": "You can only control 1 \"DNA Enhancement Surgery\".\n① Activate by declaring 1 of the following modes; while this card is face-up, all face-up female monsters you control become that Attribute/Type and gain that effect:\n● LIGHT Machine: Unaffected by Spell effects.\n● DARK Fiend: Gains 1000 ATK.\n● EARTH Plant: Unaffected by other Trap effects.\n● WATER Aqua: Cannot be destroyed by battle.\n● FIRE Dragon: Cannot be targeted by your opponent's card effects.\n● WIND Beast: Cannot be destroyed by battle or card effects.",
+            "abilities": []
           },
           {
             "id": 99604,
@@ -3556,25 +1105,7 @@
               "E.R.A"
             ],
             "desc": "When opponent activates a monster effect (can be activated from hand): Negate that activation.",
-            "abilities": [
-              {
-                "id": "stripBare",
-                "eraEvent": "strip_bare",
-                "from": "BackRow",
-                "alternateFrom": "Hand",
-                "dispose": true,
-                "timing": "Response",
-                "opponentResponse": true,
-                "response": "Monster",
-                "steps": [
-                  {
-                    "$type": "Negate",
-                    "activation": true
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99605,
@@ -3585,49 +1116,8 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Can be activated the turn it is Set. On activation: Inflict 800 damage. Once per opponent's turn: Set 1 'E.R.A' Trap from your Deck.",
-            "abilities": [
-              {
-                "id": "activate",
-                "from": "BackRow",
-                "continuous": true,
-                "allowSetTurn": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": -800,
-                    "opponent": true
-                  }
-                ],
-                "play": true
-              },
-              {
-                "id": "factorySet",
-                "eraEvent": "factory",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "limit": "CopyTurn",
-                "timing": "Fast",
-                "opponentTurn": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "BackRow",
-                    "reason": "Set",
-                    "faceDown": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "E.R.A",
-                        "type": "Trap Card"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "Can be activated the turn it was Set. You can only use each of the ① and ② effects of \"E.R.A Trap Factory\" once per turn.\n① During your turn: You can return 3 \"E.R.A\" Normal Traps from your GY to the bottom of your Deck, then draw 1 card.\n② During your opponent's turn: You can Set 1 \"E.R.A\" Normal Trap directly from your Deck. It can be activated the turn it is Set.\n③ Each time your \"E.R.A\" Normal Trap resolves, inflict 800 damage to your opponent.",
+            "abilities": []
           },
           {
             "id": 99606,
@@ -3639,22 +1129,7 @@
               "E.R.A"
             ],
             "desc": "Swap Male <-> Female on all face-up monsters on the field, then send all unchanged monsters to the GY.",
-            "abilities": [
-              {
-                "id": "karma",
-                "eraEvent": "karma",
-                "from": "BackRow",
-                "dispose": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "GenderSwapKarma"
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99607,
@@ -3666,22 +1141,7 @@
               "E.R.A"
             ],
             "desc": "Each player returns up to 6 cards from opponent's GY to Deck; opponent gains 500 LP per card returned and the player draws 1 card per 2 cards returned.",
-            "abilities": [
-              {
-                "id": "superZ",
-                "eraEvent": "superz",
-                "from": "BackRow",
-                "dispose": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "SuperZCycle"
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99608,
@@ -3693,28 +1153,7 @@
               "E.R.A"
             ],
             "desc": "Target 1 monster on the field: Banish it.",
-            "abilities": [
-              {
-                "id": "cramped",
-                "eraEvent": "cramped",
-                "from": "BackRow",
-                "dispose": true,
-                "timing": "Fast",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either"
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Banished",
-                    "reason": "Banish"
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99610,
@@ -3723,33 +1162,12 @@
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
+              "Hole",
               "MagicOnahole",
               "E.R.A"
             ],
             "desc": "When an opponent's Male monster declares an attack: Inflict 1500 damage to your opponent.",
-            "abilities": [
-              {
-                "id": "onahole",
-                "eraEvent": "onahole",
-                "from": "BackRow",
-                "dispose": true,
-                "timing": "Trigger",
-                "on": "Attack",
-                "eventSide": "Opponent",
-                "eventFilter": {
-                  "eraGender": "Male",
-                  "monster": true
-                },
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": -1500,
-                    "opponent": true
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99611,
@@ -3758,37 +1176,12 @@
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
+              "Hole",
               "MagicOnahole",
               "E.R.A"
             ],
             "desc": "Set 1 'Magic Onahole' from your Deck or GY.",
-            "abilities": [
-              {
-                "id": "setOnahole",
-                "from": "BackRow",
-                "dispose": true,
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "BackRow",
-                    "reason": "Set",
-                    "faceDown": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "also": [
-                        "Graveyard"
-                      ],
-                      "filter": {
-                        "cardId": 99610
-                      }
-                    }
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99620,
@@ -3800,66 +1193,7 @@
               "E.R.A"
             ],
             "desc": "Send 1 Female monster from hand/field to GY: Target 1 non-Female monster; change its gender to Female, set its ATK/DEF to 0 and negate its effects until End Phase, then you can revive 1 Female from GY.",
-            "abilities": [
-              {
-                "id": "mothFem",
-                "eraEvent": "fem_trap",
-                "from": "BackRow",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "cost": {
-                  "zone": "Hand",
-                  "also": [
-                    "Monster"
-                  ],
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "NonFemale",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "MothTrapFem"
-                  }
-                ],
-                "play": true
-              },
-              {
-                "id": "gyRecover",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "cost": {
-                  "zone": "Monster",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "payTo": "Hand",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 99650,
@@ -3868,40 +1202,11 @@
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
+              "Hole",
               "E.R.A"
             ],
-            "desc": "When opponent Summons a Female monster: Target 1 face-up Female monster they control; lock it in DEF (negated, no material), gain 1000 LP, and destroy the card if it reaches 5 ticks (keeping the character).",
-            "abilities": [
-              {
-                "id": "sensoryHole",
-                "eraEvent": "sensory",
-                "from": "BackRow",
-                "dispose": true,
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSide": "Opponent",
-                "eventFilter": {
-                  "eraGender": "Female",
-                  "monster": true
-                },
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "SensoryDeprivationTick"
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "desc": "① When your opponent Normal or Special Summons a female monster(s): Change it to Defense Position, it cannot change its battle position, its effects are negated, and it cannot be used as material for a Special Summon.\n② At the start of each Main Phase while that monster remains on the field (even if it is unaffected by Trap effects): You gain 1000 LP, and after this effect has applied 5 times (3 times if it is unaffected by Trap effects), remove that monster from the duel.",
+            "abilities": []
           },
           {
             "id": 99655,

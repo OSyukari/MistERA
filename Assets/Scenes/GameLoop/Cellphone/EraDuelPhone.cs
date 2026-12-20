@@ -242,7 +242,7 @@ public abstract partial class scr_Menu_DuelCanvas
         delete.gameObject.SetActive(false);
     }
 
-    private void DrawSetupDeck(int seatIndex, DuelDecks.Entry deck, bool blocked, bool randomOnlineDeck = false)
+    private void DrawSetupDeck(int seatIndex, DuelDecks.Entry deck, bool blocked, bool random = false, bool online = false)
     {
         var seat = SetupCanvas.Seat(seatIndex);
         void Section(RectTransform titleRow, string label)
@@ -260,19 +260,26 @@ public abstract partial class scr_Menu_DuelCanvas
         TrimStrip(seat.extraCards);
         TrimStrip(seat.sideCards);
 
-        if (randomOnlineDeck)
+        void PickManual()
         {
-            BindButton(seat.playerRow, seat.selectDeckButton,
-                DuelText("random_online_deck_button"),
-                null,
-                DuelText("random_online_deck_hint"));
-            return;
+            if (seatIndex == 1) Session.SetRandomDeck(false, practice);
+            OpenDeckSelect(seatIndex);
         }
-
         BindButton(seat.playerRow, seat.selectDeckButton,
             string.Format(DuelText("deck_button"), deck?.name ?? DuelText("unbound")),
-            blocked ? null : (System.Action)(() => OpenDeckSelect(seatIndex)),
-            blocked ? DuelText("ongoing") : deck == null ? null : DeckTooltip(deck, status: DuelDeckStatus(deck)));
+            blocked || online ? null : (System.Action)PickManual,
+            blocked ? DuelText("ongoing") : deck == null ? null : DeckTooltip(deck, status: DuelDeckStatus(deck)),
+            toggled: seatIndex == 1 ? !random : (bool?)null);
+        if (seatIndex == 1)
+        {
+            void PickRandom()
+            {
+                if (!online) Session.SetRandomDeck(true, practice);
+                RefreshSetupPage();
+            }
+            BindButton(seat.playerRow, SetupCanvas.settings.randomDeckButton, DuelText("random_online_deck_button"),
+                blocked ? null : (System.Action)PickRandom, DuelText("random_online_deck_hint"), toggled: random);
+        }
     }
 
     private string DuelDeckStatus(DuelDecks.Entry deck)
@@ -327,9 +334,35 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     // A duel lists no opponent at index 0, Random Online Opponent (BOT) at index 1, then campaign characters by ID.
-    // Practice lists the CPU strengths.
+    private readonly List<(string id, int identity, string name)> practiceBots = new();
+    private int selectedBot;
+
+    private void LoadPracticeBots()
+    {
+        if (practiceBots.Count == 0)
+        {
+            var seen = new HashSet<string>();
+            foreach (var card in DuelCatalog.Current.AllCards)
+            {
+                int identity = EraDuelActors.Identity(card);
+                string id = EraDuelActors.Character(identity);
+                if (string.IsNullOrEmpty(id) || !seen.Add(id)) continue;
+                var template = scr_System_Serializer.current.MasterList.Character_Bases.GetByID(id);
+                if (template != null) practiceBots.Add((id, identity, template.FullName));
+            }
+            practiceBots.Sort((a, b) => string.Compare(a.name, b.name, System.StringComparison.CurrentCulture));
+        }
+        selectedBot = practiceBots.FindIndex(bot => bot.id == Session.practiceBotBaseID);
+    }
+
+    private Character_Trainable SetupOpponent()
+    {
+        if (!practice) return Session.onlineRandomOpponent ? null : SelectedOpponent();
+        return selectedBot < 0 ? null : EraDuelActors.Resident(practiceBots[selectedBot].identity);
+    }
+
     private const int RandomOnlineOptionIndex = 1;
-    private TMP_Dropdown opponentDropdown;
+    private TMP_Dropdown opponentDropdown, difficultyDropdown;
     private readonly List<Character_Trainable> opponentOptions = new List<Character_Trainable>();
     private static readonly Comparer<Character_Trainable> ByRefID =
         Comparer<Character_Trainable>.Create((a, b) => a.RefID.CompareTo(b.RefID));
@@ -342,13 +375,13 @@ public abstract partial class scr_Menu_DuelCanvas
             opponentDropdown = settings.opponentSelect;
             opponentDropdown.onValueChanged.AddListener(index =>
             {
-                // The CPU strength is a saved preference and does not change the setup.
+                if (!DuelScreen || duelPage != DuelPage.Setup) return;
                 if (practice)
                 {
-                    SetPracticeBotLevel(index);
+                    Session.SetPracticeBot(index == 0 ? null : practiceBots[index - 1].id);
+                    RefreshSetupPage();
                     return;
                 }
-                if (!DuelScreen || duelPage != DuelPage.Setup) return;
                 if (index == RandomOnlineOptionIndex)
                 {
                     Session.onlineRandomOpponent = true;
@@ -362,15 +395,34 @@ public abstract partial class scr_Menu_DuelCanvas
                 RefreshSetupPage();
             });
         }
+        if (settings.difficultySelect != difficultyDropdown)
+        {
+            difficultyDropdown = settings.difficultySelect;
+            settings.difficultySelect.onValueChanged.AddListener(index =>
+            {
+                if (practice && duelPage == DuelPage.Setup) SetPracticeBotLevel(index);
+            });
+        }
+        ClearRows(settings.opponentLabelRow);
+        AddRow(settings.opponentLabelRow, DuelText("choose_opponent"));
+        var difficulty = settings.difficultySelect;
+        difficulty.gameObject.SetActive(true);
+        var levels = new List<string>();
+        int level = PracticeBotOptions(levels);
+        difficulty.ClearOptions();
+        difficulty.AddOptions(levels);
+        difficulty.SetValueWithoutNotify(practice ? level : System.Array.IndexOf(PracticeBotLevels, MistEra.Duels.Ocg.OcgBotLevel.Medium));
+        difficulty.interactable = practice && !blocked;
+
         opponentDropdown.gameObject.SetActive(true);
         if (practice)
         {
-            var levels = new List<string>();
-            int level = PracticeBotOptions(levels);
-            opponentDropdown.interactable = true;
+            var bots = new List<string> { DuelText("bot") };
+            foreach (var bot in practiceBots) bots.Add(bot.name);
+            opponentDropdown.interactable = !blocked;
             opponentDropdown.ClearOptions();
-            opponentDropdown.AddOptions(levels);
-            opponentDropdown.SetValueWithoutNotify(level);
+            opponentDropdown.AddOptions(bots);
+            opponentDropdown.SetValueWithoutNotify(selectedBot + 1);
             return;
         }
         opponentOptions.Clear();
@@ -401,7 +453,7 @@ public abstract partial class scr_Menu_DuelCanvas
         opponentDropdown.SetValueWithoutNotify(selectedIndex);
     }
 
-    private void DrawFirstTurn(bool practice)
+    private void DrawFirstTurn(bool practice, bool blocked)
     {
         // Name the duelist who goes first; keep the seat label until an opponent is picked.
         bool onlineRandom = !practice && Session.onlineRandomOpponent;
@@ -409,7 +461,7 @@ public abstract partial class scr_Menu_DuelCanvas
         string label = first != null ? string.Format(DuelText("first_named"), first.FullName)
             : DuelText((practice || onlineRandom) && firstChoice == 1 ? "cpu" : "first" + firstChoice);
         BindButton(SetupCanvas.settings.settingsRoot, SetupCanvas.settings.firstTurnButton, label,
-            () => { firstChoice = (firstChoice + 1) % 3; DrawFirstTurn(practice); });
+            blocked ? null : (System.Action)(() => { Session.SetFirstChoice((firstChoice + 1) % 3, practice); DrawFirstTurn(practice, false); }));
     }
 
     // Use the same selected identities for the tooltip and actual assignment.
@@ -446,22 +498,24 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var setup = SetupCanvas;
         bool onlineRandom = !practice && Session.onlineRandomOpponent;
+        bool randomDeck = onlineRandom || Session.randomDeck;
+        if (practice) LoadPracticeBots();
         var opponent = practice || onlineRandom ? null : SelectedOpponent();
         AddRow(setup.seat0.seatNameRow, duelPlayer.FullName);
         AddRow(setup.seat1.seatNameRow, onlineRandom ? DuelText("random_online_opponent")
-            : practice ? DuelText("bot") : opponent?.FullName ?? DuelText("choose_opponent"));
+            : practice ? (selectedBot < 0 ? DuelText("bot") : practiceBots[selectedBot].name) : opponent?.FullName ?? DuelText("choose_opponent"));
         artwork.BeginPage();
         DrawSetupDeck(0, first, blocked);
-        DrawSetupDeck(1, onlineRandom ? null : second, blocked || onlineRandom, randomOnlineDeck: onlineRandom);
+        DrawSetupDeck(1, randomDeck ? null : second, blocked, randomDeck, onlineRandom);
         artwork.KeepSetupCards();
         artwork.Trim();
         DrawOpponentSelect(opponent, blocked);
         DrawDuelConfig(blocked);
-        DrawFirstTurn(practice);
-        bool ready = onlineRandom
+        DrawFirstTurn(practice, blocked);
+        bool ready = randomDeck
             ? first?.Playable(duelRule, duelBan) == true
             : first?.Playable(duelRule, duelBan) == true && second?.Playable(duelRule, duelBan) == true;
-        int tournamentPoolCount = onlineRandom && EnsureOcgLibrary()
+        int tournamentPoolCount = randomDeck && EnsureOcgLibrary()
             ? TournamentDecks.PlayableCount(MistEra.Duels.Ocg.OcgDuelHost.Supports)
             : 0;
         // No hot seat for now: every duel plays against the bot, so both use the practice hint.
@@ -470,24 +524,24 @@ public abstract partial class scr_Menu_DuelCanvas
         if (!ready)
         {
             hints.Add(DuelText("need_deck"));
-            foreach (var deck in onlineRandom ? new[] { first } : new[] { first, second })
+            foreach (var deck in randomDeck ? new[] { first } : new[] { first, second })
                 if (deck != null && !deck.Playable(duelRule, duelBan))
                     hints.Add(deck.name + " · " + DuelDeckStatus(deck));
         }
         if (!practice && !onlineRandom && opponent == null) hints.Add(DuelText("need_opponent"));
-        if (onlineRandom)
+        if (randomDeck)
         {
             hints.Add(tournamentPoolCount > 0
                 ? string.Format(DuelText("online_pool_hint"), tournamentPoolCount)
                 : DuelText("no_tournament_decks"));
         }
         if (dark) hints.Add(DuelText("reflect_hint"));
-        bool canRunOnline = true;
+        bool canStart = true;
         if (ready)
         {
             var unsupported = new List<int>();
-            bool useOcg = onlineRandom ? CanStartOcgDuelDeck(first, unsupported) : CanStartOcgDuel(first, second, unsupported);
-            canRunOnline = !onlineRandom || (useOcg && tournamentPoolCount > 0);
+            bool useOcg = randomDeck ? CanStartOcgDuelDeck(first, unsupported) : CanStartOcgDuel(first, second, unsupported);
+            canStart = !randomDeck || (useOcg && tournamentPoolCount > 0);
             string hostLabel = DuelText(useOcg ? "host_ocg" : "host_legacy");
             AddRow(setup.headerPanel, hostLabel);
             hints.Add(hostLabel);
@@ -503,7 +557,7 @@ public abstract partial class scr_Menu_DuelCanvas
         hints.Add(string.Format(DuelText("auto_player"), duelPlayer.FullName));
         if (ready)
         {
-            CollectDuelCards(first, onlineRandom ? null : second);
+            CollectDuelCards(first, randomDeck ? null : second);
             var existing = new List<string>();
             var created = new List<string>();
             foreach (var (card, name, temporary) in duelRoster.PreviewAssignments(duelCards))
@@ -524,9 +578,9 @@ public abstract partial class scr_Menu_DuelCanvas
             }
         }
         System.Action start = null;
-        if (ready && !blocked && (onlineRandom ? canRunOnline : (practice || opponent != null)))
-            start = onlineRandom
-                ? (System.Action)(() => PrepareOnlineRandomDuel(first, dark))
+        if (ready && !blocked && canStart && (onlineRandom || practice || opponent != null))
+            start = randomDeck
+                ? (System.Action)(() => PrepareRandomDuel(first, dark))
                 : () => PrepareDuel(first, second, practice, dark);
         BindButton(setup.settings.settingsRoot, setup.settings.startDuelButton, DuelText(blocked ? "ongoing" : "start"),
             start, string.Join("\n", hints), conflict: blocked);
@@ -548,7 +602,7 @@ public abstract partial class scr_Menu_DuelCanvas
             var second = SelectedDeck(1);
             bool onlineRandom = !practice && Session.onlineRandomOpponent;
             bool dark = (first?.hasEraCards == true && first.Playable(duelRule, duelBan)) ||
-                        (!onlineRandom && second?.hasEraCards == true && second.Playable(duelRule, duelBan));
+                        (!onlineRandom && !Session.randomDeck && second?.hasEraCards == true && second.Playable(duelRule, duelBan));
             AddRow(setup.headerPanel, dark ? DuelText(practice ? "dark_practice_title" : "dark_title")
                 : LocalizeDictionary.QueryThenParse(practice ? "phone_app_practice" : "phone_app_duel"));
             // While the other mode's duel runs, the session stays on its Match page. Draw the setup regardless.
@@ -752,7 +806,7 @@ public abstract partial class scr_Menu_DuelCanvas
         ShowDuelPage(DuelPage.Setup);
     }
 
-    private void PrepareOnlineRandomDuel(DuelDecks.Entry first, bool dark)
+    private void PrepareRandomDuel(DuelDecks.Entry first, bool dark)
     {
         var campaign = scr_System_CampaignManager.current;
         if (campaign.ActiveDuel != null || campaign.ActiveOcgDuelHost != null) return;
@@ -770,29 +824,33 @@ public abstract partial class scr_Menu_DuelCanvas
             ShowDuelPage(DuelPage.Setup);
             return;
         }
+        var opponent = SetupOpponent();
+        if (opponent == null && (practice ? selectedBot >= 0 : !Session.onlineRandomOpponent)) return;
         string firstJson = first.MatchJson(duelRule);
         decks[0] = DuelCatalog.Current.FromJson(firstJson);
         decks[1] = null;
         CollectDuelCards(first, null);
         duelRoster.BindDuelist(0, duelPlayer.RefID);
-        duelRoster.BindDuelist(1, -1);
+        duelRoster.BindDuelist(1, opponent?.RefID ?? -1);
         try
         {
             duelRoster.Prepare(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary);
-            foreach (var actor in duelRoster.CardActors()) campaign.WakeInReserve(actor);
-            if (TryStartOcgDuelWithOpponentDeck(first, tDeck.main, tDeck.extra, tDeck.DisplayName, practice: false, dark: dark))
+            if (practice && !dark) duelRoster.IsolatePractice(campaign.CreatePracticeCopy);
+            Session.SetParticipantsAwake(campaign, true);
+            if (TryStartOcgDuelWithOpponentDeck(first, tDeck.main, tDeck.extra,
+                !practice && Session.onlineRandomOpponent ? tDeck.DisplayName : null, practice, dark, opponent))
             {
                 logPage = 0;
                 debugHistory = false;
                 ShowDuelPage(DuelPage.Match);
                 return;
             }
-            foreach (var actor in duelRoster.CardActors()) campaign.ParkInReserve(actor);
+            Session.SetParticipantsAwake(campaign, false);
             duelRoster.Release(campaign.RemoveDuelActor);
         }
         catch
         {
-            foreach (var actor in duelRoster.CardActors()) campaign.ParkInReserve(actor);
+            Session.SetParticipantsAwake(campaign, false);
             duelRoster.Release(campaign.RemoveDuelActor);
             throw;
         }
@@ -803,17 +861,17 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var campaign = scr_System_CampaignManager.current;
         if (campaign.ActiveDuel != null || campaign.ActiveOcgDuelHost != null) return;
-        var opponent = practice ? null : SelectedOpponent();
         duelLibrary = DuelDecks.List(deckChoice[0], deckChoice[1]);
         if (!first.Playable(duelRule, duelBan) || !second.Playable(duelRule, duelBan) ||
-            SelectedDeck(0)?.json != first.json || SelectedDeck(1)?.json != second.json ||
-            (!practice && opponent == null))
+            SelectedDeck(0)?.json != first.json || SelectedDeck(1)?.json != second.json)
         {
             library = null;
             libraryCards.Clear();
             ShowDuelPage(DuelPage.Setup);
             return;
         }
+        var opponent = SetupOpponent();
+        if (opponent == null && (!practice || selectedBot >= 0)) return;
         string firstJson = first.MatchJson(duelRule), secondJson = second.MatchJson(duelRule);
         decks[0] = DuelCatalog.Current.FromJson(firstJson);
         decks[1] = DuelCatalog.Current.FromJson(secondJson);
@@ -826,7 +884,7 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 duelRoster.Prepare(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary);
                 if (practice && !dark) duelRoster.IsolatePractice(campaign.CreatePracticeCopy);
-                foreach (var actor in duelRoster.CardActors()) campaign.WakeInReserve(actor);
+                Session.SetParticipantsAwake(campaign, true);
                 if (TryStartOcgDuel(first, second, practice, dark, opponent))
                 {
                     logPage = 0;
@@ -834,12 +892,12 @@ public abstract partial class scr_Menu_DuelCanvas
                     ShowDuelPage(DuelPage.Match);
                     return;
                 }
-                foreach (var actor in duelRoster.CardActors()) campaign.ParkInReserve(actor);
+                Session.SetParticipantsAwake(campaign, false);
                 duelRoster.Release(campaign.RemoveDuelActor);
             }
             catch
             {
-                foreach (var actor in duelRoster.CardActors()) campaign.ParkInReserve(actor);
+                Session.SetParticipantsAwake(campaign, false);
                 duelRoster.Release(campaign.RemoveDuelActor);
                 throw;
             }
@@ -851,7 +909,7 @@ public abstract partial class scr_Menu_DuelCanvas
             duelRoster.Prepare(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary);
             if (!dark) duelRoster.IsolatePractice(campaign.CreatePracticeCopy);
             // Reserved characters play in place: awake for the duel, dormant again in ReleaseDuelActors.
-            foreach (var actor in duelRoster.CardActors()) campaign.WakeInReserve(actor);
+            Session.SetParticipantsAwake(campaign, true);
             duelHost = new EraDuelHost(decks[0], decks[1], duelRoster,
                 deckChoice[0], deckChoice[1], practice, dark,
                 firstChoice == 2 ? Random.Range(0, 2) : firstChoice,
@@ -862,7 +920,7 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         catch
         {
-            foreach (var actor in duelRoster.CardActors()) campaign.ParkInReserve(actor);
+            Session.SetParticipantsAwake(campaign, false);
             duelRoster.Release(campaign.RemoveDuelActor);
             throw;
         }

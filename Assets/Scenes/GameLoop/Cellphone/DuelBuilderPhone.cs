@@ -400,7 +400,7 @@ public abstract partial class scr_Menu_DuelCanvas
         selectedDeckRow = row;
         row.Toggle(true, true);
         row.Validate();
-        if (!liveBuilder) deckChoice[duelSeat] = deck.key;
+        if (!liveBuilder) Session.SelectDeck(duelSeat, deck.key, practice);
         // A picker can open previewing a deck that is not yet the seat's deck.
         if (librarySelection == deck) return;
         librarySelection = deck;
