@@ -114,7 +114,9 @@ inline bool check_playerid(int32_t playerid) {
 #define TYPE_SPSUMMON		0x2000000	//
 #define TYPE_LINK			0x4000000	//
 
-#define TYPES_EXTRA_DECK	(TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK)
+#define TYPE_HYPERDIMENSION 0x8000000
+#define TYPE_EPHEMERAL      0x10000000 // generated card that vanishes on Monster Zone exit
+#define TYPES_EXTRA_DECK	(TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_LINK | TYPE_HYPERDIMENSION)
 
 //Attributes
 #define ATTRIBUTES_COUNT	7
@@ -250,6 +252,7 @@ inline bool check_playerid(int32_t playerid) {
 #define QUERY_LSCALE		0x200000
 #define QUERY_RSCALE		0x400000
 #define QUERY_LINK			0x800000
+#define QUERY_ERA_ART		0x1000000 // optional stored identity and artwork override
 
 //Link markers
 #define LINK_MARKER_BOTTOM_LEFT		0x001

@@ -1,0 +1,935 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_179556_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "179556"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "milk"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "apSegmentLines": [
+                  "ed_179556_milk",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_179556_interrupt",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "179556"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "interrupt"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_eraduel_breast_training",
+                "apSegmentLines": [
+                  "ed_179556_interrupt"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_eraduel_breast_training",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_179557_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "179557"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "milk"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "apSegmentLines": [
+                  "ed_179557_milk",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_179557_interrupt",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "179557"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "interrupt"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_eraduel_breast_training",
+                "apSegmentLines": [
+                  "ed_179557_interrupt"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_eraduel_breast_training",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_179558_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "179558"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "milk"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "apSegmentLines": [
+                  "ed_179558_milk",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_179558_interrupt",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "179558"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "interrupt"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_eraduel_breast_training",
+                "apSegmentLines": [
+                  "ed_179558_interrupt"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_eraduel_breast_training",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_179559_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "179559"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "milk"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_B",
+                "apSegmentLines": [
+                  "ed_179559_milk",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_179559_interrupt",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "179559"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "interrupt"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_eraduel_breast_training",
+                "apSegmentLines": [
+                  "ed_179559_interrupt"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_eraduel_breast_training",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_99555_size",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "99555"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "size"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_eraduel_breast_training",
+                "apSegmentLines": [
+                  "ed_99555_size"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_eraduel_breast_training",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  }
+}

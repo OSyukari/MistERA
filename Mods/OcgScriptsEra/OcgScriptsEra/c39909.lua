@@ -1,5 +1,6 @@
 --ィークギア・リビルドテックノイド (MadMachine Rebuild Technoid)
 function c39909.initial_effect(c)
+	Era.MachineEnd(c)
 	c:EnableReviveLimit()
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	aux.AddFusionProcMix(c,true,true,c39909.mat1,c39909.mat2)
@@ -80,6 +81,7 @@ function c39909.exsop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.Release(g1,REASON_EFFECT)==2 and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0 then
 		if Duel.SpecialSummon(c,0,tp,tp,true,false,POS_FACEUP)>0 then
 			c:CompleteProcedure()
+			if tc:GetFlagEffect(ERA_FLAG_ORIGIN_CODE)>0 then Era.MachineIntake(c,tc) end
 		end
 	end
 end
@@ -146,6 +148,7 @@ function c39909.upcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE)
 	local g=Duel.SelectMatchingCard(tp,c39909.uprel,tp,LOCATION_MZONE,0,1,1,c,e,tp)
 	e:SetLabel(g:GetFirst():GetLevel())
+	e:SetLabelObject(g:GetFirst())
 	Duel.Release(g,REASON_COST)
 end
 function c39909.uptg(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -160,6 +163,7 @@ function c39909.upop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,c39909.upfilter,tp,LOCATION_DECK,0,1,1,nil,e,tp,lv)
 	local tc=g:GetFirst()
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
+		Era.MachineIntake(tc,e:GetLabelObject())
 		Era.Trigger(c,"upgrade",tc,0,c)
 	end
 end

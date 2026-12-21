@@ -61,8 +61,9 @@ function s.shop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local ec=c:GetEquipTarget()
 	Duel.NegateAttack()
+	local shattered=false
 	if c:IsRelateToEffect(e) then
-		Duel.Destroy(c,REASON_EFFECT)
+		shattered=Duel.Destroy(c,REASON_EFFECT)>0
 	end
 	if ec and ec:IsFaceup() and ec:IsLocation(LOCATION_MZONE) then
 		if ec:IsCanChangePosition() then
@@ -76,6 +77,7 @@ function s.shop(e,tp,eg,ep,ev,re,r,rp)
 		local e2=e1:Clone()
 		e2:SetCode(EFFECT_DISABLE_EFFECT)
 		ec:RegisterEffect(e2)
+		if shattered then Era.SetStatus(ec,ERA_FLAG_NAKED) end
 		Era.Trigger(c,"glass_dress",ec,1,c)
 	end
 end

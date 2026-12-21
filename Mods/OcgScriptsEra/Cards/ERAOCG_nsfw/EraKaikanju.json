@@ -1,0 +1,308 @@
+{
+  "Cards": {
+    "modules": {
+      "EraKaikanju": {
+        "order": 362,
+        "data": [
+          {
+            "id": 39890,
+            "eraocgId": 39890,
+            "name": "Familiar of the Kaikan Maiden",
+            "type": "Effect Monster",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "tuner": true,
+            "typeline": [
+              "Tuner",
+              "Effect"
+            ],
+            "desc": "Each numbered effect once per name per turn. ① Send this card from hand to GY to add a Kaikanju Spell/Trap from Deck. ② If your opponent controls a non-Maiden female monster, return this from GY to hand, then you may shuffle a Maiden from GY into the Deck.",
+            "abilities": []
+          },
+          {
+            "id": 39891,
+            "eraocgId": 39891,
+            "name": "Jaoak, Kaikanju of Brute Force",
+            "type": "Effect Monster",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Fiend",
+            "attribute": "EARTH",
+            "level": 7,
+            "atk": 2500,
+            "def": 2000,
+            "eraGender": "Male",
+            "desc": "① and ③ each once per name per turn. ① Quick Effect, if your opponent controls a female monster, discard another Kaikanju card (waived if they control a Kaikan Maiden) to Special Summon this from hand. No further hand Special Summons this turn. ② When battling a female, awaken until turn end, gaining 1500 ATK and inflicting no battle damage. While awakened, place females it destroys by battle in the opposing back row as Plants. ③ During either Main Phase spend 2 Malice Counters from either field to target and destroy an opposing non-Maiden card and gain 500 ATK.",
+            "abilities": []
+          },
+          {
+            "id": 39892,
+            "eraocgId": 39892,
+            "name": "Jablob, Kaikanju of Sludge",
+            "type": "Effect Monster",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Fiend",
+            "attribute": "WATER",
+            "level": 7,
+            "atk": 2000,
+            "def": 2500,
+            "eraGender": "Male",
+            "desc": "Each numbered effect once per name per turn. ① Quick Effect, if your opponent controls a female monster, discard another Kaikanju card (waived if they control a Kaikan Maiden) to Special Summon this from hand. No further hand Special Summons this turn. ② Target an opposing female monster, negate it until turn end and awaken for this turn. While awakened, place females it destroys by battle in the opposing back row as Plants. ③ When a monster is Special Summoned, spend 2 Malice Counters from either field to target an opposing non-Maiden monster. Negate it until turn end and halve its ATK.",
+            "abilities": []
+          },
+          {
+            "id": 39893,
+            "eraocgId": 39893,
+            "name": "Jaroper, Kaikanju of Binding",
+            "type": "Effect Monster",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Fiend",
+            "attribute": "WIND",
+            "level": 7,
+            "atk": 3000,
+            "def": 2000,
+            "eraGender": "Male",
+            "desc": "Each numbered effect once per name per turn. ① Quick Effect, if your opponent controls a female monster, discard another Kaikanju card (waived if they control a Kaikan Maiden) to Special Summon this from hand. No further hand Special Summons this turn. ② Target an opposing female monster, put her in Defense, set DEF to 0 and awaken until turn end. While awakened, place females it destroys by battle in the opposing back row as Plants. ③ When a monster is Special Summoned, spend 2 Malice Counters from either field to target an opposing non-Maiden card and return it to hand.",
+            "abilities": []
+          },
+          {
+            "id": 39894,
+            "eraocgId": 39894,
+            "name": "Jaeyes, Kaikanju of Bewitchment",
+            "type": "Effect Monster",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Fiend",
+            "attribute": "FIRE",
+            "level": 7,
+            "atk": 2000,
+            "def": 3000,
+            "eraGender": "Male",
+            "desc": "Each numbered effect once per name per turn. ① Quick Effect, if your opponent controls a female monster, discard another Kaikanju card (waived if they control a Kaikan Maiden) to Special Summon this from hand. No further hand Special Summons this turn. ② Set this card’s ATK to 0 and awaken until turn end. When battling a female, destroy her before damage calculation and place her as a Plant in the opposing back row. ③ When a monster is Special Summoned, spend 2 Malice Counters from either field to target an opposing non-Maiden monster. Banish this card until the End Phase and take control of that target until turn end.",
+            "abilities": []
+          },
+          {
+            "id": 59770,
+            "eraocgId": 59770,
+            "name": "Precelia, Kaikan Maiden",
+            "type": "Synchro Monster",
+            "archetype": "KaikanMaiden",
+            "tags": [
+              "KaikanMaiden",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 8,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "Synchro Summon to the opposing field in Attack by Tributing an opposing face-up female and your Familiar from hand or field. Take her name. ① Female, with her original ATK/DEF +500 each (minimum 2000). ② Gain 1000 ATK during damage calculation against E.R.A monsters. ③ Once per turn spend 5 Malice Counters across the fields to negate and destroy an opposing E.R.A effect other than Familiar and gain 1000 ATK. ④ Spend 5 to send an opposing E.R.A card to GY ignoring immunity.",
+            "abilities": []
+          },
+          {
+            "id": 59771,
+            "eraocgId": 59771,
+            "name": "Pleasuria, Kaikanju Queen",
+            "type": "XYZ Monster",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanMaiden",
+              "KaikanWings"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "level": 9,
+            "atk": 2500,
+            "def": 2500,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "Once per turn, Xyz Summon by sending an opposing Maiden Plant with 3+ Malice Counters to GY. Assume its name. ① Female. Gain 250 ATK/DEF per Malice Counter here. While you control a male Kaikanju, cannot be targeted or destroyed. ② Once per turn, spend 2 Malice Counters across the fields to revive a Level 7+ male Kaikanju with effects negated until turn end and put 2 counters here. Cannot attack that turn. ③ Once per turn spend 5 to negate an opposing monster effect and destroy an opposing monster. If gendered, add 2 counters here. If a Maiden, place her as a Plant in the opposing back row.",
+            "abilities": []
+          },
+          {
+            "id": 79740,
+            "eraocgId": 79740,
+            "name": "Kaikanju Plot",
+            "type": "Spell Card",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Normal",
+            "desc": "Each numbered effect once per name per turn. ① Add another Kaikanju Spell/Trap or Familiar from Deck. ② Discard a Kaikanju and banish this from GY. Your opponent Special Summons a female monster from their Deck, then you draw 1.",
+            "abilities": []
+          },
+          {
+            "id": 79741,
+            "eraocgId": 79741,
+            "name": "Kaikanju Encroachment",
+            "type": "Spell Card",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Continuous",
+            "desc": "① On activation you may add BAKIA Pleasure Plant from Deck. ② Gain 1 Malice Counter for each female Special Summoned (max 5). ③ While a female monster card is on the field and you control a Kaikanju monster, remove 3 counters here to negate and destroy an opposing Spell/Trap effect. ① and ③ each once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 79742,
+            "eraocgId": 79742,
+            "name": "BAKIA Pleasure Plant",
+            "type": "Spell Card",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Field",
+            "desc": "① On activation you may add another Kaikanju card from Deck. ② Target a Plant on either field. Place 1 Malice Counter per Level 7+ male Kaikanju you control, doubled on a Maiden or Kaikanju. Then you may add a Kaikanju monster from Deck or GY to put 1 counter here. ① and ② each once per turn. ③ Remove 1 counter here instead of effect destruction of Kaikanju cards in your back row.",
+            "abilities": []
+          },
+          {
+            "id": 79743,
+            "eraocgId": 79743,
+            "name": "Kaikanju Temptation",
+            "type": "Spell Card",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Quick-Play",
+            "desc": "Each numbered effect once per name per turn. ① Discard 1 and target a Familiar in your GY and an opposing non-Maiden card. Return that card to hand, revive an opposing female in Defense to their field with effects negated, then recover Familiar. ② Banish this from GY and target a Level 7+ male Kaikanju you control and a Plant on either field. Place 1 Malice Counter on that Plant, or 2 if it is a Maiden or Kaikanju.",
+            "abilities": []
+          },
+          {
+            "id": 79744,
+            "eraocgId": 79744,
+            "name": "Kaikanju Compulsion",
+            "type": "Spell Card",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Normal",
+            "desc": "Each numbered effect once per name per turn. ① Banish Familiar from hand. Send a face-up opposing male or genderless monster to GY and Special Summon Precelia from Extra to their field ignoring conditions, using that monster as her model. ② Banish this from GY and target a Level 7+ male Kaikanju you control and a Plant on either field. Place 1 Malice Counter on that Plant, or 2 if it is a Maiden or Kaikanju.",
+            "abilities": []
+          },
+          {
+            "id": 79745,
+            "eraocgId": 79745,
+            "name": "Wings of the Fallen Maiden",
+            "type": "Spell Card",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Normal",
+            "desc": "Each numbered effect once per name per turn. ① If your opponent controls no Maiden, discard 1. Banish a non-Maiden female from hand, Deck, Extra Deck or GY face-down and negate her name this turn. Summon Precelia to their field ignoring conditions using her as the model, then optionally summon a Level 7+ male Kaikanju from Deck. ② Quick Effect with a Level 7+ male Kaikanju in GY, banish this from GY. Choose a non-Maiden female in either GY or face-up banishment as the model and revive Pleasuria ignoring conditions. Place 2 Malice Counters on her per such male in your GY.",
+            "abilities": []
+          },
+          {
+            "id": 99615,
+            "eraocgId": 99615,
+            "name": "Kaikanju Emergency Plant",
+            "type": "Trap Card",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              199615
+            ],
+            "desc": "Each numbered effect once per name per turn. Activate from hand on your turn if you control no monsters. ① Summon an Emergency Plant Token to the opposing field in Defense, then place it in their back row as a Plant with 3 Malice Counters. ② Banish this from GY to Special Summon a Kaikanju from hand with effects negated this turn.",
+            "abilities": []
+          },
+          {
+            "id": 99616,
+            "eraocgId": 99616,
+            "name": "Kaikanju Guidance",
+            "type": "Trap Card",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A",
+              "KaikanWings"
+            ],
+            "race": "Normal",
+            "desc": "Each numbered effect once per name per turn. Activate from hand in your Main Phase if neither side has a Plant. ① Target your Kaikanju monster and an opposing female with no higher ATK or a Maiden. Destroy her and, if your monster is male, you may place her as an opposing Plant. Your monster cannot attack this turn. ② Banish this from GY and target a Level 7+ male Kaikanju you control and a Plant on either field. Place 1 Malice Counter on that Plant, or 2 if it is a Maiden or Kaikanju.",
+            "abilities": []
+          },
+          {
+            "id": 199615,
+            "eraocgId": 199615,
+            "name": "Emergency Pleasure Plant",
+            "type": "Token",
+            "archetype": "Kaikanju",
+            "tags": [
+              "Kaikanju",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "eraGender": "Female",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "typeline": [
+              "Persistent",
+              "Effect"
+            ],
+            "desc": "① In the back row at each opposing End Phase, remove a Malice Counter from this card or, if none remain, send it to the GY.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

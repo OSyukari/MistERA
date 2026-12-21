@@ -42,7 +42,7 @@ namespace MistEra.Duels
             internal int mirrorCooldown, mirrorTrigger, handMaterials;
             internal int tunerTurn, tbLock;
             internal bool continuousSpell;
-            internal bool dogmarraFemale, eraNoMaterial, seedSack;
+            internal bool dogmarraFemale, eraNoMaterial, seedSack, eraTimeStopped, eraNaked;
             internal string eraGenderOverride;
             internal int eraCounters, endBanishTurn;
             internal int hostageTurn, copiedName;
@@ -639,6 +639,8 @@ namespace MistEra.Duels
             c.tunerTurn = c.tbLock = c.handMaterials = 0;
             c.continuousSpell = false;
             c.dogmarraFemale = c.eraNoMaterial = c.seedSack = false;
+            c.eraTimeStopped = c.eraNaked = false;
+            c.eraGenderOverride = null;
             c.eraCounters = c.endBanishTurn = 0;
             c.copiedName = 0;
             c.eraActorId = 0;

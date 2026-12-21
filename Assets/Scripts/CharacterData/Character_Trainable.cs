@@ -25,6 +25,46 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 {
     public bool isTemporaryActor = false;
 
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public int tentacleBirths;
+
+    // Null is an ordinary character (including ordinary temporary actors). Zero is a clothed
+    // monster with no active effects. The bits mirror the committed ERA event snapshot.
+    const int DuelTimeStop = 1, DuelRestraint = 2, DuelMindControl = 4, DuelNaked = 8;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] int? duelStatus;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] string[] duelOutfitTags;
+
+    [JsonIgnore] internal bool HasDuelPresentation => duelStatus.HasValue;
+    [JsonIgnore] internal bool IsDuelNaked => (duelStatus.GetValueOrDefault() & DuelNaked) != 0;
+    [JsonIgnore] bool DuelTimeStopped => (duelStatus.GetValueOrDefault() & DuelTimeStop) != 0;
+
+    public void SetDuelPresentation(int status, string[] outfitTags)
+    {
+        if (outfitTags != null && Array.IndexOf(outfitTags, "naked") >= 0) status |= DuelNaked;
+        if (outfitTags != null && Array.IndexOf(outfitTags, "restrained") >= 0) status |= DuelRestraint;
+        if (outfitTags != null && Array.IndexOf(outfitTags, "mindcontrolled") >= 0) status |= DuelMindControl;
+        duelStatus = status;
+        duelOutfitTags = outfitTags == null || outfitTags.Length == 0 ? null : outfitTags;
+        if (IsDuelNaked && duelOutfitTags != null && Array.IndexOf(duelOutfitTags, "naked") < 0)
+            duelOutfitTags = null;
+        // An effect may also have changed the anatomy without advancing the campaign clock.
+        InvalidateActorTags();
+        Portrait?.InvalidateGeneratedAssetCache();
+    }
+
+    internal void AppendDuelOutfitTags(List<string> tags)
+    {
+        if (duelOutfitTags != null) tags.AddRange(duelOutfitTags);
+        else if (IsDuelNaked) tags.Add("naked");
+    }
+
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    private MistEra.Duels.CardInstance playerMonster;
+    [JsonIgnore] public MistEra.Duels.CardOverrides PlayerCardOverrides =>
+        (playerMonster ??= new MistEra.Duels.CardInstance(MistEra.Duels.DeckCatalog.PlayerCardId))
+            .overrides ??= new MistEra.Duels.CardOverrides();
+    [JsonIgnore] internal MistEra.Duels.CardOverrides SavedCardOverrides => playerMonster?.overrides;
+
     /// <summary>
     /// ID of the Manageable_WorkerPool this character is a fallback worker of, or empty for ordinary
     /// characters. Cleared automatically once they stop being a member of that pool (e.g. recruited).
@@ -248,7 +288,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// Return true if character is locked inside a furniture
     /// </summary>
     [JsonIgnore] public bool isRestrained { get { 
-            return furnitureLockInstance != null;
+            return (duelStatus.GetValueOrDefault() & DuelRestraint) != 0 || furnitureLockInstance != null;
         } }
     [JsonIgnore]
     public bool isImprisoned
@@ -296,6 +336,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     {
         get
         {
+            if ((duelStatus.GetValueOrDefault() & DuelMindControl) != 0) return true;
             if (CurrentJob != null && CurrentJob is Job_Sex_Group && (CurrentJob as Job_Sex_Group).isActorGettingRaped(this.RefID)) return true;
             return false;
         }
@@ -365,8 +406,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
     [JsonIgnore] public bool CanActInTimeStop { get { return this.RefID == 0; } }
     public bool MovedInTimeStop = false;
-    [JsonIgnore] public bool isTimeStopped { get { return scr_System_Time.current.TimeStopStrict && !CanActInTimeStop; } }
-    [JsonIgnore] public bool isTimeStoppedLoose { get { return scr_System_Time.current.TimeStop && !CanActInTimeStop; } }
+    [JsonIgnore] public bool isTimeStopped => DuelTimeStopped || (scr_System_Time.current.TimeStopStrict && !CanActInTimeStop);
+    [JsonIgnore] public bool isTimeStoppedLoose => DuelTimeStopped || (scr_System_Time.current.TimeStop && !CanActInTimeStop);
 
     /// <summary>
     /// This field is empty in chara data, if chara data is re-deserealized then this field need to be manually copied
@@ -481,9 +522,14 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     }
 
     [JsonProperty] protected SkillManager _Skills = null;
+    // Reconnected by the active roster on use, after load has reparented local managers.
+    [NonSerialized, JsonIgnore] internal Character_Trainable DuelIdentity;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] internal int? DuelSourceRef;
+    [JsonIgnore] internal Character_Trainable SocialIdentity => DuelIdentity ?? this;
     [JsonIgnore] public SkillManager Skills{
         get
         {
+            if (DuelIdentity is Character_Trainable identity) return identity.Skills;
             if (_Skills == null) _Skills = new SkillManager(this); 
             return _Skills;
         }
@@ -1297,7 +1343,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         UtilityEX.GetAPsFrom(this, out List<ActionPackage> aps);
         foreach (var ap in aps)
         {
-            if (ap is ActionPackage_Sex)
+            // Instant events (including vibration pulses) finish before they leave the job's action lists.
+            if (ap is ActionPackage_Sex && ap.Duration > 0)
             {
                 reason = $"in sex act {ap.DisplayName}";
                 return false;
@@ -1629,14 +1676,38 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         wardrobe?.InvalidateDressCode();
     }
 
+    // Legacy Sealed Toys target a seat for the event, never the campaign inventory.
+    [NonSerialized, JsonIgnore] internal string[] DuelSeatTags;
     internal void AppendActorTags(List<string> destination)
     {
         destination.AddRange(GetActorTags());
+        if (DuelSeatTags != null) destination.AddRange(DuelSeatTags);
     }
 
     internal bool HasActorTag(string tag)
     {
-        return GetActorTags().Contains(tag);
+        return GetActorTags().Contains(tag) || DuelSeatTags != null && Array.IndexOf(DuelSeatTags, tag) >= 0;
+    }
+
+    // Return the insertion point of the faster-changing consciousness tags.
+    int AppendStatusTags(List<string> tags)
+    {
+        if (!DuelTimeStopped && scr_System_Time.current.TimeResume && !CanActInTimeStop) tags.Add("timeResume");
+        else if (isTimeStopped)
+        {
+            tags.Add("timestop");
+            tags.Add("timestopped");
+            tags.Add("doll");
+            tags.Add("empty");
+        }
+        int consciousnessOffset = tags.Count;
+        if (scr_System_CampaignManager.current != null && scr_System_CampaignManager.current.Player == this) tags.Add("pov");
+        if (FurnitureOccupancyUtility.IsCarriedRef(RefID)) tags.Add("carried");
+        if (isRestrained) tags.Add("restrained");
+        if ((duelStatus.GetValueOrDefault() & DuelMindControl) != 0) tags.Add("mindcontrolled");
+        if (duelOutfitTags != null)
+            foreach (var tag in duelOutfitTags) if (!tags.Contains(tag)) tags.Add(tag);
+        return consciousnessOffset;
     }
 
     private List<string> GetActorTags()
@@ -1655,20 +1726,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             if (campaignRoleTags != null) tags.AddRange(campaignRoleTags);
             cache.ContextOffset = tags.Count;
 
-            if (scr_System_Time.current.TimeResume && !CanActInTimeStop) tags.Add("timeResume");
-            else if (isTimeStopped)
-            {
-                tags.Add("timestop");
-                tags.Add("timestopped");
-                tags.Add("doll");
-                tags.Add("empty");
-            }
-            cache.ConsciousnessOffset = tags.Count;
-            if (scr_System_CampaignManager.current != null && scr_System_CampaignManager.current.Player == this) tags.Add("pov");
-            // in the carrier's arms (携带) - Carry / ClearCarried reset this cache
-            if (FurnitureOccupancyUtility.IsCarriedRef(RefID)) tags.Add("carried");
-            // locked into furniture (拘束) - LockFurnitureJob / UnlockFurnitureJob reset this cache
-            if (isRestrained) tags.Add("restrained");
+            cache.ConsciousnessOffset = AppendStatusTags(tags);
             if (isVisiblyPregnant) tags.Add("pregnant");
             if (ReproductionUtility.IsDangerDay(this)) tags.Add("dangerDay");
             if (Body != null)
@@ -4642,6 +4700,14 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
     internal bool MatchesPortraitOutfit(PortraitManager.GlobalHandlerEntry entry, List<PortraitManager.GlobalHandlerEntry> entries)
     {
+        if (HasDuelPresentation)
+        {
+            if (IsDuelNaked && entry.outfitTags.Contains("naked")) return true;
+            if (duelOutfitTags != null)
+                for (int i = 0; i < duelOutfitTags.Length; i++)
+                    if (entry.outfitTags.Contains(duelOutfitTags[i])) return true;
+            return false;
+        }
         if (_portraitOutfitSource != entries)
         {
             if (_portraitOutfit == null) _portraitOutfit = new List<PortraitManager.GlobalHandlerEntry>();

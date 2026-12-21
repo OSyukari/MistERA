@@ -494,6 +494,18 @@ public class EventInstance
         }
     }
 
+    // Preserve the normal ordering of checks, climax text, and after-dialogue.
+    // Only the numeric report is deferred, never the grants themselves.
+    internal void FlushAPSegment()
+    {
+        if (EntryResultsSilentActive) return;
+        var numeric = new ExperienceLog();
+        message.exp.TransferNumericTo(numeric);
+        if (silent) SilentSink?.Capture(message);
+        else FlushCollectLogsWithExperience(message, Self, CurrentUISpec.Clone());
+        FlushExperienceSummary(numeric);
+    }
+
     /// <summary>Shares one collector across a sequence; never changes silent/Notify semantics.</summary>
     public void BeginEntryResultsSilent()
     {
@@ -571,6 +583,9 @@ public class EventInstance
     protected Event.EventEntry currentEntry = null;
 
     [JsonIgnore] internal string CurrentEntryLabel => currentEntry?.label;
+    // Progress belongs to this run, never the shared event definition.
+    [JsonIgnore] internal Event.EventEntry.Options repeatingOption;
+    [JsonIgnore] internal int nextSegment;
     [JsonIgnore] internal string ExpeditionSummary => string.IsNullOrEmpty(currentEntry?.expeditionSummary)
         ? DumpCurrentLine : UtilityEX.ParseEventEntry(this, currentEntry.expeditionSummary);
 

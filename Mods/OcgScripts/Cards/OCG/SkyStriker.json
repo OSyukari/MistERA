@@ -416,6 +416,7 @@
           },
           {
             "id": 51227866,
+            "references": { "tags": ["Shark"] },
             "ocgId": 51227866,
             "eraocgId": 62009,
             "category": 262148,
@@ -697,6 +698,7 @@
           },
           {
             "id": 63288573,
+            "eraSourceLinks": [2000],
             "ocgId": 63288573,
             "eraocgId": 42000,
             "category": 9216,
@@ -762,6 +764,7 @@
           },
           {
             "id": 90673288,
+            "eraSourceLinks": [2000],
             "ocgId": 90673288,
             "eraocgId": 42001,
             "category": 8704,
@@ -831,6 +834,7 @@
           },
           {
             "id": 8491308,
+            "eraSourceLinks": [2000],
             "ocgId": 8491308,
             "eraocgId": 42002,
             "category": 131080,
@@ -895,6 +899,7 @@
           },
           {
             "id": 25072579,
+            "eraSourceLinks": [2000],
             "ocgId": 25072579,
             "eraocgId": 42007,
             "category": 3,
@@ -988,6 +993,7 @@
           },
           {
             "id": 75147529,
+            "eraSourceLinks": [2001],
             "ocgId": 75147529,
             "eraocgId": 42004,
             "category": 8204,
@@ -1253,6 +1259,7 @@
           },
           {
             "id": 56741506,
+            "eraSourceLinks": [2003],
             "ocgId": 56741506,
             "eraocgId": 42009,
             "category": 262144,
@@ -1430,6 +1437,7 @@
           },
           {
             "id": 12421694,
+            "eraSourceLinks": [2000],
             "ocgId": 12421694,
             "eraocgId": 42003,
             "eraCharacter": "era_duel_2000",
@@ -1458,6 +1466,8 @@
           },
           {
             "id": 17217034,
+            "eraSourceLinks": [2000,2001],
+            "eraCharacter": "era_duel_2000",
             "ocgId": 17217034,
             "eraocgId": 42005,
             "eraGender": "Female",
@@ -1664,7 +1674,8 @@
             "def": 1500,
             "tags": [
               "Striker",
-              "WIND"
+              "WIND",
+              "Saber"
             ],
             "desc": "During the Battle Phase (Quick Effect): You can discard this card, then target 1 \"Sky Striker\" monster on the field; it gains 1500 ATK until the end of this turn. If a monster(s) is Special Summoned, while this card is in your GY (except during the Damage Step): You can target 1 \"Sky Striker\" Link Monster you control; equip this card to it as an Equip Spell that gives it 1500 ATK. You can only use each effect of \"Sky Striker Mecha - Adil Saber\" once per turn.",
             "abilities": []

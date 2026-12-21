@@ -53,13 +53,14 @@ namespace MistEra.Duels
             public int Traps { get; }
             public int Fusion { get; }
             public int Synchro { get; }
+            public int Hyperdimension { get; }
             public int Xyz { get; }
             public int Link { get; }
             public int OtherExtra { get; }
 
             internal Breakdown(int main, int extra, int monsters, int normalMonsters, int effectMonsters,
                 int ritualMonsters, int pendulumMonsters, int spells, int traps,
-                int fusion, int synchro, int xyz, int link, int otherExtra)
+                int fusion, int synchro, int xyz, int link, int otherExtra, int hyperdimension = 0)
             {
                 Main = main;
                 Extra = extra;
@@ -72,6 +73,7 @@ namespace MistEra.Duels
                 Traps = traps;
                 Fusion = fusion;
                 Synchro = synchro;
+                Hyperdimension = hyperdimension;
                 Xyz = xyz;
                 Link = link;
                 OtherExtra = otherExtra;
@@ -192,7 +194,9 @@ namespace MistEra.Duels
         static int Identity(Card card) => card.deckIdentity > 0 ? card.deckIdentity :
             card.alias > 0 ? card.alias : card.id;
 
-        static bool SameCard(Card a, Card b) => a.name == b.name || Identity(a) == Identity(b);
+        static bool SameCard(Card a, Card b) =>
+            a.id == DeckCatalog.PlayerCardId || b.id == DeckCatalog.PlayerCardId
+                ? a.id == b.id : a.name == b.name || Identity(a) == Identity(b);
 
         // A restriction on one printing applies even if the deck contains only another.
         internal static void PrepareCopyLimits(List<Card> cards)
@@ -633,6 +637,15 @@ namespace MistEra.Duels
         {
             readonly Dictionary<int, (Card card, int count)> slots = new Dictionary<int, (Card, int)>();
             Dictionary<int, (Card card, int count)> sideSlots = new Dictionary<int, (Card, int)>();
+            internal IEnumerable<Card> DeckCards
+            {
+                get
+                {
+                    foreach (var slot in slots.Values) yield return slot.card;
+                    foreach (var slot in sideSlots.Values)
+                        if (!slots.ContainsKey(slot.card.id)) yield return slot.card;
+                }
+            }
             readonly List<int> signatures = new List<int>(MaxSignatures);
             // Per-copy art choices by card ID. Main and Extra share one map. A missing or
             // empty entry uses the card's default art. Copy order follows the deck slot order.
@@ -864,7 +877,7 @@ namespace MistEra.Duels
 
             public int TotalCopies(Card card) => MatchingCopies(card, slots) + MatchingCopies(card, sideSlots);
 
-            public int CopyLimit(Card card) => card.deckLimits != null &&
+            public int CopyLimit(Card card) => card.id == DeckCatalog.PlayerCardId ? 1 : card.deckLimits != null &&
                 card.deckLimits.TryGetValue(NormalizeBanlist(Banlist), out int limit) ? limit : 3;
 
             public bool CanAdd(Card card) => Deckable(card) && Main + Extra + Side < int.MaxValue && TotalCopies(card) < CopyLimit(card);
@@ -1028,6 +1041,7 @@ namespace MistEra.Duels
                 int monsters = 0, normalM = 0, effectM = 0, ritualM = 0, pendulumM = 0;
                 int spells = 0, traps = 0;
                 int fusion = 0, synchro = 0, xyz = 0, link = 0, otherExtra = 0;
+                int hyperdimension = 0;
                 foreach (var item in entries.Values)
                 {
                     var card = item.card;
@@ -1049,14 +1063,15 @@ namespace MistEra.Duels
                     {
                         if (card.type == "Fusion Monster") fusion += c;
                         else if (card.type == "Synchro Monster") synchro += c;
+                        else if (card.type == "Hyperdimension Monster") hyperdimension += c;
                         else if (card.type == "XYZ Monster") xyz += c;
                         else if (card.type == "Link Monster") link += c;
                         else otherExtra += c;
                     }
                 }
-                return new Breakdown(monsters + spells + traps, fusion + synchro + xyz + link + otherExtra,
+                return new Breakdown(monsters + spells + traps, fusion + synchro + xyz + link + otherExtra + hyperdimension,
                     monsters, normalM, effectM, ritualM, pendulumM,
-                    spells, traps, fusion, synchro, xyz, link, otherExtra);
+                    spells, traps, fusion, synchro, xyz, link, otherExtra, hyperdimension);
             }
 
             public string Json()
@@ -1086,12 +1101,12 @@ namespace MistEra.Duels
                     root["probability"] = new JObject { ["handSize"] = HandSize, ["categories"] = categories };
                 }
                 root["main"] = new JArray(entries.Where(s => s.card.recipe == null)
-                    .Select(s => new JObject { ["id"] = s.card.id, ["copies"] = s.count }));
+                    .Select(s => WriteSlot(s.card, s.count)));
                 root["extra"] = new JArray(entries.Where(s => s.card.recipe != null)
-                    .Select(s => new JObject { ["id"] = s.card.id, ["copies"] = s.count }));
+                    .Select(s => WriteSlot(s.card, s.count)));
                 if (Side > 0)
                     root["side"] = new JArray(sideSlots.Values.OrderBy(s => s.card.id)
-                        .Select(s => new JObject { ["id"] = s.card.id, ["copies"] = s.count }));
+                        .Select(s => WriteSlot(s.card, s.count)));
                 if (art.Count > 0 || sideArt.Count > 0)
                 {
                     var choices = new JObject();
@@ -1100,6 +1115,15 @@ namespace MistEra.Duels
                     root["art"] = choices;
                 }
                 return root.ToString(Formatting.Indented);
+
+                static JObject WriteSlot(Card card, int count)
+                {
+#if UNITY_5_3_OR_NEWER
+                    return CustomCards.Entry(card.id, count);
+#else
+                    return new JObject { ["id"] = card.id, ["copies"] = count };
+#endif
+                }
 
                 static JObject WriteArt(Dictionary<int, List<string>> map)
                 {
@@ -1140,15 +1164,31 @@ namespace MistEra.Duels
 
         static List<Entry> ReadLibrary(string first, string second, bool includeErrors)
         {
+            var index = DuelCatalog.Current;
+#if UNITY_5_3_OR_NEWER
+            CardConflicts.ScanRoot(DuelCatalog.PresetRoot, index);
+#endif
             var files = DeckCatalog.PresetFiles(DuelCatalog.PresetRoot, true,
                 (dir, ex) => Debug.LogWarning($"Cannot read duel folder {dir}: {ex.Message}"));
-            return ReadEntries(DuelCatalog.Current, files, ReadSource, first, second, includeErrors,
+            return ReadEntries(index, files, ReadSource, first, second, includeErrors,
                 (file, ex) => Debug.LogWarning($"Cannot read duel deck {file}: {ex.Message}"));
 
             static string ReadSource(string file)
             {
                 RejectLink(file);
-                return File.ReadAllText(file);
+                string source = File.ReadAllText(file);
+#if UNITY_5_3_OR_NEWER
+                if (CardConflicts.IsBlocked(file))
+                {
+                    bool invalid = CardConflicts.IsInvalid(file);
+                    string key = invalid ? "deck_card_invalid_blocked" : "deck_card_conflict_blocked";
+                    throw new JsonSerializationException(LocalizeDictionary.Instance != null &&
+                        LocalizeDictionary.HasKey(key) ? LocalizeDictionary.QueryThenParse(key) : key);
+                }
+                if (file.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                    source = CardConflicts.EffectiveSource(file, source);
+#endif
+                return source;
             }
         }
 
@@ -1180,6 +1220,11 @@ namespace MistEra.Duels
                         StringComparison.OrdinalIgnoreCase);
                     string relative = privatePreset || !keys.Add((custom ? "Custom/" : "Default/") + name)
                         ? DeckCatalog.RelativePresetPath(root, file) : null;
+#if UNITY_EDITOR
+                    // A local resolution is a read-only view. Editing its bundled source
+                    // would invalidate the resolution and affect other campaigns.
+                    if (!custom && CardConflicts.HasLocalResolution(file)) privatePreset = true;
+#endif
                     result.Add(new Entry(name, custom, source, deck, relative, privatePreset ? null : file));
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is JsonException)

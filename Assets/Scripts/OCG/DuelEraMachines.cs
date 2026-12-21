@@ -455,6 +455,18 @@ namespace MistEra.Duels
                     ? (IReadOnlyList<int>)affected
                     : (slot >= 0 && slot < Count && slot != source ? new[] { slot } : null);
                 int doerSlot = Has(source) && !string.IsNullOrEmpty(EraGender(source)) ? source : -1;
+                if (effect == MachineEffect.Provoke && affected != null)
+                {
+                    foreach (int recipient in affected)
+                        EmitEraTrigger(id, "provoke", player, doerSlot, new[] { recipient }, counters);
+                    return true;
+                }
+                if (effect == MachineEffect.Restore)
+                {
+                    int defeated = source == attacking ? defending : source == defending ? attacking : -1;
+                    if (!Has(defeated)) return true;
+                    targets = new[] { defeated };
+                }
                 EmitEraTrigger(id, effect.ToString().ToLowerInvariant(), player, doerSlot, targets, counters,
                     sourceActorOverride: doerSlot >= 0 ? callerActor : 0);
             }
@@ -620,6 +632,7 @@ namespace MistEra.Duels
                     if (!Move(copy, Z.Monster, MoveReason.Summon, other, summonedBy: player)) return false;
                     var summoned = cards[copy];
                     summoned.eraNoMaterial = true;
+                    summoned.eraNaked = true;
                     cards[copy] = summoned;
                     return MachineModify(copy, source, Change.Silence);
                 case MachineEffect.Intercept:

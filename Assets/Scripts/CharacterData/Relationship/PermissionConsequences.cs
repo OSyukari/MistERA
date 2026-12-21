@@ -17,7 +17,7 @@ public static class PermissionConsequences
     public static bool Apply(Character_Trainable granter, Character_Trainable holder, IEnumerable<string> gainedExperienceIDs,
         float countTotalAmount, ICollection<string> ownerTags, ExperienceLog exp)
     {
-        if (granter == null || holder == null || granter == holder || gainedExperienceIDs == null) return false;
+        if (granter == null || holder == null || granter.SocialIdentity == holder.SocialIdentity || gainedExperienceIDs == null) return false;
         if (granter.isTimeStopped || (granter.Stats != null && granter.Stats.isConsciousnessReduced)) return false;
         var index = scr_System_Serializer.current?.MasterList?.PermissionDefinitions;
         if (index?.list == null) return false;
@@ -37,7 +37,7 @@ public static class PermissionConsequences
             foreach (var consequence in definition.consequences)
             {
                 if (consequence == null || !gained.Contains(consequence.experienceID) || !MatchesTags(consequence, ownerTags)) continue;
-                if (query == null) query = PermissionService.Query(granter, holder, definition.ID);
+                if (query == null) query = PermissionService.Query(granter.SocialIdentity, holder.SocialIdentity, definition.ID);
                 if (query.Error.Length == 0 && query.HasPermission) break;
 
                 if (rel == null) rel = granter.Relationships.FindRelationshipWith(holder);
@@ -48,7 +48,7 @@ public static class PermissionConsequences
                     if (change == null || change.score == RelationshipScoreType.None || change.multiplier == 0f) continue;
                     float delta = amount * change.multiplier;
                     rel.ModRelationValue(change.score, delta, false);
-                    exp?.AddRelations(granter.RefID, holder.RefID, change.score, (int)delta);
+                    exp?.AddRelations(granter.SocialIdentity.RefID, holder.SocialIdentity.RefID, change.score, (int)delta);
                 }
                 applied = true;
             }

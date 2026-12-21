@@ -79,7 +79,131 @@
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "39700_触手宮の巨人沙虫.ERB | 丸飲み/苗床捕縛"
+                    "_comment_eraocg": "39700 | 丸飲み"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39700_seedbed",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39700"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "seedbed"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39700_seedbed_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_seedbed",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "receiver",
+                      "com_eraduel_tentacle_seedbed",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "39700 | 苗床捕縛"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -155,19 +279,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -180,7 +292,7 @@
             "label": "start",
             "line": "ed_39702_seedbed_fog_0",
             "UISpec": {
-              "portraitRefKey": "receiver"
+              "portraitRefKey": "doer"
             },
             "nextEntryLabel": "resolve"
           },
@@ -189,21 +301,21 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_aphrodisiac",
+                "option": "execute com_eraduel_stench_stun",
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
-                      "receiver",
-                      "com_eraduel_aphrodisiac",
+                      "none",
+                      "com_eraduel_stench_stun",
                       "1",
                       "false",
                       "false",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "39702_触手宮の鹳鳥.ERB | 悪臭汚染"
+                    "_comment_eraocg": "39702 | 悪臭汚染"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -327,131 +439,7 @@
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "39703_触手宮の白鹳.ERB | 前穴凌辱"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
-            ],
-            "isLast": true
-          }
-        ]
-      },
-      {
-        "ID": "EraDuel_39704_palace_open",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "39704"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "palace_open"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
-        "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39704_palace_open_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_tentacle_seedbed",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_eraduel_tentacle_seedbed",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39704_触手苗床姫.ERB | 展开触手宫"
+                    "_comment_eraocg": "39703 | 前穴凌辱"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -527,6 +515,130 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39705_hypno_oral_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "receiver",
+                      "com_sex_oral_P",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "39705 | フェラチオ"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39706_larva_weaken",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39706"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "larva_weaken"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
               "duelSource"
             ],
             "minTargetCount": 1,
@@ -550,7 +662,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_39705_hypno_oral_0",
+            "line": "ed_39706_larva_weaken_0",
             "UISpec": {
               "portraitRefKey": "receiver"
             },
@@ -561,21 +673,21 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_oral_P",
+                "option": "execute com_eraduel_tentacle_spray",
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
                       "receiver",
-                      "com_sex_oral_P",
+                      "com_eraduel_tentacle_spray",
                       "1",
                       "false",
                       "false",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "39705_触手宮の休普諾.ERB | フェラチオ"
+                    "_comment_eraocg": "39706 | ぶっかけ"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -699,7 +811,131 @@
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "39706_触手宮の異虫.ERB | ぶっかけ/苗床捕縛"
+                    "_comment_eraocg": "39706 | 苗床捕縛"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39706_larva_feed",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39706"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "larva_feed"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39706_larva_feed_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_seedbed",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "receiver",
+                      "com_eraduel_tentacle_seedbed",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "39706 | 苗床捕縛"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -775,18 +1011,6 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
               "duelTargets"
             ],
             "minTargetCount": 1,
@@ -800,7 +1024,7 @@
             "label": "start",
             "line": "ed_39707_evil_eye_0",
             "UISpec": {
-              "portraitRefKey": "receiver"
+              "portraitRefKey": "doer"
             },
             "nextEntryLabel": "resolve"
           },
@@ -809,145 +1033,21 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_C",
+                "option": "execute com_eraduel_hypnosis_control",
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
-                      "receiver",
-                      "com_sex_finger_caress_C",
+                      "none",
+                      "com_eraduel_hypnosis_control",
                       "1",
                       "false",
                       "false",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "39707_触手宮の魔眼.ERB | 催眠自発自慰"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
-            ],
-            "isLast": true
-          }
-        ]
-      },
-      {
-        "ID": "EraDuel_59700_fallen_princess",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59700"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "fallen_princess"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
-        "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59700_fallen_princess_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_tentacle_seedbed",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_eraduel_tentacle_seedbed",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59700_堕落の触手宮苗床姫.ERB | 苗床汲取"
+                    "_comment_eraocg": "39707 | 催眠自発自慰"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1071,7 +1171,7 @@
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "59701_触手宮の集群異虫.ERB | 苗床捕縛"
+                    "_comment_eraocg": "59701 | 苗床捕縛"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1118,7 +1218,7 @@
         ]
       },
       {
-        "ID": "EraDuel_59702_queen_command",
+        "ID": "EraDuel_59701_swarm_consume",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1128,14 +1228,14 @@
               "parameters": [
                 "appendStringEquals",
                 "duelCardId",
-                "59702"
+                "59701"
               ]
             },
             {
               "parameters": [
                 "appendStringEquals",
                 "duelTrigger",
-                "queen_command"
+                "swarm_consume"
               ]
             }
           ]
@@ -1159,7 +1259,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -1170,7 +1270,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_59702_queen_command_0",
+            "line": "ed_59701_swarm_consume_0",
             "UISpec": {
               "portraitRefKey": "receiver"
             },
@@ -1195,7 +1295,7 @@
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "59702_触手宮・女王.ERB | 女王降诞"
+                    "_comment_eraocg": "59701 | CARD_EROTICS_END"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1319,7 +1419,7 @@
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "59704_触手宮の拷問機械.ERB | 生体パーツ/苗床捕縛"
+                    "_comment_eraocg": "59704 | 生体パーツ"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1366,7 +1466,7 @@
         ]
       },
       {
-        "ID": "EraDuel_79770_egg_hatch",
+        "ID": "EraDuel_59704_rescue",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1376,14 +1476,14 @@
               "parameters": [
                 "appendStringEquals",
                 "duelCardId",
-                "79770"
+                "59704"
               ]
             },
             {
               "parameters": [
                 "appendStringEquals",
                 "duelTrigger",
-                "egg_hatch"
+                "rescue"
               ]
             }
           ]
@@ -1395,7 +1495,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOwner"
+              "duelSource"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -1407,7 +1507,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -1418,7 +1518,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79770_egg_hatch_0",
+            "line": "ed_59704_rescue_0",
             "UISpec": {
               "portraitRefKey": "receiver"
             },
@@ -1429,21 +1529,21 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_simulated_birth",
+                "option": "execute com_eraduel_tentacle_seedbed",
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
                       "receiver",
-                      "com_eraduel_simulated_birth",
+                      "com_eraduel_tentacle_seedbed",
                       "1",
                       "false",
                       "false",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "79770_起源の触手卵.ERB | 疑似出産"
+                    "_comment_eraocg": "59704 | 苗床捕縛"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1519,18 +1619,6 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
               "duelTargets"
             ],
             "minTargetCount": 1,
@@ -1544,7 +1632,7 @@
             "label": "start",
             "line": "ed_79770_egg_seedbed_0",
             "UISpec": {
-              "portraitRefKey": "receiver"
+              "portraitRefKey": "doer"
             },
             "nextEntryLabel": "resolve"
           },
@@ -1553,145 +1641,21 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_tentacle_seedbed",
+                "option": "execute com_eraduel_simulated_birth",
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
-                      "receiver",
-                      "com_eraduel_tentacle_seedbed",
+                      "none",
+                      "com_eraduel_simulated_birth",
                       "1",
                       "false",
                       "false",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "79770_起源の触手卵.ERB | 苗床化"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
-            ],
-            "isLast": true
-          }
-        ]
-      },
-      {
-        "ID": "EraDuel_79771_investigate",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79771"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "investigate"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
-        "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_79771_investigate_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_duelist_doll",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_eraduel_duelist_doll",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79771_触手宮調査.ERB | 深入触手宫"
+                    "_comment_eraocg": "79770 | 疑似出産"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1767,18 +1731,6 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
               "duelOpponent"
             ],
             "minTargetCount": 1,
@@ -1792,7 +1744,7 @@
             "label": "start",
             "line": "ed_99700_palace_open_0",
             "UISpec": {
-              "portraitRefKey": "receiver"
+              "portraitRefKey": "doer"
             },
             "nextEntryLabel": "resolve"
           },
@@ -1807,7 +1759,7 @@
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
-                      "receiver",
+                      "none",
                       "com_eraduel_tentacle_seedbed",
                       "1",
                       "false",
@@ -1815,7 +1767,7 @@
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "99700_触手宮.ERB | 苗床捕縛"
+                    "_comment_eraocg": "99700 | 苗床捕縛"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -1862,7 +1814,7 @@
         ]
       },
       {
-        "ID": "EraDuel_99701_aphrodisiac_gas",
+        "ID": "EraDuel_199700_vine_loss",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1872,14 +1824,14 @@
               "parameters": [
                 "appendStringEquals",
                 "duelCardId",
-                "99701"
+                "199700"
               ]
             },
             {
               "parameters": [
                 "appendStringEquals",
                 "duelTrigger",
-                "aphrodisiac_gas"
+                "vine_loss"
               ]
             }
           ]
@@ -1896,27 +1848,15 @@
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
           }
         ],
         "events": [
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_99701_aphrodisiac_gas_0",
+            "line": "ed_199700_vine_loss_0",
             "UISpec": {
-              "portraitRefKey": "receiver"
+              "portraitRefKey": "doer"
             },
             "nextEntryLabel": "resolve"
           },
@@ -1925,21 +1865,21 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_aphrodisiac",
+                "option": "execute com_eraduel_tentacle_seedbed",
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
-                      "receiver",
-                      "com_eraduel_aphrodisiac",
+                      "none",
+                      "com_eraduel_tentacle_seedbed",
                       "1",
                       "false",
                       "false",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "99701_触手宮の催淫気体.ERB | 催淫气体"
+                    "_comment_eraocg": "199700 | 苗床捕縛"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -2015,15 +1955,115 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOwner"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_99703_fallen_vine_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
           },
           {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_restraint_expose",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_restraint_expose",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "99703 | 拘束晒し"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_99703_brush",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "99703"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "brush"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
             "refKeys": [
-              "receiver"
+              "doer"
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
@@ -2038,9 +2078,9 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_99703_fallen_vine_0",
+            "line": "ed_99703_brush_0",
             "UISpec": {
-              "portraitRefKey": "receiver"
+              "portraitRefKey": "doer"
             },
             "nextEntryLabel": "resolve"
           },
@@ -2049,21 +2089,1589 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_C",
+                "option": "execute com_eraduel_tentacle_brush",
                 "Results": [
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
-                      "receiver",
-                      "com_sex_finger_caress_C",
+                      "none",
+                      "com_eraduel_tentacle_brush",
                       "1",
                       "false",
                       "false",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "99703_テンタクル・フォーリンヴァイン.ERB | クリトリス凌辱/拘束晒し"
+                    "_comment_eraocg": "99703 | クリトリス凌辱"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_99703_spray",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "99703"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "spray"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_99703_spray_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_spray",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_tentacle_spray",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "99703 | ぶっかけ"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39930_breed",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39930"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "breed"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39930_breed_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_breed",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_tentacle_breed",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "39930 | 前穴凌辱"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39931_squeeze",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39931"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "squeeze"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39931_squeeze_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_squeeze",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_tentacle_squeeze",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "39931 | バスト凌辱"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79941_incubate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79941"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "incubate"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79941_incubate_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_breed",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_tentacle_breed",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79941 | 前穴凌辱"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59930_contact",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59930"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "contact"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59930_contact_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_simulated_birth",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_simulated_birth",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59930 | 疑似出産"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59930_nest",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59930"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "nest"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59930_nest_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_seedbed",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_tentacle_seedbed",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59930 | 苗床捕縛"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59931_contact",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59931"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "contact"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59931_contact_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_simulated_birth",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_simulated_birth",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59931 | 疑似出産"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59931_nest",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59931"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "nest"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59931_nest_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_seedbed",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_tentacle_seedbed",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59931 | 苗床捕縛"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59932_contact",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59932"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "contact"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59932_contact_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_simulated_birth",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_simulated_birth",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59932 | 疑似出産"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59932_nest",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59932"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "nest"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59932_nest_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_seedbed",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_tentacle_seedbed",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "59932 | 苗床捕縛"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79940_nest",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79940"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "nest"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79940_nest_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_tentacle_seedbed",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_tentacle_seedbed",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79940 | 苗床捕縛"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79941_hatch",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79941"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "hatch"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79941_hatch_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_simulated_birth",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_simulated_birth",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "79941 | 疑似出産"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_99830_assault",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "99830"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "assault"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_99830_assault_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_simulated_birth",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_simulated_birth",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "99830 | 疑似出産"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_99831_wall_owner",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "99831"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "wall_owner"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_99831_wall_owner_0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_simulated_birth",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "doer",
+                      "none",
+                      "com_eraduel_simulated_birth",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "99831 | 疑似出産"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -2139,19 +3747,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -2164,7 +3760,7 @@
             "label": "start",
             "line": "ed_99831_tentacle_wall_0",
             "UISpec": {
-              "portraitRefKey": "receiver"
+              "portraitRefKey": "doer"
             },
             "nextEntryLabel": "resolve"
           },
@@ -2179,7 +3775,7 @@
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
                       "doer",
-                      "receiver",
+                      "none",
                       "com_eraduel_simulated_birth",
                       "1",
                       "false",
@@ -2187,7 +3783,7 @@
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "99831_テンタクル・ウォール.ERB | 肉壁吞噬"
+                    "_comment_eraocg": "99831 | 疑似出産"
                   },
                   {
                     "Type": "JumpToLabel",

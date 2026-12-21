@@ -1212,7 +1212,8 @@ public static class UtilityEX
         if (b == null || b == a)
         {
             if (com != null && com.comTags.Contains("interaction")) extraComTags.Add("NonInteraction");
-            if (com != null && (com.comTags.Contains("sex") || com.comTags.Contains("service"))) extraComTags.Add("masturbate");
+            if (com is COM_MadMachine machine ? machine.Masturbation :
+                com != null && (com.comTags.Contains("sex") || com.comTags.Contains("service"))) extraComTags.Add("masturbate");
         }
         else
         {
@@ -1244,6 +1245,15 @@ public static class UtilityEX
         if (a == null) return;
         GetActorTag(ref ownerTags, a);
         if (extraComTags.Contains("initSex")) extraComTags.Add("sex");
+
+        // A solo machine command has no human partner. Mirroring the host into the
+        // target tags would grant partner experience for the host's own gender.
+        if (com is COM_MadMachine machine)
+        {
+            if (machine.Masturbation) extraComTags.Add("masturbate");
+            Utility.DistinctInPlace(extraComTags);
+            return;
+        }
 
         if (com != null && variantID >= 0 && com.comTags.Contains("sex") && com.variants[variantID].requirements.requirement.receiverCount == 0 && (b == null || b.RefID == a.RefID))
         {
@@ -1327,7 +1337,8 @@ public static class UtilityEX
         else if (ep.Doer == owner && ep.Receiver != null && ep.Receiver != owner) role = "doer";
         if (role != "") tags.Add(role);
         if (owner.isRestrained) tags.Add("restrained");
-        if (owner.Body != null) tags.AddRange(owner.Body.ExposedPortraitKeys);
+        if (owner.Body != null && (!owner.HasDuelPresentation || owner.IsDuelNaked))
+            tags.AddRange(owner.Body.ExposedPortraitKeys);
         owner.PortraitManager?.AddGlobalEquipmentTags(tags);
         if (ep.targetCOM != null) ep.targetCOM.AddPortraitTags(tags, role);
         AddPortraitDisplayTags(tags);

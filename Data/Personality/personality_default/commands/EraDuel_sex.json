@@ -19,7 +19,395 @@
             }
           ]
         }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_01",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_01_1", "pd_era_mm_01_2", "pd_era_mm_01_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_01_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_01_climax_1", "pd_era_mm_01_climax_2", "pd_era_mm_01_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_04",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_04_1", "pd_era_mm_04_2", "pd_era_mm_04_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_04_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_04_climax_1", "pd_era_mm_04_climax_2", "pd_era_mm_04_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_05",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_05_1", "pd_era_mm_05_2", "pd_era_mm_05_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_05_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_05_climax_1", "pd_era_mm_05_climax_2", "pd_era_mm_05_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_08",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_08_1", "pd_era_mm_08_2", "pd_era_mm_08_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_08_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_08_climax_1", "pd_era_mm_08_climax_2", "pd_era_mm_08_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_10",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_10_1", "pd_era_mm_10_2", "pd_era_mm_10_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_10_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_10_climax_1", "pd_era_mm_10_climax_2", "pd_era_mm_10_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_16",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requirePermission": true, "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_machine_drink", "pd_era_machine_drink_2", "pd_era_machine_drink_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_17",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requirePermission": true, "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_machine_ride", "pd_era_machine_ride_2", "pd_era_machine_ride_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_17_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requirePermission": true, "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_machine_ride_climax_1", "pd_era_machine_ride_climax_2", "pd_era_machine_ride_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_19",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_19_1", "pd_era_mm_19_2", "pd_era_mm_19_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_19_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_19_climax_1", "pd_era_mm_19_climax_2", "pd_era_mm_19_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_20",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requirePermission": true, "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_machine_display", "pd_era_machine_display_2", "pd_era_machine_display_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_20_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requirePermission": true, "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_machine_display_climax_1", "pd_era_machine_display_climax_2", "pd_era_machine_display_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_21",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_21_1", "pd_era_mm_21_2", "pd_era_mm_21_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_madmachine_21_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_mm_21_climax_1", "pd_era_mm_21_climax_2", "pd_era_mm_21_climax_3"]
+            }
+          ]
+        }
       }
     ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "pd_era_mm_01_1": "「唔啊……！快拿开……这种震动太猛了……那里要麻掉了……！」",
+        "pd_era_mm_01_2": "「不、不要一直压着那里震……！水……下面自己流出来了……呜呜！」",
+        "pd_era_mm_01_3": "「哈啊……停下来……机器不要再磨了……脑子要变奇怪了……！」",
+        "pd_era_mm_01_climax_1": "「啊——！不行！被这种机器震到去了……呜啊♥不要再震了……！」",
+        "pd_era_mm_01_climax_2": "「唔呜……！明明不想的……被压着敏感处疯狂震动……身体擅自喷水高潮了……♥」",
+        "pd_era_mm_01_climax_3": "「去了……！脑子一片空白……♥被冰冷的淫具震到失禁了……呜呜！」",
+        "pd_era_mm_04_1": "「唔……！拔出去……太粗了……机械棒顶到最里面去了……！」",
+        "pd_era_mm_04_2": "「不要……不要这么用力往里捅……！子宫……子宫要被机器撞坏了……啊！」",
+        "pd_era_mm_04_3": "「哈啊……停、停不下来……冰冷的假阳具一直在里面搅……呜呜！」",
+        "pd_era_mm_04_climax_1": "「啊——！不要……！怎么会被这种冰冷的机械棒干到高潮……呜啊啊♥」",
+        "pd_era_mm_04_climax_2": "「不行了……！子宫口被顶得一直痉挛……♥小穴自己咬紧假阳具去了……！」",
+        "pd_era_mm_04_climax_3": "「呜啊♥去了……被机器强暴到喷水了……身体坏掉了……停不下来了……！」",
+        "pd_era_mm_05_1": "「唔啊……！后面不行……那里不是用来塞这种粗东西的地方……好胀……！」",
+        "pd_era_mm_05_2": "「不要……屁股被撑开了……！机械活塞不要在后面抽插……呜呜！」",
+        "pd_era_mm_05_3": "「哈啊……好屈辱……后庭被机器搅得火辣辣地发烫……快拔出去……！」",
+        "pd_era_mm_05_climax_1": "「啊——！骗人……！被机械棒捅着屁股居然去了……呜呜不要啊♥」",
+        "pd_era_mm_05_climax_2": "「不行……后穴合不拢了……♥连前面都在跟着一起喷水高潮了……！」",
+        "pd_era_mm_05_climax_3": "「呜啊♥脑子要融化了……被干着菊花高潮什么的……太下流了……！」",
+        "pd_era_mm_08_1": "「啊……！松开……夹子勒得好紧……乳头要被刷子磨破了……！」",
+        "pd_era_mm_08_2": "「不要……为什么胸口这么胀……！别再挤了……奇怪的液体要流出来了……！」",
+        "pd_era_mm_08_3": "「呜呜……别把我当母牛一样榨……！乳尖又麻又烫……受不了了……！」",
+        "pd_era_mm_08_climax_1": "「啊——！乳头……乳头被刷子磨到高潮了……♥喷、喷出来了……！」",
+        "pd_era_mm_08_climax_2": "「不行♥只是被榨乳就去了……腰停不下来……脑子一片空白了……！」",
+        "pd_era_mm_08_climax_3": "「呜啊♥不要再吸了……胸口和下面一起痉挛高潮了……要坏掉了……！」",
+        "pd_era_mm_10_1": "「唔……？！刚才那道粉色的光是什么……身体突然发烫得动不了了……！」",
+        "pd_era_mm_10_2": "「啊……！不要再照过来了……！被光扫过的地方全部像过电一样发软……！」",
+        "pd_era_mm_10_3": "「骗人……只是被光束打中……为什么下面一下子就湿透了……呜啊！」",
+        "pd_era_mm_10_climax_1": "「啊——♥不行！被光束贯穿的瞬间就强制高潮了……腿完全站不住了……！」",
+        "pd_era_mm_10_climax_2": "「呜啊啊♥停下……！脑子还没反应过来身体就已经喷水去了……！」",
+        "pd_era_mm_10_climax_3": "「去了♥又被光束逼着高潮了……！根本忍耐不了……全身都在抽搐……！」",
+        "pd_era_machine_drink": "「咕嘟……♥又热又浓的精液……全都乖乖咽下去了……请再多灌进来一点吧……♥」",
+        "pd_era_machine_drink_2": "「嗯唔……♥腥甜的味道在嘴里化开了……好美味……一滴都不会浪费的……♥」",
+        "pd_era_machine_drink_3": "「哈啊……♥喉咙还想喝更多浓精……请继续喂给这只母狗吧……♥」",
+        "pd_era_machine_ride": "「啊♥我自己动……对、就是这样把粗大的肉棒整根吞进最深处……好舒服……♥」",
+        "pd_era_machine_ride_2": "「嗯啊♥小穴吸得好紧……腰自己就停不下来地上下套弄起来了……♥」",
+        "pd_era_machine_ride_3": "「哈啊♥子宫口每次被顶到都酥麻得要融化了……还要更用力地骑乘……♥」",
+        "pd_era_machine_ride_climax_1": "「啊——♥去了……！自己扭着腰骑着肉棒高潮了……里面一直在绞紧喷水……♥」",
+        "pd_era_machine_ride_climax_2": "「不行♥脑子彻底融化了……被顶着最深处去了……好幸福……还要更多……♥」",
+        "pd_era_machine_ride_climax_3": "「呜啊♥好爽……一边浪叫一边自己动腰高潮的感觉……根本戒不掉了……♥」",
+        "pd_era_mm_19_1": "「不、不要看过来……！快把我放下来……赤身裸体吊在这里太羞耻了……！」",
+        "pd_era_mm_19_2": "「呜呜……铁链勒得根本合不拢腿……下面全被大家看光了……不要看……！」",
+        "pd_era_mm_19_3": "「住手……别在众人面前打开震动器……！声音会被听见的……呜啊！」",
+        "pd_era_mm_19_climax_1": "「啊——！不要看……！在这么多人面前被吊着逼到喷水高潮了……呜呜♥」",
+        "pd_era_mm_19_climax_2": "「不行♥好羞耻……全都被看光了……身体却因为丢人反而高潮得更厉害了……！」",
+        "pd_era_mm_19_climax_3": "「呜啊♥饶了我吧……当众失禁高潮什么的……再也抬不起头了……！」",
+        "pd_era_machine_display": "「哈啊……♥大家全都看过来吧……我把湿透的小穴再掰开一点给你们看……♥」",
+        "pd_era_machine_display_2": "「嗯哼……♥被所有人盯着赤裸的身体……下面反而热得止不住流水呢……♥」",
+        "pd_era_machine_display_3": "「请好好欣赏这具发情的肉体吧……♥连肿起来的阴蒂都可以看得清清楚楚哦……♥」",
+        "pd_era_machine_display_climax_1": "「啊——♥被大家注视着高潮了……！快看我喷水的下流样子吧……♥」",
+        "pd_era_machine_display_climax_2": "「嗯啊♥好棒……在众人目光里被震到失禁绝顶的感觉……太让人沉迷了……♥」",
+        "pd_era_machine_display_climax_3": "「去了♥我当众高潮了……♥请继续用火热的眼神凌辱这只发情母狗吧……♥」",
+        "pd_era_mm_21_1": "「救、救命……！不要把我锁进机器里……头好痛……别把那种东西灌进我脑子里……！」",
+        "pd_era_mm_21_2": "「呜呜……四肢完全动不了……又痛又麻……再这样下去我真的会被改造成零件的……！」",
+        "pd_era_mm_21_3": "「不要……停下来……电流和假阳具一起冲进来了……意识要被烧融了……！」",
+        "pd_era_mm_21_climax_1": "「啊——♥不行……痛和快感全混在一起了……脑子炸开了一样一直高潮……！」",
+        "pd_era_mm_21_climax_2": "「呜啊啊♥饶了我吧……再这样不停绝顶下去……真的要变成只懂服从的零件了……！」",
+        "pd_era_mm_21_climax_3": "「去了♥停不下来……自我好像要被电流和快感彻底抹掉了……呜呜……♥」"
+      },
+      "en-us": {
+        "pd_era_mm_01_1": "“Ugh—! Get it off…! The vibration is too strong… I’m going numb down there…!”",
+        "pd_era_mm_01_2": "“N-no, stop pressing it right there…! I’m getting soaked against my will… ugh!”",
+        "pd_era_mm_01_3": "“Haaah… make it stop… stop grinding on me… my head is going fuzzy…!”",
+        "pd_era_mm_01_climax_1": "“Aah—! No! I’m cumming from a machine… ugh♥ make it stop vibrating…!”",
+        "pd_era_mm_01_climax_2": "“Nghh…! I didn’t want this… my body just squirted on its own from that buzzing…♥”",
+        "pd_era_mm_01_climax_3": "“I’m cumming…! My mind is blank…♥ a cold sex toy made me lose control…!”",
+        "pd_era_mm_04_1": "“Ugh…! Pull it out… it’s too thick… the mechanical rod is hitting all the way inside…!”",
+        "pd_era_mm_04_2": "“No… stop thrusting so hard…! My womb… the machine is going to break me… aah!”",
+        "pd_era_mm_04_3": "“Haaah… it won’t stop… the cold dildo keeps churning inside my pussy… ugh!”",
+        "pd_era_mm_04_climax_1": "“Aah—! No…! How could a cold mechanical shaft make me cum like this… ugh♥”",
+        "pd_era_mm_04_climax_2": "“I can’t hold back…! My womb keeps spasming…♥ my pussy clenched around it and came…!”",
+        "pd_era_mm_04_climax_3": "“Ngh♥ I’m cumming… fucked into squirting by a machine… I’m breaking… it won’t stop…!”",
+        "pd_era_mm_05_1": "“Ugh—! Not my ass… nothing that thick belongs in there… it’s stretching me wide…!”",
+        "pd_era_mm_05_2": "“No… my backdoor is forced open…! Stop pumping that piston into my ass… ugh!”",
+        "pd_era_mm_05_3": "“Haaah… it’s so humiliating… my rear is burning hot from being churned… pull it out…!”",
+        "pd_era_mm_05_climax_1": "“Aah—! No way…! I actually came from a machine pounding my ass… no♥”",
+        "pd_era_mm_05_climax_2": "“I can’t… my ass won’t close…♥ even my front is squirting from this climax…!”",
+        "pd_era_mm_05_climax_3": "“Ngh♥ my brain is melting… cumming from anal rape by a machine is too obscene…!”",
+        "pd_era_mm_08_1": "“Aah…! Let go… the clamps are too tight… the brushes are grinding my nipples raw…!”",
+        "pd_era_mm_08_2": "“No… why are my breasts so swollen…! Stop squeezing… something is leaking out…!”",
+        "pd_era_mm_08_3": "“Ugh… don’t milk me like livestock…! My nipples are burning and numb… I can’t take it…!”",
+        "pd_era_mm_08_climax_1": "“Aah—! My nipples… the spinning brushes made me cum…♥ it’s spraying out…!”",
+        "pd_era_mm_08_climax_2": "“No♥ cumming just from being milked… my hips won’t stop bucking… my mind is blank…!”",
+        "pd_era_mm_08_climax_3": "“Ngh♥ stop sucking… my chest and pussy are spasming together… I’m breaking…!”",
+        "pd_era_mm_10_1": "“Ngh…?! What was that pink beam… my whole body suddenly went hot and limp…!”",
+        "pd_era_mm_10_2": "“Aah…! Stop shooting me…! Everywhere that light touches feels like electric pleasure…!”",
+        "pd_era_mm_10_3": "“No way… just getting hit by a beam made me soak right through… ugh!”",
+        "pd_era_mm_10_climax_1": "“Aah—♥ No! The instant the beam pierced me I came… my knees completely gave out…!”",
+        "pd_era_mm_10_climax_2": "“Ughhh♥ stop…! My body squirted and climaxed before my brain even caught up…!”",
+        "pd_era_mm_10_climax_3": "“Cumming♥ forced to climax by the beam again…! I can’t resist… I can’t stop twitching…!”",
+        "pd_era_machine_drink": "“Gulp…♥ Hot, thick semen… I swallowed every drop like a good girl… give me more…♥”",
+        "pd_era_machine_drink_2": "“Mmgh…♥ The musky sweetness fills my mouth… so delicious… I won’t spill a single drop…♥”",
+        "pd_era_machine_drink_3": "“Haaah…♥ My throat wants more thick cum… please keep feeding this bitch…♥”",
+        "pd_era_machine_ride": "“Aah♥ I’ll move on my own… yes, taking the thick shaft all the way to the hilt… feels so good…♥”",
+        "pd_era_machine_ride_2": "“Mmh♥ my pussy is gripping it so tight… my hips can’t stop slamming up and down…♥”",
+        "pd_era_machine_ride_3": "“Haaah♥ every slam against my womb melts me inside… I want to ride it even harder…♥”",
+        "pd_era_machine_ride_climax_1": "“Aah—♥ I’m cumming…! Riding the shaft to climax all on my own… clenching and squirting…♥”",
+        "pd_era_machine_ride_climax_2": "“No♥ my mind is completely melted… cumming from deep inside… so blissful… more…♥”",
+        "pd_era_machine_ride_climax_3": "“Ngh♥ it feels too good… moaning and cumming on my own hips… I can never go back…♥”",
+        "pd_era_mm_19_1": "“D-don’t look…! Let me down… being hoisted stark naked like this is too humiliating…!”",
+        "pd_era_mm_19_2": "“Ugh… the chains won’t let me close my legs… everyone can see everything… stop staring…!”",
+        "pd_era_mm_19_3": "“Stop… don’t turn the vibrator on in front of everyone…! They’ll hear me… aah!”",
+        "pd_era_mm_19_climax_1": "“Aah—! Don’t look…! Suspended in front of everyone and forced to squirt… ugh♥”",
+        "pd_era_mm_19_climax_2": "“No♥ it’s so shameful… everyone saw… yet the humiliation only made me cum harder…!”",
+        "pd_era_mm_19_climax_3": "“Ngh♥ spare me… squirting in public display… I’ll never live this down…!”",
+        "pd_era_machine_display": "“Haaah…♥ Everyone, look right here… I’ll spread my drenched pussy even wider for you…♥”",
+        "pd_era_machine_display_2": "“Mmhm…♥ Having everyone stare at my bare body only makes me drip even hotter…♥”",
+        "pd_era_machine_display_3": "“Please enjoy this bitch in heat…♥ you can see my swollen clit up close too…♥”",
+        "pd_era_machine_display_climax_1": "“Aah—♥ Cumming while everyone watches…! Look at me squirting like a slut…♥”",
+        "pd_era_machine_display_climax_2": "“Mmh♥ amazing… being buzzed into public climax under all these eyes feels so good…♥”",
+        "pd_era_machine_display_climax_3": "“I came♥ I came in front of everyone…♥ keep violating this bitch with your eyes…♥”",
+        "pd_era_mm_21_1": "“H-help me…! Don’t lock me inside the machine… my head hurts… stop rewriting my mind…!”",
+        "pd_era_mm_21_2": "“Ugh… I can’t move a muscle… pain and pleasure all at once… I’ll really turn into a component…!”",
+        "pd_era_mm_21_3": "“No… stop… shocks and pistons hitting together… my thoughts are burning away…!”",
+        "pd_era_mm_21_climax_1": "“Aah—♥ No… pain and ecstasy are all tangled together… my head is bursting in endless climaxes…!”",
+        "pd_era_mm_21_climax_2": "“Ughhh♥ spare me… if I keep cumming like this I’ll really become an obedient living tool…!”",
+        "pd_era_mm_21_climax_3": "“Cumming♥ it won’t stop… the currents and pleasure are erasing who I am… ugh…♥”"
+      }
+    }
   }
 }

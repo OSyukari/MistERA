@@ -8,7 +8,7 @@
       "alternateArt": [97651499],
       "name": "Fabled Lurrie",
       "type": "Effect Monster",
-      "tags": [],
+      "tags": ["Fabled"],
       "abilities": [
         {
           "id": "revive",

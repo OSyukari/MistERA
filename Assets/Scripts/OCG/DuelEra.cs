@@ -4,6 +4,75 @@ using Card = CardsDB.CardInfo;
 
 namespace MistEra.Duels
 {
+    // Build fresh tags from live providers. Never edit a catalog array or retain
+    // tags from an earlier relationship when the equipment has moved.
+    public static class EraCardTags
+    {
+        public static void Add(ref List<string> result, string tag)
+        {
+            if (string.IsNullOrEmpty(tag)) return;
+            result ??= new List<string>();
+            if (!result.Contains(tag)) result.Add(tag);
+        }
+
+        public static void Add(ref List<string> result, string[] tags)
+        {
+            if (tags != null) foreach (var tag in tags) Add(ref result, tag);
+        }
+
+        public static string[] Resolve(Card card, int status, List<string> providers = null)
+        {
+            List<string> tags = null;
+            Add(ref tags, card?.eraOutfitTags);
+            if ((status & 32) != 0) Add(ref tags, card?.eraStoredTags);
+            if (providers != null) foreach (var tag in providers) Add(ref tags, tag);
+            if ((status & 2) != 0) Add(ref tags, "restrained");
+            if ((status & 4) != 0) Add(ref tags, "mindcontrolled");
+            if ((status & 8) != 0) Add(ref tags, "naked");
+            if ((status & 16) != 0) Add(ref tags, "aroused");
+            if ((status & 64) != 0) Add(ref tags, "awakened");
+            if ((status & 128) != 0) Add(ref tags, "soul_swapped");
+            if ((status & 256) != 0) Add(ref tags, "sensory_deprived");
+            if ((status & 512) != 0) { Add(ref tags, "slave"); Add(ref tags, "shadow_slave"); }
+            if ((status & 1024) != 0 && tags?.Contains("naked") != true)
+            {
+                Add(ref tags, "erotic");
+                Add(ref tags, "no_panties");
+            }
+            if ((status & 2048) != 0) Add(ref tags, "punishment_cross");
+            if ((status & 4096) != 0) Add(ref tags, "seedbag");
+            if ((status & 8192) != 0) Add(ref tags, "forced_dance");
+            if ((status & 32768) != 0) Add(ref tags, "charmed");
+            if (tags == null) return null;
+            if (tags.Contains("naked"))
+            {
+                if (card?.eraOutfitTags != null)
+                    foreach (var tag in card.eraOutfitTags) if (tag != "naked") tags.Remove(tag);
+                tags.Remove("glass_dress");
+                tags.Remove("no_panties");
+            }
+            return tags.ToArray();
+        }
+    }
+
+    // The rules engine can move or reset a participant before the host drains its queue.
+    public readonly struct EraParticipant
+    {
+        public readonly int actorId, physicalId, status;
+        public readonly string gender;
+        public readonly Card card;
+        public readonly List<string> providers;
+        internal EraParticipant(int actorId, int physicalId = 0, int status = 0, string gender = null, Card card = null, List<string> providers = null)
+        {
+            this.actorId = actorId;
+            this.physicalId = physicalId;
+            this.status = status;
+            this.gender = gender;
+            this.card = card;
+            this.providers = providers;
+        }
+    }
+
     /// <summary>
     /// Uniform duel-scoped event payload emitted by committed ERA card effects.
     /// The JSON event definition (EventTrigger.OnDuelEffect) decides how to filter,
@@ -11,25 +80,27 @@ namespace MistEra.Duels
     /// </summary>
     public readonly struct EraTrigger
     {
+        public readonly string[] ownerTags, opponentTags;
         public readonly int cardId;
         public readonly string trigger;
         public readonly int ownerSeat;
-        public readonly int sourceActorId;
-        public readonly int[] targetActorIds;
-        public readonly int[] fieldFemaleIds;
-        public readonly int[] fieldMaleIds;
+        public readonly EraParticipant source;
+        public readonly EraParticipant[] targets, fieldFemales, fieldMales;
         public readonly int counters;
 
-        public EraTrigger(int cardId, string trigger, int ownerSeat, int sourceActorId,
-            int[] targetActorIds, int[] fieldFemaleIds, int[] fieldMaleIds, int counters)
+        public EraTrigger(int cardId, string trigger, int ownerSeat, EraParticipant source,
+            EraParticipant[] targets, EraParticipant[] fieldFemales, EraParticipant[] fieldMales, int counters,
+            string[] ownerTags = null, string[] opponentTags = null)
         {
+            this.ownerTags = ownerTags;
+            this.opponentTags = opponentTags;
             this.cardId = cardId;
             this.trigger = trigger;
             this.ownerSeat = ownerSeat;
-            this.sourceActorId = sourceActorId;
-            this.targetActorIds = targetActorIds;
-            this.fieldFemaleIds = fieldFemaleIds;
-            this.fieldMaleIds = fieldMaleIds;
+            this.source = source;
+            this.targets = targets;
+            this.fieldFemales = fieldFemales;
+            this.fieldMales = fieldMales;
             this.counters = counters;
         }
     }
@@ -130,6 +201,34 @@ namespace MistEra.Duels
         internal void EraInteract(int source, int target, string commandId) =>
             EraActors(EraActorId(source), EraActorId(target), commandId);
 
+        internal EraParticipant SnapshotParticipant(int slot)
+        {
+            var copy = cards[slot];
+            int status = copy.eraTimeStopped ? 1 : 0;
+            if (copy.eraNaked) status |= 8;
+            string gender = EraGender(slot);
+            if (copy.zone == CardZone.Monster && copy.up && (gender == "Female" || gender == "Futanari"))
+            {
+                if (ActiveId(0, 79630, CardZone.BackRow) || ActiveId(1, 79630, CardZone.BackRow)) status |= 1024;
+                if (ActiveId(0, 79631, CardZone.BackRow) || ActiveId(1, 79631, CardZone.BackRow)) status |= 8192;
+            }
+            var printed = copy.eraOriginal ?? copy.card;
+            if (IsAroused(slot)) status |= 16;
+            if (EraActorId(slot) != printed.id) status |= 32;
+            if (copy.seedSack) status |= 4096;
+            if (copy.sensoryOwner != 0) status |= 256 | 2;
+            List<string> providers = null;
+            foreach (var binding in equipment)
+            {
+                if (binding.host != slot && binding.equip != slot || !ActiveEquipment(binding.equip)) continue;
+                if (binding.host == slot)
+                    EraCardTags.Add(ref providers, cards[binding.equip].card.eraEquipTargetTags);
+                else if (printed.type?.Contains("Monster") == true || printed.type == "Token")
+                    EraCardTags.Add(ref providers, cards[binding.host].card.eraEquippedCardTags);
+            }
+            return new EraParticipant(EraActorId(slot), slot + 1, status, gender, printed, providers);
+        }
+
         internal void EmitEraTrigger(int cardId, string trigger, int ownerSeat,
             int sourceSlot = -1, IReadOnlyList<int> targetSlots = null, int counters = 0,
             int sourceActorOverride = 0, int[] targetActorOverrides = null)
@@ -140,39 +239,47 @@ namespace MistEra.Duels
                 : (sourceSlot >= 0 && sourceSlot < Count
                     ? EraActorId(sourceSlot)
                     : -1 - ownerSeat);
-            int[] targets;
+            var source = sourceSlot >= 0 && sourceSlot < Count && sourceActor == EraActorId(sourceSlot)
+                ? SnapshotParticipant(sourceSlot) : new EraParticipant(sourceActor);
+            EraParticipant[] targets;
             if (targetActorOverrides != null && targetActorOverrides.Length > 0)
             {
-                targets = targetActorOverrides;
+                targets = Array.ConvertAll(targetActorOverrides, id => new EraParticipant(id));
             }
             else if (targetSlots != null && targetSlots.Count > 0)
             {
-                var list = new List<int>(targetSlots.Count);
+                var list = new List<EraParticipant>(targetSlots.Count);
                 for (int i = 0; i < targetSlots.Count; i++)
                 {
                     int slot = targetSlots[i];
                     if (slot < 0 || slot >= Count) continue;
-                    int id = EraActorId(slot);
-                    if (!list.Contains(id)) list.Add(id);
+                    list.Add(SnapshotParticipant(slot));
                 }
-                targets = list.Count > 0 ? list.ToArray() : new[] { -1 - (1 - ownerSeat) };
+                targets = list.Count > 0 ? list.ToArray() : new[] { new EraParticipant(-1 - (1 - ownerSeat)) };
             }
             else
             {
-                targets = new[] { -1 - (1 - ownerSeat) };
+                targets = new[] { new EraParticipant(-1 - (1 - ownerSeat)) };
             }
-            var females = new List<int>();
-            var males = new List<int>();
+            List<string> ownerTags = null, opponentTags = null;
+            var females = new List<EraParticipant>();
+            var males = new List<EraParticipant>();
             for (int i = 0; i < Count; i++)
             {
+                if (cards[i].zone == CardZone.BackRow && cards[i].up && cards[i].card.eraOpponentTags != null &&
+                    !HasChange(i, Change.Silence))
+                {
+                    if (cards[i].player == ownerSeat) EraCardTags.Add(ref opponentTags, cards[i].card.eraOpponentTags);
+                    else EraCardTags.Add(ref ownerTags, cards[i].card.eraOpponentTags);
+                }
                 if (cards[i].zone != CardZone.Monster || !cards[i].up) continue;
-                string g = EraGender(i);
-                int id = EraActorId(i);
-                if ((g == "Female" || g == "Futanari") && !females.Contains(id)) females.Add(id);
-                if ((g == "Male" || g == "Futanari") && !males.Contains(id)) males.Add(id);
+                var participant = SnapshotParticipant(i);
+                string g = participant.gender;
+                if (g == "Female" || g == "Futanari") females.Add(participant);
+                if (g == "Male" || g == "Futanari") males.Add(participant);
             }
-            eraTriggerSink(new EraTrigger(cardId, trigger, ownerSeat, sourceActor, targets,
-                females.ToArray(), males.ToArray(), counters));
+            eraTriggerSink(new EraTrigger(cardId, trigger, ownerSeat, source, targets,
+                females.ToArray(), males.ToArray(), counters, ownerTags?.ToArray(), opponentTags?.ToArray()));
         }
 
         private bool EraEventResolved(Link link, bool negated)

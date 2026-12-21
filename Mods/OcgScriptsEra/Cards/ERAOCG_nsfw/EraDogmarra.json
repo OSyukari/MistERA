@@ -278,6 +278,8 @@
           },
           {
             "id": 39773,
+            "eraCharacter": "era_duel_1883",
+            "eraOutfitTags": ["dogmarra"],
             "eraocgId": 39773,
             "name": "ドラグマーラのカーマ・クエム",
             "type": "Effect Monster",
@@ -375,6 +377,8 @@
           },
           {
             "id": 39774,
+            "eraCharacter": "era_duel_1880",
+            "eraOutfitTags": ["dogmarra"],
             "eraocgId": 39774,
             "name": "ドラグマーラのパールヴァティ・エクレシア",
             "type": "Effect Monster",
@@ -466,6 +470,8 @@
           },
           {
             "id": 39775,
+            "eraCharacter": "era_duel_1881",
+            "eraOutfitTags": ["dogmarra"],
             "eraocgId": 39775,
             "name": "ドラグマーラのドゥルガー・フルルドリス",
             "type": "Effect Monster",
@@ -537,6 +543,8 @@
           },
           {
             "id": 39776,
+            "eraCharacter": "era_duel_1884",
+            "eraOutfitTags": ["dogmarra"],
             "eraocgId": 39776,
             "references": {
               "tags": [
@@ -599,6 +607,8 @@
           },
           {
             "id": 59773,
+            "eraCharacter": "era_duel_1883",
+            "eraOutfitTags": ["dogmarra"],
             "eraocgId": 59773,
             "references": {
               "cards": [
@@ -715,6 +725,8 @@
           },
           {
             "id": 159773,
+            "eraCharacter": "era_duel_1880",
+            "eraOutfitTags": ["dogmarra"],
             "name": "ドラグマーラのカーマ　トークン",
             "type": "Token",
             "race": "Spellcaster",
@@ -738,6 +750,8 @@
           },
           {
             "id": 59774,
+            "eraCharacter": "era_duel_1883",
+            "eraOutfitTags": ["dogmarra"],
             "eraocgId": 59774,
             "name": "サラスヴァティー・ドラグマーラ",
             "type": "Fusion Monster",
@@ -819,6 +833,8 @@
           },
           {
             "id": 59775,
+            "eraCharacter": "era_duel_1880",
+            "eraOutfitTags": ["dogmarra"],
             "eraocgId": 59775,
             "references": {
               "cards": [
@@ -1102,6 +1118,7 @@
           },
           {
             "id": 179776,
+            "eraOutfitTags": ["dogmarra"],
             "name": "ドラグマーラのカーマ　トークン",
             "type": "Token",
             "race": "Spellcaster",

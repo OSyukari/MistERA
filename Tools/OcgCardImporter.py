@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unicodedata
@@ -423,7 +424,7 @@ def format_type(ctype: int) -> str:
 
 def load_eraocg_index(eraocg_dir: str):
     """
-    Builds and caches dict[norm_jp_name] = [eraocgId, eraGender] in %TEMP% so inspect/export stay ~0.15s.
+    Caches dict[norm_jp_name] = [eraocgId, eraGender] in %TEMP% for fast previews.
     """
     if not eraocg_dir:
         return {}
@@ -484,6 +485,29 @@ def load_eraocg_index(eraocg_dir: str):
     except Exception:
         pass
     return index
+
+
+def load_era_source_links(eraocg_dir, warnings):
+    """Read static 連動ID declarations once per export, independently of the name cache."""
+    if not eraocg_dir or not os.path.isdir(eraocg_dir):
+        return {}
+    reader = os.path.join(PROJECT_ROOT, "Tools", "EraDuelLinks.ps1")
+    try:
+        result = subprocess.run(
+            ["pwsh", "-NoProfile", "-File", reader, "-Source", eraocg_dir, "-Json"],
+            capture_output=True, encoding="utf-8-sig", check=True, timeout=120,
+        )
+        links = json.loads(result.stdout)
+        if not isinstance(links, dict):
+            raise ValueError("expected a JSON object")
+        for key, values in links.items():
+            if not (key.isdecimal() and isinstance(values, list) and values
+                    and all(type(n) is int and n > 0 for n in values)):
+                raise ValueError(f"invalid source links for {key}")
+        return {int(key): values for key, values in links.items()}
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        warnings.append(f"Could not refresh ERAOCG source links: {exc}")
+        return {}
 
 
 def detect_generated_tokens(cid: int, token_ids_in_cdb: set, script_index: ScriptSourceIndex = None):
@@ -607,7 +631,8 @@ def parse_ids(ids_str: str):
     return out
 
 
-def build_catalog_card(cid, row, en_name, sc_by_int, primary_arch, era_info, gen_tokens, alt_arts, prev_card=None):
+def build_catalog_card(cid, row, en_name, sc_by_int, primary_arch, era_info, gen_tokens, alt_arts,
+                       prev_card=None, source_links=None, overrides=None):
     _, ot, alias, sc, ctype, atk, df, lvl, race, attr, cat = row
     scs = unpack_setcodes(sc)
     tags = [sc_by_int[s] for s in scs if s in sc_by_int]
@@ -621,10 +646,18 @@ def build_catalog_card(cid, row, en_name, sc_by_int, primary_arch, era_info, gen
         c["eraocgId"] = prev_card["eraocgId"]
     if cat:
         c["category"] = cat
-    if prev_card and prev_card.get("eraCharacter"):
-        c["eraCharacter"] = prev_card["eraCharacter"]
-    if prev_card and prev_card.get("eraLinks"):
-        c["eraLinks"] = prev_card["eraLinks"]
+    # Keep authored roster and artwork choices independent of the Japanese source.
+    for key in ("eraCharacter", "eraLinks", "eraArtCharacterId", "eraVariantArtHost"):
+        if isinstance(overrides, dict) and key in overrides:
+            c[key] = overrides[key]
+        elif prev_card and key in prev_card:
+            c[key] = prev_card[key]
+    era_id = c.get("eraocgId")
+    links = (source_links or {}).get(era_id)
+    if links is None and prev_card and prev_card.get("eraocgId") == era_id:
+        links = prev_card.get("eraSourceLinks")
+    if links and links != [era_id]:
+        c["eraSourceLinks"] = links
 
     merged_alts = sorted(set((prev_card.get("alternateArt") or []) if prev_card else []) | set(alt_arts or []))
     if merged_alts:
@@ -685,6 +718,12 @@ def build_catalog_card(cid, row, en_name, sc_by_int, primary_arch, era_info, gen
         if is_tuner:
             c["tuner"] = True
 
+    # Existing tags can include ERA memberships even when the tag has a registered
+    # set code. An explicit selection in the importer replaces the complete list.
+    if prev_card and prev_card.get("tags"):
+        for tag in prev_card["tags"]:
+            if tag not in tags:
+                tags.append(tag)
     if tags:
         c["tags"] = tags
     if primary_arch:
@@ -984,6 +1023,7 @@ def cmd_export(args):
 
     texts = query_texts(cdbs, ids)
     era_index = load_eraocg_index(args.eraocg)
+    source_links = load_era_source_links(args.eraocg, warnings)
     script_index = ScriptSourceIndex(mdpro_dirs)
 
     loaded_mods = {}
@@ -1065,11 +1105,12 @@ def cmd_export(args):
 
             scs = unpack_setcodes(row[3])
             primary_arch = next((sc_by_int[s] for s in scs if s in sc_by_int), "")
-            card_obj = build_catalog_card(cid, row, en_name, sc_by_int, primary_arch, era_info, gen_tokens, alt_arts, prev_card)
+            ov = card_overrides.get(str(cid))
+            card_obj = build_catalog_card(cid, row, en_name, sc_by_int, primary_arch, era_info,
+                                          gen_tokens, alt_arts, prev_card, source_links, ov)
             for a in card_obj.get("alternateArt") or []:
                 art_ids.add(a)
 
-            ov = card_overrides.get(str(cid))
             if isinstance(ov, dict):
                 ov_tags = [t.strip() for t in ov.get("tags", []) if isinstance(t, str) and t.strip()]
                 ov_arch = (ov.get("archetype") or "").strip()

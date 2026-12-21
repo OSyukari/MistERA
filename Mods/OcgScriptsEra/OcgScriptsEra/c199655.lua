@@ -36,6 +36,7 @@ function c199655.activate(e,tp,eg,ep,ev,re,r,rp)
 		Era.SetGender(tc,c,ERA_GENDER_MALE)
 	end
 	local defVal=c:GetFlagEffect(199655)>0 and c:GetFlagEffectLabel(199655) or 0
+	Era.NotifyCards(tp,tc,{c})
 	Stage.Notify("duel:99655:drain",tp,Era.OriginCode(tc),0,1,Era.OriginOwner(c),Era.OriginCode(c))
 	if defVal>0 then
 		local e1=Effect.CreateEffect(c)

@@ -634,6 +634,8 @@
           },
           {
             "id": 16003,
+            "eraCharacter": "era_duel_6003",
+            "eraOutfitTags": ["abi_eshuh"],
             "eraocgId": 16003,
             "name": "System: Abi-Eshuh Toki",
             "type": "Link Monster",

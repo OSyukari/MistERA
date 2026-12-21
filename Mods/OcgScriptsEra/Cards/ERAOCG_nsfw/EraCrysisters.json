@@ -6,6 +6,8 @@
         "data": [
           {
             "id": 39780,
+            "eraSourceLinks": [2100],
+            "eraOutfitTags": ["crysister"],
             "eraocgId": 39780,
             "eraCharacter": "era_duel_2100",
             "name": "Crysister Elis",
@@ -89,6 +91,8 @@
           },
           {
             "id": 39781,
+            "eraSourceLinks": [2101],
+            "eraOutfitTags": ["crysister"],
             "eraocgId": 39781,
             "name": "Crysister Stella",
             "eraCharacter": "era_duel_2101",
@@ -171,6 +175,8 @@
           },
           {
             "id": 39782,
+            "eraSourceLinks": [2102],
+            "eraOutfitTags": ["crysister"],
             "eraocgId": 39782,
             "eraCharacter": "era_duel_2102",
             "name": "Crysister Sophia",
@@ -244,6 +250,8 @@
           },
           {
             "id": 39783,
+            "eraSourceLinks": [2103],
+            "eraOutfitTags": ["crysister"],
             "eraocgId": 39783,
             "eraCharacter": "era_duel_2103",
             "name": "Crysister Irene",
@@ -320,6 +328,8 @@
           },
           {
             "id": 59780,
+            "eraSourceLinks": [2104],
+            "eraOutfitTags": ["crysister"],
             "eraocgId": 59780,
             "eraCharacter": "era_duel_2104",
             "name": "Crysister Martha",
@@ -446,6 +456,9 @@
           },
           {
             "id": 59781,
+            "eraSourceLinks": [2100,2101],
+            "eraCharacter": "era_duel_2100",
+            "eraOutfitTags": ["catharsister"],
             "eraocgId": 59781,
             "name": "Catharsister Elistella",
             "type": "Synchro Monster",
@@ -555,6 +568,9 @@
           },
           {
             "id": 59782,
+            "eraSourceLinks": [2102,2103],
+            "eraCharacter": "era_duel_2102",
+            "eraOutfitTags": ["catharsister"],
             "eraocgId": 59782,
             "name": "Catharsister Sophirene",
             "type": "Synchro Monster",
@@ -648,6 +664,8 @@
           },
           {
             "id": 59783,
+            "eraSourceLinks": [2104],
+            "eraOutfitTags": ["catharsister"],
             "eraocgId": 59783,
             "eraCharacter": "era_duel_2104",
             "name": "Catharsister Marfas",
@@ -1121,6 +1139,7 @@
           },
           {
             "id": 59784,
+            "eraOutfitTags": ["crysister"],
             "eraocgId": 59784,
             "eraCharacter": "era_duel_1446",
             "name": "Fiendsmith Crysister",

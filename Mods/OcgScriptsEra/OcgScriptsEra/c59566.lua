@@ -1,0 +1,48 @@
+local s,id=GetID()
+local S=Era.Swarm
+function s.revive(tc,e,tp) return S.lswarm(tc) and tc:IsCanBeSpecialSummoned(e,0,tp,false,false) end
+function s.initial_effect(c)
+	S.boss(c)
+	S.trigger(c,EVENT_SPSUMMON_SUCCESS,0,function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and Duel.IsExistingMatchingCard(s.revive,tp,LOCATION_GRAVE,0,1,nil,e,tp) end
+	end,function(e,tp)
+		if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+		local g=Duel.SelectMatchingCard(tp,s.revive,tp,LOCATION_GRAVE,0,1,1,nil,e,tp)
+		if #g>0 then Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP) end
+	end)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_QUICK_O)
+	e:SetDescription(aux.Stringid(id,1))
+	e:SetCode(EVENT_CHAINING)
+	e:SetRange(LOCATION_MZONE)
+	e:SetCountLimit(1,id+10000000)
+	e:SetCondition(function(e,tp,eg,ep,ev,re,r,rp)
+		return rp~=tp and re:IsActiveType(TYPE_MONSTER) and re:IsHasType(EFFECT_TYPE_ACTIVATE+EFFECT_TYPE_TRIGGER_O+EFFECT_TYPE_TRIGGER_F+EFFECT_TYPE_QUICK_O+EFFECT_TYPE_QUICK_F+EFFECT_TYPE_IGNITION)
+			and Duel.GetChainInfo(ev,CHAININFO_TRIGGERING_LOCATION)==LOCATION_MZONE and Era.IsFemale(re:GetHandler()) and Duel.IsChainDisablable(ev)
+	end)
+	e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.IsExistingMatchingCard(Card.IsAbleToRemoveAsCost,tp,LOCATION_GRAVE,0,1,nil) end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
+		Duel.Remove(Duel.SelectMatchingCard(tp,Card.IsAbleToRemoveAsCost,tp,LOCATION_GRAVE,0,1,1,nil),POS_FACEUP,REASON_COST)
+	end)
+	e:SetOperation(function(e,tp,eg,ep,ev,re)
+		local tc=re:GetHandler()
+		if not tc:IsRelateToEffect(re) or not tc:IsFaceup() or tc:IsImmuneToEffect(e) then return end
+		Duel.NegateRelatedChain(tc,RESET_TURN_SET)
+		S.change(tc,c,EFFECT_DISABLE,1,true)
+		S.change(tc,c,EFFECT_DISABLE_EFFECT,1,true)
+		Era.Trigger(c,"capture",tc)
+		Era.Trigger(c,"poison",tc)
+	end)
+	c:RegisterEffect(e)
+	local lock=Effect.CreateEffect(c)
+	lock:SetType(EFFECT_TYPE_FIELD)
+	lock:SetCode(EFFECT_CANNOT_ACTIVATE)
+	lock:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+	lock:SetRange(LOCATION_MZONE)
+	lock:SetTargetRange(0,1)
+	lock:SetCondition(S.pair)
+	lock:SetValue(function(_,re) return re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsLocation(LOCATION_GRAVE) and Era.IsFemale(re:GetHandler()) end)
+	c:RegisterEffect(lock)
+end

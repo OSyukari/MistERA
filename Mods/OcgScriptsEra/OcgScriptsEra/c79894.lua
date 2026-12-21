@@ -56,6 +56,7 @@ function c79894.activate(e,tp,eg,ep,ev,re,r,rp)
 	local tc=g:GetFirst()
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,true,false,POS_FACEUP)>0 then
 		tc:CompleteProcedure()
-		Era.Trigger(c,"call",tc,0,Era.MadMachineDoer(tp,c))
+		local host=Era.MachineHost(tc)
+		if host then Era.Trigger(c,"call",host,0,tc) end
 	end
 end

@@ -68,6 +68,12 @@ public partial class CardsDB
         return byId[id];
     }
 
+    internal void AddVariant(CardInfo variant)
+    {
+        byId.Add(variant.id, variant);
+        data.Add(variant);
+    }
+
     public int ResolveBaseId(int id)
     {
         if (byAlternateArt == null) throw new InvalidOperationException("Card catalog is not prepared.");

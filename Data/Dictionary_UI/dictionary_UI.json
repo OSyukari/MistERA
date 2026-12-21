@@ -6,6 +6,7 @@
                 "zh-cn":"简体中文",
                 "en-us":"English",
                 "language_is":"Language: $key$",
+                "event_apFailureLine":"<color=#888888>$content$</color>",
                 "ui_settings_requireRestart":"Some setting changes require game restart to take effect"
             },
             "zh-cn": {

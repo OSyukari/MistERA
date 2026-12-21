@@ -410,6 +410,8 @@ public class EventAPPreview
     /// <summary>Optional minimum doer stamina fraction (0..1, e.g. 0.5 = 50%). Checked when validating/selecting this option AP.</summary>
     public float minDoerStaminaPercent = 0f;
     public int repeat = 1;
+    // Optional event-local repeat count for actions sampled across several rounds.
+    public string repeatKey;
     public string requiredClimax = "";
     /// <summary>"grant" grants missing permissions, "skip" elides the checks and "request" asks normally.
     /// Executable options default to normal requests. For preview-only options this describes the scripted executor.</summary>
@@ -823,6 +825,18 @@ public class Event : I_SerializationCallbackReceiver
             /// <summary>When set, the previews configure the AP itself. Results run once before the attempt.</summary>
             public string apSuccessLabel = "";
             public string apFailureLabel = "";
+            // A successful segment re-enters this branch until its lines run out.
+            // An empty first key uses the preceding line.
+            public string[] apSegmentLines;
+            public string apSegmentCountKey;
+            internal (int start, int count) SegmentRange(EventInstance owner)
+            {
+                if (apSegmentLines == null) return default;
+                if (string.IsNullOrEmpty(apSegmentCountKey)) return (0, apSegmentLines.Length);
+                return owner.AppendStrings.TryGetValue(apSegmentCountKey, out var values) && values.Count == 2
+                    && int.TryParse(values[0], out int count) && int.TryParse(values[1], out int start)
+                    && start >= 0 && count >= 0 && start <= apSegmentLines.Length - count ? (start, count) : default;
+            }
             [JsonIgnore] public bool RunsAP => !string.IsNullOrEmpty(apSuccessLabel);
             /// <summary>Permission requests this option makes, previewed on its tooltip (held, or the request decision).</summary>
             public List<EventPermissionPreview> permissionPreviews = new List<EventPermissionPreview>();
@@ -860,6 +874,7 @@ public class Event : I_SerializationCallbackReceiver
 
         public class Executor
         {   // handle a single result
+            [JsonIgnore] internal bool stopAtFirstClimax;
             public List<Condition> conditions = new List<Condition>();
             public ExecutionType Type = ExecutionType.None;
             public List<string> arguments = new List<string>();

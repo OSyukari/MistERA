@@ -232,6 +232,12 @@ public class scr_Menu_Combat : scr_Menu
                 break;
             default:
                 //disable self
+                if (isActive)
+                {
+                    // These targets render outside the combat menu's CanvasGroup.
+                    left.ClearPortrait();
+                    right.ClearPortrait();
+                }
                 UnloadCombatInstance();
                 isActive = false;
                 viewDisable(self, false);

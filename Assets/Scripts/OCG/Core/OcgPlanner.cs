@@ -175,7 +175,7 @@ namespace MistEra.Duels.Ocg
 
         static double Field(OcgPlayerBoard p)
         {
-            const uint ExtraTypes = 0x40 | 0x2000 | 0x800000 | 0x4000000;   // fusion, synchro, xyz, link
+            const uint ExtraTypes = 0x40 | 0x2000 | 0x800000 | 0x4000000 | OcgEraCards.TypeHyperdimension;
             double s = 0;
             foreach (var c in p.MZone)
             {

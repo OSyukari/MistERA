@@ -8,11 +8,16 @@ param(
     [ValidatePattern('\A[A-Za-z0-9_-]{1,64}\z')][string]$BenchmarkFixture = 'start01',
     [switch]$PendingInheritance,
     [switch]$UpgradeReload,
+    [switch]$BodyRegeneration,
     [switch]$SleepSpot,
     [switch]$SleepVisitors,
     [switch]$CardDefinitions,
+    [switch]$EraArchetypes,
+    [switch]$PlayerCards,
     [switch]$DuelRoster,
     [switch]$DuelSetup,
+    [switch]$DuelNavigation,
+    [switch]$DuelPortraits,
     [switch]$Indecenturion,
     [switch]$PowerPatron,
     [switch]$Shaddoll,
@@ -20,11 +25,14 @@ param(
     [switch]$Argostars,
     [switch]$WaterKin,
     [switch]$Pinzhen,
+    [switch]$EcM,
     [switch]$EraGeneric,
     [switch]$BlueArchive,
     [switch]$DuelArtImporter,
     [switch]$DuelDiagnostics,
     [switch]$DuelSexRequests,
+    [switch]$DuelBodies,
+    [switch]$MadMachine,
     [switch]$DuelBoardResponses,
     [switch]$OcgTextAndEffects,
     [switch]$DeckEditor,
@@ -55,6 +63,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if ($Benchmark -and $Action -ne 'Session') { throw 'Benchmark requires Session' }
+if ($DuelPortraits -and $Action -ne 'Session') { throw 'DuelPortraits requires Session' }
 $source = [IO.Path]::GetFullPath("$PSScriptRoot\..\..")
 $root = 'E:\UnityProjects\MistEra_workspace'
 $project = "$root\Project"
@@ -62,10 +71,17 @@ $profilePath = "$env:USERPROFILE\AppData\LocalLow\MistEraAutomation\Phase2"
 $testName = 'DialogueGreetingTests.DialogueGreetingEvent_CoversResponsiveChecksAllGreetingStatesAndCallback'
 if ($PendingInheritance) { $testName = 'CampaignInheritanceTests.PendingInheritance_SurvivesReloadAndConsumesOnce' }
 if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedActBeforeEitherResumePath' }
+if ($BodyRegeneration) { $testName = 'BodyRegenerationTests.RegenerationIgnoresFinishedActsAndProtectsLiveWork' }
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
 if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
+if ($EraArchetypes) {
+    $testName = 'OcgSealedToysChecks.ToyPreset'
+    $archetypeFilter = '^(?:Ocg(SealedToys|SugarRush|MIA|Slime|Tentacle|B1Support|Painting|NegastarSupport|Slavelswarm|Rogue|Holstein|IllusionEyes|Kaikanju|MindControl)Checks\..+|DuelCanvasPrefabChecks\.HyperdimensionFramesRespectRitualSubtypeAndLiveTypeChanges\(.+\))$'
+}
+if ($PlayerCards) { $testName = 'CardDefinitionTests.PlayerAndPortableCards' }
 if ($DuelSetup) { $testName = 'EraPracticeChecks.DuelSetupMemoryAndControls' }
+if ($DuelNavigation) { $testName = 'EraSaveChecks.DuelNavigationKeepsReturnPrefabsAfterClosingCanvas' }
 if ($DuelRoster) { $testName = 'EraRosterChecks.SharedBindingsSurviveReload' }
 if ($Indecenturion) { $testName = 'EraRosterChecks.IndecenturionEffects' }
 if ($PowerPatron) { $testName = 'OcgPowerPatronChecks' }
@@ -74,6 +90,7 @@ if ($Dragonmaid) { $testName = 'OcgDragonmaidChecks' }
 if ($Argostars) { $testName = 'OcgArgostarsChecks' }
 if ($WaterKin) { $testName = 'OcgWaterKinChecks' }
 if ($Pinzhen) { $testName = 'OcgPinzhenChecks' }
+if ($EcM) { $testName = 'OcgEcMChecks' }
 if ($EraGeneric) { $testName = 'OcgEraGenericChecks' }
 if ($BlueArchive) { $testName = 'OcgBlueArchiveChecks.PresetDuels' }
 if ($DuelArtImporter) { $testName = 'OcgModAndImporterChecks.DuelArtImporterMultiSourceAndMasterDuel' }
@@ -105,6 +122,23 @@ if ($OcgHistoryView) { $testName = 'DuelCanvasPrefabChecks.OcgHistoryPresentatio
 if ($DuelPrompts) { $testName = 'DuelCanvasPrefabChecks.DuelPrompts' }
 if ($DuelLiveCardDisplay) { $testName = 'DuelCanvasPrefabChecks.DuelCardViewAndDetailsReflectLiveOcgCardState' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
+if ($MadMachine) {
+    if ($Action -ne 'Test' -or $DuelBodies -or $DuelStatus -or $BlueArchive) { throw 'Use Test -MadMachine alone' }
+    $testName = 'EraEventChecks.MachineActionsAndRepeatBudgets'
+    $machineFilter = '^(OcgMadMachineChecks|EraEventChecks)\..+$|^EraActorChecks\.MachineControlRemainsScoped$'
+}
+if ($DuelBodies) {
+    if ($Action -ne 'Test' -or $DuelStatus -or $BlueArchive) { throw 'Use Test -DuelBodies alone' }
+    $bodyTests = @(
+        'EraPracticeChecks.DuelCopiesKeepDistinctAnatomyAcrossGenderChangesAndReload'
+        'EraEventChecks.DuelStatusesAffectOnlyOneCopyAndClearWithoutAdvancingTime'
+        'EraEventChecks.EmptyDuelInventoryDefaultsToClothedAndUsesCardOutfitUntilNaked'
+        'EraRosterChecks.SharedBindingsSurviveReload'
+        'EraEventChecks.DuelSexRequestsIgnoreCoverageAndForceAcceptance'
+    )
+    $testName = $bodyTests[0]
+    $bodyFilter = '^(' + (($bodyTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$'
+}
 if ($DuelStatus) {
     if ($Action -ne 'Test') { throw 'DuelStatus requires Test' }
     $testName = 'OcgStatusChecks.InspectDuel'
@@ -222,6 +256,9 @@ function Invoke-EditorStep([string]$Step) {
         if ($ComboGpu) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
         $exact = '^'+[regex]::Escape($testName)+'$'
         if ($DuelStatus) { $exact = $statusFilter }
+        if ($DuelBodies) { $exact = $bodyFilter }
+        if ($MadMachine) { $exact = $machineFilter }
+        if ($EraArchetypes) { $exact = $archetypeFilter }
         if ($BlueArchive) { $exact = '^Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+$' }
         $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
     } else {
@@ -272,6 +309,29 @@ function Invoke-EditorStep([string]$Step) {
             [xml]$doc = Get-Content -Raw $xml
             $cases = $doc.SelectNodes('//test-case')
             $expected = @($testName)
+            if ($EraArchetypes) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $archetypeFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                foreach ($module in 'SealedToys','SugarRush','MIA','Slime','Tentacle','B1Support','Painting','NegastarSupport','Slavelswarm','Rogue','Holstein','IllusionEyes','Kaikanju','MindControl') {
+                    if (!($expected -clike "Ocg${module}Checks.*")) { throw "Missing $module tests" }
+                }
+            }
+            if ($DuelBodies) { $expected = $bodyTests }
+            if ($MadMachine) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $machineFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                if ($expected.Count -lt 19 -or $expected -cnotcontains $testName -or
+                    $expected -cnotcontains 'EraActorChecks.MachineControlRemainsScoped' -or
+                    $expected -cnotcontains 'OcgMadMachineChecks.MadMachine_FullHostPlayout_NoScriptErrors') {
+                    throw 'Incomplete MadMachine discovery'
+                }
+            }
             if ($DuelStatus) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
                     if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $statusFilter) {
@@ -312,6 +372,12 @@ function Invoke-EditorStep([string]$Step) {
                 })
                 if ($expected.Count -lt 6) { throw 'Incomplete Pinzhen discovery' }
             }
+            if ($testName -ceq 'OcgEcMChecks') {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (OcgEcMChecks\..+)$') { $Matches[1] }
+                })
+                if ($expected.Count -lt 6) { throw 'Incomplete EcM discovery' }
+            }
             if ($testName -ceq 'OcgEraGenericChecks') {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
                     if ($_ -cmatch '^MISTERA_TEST (OcgEraGenericChecks\..+)$') { $Matches[1] }
@@ -324,12 +390,22 @@ function Invoke-EditorStep([string]$Step) {
                 throw "Unexpected test result. See $xml"
             }
             $result.test = $testName
+            if ($DuelBodies) { $result.test = $bodyTests }
+            if ($MadMachine) { $result.test = $expected }
         } else {
             if ($body -notmatch 'MISTERA_ISOLATED' -or $body -notmatch "MISTERA_OK $Step\b") { throw "Missing evidence in $log" }
             if ($Step -eq 'Discover') {
                 if ($body -notmatch 'MISTERA_OK Discover count=([1-9]\d*)') { throw 'No tests discovered' }
                 $result.discovered = [int]$Matches[1]
                 if (!$body.Contains("MISTERA_TEST $testName")) { throw 'Expected test absent' }
+                if ($DuelBodies) {
+                    $found = @($body -split '\r?\n' | ForEach-Object {
+                        if ($_ -cmatch '^MISTERA_TEST (.+)$') { $Matches[1] }
+                    } | Where-Object { $_ -cmatch $bodyFilter })
+                    if ($found.Count -ne $bodyTests.Count -or (Compare-Object -CaseSensitive $bodyTests $found)) {
+                        throw 'Incomplete duel body discovery'
+                    }
+                }
             }
         }
         $result.status = 'Passed'
@@ -377,7 +453,7 @@ try {
     $status = 'Failed'
     try {
         Assert-EditorIdle
-        $summary = & $sync -RunnerLock $lock -InspectionCore:$DuelStatus
+        $summary = & $sync -RunnerLock $lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $MadMachine) -DuelPortraits:$DuelPortraits
         $summary | ConvertTo-Json | Set-Content "$run\Sync.json"
         $summary
         Set-ProjectIdentity

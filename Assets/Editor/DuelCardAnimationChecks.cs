@@ -50,6 +50,27 @@ public static class DuelCardAnimationChecks
             card.SetParent(layer.transform, false);
             var end = new Vector3(140, 24);
             var finalSize = new Vector3(.5f, .5f, 1);
+            var flight = new DuelCardAnimator.FlightState { endPosition = end, endScale = finalSize };
+            foreach (float overlap in new[] { 0f, 25f, 50f, 75f, 100f })
+            {
+                settings.movementOverlap = overlap;
+                flight.progress = 1 - overlap / 100;
+                Assert.IsTrue(flight.CanStartNext(settings));
+                if (overlap == 100) continue;
+                flight.progress -= .001f;
+                Assert.IsFalse(flight.CanStartNext(settings));
+            }
+            settings.movementOverlap = 50;
+            var draw = DuelCardAnimator.Play(settings, Kind.Draw, card, end, finalSize, 0, flight: flight);
+            Assert.IsTrue(draw.MoveNext());
+            Assert.IsFalse(flight.CanStartNext(settings));
+            flight.endPosition += Vector3.right * 10;
+            settings.playbackSpeed = 0;
+            Assert.IsTrue(flight.CanStartNext(settings));
+            Assert.IsFalse(draw.MoveNext());
+            Assert.AreEqual(flight.endPosition, card.position, "Land in the updated hand slot");
+            Assert.AreEqual(1, flight.progress);
+            CheckShuffle(settings, card);
             foreach (Kind kind in System.Enum.GetValues(typeof(Kind)))
             {
                 card.position = Vector3.zero;
@@ -119,6 +140,42 @@ public static class DuelCardAnimationChecks
             Assert.IsFalse(glows[0].gameObject.activeSelf);
         }
         finally { Object.DestroyImmediate(layer); }
+    }
+
+    static void CheckShuffle(DuelAnimationSettings settings, RectTransform card)
+    {
+        var path = typeof(DuelCardAnimator).GetMethod("ShufflePosition",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        Vector3 Sample(Vector3 start, Vector3 middle, Vector3 end, float t) =>
+            (Vector3)path.Invoke(null, new object[] { start, middle, end, t });
+        var center = new Vector3(30, 12);
+        for (int i = 0; i < 4; i++)
+        {
+            var start = center + Vector3.right * (20 * i - 30);
+            var end = center + Vector3.right * (20 * ((i + 1) % 4) - 30);
+            Assert.AreEqual(start, Sample(start, center, end, 0));
+            Assert.AreEqual(center, Sample(start, center, end, .5f));
+            Assert.AreEqual(end, Sample(start, center, end, 1));
+        }
+        foreach (int side in new[] { -1, 1 })
+        {
+            var offset = Vector3.right * (side * 20);
+            Assert.AreEqual(center + offset * .5f, Sample(center, center + offset, center, .25f));
+            Assert.AreEqual(center + offset, Sample(center, center + offset, center, .5f));
+            Assert.AreEqual(center + offset * .5f, Sample(center, center + offset, center, .75f));
+            Assert.AreEqual(center, Sample(center, center + offset, center, 1));
+        }
+        settings.playbackSpeed = 1;
+        var hand = new DuelCardAnimator.FlightState { shuffleCenter = center,
+            endPosition = center + Vector3.right * 30, endScale = Vector3.one };
+        card.position = center - Vector3.right * 30;
+        var clip = DuelCardAnimator.Play(settings, Kind.Shuffle, card, hand.endPosition, hand.endScale, 0,
+            flight: hand);
+        Assert.IsTrue(clip.MoveNext());
+        Assert.AreEqual(center - Vector3.right * 30, card.position);
+        settings.playbackSpeed = 0;
+        Assert.IsFalse(clip.MoveNext());
+        Assert.AreEqual(hand.endPosition, card.position);
     }
 
     static void CheckHighlight(DuelCardGlow glow, DuelAnimationSettings settings)

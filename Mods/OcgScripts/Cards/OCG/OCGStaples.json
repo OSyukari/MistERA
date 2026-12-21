@@ -31,7 +31,7 @@
       "name": "Ghost Ogre & Snow Rabbit",
       "type": "Effect Monster",
       "race": "Psychic", "attribute": "LIGHT", "level": 3, "atk": 0, "def": 1800,
-      "tuner": true, "tags": [],
+      "tuner": true, "tags": ["Rabbit"],
       "abilities": [
         {
           "id": "destroy", "from": "Hand", "alternateFrom": "Monster", "timing": "Response",
@@ -81,7 +81,7 @@
       "eraGender": "Male",
       "name": "PSY-Frame Driver",
       "type": "Normal Monster", "race": "Psychic", "attribute": "LIGHT",
-      "level": 6, "atk": 2500, "def": 0, "tags": ["PSY-Frame"]
+      "level": 6, "atk": 2500, "def": 0, "tags": ["PSY-Frame", "PSYFrameDriver"]
     },
     {
       "id": 38814750, "ocgId": 38814750, "eraocgId": 33104, "category": 2147745794,

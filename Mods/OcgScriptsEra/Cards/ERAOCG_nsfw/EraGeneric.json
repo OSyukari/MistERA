@@ -5,6 +5,20 @@
         "order": 310,
         "data": [
           {
+            "id": 9990,
+            "eraocgId": 9990,
+            "name": "Duelist",
+            "type": "Normal Monster",
+            "tags": ["Duelist", "E.R.A"],
+            "race": "Warrior",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "desc": "Your duelist as a Normal Monster. Its ATK and Level depend on penis size. You can edit its Attribute and Type in the deck builder.",
+            "abilities": []
+          },
+          {
             "id": 39222,
             "eraocgId": 39222,
             "name": "Hermaphrodite God An=gy",
@@ -42,6 +56,7 @@
           },
           {
             "id": 39599,
+            "eraEquipTargetTags": ["parasite"],
             "eraocgId": 39599,
             "name": "Outsider Scientist",
             "type": "Effect Monster",
@@ -60,6 +75,7 @@
           },
           {
             "id": 39600,
+            "eraEquippedCardTags": ["restrained"],
             "eraocgId": 39600,
             "name": "Twin-Headed Torture Machine",
             "type": "Effect Monster",
@@ -80,7 +96,8 @@
             "name": "Hypnotic Pendulum",
             "type": "Effect Monster",
             "tags": [
-              "E.R.A"
+              "E.R.A",
+              "Bewitchment"
             ],
             "race": "Spellcaster",
             "attribute": "DARK",
@@ -96,7 +113,8 @@
             "name": "Alluring Mirror",
             "type": "Effect Monster",
             "tags": [
-              "E.R.A"
+              "E.R.A",
+              "Bewitchment"
             ],
             "race": "Spellcaster",
             "attribute": "LIGHT",
@@ -108,6 +126,7 @@
           },
           {
             "id": 39612,
+            "eraStoredTags": ["love_doll"],
             "eraocgId": 39612,
             "name": "Copy Love Doll",
             "type": "Effect Monster",
@@ -141,6 +160,7 @@
           },
           {
             "id": 39614,
+            "eraEquipTargetTags": ["parasite"],
             "eraocgId": 39614,
             "name": "Parasidote Wasp",
             "type": "Effect Monster",
@@ -162,6 +182,7 @@
           },
           {
             "id": 139614,
+            "eraEquipTargetTags": ["parasite"],
             "name": "Lewd Parasite Paracide",
             "type": "Token",
             "tags": [
@@ -200,6 +221,8 @@
           },
           {
             "id": 39669,
+            "typeline": ["Union"],
+            "eraEquipTargetTags": ["parasite", "restrained"],
             "eraocgId": 39669,
             "name": "Parasite Device Mailfactor",
             "type": "Effect Monster",
@@ -213,7 +236,7 @@
             "level": 1,
             "atk": 500,
             "def": 0,
-            "desc": "You can only use each of the ① and ② effects of \"Parasite Device Mailfactor\" once per turn.\n① During your Main Phase: You can discard this card; destroy 1 Machine monster card on the field, and if you do, add 1 genderless Machine monster from your Deck to your hand, except \"Parasite Device Mailfactor\".\n② During your Main Phase, if this card is in your GY: You can take control of 1 face-up Machine monster your opponent controls and equip this card to it (+500 ATK). If this card leaves the field, destroy the equipped monster.",
+            "desc": "You can only use each of the ① and ② effects of \"Parasite Device Mailfactor\" once per turn.\n① During your Main Phase: You can discard this card; destroy 1 face-up Machine monster card on the field, and if you do, add 1 genderless DARK Machine monster from your Deck to your hand, except \"Parasite Device Mailfactor\".\n② During your Main Phase, if this card is in your GY: You can take control of 1 face-up Machine monster your opponent controls and equip this card to it (+500 ATK). If this card leaves the field, destroy the equipped monster.",
             "abilities": []
           },
           {
@@ -402,6 +425,7 @@
           },
           {
             "id": 59892,
+            "eraEquippedCardTags": ["restrained"],
             "eraocgId": 59892,
             "name": "Alluring Dark Beast Bicorn",
             "type": "Link Monster",
@@ -489,7 +513,7 @@
               "LustCarving",
               "E.R.A"
             ],
-            "desc": "For the rest of this duel you cannot activate monster effects from hand; place 1 arousal counter on yourself, and Special Summon 1 'Lust-Carving Succubus' from hand/Deck/GY if you control no monsters (or boost one you control by +500/+500). Banish from GY and discard 1 'Contract of Lust-Carving': Draw 1.",
+            "desc": "You can only activate 1 \"Contract of Lust-Carving\" per duel.\n① For the rest of this duel, apply these effects:\n● You cannot activate monster effects in your hand.\n● During each Standby Phase: If you control no monsters, Special Summon 1 \"Lust-Carving Succubus\" from your hand, Deck, or GY; otherwise, all \"Lust-Carving Succubus\" you control permanently gain 500 ATK/DEF.\n② During your Main Phase: You can banish this card from your GY and discard 1 \"Contract of Lust-Carving\"; draw 1 card.",
             "abilities": []
           },
           {
@@ -513,9 +537,10 @@
             "race": "Normal",
             "tags": [
               "MAPPO",
-              "E.R.A"
+              "E.R.A",
+              "MAPPOU"
             ],
-            "desc": "Inspect opponent's Extra Deck, Deck, and hand; if E.R.A cards are found, send 1 card each from their EX/Deck/hand to GY (with body-check event). Banish from GY: Add 1 'MAPPO' card from Deck to hand.",
+            "desc": "You can only use each of the ① and ② effects of \"MAPPO.U Unscrupulous Body Check\" once per turn.\n① Look at your opponent's Extra Deck; if it contains an \"E.R.A\" card, send 1 card from it to the GY. Then look at their Deck; if it contains an \"E.R.A\" card, send 1 card from it to the GY. Then look at their hand; if it contains an \"E.R.A\" card, choose 1:\n● Send 1 card from their hand to the GY.\n● Your opponent performs sexual service, then draws 5 cards.\n② During your Main Phase: You can banish this card from your GY; send 1 Link Monster from your Extra Deck to the GY, then you can plant a copy of 1 \"E.R.A\" monster from your Extra Deck into your opponent's Extra Deck (if you do, for the rest of this duel, negate the effects of Link Monsters you control).",
             "abilities": []
           },
           {
@@ -532,6 +557,7 @@
           },
           {
             "id": 79600,
+            "eraEquipTargetTags": ["toy", "a_toy", "anal_beads"],
             "eraocgId": 79600,
             "name": "Corrupted Orbs - Unholy Beads",
             "type": "Spell Card",
@@ -551,7 +577,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Equip only to a face-up Female monster. It gains 1000 ATK.",
+            "desc": "Equip only to a female monster you control. The equipped monster is treated as Futanari and inflicts piercing battle damage.\n① When the equipped monster declares an attack on a female monster or a direct attack on a female opponent: You can make it gain 1000 ATK until the end of this turn.",
             "abilities": []
           },
           {
@@ -563,7 +589,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Equip only to a face-up Female monster. It loses 700 ATK and cannot be destroyed.",
+            "desc": "Equip only to a female monster you control.\n① The equipped monster loses 700 ATK and cannot be destroyed by battle.\n② When the equipped monster declares an attack on a female monster (or a direct attack on a female opponent): You can make the equipped monster and the opposing monster Aroused.",
             "abilities": []
           },
           {
@@ -575,7 +601,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Equipped monster gains 500 ATK/DEF and cannot be targeted or destroyed. If this card is destroyed: Return it from GY to hand.",
+            "desc": "Equip only to a monster you control.\n① The equipped monster becomes Fiend, gains 500 ATK/DEF, and during each End Phase permanently gains 500 ATK.\n② The equipped monster cannot be destroyed by battle or card effects, and your opponent cannot target it with card effects.\n③ If this card is destroyed and sent from the field to the GY: You can add 1 \"Blessing of the Lust God\" from your GY to your hand.",
             "abilities": []
           },
           {
@@ -587,7 +613,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 Spell/Trap opponent controls; destroy it.",
+            "desc": "① Destroy 1 Spell/Trap your opponent controls, then if there is an Attack Position female monster on the field, change 1 Attack Position female monster on the field to Defense Position.",
             "abilities": []
           },
           {
@@ -599,7 +625,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 face-up monster on the field: Add 1 monster from your Deck to your hand.",
+            "desc": "① Target 1 face-up Level 2 or higher female Dragon, Winged Beast, Reptile, Dinosaur, Insect, Fish, Sea Serpent, or Aqua monster on the field; add 1 monster from your Deck to your hand with the same Type and a lower Level.",
             "abilities": []
           },
           {
@@ -611,7 +637,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Pay 2000 LP: After 20 turns pass, your opponent's LP becomes 0.",
+            "desc": "① 20 of your Standby Phases after this card's activation, your opponent's LP becomes 0.",
             "abilities": []
           },
           {
@@ -621,7 +647,8 @@
             "type": "Spell Card",
             "race": "Quick-Play",
             "tags": [
-              "E.R.A"
+              "E.R.A",
+              "Relinquished"
             ],
             "desc": "If a monster you control is destroyed: Tribute 1 opponent's monster and Special Summon 1 Level 5+ monster from your hand or GY.",
             "abilities": []
@@ -648,7 +675,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Move 1 Female monster from opponent's GY to your GY. Banish this card and 1 'Change of Heart (ERA)' from GY: Add 1 Female monster from your GY to hand.",
+            "desc": "You can only use each of the ① and ② effects of \"Interrogation of Change of Heart\" once per turn.\n① You can send 1 \"Change of Heart (ERA)\" from your hand or Deck to the GY; move 1 female card from your opponent's GY to your GY, and look at your opponent's hand (and their Deck if you sent \"Change of Heart (ERA)\").\n② During your Main Phase: You can banish this card and 1 \"Change of Heart (ERA)\" from your GY; add 1 female card from your GY to your hand.",
             "abilities": []
           },
           {
@@ -661,7 +688,7 @@
               "BrainwashTarget",
               "E.R.A"
             ],
-            "desc": "Target 1 face-up Female monster opponent controls: Take control of it.",
+            "desc": "① Take control of 1 face-up female monster your opponent controls until the End Phase. It cannot attack this turn, and during the End Phase, return it to its owner's hand.",
             "abilities": []
           },
           {
@@ -673,7 +700,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 face-up Female monster on the field: Negate its effects and draw 1 card.",
+            "desc": "You can only activate 1 \"Three Horn-Shaving Tools\" per turn.\n① Target 1 face-up female Fiend or Dragon monster on the field; negate its effects, change its ATK to 0, inflict damage to your opponent equal to its original ATK, and draw 1 card.",
             "abilities": []
           },
           {
@@ -685,7 +712,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 face-up opponent's monster: Place it face-up in your S&T Zone.",
+            "desc": "You can only activate 1 \"Immovable Vessel\" per turn.\n① Target 1 face-up female monster your opponent controls; place it face-up in your Spell & Trap Zone as a Continuous Spell.",
             "abilities": []
           },
           {
@@ -721,7 +748,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 face-up gendered monster on the field: Negate its effects until end of turn.",
+            "desc": "① Target 1 face-up female monster and 1 face-up male monster on the field; swap their identities/names, and negate both monsters' effects until the end of this turn.",
             "abilities": []
           },
           {
@@ -769,7 +796,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 Female you control and 1 Male opponent controls: Randomly either take control of the Male or destroy it and boost your Female by half its original ATK.",
+            "desc": "You can only activate 1 \"Submissive Honey Pot\" per turn.\n① Target 1 female monster you control and 1 male monster your opponent controls; apply 1 of these effects at random:\n● Take control of that male monster.\n● Destroy that male monster, and if you do, your female monster permanently gains its original ATK.\n● Your opponent takes control of your female monster.",
             "abilities": []
           },
           {
@@ -781,7 +808,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Trigger the timed touch-only Pot of Lust event on your opponent; draw 2 cards if they climax, otherwise banish up to 3 cards from your Extra Deck.",
+            "desc": "You can only activate 1 \"Pot of Lust\" per turn.\n① Check if the opponent duelist accepts sexual interaction: if accepted, run the interactive Pot of Lust sex event; otherwise resolve via non-NSFW fallback and toss a coin. If the opponent climaxes (or Heads), draw 2 cards; otherwise banish up to 3 random cards from your Extra Deck.",
             "abilities": []
           },
           {
@@ -793,7 +820,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Add up to 2 Female monsters from either GY to your hand, then lose 1200 LP.",
+            "desc": "You can only use the ① effect of \"Dark Slave Market\" once per turn.\n① Add up to 2 female monsters with different names from either GY to your hand, then lose LP equal to their combined Levels × 300.",
             "abilities": []
           },
           {
@@ -805,7 +832,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 face-up monster you control: Permanently rewrite its owner to yourself.",
+            "desc": "You can only activate 1 \"Hostage Negotiation\" per turn.\n① Target 1 face-up monster you control whose original owner is your opponent; your opponent chooses 1 of these effects to apply:\n● Return control of it to your opponent, and you add 1 card from your Deck to your hand.\n● Permanently grant you control and ownership of that monster.",
             "abilities": []
           },
           {
@@ -817,7 +844,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Declare Female or Male: Special Summon 1 random monster of that gender from the loaded catalog onto opponent's field in Defense Position (cannot be destroyed by battle).",
+            "desc": "① Declare Female or Male; Special Summon 1 random monster of the declared gender from outside the Deck to your opponent's field in Defense Position, and you can make it unable to be destroyed by battle.",
             "abilities": []
           },
           {
@@ -829,7 +856,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Continuous Spell. Triggers the No Underwear Zone exposure event; sent to GY during opponent's End Phase.",
+            "desc": "① All face-up female monsters on the field are changed to Defense Position and cannot attack.\n② During your opponent's End Phase: Send this card to the GY.",
             "abilities": []
           },
           {
@@ -841,7 +868,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Continuous Spell. Triggers the Forced Dance Zone exposure event; sent to GY during opponent's End Phase.",
+            "desc": "① Negate the effects of all face-up female monsters on the field, and they cannot activate their effects.\n② During your opponent's End Phase: Send this card to the GY.",
             "abilities": []
           },
           {
@@ -853,11 +880,12 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "If opponent controls a monster: Draw 3 cards, then discard 2 cards.",
+            "desc": "You can only activate 1 \"Honey Trap\" per turn.\n① If your opponent controls a monster whose original owner is you: Activate 1 of these effects:\n● Draw 3 cards, then discard 2 cards.\n● Special Summon as many monsters as possible from your GY and/or banishment.\n● Your opponent discards 1 random card, then chooses and discards 1 more card.",
             "abilities": []
           },
           {
             "id": 79650,
+            "eraEquipTargetTags": ["glass_dress"],
             "eraocgId": 79650,
             "name": "Glass Dress",
             "type": "Spell Card",
@@ -865,7 +893,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Equip only to a face-up Female monster. It gains 1000 ATK.",
+            "desc": "Equip only to a female monster you control.\n① The equipped monster gains 1000 ATK.\n② If the equipped monster is targeted for an attack: Negate that attack, destroy this card, change that monster to Defense Position, and negate its effects.",
             "abilities": []
           },
           {
@@ -878,7 +906,7 @@
               "Brainwash",
               "E.R.A"
             ],
-            "desc": "When activated: You can add 1 'Change of Heart (ERA)' from your GY to your hand.",
+            "desc": "You can only activate 1 \"Brainwash Alteration\" per turn.\n① When this card is activated: You can add 1 \"Change of Heart (ERA)\", \"Change of Heart\", \"Brain Control\", or \"Mind Control\" from your GY to your hand.\n② Face-up female monsters you control cannot have their control switched, and opponent-owned female monsters you control remain permanently under your control.",
             "abilities": []
           },
           {
@@ -890,7 +918,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 Female monster in your hand, GY, or S&T Zone: Draw floor((target's granted permissions + relationship obedience) / 3) cards.",
+            "desc": "You can only use each of the ① and ② effects of \"Spirit Seller\" once per turn.\n① Special Summon 1 female monster card from your hand, GY, or Spell & Trap Zone to your opponent's field with its effects negated, then draw cards equal to floor((target's granted permissions + obedience) / 3) (minimum 1 if no linked actor).\n② During your Main Phase: You can banish this card from your GY; Set 1 \"Spirit Hunter\" from your Deck or GY.",
             "abilities": []
           },
           {
@@ -902,7 +930,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 face-up Female monster on the field: Add 1 'E.R.A' card from your Deck to your hand.",
+            "desc": "You can only activate 1 \"Misguided Preparation\" per turn.\n① Target 1 face-up female monster on the field; add 1 \"E.R.A\" card from your Deck to your hand, then place 1 Aphrodisiac Counter on that monster and make it Aroused.",
             "abilities": []
           },
           {
@@ -914,7 +942,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Add 1 Female monster from either Deck to your hand, then lose 1000 LP. Banish 1 Female monster you control: Return this card from GY to hand.",
+            "desc": "You can only use 1 \"E.R.A Rule Event\" effect per turn, and only once that turn.\n① Add 1 female monster from either Deck to your hand, then lose LP equal to its ATK.\n② During your Main Phase, if this card is in your GY: You can banish 1 female monster you control; add this card to your hand.",
             "abilities": []
           },
           {
@@ -926,7 +954,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Draw 2 cards. End Phase: Banish 1 Female card from either GY; return this card from GY to hand.",
+            "desc": "You can only use 1 \"Emergency Rescue Request\" effect per turn, and only once that turn.\n① Your opponent can send 1 female card from their hand or Deck to the GY; if they do, you can add 1 \"Goblin\", \"Tentacle\", \"Slime\", or \"Orc\" monster from your Deck to your hand, and your opponent can Special Summon 1 female monster with a different name from their hand or Deck. Otherwise, draw 2 cards.\n② During the End Phase, if this card is in your GY: You can banish 2 female cards from your opponent's GY; add this card to your hand.",
             "abilities": []
           },
           {
@@ -951,6 +979,7 @@
           },
           {
             "id": 179671,
+            "eraEquipTargetTags": ["newlywed"],
             "name": "Newlywed Pure-Love Sex Bookmark",
             "type": "Spell Card",
             "race": "Equip",
@@ -958,11 +987,12 @@
               "Toon",
               "E.R.A"
             ],
-            "desc": "Generated by 'Porno Toon World'. While you control 'Toon World', equip to an opponent's Female monster: Take control of it and make it untargetable.",
+            "desc": "(This card is always treated as a \"Toon\" card.)\nWhile you control \"Toon World\", equip to a face-up female monster your opponent controls.\n① Take control of the equipped monster.\n② The equipped monster cannot attack, cannot be targeted for attacks, and your opponent cannot target it with card effects.\n③ Once per turn, during the End Phase: Gain LP equal to the equipped monster's ATK.",
             "abilities": []
           },
           {
             "id": 279671,
+            "eraEquipTargetTags": ["compensated_dating"],
             "name": "Bitch Compensated-Dating Sex Bookmark",
             "type": "Spell Card",
             "race": "Equip",
@@ -970,11 +1000,12 @@
               "Toon",
               "E.R.A"
             ],
-            "desc": "Generated by 'Porno Toon World'. While you control 'Toon World', equip to an opponent's Female monster: Take control of it and make it untargetable. OPT pay 1000 LP: Give 1 monster you control +1000 ATK.",
+            "desc": "(This card is always treated as a \"Toon\" card.)\nWhile you control \"Toon World\", equip to a face-up female monster your opponent controls. You can only use the ③ effect of \"Bitch Compensated-Dating Sex Bookmark\" once per turn.\n① Take control of the equipped monster.\n② The equipped monster can attack directly, and your opponent cannot target it with card effects.\n③ During your Main Phase: You can pay 1000 LP; the equipped monster permanently gains 1000 ATK.",
             "abilities": []
           },
           {
             "id": 379671,
+            "eraEquipTargetTags": ["mindcontrolled"],
             "name": "Brainwash Chain-Fall Heroine Bookmark",
             "type": "Spell Card",
             "race": "Equip",
@@ -982,7 +1013,7 @@
               "Toon",
               "E.R.A"
             ],
-            "desc": "Generated by 'Porno Toon World'. While you control 'Toon World', equip to opponent's Female monster: Take control of it (untargetable); OPT Special Summon 1 Female from opponent's Deck/GY to their field (negated).",
+            "desc": "(This card is always treated as a \"Toon\" card.)\nWhile you control \"Toon World\", equip to a face-up female monster your opponent controls. You can only use the ③ effect of \"Brainwash Chain-Fall Heroine Bookmark\" once per turn.\n① Take control of the equipped monster.\n② Your opponent cannot target the equipped monster with card effects.\n③ During your Main Phase: You can Special Summon 1 female monster from your opponent's Deck or GY to your opponent's field, ignoring its Summoning conditions, with its effects negated.",
             "abilities": []
           },
           {
@@ -994,7 +1025,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "When opponent activates a card or effect: Negate the activation, destroy it, and inflict 1000 damage.",
+            "desc": "① If you have a penis, when your opponent activates the effect of a female card in their hand or on the field: Negate the activation, and if you do, destroy that card, then inflict damage to your opponent equal to your duelist card’s ATK.",
             "abilities": []
           },
           {
@@ -1006,7 +1037,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "When activated: You can add 1 Futanari monster from your Deck to your hand. Futanari monsters you control gain 500 ATK.",
+            "desc": "You can only activate 1 \"Yin-Yang Union Stone\" per turn.\n① When this card is activated: You can add 1 Futanari monster from your Deck to your hand, then send 1 card from your hand to the GY.\n② Futanari monsters you control gain 500 ATK/DEF.",
             "abilities": [],
             "auras": [
               {
@@ -1030,7 +1061,7 @@
               "Parasite",
               "E.R.A"
             ],
-            "desc": "Target 1 face-up opponent's monster: Negate its effects this turn, and you can take control of it. Banish from GY: Return 1 'Parasite' card from your S&T Zone to hand.",
+            "desc": "You can only use each of the ① and ② effects of \"Parasite Violation\" once per turn.\n① Target 1 face-up monster your opponent controls; negate its effects until the end of this turn, and equip 1 \"Parasite\" monster from your Deck to it (if the target is a female monster, you can take control of it first).\n② During your Main Phase: You can banish this card from your GY; return 1 \"Parasite\" monster card from your Spell & Trap Zone to its owner's hand.",
             "abilities": []
           },
           {
@@ -1042,7 +1073,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 face-up Female monster on the field: Negate its effects.",
+            "desc": "① Target 1 face-up female monster on the field; change it to Defense Position and negate its effects.",
             "abilities": []
           },
           {
@@ -1054,7 +1085,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "When an opponent's monster declares an attack: Negate the effects of all face-up Female monsters opponent controls this turn.",
+            "desc": "① When an opponent's monster declares an attack: Negate that attack, and change all Attack Position monsters your opponent controls to Defense Position. If it was a direct attack by a female monster while you controlled no monsters, during the End Phase of this turn, if you control no monsters, take control of all face-up Defense Position female monsters your opponent controls.",
             "abilities": []
           },
           {
@@ -1104,7 +1135,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "When opponent activates a monster effect (can be activated from hand): Negate that activation.",
+            "desc": "① When your opponent activates a monster effect in their hand: Negate the activation. If that monster is female, you can activate this card from your hand, and if you do, Special Summon that monster to your field in Defense Position.",
             "abilities": []
           },
           {
@@ -1128,7 +1159,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Swap Male <-> Female on all face-up monsters on the field, then send all unchanged monsters to the GY.",
+            "desc": "① Swap Male and Female for all face-up monsters on the field (reverts when they leave the field), then each player sends all monsters they control whose gender did not change to the GY.",
             "abilities": []
           },
           {
@@ -1140,7 +1171,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Each player returns up to 6 cards from opponent's GY to Deck; opponent gains 500 LP per card returned and the player draws 1 card per 2 cards returned.",
+            "desc": "① Each player (starting with you) shuffles up to 6 cards from their opponent's GY into the Deck, then that opponent gains 500 LP for each card returned and draws 1 card for every 2 cards returned.",
             "abilities": []
           },
           {
@@ -1152,7 +1183,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 monster on the field: Banish it.",
+            "desc": "① Target 2 monsters on the field; banish them until the End Phase.",
             "abilities": []
           },
           {
@@ -1164,9 +1195,10 @@
             "tags": [
               "Hole",
               "MagicOnahole",
-              "E.R.A"
+              "E.R.A",
+              "TrapHole"
             ],
-            "desc": "When an opponent's Male monster declares an attack: Inflict 1500 damage to your opponent.",
+            "desc": "① When an opponent's monster declares an attack: Target the attacking monster; negate the attack, and inflict damage to your opponent equal to its ATK. When resolving this effect, you can banish 1 \"Behind Onahole\" from your GY to double that damage.",
             "abilities": []
           },
           {
@@ -1178,9 +1210,10 @@
             "tags": [
               "Hole",
               "MagicOnahole",
-              "E.R.A"
+              "E.R.A",
+              "TrapHole"
             ],
-            "desc": "Set 1 'Magic Onahole' from your Deck or GY.",
+            "desc": "① Set 1 \"Magic Onahole\" directly from your Deck or GY. If it was Set from the Deck, it can be activated this turn.\n② When you activate \"Magic Onahole\", you can banish this card from your GY to double the damage inflicted by that effect.",
             "abilities": []
           },
           {
@@ -1192,7 +1225,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Send 1 Female monster from hand/field to GY: Target 1 non-Female monster; change its gender to Female, set its ATK/DEF to 0 and negate its effects until End Phase, then you can revive 1 Female from GY.",
+            "desc": "You can only use each of the ① and ② effects of \"Moth-Light Trap - Feminization Lure\" once per turn. You can activate this card from your hand by sending 1 female monster from your hand or field to the GY.\n① Target 1 face-up non-female monster on the field; its gender becomes Female (while on the field), its ATK/DEF become 0 and its effects are negated until the end of this turn, then you can Special Summon 1 female monster from your GY.\n② During either player's turn, if this card is in your GY while a non-female monster is on the field and you control a female monster (Quick Effect): You can add this card to your hand, arouse 1 non-female monster on the field, and return 1 female monster you control to the hand.",
             "abilities": []
           },
           {
@@ -1203,7 +1236,8 @@
             "race": "Normal",
             "tags": [
               "Hole",
-              "E.R.A"
+              "E.R.A",
+              "TrapHole"
             ],
             "desc": "① When your opponent Normal or Special Summons a female monster(s): Change it to Defense Position, it cannot change its battle position, its effects are negated, and it cannot be used as material for a Special Summon.\n② At the start of each Main Phase while that monster remains on the field (even if it is unaffected by Trap effects): You gain 1000 LP, and after this effect has applied 5 times (3 times if it is unaffected by Trap effects), remove that monster from the duel.",
             "abilities": []
@@ -1229,6 +1263,7 @@
           },
           {
             "id": 199655,
+            "eraStoredTags": ["labrynth_hole"],
             "name": "Labrynth Onahole",
             "type": "Trap Card",
             "race": "Normal",

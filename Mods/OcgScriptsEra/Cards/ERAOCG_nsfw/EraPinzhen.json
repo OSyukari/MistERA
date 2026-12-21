@@ -63,6 +63,7 @@
             "eraocgId": 59725,
             "eraVariantArtHost": 59725,
             "name": "Pinzhen Jiangshi",
+            "eraOutfitTags": ["erotic", "jiangshi"],
             "type": "XYZ Monster",
             "tags": [
               "Pinzhen",
@@ -82,6 +83,7 @@
           },
           {
             "id": 59726,
+            "eraOutfitTags": ["talong"],
             "eraocgId": 59726,
             "eraVariantArtHost": 59725,
             "name": "Pinzhen Talong",
@@ -104,6 +106,7 @@
           },
           {
             "id": 59727,
+            "eraOutfitTags": ["hanba"],
             "eraocgId": 59727,
             "eraVariantArtHost": 59725,
             "name": "Pinzhen Hanba",

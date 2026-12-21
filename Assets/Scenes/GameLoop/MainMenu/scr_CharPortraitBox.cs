@@ -40,6 +40,8 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     /// </summary>
     public AspectRatioFitter picture_fitter;
     [SerializeField] private bool envelopeImages;
+    // Only the deck editor sidebar supplies a card with a native portrait canvas.
+    internal DuelCardView deckPreview;
     protected Vector2 _pictureAnchorMin, _pictureAnchorMax;
     public scr_SpineLoader spineLoader;
     /// <summary>
@@ -69,6 +71,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     public bool isCurrentTargetBox = false;
     public bool isCurrentTargetEXBox = false;
     public bool isCombatBox = false;
+    public bool isDuelBox;
     public bool isBannerBox = false;
 
     // Start is called before the first frame update
@@ -173,6 +176,15 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     {
         if (!_pendingRedraw || portrait == null) return;
         _pendingRedraw = false;
+        if (isCombatBox || isDuelBox)
+        {
+            // Hiding the canvas can interrupt a load after the handler was selected.
+            // Force the next draw even if it resolves to the same cached path.
+            currentHandler = null;
+            if (isDuelBox) portrait.DrawPortrait(this);
+            else CombatRefresh(null, true);
+            return;
+        }
         var cm = scr_System_CampaignManager.current;
         if (!isCurrentTargetBox && !isCurrentTargetEXBox && cm != null)
         {
@@ -295,9 +307,16 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     /// </summary>
     public bool isShowingLandscape { get { return picture_landscape_group != null && picture_landscape_group.alpha > 0; } }
 
+    internal void RefreshDeckFrame(PortraitManager.CharaPortrait p)
+    {
+        if (deckPreview != null)
+            deckPreview.SetPortraitFrame(!isShowingLandscape && p is PortraitManager.CharaPortrait_Image && !HasDefaultOffsets(p));
+    }
+
     public void UpdateAnchor(PortraitManager.CharaPortrait p)
     {
         if (picture == null || picture.rectTransform == null) return;
+        RefreshDeckFrame(p);
         if (isShowingLandscape) return;
         //Debug.Log($"update anchor {x} {y} {size}");
         if (isShowingWebp)
@@ -337,8 +356,13 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
             }
         }
 
-        this.spineLoader.SelfRect.localScale = new Vector3(InvertXAxis && p.AllowXAxisFlip ? - 1 : 1, 1, 1);
+        ApplyPortraitFlip(p);
+    }
 
+    private void ApplyPortraitFlip(PortraitManager.CharaPortrait handler)
+    {
+        if (spineLoader != null)
+            spineLoader.SelfRect.localScale = new Vector3(InvertXAxis && handler.AllowXAxisFlip ? -1 : 1, 1, 1);
     }
 
     /// <summary>
@@ -349,11 +373,11 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     protected bool UsePictureFitter(PortraitManager.CharaPortrait p)
     {
         if (picture_fitter == null || picture.sprite == null || picture.sprite.rect.height <= 0) return false;
-        if (p is PortraitManager.CharaPortrait_Image) return envelopeImages || HasDefaultOffsets(p);
+        if (p is PortraitManager.CharaPortrait_Image) return (envelopeImages && deckPreview == null) || HasDefaultOffsets(p);
         return envelopeImages && p is PortraitManager.CharaPortrait_ImageSprite;
     }
 
-    protected static bool HasDefaultOffsets(PortraitManager.CharaPortrait p)
+    protected internal static bool HasDefaultOffsets(PortraitManager.CharaPortrait p)
     {
         return Mathf.Approximately(p.portrait_offset_x, 0) && Mathf.Approximately(p.portrait_offset_y, 0) && Mathf.Approximately(p.portrait_offset_size, 0);
     }
@@ -366,7 +390,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         var rect = WebpRect;
         var fitter = webpPlayer.fitter;
         bool useFitter = fitter != null && (p is PortraitManager.CharaPortrait_Image
-            ? (envelopeImages || HasDefaultOffsets(p))
+            ? ((envelopeImages && deckPreview == null) || HasDefaultOffsets(p))
             : (envelopeImages && p is PortraitManager.CharaPortrait_ImageSprite));
         if (useFitter)
         {
@@ -615,6 +639,58 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         portrait.DrawCombatPortrait(stats, this, forceRefresh);
     }
 
+    // Rebuilding the board must not restart an animation or reroll a preview.
+    internal void ShowDuelPortrait(PortraitManager source)
+    {
+        if (source != null && ReferenceEquals(portrait, source) && gameObject.activeSelf) return;
+        ClearPortrait();
+        // Generated portrait handlers need the game's template registry.
+        bool visible = source != null && scr_System_CentralControl.current != null && source.HasAnyPortrait;
+        gameObject.SetActive(visible);
+        if (!visible) return;
+        portrait = source;
+        source.DrawPortrait(this);
+    }
+
+    private PortraitManager.CharaPortrait_Image pendingDuelStill;
+
+    // The card-art cache owns this sprite. Never register it with the portrait texture cache.
+    internal System.Action<int, Sprite> BeginDuelStill(PortraitManager.CharaPortrait_Image image)
+    {
+        ShowDuelPortrait(null);
+        pendingDuelStill = image;
+        return (_, sprite) =>
+        {
+            if (this == null || pendingDuelStill != image) return;
+            pendingDuelStill = null;
+            if (sprite == null) return;
+            gameObject.SetActive(true);
+            picture.sprite = sprite;
+            picture.gameObject.SetActive(true);
+            UpdateAnchor(image);
+        };
+    }
+
+    internal void ClearPortrait()
+    {
+        pendingDuelStill = null;
+        if (currentlyRunning != null) StopCoroutine(currentlyRunning);
+        currentlyRunning = null;
+        _pendingRedraw = false;
+        portrait = null;
+        currentHandler = null;
+        currentPortrait = _storedPortrait = "";
+        spriteClickVariant = 0;
+        spriteClickValues = null;
+        spriteDrawState = null;
+        HideWebp();
+        HideSpine();
+        picture.gameObject.SetActive(false);
+        picture.sprite = null;
+        if (picture_landscape != null) picture_landscape.sprite = null;
+        if (picture_landscape_group != null) picture_landscape_group.alpha = 0;
+    }
+
     public void Draw(IEnumerator routine)
     {
         if (currentlyRunning != null)
@@ -652,6 +728,8 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     public void NotifyEndDraw()
     {
+        // Landscape handlers bypass UpdateAnchor but share the same mirrored parent.
+        if ((isCombatBox || isDuelBox) && isShowingLandscape && currentHandler != null) ApplyPortraitFlip(currentHandler);
         if (_storedPortrait != "" && currentPortrait != _storedPortrait)
         {
             // the character's icon may still show the same texture (ImageSprite composite without icon_crop): keep it
@@ -731,6 +809,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     /// </summary>
     private void updateImage()
     {
+        if (isDuelBox) return;
         if (portrait == null)
         {
             Debug.Log("updateImage null portrait disabling");

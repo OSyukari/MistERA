@@ -61,6 +61,7 @@
           },
           {
             "id": 82699999,
+            "eraSourceLinks": [2078],
             "ocgId": 82699999,
             "eraocgId": 12079,
             "category": 2147745792,
@@ -133,6 +134,7 @@
           },
           {
             "id": 81078880,
+            "eraSourceLinks": [2078],
             "ocgId": 81078880,
             "eraocgId": 12078,
             "category": 270340,
@@ -505,6 +507,7 @@
           },
           {
             "id": 54257392,
+            "eraSourceLinks": [2077],
             "ocgId": 54257392,
             "eraocgId": 12077,
             "category": 262404,
@@ -578,6 +581,7 @@
           },
           {
             "id": 6636319,
+            "eraSourceLinks": [2075],
             "ocgId": 6636319,
             "eraocgId": 12075,
             "category": 256,

@@ -33,6 +33,7 @@
           },
           {
             "id": 59791,
+            "eraOutfitTags": ["beast_knight"],
             "eraocgId": 59791,
             "eraCharacter": "era_duel_2130",
             "name": "Beast Knight Primera",
@@ -43,7 +44,8 @@
             "tags": [
               "Indecenturion",
               "CenturIon",
-              "E.R.A"
+              "E.R.A",
+              "Rabbit"
             ],
             "archetype": "Indecenturion",
             "race": "Beast",
@@ -63,6 +65,7 @@
           },
           {
             "id": 59792,
+            "eraOutfitTags": ["magic_knight"],
             "eraocgId": 59792,
             "eraCharacter": "era_duel_2131",
             "references": {
@@ -148,6 +151,7 @@
           },
           {
             "id": 59794,
+            "eraOutfitTags": ["beast_knight"],
             "eraocgId": 59794,
             "name": "Beast Knight Atriisade",
             "eraLinks": [
@@ -177,6 +181,7 @@
           },
           {
             "id": 59795,
+            "eraOutfitTags": ["magic_knight"],
             "eraocgId": 59795,
             "name": "Magic Knight Chimerea",
             "eraLinks": [

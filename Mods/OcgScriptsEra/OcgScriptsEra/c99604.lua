@@ -48,6 +48,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 		and rc:IsLocation(LOCATION_HAND) and Duel.GetLocationCount(tp,LOCATION_MZONE)>0
 		and rc:IsCanBeSpecialSummoned(e,0,tp,false,false,POS_FACEUP_DEFENSE) then
 		if Duel.SpecialSummon(rc,0,tp,tp,false,false,POS_FACEUP_DEFENSE)>0 then
+			Era.SetStatus(rc,ERA_FLAG_NAKED)
 			Era.Trigger(e:GetHandler(),"strip_bare",rc,0,e:GetHandler())
 		end
 	end

@@ -108,6 +108,7 @@
           },
           {
             "id": 97698279,
+            "eraSourceLinks": [2132],
             "ocgId": 97698279,
             "eraocgId": 12132,
             "category": 262160,
@@ -248,6 +249,7 @@
           },
           {
             "id": 8841431,
+            "eraSourceLinks": [2130],
             "ocgId": 8841431,
             "eraocgId": 42130,
             "category": 263683,
@@ -303,6 +305,7 @@
           },
           {
             "id": 71858682,
+            "eraSourceLinks": [2132],
             "ocgId": 71858682,
             "eraocgId": 42132,
             "category": 16777728,

@@ -1,0 +1,27 @@
+{
+  "name": "糖果冲刺",
+  "ruleset": "NoRules",
+  "signatures": [59680, 59681, 59682],
+  "main": [
+    { "id": 79680, "copies": 3 },
+    { "id": 79681, "copies": 3 },
+    { "id": 79682, "copies": 3 },
+    { "id": 79684, "copies": 3 },
+    { "id": 79685, "copies": 3 },
+    { "id": 79686, "copies": 3 },
+    { "id": 99680, "copies": 3 },
+    { "id": 99681, "copies": 3 },
+    { "id": 99682, "copies": 3 },
+    { "id": 14558127, "copies": 3 },
+    { "id": 18789533, "copies": 3 },
+    { "id": 70368879, "copies": 3 },
+    { "id": 73628505, "copies": 1 },
+    { "id": 24224830, "copies": 2 },
+    { "id": 81439173, "copies": 1 }
+  ],
+  "extra": [
+    { "id": 59680, "copies": 3 },
+    { "id": 59681, "copies": 3 },
+    { "id": 59682, "copies": 3 }
+  ]
+}

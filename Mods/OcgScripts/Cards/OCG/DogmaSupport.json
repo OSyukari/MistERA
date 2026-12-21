@@ -810,7 +810,8 @@
             ]
           },
           {
-            "id": 73355772, "ocgId": 73355772, "eraocgId": 16881, "category": 262144,
+            "id": 73355772,
+            "eraSourceLinks": [1881], "ocgId": 73355772, "eraocgId": 16881, "category": 262144,
             "name": "Dogmatika Fleurdelis, the Thunderbolt",
             "type": "Effect Monster",
             "race": "Spellcaster",

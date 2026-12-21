@@ -222,11 +222,12 @@ namespace MistEra.Duels
             var prints = new List<int>();
             if (!IsEra(card))
             {
-                if (PrintImage(card.id) != null) prints.Add(card.id);
+                int printed = CustomCards.BaseId(card.id);
+                if (PrintImage(printed) != null) prints.Add(printed);
                 if (card.alternateArt != null)
                     foreach (int print in card.alternateArt)
                         if (print > 0 && !prints.Contains(print) && PrintImage(print) != null) prints.Add(print);
-                if (PrintList().TryGetValue(card.id, out var listed))
+                if (PrintList().TryGetValue(printed, out var listed))
                     foreach (int print in listed)
                         if (!prints.Contains(print) && PrintImage(print) != null) prints.Add(print);
             }
@@ -242,7 +243,7 @@ namespace MistEra.Duels
             if (eraFiles.TryGetValue(card.id, out var found)) return found;
             var files = new List<string>();
             var era = ModFiles(EraFolder, Extensions);
-            AddEraFiles(era, card.id, files);
+            AddEraFiles(era, CustomCards.BaseId(card.id), files);
             if (files.Count == 0 && card.eraocgId > 0 && card.eraocgId != card.id) AddEraFiles(era, card.eraocgId, files);
             string key = card.id.ToString(CultureInfo.InvariantCulture);
             if (files.Count == 0 && IsEra(card) && ModFiles("Cards", Extensions).TryGetValue(key, out var legacy))
@@ -362,38 +363,52 @@ namespace MistEra.Duels
             return eraCharVariantIds[hostId] = ids.Count > 0 ? ids.ToArray() : Array.Empty<int>();
         }
 
-        // Character-bound ERA variant art: EraCards/<hostId>_char_<charBaseId>.<ext>.
-        // Resolves hostId from hostCard.eraVariantArtHost (if set) or hostCard.id, and tries storedCard's
-        // eraLinks[0], eraocgId, and id as charBaseId.
-        public string CharacterVariantChoice(CardsDB.CardInfo hostCard, CardsDB.CardInfo storedCard)
+        // Resolve the illustration on this physical copy. Other copies can hold different actors.
+        public string CharacterVariantChoice(CardsDB.CardInfo hostCard, CardsDB.CardInfo storedCard, int artHost = 0) =>
+            FindCharacterVariant(hostCard, storedCard, artHost, ModFiles(EraFolder, Extensions));
+
+        internal static string FindCharacterVariant(CardsDB.CardInfo card, CardsDB.CardInfo stored,
+            int artHost, Dictionary<string, string> era)
         {
-            if (hostCard == null || storedCard == null) return null;
-            int hostId = hostCard.eraVariantArtHost > 0 ? hostCard.eraVariantArtHost : hostCard.id;
-            if (hostId <= 0) return null;
-            var era = ModFiles(EraFolder, Extensions);
-            if (era.Count == 0) return null;
-            string prefix = hostId.ToString(CultureInfo.InvariantCulture) + "_char_";
-            if (storedCard.eraLinks != null)
+            if (card == null || stored == null || era.Count == 0) return null;
+            int printed = CustomCards.BaseId(card.id);
+            int host = artHost > 0 ? artHost : card.eraVariantArtHost > 0 ? card.eraVariantArtHost : printed;
+            int assigned = stored.AssignedEraId();
+            var source = stored.CompatibleSourceLinks();
+            int linked = stored.eraArtCharacterId;
+            if (linked <= 0) linked = assigned;
+            if (linked <= 0 && stored.eraLinks != null && stored.eraLinks.Length > 0) linked = stored.eraLinks[0];
+            if (linked <= 0 && source != null) linked = source[0];
+            if (linked <= 0) linked = stored.eraocgId;
+            // The JP unit helper uses unit-specific artwork for this one character.
+            if (host == 59866 && linked == 2810 && (printed == 59867 || printed == 59868)) host = printed;
+
+            string Lookup(int group, int key)
             {
-                for (int i = 0; i < storedCard.eraLinks.Length; i++)
-                {
-                    int linkId = storedCard.eraLinks[i];
-                    if (linkId <= 0) continue;
-                    string key = prefix + linkId.ToString(CultureInfo.InvariantCulture);
-                    if (era.ContainsKey(key)) return EraCharPrefix + hostId.ToString(CultureInfo.InvariantCulture) + ":" + linkId.ToString(CultureInfo.InvariantCulture);
-                }
+                if (key <= 0) return null;
+                string prefix = group.ToString(CultureInfo.InvariantCulture);
+                string suffix = key.ToString(CultureInfo.InvariantCulture);
+                return era.ContainsKey(prefix + "_char_" + suffix) ? EraCharPrefix + prefix + ":" + suffix : null;
             }
-            if (storedCard.eraocgId > 0)
+
+            string Match(int group)
             {
-                string key = prefix + storedCard.eraocgId.ToString(CultureInfo.InvariantCulture);
-                if (era.ContainsKey(key)) return EraCharPrefix + hostId.ToString(CultureInfo.InvariantCulture) + ":" + storedCard.eraocgId.ToString(CultureInfo.InvariantCulture);
+                // Holstein and Enko Mate allow card-specific overrides of character art.
+                bool byCard = group >= 79556 && group <= 79559 || group == 79720;
+                string result = byCard ? Lookup(group, stored.eraocgId) : null;
+                result ??= Lookup(group, stored.eraArtCharacterId);
+                result ??= Lookup(group, assigned);
+                if (result == null && stored.eraLinks != null)
+                    foreach (int link in stored.eraLinks)
+                        if ((result = Lookup(group, link)) != null) break;
+                if (result == null && source != null)
+                    foreach (int link in source)
+                        if ((result = Lookup(group, link)) != null) break;
+                if (result == null && !byCard) result = Lookup(group, stored.eraocgId);
+                return result ?? Lookup(group, CustomCards.BaseId(stored.id));
             }
-            if (storedCard.id > 0)
-            {
-                string key = prefix + storedCard.id.ToString(CultureInfo.InvariantCulture);
-                if (era.ContainsKey(key)) return EraCharPrefix + hostId.ToString(CultureInfo.InvariantCulture) + ":" + storedCard.id.ToString(CultureInfo.InvariantCulture);
-            }
-            return null;
+
+            return Match(host) ?? (host >= 79557 && host <= 79559 ? Match(79556) : null);
         }
 
         Resolved OcgResolved(CardsDB.CardInfo card, int index)
@@ -581,12 +596,14 @@ namespace MistEra.Duels
             }
         }
 
-        internal static string FrameName(CardsDB.CardInfo card) => FrameName(card?.type);
+        internal static string FrameName(CardsDB.CardInfo card) =>
+            FrameName(card?.type, card?.type == "Hyperdimension Monster" && card.typeline?.Contains("Ritual") == true);
 
-        internal static string FrameName(string cardType) => cardType switch
+        internal static string FrameName(string cardType, bool ritual = false) => cardType switch
         {
             "Normal Monster" => "Normal",
             "Effect Monster" or "Flip Effect Monster" => "Effect",
+            "Hyperdimension Monster" => ritual ? "Ritual" : "Hyperdimension",
             "Ritual Monster" => "Ritual",
             "Fusion Monster" or "Pendulum Effect Fusion Monster" => "Fusion",
             "Synchro Monster" or "Synchro Pendulum Effect Monster" => "Synchro",
@@ -657,6 +674,8 @@ namespace MistEra.Duels
             if (heart != null) heartTexture = heart;
             if (star != null) starTexture = star;
         }
+
+        internal bool IsPlaceholder(Sprite sprite) => sprite == starFace || sprite == heartFace;
 
         // Shared textures belong to Unity. Only the sprite wrappers are ours.
         public Sprite Face(CardsDB.CardInfo card, Sprite loaded)

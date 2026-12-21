@@ -31,10 +31,9 @@ public sealed class initScript_DeckBuilderLibrary : MonoBehaviour
     public scr_HoverableText previewSideTitleLabel;
     public RectTransform previewSideCards;
 
-    // Only the signature fan of this sidebar is used. The info pane shows the selected deck read-only.
     [Header("Deck sidebar")]
-    public initScript_DeckBuilderSidebar deckSidebar;
-    public initScript_DeckBuilderInfo deckInfo;
+    public initScript_DeckSignatureFan deckSidebar;
+    public initScript_DeckPreviewInfo deckInfo;
 
     // Titles (filter decks, rules, banlist) are prefab text.
     [Header("Deck filters")]

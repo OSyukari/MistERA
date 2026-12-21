@@ -164,7 +164,7 @@
             "name": "Forbidden Droplet",
             "type": "Spell Card",
             "race": "Quick-Play",
-            "tags": [],
+            "tags": ["Forbidden"],
             "abilities": [
               {
                 "id": "disable",
@@ -210,7 +210,7 @@
             "name": "Forbidden Crown",
             "type": "Spell Card",
             "race": "Quick-Play",
-            "tags": [],
+            "tags": ["Forbidden"],
             "abilities": [
               {
                 "id": "protect",
@@ -519,6 +519,7 @@
           },
           {
             "id": 78397661,
+            "eraSourceLinks": [1880],
             "ocgId": 78397661,
             "eraocgId": 41880,
             "category": 262180,
@@ -673,6 +674,8 @@
           },
           {
             "id": 39341885,
+            "eraSourceLinks": [1527],
+            "eraCharacter": "era_duel_1527",
             "ocgId": 39341885,
             "eraocgId": 11527,
             "category": 1536,

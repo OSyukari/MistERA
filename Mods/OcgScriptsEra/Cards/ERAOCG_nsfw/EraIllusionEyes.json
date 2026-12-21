@@ -1,0 +1,284 @@
+{
+  "Cards": {
+    "modules": {
+      "EraIllusionEyes": {
+        "order": 312,
+        "data": [
+          {
+            "id": 88001,
+            "eraocgId": 88001,
+            "name": "Millennium-Eyes Illusion Doll",
+            "type": "Effect Monster",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "MillenniumOCG",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1600,
+            "def": 1000,
+            "eraGender": "Female",
+            "desc": "① and ② each once per turn by name. ①: On Normal or Special Summon, either add a \"Millennium\" card from your Deck to your hand or send 1 Level 1 monster from your Deck to the GY. ②: Banish 3 cards from your GY including this card. Fusion Summon 1 Unconfirmed monster using your hand and field, also allowing monsters banished from your GY as material. ③: When battling a face-up female monster, negate the attack and equip this card to that monster. It cannot attack and its effects are negated.",
+            "abilities": []
+          },
+          {
+            "id": 88002,
+            "eraocgId": 88002,
+            "name": "Illusion Eyes Time Vibrator",
+            "type": "Effect Monster",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "FIRE",
+            "level": 1,
+            "atk": 200,
+            "def": 1000,
+            "desc": "Each numbered effect once per turn by name. ①: If a Spellcaster or Unconfirmed monster is face-up, Special Summon this card from your hand or GY. ②: If Special Summoned, Special Summon 1 female monster from your opponent's Deck to their field in Attack Position. If you cannot, discard 1 card. ③: During either Main Phase (Quick Effect), target a face-up female monster your opponent controls. Equip this card to it, then destroy 1 monster you control if possible. The equipped monster cannot attack and its effects are negated.",
+            "abilities": []
+          },
+          {
+            "id": 88003,
+            "eraocgId": 88003,
+            "name": "Thousand-Eyes Aphrodisiac Illusionist — No Face",
+            "type": "Effect Monster",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "Illusionist",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Female",
+            "desc": "①: Discard this card to apply one option, each once per turn by name. Set \"Eye of Lustful Illusions\" from your hand or Deck, or target 1 female Effect Monster in your opponent's GY and equip it to your \"Illusion Eyes Millennium-Eyes Restrict\" as if by its own effect. ②: When battling a face-up female monster, negate the attack and have her serve the Master.",
+            "abilities": []
+          },
+          {
+            "id": 88004,
+            "eraocgId": 88004,
+            "name": "Illusion Magic! Stuck in a Box",
+            "type": "Fusion Monster",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "DARK",
+            "level": 7,
+            "atk": 2300,
+            "def": 2000,
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "2 Spellcaster and/or Unconfirmed monsters. Once per turn from the Extra Deck, only by Fusion Summon or by sending 1 opponent-owned Monster Card and 1 Unconfirmed Monster Card from your field to the GY. Each numbered effect once per turn by name. ①: Special Summon 1 monster from your opponent’s Deck to their field in Attack Position, then add 1 \"Relinquished\" card from your Deck or banishment to your hand. ②: During that End Phase, equip 1 female monster from either Extra Deck to this card. Banish it when it leaves the field.",
+            "abilities": []
+          },
+          {
+            "id": 88005,
+            "eraocgId": 88005,
+            "name": "Illusion Eyes Millennium-Eyes Restrict",
+            "type": "Fusion Monster",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "MillenniumOCG",
+              "Relinquished",
+              "EyesRestrict",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "\"Relinquished\" + 1 Effect Monster. ①: Once per turn, when your opponent activates a monster effect (Quick Effect), target an Effect Monster on their field or in their GY. Equip it to this card and negate that activated effect if the original names match. ②: Monsters on the field with the same original name as a monster equipped by this effect cannot attack and have their effects negated. ③: If this card would be destroyed by battle or effect, you can banish 1 such equip instead and place a Thousand-Eyes Counter on this card. ④: During either End Phase, remove all its counters (min. 4), banish its absorbed monsters, remove this card from the Duel and Special Summon \"Evil Eye of Illusion — Mimic Princess\" in Attack Position.",
+            "abilities": [],
+            "generatedCards": [
+              188005
+            ]
+          },
+          {
+            "id": 188005,
+            "eraocgId": 188005,
+            "name": "Evil Eye of Illusion — Mimic Princess",
+            "type": "Token",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "MillenniumOCG",
+              "Relinquished",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "DARK",
+            "level": 10,
+            "atk": 0,
+            "def": 0,
+            "eraGender": "Female",
+            "desc": "This card's name becomes \"Illusion Eyes Millennium-Eyes Restrict\" in a Monster Zone. ①: Control cannot switch. Gains 500 ATK/DEF per face-up banished monster. ②: When your opponent activates a female monster’s effect, you can banish a card from either GY. ③: Your opponent cannot Special Summon banished monsters. Except \"Illusion Moon Maiden\", monsters on the field sharing an original name with an opponent's face-up banished monster cannot attack and have their effects negated. ④: If this card would be destroyed by battle or effect, you can banish 1 card you control instead. If you banished this card, Special Summon it next Standby Phase. ⑤: Once per turn by name, during either End Phase, Special Summon 1 face-up banished female monster from either side, ignoring its Summoning conditions.",
+            "abilities": [],
+            "typeline": [
+              "Persistent",
+              "Effect",
+              "Fusion"
+            ]
+          },
+          {
+            "id": 88006,
+            "eraocgId": 88006,
+            "name": "Millennium-Eyes Kuriboh",
+            "type": "Effect Monster",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "MillenniumOCG",
+              "Kuriboh",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 300,
+            "def": 200,
+            "desc": "Each numbered effect once per turn by name. ①: If you control a \"Relinquished\" or \"Millennium\" monster other than this name, Special Summon this card from your hand. ②: Tribute 1 Unconfirmed monster. Send a Level 1 Spellcaster or Unconfirmed monster other than this name from your Deck to the GY. ③: Banish this card from your GY and target 1 opposing Effect Monster. Banish at least 1 equipped Monster Card you control and take control of the target until the End Phase.",
+            "abilities": []
+          },
+          {
+            "id": 88007,
+            "eraocgId": 88007,
+            "name": "Illusion Eyes Relinquished Shield",
+            "type": "Trap Card",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "Relinquished",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can activate this card from your hand during the opponent’s turn. Each numbered effect once per turn by name. ①: Target an \"Illusion Eyes\" monster you control. Equip 1 female monster from your Extra Deck to it. It cannot be destroyed by battle or effects or targeted by your opponent's effects, and can attack each Battle Phase up to the number of cards equipped to it at resolution. ②: During your Main Phase, shuffle this card from your GY into the Deck. Destroy a card you control, shuffle 4 of your banished cards into the Deck and draw 1.",
+            "abilities": []
+          },
+          {
+            "id": 88008,
+            "eraocgId": 88008,
+            "name": "Resonance with Millennium-Eyes",
+            "type": "Spell Card",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "MillenniumOCG",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "Pay half your LP to activate. Only 1 activation per turn. ①: You can only control 1 face-up copy. ②: On activation, add a \"Relinquished\" card or a \"Millennium\" monster with no same name on your field or in your GY from your Deck to your hand. ③: Your \"Illusion Eyes Millennium-Eyes Restrict\" gains the total original ATK/DEF of the monsters equipped by its effect. ④: When it attacks a female duelist directly, subject her to anal stimulation.",
+            "abilities": []
+          },
+          {
+            "id": 88009,
+            "eraocgId": 88009,
+            "name": "Offering to the Thousand Eyes",
+            "type": "Spell Card",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "Relinquished",
+              "E.R.A"
+            ],
+            "race": "Quick-Play",
+            "desc": "Only 1 effect per turn by name. You can only Special Summon Spellcaster or Unconfirmed monsters during that turn. ①: Generate 1 \"Illusion Moon Maiden\" each in your opponent's hand, Deck and GY. Add an \"Illusionist\" or \"Millennium\" monster from your Deck to your hand. ②: Banish this card from your GY and target your \"Illusion Eyes Millennium-Eyes Restrict\". Banish all monsters equipped by its effect. Give it 1 Thousand-Eyes Counter per card banished and draw 1 per female monster banished.",
+            "abilities": [],
+            "generatedCards": [
+              188009
+            ]
+          },
+          {
+            "id": 188009,
+            "eraocgId": 188009,
+            "name": "Illusion Moon Maiden",
+            "type": "Token",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "E.R.A"
+            ],
+            "race": "Unconfirmed",
+            "attribute": "LIGHT",
+            "level": 4,
+            "atk": 1500,
+            "def": 1300,
+            "eraGender": "Female",
+            "desc": "Cannot be Normal Summoned or Set. Effects only apply to a represented duelist facing the Master. ① and ② each once per turn by name. ①: If \"Illusion Eyes Millennium-Eyes Restrict\" is on the field, Special Summon this card from your hand, then generate 2 random MC cards in your hand. ②: If Special Summoned, serve the Master, then you can add a female monster from your Deck to your hand. ③: If attacked, serve the Master and negate the attack.",
+            "abilities": [],
+            "typeline": [
+              "Persistent",
+              "Effect"
+            ],
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848,
+              79849,
+              79852,
+              79853,
+              79854,
+              79855,
+              79856,
+              79857,
+              79858,
+              79859,
+              79885
+            ]
+          },
+          {
+            "id": 88010,
+            "eraocgId": 88010,
+            "name": "Eye of Lustful Illusions",
+            "type": "Trap Card",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can activate this card from your hand during the opponent’s turn. Each numbered effect once per turn by name. Requires an opposing duelist with a registered card. ①: If you control a \"Millennium\" Continuous Spell, Special Summon a female monster from the opponent's Extra Deck, Deck, hand or GY, or their duelist card, to their field in Attack Position, ignoring Summoning conditions. For the rest of this Duel, monsters on the field sharing its original name are aroused, cannot attack or be used as Tribute Summon or Special Summon material and have their effects negated. ②: During either End Phase, if you control \"Resonance with Millennium-Eyes\", shuffle this card from your GY into the Deck to see your opponent's hand and all their face-down cards on the field.",
+            "abilities": []
+          },
+          {
+            "id": 88011,
+            "eraocgId": 88011,
+            "name": "Hypnotic Millennium-Eyes",
+            "type": "Trap Card",
+            "archetype": "IllusionEyes",
+            "tags": [
+              "IllusionEyes",
+              "MillenniumOCG",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "You can activate this card from your hand during the opponent’s turn. Only 1 activation per turn. ①: When an opposing female monster declares an attack while you control \"Resonance with Millennium-Eyes\" and \"Illusion Eyes Millennium-Eyes Restrict\", target it. Negate its attack, make it serve the Master and if it is an Effect Monster, equip it to your \"Illusion Eyes Millennium-Eyes Restrict\" as if by that monster's effect.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

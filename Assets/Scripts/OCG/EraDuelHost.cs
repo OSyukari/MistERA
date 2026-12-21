@@ -286,7 +286,8 @@ namespace MistEra.Duels
         internal struct BoardCard
         {
             internal CardZone zone;
-            internal int seat, column, attachedTo, equippedTo, materials, counters, actorId, order;
+            internal int seat, column, attachedTo, equippedTo, materials, counters, actorId, order, portraitStatus;
+            internal int artHost;
             internal bool set, defending, aroused;
             internal CardsDB.CardInfo card;
             internal string name, art;
@@ -364,6 +365,7 @@ namespace MistEra.Duels
                 if (result[slot].zone == CardZone.Attached && result[slot].attachedTo >= 0)
                     result[slot].name += " → #" + (result[slot].attachedTo + 1);
                 result[slot].actorId = state.BoardActorId(slot);
+                result[slot].portraitStatus = state.SnapshotParticipant(slot).status;
                 result[slot].art = slot < slotArt.Length ? slotArt[slot] : null;
             }
         }
@@ -748,7 +750,13 @@ namespace MistEra.Duels
 
         Character_Trainable Actor(int id) => roster.EventActor(id, Save.reflectExperience);
 
-        List<Character_Trainable> ResolveActors(int[] ids)
+        Character_Trainable EventBody(int id) => roster.UnnumberedActor(id, Actor(id));
+
+        Character_Trainable Actor(EraParticipant p) => p.physicalId > 0
+            ? roster.BodyActor(p.physicalId, Actor(p.actorId), p.gender, p.status, p.card, p.providers)
+            : EventBody(p.actorId);
+
+        List<Character_Trainable> ResolveActors(EraParticipant[] ids)
         {
             var list = new List<Character_Trainable>();
             if (ids == null) return list;
@@ -772,12 +780,12 @@ namespace MistEra.Duels
                     if (pendingTriggers.Count > 0)
                     {
                         var trigger = pendingTriggers.Dequeue();
-                        var owner = Actor(-1 - trigger.ownerSeat);
-                        var opponent = Actor(-1 - (1 - trigger.ownerSeat));
-                        var source = Actor(trigger.sourceActorId);
-                        var targets = ResolveActors(trigger.targetActorIds);
-                        var females = ResolveActors(trigger.fieldFemaleIds);
-                        var males = ResolveActors(trigger.fieldMaleIds);
+                        var owner = EventBody(-1 - trigger.ownerSeat);
+                        var opponent = EventBody(-1 - (1 - trigger.ownerSeat));
+                        var source = Actor(trigger.source);
+                        var targets = ResolveActors(trigger.targets);
+                        var females = ResolveActors(trigger.fieldFemales);
+                        var males = ResolveActors(trigger.fieldMales);
                         var selfActor = source ?? owner ?? opponent ?? (targets.Count > 0 ? targets[0] : null);
                         if (selfActor == null) continue;
 
@@ -839,7 +847,9 @@ namespace MistEra.Duels
                         }
 
                         Busy = true;
+                        roster.SetSeatTags(owner, trigger.ownerTags, opponent, trigger.opponentTags);
                         if (!EraDuelEvents.TryStartTrigger(selfActor, scopes, append, () => {
+                            roster.SetSeatTags();
                             int climaxCount = 0, climaxParts = 0, climaxStrength = 0;
                             for (int i = 0; i < all.Count; i++)
                             {
@@ -861,8 +871,9 @@ namespace MistEra.Duels
                                 RecordClimaxOutcome(climaxCount, climaxParts, climaxStrength);
                             Busy = false;
                             Pump();
-                        }, line => Log(line), reason => Log(reason, true)))
+                        }, line => Log(line), reason => Log(reason, true), roster: roster))
                         {
+                            roster.SetSeatTags();
                             Busy = false;
                             if (trigger.cardId == 79621)
                                 RecordClimaxOutcome(1, 1, 0);
@@ -874,8 +885,8 @@ namespace MistEra.Duels
                     }
 
                     var request = pending.Dequeue();
-                    var actor = Actor(request.actor);
-                    var target = Actor(request.target);
+                    var actor = EventBody(request.actor);
+                    var target = EventBody(request.target);
                     if (actor == null || target == null) { Log(Word("Missing participant"),true); continue; }
                     Busy = true;
                     if (!EraDuelEvents.TryStart(actor, target, request.command, () => {

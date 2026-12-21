@@ -101,6 +101,7 @@
           },
           {
             "id": 31822037,
+            "eraSourceLinks": [1961],
             "ocgId": 31822037,
             "eraocgId": 46961,
             "category": 262656,
@@ -264,6 +265,7 @@
           },
           {
             "id": 48739627,
+            "references": { "tags": ["Medius"] },
             "ocgId": 48739627,
             "eraocgId": 61960,
             "category": 3145728,

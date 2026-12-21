@@ -1,0 +1,345 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_79720_ex_sex",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79720" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "ex_sex" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79720_ex_sex_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "fallback_finger",
+                "_comment_eraocg": "79720_エンコーメイト.ERB | @ENCOMATE_EX_EROTICS -> EROTIC_MOVE(\"自発セックス\", 調教対象, MASTER, 500)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_finger" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "fallback_finger",
+            "options": [
+              {
+                "option": "execute com_sex_finger_insert_V",
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_finger_insert_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_79720_ex_sex_1", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79720_intro",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79720" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "intro" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79720_intro_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_ecm_intro",
+                "apPreviews": [ { "doer": "girl", "receiver": "girl", "com": "com_eraduel_ecm_intro", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79721_negotiate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79721" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "negotiate" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79721_negotiate_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "fallback_finger",
+                "_comment_eraocg": "79721_EcMネゴシエーション.ERB | EROTIC_MOVE(\"自発セックス\", 選択キャラ, MASTER, 300, 2)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_finger" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "fallback_finger",
+            "options": [
+              {
+                "option": "execute com_sex_finger_insert_V",
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_finger_insert_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_79721_negotiate_1", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79723_drink",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79723" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "drink" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79723_drink_0", "UISpec": { "portraitRefKey": "owner" }, "Results": [ { "Type": "RecoverStaminaAndEnergy", "arguments": [ "owner" ] } ], "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_ecm_drink",
+                "apPreviews": [ { "doer": "owner", "receiver": "owner", "com": "com_eraduel_ecm_drink", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79723_condom",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79723" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "condom" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79723_condom_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_ecm_condom_exposure",
+                "apPreviews": [ { "doer": "girl", "receiver": "girl", "com": "com_eraduel_ecm_condom_exposure", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79723_EcMプリパレーション.ERB | EROTIC_MOVE(\"晒しもの\", 調教対象, -1, 100)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79724_encore",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79724" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "encore" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79724_encore_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "fallback_finger",
+                "_comment_eraocg": "79724_EcMワンモア・ショット.ERB | EROTIC_MOVE(\"自発セックス\", 調教対象, MASTER, 300)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_finger" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "fallback_finger",
+            "options": [
+              {
+                "option": "execute com_sex_finger_insert_V",
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_finger_insert_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79725_male_sex",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79725" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "male_sex" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "male" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelSource" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79725_male_sex_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apPreviews": [ { "doer": "male", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
+                "apFailureLabel": "completed",
+                "_comment_eraocg": "79725_EcMマッチング.ERB | @ENCOMATE_EX_EROTICS(決闘者, EcM, 雄性) -> ゴムありセックス/フェラ/パイズリ"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_79725_male_sex_1", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79726_fansite",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79726" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "fansite" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79726_fansite_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_ecm_fansite_sale",
+                "apPreviews": [ { "doer": "girl", "receiver": "girl", "com": "com_eraduel_ecm_fansite_sale", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      },
+      {
+        "ID": "EraDuel_79727_call",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79727" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "call" ] }
+          ]
+        },
+        "TargetValidators": [
+          { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
+        ],
+        "events": [
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79727_call_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_ecm_call",
+                "apPreviews": [ { "doer": "girl", "receiver": "girl", "com": "com_eraduel_ecm_call", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,364 @@
+{
+    "rules": [
+        {
+            "id": "weight_by_height",
+            "when": {},
+            "apply": {
+                "set": {
+                    "Weight": {
+                        "fromHeight": {
+                            "indexTenths": [180, 220],
+                            "normalHeightCm": [100, 200],
+                            "buildPercent": {
+                                "trait_BodyType_muscular": [10, 20],
+                                "trait_BodyType_slender": [-10, -5],
+                                "trait_BodyType_slim": [-10, -5],
+                                "trait_BodyType_thin": [-10, -5]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "heavier_build",
+            "when": {"talent": {"120": {"gte": 1, "lte": 5}}},
+            "apply": {"weightPercent": {"from": "talent.120", "scale": 10}}
+        },
+        {
+            "id": "female_basic_clothing",
+            "when": {"appearance": "Female"},
+            "apply": {
+                "addInventory": [
+                    {"ID": "clothing_skin_bra"},
+                    {"ID": "clothing_skin_panty"},
+                    {"ID": "clothing_skin_socks"},
+                    {"ID": "clothing_inner_shirt"},
+                    {"ID": "clothing_inner_skirt"},
+                    {"ID": "clothing_jp_casual_sneakers"}
+                ]
+            }
+        },
+        {
+            "id": "male_basic_clothing",
+            "when": {"appearance": "Male"},
+            "apply": {
+                "addInventory": [
+                    {"ID": "clothing_jp_boxer_briefs"},
+                    {"ID": "clothing_skin_socks"},
+                    {"ID": "clothing_inner_shirt"},
+                    {"ID": "clothing_inner_pants"},
+                    {"ID": "clothing_jp_casual_sneakers"}
+                ]
+            }
+        },
+        {
+            "id": "selfesteem_low",
+            "when": {"talent": {"13": -1}},
+            "apply": {"setTrait": {"trait_SelfEsteem": "trait_SelfEsteem_low"}}
+        },
+        {
+            "id": "selfesteem_high",
+            "when": {"talent": {"13": 1}},
+            "apply": {"setTrait": {"trait_SelfEsteem": "trait_SelfEsteem_high"}}
+        },
+        {
+            "id": "painsensitivity_insensitive",
+            "when": {"talent": {"40": -1}},
+            "apply": {"setTrait": {"trait_PainSensitivity": "trait_PainSensitivity_insensitive"}}
+        },
+        {
+            "id": "painsensitivity_default",
+            "when": {"talent": {"40": 0}},
+            "apply": {"setTrait": {"trait_PainSensitivity": "trait_PainSensitivity_default"}}
+        },
+        {
+            "id": "painsensitivity_sensitive",
+            "when": {"talent": {"40": 1}},
+            "apply": {"setTrait": {"trait_PainSensitivity": "trait_PainSensitivity_sensitive"}}
+        },
+        {
+            "id": "skincolor_pale",
+            "when": {"talent": {"108": -2}},
+            "apply": {"setTrait": {"trait_SkinColor": "trait_SkinColor_pale"}}
+        },
+        {
+            "id": "skincolor_fair",
+            "when": {"talent": {"108": -1}},
+            "apply": {"setTrait": {"trait_SkinColor": "trait_SkinColor_fair"}}
+        },
+        {
+            "id": "skincolor_brown",
+            "when": {"talent": {"108": 1}},
+            "apply": {"setTrait": {"trait_SkinColor": "trait_SkinColor_brown"}}
+        },
+        {
+            "id": "skincolor_dark",
+            "when": {"talent": {"108": 2}},
+            "apply": {"setTrait": {"trait_SkinColor": "trait_SkinColor_dark"}}
+        },
+        {
+            "id": "size_b_none",
+            "when": {"appearance": "Female", "talent": {"121": -3}},
+            "apply": {"setTrait": {"trait_Size_B": "trait_Size_B_none"}}
+        },
+        {
+            "id": "size_b_aaa_aa",
+            "when": {"appearance": "Female", "talent": {"121": -2}},
+            "apply": {"setTrait": {"trait_Size_B": {"choose": ["trait_Size_B_AAA", "trait_Size_B_AA"]}}}
+        },
+        {
+            "id": "size_b_a_b",
+            "when": {"appearance": "Female", "talent": {"121": -1}},
+            "apply": {"setTrait": {"trait_Size_B": {"choose": ["trait_Size_B_A", "trait_Size_B_B"]}}}
+        },
+        {
+            "id": "size_b_c_d",
+            "when": {"appearance": "Female", "talent": {"121": 0}},
+            "apply": {"setTrait": {"trait_Size_B": {"choose": ["trait_Size_B_C", "trait_Size_B_D"]}}}
+        },
+        {
+            "id": "size_b_e_f_g",
+            "when": {"appearance": "Female", "talent": {"121": 1}},
+            "apply": {"setTrait": {"trait_Size_B": {"choose": ["trait_Size_B_E", "trait_Size_B_F", "trait_Size_B_G"]}}}
+        },
+        {
+            "id": "size_b_h",
+            "when": {"appearance": "Female", "talent": {"121": {"in": [2, 3, 4, 5]}}},
+            "apply": {"setTrait": {"trait_Size_B": "trait_Size_B_H"}}
+        },
+        {
+            "id": "height_csv",
+            "when": {"flag": {"420": {"gte": 1}}},
+            "apply": {"set": {"Height": {"from": "flag.420", "scale": 0.01}}}
+        },
+        {
+            "id": "height_tiny_female_or_36",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [{"talent": {"100": -4}}, {"any": [{"appearance": "Female"}, {"talent": {"36": 1}}]}]
+            },
+            "apply": {"set": {"Height": {"range": [15, 19]}}}
+        },
+        {
+            "id": "height_tiny_male",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [{"talent": {"100": -4}}, {"appearance": "Male", "not": {"talent": {"36": 1}}}]
+            },
+            "apply": {"set": {"Height": {"range": [16, 20]}}}
+        },
+        {
+            "id": "height_mini",
+            "when": {"not": {"flag": {"420": {"gte": 1}}}, "all": [{"talent": {"100": -3}}]},
+            "apply": {"set": {"Height": {"range": [50, 59]}}}
+        },
+        {
+            "id": "height_small_female_or_36",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {"any": [{"talent": {"100": -2}}, {"talent": {"100": -1, "117": -2}}]},
+                    {"any": [{"appearance": "Female"}, {"talent": {"36": 1}}]}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [125, 139]}}}
+        },
+        {
+            "id": "height_small_male",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {"any": [{"talent": {"100": -2}}, {"talent": {"100": -1, "117": -2}}]},
+                    {"appearance": "Male", "not": {"talent": {"36": 1}}}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [130, 144]}}}
+        },
+        {
+            "id": "height_short_female_or_36",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {
+                        "all": [
+                            {
+                                "any": [
+                                    {"talent": {"100": -1}, "not": {"talent": {"117": -2}}},
+                                    {"talent": {"100": 0, "117": -2}}
+                                ]
+                            },
+                            {"not": {"talent": {"117": {"gte": 1}}}}
+                        ]
+                    },
+                    {"any": [{"appearance": "Female"}, {"talent": {"36": 1}}]}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [130, 144]}}}
+        },
+        {
+            "id": "height_short_male",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {
+                        "all": [
+                            {
+                                "any": [
+                                    {"talent": {"100": -1}, "not": {"talent": {"117": -2}}},
+                                    {"talent": {"100": 0, "117": -2}}
+                                ]
+                            },
+                            {"not": {"talent": {"117": {"gte": 1}}}}
+                        ]
+                    },
+                    {"appearance": "Male", "not": {"talent": {"36": 1}}}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [140, 154]}}}
+        },
+        {
+            "id": "height_short_adult_female_or_36",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {"talent": {"100": -1, "117": {"gte": 1}}},
+                    {"any": [{"appearance": "Female"}, {"talent": {"36": 1}}]}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [140, 154]}}}
+        },
+        {
+            "id": "height_short_adult_male",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {"talent": {"100": -1, "117": {"gte": 1}}},
+                    {"appearance": "Male", "not": {"talent": {"36": 1}}}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [150, 164]}}}
+        },
+        {
+            "id": "height_medium_female_or_36",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {
+                        "any": [
+                            {"talent": {"100": 0}, "not": {"talent": {"117": -2}}},
+                            {"talent": {"100": 1, "117": -2}}
+                        ]
+                    },
+                    {"any": [{"appearance": "Female"}, {"talent": {"36": 1}}]}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [150, 169]}}}
+        },
+        {
+            "id": "height_medium_male",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {
+                        "any": [
+                            {"talent": {"100": 0}, "not": {"talent": {"117": -2}}},
+                            {"talent": {"100": 1, "117": -2}}
+                        ]
+                    },
+                    {"appearance": "Male", "not": {"talent": {"36": 1}}}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [160, 179]}}}
+        },
+        {
+            "id": "height_tall_female",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {
+                        "any": [
+                            {"talent": {"100": 1}, "not": {"talent": {"117": -2}}},
+                            {"talent": {"100": 2, "117": -2}}
+                        ]
+                    },
+                    {"appearance": "Female"}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [165, 174]}}}
+        },
+        {
+            "id": "height_tall_male_36",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {
+                        "any": [
+                            {"talent": {"100": 1}, "not": {"talent": {"117": -2}}},
+                            {"talent": {"100": 2, "117": -2}}
+                        ]
+                    },
+                    {"appearance": "Male", "talent": {"36": 1}}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [165, 179]}}}
+        },
+        {
+            "id": "height_tall_male",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {
+                        "any": [
+                            {"talent": {"100": 1}, "not": {"talent": {"117": -2}}},
+                            {"talent": {"100": 2, "117": -2}}
+                        ]
+                    },
+                    {"appearance": "Male", "not": {"talent": {"36": 1}}}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [180, 194]}}}
+        },
+        {
+            "id": "height_large_female",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {
+                        "any": [
+                            {"talent": {"100": 2}, "not": {"talent": {"117": -2}}},
+                            {"talent": {"100": 3, "117": -2}}
+                        ]
+                    },
+                    {"appearance": "Female"}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [175, 199]}}}
+        },
+        {
+            "id": "height_large_male",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [
+                    {
+                        "any": [
+                            {"talent": {"100": 2}, "not": {"talent": {"117": -2}}},
+                            {"talent": {"100": 3, "117": -2}}
+                        ]
+                    },
+                    {"appearance": "Male"}
+                ]
+            },
+            "apply": {"set": {"Height": {"range": [195, 214]}}}
+        },
+        {
+            "id": "height_giant",
+            "when": {
+                "not": {"flag": {"420": {"gte": 1}}},
+                "all": [{"talent": {"100": 3}, "not": {"talent": {"117": -2}}}]
+            },
+            "apply": {"set": {"Height": {"range": [300, 399]}}}
+        }
+    ],
+    "overrides": {}
+}

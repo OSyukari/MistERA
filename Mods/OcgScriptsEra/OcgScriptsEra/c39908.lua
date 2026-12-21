@@ -1,5 +1,7 @@
 --ィークギア・リトセントエスコートノイド (MadMachine Reticent Escortnoid)
 function c39908.initial_effect(c)
+	Era.MachineEnd(c)
+	Era.MachineDefeated(c)
 	c:EnableReviveLimit()
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	aux.AddFusionProcMix(c,true,true,c39908.mat1,c39908.mat2)
@@ -94,6 +96,7 @@ function c39908.exsop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.Release(g1,REASON_EFFECT)==2 and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0 then
 		if Duel.SpecialSummon(c,0,tp,tp,true,false,POS_FACEUP_DEFENSE)>0 then
 			c:CompleteProcedure()
+			if tc:GetFlagEffect(ERA_FLAG_ORIGIN_CODE)>0 then Era.MachineIntake(c,tc) end
 		end
 	end
 end

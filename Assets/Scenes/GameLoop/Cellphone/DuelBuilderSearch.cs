@@ -18,6 +18,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private int builderTextSearchToken;
     private bool builderTextSearching;
     private DeckCatalog builderSearchCatalog;
+    private IReadOnlyList<Card> builderSearchCards;
     private string builderSearchLanguage;
     private Dictionary<int, string[]> builderSearchTerms;
     private Dictionary<int, (string localized, string english)> builderSearchDescriptions;
@@ -37,9 +38,10 @@ public abstract partial class scr_Menu_DuelCanvas
 
         var catalog = DuelCatalog.Current;
         string language = LocalizeDictionary.Instance?.Index?.cachedLang;
-        if (catalog == builderSearchCatalog && language == builderSearchLanguage) return;
+        if (catalog == builderSearchCatalog && language == builderSearchLanguage && builderSearchCards == catalog.AllCards) return;
         CancelBuilderTextSearch();
         builderSearchCatalog = catalog;
+        builderSearchCards = catalog.AllCards;
         builderSearchLanguage = language;
         builderSearchTerms = null;
         builderSearchDescriptions = null;
@@ -164,7 +166,7 @@ public abstract partial class scr_Menu_DuelCanvas
             }
             else
             {
-                var parents = catalog.Fields.ParentCards(card.id);
+                var parents = catalog.Fields.ParentCards(CustomCards.BaseId(card.id));
                 bool anyUnshownParent = false;
                 for (int p = 0; p < parents.Count; p++)
                 {
@@ -273,6 +275,7 @@ public abstract partial class scr_Menu_DuelCanvas
         builderSearchDescriptions = null;
         builderSearchById = null;
         builderSearchCatalog = null;
+        builderSearchCards = null;
         builderSearchLanguage = null;
     }
 
@@ -282,7 +285,7 @@ public abstract partial class scr_Menu_DuelCanvas
         var parents = new HashSet<int>();
         foreach (var card in catalog.AllCards)
             if (!DuelDecks.Deckable(card) && matchesText(card))
-                parents.UnionWith(catalog.Fields.ParentCards(card.id));
+                parents.UnionWith(catalog.Fields.ParentCards(CustomCards.BaseId(card.id)));
         foreach (var card in catalog.AllCards)
             if (DuelDecks.Deckable(card) && (parents.Contains(card.id) || matchesText(card)))
                 yield return card;
@@ -347,12 +350,13 @@ public abstract partial class scr_Menu_DuelCanvas
         foreach (var card in catalog.AllCards)
         {
             terms.Clear();
-            string idKey = card.id.ToString(CultureInfo.InvariantCulture);
+            int id = CustomCards.BaseId(card.id);
+            string idKey = id.ToString(CultureInfo.InvariantCulture);
             Add("#" + idKey);
             Add("#alt:" + idKey);
-            foreach (string key in fields.Members(card.id)) Add(key);
-            foreach (string key in fields.References(card.id)) Add(key);
-            foreach (string key in fields.Exclusions(card.id)) Add(key);
+            foreach (string key in fields.Members(id)) Add(key);
+            foreach (string key in fields.References(id)) Add(key);
+            foreach (string key in fields.Exclusions(id)) Add(key);
             result[card.id] = terms.ToArray();
         }
         return result;

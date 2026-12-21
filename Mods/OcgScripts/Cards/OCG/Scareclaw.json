@@ -18,6 +18,7 @@
           },
           {
             "id": 7236721,
+            "references": { "tags": ["Visas"] },
             "ocgId": 7236721,
             "eraocgId": 71602,
             "category": 50331655,
@@ -45,6 +46,7 @@
           },
           {
             "id": 41619242,
+            "references": { "tags": ["Visas"] },
             "ocgId": 41619242,
             "eraocgId": 71603,
             "category": 2147491840,
@@ -59,6 +61,7 @@
           },
           {
             "id": 56063182,
+            "references": { "tags": ["Visas"] },
             "ocgId": 56063182,
             "eraocgId": 71600,
             "name": "Primitive Planet Reichphobia",
@@ -68,6 +71,7 @@
           },
           {
             "id": 79552283,
+            "references": { "tags": ["Visas"] },
             "ocgId": 79552283,
             "eraocgId": 91601,
             "name": "Scareclaw Sclash",
@@ -81,6 +85,7 @@
           },
           {
             "id": 83558891,
+            "references": { "tags": ["Visas"] },
             "ocgId": 83558891,
             "eraocgId": 71601,
             "name": "Scareclaw Arrival",
@@ -94,6 +99,7 @@
           },
           {
             "id": 95245571,
+            "references": { "tags": ["Visas"] },
             "ocgId": 95245571,
             "eraocgId": 91600,
             "category": 7,
@@ -144,6 +150,8 @@
           },
           {
             "id": 53776969,
+            "eraSourceLinks": [1955],
+            "eraCharacter": "era_duel_1955",
             "ocgId": 53776969,
             "eraocgId": 11955,
             "category": 262656,
@@ -169,6 +177,8 @@
           },
           {
             "id": 59120809,
+            "eraSourceLinks": [1955],
+            "eraCharacter": "era_duel_1955",
             "ocgId": 59120809,
             "eraocgId": 41955,
             "name": "Scareclaw Tri-Heart",

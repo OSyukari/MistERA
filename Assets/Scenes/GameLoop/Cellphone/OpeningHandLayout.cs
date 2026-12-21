@@ -14,9 +14,13 @@ public sealed class OpeningHandLayout : LayoutGroup
 
     private RectTransform foreground;
     private int originalIndex, layoutIndex;
+    private bool restorePending;
 
     public override void CalculateLayoutInputHorizontal()
     {
+        // OnEnable is still inside hierarchy activation. Restore before the first
+        // layout pass collects the children, once the preview is active again.
+        if (restorePending && gameObject.activeInHierarchy) Restore(foreground);
         base.CalculateLayoutInputHorizontal();
         // Draw the hovered tile last, but keep the original order for positioning.
         if (foreground == null || !rectChildren.Remove(foreground)) return;
@@ -28,6 +32,7 @@ public sealed class OpeningHandLayout : LayoutGroup
     // Return the neighbor that still owns the covered part of this tile for hit testing.
     public RectTransform Reveal(RectTransform tile)
     {
+        if (!gameObject.activeInHierarchy) return null;
         Restore(foreground);
         int index = rectChildren.IndexOf(tile);
         if (index < 0 || index + 1 == rectChildren.Count) return null;
@@ -46,9 +51,13 @@ public sealed class OpeningHandLayout : LayoutGroup
 
     public void Restore(RectTransform tile)
     {
-        if (foreground == null || foreground != tile) return;
+        if (foreground != tile) return;
+        // CardPointer.OnDisable can report pointer exit during parent teardown.
+        // Unity forbids sibling changes until the hierarchy transition finishes.
+        restorePending = tile != null && !gameObject.activeInHierarchy;
+        if (restorePending) return;
         foreground = null;
-        tile.SetSiblingIndex(originalIndex);
+        if (tile != null && tile.parent == transform) tile.SetSiblingIndex(originalIndex);
     }
 
     private int RowCount => minimumColumns == 0 ? rows :

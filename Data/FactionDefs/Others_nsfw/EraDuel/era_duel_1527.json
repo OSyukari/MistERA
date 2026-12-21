@@ -7,7 +7,35 @@
     "raceTemplate": "humanRaceAddon_standard",
     "Template": {
         "Appearance": "Female",
-        "personalityID": "personality_default"
+        "personalityID": "personality_default",
+        "initialInventory": [
+            {
+                "ID": "clothing_skin_bra"
+            },
+            {
+                "ID": "clothing_skin_panty"
+            },
+            {
+                "ID": "clothing_skin_socks"
+            },
+            {
+                "ID": "clothing_inner_shirt"
+            },
+            {
+                "ID": "clothing_inner_skirt"
+            },
+            {
+                "ID": "clothing_jp_casual_sneakers"
+            }
+        ],
+        "traits": [
+            "trait_PainSensitivity_insensitive"
+        ],
+        "traits_body_sex": [
+            "trait_Size_B_AA"
+        ],
+        "Height": 178,
+        "Weight": 58
     },
     "Portrait": {
         "portraitPriorityList": [
@@ -22,12 +50,12 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "Cards/(53927851)[.](webp|png|jpg)"
+                            "Cards/(39341885|53927851)[.](webp|png|jpg)"
                         ]
                     }
                 ],
                 "icon_path": "eraocg_1527/eraocg_1527_icon.webp",
-                "portrait_path": "Cards/53927851.jpg"
+                "portrait_path": "Cards/39341885.jpg"
             }
         ],
         "globalHandlerIcon": "eraocg_1527/eraocg_1527_icon.webp"

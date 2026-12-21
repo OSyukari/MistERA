@@ -7,7 +7,30 @@
     "raceTemplate": "humanRaceAddon_standard",
     "Template": {
         "Appearance": "Male",
-        "personalityID": "personality_default"
+        "personalityID": "personality_default",
+        "initialInventory": [
+            {
+                "ID": "clothing_jp_boxer_briefs"
+            },
+            {
+                "ID": "clothing_skin_socks"
+            },
+            {
+                "ID": "clothing_inner_shirt"
+            },
+            {
+                "ID": "clothing_inner_pants"
+            },
+            {
+                "ID": "clothing_jp_casual_sneakers"
+            }
+        ],
+        "traits": [
+            "trait_SelfEsteem_high",
+            "trait_PainSensitivity_insensitive"
+        ],
+        "Height": 179,
+        "Weight": 64
     },
     "Portrait": {
         "portraitPriorityList": [
@@ -22,12 +45,12 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "Cards/(82361809)[.](webp|png|jpg)"
+                            "Cards/(53776969|59120809|82361809)[.](webp|png|jpg)"
                         ]
                     }
                 ],
                 "icon_path": "eraocg_1955/eraocg_1955_icon.webp",
-                "portrait_path": "Cards/82361809.jpg"
+                "portrait_path": "Cards/53776969.jpg"
             }
         ],
         "globalHandlerIcon": "eraocg_1955/eraocg_1955_icon.webp"

@@ -94,7 +94,11 @@ function c79891.fusop(e,tp,eg,ep,ev,re,r,rp)
 			local fop=ce:GetOperation()
 			fop(ce,e,tp,tc,mat2)
 		end
-		tc:CompleteProcedure()
-		Era.Trigger(c,"call",tc,0,Era.MadMachineDoer(tp,c))
+		if tc:IsLocation(LOCATION_MZONE) and tc:IsFaceup() then
+			tc:CompleteProcedure()
+			Era.MachineFusionIntake(tc)
+			local host=Era.MachineHost(tc)
+			if host then Era.Trigger(c,"call",host,0,tc) end
+		end
 	end
 end

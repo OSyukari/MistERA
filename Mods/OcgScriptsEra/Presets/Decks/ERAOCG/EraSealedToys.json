@@ -1,0 +1,22 @@
+{
+  "name": "封淫具",
+  "ruleset": "NoRules",
+  "signatures": [39607, 39609, 79640],
+  "main": [
+    { "id": 39607, "copies": 3 },
+    { "id": 39608, "copies": 3 },
+    { "id": 39609, "copies": 3 },
+    { "id": 79640, "copies": 3 },
+    { "id": 79641, "copies": 3 },
+    { "id": 79642, "copies": 3 },
+    { "id": 79643, "copies": 3 },
+    { "id": 79644, "copies": 3 },
+    { "id": 70368879, "copies": 3 },
+    { "id": 14558127, "copies": 3 },
+    { "id": 97268402, "copies": 3 },
+    { "id": 10045474, "copies": 3 },
+    { "id": 24224830, "copies": 2 },
+    { "id": 81439173, "copies": 2 }
+  ],
+  "extra": []
+}

@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39710,
+            "eraSourceLinks": [2003],
             "eraocgId": 39710,
             "eraCharacter": "era_duel_2003",
             "name": "A-Sky Striker Ace - Azalea",
@@ -49,6 +50,7 @@
           },
           {
             "id": 39712,
+            "eraSourceLinks": [2002],
             "eraocgId": 39712,
             "eraCharacter": "era_duel_2002",
             "name": "A-Sky Striker Ace - Camellia",
@@ -72,6 +74,8 @@
           },
           {
             "id": 39713,
+            "eraSourceLinks": [2000],
+            "eraOutfitTags": ["slave"],
             "eraCharacter": "era_duel_2000",
             "eraocgId": 39713,
             "name": "A-Sky Striker Slave - Raye",
@@ -95,6 +99,8 @@
           },
           {
             "id": 39714,
+            "eraSourceLinks": [2001],
+            "eraOutfitTags": ["slave"],
             "eraocgId": 39714,
             "eraCharacter": "era_duel_2001",
             "name": "A-Sky Striker Slave - Roze",
@@ -121,6 +127,7 @@
           },
           {
             "id": 139714,
+            "eraOutfitTags": ["slave", "clone"],
             "eraCharacter": "era_duel_2001",
             "name": "A-Sky Striker Slave - Roze Clone",
             "type": "Token",
@@ -146,6 +153,9 @@
           },
           {
             "id": 39715,
+            "eraSourceLinks": [2003],
+            "eraOutfitTags": ["fallen"],
+            "eraEquippedCardTags": ["restrained"],
             "eraocgId": 39715,
             "eraCharacter": "era_duel_2003",
             "name": "A-Sky Striker Ace - Azalea Fallen",
@@ -176,6 +186,7 @@
           },
           {
             "id": 39716,
+            "eraEquippedCardTags": ["restrained", "living_parts"],
             "eraocgId": 39716,
             "name": "A-Surgical Striker - Zero Engage S.P.E.C.T.R.A.",
             "type": "Link Monster",
@@ -247,6 +258,7 @@
           },
           {
             "id": 99813,
+            "eraEquipTargetTags": ["restrained", "shibari"],
             "eraocgId": 99813,
             "name": "A-Sky Striker Mecha - Eagle Torture",
             "type": "Trap Card",
@@ -262,6 +274,8 @@
           },
           {
             "id": 59500,
+            "eraCharacter": "era_duel_2000",
+            "eraOutfitTags": ["slave"],
             "eraocgId": 59500,
             "eraLinks": [
               2000,

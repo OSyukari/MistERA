@@ -15,7 +15,7 @@ public static class OCGDeckChecks
 
     public static void CheckPresets(DeckCatalog catalog, CardsDB db)
     {
-        Check("Elfnote", new[] { 82833574, 71599345, 65424481, 60344723 });
+        Check("Elfnote", System.Array.Empty<int>());
         Check("RaiseMoon", new[] { 72978038, 23956724 });
         Assert.AreEqual(40, db.data.Where(c => c.recipe == null).Sum(c => c.copies), "SkyStriker main");
         Assert.AreEqual(12, db.data.Where(c => c.recipe != null).Sum(c => c.copies), "SkyStriker extra");
@@ -39,7 +39,13 @@ public static class OCGDeckChecks
             for (int i = 0; i < 55; i++)
                 if (known.TryGetValue(all[i], out var card))
                     Assert.AreEqual(i >= 40, card.recipe != null, card.name);
-            if (pending.Length == 0) return;
+            if (pending.Length == 0)
+            {
+                var loaded = catalog.FromYdk(File.ReadAllText(path));
+                Assert.AreEqual(40, loaded.data.Where(c => c.recipe == null).Sum(c => c.copies), name + " main");
+                Assert.AreEqual(15, loaded.data.Where(c => c.recipe != null).Sum(c => c.copies), name + " extra");
+                return;
+            }
             var error = Assert.Throws<JsonSerializationException>(() => catalog.FromYdk(File.ReadAllText(path)));
             Assert.AreEqual("Unknown card IDs " + string.Join(", ", pending.OrderBy(id => id)), error.Message);
         }

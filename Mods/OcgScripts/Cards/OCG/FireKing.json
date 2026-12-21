@@ -35,7 +35,8 @@
             "def": 200,
             "level": 4,
             "tags": [
-              "FireKingAvatar"
+              "FireKingAvatar",
+              "FireKing"
             ],
             "archetype": "FireKingAvatar",
             "abilities": []
@@ -114,7 +115,8 @@
             "def": 200,
             "level": 4,
             "tags": [
-              "FireKingAvatar"
+              "FireKingAvatar",
+              "FireKing"
             ],
             "archetype": "FireKingAvatar",
             "abilities": []
@@ -150,7 +152,8 @@
             "def": 1700,
             "level": 3,
             "tags": [
-              "FireKingAvatar"
+              "FireKingAvatar",
+              "FireKing"
             ],
             "archetype": "FireKingAvatar",
             "abilities": []
@@ -229,7 +232,8 @@
             "def": 200,
             "level": 4,
             "tags": [
-              "FireKingAvatar"
+              "FireKingAvatar",
+              "FireKing"
             ],
             "archetype": "FireKingAvatar",
             "abilities": []
@@ -265,7 +269,8 @@
             "def": 200,
             "level": 4,
             "tags": [
-              "FireKingAvatar"
+              "FireKingAvatar",
+              "FireKing"
             ],
             "archetype": "FireKingAvatar",
             "abilities": []
@@ -315,7 +320,8 @@
             "def": 200,
             "level": 3,
             "tags": [
-              "FireKingAvatar"
+              "FireKingAvatar",
+              "FireKing"
             ],
             "archetype": "FireKingAvatar",
             "abilities": []

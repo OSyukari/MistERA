@@ -32,7 +32,7 @@ class BuildProcessorExtend : IPostprocessBuildWithReport, IPreprocessBuildWithRe
 
 
     protected void CopyDataFrom(string sourcePath, string targetPath, List<string> exceptSuffixes,
-        List<string> pathFilters = null, string excludedTree = null)
+        List<string> pathFilters = null, params string[] excludedTrees)
     {
         Debug.Log($"CopyDataFrom {sourcePath} -> {targetPath}");
         if (!Directory.Exists(sourcePath)) return;
@@ -40,13 +40,13 @@ class BuildProcessorExtend : IPostprocessBuildWithReport, IPreprocessBuildWithRe
         Directory.CreateDirectory(targetPath);
 
         DirectoryInfo d = new DirectoryInfo(sourcePath);
-        string excluded = excludedTree == null ? null :
-            Path.GetFullPath(Path.Combine(d.FullName, excludedTree)) + Path.DirectorySeparatorChar;
+        var excluded = excludedTrees.Select(tree =>
+            Path.GetFullPath(Path.Combine(d.FullName, tree)) + Path.DirectorySeparatorChar).ToArray();
         //Copy all the files & Replaces any files with the same name
         foreach (var newPath in d.GetFiles("*.*", SearchOption.AllDirectories))
         {
             if (exceptSuffixes.Contains(newPath.Extension)) continue;
-            if (excluded != null && newPath.FullName.StartsWith(excluded, StringComparison.OrdinalIgnoreCase)) continue;
+            if (excluded.Any(tree => newPath.FullName.StartsWith(tree, StringComparison.OrdinalIgnoreCase))) continue;
 
             if (pathFilters != null)
             {
@@ -121,7 +121,8 @@ class BuildProcessorExtend : IPostprocessBuildWithReport, IPreprocessBuildWithRe
             CopyDataFrom($"{appPath}/Data/", $"{rootDir}/Data/", allExtensiosn, sfwKeywords);
             // Ship the bundled deck lists, never the builder's private decks.
             CopyDataFrom($"{appPath}/Presets/", $"{rootDir}/Presets/", allExtensiosn,
-                new List<string>(), Path.Combine("Decks", "Custom"));
+                new List<string>(), Path.Combine("Decks", "Custom"), Path.Combine("Cards", "Custom"),
+                Path.Combine("Cards", "Resolutions"));
 
             // asset pack portrait / image generation config; the asset packs themselves are distributed as mods
             CopyDataTo($"{appPath}/Mods/Assetpacks/", $"{rootDir}/Mods/Assetpacks/", "Image_Generation_Config.json");

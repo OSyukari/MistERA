@@ -7,7 +7,36 @@
     "raceTemplate": "humanRaceAddon_Magician",
     "Template": {
         "Appearance": "Female",
-        "personalityID": "personality_default"
+        "personalityID": "personality_default",
+        "initialInventory": [
+            {
+                "ID": "clothing_skin_bra"
+            },
+            {
+                "ID": "clothing_skin_panty"
+            },
+            {
+                "ID": "clothing_skin_socks"
+            },
+            {
+                "ID": "clothing_inner_shirt"
+            },
+            {
+                "ID": "clothing_inner_skirt"
+            },
+            {
+                "ID": "clothing_jp_casual_sneakers"
+            }
+        ],
+        "traits": [
+            "trait_SelfEsteem_high",
+            "trait_PainSensitivity_insensitive"
+        ],
+        "traits_body_sex": [
+            "trait_Size_B_F"
+        ],
+        "Height": 173,
+        "Weight": 55
     },
     "Portrait": {
         "portraitPriorityList": [
@@ -22,12 +51,12 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "Cards/(59581480)[.](webp|png|jpg)"
+                            "Cards/(5559570|59581480)[.](webp|png|jpg)"
                         ]
                     }
                 ],
                 "icon_path": "eraocg_1965/eraocg_1965_icon.webp",
-                "portrait_path": "Cards/59581480.jpg"
+                "portrait_path": "Cards/5559570.jpg"
             }
         ],
         "globalHandlerIcon": "eraocg_1965/eraocg_1965_icon.webp"

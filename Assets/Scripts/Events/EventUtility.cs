@@ -1762,6 +1762,9 @@ public static class EventUtility
         // ST/EN cost is optional (ignored in Validate, deducted when possible in ApplyCost).
         foreach (var p in block.options)
         {
+            // Earlier matches can exhaust the shared budget. Fall through
+            // before validation or narration when this round has no share.
+            if (p.apSegmentLines != null && p.SegmentRange(owner).count == 0) continue;
             var isvalid = CanSelectOption(owner, p, optionalStatCost: true);
             if (!isvalid && p.RunsAP && isValid(p, owner))
             {
@@ -2422,6 +2425,7 @@ public static class EventUtility
 
     static ActionPackage RateOptionAP(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview, ActionPackage ap, bool optionalStatCost = false)
     {
+        if (ap.MachineControlledDoer) return ap;
         string permissions = OptionAPPermissions(op, preview);
         if (permissions != PermissionModeRequest && permissions != PermissionModeGrant) return ap;
         var rated = BuildPreviewPackage(owner, op, preview, optionalStatCost);
@@ -2533,6 +2537,11 @@ public static class EventUtility
     public static bool CanSelectOption(EventInstance owner, Event.EventEntry.Options op, bool optionalStatCost = false) =>
         isValid(op, owner) && (!op.RunsAP || PreviewBlockReason(owner, op, optionalStatCost).Length == 0);
 
+    static string FormatAPFailureLine(string line) =>
+        LocalizeDictionary.HasKey("event_apFailureLine")
+            ? LocalizeDictionary.QueryThenParse("event_apFailureLine").Replace("$content$", line)
+            : line;
+
     static void LogBranchAPFailure(EventInstance owner, Event.EventEntry.Options op, string reason)
     {
         var preview = op?.apPreviews?.FirstOrDefault(p => p != null);
@@ -2556,7 +2565,7 @@ public static class EventUtility
         Debug.LogWarning($"[Event {owner.CurrentEventID} / {owner.CurrentEntryLabel ?? "<none>"}] {line}");
         if (owner.EntryResultsSilentActive) return;
 
-        string dimLine = $"<color=#888888>{line}</color>";
+        string dimLine = FormatAPFailureLine(line);
         var desc = new DescriptionCollector(dimLine, owner.RelevantActors);
         desc.message_excludeRelated = dimLine;
         owner.message.AddMessage_After(desc, owner.Self?.CurrentRoom);
@@ -2586,9 +2595,15 @@ public static class EventUtility
         using (owner.EntryResultsSilentActive ? MessageCollect.SuppressPresentation(owner.message) : null)
             ops.onSelect?.Invoke(owner);
 
+        var range = ops.RunsAP ? ops.SegmentRange(owner) : default;
+        int segments = range.count;
+        int segment = owner.repeatingOption == ops ? owner.nextSegment : 0;
+        owner.repeatingOption = null;
+        owner.nextSegment = 0;
+        string line = segments > 0 ? ops.apSegmentLines[range.start + segment] : ops.line;
         EventLineSnapshot parsed = null;
         UISpec snap = null;
-        if (!owner.EntryResultsSilentActive && owner.isVisible && ops.line != "")
+        if (!owner.EntryResultsSilentActive && owner.isVisible && !string.IsNullOrEmpty(line))
         {
             bool rA = !owner.isPlayerRelated;
 
@@ -2598,7 +2613,7 @@ public static class EventUtility
             ops.UISpec.PersistInto(owner.CurrentUISpec);
 
             // text resolved after Results (parsed, below), not at display time - see Execute(EventEntry_Line)
-            owner.QueueEventHeader(ops.line);
+            owner.QueueEventHeader(line);
             scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog_Line(owner, ops, rA, false, snap, parsed));
         }
 
@@ -2612,16 +2627,25 @@ public static class EventUtility
         // The AP outcome schedules the next entry. A question or branch can be active with no next entry queued.
         if (ops.RunsAP && continue_notify && owner.Active)
         {
+            if (segments > 0 && !owner.EntryResultsSilentActive && owner.silent && !string.IsNullOrEmpty(line))
+                owner.SilentSink?.AddLine(UtilityEX.ParseEventEntry(owner, line));
             bool performed = ExecuteOptionAP(owner, ops, optionalStatCost, out string failureReason);
+            if (segments > 0) owner.FlushAPSegment();
             if (!performed && optionalStatCost) LogBranchAPFailure(owner, ops, failureReason);
             var label = performed ? ops.apSuccessLabel : ops.apFailureLabel;
+            if (performed && segment + 1 < segments)
+            {
+                owner.repeatingOption = ops;
+                owner.nextSegment = segment + 1;
+                label = owner.CurrentEntryLabel;
+            }
             if (string.IsNullOrEmpty(label)) continue_notify = false;
             else owner.LoadNext(label: label);
         }
 
-        if (snap != null) parsed = EventLineSnapshot.Take(owner, ops.line, ops.tooltip, snap.PortraitRefKey);
+        if (snap != null) parsed = EventLineSnapshot.Take(owner, line, ops.tooltip, snap.PortraitRefKey);
 
-        if (!owner.EntryResultsSilentActive && owner.silent && ops.line != "") owner.SilentSink?.AddLine(UtilityEX.ParseEventEntry(owner, ops.line));
+        if (segments == 0 && !owner.EntryResultsSilentActive && owner.silent && ops.line != "") owner.SilentSink?.AddLine(UtilityEX.ParseEventEntry(owner, ops.line));
         if (continue_notify && owner.canRun)
         {
             if (sendNotify) owner.Notify(EventStatus.running, true);
@@ -2645,11 +2669,20 @@ public static class EventUtility
             if (ap == null || !ap.Validate()) continue;
             if (!optionalStatCost && !ap.IgnoreStatCost && DoerStaminaBlockReason(owner, option, config).Length > 0) continue;
             bool untilClimax = !string.IsNullOrEmpty(config.requiredClimax);
+            int repeat = config.repeat;
+            if (!string.IsNullOrEmpty(config.repeatKey) &&
+                (!owner.AppendStrings.TryGetValue(config.repeatKey, out var counts) || counts.Count != 1 ||
+                 !int.TryParse(counts[0], out repeat) || repeat < 1))
+            {
+                failureReason = "Invalid AP repeat count for " + config.repeatKey;
+                return false;
+            }
             var exec = new Event.EventEntry.Executor
             {
                 Type = untilClimax ? Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax
                     : Event.EventEntry.ExecutionType.ExecuteAPOnSingleChara,
-                arguments = new List<string> { config.doer, config.receiver, config.com, config.repeat.ToString() }
+                arguments = new List<string> { config.doer, config.receiver, config.com, repeat.ToString() },
+                stopAtFirstClimax = option.apSegmentLines != null
             };
             if (untilClimax) exec.arguments.Add(config.requiredClimax);
             exec.arguments.Add(config.ignoreStatCost.ToString());
@@ -2895,6 +2928,15 @@ public static class EventUtility
         bool duelSex = duel && ap is ActionPackage_Sex;
         ap.ForceAccept = duelSex || forceAccept;
         ap.IgnoreCoverage = duelSex || EquipmentEventUtility.IsEquipEvent(owner);
+        if (!duelSex) return;
+        // The activating seat is independent of both the source actor and the scripted requester.
+        if (owner.CurrentEventTrigger == EventTrigger.OnDuelEffect &&
+            owner.Targets.TryGetValue("duelOwner", out var owners) && owners?.Count == 1 && owners[0] != null)
+            ap.SetDuelMaster(owners[0]);
+        if (ap.targetCOM is COM_MadMachine machine && machine.Hypnotized)
+            ap.ConfigureMachineControl(false);
+        else if (owner.CurrentEventID == "EraDuel_39907_restore" && ap.targetCOM?.ID == "com_sex_P_cowgirl")
+            ap.ConfigureMachineControl(true);
     }
 
     /// <param name="requesterRefOverride">option APs: the requester EventAPPreview.requester resolved to (else event self / -1)</param>
@@ -2976,6 +3018,7 @@ public static class EventUtility
                 string notice = reason == "missing COM"
                     ? $"[Unimplemented Duel AP] {comArg} ({actors}) [{ctx}]"
                     : $"[Duel AP Fallback] {comArg} ({actors}) failed: {reason} [{ctx}]";
+                notice = FormatAPFailureLine(notice);
                 owner.duelLine?.Invoke(notice);
                 if (!owner.EntryResultsSilentActive && owner.message != null)
                 {
@@ -3223,7 +3266,7 @@ public static class EventUtility
                     foreach (var actor in participants)
                     {
                         actor.Body.ClearLastInteractedRefs();
-                        actScopes.Add(actor.Body.BeginEventAct(collector));
+                        actScopes.Add(actor.Body.BeginEventAct(collector, iterCom as COM_MadMachine));
                     }
                     injected++;
                     bool injectedOk = job.InjectPackageAndExecute(ap, roundCollector);
@@ -3258,6 +3301,8 @@ public static class EventUtility
                 finally
                 {
                     ap.SourceEvent = null;
+                    ap.ClearDuelMaster();
+                    ap.ClearMachineControl();
                     ap.IgnoreStatCost = false;
                     ap.OptionalStatCost = false;
                     ap.ForceAccept = false;
@@ -3285,6 +3330,7 @@ public static class EventUtility
 
                 if (sceneEntry && !ap.executeSuccessful) return Fail("authored sex scene entry execution failed");
                 completedIterations++;
+                if (exec.stopAtFirstClimax && completed.Count > 0) { succeeded = true; return true; }
                 if (sceneEntry) { succeeded = true; return true; }
                 if (untilClimax && required.All(completed.Contains)) { succeeded = true; return true; }
                 if (untilClimax && (iteration + 1) % 5 == 0)

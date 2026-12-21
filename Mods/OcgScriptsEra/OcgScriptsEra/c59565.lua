@@ -1,0 +1,46 @@
+local s,id=GetID()
+local S=Era.Swarm
+function s.search(tc) return (tc:IsSetCard(SET_LSWARM) or tc:IsSetCard(SET_INFESTATION)) and tc:IsAbleToHand() end
+function s.cost(tc) return tc:IsFaceupEx() and S.lswarm(tc) and tc:IsAbleToDeckAsCost() end
+function s.initial_effect(c)
+	S.boss(c)
+	Duel.AddCustomActivityCounter(id,ACTIVITY_SPSUMMON,function(tc) return not tc:IsSummonLocation(LOCATION_EXTRA) end)
+	S.trigger(c,EVENT_SPSUMMON_SUCCESS,0,function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.IsExistingMatchingCard(s.search,tp,LOCATION_DECK,0,1,nil) end
+	end,function(e,tp)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+		S.add(Duel.SelectMatchingCard(tp,s.search,tp,LOCATION_DECK,0,1,1,nil),tp)
+	end)
+	local e=Effect.CreateEffect(c)
+	e:SetDescription(aux.Stringid(id,1))
+	e:SetType(EFFECT_TYPE_IGNITION)
+	e:SetRange(LOCATION_MZONE)
+	e:SetCountLimit(1,id+10000000)
+	e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.IsExistingMatchingCard(s.cost,tp,LOCATION_GRAVE+LOCATION_REMOVED,0,1,nil) end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
+		Duel.SendtoDeck(Duel.SelectMatchingCard(tp,s.cost,tp,LOCATION_GRAVE+LOCATION_REMOVED,0,1,1,nil),nil,SEQ_DECKSHUFFLE,REASON_COST)
+	end)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.IsExistingMatchingCard(Era.FemaleFilter,tp,0,LOCATION_MZONE,1,nil) end
+	end)
+	e:SetOperation(function(e,tp)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FACEUP)
+		local tc=Duel.SelectMatchingCard(tp,Era.FemaleFilter,tp,0,LOCATION_MZONE,1,1,nil):GetFirst()
+		if not tc or tc:IsImmuneToEffect(e) then return end
+		S.change(tc,c,EFFECT_SET_ATTACK_FINAL,(tc:GetAttack()+1)//2,true)
+		Duel.Recover(tp,math.max(0,tc:GetBaseAttack()//2),REASON_EFFECT)
+		Era.Trigger(c,"capture",tc)
+		Era.Trigger(c,"poison",tc)
+	end)
+	c:RegisterEffect(e)
+	local lock=Effect.CreateEffect(c)
+	lock:SetType(EFFECT_TYPE_FIELD)
+	lock:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+	lock:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+	lock:SetRange(LOCATION_MZONE)
+	lock:SetTargetRange(0,1)
+	lock:SetCondition(function(e) return S.pair(e) and Duel.GetCustomActivityCount(id,1-e:GetHandlerPlayer(),ACTIVITY_SPSUMMON)>0 end)
+	lock:SetTarget(function(_,tc) return tc:IsLocation(LOCATION_EXTRA) end)
+	c:RegisterEffect(lock)
+end

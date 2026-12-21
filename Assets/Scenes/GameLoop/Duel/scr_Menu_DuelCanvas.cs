@@ -14,6 +14,10 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     [SerializeField] protected scr_Menu_DuelBoard prefab_Board;
     [SerializeField] protected scr_Menu_DeckBuilder prefab_Builder;
 
+    [Header("Duelist portraits (setup and board)")]
+    public scr_CharPortraitBox duelistLeft;
+    public scr_CharPortraitBox duelistRight;
+
     [Header("Card and tile prefabs")]
     public prefab_DuelCardView duelCardViewPrefab;
     public GameObject cardTextPrefab;
@@ -104,10 +108,18 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
         relay.owner = this;
     }
 
-    protected void Open(scr_Menu from, bool practiceMode)
+    private void ConfigureNavigation(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode)
     {
         opener = from;
+        // Unity remaps the setup prefab's self-reference to its clone. Keep the original
+        // asset across handovers, including when a saved match opens directly on the board.
+        prefab_Setup = setupPrefab;
         practice = practiceMode;
+    }
+
+    private void Open(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode)
+    {
+        ConfigureNavigation(from, setupPrefab, practiceMode);
         // A global close removes the canvas from the stack. It is still a normal close.
         onSelfExit = () => closing = true;
         if (!initialized) Initialize();
@@ -121,7 +133,7 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
         if (campaign == null || !MistEra.Duels.EraDuelHost.Available) return;
         PrepareSession(campaign.Player, config);
         bool live = duelPage == DuelPage.Match && duelHost != null && duelHost.Save.practice == config.practice;
-        if (live) OpenBoard(from, setupPrefab.prefab_Board, config.practice);
+        if (live) OpenBoard(from, setupPrefab, config.practice);
         else OpenSetup(from, setupPrefab, config.practice);
     }
 
@@ -129,22 +141,22 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     {
         var builder = scr_System_SceneManager.current.LoadCanvasIntoScene(from, builderPrefab)
             .GetComponent<scr_Menu_DeckBuilder>();
-        builder.Open(from, false);
+        builder.Open(from, builderPrefab.prefab_Setup, false);
     }
 
     private static void OpenSetup(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode)
     {
         var setup = scr_System_SceneManager.current.LoadCanvasIntoScene(from, setupPrefab)
             .GetComponent<scr_Menu_DuelSetup>();
-        setup.Open(from, practiceMode);
+        setup.Open(from, setupPrefab, practiceMode);
     }
 
-    private static void OpenBoard(scr_Menu from, scr_Menu_DuelBoard boardPrefab, bool practiceMode)
+    private static void OpenBoard(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode)
     {
         // Like the other duel canvases, the board fills the opener's parent anchor.
-        var board = scr_System_SceneManager.current.LoadCanvasIntoScene(from, boardPrefab)
+        var board = scr_System_SceneManager.current.LoadCanvasIntoScene(from, setupPrefab.prefab_Board)
             .GetComponent<scr_Menu_DuelBoard>();
-        board.Open(from, practiceMode);
+        board.Open(from, setupPrefab, practiceMode);
     }
 
     // The setup and the board replace each other as the duel starts and ends. The duel view stays.
@@ -152,7 +164,7 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     {
         var from = opener;
         HandOver();
-        OpenBoard(from, prefab_Board, practice);
+        OpenBoard(from, prefab_Setup, practice);
     }
 
     protected void SwitchToSetup()
@@ -220,6 +232,11 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     {
         if (eventData == null || eventData.button != PointerEventData.InputButton.Right) return;
         if (scr_System_CentralControl.current != null && !UtilityEX.isClickBelowDragThreshold(eventData)) return;
+        if (liveBuilder && builderPage == BuilderPage.Library && CopyNameOpen)
+        {
+            CloseCopyName();
+            return;
+        }
         if (liveBuilder && builderPage != BuilderPage.Library)
         {
             if (goalEditor != null && goalEditor.activeSelf) return;

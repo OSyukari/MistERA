@@ -10,6 +10,128 @@ using Move = MistEra.Duels.EraDuelSave.Move;
 
 public static class EraPracticeChecks
 {
+    [Test]
+    public static void DuelCopiesKeepDistinctAnatomyAcrossGenderChangesAndReload()
+    {
+        var oldControl = scr_System_CentralControl.current;
+        var oldSerializer = scr_System_Serializer.current;
+        var oldCampaign = scr_System_CampaignManager.current;
+        var host = new UnityEngine.GameObject("Duel anatomy fixture");
+        host.SetActive(false);
+        var actors = new List<Character_Trainable>();
+        Character_Trainable Actor(bool temporary)
+        {
+            var actor = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+            actors.Add(actor);
+            actor.isTemporaryActor = temporary;
+            actor.Appearance = Humanoid_GenderAppearance.Female;
+            actor.Template = new CharaTrainableTemplate { Appearance = actor.Appearance };
+            typeof(Character_Trainable).GetField("Portrait", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(actor, new PortraitManager());
+            return actor;
+        }
+        try
+        {
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+            var campaign = scr_System_CampaignManager.current = host.AddComponent<scr_System_CampaignManager>();
+            const BindingFlags fields = BindingFlags.NonPublic | BindingFlags.Instance;
+            typeof(scr_System_CampaignManager).GetField("Index_ItemReferenceID", fields)
+                .SetValue(campaign, new Dictionary<int, Item_Instance>());
+            typeof(scr_System_CampaignManager).GetField("deletedRefIDs", fields)
+                .SetValue(campaign, new List<int> { 101, 102 });
+            var master = scr_System_Serializer.current.MasterList = new MasterList();
+            var messages = new List<string>();
+            master.Items = JsonConvert.DeserializeObject<Index_Item_Base>(@"{'list':[{
+                'id':'clothing_fixture','itemComps_Template':[{'compType':'ItemComponent_Equippable',
+                'comp_Equippable':{'equipSlot':['Lower'],'equipLayer':'Skin'}}]}]}");
+            master.Items.RegisterAllID(messages);
+            master.humanoid_Races = JsonConvert.DeserializeObject<Humanoid_Race_Index>(
+                @"{'list':[{'ID':'humanRace_human','RaceType':['humanRace'],'bodyPartRoot':'core'}]}");
+            master.humanoid_Races.RegisterAllID(messages);
+            master.humanoid_RaceTemplates.RegisterAllID(messages);
+            var definitions = File.ReadAllText(Path.Combine(UnityEngine.Application.dataPath, "..", "Data", "PawnDefs", "Traits_nsfw.json"));
+            master.Traits_Groups.traits_BODY_SEX = JsonConvert.DeserializeObject<MasterList>(definitions).Traits_Groups.traits_BODY_SEX;
+            master.Traits_Groups.RegisterAllID(messages);
+            master.Traits_Groups.LateInitialize();
+            master.BodyPartBases = JsonConvert.DeserializeObject<Index_BodyPartBase>(@"{
+                'BodyPart_Base':[{'id':'core','AvailableSlots':['Lower'],'internalID':['shared','vagina','penis']}],
+                'BodyInternal_Base':[{'id':'shared'},{'id':'vagina','tags':['vagina']},{'id':'penis','tags':['penis']}] }");
+            master.BodyPartBases.RegisterAllID(messages);
+
+            var source = Actor(false);
+            source.Body = JsonConvert.DeserializeObject<Character_Body>(@"{'Height':173,
+                'bodyTraits':['trait_Size_P_none','trait_Size_V_1'],
+                'body':[{'baseID':'core','contentsIndex':{'Skin||Lower':17},
+                    'internals':[{'baseID':'shared'},{'baseID':'vagina','volume_capacity':45}]}]}");
+            source.Body.ReEstablishParent(source);
+            var first = Actor(true);
+            var second = Actor(true);
+            void Mount(Character_Trainable actor, string id)
+            {
+                actor.BaseID = id;
+                actor.Inventory.ReEstablishParent(actor);
+                actor.Template.initialInventory.Add(new presetInventory { ID = "clothing_fixture" });
+                actor.Template.initialInventory.Add(new presetInventory { ID = "unrelated_item" });
+                actor.Template.overrideInventory.Add(new presetInventory { ID = "clothing_spare", equipOnSpawn = false });
+                typeof(scr_System_CampaignManager).GetMethod("InitializeStartingEquipment", BindingFlags.NonPublic | BindingFlags.Static)
+                    .Invoke(null, new object[] { actor, source.Body });
+            }
+            Mount(first, "era_duel_2000");
+            Mount(second, "era_duel_human_Female");
+            var unrelated = Actor(true);
+            Mount(unrelated, "resident");
+            Assert.IsEmpty(unrelated.Inventory.Contents);
+            var a = first.Body;
+            var b = second.Body;
+            int firstItem = first.Inventory.Contents.Single().RefID;
+            int secondItem = second.Inventory.Contents.Single().RefID;
+            Assert.AreNotEqual(firstItem, secondItem);
+            Assert.IsTrue(a.IsEquipped(firstItem));
+            Assert.IsTrue(b.IsEquipped(secondItem));
+            Assert.AreEqual(173, a.Height);
+            Assert.IsTrue(source.Body.IsEquipped(17));
+            Assert.IsFalse(a.IsEquipped(17));
+            Assert.AreSame(first, a.Internals[1].Owner);
+            a.Internals[1].volume_capacity = 51;
+            var shared = a.Internals[0];
+            a.ApplyDuelGender("Male");
+            Assert.AreEqual(Humanoid_GenderAppearance.Male, first.Appearance);
+            Assert.IsTrue(a.HasBodyTag("penis"));
+            Assert.IsFalse(a.HasBodyTag("vagina"));
+            Assert.AreSame(shared, a.Internals[0]);
+            Assert.IsTrue(b.HasBodyTag("vagina"));
+            Assert.IsFalse(b.HasBodyTag("penis"));
+            Assert.AreEqual(45, b.Internals[1].volume_capacity);
+            Assert.AreEqual(45, source.Body.Internals[1].volume_capacity);
+
+            first.Body = JsonConvert.DeserializeObject<Character_Body>(JsonConvert.SerializeObject(a, UtilityEX.SerializerSettings), UtilityEX.SerializerSettings);
+            first.Body.ReEstablishParent(first);
+            Assert.IsTrue(first.Body.IsEquipped(firstItem));
+            first.Body.ApplyDuelGender("Futanari");
+            Assert.IsTrue(first.Body.HasBodyTag("penis"));
+            Assert.IsTrue(first.Body.HasBodyTag("vagina"));
+            first.Body.ApplyDuelGender(null);
+            Assert.AreEqual(Humanoid_GenderAppearance.Female, first.Appearance);
+            Assert.IsFalse(first.Body.HasBodyTag("penis"));
+            Assert.AreEqual(51, first.Body.Internals.Single(x => x.baseID == "vagina").volume_capacity);
+            first.Inventory.Destroy();
+            Assert.IsNull(campaign.FindItemInstanceByID(firstItem));
+            Assert.IsTrue(b.IsEquipped(secondItem));
+            Assert.IsTrue(source.Body.IsEquipped(17));
+            second.Inventory.Destroy();
+            Assert.IsEmpty(campaign.InstancedItems);
+        }
+        finally
+        {
+            foreach (var actor in actors) UnityEngine.Object.DestroyImmediate(actor);
+            UnityEngine.Object.DestroyImmediate(host);
+            scr_System_Serializer.current = oldSerializer;
+            scr_System_CampaignManager.current = oldCampaign;
+            scr_System_CentralControl.current = oldControl;
+        }
+    }
+
     // Test the same redacted snapshot the canvas receives, including the
     // bot's private turn. Keep engine slots and command metadata internal.
     static void CheckCanvas(EraDuelHost host, bool opening = false)
@@ -849,12 +971,15 @@ public static class EraPracticeChecks
             reload();
             session = new DuelSession();
             session.PrepareSession(player, match);
+            Assert.IsTrue(session.onlineRandomOpponent);
             Assert.AreEqual("Default/EraGoblin", session.SelectedDeck(0)?.key);
             Assert.IsNull(session.SelectedDeck(1));
             session.SelectDeck(0, "Default/EraDogmarra", false);
             session.SelectDeck(1, "Default/EraGoblin", false);
             session.SetFirstChoice(1, false);
             session.SetRandomDeck(false, false);
+            Assert.IsTrue(session.randomDeck);
+            Assert.IsNull(session.SelectedDeck(1));
             reload();
             session = new DuelSession();
             session.PrepareSession(player, practice);
@@ -879,6 +1004,45 @@ public static class EraPracticeChecks
         finally { UnityEngine.Object.DestroyImmediate(player); }
     }
 
+    static void CheckDuelEntryPoints(scr_System_CampaignManager campaign, Dictionary<int, Character_Trainable> actors)
+    {
+        var player = actors[0];
+        var session = new DuelSession();
+        var phone = new scr_Menu_DuelCanvas.DuelSetupConfig();
+        var dialogue = new scr_Menu_DuelCanvas.DuelSetupConfig { opponent = actors[42] };
+        session.PrepareSession(player, dialogue);
+        Assert.IsFalse(session.onlineRandomOpponent);
+        Assert.AreSame(actors[42], session.SelectedOpponent(campaign));
+        session.SelectDeck(1, "Default/EraMachines", false);
+        Assert.IsFalse(session.randomDeck);
+        Assert.AreEqual("Default/EraMachines", session.SelectedDeck(1)?.key);
+
+        session.PrepareSession(player, phone);
+        Assert.IsTrue(session.onlineRandomOpponent);
+        Assert.IsNull(session.SelectedOpponent(campaign));
+        session.SetRandomDeck(false, false);
+        session.SelectDeck(1, "Default/EraGoblin", false);
+        Assert.IsTrue(session.randomDeck);
+        Assert.IsNull(session.SelectedDeck(1));
+
+        dialogue.opponent = actors[44];
+        session.PrepareSession(player, dialogue);
+        Assert.IsFalse(session.onlineRandomOpponent);
+        Assert.AreSame(actors[44], session.SelectedOpponent(campaign));
+        Assert.IsFalse(session.randomDeck);
+        Assert.AreEqual("Default/EraMachines", session.SelectedDeck(1)?.key);
+        session.SetRandomDeck(true, false);
+        Assert.AreSame(actors[44], session.SelectedOpponent(campaign));
+        actors[44] = actors[42];
+        Assert.IsNull(session.SelectedOpponent(campaign));
+        Assert.IsFalse(session.onlineRandomOpponent);
+        actors[44] = dialogue.opponent;
+        session.PrepareSession(player, new scr_Menu_DuelCanvas.DuelSetupConfig { practice = true });
+        Assert.IsFalse(session.onlineRandomOpponent);
+        Assert.IsFalse(session.randomDeck);
+        Assert.IsNull(session.SelectedOpponent(campaign));
+    }
+
     static void CheckPracticeBotRoster(scr_System_CampaignManager campaign,
         System.Action<scr_System_CampaignManager_Serializable> load)
     {
@@ -887,13 +1051,14 @@ public static class EraPracticeChecks
         typeof(scr_System_CampaignManager).GetField("Index_referenceID", fields).SetValue(campaign, actors);
         try
         {
-            foreach (int id in new[] { 42, 43 })
+            foreach (int id in new[] { 0, 42, 43, 44 })
             {
                 var actor = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
                 actors.Add(id, actor);
                 typeof(Character_Trainable).GetField("referenceID", fields).SetValue(actor, id);
-                actor.BaseID = "era_duel_2000";
+                if (id == 42 || id == 43) actor.BaseID = "era_duel_2000";
             }
+            CheckDuelEntryPoints(campaign, actors);
             actors[43].isTemporaryActor = true;
             var cards = new[] { new CardsDB.CardInfo { id = 26077387, type = "Monster", eraLinks = new[] { 2000 } } };
             var roster = new EraDuelRoster();
@@ -913,6 +1078,12 @@ public static class EraPracticeChecks
             var restored = (EraDuelRoster)typeof(scr_System_CampaignManager).GetProperty("ActiveOcgRoster", fields).GetValue(campaign);
             restored.Configure(cards);
             Assert.AreSame(actors[43], restored.ResolveDuelist(1));
+            var originalArt = new PortraitManager();
+            var portraitField = typeof(Character_Trainable).GetField("Portrait", fields);
+            portraitField.SetValue(actors[42], originalArt);
+            portraitField.SetValue(actors[43], new PortraitManager());
+            Assert.AreSame(originalArt, restored.ResolveDuelistPortrait(1));
+            Assert.IsNull(restored.ResolveDuelistPortrait(0));
             Assert.AreSame(restored.ResolveDuelist(1), restored.Resolve(26077387));
             CollectionAssert.AreEqual(new[] { 42 }, campaign.FindRefIDByBaseID("era_duel_2000"));
             var released = new List<Character_Trainable>();

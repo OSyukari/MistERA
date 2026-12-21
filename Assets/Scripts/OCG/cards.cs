@@ -36,6 +36,10 @@ public partial class CardsDB : I_SerializationCallbackReceiver
     [System.Serializable]
     public class CardInfo
     {
+        // The player view replaces scalar fields only. Effect and recipe data
+        // stay shared with the read-only template.
+        internal CardInfo CreateView() => (CardInfo)MemberwiseClone();
+
 
         public void OnAfterDeserialize()
         {
@@ -100,8 +104,48 @@ public partial class CardsDB : I_SerializationCallbackReceiver
         public string archetype;
         public string eraGender;
         public int[] eraLinks;
+        public int[] eraSourceLinks; // Ordered 連動ID from the source card, independent of authored links.
         public string eraCharacter;
+
+        internal int AssignedEraId()
+        {
+            const string prefix = "era_duel_";
+            return eraCharacter?.StartsWith(prefix, StringComparison.Ordinal) == true &&
+                int.TryParse(eraCharacter.AsSpan(prefix.Length), out int value) && value > 0 ? value : 0;
+        }
+
+        internal int[] CompatibleSourceLinks()
+        {
+            if (eraSourceLinks == null || eraSourceLinks.Length == 0 || eraSourceLinks[0] <= 0) return null;
+            int primary = eraSourceLinks[0];
+            if (eraLinks?.Length > 0 && eraLinks[0] != primary) return null;
+            int assigned = AssignedEraId();
+            if (assigned > 0 && assigned != primary) return null;
+            return eraSourceLinks;
+        }
+
+        // Keep authored slot numbers stable. Only matching source records can add slots.
+        internal int[] LinkedIdentities()
+        {
+            var source = CompatibleSourceLinks();
+            if (eraLinks == null || eraLinks.Length == 0) return source;
+            if (source == null || source.Length == 1) return eraLinks;
+            List<int> combined = null;
+            for (int i = 1; i < source.Length; i++)
+            {
+                int link = source[i];
+                if (link <= 0 || Array.IndexOf(eraLinks, link) >= 0 || combined?.Contains(link) == true) continue;
+                (combined ??= new List<int>(eraLinks)).Add(link);
+            }
+            return combined?.ToArray() ?? eraLinks;
+        }
+        public string[] eraOutfitTags;
+        public string[] eraStoredTags;       // while representing a stored character
+        public string[] eraEquipTargetTags;  // this equipment -> its wearer
+        public string[] eraEquippedCardTags; // this wearer -> attached monster
+        public string[] eraOpponentTags;     // face-up legacy duelist equipment
         public int eraVariantArtHost;
+        public int eraArtCharacterId; // JP illustration key, independent of roster identity
         public string ygoprodeck_url;
         public JToken card_sets, card_images, card_prices, banlist_info;
         [NonSerialized, JsonIgnore] internal Dictionary<string, int> deckLimits;
@@ -111,6 +155,7 @@ public partial class CardsDB : I_SerializationCallbackReceiver
         public MaterialRecipe recipe;
         public int linkRating;
         public int linkMarkers;
+        public int scale;
         public bool tuner;
         public int copies, alias;
         // Optional counterpart IDs: the OCG passcode and the eraOCG2 card number of this card.

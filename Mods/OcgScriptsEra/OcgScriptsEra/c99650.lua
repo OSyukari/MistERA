@@ -47,6 +47,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 			e3:SetCode(EFFECT_DISABLE_EFFECT)
 			tc:RegisterEffect(e3)
 			Era.CannotBeMaterial(tc,c,RESET_EVENT+RESETS_STANDARD)
+			Era.SetStatus(tc,ERA_FLAG_RESTRAINED)
 		end
 		--② Attach Main Phase drain & erasure (penetrates Trap immunity via player-level field effect)
 		local fid=c:GetFieldID()

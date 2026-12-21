@@ -12,6 +12,7 @@ namespace MistEra.Duels.Ocg
     public static class OcgLibrary
     {
         // Raw cdb `datas` row. level packs the Pendulum scales; def holds link markers for Link monsters.
+        [Serializable]
         public struct CardRow
         {
             public uint code, alias, type, level, attribute, race;
@@ -33,6 +34,29 @@ namespace MistEra.Duels.Ocg
         [ThreadStatic] static IntPtr scriptBuffer;
         [ThreadStatic] static int scriptBufferSize;
         [ThreadStatic] static byte[] logBuffer;
+
+        // ocgcore's global card reader has no duel handle. Keep the seat-specific rows local
+        // to each synchronous native call, including nested and background search duels.
+        [ThreadStatic] static CardRow[] activeDuelists;
+        internal readonly struct CardScope : IDisposable
+        {
+            readonly CardRow[] previous;
+            public CardScope(CardRow[] rows)
+            {
+                previous = activeDuelists;
+                activeDuelists = rows;
+            }
+            public void Dispose() => activeDuelists = previous;
+        }
+
+        internal static int BaseId(int code)
+        {
+#if UNITY_5_3_OR_NEWER
+            return CustomCards.BaseId(code);
+#else
+            return code;
+#endif
+        }
 
         // Kept in statics so the delegates handed to native code are never collected.
         static readonly OcgNative.ScriptReader scriptReader = ReadScript;
@@ -119,7 +143,7 @@ namespace MistEra.Duels.Ocg
             {
                 foreach (var c in catalogCards)
                 {
-                    if (c.id <= 0) continue;
+                    if (c.id <= 0 || BaseId(c.id) != c.id) continue;
                     int g = OcgEraCards.GenderCode(c.gender);
                     if (g != OcgEraCards.GenderNone) catalogGenders[c.id] = g;
                     if (c.hasCharacter) characterCards.Add(c.id);
@@ -140,12 +164,12 @@ namespace MistEra.Duels.Ocg
 
         public static bool IsEraCard(int code)
         {
-            lock (gate) return eraCards.Contains(code);
+            lock (gate) return eraCards.Contains(BaseId(code));
         }
 
         public static bool HasCharacter(int code)
         {
-            lock (gate) return characterCards.Contains(code);
+            lock (gate) return characterCards.Contains(BaseId(code));
         }
 
         public static int[] AllCharacterCardIds()
@@ -161,18 +185,37 @@ namespace MistEra.Duels.Ocg
         // True when c<code>.lua exists in any script folder (ERA folder first).
         public static bool ScriptExists(uint code)
         {
-            string file = "c" + code + ".lua";
+            string file = "c" + BaseId((int)code) + ".lua";
             foreach (var dir in scriptDirs) if (File.Exists(Path.Combine(dir, file))) return true;
             return false;
         }
 
         public static int CatalogGender(int code)
         {
-            lock (gate) return catalogGenders.TryGetValue(code, out int g) ? g : OcgEraCards.GenderNone;
+            lock (gate) return catalogGenders.TryGetValue(BaseId(code), out int g) ? g : OcgEraCards.GenderNone;
         }
 
         public static bool TryGetCard(uint code, out CardRow row)
         {
+#if UNITY_5_3_OR_NEWER
+            if (CustomCards.TryGetInstance((int)code, out var instance))
+            {
+                lock (gate) if (!cards.TryGetValue((uint)instance.baseCardId, out row)) return false;
+                var edits = instance.overrides;
+                var changes = OcgEraCards.ToRow(new OcgCatalogCard { race = edits.race, attribute = edits.attribute });
+                if (changes.race != 0) row.race = changes.race;
+                if (changes.attribute != 0) row.attribute = changes.attribute;
+                row.atk = edits.atk ?? row.atk;
+                if ((row.type & TypeLink) == 0) row.def = edits.def ?? row.def;
+                // Preserve link markers, ranks, pendulum scales and all unrelated type flags.
+                if (edits.level.HasValue && (row.type & (TypeLink | OcgEraCards.TypeXyz)) == 0)
+                    row.level = (row.level & ~0xffu) | (uint)edits.level.Value;
+                if (edits.tuner.HasValue)
+                    row.type = edits.tuner.Value ? row.type | OcgEraCards.TypeTuner : row.type & ~OcgEraCards.TypeTuner;
+                row.code = code;
+                return true;
+            }
+#endif
             lock (gate) return cards.TryGetValue(code, out row);
         }
 
@@ -213,7 +256,7 @@ namespace MistEra.Duels.Ocg
         }
 
         // Analyze exactly the bytes selected by the duel's script search order, including mod overrides.
-        internal static byte[] CardScript(uint code) => code == 0 ? null : GetScript("./script/c" + code + ".lua");
+        internal static byte[] CardScript(uint code) => code == 0 ? null : GetScript("./script/c" + BaseId((int)code) + ".lua");
 
         static byte[] GetScript(string name)
         {
@@ -260,15 +303,18 @@ namespace MistEra.Duels.Ocg
         static uint ReadCard(uint code, IntPtr d)
         {
             for (int i = 0; i < 80; i += 4) Marshal.WriteInt32(d, i, 0);
-            CardRow r;
+            if (!TryGetCard(code, out var r)) return 0;
+            uint source = (uint)BaseId((int)code);
+            var seats = activeDuelists;
+            if (seats != null)
+                for (int i = 0; i < seats.Length; i++)
+                    if (seats[i].code == code) { r = seats[i]; break; }
             ushort[] extra;
-            lock (gate)
-            {
-                if (!cards.TryGetValue(code, out r)) return 0;
-                extraSetcodes.TryGetValue(code, out extra);
-            }
+            lock (gate) extraSetcodes.TryGetValue(source, out extra);
             uint alias = r.alias, ruleCode = 0;
-            if (alias != 0 && Math.Abs((long)r.code - alias) > ArtworkOffset) { ruleCode = alias; alias = 0; }
+            if (alias != 0 && Math.Abs((long)source - alias) > ArtworkOffset) { ruleCode = alias; alias = 0; }
+            // The core loads scripts and checks original names through alias. Preserve rule_code separately.
+            if (source != code && alias == 0) alias = source;
             Marshal.WriteInt32(d, 0, (int)r.code);
             Marshal.WriteInt32(d, 4, (int)alias);
             ulong sc = r.setcode;

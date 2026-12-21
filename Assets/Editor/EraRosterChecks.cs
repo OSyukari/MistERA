@@ -3,13 +3,85 @@ using System.Collections.Generic;
 using System.Reflection;
 using MistEra.Duels;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using UnityEngine;
 
 public sealed class EraRosterChecks
 {
     [Test]
-    public void SharedBindingsSurviveReload() => Run();
+    public void SharedBindingsSurviveReload()
+    {
+        Run();
+        SourceSlotsPreserveAuthoredBindingsAndRejectUnrelatedPrimaries();
+        MissingSourceTemplateKeepsThePreviousGenderFallback();
+        var cards = new[]
+        {
+            new CardsDB.CardInfo { id = 4993187, eraSourceLinks = new[] { 1320, 1335 } },
+            new CardsDB.CardInfo { id = 29301450, eraSourceLinks = new[] { 1320 } }
+        };
+        var roster = JsonConvert.DeserializeObject<EraDuelRoster>(
+            @"{""bindings"":{""4993187"":0},""automatic"":{""4993187"":42}}");
+        roster.Configure(cards);
+        roster.Configure(cards);
+        var saved = JObject.FromObject(roster);
+        Assert.AreEqual(0, (int)saved["bindings"]["1320"]);
+        Assert.AreEqual(42, (int)saved["automatic"]["1320"]);
+        Assert.IsNull(saved["bindings"]["4993187"]);
+        var conflict = JsonConvert.DeserializeObject<EraDuelRoster>(
+            @"{""bindings"":{""4993187"":7,""29301450"":8},""automatic"":{""4993187"":42,""1320"":9}}");
+        conflict.Configure(cards);
+        saved = JObject.FromObject(conflict);
+        Assert.IsNull(saved["bindings"]["1320"]);
+        Assert.AreEqual(7, (int)saved["bindings"]["4993187"]);
+        Assert.AreEqual(9, (int)saved["automatic"]["1320"]);
+    }
+
+    [Test]
+    public void SourceSlotsPreserveAuthoredBindingsAndRejectUnrelatedPrimaries()
+    {
+        var cards = new[]
+        {
+            new CardsDB.CardInfo { id = 4993187, eraocgId = 41335, eraSourceLinks = new[] { 1320, 1335 } },
+            new CardsDB.CardInfo { id = 2, eraLinks = new[] { 1320, 1881 }, eraSourceLinks = new[] { 1320, 1335, 1881 } },
+            new CardsDB.CardInfo { id = 3, eraLinks = new[] { 1881 }, eraSourceLinks = new[] { 1320, 1335 } },
+            new CardsDB.CardInfo { id = 4, eraCharacter = "era_duel_1881", eraSourceLinks = new[] { 1320, 1335 } },
+            new CardsDB.CardInfo { id = 5, eraCharacter = "era_duel_1335", eraSourceLinks = new[] { 1335 } }
+        };
+        var roster = new EraDuelRoster();
+        roster.Configure(cards);
+        Assert.AreEqual(1320, EraDuelActors.Identity(cards[0]));
+        Assert.AreEqual(2, roster.Count(4993187));
+        Assert.AreEqual(3, roster.Count(2));
+        Assert.AreEqual(1, roster.Count(3));
+        Assert.AreEqual(1881, EraDuelActors.Identity(cards[2]));
+        Assert.AreEqual(1, roster.Count(4));
+        Assert.AreEqual(4, EraDuelActors.Identity(cards[3]));
+        roster.Bind(4993187, 42, 1);
+        roster.Bind(2, 17, 1);
+        var bindings = JObject.FromObject(roster)["bindings"];
+        Assert.AreEqual(42, (int)bindings["1335"]);
+        Assert.AreEqual(17, (int)bindings["1881"]);
+        roster.Bind(2, 7, 2);
+        Assert.AreEqual(7, (int)JObject.FromObject(roster)["bindings"]["1335"]);
+    }
+
+    [Test]
+    public void MissingSourceTemplateKeepsThePreviousGenderFallback()
+    {
+        var card = new CardsDB.CardInfo
+        {
+            id = 555555, eraSourceLinks = new[] { 1447, 1448 }, type = "Effect Monster", race = "Spellcaster"
+        };
+        var roster = new EraDuelRoster();
+        roster.Configure(new[] { card });
+        Assert.AreEqual(2, roster.Count(card.id));
+        roster.Prepare(new[] { card }, _ => null, (_, _) => throw new AssertionException("No anonymous gender was declared."));
+        Assert.IsNull(roster.Resolve(card.id));
+        Assert.IsNull(roster.Resolve(card.id, 1));
+        card.eraGender = "Female";
+        Assert.AreEqual("era_duel_magician_Female", EraDuelActors.TemplateId(1447, card));
+    }
 
     [Test]
     public void IndecenturionEffects()
@@ -223,7 +295,7 @@ public sealed class EraRosterChecks
         }
     }
 
-    private static void CheckArousal(EraDuelRoster roster, Character_Trainable actor)
+    private static void CheckArousal(EraDuelRoster roster, Character_Trainable identity, Character_Trainable actor, Character_Trainable other)
     {
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
         var sync = typeof(EraDuelRoster).GetMethod("SyncArousal", flags);
@@ -261,6 +333,14 @@ public sealed class EraRosterChecks
         int a = state.Add(39650, 0, CardZone.Monster);
         int b = state.Add(39650, 1, CardZone.Monster);
         int passive = state.Add(12, 0, CardZone.Monster);
+        actor.isTemporaryActor = other.isTemporaryActor = true;
+        typeof(EraDuelRoster).GetField("bodies", flags).SetValue(roster,
+            new Dictionary<int, int> { [a + 1] = actor.RefID, [b + 1] = other.RefID });
+        typeof(EraDuelRoster).GetField("owned", flags).SetValue(roster, new HashSet<int> { actor.RefID, other.RefID });
+        typeof(StatsManager).GetField("owner", flags).SetValue(other.Stats, other);
+        var restored = JsonConvert.DeserializeObject<EraDuelRoster>(JsonConvert.SerializeObject(roster));
+        restored.Configure(new[] { new CardsDB.CardInfo { id = 39650 } });
+        roster = restored;
         Stat_Modifier Sync()
         {
             sync.Invoke(roster, new object[] { state, true });
@@ -277,6 +357,9 @@ public sealed class EraRosterChecks
         Assert.IsTrue(state.IsAroused(a));
         Assert.IsFalse(state.IsAroused(b));
         var bonus = Sync();
+        Assert.IsNull(field.GetValue(identity.Stats));
+        Assert.IsNull(field.GetValue(other.Stats));
+        Assert.AreSame(identity.Skills, actor.Skills);
         Assert.AreEqual(MemoryManager.MemoryStat_Lust, bonus.statID);
         Assert.AreEqual(Stat_Modifier.StatMod_Type.addBase, bonus.type);
         Assert.AreEqual(3f, bonus.ValueFloat);
@@ -285,32 +368,49 @@ public sealed class EraRosterChecks
         Assert.IsFalse(state.TryActivate(0, source, 1, target: b));
         Resolve(0, b);
         Assert.AreSame(bonus, Sync());
+        var otherBonus = field.GetValue(other.Stats);
+        Assert.IsNotNull(otherBonus);
+        Assert.AreNotSame(bonus, otherBonus);
         Assert.AreEqual(3f, lust.UnclampedSeverity);
         Resolve(1, a);
         Assert.IsFalse(state.IsAroused(a));
         Assert.IsTrue(state.IsAroused(b));
-        Assert.AreSame(bonus, Sync());
+        Assert.IsNull(Sync());
+        Assert.AreSame(otherBonus, field.GetValue(other.Stats));
         var next = state.Fork();
         next.BeginPhase(Phase.Draw, true);
         Assert.IsFalse(next.IsAroused(b));
         Assert.IsTrue(next.IsAroused(passive));
         Assert.IsTrue(state.IsAroused(b));
-        Assert.AreSame(bonus, field.GetValue(actor.Stats));
+        Assert.AreSame(otherBonus, field.GetValue(other.Stats));
         var beforeHide = state.Fork();
         Resolve(2);
         Assert.IsFalse(state.IsAroused(b));
         Assert.IsFalse(state.IsAroused(passive));
         Assert.IsNull(Sync());
+        Assert.IsNull(field.GetValue(other.Stats));
         Assert.AreEqual(0f, lust.UnclampedSeverity);
         state = beforeHide;
-        Assert.IsNotNull(Sync());
+        Assert.IsNull(Sync());
+        Assert.IsNotNull(field.GetValue(other.Stats));
         Resolve(3, b);
         Assert.AreEqual(CardZone.Graveyard, state.Zone(b));
         Assert.IsFalse(state.IsAroused(b));
         Assert.IsNull(Sync());
+        Assert.IsNull(field.GetValue(other.Stats));
         Resolve(0, a);
         Assert.IsNotNull(Sync());
-        roster.Release(null);
+        var retired = new HashSet<Character_Trainable>();
+        var restarting = JsonConvert.DeserializeObject<EraDuelRoster>(JsonConvert.SerializeObject(roster));
+        restarting.Configure(new[] { new CardsDB.CardInfo { id = 39650 } });
+        typeof(EraDuelRoster).GetMethod("ResetBodies", flags).Invoke(restarting,
+            new object[] { new Action<Character_Trainable>(copy => retired.Add(copy)) });
+        CollectionAssert.AreEquivalent(new[] { actor, other }, retired);
+        Assert.AreSame(identity, restarting.Resolve(39650));
+        Assert.IsFalse(restarting.Owns(actor.RefID));
+        retired.Clear();
+        roster.Release(copy => retired.Add(copy));
+        CollectionAssert.AreEquivalent(new[] { actor, other }, retired);
         Assert.IsNull(field.GetValue(actor.Stats));
         Assert.AreEqual(0f, lust.UnclampedSeverity);
     }
@@ -364,12 +464,71 @@ public sealed class EraRosterChecks
             roster.BindDuelist(1, 42);
 
             var saved = JsonConvert.SerializeObject(roster);
+            // Resume two seat bodies and a separate physical card representing the player.
+            var seats = JsonConvert.DeserializeObject<EraDuelRoster>(saved);
+            var playerBody = Create(503, first.Appearance);
+            var opponentBody = Create(504, second.Appearance);
+            var playerCard = Create(505, first.Appearance);
+            playerBody.isTemporaryActor = opponentBody.isTemporaryActor = playerCard.isTemporaryActor = true;
+            typeof(EraDuelRoster).GetField("bodies", fields).SetValue(seats,
+                new Dictionary<int, int> { [-1] = 503, [-2] = 504, [1] = 505 });
+            typeof(EraDuelRoster).GetField("owned", fields).SetValue(seats, new HashSet<int> { 503, 504, 505 });
+            seats = JsonConvert.DeserializeObject<EraDuelRoster>(JsonConvert.SerializeObject(seats));
+            seats.Configure(definitions);
+            var seatBody = typeof(EraDuelRoster).GetMethod("DuelistBody", fields);
+            var identity = typeof(Character_Trainable).GetField("DuelIdentity", fields);
+            Assert.AreSame(playerBody, seatBody.Invoke(seats, new object[] { 0 }));
+            Assert.AreSame(opponentBody, seatBody.Invoke(seats, new object[] { 1 }));
+            Assert.AreSame(playerCard, typeof(EraDuelRoster).GetMethod("PhysicalActor", fields)
+                .Invoke(seats, new object[] { 1, first }));
+            Assert.AreSame(first, identity.GetValue(playerBody));
+            Assert.AreSame(first, identity.GetValue(playerCard));
+            Assert.AreSame(second, identity.GetValue(opponentBody));
+            var skills = typeof(Character_Trainable).GetField("_Skills", fields);
+            skills.SetValue(first, new SkillManager());
+            skills.SetValue(second, new SkillManager());
+            Assert.AreSame(first.Skills, playerBody.Skills);
+            Assert.AreSame(second.Skills, opponentBody.Skills);
+            Assert.AreSame(playerBody, typeof(EraDuelRoster).GetMethod("UnnumberedActor", fields)
+                .Invoke(seats, new object[] { -1, first }));
+            foreach (var participant in new[] { first, second, opponentBody, playerBody })
+            {
+                participant.Relationships = new RelationshipManager();
+                participant.Relationships.ReEstablishParent(participant);
+            }
+            var relation = new Character_Relationship { Manager = second.Relationships };
+            typeof(Character_Relationship).GetField("targetRefID", fields).SetValue(relation, 0);
+            typeof(RelationshipManager).GetField("relationships", fields).SetValue(second.Relationships,
+                new Dictionary<int, Character_Relationship> { [0] = relation });
+            typeof(RelationshipManager).GetField("_currentAttitude", fields).SetValue(opponentBody.Relationships, new Character_Attitude());
+            var log = new ExperienceLog();
+            opponentBody.Relationships.IncreaseRelationshipWith(playerBody.RefID, RelationshipScoreType.Goodwill,
+                1f, log, ignoreOwnerStatus: true, towardActivator: true);
+            Assert.AreEqual(0.5f, relation.Goodwill_Base);
+            var scores = (SortedDictionary<int, SortedDictionary<int, Dictionary<RelationshipScoreType, double>>>)
+                typeof(ExperienceLog).GetField("RelationLog", fields).GetValue(log);
+            Assert.AreEqual(0.5d, scores[42][0][RelationshipScoreType.Goodwill]);
+            var self = new Character_Relationship { Manager = first.Relationships };
+            typeof(Character_Relationship).GetField("targetRefID", fields).SetValue(self, 0);
+            typeof(RelationshipManager).GetField("relationships", fields).SetValue(first.Relationships,
+                new Dictionary<int, Character_Relationship> { [0] = self });
+            playerBody.Relationships.IncreaseRelationshipWith(playerCard.RefID, RelationshipScoreType.Goodwill,
+                1f, log, ignoreOwnerStatus: true);
+            Assert.AreEqual(0f, self.Goodwill_Base, "Two bodies for one player must not award self goodwill");
+            Assert.IsFalse(PermissionConsequences.Apply(playerBody, playerCard,
+                new[] { "experience" }, 1f, null, log));
+            Assert.AreEqual(1, scores.Count);
+            var retired = new List<int>();
+            seats.Release(body => retired.Add(body.RefID));
+            CollectionAssert.AreEquivalent(new[] { 503, 504, 505 }, retired);
+            Assert.AreEqual(0.5f, second.Relationships.FindRelationshipWith(first).Goodwill_Base);
             var priorSerializer = scr_System_Serializer.current;
             try
             {
                 scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
                 scr_System_Serializer.current.MasterList = new MasterList();
-                CheckArousal(roster, second);
+                CheckArousal(roster, second, Create(501, Humanoid_GenderAppearance.Female),
+                    Create(502, Humanoid_GenderAppearance.Female));
             }
             finally { scr_System_Serializer.current = priorSerializer; }
             var loaded = JsonConvert.DeserializeObject<EraDuelRoster>(saved);

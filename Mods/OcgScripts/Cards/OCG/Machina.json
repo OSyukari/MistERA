@@ -1,357 +1,693 @@
-{"Cards":{"modules":{"Machina":
 {
-  "order": 108,
-  "data": [
-    {
-      "id": 87074380, "ocgId": 87074380, "eraocgId": 24501, "category": 33554465,
-      "name": "Machina Citadel",
-      "type": "Effect Monster",
-      "race": "Machine",
-      "attribute": "EARTH",
-      "level": 10,
-      "atk": 3000,
-      "def": 2500,
-      "tags": [
-        "Machina"
-      ],
-      "archetype": "Machina",
-      "specialOnly": true,
-      "abilities": [
-        {
-          "id": "destroy",
-          "from": "Monster",
-          "timing": "Fast",
-          "limit": "NameTurn",
-          "target": {
-            "zone": "Monster",
-            "side": "Mine",
-            "faceUp": true,
-            "filter": {
-              "race": "Machine"
-            },
-            "weakerOpponentExists": true
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Graveyard",
-              "reason": "Destroy",
-              "alsoAtMostTargetAttack": true
-            }
-          ]
-        },
-        {
-          "id": "revive",
-          "from": "Graveyard",
-          "timing": "Trigger",
-          "on": "Destroyed",
-          "eventSide": "Mine",
-          "limit": "NameTurn",
-          "alreadyPresent": true,
-          "eventWasFaceUp": true,
-          "eventNotCost": true,
-          "eventFilter": {
+  "Cards": {
+    "modules": {
+      "Machina": {
+        "order": 108,
+        "data": [
+          {
+            "id": 87074380,
+            "ocgId": 87074380,
+            "eraocgId": 24501,
+            "category": 33554465,
+            "name": "Machina Citadel",
+            "type": "Effect Monster",
             "race": "Machine",
             "attribute": "EARTH",
-            "exceptId": 87074380
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 45674286, "ocgId": 45674286, "eraocgId": 24504, "category": 33,
-      "name": "Machina Unclaspare",
-      "type": "Effect Monster",
-      "race": "Machine",
-      "attribute": "DARK",
-      "level": 4,
-      "atk": 1800,
-      "def": 800,
-      "tags": [
-        "Machina"
-      ],
-      "archetype": "Machina",
-      "abilities": [
-        {
-          "id": "summon",
-          "from": "Hand",
-          "timing": "Trigger",
-          "on": "Added",
-          "eventSelf": true,
-          "eventNotDrawn": true,
-          "limit": "NameTurn",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "Monster",
-              "reason": "Summon"
-            },
-            {
-              "$type": "Rule",
-              "kind": "Restrict",
-              "allow": {
-                "race": "Machine"
-              }
-            }
-          ]
-        },
-        {
-          "id": "send",
-          "from": "Monster",
-          "timing": "Trigger",
-          "on": "Summoned",
-          "eventSelf": true,
-          "exceptDamageStep": true,
-          "limit": "NameTurn",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "reason": "Move",
-              "choice": {
-                "zone": "Deck",
-                "side": "Mine",
-                "filter": {
-                  "tag": "Machina",
-                  "monster": true,
-                  "exceptId": 45674286
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 84797028, "ocgId": 84797028, "eraocgId": 72441, "category": 131074,
-      "name": "Clockwork Night",
-      "type": "Spell Card",
-      "race": "Continuous",
-      "abilities": [
-        {
-          "id": "activate",
-          "from": "Hand",
-          "alternateFrom": "BackRow",
-          "limit": "NameTurn",
-          "activationLimit": true,
-          "play": true,
-          "continuous": true,
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Source",
-              "to": "BackRow"
-            }
-          ]
-        },
-        {
-          "id": "search",
-          "from": "Graveyard",
-          "limit": "NameTurn",
-          "selfBanish": true,
-          "cost": {
-            "zone": "Hand",
-            "side": "Mine"
-          },
-          "payTo": "Graveyard",
-          "payAs": "Discard",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "reason": "Move",
-              "revealToOpponent": true,
-              "choice": {
-                "zone": "Deck",
-                "side": "Mine",
-                "filter": {
+            "level": 10,
+            "atk": 3000,
+            "def": 2500,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "specialOnly": true,
+            "abilities": [
+              {
+                "id": "destroy",
+                "from": "Monster",
+                "timing": "Fast",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "race": "Machine"
+                  },
+                  "weakerOpponentExists": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "alsoAtMostTargetAttack": true
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Mine",
+                "limit": "NameTurn",
+                "alreadyPresent": true,
+                "eventWasFaceUp": true,
+                "eventNotCost": true,
+                "eventFilter": {
                   "race": "Machine",
                   "attribute": "EARTH",
+                  "exceptId": 87074380
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 45674286,
+            "ocgId": 45674286,
+            "eraocgId": 24504,
+            "category": 33,
+            "name": "Machina Unclaspare",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1800,
+            "def": 800,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "timing": "Trigger",
+                "on": "Added",
+                "eventSelf": true,
+                "eventNotDrawn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "allow": {
+                      "race": "Machine"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "send",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Machina",
+                        "monster": true,
+                        "exceptId": 45674286
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 84797028,
+            "ocgId": 84797028,
+            "eraocgId": 72441,
+            "category": 131074,
+            "name": "Clockwork Night",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine"
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "race": "Machine",
+                        "attribute": "EARTH",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "ChangeRace",
+                "sourceZone": "BackRow",
+                "targetSide": "Either",
+                "race": "Machine"
+              },
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "BackRow",
+                "targetSide": "Mine",
+                "amount": 500,
+                "targetFilter": {
+                  "race": "Machine",
+                  "monster": true
+                }
+              },
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "BackRow",
+                "targetSide": "Opponent",
+                "amount": -500,
+                "targetFilter": {
+                  "race": "Machine",
+                  "monster": true
+                }
+              },
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "BackRow",
+                "targetSide": "Mine",
+                "amount": 500,
+                "defense": true,
+                "targetFilter": {
+                  "race": "Machine",
+                  "monster": true
+                }
+              },
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "BackRow",
+                "targetSide": "Opponent",
+                "amount": -500,
+                "defense": true,
+                "targetFilter": {
+                  "race": "Machine",
                   "monster": true
                 }
               }
-            }
-          ]
-        }
-      ],
-      "auras": [
-        {
-          "kind": "ChangeRace",
-          "sourceZone": "BackRow",
-          "targetSide": "Either",
-          "race": "Machine"
-        },
-        {
-          "kind": "AttackBonus",
-          "sourceZone": "BackRow",
-          "targetSide": "Mine",
-          "amount": 500,
-          "targetFilter": {
-            "race": "Machine",
-            "monster": true
-          }
-        },
-        {
-          "kind": "AttackBonus",
-          "sourceZone": "BackRow",
-          "targetSide": "Opponent",
-          "amount": -500,
-          "targetFilter": {
-            "race": "Machine",
-            "monster": true
-          }
-        },
-        {
-          "kind": "AttackBonus",
-          "sourceZone": "BackRow",
-          "targetSide": "Mine",
-          "amount": 500,
-          "defense": true,
-          "targetFilter": {
-            "race": "Machine",
-            "monster": true
-          }
-        },
-        {
-          "kind": "AttackBonus",
-          "sourceZone": "BackRow",
-          "targetSide": "Opponent",
-          "amount": -500,
-          "defense": true,
-          "targetFilter": {
-            "race": "Machine",
-            "monster": true
-          }
-        }
-      ]
-    },
-    {
-      "id": 41739381, "ocgId": 41739381, "eraocgId": 52130, "category": 67108897,
-      "name": "Clockwork Knight",
-      "type": "Link Monster",
-      "race": "Machine",
-      "attribute": "EARTH",
-      "atk": 500,
-      "linkRating": 1,
-      "linkMarkers": 8,
-      "supportRules": {
-        "requireProcedure": true
-      },
-      "recipe": {
-        "kind": "Link",
-        "min": 1,
-        "max": 1,
-        "roles": [
+            ]
+          },
           {
-            "min": 1,
-            "max": 1,
-            "anyOf": [
+            "id": 41739381,
+            "ocgId": 41739381,
+            "eraocgId": 52130,
+            "category": 67108897,
+            "name": "Clockwork Knight",
+            "type": "Link Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 500,
+            "linkRating": 1,
+            "linkMarkers": 8,
+            "supportRules": {
+              "requireProcedure": true
+            },
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Machine",
+                      "nonLink": true,
+                      "maxOriginalAttack": 1000
+                    }
+                  ]
+                }
+              ]
+            },
+            "references": {
+              "cards": [
+                84797028
+              ]
+            },
+            "abilities": [
               {
-                "race": "Machine",
-                "nonLink": true,
-                "maxOriginalAttack": 1000
+                "id": "search",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "eventProperProcedure": true,
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "continuousSpellCard": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "cardId": 84797028
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "summon",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "canSpecial": true,
+                  "filter": {
+                    "race": "Machine",
+                    "monster": true
+                  },
+                  "maxAttack": 1000
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Tribute",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine",
+                      "excludeSelf": true,
+                      "canTribute": true,
+                      "freesMainZone": true,
+                      "filter": {
+                        "race": "Machine"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "defense": true,
+                    "ifSuccess": true
+                  }
+                ]
               }
             ]
+          },
+          {
+            "id": 5556499,
+            "ocgId": 5556499,
+            "eraocgId": 24500,
+            "category": 263235,
+            "name": "Machina Fortress",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 2500,
+            "def": 1600,
+            "level": 7,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 13247801,
+            "ocgId": 13247801,
+            "category": 33620992,
+            "name": "Machina Defense Perimeter",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 23469398,
+            "ocgId": 23469398,
+            "eraocgId": 24507,
+            "category": 262146,
+            "name": "Machina Air Raider",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 1500,
+            "def": 2600,
+            "level": 8,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 23782705,
+            "ocgId": 23782705,
+            "eraocgId": 24495,
+            "category": 65536,
+            "name": "Machina Sniper",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 31828916,
+            "ocgId": 31828916,
+            "category": 262144,
+            "name": "Machina Armored Unit",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 39284521,
+            "ocgId": 39284521,
+            "category": 270344,
+            "name": "Machina Cannon",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 0,
+            "def": 2200,
+            "level": 8,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 42940404,
+            "ocgId": 42940404,
+            "eraocgId": 24502,
+            "category": 1311232,
+            "name": "Machina Gearframe",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 46033517,
+            "ocgId": 46033517,
+            "eraocgId": 24510,
+            "category": 2147745792,
+            "name": "Machina Ruinforce",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 4600,
+            "def": 4100,
+            "level": 10,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 50863093,
+            "ocgId": 50863093,
+            "category": 262146,
+            "name": "Machina Irradiator",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 1700,
+            "def": 2400,
+            "level": 8,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 51617185,
+            "ocgId": 51617185,
+            "category": 262152,
+            "name": "Machina Megaform",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 2600,
+            "def": 1500,
+            "level": 8,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 54563536,
+            "ocgId": 54563536,
+            "eraocgId": 24506,
+            "category": 9240,
+            "name": "Machina Resavenger",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 58054262,
+            "ocgId": 58054262,
+            "eraocgId": 24498,
+            "category": 262152,
+            "name": "Machina Force",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 4600,
+            "def": 4100,
+            "level": 10,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 59741415,
+            "ocgId": 59741415,
+            "eraocgId": 92450,
+            "category": 263462,
+            "name": "Machina Overdrive",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 60999392,
+            "ocgId": 60999392,
+            "eraocgId": 24496,
+            "category": 262144,
+            "name": "Machina Soldier",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 1600,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 69838761,
+            "ocgId": 69838761,
+            "eraocgId": 24503,
+            "category": 8704,
+            "name": "Machina Metalcruncher",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 2800,
+            "def": 0,
+            "level": 9,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 78349103,
+            "ocgId": 78349103,
+            "category": 1311232,
+            "name": "Machina Peacekeeper",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 500,
+            "def": 400,
+            "level": 2,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 85136114,
+            "ocgId": 85136114,
+            "eraocgId": 24505,
+            "category": 262160,
+            "name": "Machina Possesstorage",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 86852702,
+            "ocgId": 86852702,
+            "eraocgId": 72450,
+            "category": 512,
+            "name": "Machina Redeployment",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
+          },
+          {
+            "id": 96384007,
+            "ocgId": 96384007,
+            "eraocgId": 24497,
+            "category": 512,
+            "name": "Machina Defender",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 1200,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Machina"
+            ],
+            "archetype": "Machina",
+            "abilities": []
           }
         ]
-      },
-      "references": {
-        "cards": [
-          84797028
-        ]
-      },
-      "abilities": [
-        {
-          "id": "search",
-          "from": "Monster",
-          "timing": "Trigger",
-          "on": "Special",
-          "eventSelf": true,
-          "eventProperProcedure": true,
-          "exceptDamageStep": true,
-          "limit": "NameTurn",
-          "cost": {
-            "zone": "BackRow",
-            "side": "Mine",
-            "faceUp": true,
-            "filter": {
-              "continuousSpellCard": true
-            }
-          },
-          "payTo": "Graveyard",
-          "payAs": "Move",
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Hand",
-              "reason": "Move",
-              "revealToOpponent": true,
-              "choice": {
-                "zone": "Deck",
-                "side": "Mine",
-                "filter": {
-                  "cardId": 84797028
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "summon",
-          "from": "Monster",
-          "limit": "NameTurn",
-          "target": {
-            "zone": "Graveyard",
-            "side": "Mine",
-            "canSpecial": true,
-            "filter": {
-              "race": "Machine",
-              "monster": true
-            },
-            "maxAttack": 1000
-          },
-          "steps": [
-            {
-              "$type": "Move",
-              "use": "Choose",
-              "to": "Graveyard",
-              "reason": "Tribute",
-              "choice": {
-                "zone": "Monster",
-                "side": "Mine",
-                "excludeSelf": true,
-                "canTribute": true,
-                "freesMainZone": true,
-                "filter": {
-                  "race": "Machine"
-                }
-              }
-            },
-            {
-              "$type": "Move",
-              "use": "Target",
-              "to": "Monster",
-              "reason": "Summon",
-              "defense": true,
-              "ifSuccess": true
-            }
-          ]
-        }
-      ]
+      }
     }
-  ]
+  }
 }
-}}}

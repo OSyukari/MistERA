@@ -74,15 +74,17 @@ public static class DuelDeckChecks
         CollectionAssert.AreEquivalent(new[] { 35552985 }, Results(c => c.id == 35552986));
 
         // Multiple matching children and a direct match must never duplicate a parent.
-        var generators = new[] { 59539, 99665, 99666 };
+        var generators = new[] { 59539, 99665, 99666, 188009, 39870, 39871, 39872, 79849, 79852, 79859, 99731, 99734, 99735, 99736 };
+        var allGenerators = generators.Append(99737).ToArray();
         foreach (int id in Enumerable.Range(79840, 9))
-            CollectionAssert.AreEquivalent(generators, fields.ParentCards(id));
-        CollectionAssert.AreEquivalent(generators, Results(c => c.id == 59539 || c.id >= 79840 && c.id <= 79848));
+            CollectionAssert.AreEquivalent(id >= 79843 && id <= 79847 ? allGenerators : generators, fields.ParentCards(id));
+        CollectionAssert.AreEquivalent(allGenerators.Where(id => id != 188009), Results(c => c.id == 59539 || c.id >= 79840 && c.id <= 79848));
 
         // Being generated does not, by itself, prevent a card from appearing in a deck.
         CollectionAssert.AreEquivalent(new[] { 79760, 79761, 99760 }, fields.ParentCards(39760));
         CollectionAssert.AreEquivalent(new[] { 39760, 39761 }, fields.ChildCards(99760));
-        CollectionAssert.AreEquivalent(new[] { 39760 }, Results(c => c.id == 39760));
+        CollectionAssert.AreEquivalent(new[] { 79760, 79761, 99760 }, Results(c => c.id == 39760));
+        CollectionAssert.AreEquivalent(new[] { 39761 }, Results(c => c.id == 39761));
         CollectionAssert.DoesNotContain(fields.ChildCards(44362883), 68468459, "A named reference is not a generated card");
         CollectionAssert.AreEqual(catalog.AllCards.Where(DuelDecks.Deckable).Select(c => c.id), Results(_ => true));
         Assert.IsEmpty(Results(_ => false));

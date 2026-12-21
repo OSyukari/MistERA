@@ -162,6 +162,7 @@ public class scr_System_CampaignManager : MonoBehaviour
     public static bool OcgDuelSaveCardsAvailable(MistEra.Duels.Ocg.OcgDuelSave save, MistEra.Duels.DeckCatalog catalog)
     {
         if (save == null || catalog == null || catalog.AllCards == null || catalog.AllCards.Count == 0) return false;
+        catalog.RestoreVariants(save.variants);
         var known = new HashSet<int>();
         for (int i = 0; i < catalog.AllCards.Count; i++)
             if (catalog.AllCards[i] != null && catalog.AllCards[i].id > 0) known.Add(catalog.AllCards[i].id);
@@ -175,7 +176,9 @@ public class scr_System_CampaignManager : MonoBehaviour
                 for (int c = 0; c < deck.Length; c++)
                 {
                     uint code = deck[c];
-                    if (!known.Contains((int)code) || !MistEra.Duels.Ocg.OcgDuelHost.Supports(code))
+                    int printed = MistEra.Duels.CustomCards.BaseId((int)code);
+                    if (printed != code && (save.variants == null || !save.variants.ContainsKey((int)code))) return false;
+                    if (!known.Contains(printed) || !MistEra.Duels.Ocg.OcgDuelHost.Supports(code))
                         return false;
                 }
             }
@@ -4256,7 +4259,8 @@ public class scr_System_CampaignManager : MonoBehaviour
             pendingInheritance.Count == 0) pendingInheritance = null;
     }
 
-    protected Character_Trainable InstantiateCharacter(Character_Trainable c, Room_Instance room, int forceRefID = -1){
+    protected Character_Trainable InstantiateCharacter(Character_Trainable c, Room_Instance room, int forceRefID = -1,
+        Character_Body duelSource = null){
 
         if (c == null) return c;
 
@@ -4273,30 +4277,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         //Debug.LogError("Adding charaRef "+c.RefID +" to roomRef "+room.RefID);
         //Debug.Log("CampaignManager: Instantiate character baseID [" + c.baseID + "] with refID [" + c.RefID + "] registered to room ["+room.RefID+"]");
 
-        // worn items stay in the inventory (body slots only mark them). equip first, so AddItem keeps the worn
-        // instance unmerged; a later item for the same slot replaces the earlier one (which stays in the inventory)
-        foreach(presetInventory p in c.Template.initialInventory)
-        {
-            Item_Instance i = WorldManager.Instantiate(p.ID, p.nameOverwrite);
-            //Debug.Log("Instantiating chara equipping itemref " + i.RefID);
-            if (i == null) continue;
-            i.promptTags = p.promptTags;
-            i.promptTags_overrideBase = p.promptTags_baseOverride;
-            i.promptTags_slots = p.promptTags_slots;
-            if (p.equipOnSpawn && i.Comp_Equippable != null) c.EquipItem(i.RefID, false);
-            c.Inventory.AddItem(i);
-        }
-        foreach (presetInventory p in c.Template.overrideInventory)
-        {
-            Item_Instance i = WorldManager.Instantiate(p.ID, p.nameOverwrite);
-            //Debug.Log("Instantiating chara equipping itemref " + i.RefID);
-            if (i == null) continue;
-            i.promptTags = p.promptTags;
-            i.promptTags_overrideBase = p.promptTags_baseOverride;
-            i.promptTags_slots = p.promptTags_slots;
-            if (p.equipOnSpawn && i.Comp_Equippable != null) c.EquipItem(i.RefID, false);
-            c.Inventory.AddItem(i);
-        }
+        InitializeStartingEquipment(c, duelSource);
 
         // the equips above can add stat modifiers that raise max values after
         // InitializeWithRefID's RestoreAll; fill statbars to their settled maxes
@@ -4310,14 +4291,45 @@ public class scr_System_CampaignManager : MonoBehaviour
     }
 
 
+    static void InitializeStartingEquipment(Character_Trainable actor, Character_Body duelSource)
+    {
+        if (duelSource != null)
+        {
+            // Mount first. The body clone detaches every live item, including any resident's clothes.
+            Character_Body.CreateDuelCopy(actor, duelSource);
+            if (actor.BaseID?.StartsWith("era_duel_", StringComparison.Ordinal) != true &&
+                actor.baseTemplateID?.StartsWith("era_duel_", StringComparison.Ordinal) != true) return;
+        }
+        Give(actor.Template.initialInventory);
+        Give(actor.Template.overrideInventory);
+
+        void Give(List<presetInventory> entries)
+        {
+            foreach (var p in entries)
+            {
+                if (duelSource != null && (!p.equipOnSpawn || !p.ID.StartsWith("clothing_", StringComparison.Ordinal))) continue;
+                Item_Instance i = WorldManager.Instantiate(p.ID, p.nameOverwrite);
+                if (i == null) continue;
+                i.promptTags = p.promptTags;
+                i.promptTags_overrideBase = p.promptTags_baseOverride;
+                i.promptTags_slots = p.promptTags_slots;
+                // Equip before adding so worn instances cannot merge with inventory stacks.
+                if (p.equipOnSpawn && i.Comp_Equippable != null) actor.EquipItem(i.RefID, false);
+                actor.Inventory.AddItem(i);
+            }
+        }
+    }
+
     // Copy only character preset data. Live inventory, faction, relationship and job
     // references must never be shared by a practice participant and its source.
-    public Character_Trainable CreatePracticeCopy(Character_Trainable source)
+    public Character_Trainable CreatePracticeCopy(Character_Trainable source) => CreateDuelCopy(source, false);
+
+    internal Character_Trainable CreateDuelCopy(Character_Trainable source, bool monster)
     {
         var settings = UtilityEX.SerializerSettings;
         var preset = JsonConvert.DeserializeObject<Character_SerializableTrainable>(
             JsonConvert.SerializeObject(source, settings), settings);
-        preset.Portrait = null;
+        if (!monster) preset.Portrait = null;
         var actor = JsonConvert.DeserializeObject<Character_Trainable>(
             JsonConvert.SerializeObject(preset, settings), settings);
         actor.baseTemplateID = source.baseTemplateID;
@@ -4325,7 +4337,7 @@ public class scr_System_CampaignManager : MonoBehaviour
             JsonConvert.SerializeObject(source.Template, settings), settings);
         actor.Template.Appearance = source.Appearance;
         actor.isTemporaryActor = true;
-        return InstantiateCharacter(actor, TemporaryRoom);
+        return InstantiateCharacter(actor, TemporaryRoom, duelSource: monster ? source.Body : null);
     }
 
     protected Character_Trainable GetCharaTemplate(string ID)

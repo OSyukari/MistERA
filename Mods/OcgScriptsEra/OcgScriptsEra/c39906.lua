@@ -1,5 +1,7 @@
 --ィークギア・ウェアドッグゴーレム (MadMachine Weredog Golem)
 function c39906.initial_effect(c)
+	Era.MachineEnd(c)
+	Era.MachineDefeated(c)
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	--① In GY when opponent Special Summons a monster (HOPT): SS self (cannot be used as material)
 	local e1=Effect.CreateEffect(c)

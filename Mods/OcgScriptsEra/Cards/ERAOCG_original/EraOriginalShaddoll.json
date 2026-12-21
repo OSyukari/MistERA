@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 11830,
+            "eraOutfitTags": ["shaddoll"],
             "eraocgId": 11830,
             "eraCharacter": "era_duel_1830",
             "eraLinks": [
@@ -16,7 +17,9 @@
             "archetype": "Shaddoll",
             "tags": [
               "Shaddoll",
-              "ゲームオリジナル"
+              "ゲームオリジナル",
+              "Winda",
+              "Flip"
             ],
             "race": "Spellcaster",
             "attribute": "DARK",
@@ -29,6 +32,7 @@
           },
           {
             "id": 41833,
+            "eraOutfitTags": ["shaddoll"],
             "eraocgId": 41833,
             "eraLinks": [
               1833

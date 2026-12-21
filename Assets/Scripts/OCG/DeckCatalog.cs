@@ -73,7 +73,7 @@ namespace MistEra.Duels
             return Path.GetRelativePath(coreRoot, fullFile).Replace('\\', '/');
         }
 
-        static IEnumerable<string> EnumeratePresetTree(string root, bool includeCustom,
+        internal static IEnumerable<string> EnumeratePresetTree(string root, bool includeCustom,
             Action<string, Exception> failed)
         {
             var pending = new Stack<string>();
@@ -123,8 +123,11 @@ namespace MistEra.Duels
         private readonly string definitions;
         private readonly Dictionary<int, string> modules;
         private readonly CardsDB catalog;
+        public const int PlayerCardId = 9990;
+        private readonly CardsDB.CardInfo playerView;
 
-        public IReadOnlyList<CardsDB.CardInfo> AllCards { get; }
+        public IReadOnlyList<CardsDB.CardInfo> AllCards { get; private set; }
+        readonly IReadOnlyList<CardsDB.CardInfo> installed;
         public FieldRegistry Fields { get; }
 
         private DeckCatalog(string definitions, Dictionary<int, string> modules)
@@ -133,7 +136,9 @@ namespace MistEra.Duels
             this.modules = modules;
             catalog = CardsDB.LoadJson(definitions);
             // Keep the simulation's definition order intact for seeded shuffles.
-            AllCards = Array.AsReadOnly(catalog.data.OrderBy(DuelDecks.IsEraCard)
+            var template = catalog.data.FirstOrDefault(c => c.id == PlayerCardId);
+            playerView = template?.CreateView();
+            AllCards = Array.AsReadOnly(catalog.data.Select(c => c.id == PlayerCardId ? playerView : c).OrderBy(DuelDecks.IsEraCard)
                 .ThenBy(card => card.type == "Spell Card" ? 1 : card.type == "Trap Card" ? 2 : 0)
                 .ThenBy(CollectionSubtype)
                 .ThenByDescending(card => card.linkRating > 0 ? card.linkRating : card.level)
@@ -142,6 +147,7 @@ namespace MistEra.Duels
                 .ThenBy(card => Array.IndexOf(RaceOrder, card.race))
                 .ThenBy(card => card.category)
                 .ThenBy(card => card.id).ToArray());
+            installed = AllCards;
             Fields = catalog.Fields;
             EraDuelActors.Configure(AllCards);
         }
@@ -168,6 +174,7 @@ namespace MistEra.Duels
             "Fusion Monster" => 0x60,
             "Ritual Monster" => 0xA0,
             "Synchro Monster" => 0x2020,
+            "Hyperdimension Monster" => 0x8000020,
             "XYZ Monster" => 0x800020,
             "Pendulum Effect Monster" => 0x1000020,
             "Link Monster" => 0x4000020,
@@ -175,7 +182,99 @@ namespace MistEra.Duels
             _ => 0
         };
 
-        public string Module(int id) => modules.TryGetValue(id, out var module) ? module : modules[catalog.ResolveBaseId(id)];
+        public string Module(int id) => modules.TryGetValue(id, out var module) ? module : modules[catalog.ResolveBaseId(PrintedId(id))];
+
+        static int PrintedId(int id)
+        {
+#if UNITY_5_3_OR_NEWER
+            return CustomCards.BaseId(id);
+#else
+            return id;
+#endif
+        }
+
+#if UNITY_5_3_OR_NEWER
+        readonly System.Collections.Concurrent.ConcurrentDictionary<int, CardsDB.CardInfo> views = new();
+
+        internal CardsDB.CardInfo Variant(CardInstance instance)
+        {
+            int id = instance.baseCardId;
+            if (!modules.ContainsKey(id) || id == PlayerCardId)
+                throw new JsonSerializationException("Unavailable custom card base " + id);
+            var original = catalog.GetDefinition(id);
+            if (!DuelDecks.Deckable(original) || !original.type.EndsWith("Monster", StringComparison.Ordinal))
+                throw new JsonSerializationException("Custom edits require a deckable monster.");
+            if (instance.overrides.def.HasValue && !CardOverrides.HasDefense(original) ||
+                (instance.overrides.level.HasValue || instance.overrides.tuner.HasValue) && !CardOverrides.HasLevel(original))
+                throw new JsonSerializationException("The base monster does not have that stat.");
+            int code = CustomCards.Register(instance);
+            if (modules.ContainsKey(code)) throw new JsonSerializationException("Reserved card code " + code);
+            if (views.TryGetValue(code, out var existing)) return existing;
+            var view = original.CreateView();
+            view.id = code;
+            if (instance.overrides.race != null) view.race = instance.overrides.race;
+            if (instance.overrides.attribute != null) view.attribute = Enum.Parse<CardAttribute>(instance.overrides.attribute);
+            instance.overrides.ApplyStats(view);
+            return views.GetOrAdd(code, view);
+        }
+
+        internal void PublishVariants(IEnumerable<CardInstance> definitions)
+        {
+            var next = definitions.Select(Variant).Distinct().OrderBy(c => c.id).ToArray();
+            if (AllCards.Count == installed.Count + next.Length && AllCards.Skip(installed.Count).SequenceEqual(next)) return;
+            AllCards = next.Length == 0 ? installed : Array.AsReadOnly(installed.Concat(next).ToArray());
+        }
+
+        internal void RestoreVariants(Dictionary<int, CardInstance> snapshot)
+        {
+            if (snapshot == null) return;
+            CustomCards.Restore(snapshot);
+            foreach (var item in snapshot.Values) Variant(item);
+        }
+
+        // Translate the portable references once, before the ordinary deck parser
+        // validates counts, zones, side slots, signatures and art.
+        void PrepareVariants(JObject root)
+        {
+            ConvertSection(root["main"] as JArray);
+            ConvertSection(root["extra"] as JArray);
+            ConvertSection(root["side"] as JArray);
+
+            void ConvertSection(JArray entries)
+            {
+                if (entries == null) return;
+                Dictionary<int, JObject> seen = null;
+                for (int i = 0; i < entries.Count; ++i)
+                {
+                    if (!(entries[i] is JObject item)) continue;
+                    if (item["uuid"] == null)
+                    {
+                        if (item["id"]?.Type == JTokenType.Integer && Number(item["id"], "id") >= 1 << 30)
+                            throw new JsonSerializationException("Expected a portable card definition.");
+                        continue;
+                    }
+                    if (item.Count != 4 || item["id"] == null)
+                        throw new JsonSerializationException("Invalid custom deck entry.");
+                    int copies = Number(item["copies"], "copies");
+                    if (copies < 1) throw new JsonSerializationException("Invalid custom card count.");
+                    int code = Variant(CardInstance.Parse(item)).id;
+                    seen ??= new Dictionary<int, JObject>();
+                    if (seen.TryGetValue(code, out var previous))
+                    {
+                        int count = (int)previous["copies"];
+                        if (copies > int.MaxValue - count) throw new JsonSerializationException("Too many copies.");
+                        previous["copies"] = count + copies;
+                        entries.RemoveAt(i--);
+                        continue;
+                    }
+                    item.Remove("uuid");
+                    item.Remove("overrides");
+                    item["id"] = code;
+                    seen.Add(code, item);
+                }
+            }
+        }
+#endif
         public int ResolveBaseId(int id) => catalog.ResolveBaseId(id);
         public bool TryResolveAlternateArt(int id, out int baseId) => catalog.TryResolveAlternateArt(id, out baseId);
 
@@ -328,6 +427,9 @@ namespace MistEra.Duels
             out Dictionary<int, List<string>> implicitArt)
         {
             implicitArt = null;
+#if UNITY_5_3_OR_NEWER
+            PrepareVariants(root);
+#endif
             if (!(root["main"] is JArray main) || !(root["extra"] is JArray extra) ||
                 root.Properties().Any(p => !DeckKeys.Contains(p.Name)))
                 throw new JsonSerializationException("Expected main and extra arrays.");
@@ -453,13 +555,13 @@ namespace MistEra.Duels
 
         private void Validate(Dictionary<int, (bool extra, int copies)> counts, bool unlimitedCopies)
         {
-            var unknown = counts.Keys.Where(id => !modules.ContainsKey(id)).OrderBy(id => id).ToArray();
+            var unknown = counts.Keys.Where(id => !modules.ContainsKey(PrintedId(id))).OrderBy(id => id).ToArray();
             if (unknown.Length != 0)
                 throw new JsonSerializationException("Unknown card IDs " + string.Join(", ", unknown));
 
             foreach (var pair in counts)
             {
-                var card = catalog.GetDefinition(pair.Key);
+                var card = Definition(pair.Key);
                 var entry = pair.Value;
                 if (entry.copies < 1 || (!unlimitedCopies && entry.copies > 3))
                     throw new JsonSerializationException("Expected 1 to 3 copies of " + pair.Key);
@@ -468,14 +570,43 @@ namespace MistEra.Duels
             }
         }
 
-        internal CardsDB.CardInfo Definition(int id) => catalog.GetDefinition(id);
+#if !DUEL_BRIDGE && !DUEL_DIAGNOSTICS
+        internal void RefreshPlayer(Character_Trainable player)
+        {
+            if (playerView != null) DuelistCardStats.Apply(playerView, player);
+        }
+#endif
+
+        internal CardsDB.CardInfo Definition(int id)
+        {
+#if UNITY_5_3_OR_NEWER
+            if (id >= 1 << 30 && views.TryGetValue(id, out var variant)) return variant;
+#endif
+            return id == PlayerCardId && playerView != null ? playerView : catalog.GetDefinition(id);
+        }
 
         private CardsDB Build(Dictionary<int, (bool extra, int copies)> counts)
         {
             // Each playable deck owns its prepared definitions and mutable state.
             var db = CardsDB.LoadJson(definitions);
+            if (playerView != null)
+            {
+                var player = db.GetDefinition(PlayerCardId);
+                player.name = playerView.name;
+                player.attribute = playerView.attribute;
+                player.race = playerView.race;
+                player.level = playerView.level;
+                player.atk = playerView.atk;
+                player.def = playerView.def;
+                player.tuner = playerView.tuner;
+                player.eraGender = playerView.eraGender;
+            }
             foreach (var pair in counts)
+            {
+                if (PrintedId(pair.Key) != pair.Key)
+                    db.AddVariant(Definition(pair.Key).CreateView());
                 db.GetDefinition(pair.Key).copies = pair.Value.copies;
+            }
             return db;
         }
 

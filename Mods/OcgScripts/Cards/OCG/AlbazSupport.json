@@ -790,7 +790,8 @@
             }
           },
           {
-            "id": 19304410, "ocgId": 19304410, "eraocgId": 16891, "category": 262144,
+            "id": 19304410,
+            "eraSourceLinks": [1891], "ocgId": 19304410, "eraocgId": 16891, "category": 262144,
             "name": "Tri-Brigade Springans Kitt",
             "type": "Effect Monster",
             "race": "Beast",
@@ -1456,7 +1457,8 @@
             }
           },
           {
-            "id": 73819701, "ocgId": 73819701, "eraocgId": 11884, "category": 262144,
+            "id": 73819701,
+            "eraSourceLinks": [1884], "ocgId": 73819701, "eraocgId": 11884, "category": 262144,
             "name": "Fallen of the White Dragon",
             "eraCharacter": "era_duel_1884",
             "type": "Effect Monster",
@@ -1539,7 +1541,8 @@
             }
           },
           {
-            "id": 74405783, "ocgId": 74405783, "eraocgId": 21881, "category": 2147485187,
+            "id": 74405783,
+            "eraSourceLinks": [1881], "ocgId": 74405783, "eraocgId": 21881, "category": 2147485187,
 
             "eraCharacter": "era_duel_1881",
             "eraGender": "Female",

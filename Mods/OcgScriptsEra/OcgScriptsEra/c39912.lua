@@ -1,5 +1,6 @@
 --ィークギア・ドラッグプラントボックス (MadMachine Drug Plant Box)
 function c39912.initial_effect(c)
+	Era.MachineEnd(c)
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	--① From hand (HOPT): if you control a MadMachine card, send 1 Female from your Hand/Deck or opp Deck to GY -> SS self, arouse all gendered monsters on field + 1 Aphrodisiac Counter each (aroused MadMachines can still attack)
 	local e1=Effect.CreateEffect(c)
@@ -63,12 +64,15 @@ function c39912.spop(e,tp,eg,ep,ev,re,r,rp)
 	local rc=g:Select(tp,1,1,nil):GetFirst()
 	if rc and Duel.SendtoGrave(rc,REASON_EFFECT)>0 and c:IsRelateToEffect(e) and Duel.GetLocationCount(tp,LOCATION_MZONE)>0 then
 		if Duel.SpecialSummon(c,0,tp,tp,false,false,POS_FACEUP)>0 then
+			Era.MachineIntake(c,rc)
+			Era.Trigger(c,"infect",rc,0,c)
 			local fg=Duel.GetMatchingGroup(function(tc) return tc:IsFaceup() and Era.IsGendered(tc) end,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
 			for tc in aux.Next(fg) do
-				Era.SetAroused(tc,c,nil,tc:IsSetCard(SET_MAD_MACHINE),c)
 				Era.AddAphrodisiacCounter(tc,c,1,c)
 			end
-			Era.Trigger(c,"infect",rc,0,c)
+			for tc in aux.Next(fg) do
+				Era.SetAroused(tc,c,nil,tc:IsSetCard(SET_MAD_MACHINE),c)
+			end
 		end
 	end
 end
@@ -84,6 +88,8 @@ function c39912.cycop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	if not c:IsRelateToEffect(e) or not c:IsFaceup() then return end
 	Era.AddAphrodisiacCounter(c,c,1,c)
+	local host=Era.MachineHost(c)
+	if host then Era.Trigger(c,"cycle",host,c:GetCounter(COUNTER_APHRODISIAC),c) end
 	local ct=c:GetCounter(COUNTER_APHRODISIAC)
 	if ct>=3 and c:RemoveCounter(tp,COUNTER_APHRODISIAC,ct,REASON_EFFECT) then
 		Duel.Draw(tp,1,REASON_EFFECT)
@@ -99,8 +105,8 @@ function c39912.sprop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local g=eg:Filter(c39912.sprfilter,nil,tp)
 	for tc in aux.Next(g) do
+		Era.Trigger(c,"spread",tc,tc:GetCounter(COUNTER_APHRODISIAC),c)
 		Era.SetAroused(tc,c,nil,false,c)
 		Era.AddAphrodisiacCounter(tc,c,1,c)
-		Era.Trigger(c,"spread",tc,tc:GetCounter(COUNTER_APHRODISIAC),c)
 	end
 end

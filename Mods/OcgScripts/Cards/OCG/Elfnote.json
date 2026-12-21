@@ -82,6 +82,8 @@
           },
           {
             "id": 56651978,
+            "eraSourceLinks": [1962],
+            "eraCharacter": "era_duel_1962",
             "ocgId": 56651978,
             "eraocgId": 11962,
             "category": 263184,
@@ -167,6 +169,7 @@
           },
           {
             "id": 66532962,
+            "tags": ["Magistus"],
             "ocgId": 66532962,
             "eraocgId": 50126,
             "category": 8208,
@@ -288,6 +291,8 @@
           },
           {
             "id": 5559570,
+            "eraSourceLinks": [1964,1965,1966],
+            "eraCharacter": "era_duel_1964",
             "ocgId": 5559570,
             "eraocgId": 49164,
             "category": 327712,
@@ -367,6 +372,42 @@
               "Elfnote"
             ],
             "archetype": "Elfnote",
+            "abilities": []
+          },
+          {
+            "id": 71599345,
+            "ocgId": 71599345,
+            "category": 2147483980,
+            "alternateArt": [
+              71599346
+            ],
+            "name": "Power of the Duelist",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "abilities": []
+          },
+          {
+            "id": 65424481,
+            "ocgId": 65424481,
+            "eraocgId": 50655,
+            "category": 20,
+            "alternateArt": [
+              65424482
+            ],
+            "name": "Ekhajar, Descendant Dragon of the Ice Barrier",
+            "type": "Synchro Monster",
+            "race": "Dragon",
+            "attribute": "WATER",
+            "atk": 3000,
+            "def": 1000,
+            "level": 9,
+            "tags": [
+              "IceBarrier"
+            ],
+            "archetype": "IceBarrier",
+            "recipe": {
+              "kind": "Synchro"
+            },
             "abilities": []
           }
         ]

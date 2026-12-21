@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39700,
+            "eraEquippedCardTags": ["restrained", "tentacle"],
             "eraocgId": 39700,
             "name": "Giant Sandworm of the Tentacle Palace",
             "type": "Effect Monster",
@@ -21,72 +22,8 @@
             "atk": 1500,
             "def": 2700,
             "eraGender": "Male",
-            "desc": "If opponent Summons while you control 'Tentacle Palace': Special Summon this card from GY and equip 1 face-up opponent's monster to it. Send from hand to GY: Add 1 'Tentacle' Spell/Trap from Deck to hand.",
-            "abilities": [
-              {
-                "id": "ambush",
-                "eraEvent": "ambush",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSide": "Opponent",
-                "requires": {
-                  "zone": "BackRow",
-                  "also": [
-                    "Monster"
-                  ],
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "TentaclePalace"
-                  }
-                },
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  },
-                  {
-                    "$type": "Equip",
-                    "use": "Target",
-                    "ifSuccess": true
-                  }
-                ]
-              },
-              {
-                "id": "search",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Hand",
-                  "self": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Tentacle",
-                        "spellTrap": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "Each effect once per turn. ① If your opponent Normal or Special Summons while your field is Tentacle Palace: Special Summon this card from your GY and equip 1 face-up opposing monster to it. ② Send this card from your hand to the GY; add 1 Tentacle Spell/Trap from your Deck to your hand. ③ Banish each female Monster Card equipped to this card and immediately place her in your Spell & Trap Zone as a Seedbed. Destroy its other equipped Monster Cards.",
+            "abilities": []
           },
           {
             "id": 39701,
@@ -105,54 +42,8 @@
             "atk": 0,
             "def": 3000,
             "eraGender": "Male",
-            "desc": "Quick Effect while you control 'Tentacle Palace': Special Summon from hand or GY. Main Phase: Add 1 'Tentacle' Trap from Deck to hand.",
-            "abilities": [
-              {
-                "id": "deploy",
-                "from": "Hand",
-                "alternateFrom": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "requires": {
-                  "zone": "BackRow",
-                  "also": [
-                    "Monster"
-                  ],
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "TentaclePalace"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "searchTrap",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Tentacle",
-                        "type": "Trap Card"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "Each of ①② once per turn. ① During either Main Phase, if your field is Tentacle Palace (Quick Effect): Special Summon this card from your hand or GY. ② Add 1 Tentacle Trap from your Deck to your hand. ③ Tentacle Palace - Vine Palace in your Field Zone cannot be targeted by effects or destroyed.",
+            "abilities": []
           },
           {
             "id": 39702,
@@ -171,62 +62,8 @@
             "atk": 1000,
             "def": 1000,
             "eraGender": "Male",
-            "desc": "Quick Effect while 'Tentacle Palace' is on field: Special Summon from hand or GY. End Phase: All face-up Female monsters opponent controls lose 200 ATK this turn.",
-            "abilities": [
-              {
-                "id": "deploy",
-                "from": "Hand",
-                "alternateFrom": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "requires": {
-                  "zone": "BackRow",
-                  "also": [
-                    "Monster"
-                  ],
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "TentaclePalace"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "seedbedFog",
-                "eraEvent": "seedbed_fog",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "All",
-                    "change": "Attack",
-                    "amount": -200,
-                    "duration": "Turn",
-                    "choice": {
-                      "zone": "Monster",
-                      "side": "Opponent",
-                      "faceUp": true,
-                      "filter": {
-                        "eraGender": "Female",
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "Each effect once per turn. ① During either Main Phase, if either field is Tentacle Palace (Quick Effect): Special Summon this card from your hand or GY. ② During each End Phase: All face-up female monsters become Seedbeds.",
+            "abilities": []
           },
           {
             "id": 39703,
@@ -245,67 +82,8 @@
             "atk": 1500,
             "def": 0,
             "eraGender": "Male",
-            "desc": "Quick Effect while 'Tentacle Palace' is on field: Banish 1 other 'Tentacle' card from GY; Special Summon from hand or GY. Main Phase: Destroy this card and place 1 opponent's monster in your S&T Zone.",
-            "abilities": [
-              {
-                "id": "deploy",
-                "from": "Hand",
-                "alternateFrom": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "requires": {
-                  "zone": "BackRow",
-                  "also": [
-                    "Monster"
-                  ],
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "TentaclePalace"
-                  }
-                },
-                "cost": {
-                  "zone": "Graveyard",
-                  "filter": {
-                    "tag": "Tentacle",
-                    "exceptId": 39703
-                  }
-                },
-                "payTo": "Banished",
-                "payAs": "Banish",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "captureDestroy",
-                "eraEvent": "capture_stork",
-                "from": "Monster",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent"
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Graveyard",
-                    "reason": "Destroy"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "BackRow",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "desc": "Each of ①③ once per turn. ① During either Main Phase, if either field is Tentacle Palace (Quick Effect): Banish 1 other Tentacle card from your GY; Special Summon this card from your hand or GY. ② If this card attacks a female monster, it gains 2000 ATK during the Damage Step. If it destroys her by battle and sends her to the GY, you can place her in your Spell & Trap Zone as a Seedbed. ③ Destroy this card and 1 opposing monster, then you can place that monster from the GY in your Spell & Trap Zone as a Seedbed if female.",
+            "abilities": []
           },
           {
             "id": 39704,
@@ -324,64 +102,10 @@
             "atk": 1400,
             "def": 1400,
             "eraGender": "Female",
-            "desc": "Treated as 'Seedbed'. If Summoned: Send 1 other 'Tentacle' monster from Deck to GY and gain 800 ATK. Place this card in your S&T Zone: Place 1 'Tentacle Palace - Vine Palace' from Deck face-up.",
-            "abilities": [
-              {
-                "id": "millBoost",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Tentacle",
-                        "monster": true,
-                        "exceptId": 39704
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Source",
-                    "change": "Attack",
-                    "amount": 800,
-                    "duration": "UntilLeaves",
-                    "ifSuccess": true
-                  }
-                ]
-              },
-              {
-                "id": "placePalace",
-                "eraEvent": "palace_open",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "BackRow"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "BackRow",
-                    "ifSuccess": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "cardId": 99700
-                      }
-                    }
-                  }
-                ]
-              }
+            "desc": "This card is a Seedbed. Each effect once per turn. ① If Normal or Special Summoned: Send 1 other Tentacle monster from your Deck to the GY; this card gains its Level × 200 ATK. ② Place this card in your Spell & Trap Zone as a Seedbed; place Tentacle Palace - Vine Palace from your Deck face-up in your Field Zone.",
+            "abilities": [],
+            "generatedCards": [
+              99700
             ]
           },
           {
@@ -401,63 +125,12 @@
             "atk": 1000,
             "def": 2800,
             "eraGender": "Male",
-            "desc": "Quick Effect while a 'Seedbed' is on field: Special Summon from hand or GY. After this card battles: Take control of 1 face-up Female monster opponent controls.",
-            "abilities": [
-              {
-                "id": "deploy",
-                "from": "Hand",
-                "alternateFrom": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "requires": {
-                  "zone": "Monster",
-                  "also": [
-                    "BackRow"
-                  ],
-                  "side": "Either",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "Seedbed"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "hypnoSteal",
-                "eraEvent": "hypno_oral",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Battled",
-                "eventSelf": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  }
-                ]
-              }
-            ]
+            "desc": "Each of ①② once per turn. ① During either Main Phase, if a Seedbed is on the field (Quick Effect): Special Summon this card from your hand or GY. ② After damage calculation, if the opposing female monster survived battle with this card: Take control of her and make her a Seedbed. ③ Cannot be destroyed by battle.",
+            "abilities": []
           },
           {
             "id": 39706,
+            "eraEquipTargetTags": ["parasite", "seedbed"],
             "eraocgId": 39706,
             "name": "Larva of the Tentacle Palace",
             "type": "Effect Monster",
@@ -472,39 +145,10 @@
             "level": 1,
             "atk": 200,
             "def": 200,
-            "desc": "If destroyed: Reduce 1 opponent's Female monster's DEF. Standby Phase from GY: Equip this card to 1 opponent's monster (negates its effects and turns it into a 'Seedbed').",
-            "abilities": [
-              {
-                "id": "larvaEquip",
-                "eraEvent": "larva_bind",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "Standby",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Equip",
-                    "use": "Target"
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence",
-                    "duration": "WhileSource",
-                    "ifSuccess": true
-                  }
-                ]
-              }
+            "desc": "Each of ①③④ once per turn. ① During either Main Phase, if a face-up female monster is on the field (Quick Effect): Special Summon this card from your hand or GY. ② If destroyed on the field by battle or effect: Target 1 opposing face-up female monster; she loses 200 DEF for each Tentacle or Seedbed on the field until the end of this turn. ③ During either Standby Phase: Equip this card from your GY to 1 opposing face-up non-Link monster with DEF no greater than this card's printed ATK. It becomes a Seedbed in Defense Position and its effects are negated while equipped. ④ While equipped: Give 1 Xyz Monster you control 1 material per 500 ATK of the equipped monster.",
+            "abilities": [],
+            "generatedCards": [
+              100050
             ]
           },
           {
@@ -524,65 +168,8 @@
             "atk": 0,
             "def": 0,
             "eraGender": "Male",
-            "desc": "If Summoned: Set 1 'Tentacle' Quick-Play Spell or Trap from Deck. Quick Effect: Send 1 card from hand/field to GY; take control of 1 opponent's Female monster until End Phase.",
-            "abilities": [
-              {
-                "id": "setTentacle",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "BackRow",
-                    "reason": "Set",
-                    "faceDown": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Tentacle",
-                        "spellTrap": true
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "gazeSteal",
-                "eraEvent": "evil_eye",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "cost": {
-                  "zone": "Hand",
-                  "also": [
-                    "Monster",
-                    "BackRow"
-                  ]
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Monster"
-                  }
-                ]
-              }
-            ]
+            "desc": "Each effect once per turn. ① If Normal or Special Summoned: Set 1 Tentacle Quick-Play Spell or Trap from your Deck. It can be activated this turn. ② (Quick Effect): Target 1 opposing face-up female monster; send 1 card from your hand or field to the GY, and if you do, take control of her until the end of this turn. ③ Add 1 Tentacle Spell/Trap from your GY to your hand, then shuffle this card from your GY into the Deck.",
+            "abilities": []
           },
           {
             "id": 59700,
@@ -601,68 +188,18 @@
             "atk": 0,
             "def": 0,
             "eraGender": "Female",
-            "desc": "Xyz Summon using 1-2 'Seedbed' or Level 4 monsters. OPT detach 1 material: Send 1 'Tentacle' monster from Deck to GY and gain 1200 ATK.",
+            "desc": "This card is a Seedbed. Once per turn: Banish 1 female Seedbed Monster Card from your field to Xyz Summon this card from the Extra Deck with materials equal to her original Level. ① Once per turn: Detach 1 material; send 1 Tentacle monster from your Deck to the GY and give this card materials equal to its Level. ② Gains 300 ATK/DEF per material.",
             "recipe": {
-              "kind": "Xyz",
-              "min": 1,
-              "max": 2,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 2,
-                  "anyOf": [
-                    {
-                      "tag": "Seedbed",
-                      "monster": true
-                    },
-                    {
-                      "minLevel": 4,
-                      "maxLevel": 4
-                    }
-                  ]
-                }
-              ]
+              "kind": "Xyz"
             },
-            "abilities": [
-              {
-                "id": "millFuel",
-                "eraEvent": "fallen_princess",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "detach": 1,
-                "cost": {
-                  "zone": "Attached",
-                  "attachedToSelf": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Tentacle",
-                        "monster": true
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Source",
-                    "change": "Attack",
-                    "amount": 1200,
-                    "duration": "UntilLeaves",
-                    "ifSuccess": true
-                  }
-                ]
-              }
+            "abilities": [],
+            "generatedCards": [
+              100050
             ]
           },
           {
             "id": 59701,
+            "eraEquippedCardTags": ["restrained", "seedbed"],
             "eraocgId": 59701,
             "name": "Swarm Larva of the Tentacle Palace",
             "type": "XYZ Monster",
@@ -677,52 +214,13 @@
             "level": 4,
             "atk": 200,
             "def": 200,
-            "desc": "2 Level 4 monsters (or 1 Level 1 'Tentacle' monster). Detach 1 material: Debuff opponent's monster. When destroying a Female monster by battle: Equip it as a 'Seedbed'.",
+            "desc": "2 Level 4 monsters or 1 Level 1 Tentacle monster. Each of ②③ once per turn. ① At the start of the Damage Step, if this card battles a monster: Detach any number of materials; the opposing monster loses 200 ATK/DEF per material detached. ② If this card destroys a female monster by battle and sends her to the GY: Equip her to this card as a Seedbed. ③ Send 1 Seedbed Monster Card from either field to the GY; give this card 1 material per Tentacle card on the field, doubled if either field is Tentacle Palace. ④ If this card would be destroyed, you can detach 1 material instead.",
             "recipe": {
-              "kind": "Xyz",
-              "min": 1,
-              "max": 2,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 2,
-                  "anyOf": [
-                    {
-                      "minLevel": 4,
-                      "maxLevel": 4
-                    },
-                    {
-                      "tag": "Tentacle",
-                      "minLevel": 1,
-                      "maxLevel": 1
-                    }
-                  ]
-                }
-              ]
+              "kind": "Xyz"
             },
-            "abilities": [
-              {
-                "id": "swarmCapture",
-                "eraEvent": "swarm_bind",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Destroyed",
-                "target": {
-                  "zone": "Graveyard",
-                  "side": "Opponent",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Equip",
-                    "use": "Target"
-                  }
-                ]
-              }
+            "abilities": [],
+            "generatedCards": [
+              100050
             ]
           },
           {
@@ -733,7 +231,6 @@
             "tags": [
               "Tentacle",
               "TentaclePalace",
-              "Seedbed",
               "E.R.A"
             ],
             "archetype": "Tentacle",
@@ -743,57 +240,13 @@
             "atk": 1500,
             "def": 4000,
             "eraGender": "Female",
-            "desc": "2 Level 10 monsters (or Special Summon when 10+ 'Tentacle'/'Seedbed' cards exist). Detach 1 material: Special Summon 1 of your banished monsters.",
+            "desc": "Your field counts as Tentacle Palace. Cannot be Xyz Summoned. Each of ②③④ once per turn. ① Once per Duel, if there are 10 or more Tentacle and/or Seedbed cards on both fields and in both GYs: Special Summon this card from your Extra Deck. ② If Special Summoned: Banish any number of Tentacle and/or Seedbed cards from your hand, field or GY and give this card that many materials. ③ Detach 1 material; Special Summon 1 of your face-up banished monsters as a Tentacle. ④ During your Standby Phase: Make each opposing face-up monster with a gender a Seedbed. Place those already Seedbeds in your opponent's Spell & Trap Zone instead, or send them to the GY if there is no room. ⑤ Opposing Seedbed monsters are forced into Defense Position and have their effects negated.",
             "recipe": {
-              "kind": "Xyz",
-              "min": 2,
-              "max": 2,
-              "roles": [
-                {
-                  "min": 2,
-                  "max": 2,
-                  "anyOf": [
-                    {
-                      "minLevel": 10,
-                      "maxLevel": 10
-                    },
-                    {
-                      "tag": "Tentacle",
-                      "monster": true
-                    }
-                  ]
-                }
-              ]
+              "kind": "Xyz"
             },
-            "abilities": [
-              {
-                "id": "queenRevive",
-                "eraEvent": "queen_command",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "detach": 1,
-                "cost": {
-                  "zone": "Attached",
-                  "attachedToSelf": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Banished",
-                      "side": "Mine",
-                      "filter": {
-                        "monster": true
-                      }
-                    }
-                  }
-                ]
-              }
+            "abilities": [],
+            "generatedCards": [
+              100050
             ]
           },
           {
@@ -812,52 +265,11 @@
             "level": 6,
             "atk": 0,
             "def": 1000,
-            "desc": "2 Level 6 monsters (or overlay on a 'Tentacle' Xyz). Quick Effect OPT: Place 1 Female monster from either GY face-up in your S&T Zone.",
+            "desc": "2 Level 6 monsters. Once per turn, you can also Xyz Summon this card using 1 Tentacle Xyz Monster you control, transferring its materials. Each of ①③ once per turn. ① (Quick Effect): Place 1 female monster from either GY in its owner's Spell & Trap Zone as a Seedbed. ② Cannot be targeted by effects. While you control another Tentacle monster, you can place opposing female monsters destroyed by battle with your Tentacle monsters in their owner's Spell & Trap Zone as Seedbeds instead of sending them to the GY. ③ If your field is Tentacle Palace: Shuffle 3 Tentacle cards from your GY or face-up banishment, except this card, into the Deck, then Special Summon this card from your GY.",
             "recipe": {
-              "kind": "Xyz",
-              "min": 1,
-              "max": 2,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 2,
-                  "anyOf": [
-                    {
-                      "minLevel": 6,
-                      "maxLevel": 6
-                    },
-                    {
-                      "tag": "Tentacle",
-                      "type": "XYZ Monster"
-                    }
-                  ]
-                }
-              ]
+              "kind": "Xyz"
             },
-            "abilities": [
-              {
-                "id": "placeSeedbed",
-                "eraEvent": "torture_seedbed",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "target": {
-                  "zone": "Graveyard",
-                  "side": "Either",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "BackRow"
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 59705,
@@ -879,78 +291,11 @@
             "generatedCards": [
               199700
             ],
-            "desc": "2+ monsters with different names, including a 'Tentacle' monster. When your 'Tentacle' monster attacks: Generate 1 'Living Vine' into your GY. OPT: Destroy 1 card you control and draw 1 card.",
+            "desc": "2+ monsters with different names, including a Tentacle monster. While you control another Tentacle monster, your opponent cannot target this card for attacks or with effects. ① If your field is Tentacle Palace and a Tentacle monster battles another monster: Generate 1 Living Vine in your GY. ② Once per turn: Target 1 card you control, or 1 opposing card if you have at least 5 Tentacle cards in your GY; destroy it, then you can put your banished cards on the bottom of your Deck, up to the number of Tentacle cards on the field.",
             "recipe": {
-              "kind": "Link",
-              "min": 2,
-              "max": 3,
-              "distinctNames": true,
-              "roles": [
-                {
-                  "min": 1,
-                  "max": 1,
-                  "anyOf": [
-                    {
-                      "tag": "Tentacle",
-                      "monster": true
-                    }
-                  ]
-                },
-                {
-                  "min": 1,
-                  "max": 2,
-                  "anyOf": [
-                    {
-                      "monster": true
-                    }
-                  ]
-                }
-              ]
+              "kind": "Link"
             },
-            "abilities": [
-              {
-                "id": "cageSpawn",
-                "from": "Monster",
-                "timing": "Trigger",
-                "on": "Attack",
-                "eventSide": "Mine",
-                "eventFilter": {
-                  "tag": "Tentacle"
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "GenerateTokenToGY",
-                    "param": 199700
-                  }
-                ]
-              },
-              {
-                "id": "cagePop",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "target": {
-                  "zone": "Monster",
-                  "also": [
-                    "BackRow"
-                  ],
-                  "side": "Mine"
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Graveyard",
-                    "reason": "Destroy"
-                  },
-                  {
-                    "$type": "Draw",
-                    "count": 1,
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79770,
@@ -963,62 +308,8 @@
               "E.R.A"
             ],
             "archetype": "Tentacle",
-            "desc": "Discard 1 card: Special Summon 1 Level 4 or lower 'Tentacle' monster from your Deck. Banish from GY: Place 1 opponent's Female monster in your S&T Zone as 'Seedbed'.",
-            "abilities": [
-              {
-                "id": "hatch",
-                "eraEvent": "egg_hatch",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Hand"
-                },
-                "payTo": "Graveyard",
-                "payAs": "Discard",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Tentacle",
-                        "monster": true,
-                        "maxLevel": 4
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "gySeedbed",
-                "eraEvent": "egg_seedbed",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true,
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "BackRow"
-                  }
-                ]
-              }
-            ]
+            "desc": "Each effect once per turn. ① Discard 1 card; Special Summon 1 Level 4 or lower Tentacle monster from your Deck. ② Banish this card from your GY; shuffle 3 Tentacle cards from your GY into the Deck, then you can place 1 opposing face-up female monster in your Spell & Trap Zone as a Seedbed.",
+            "abilities": []
           },
           {
             "id": 79771,
@@ -1035,57 +326,8 @@
             "generatedCards": [
               199700
             ],
-            "desc": "While you control 'Tentacle Palace' and opponent controls no Female monsters: Special Summon 1 Female monster from opponent's Deck (or summon opponent duelist). From GY: Banish 1 'Seedbed' to return this card to hand.",
-            "abilities": [
-              {
-                "id": "investigate",
-                "eraEvent": "investigate",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "requires": {
-                  "zone": "BackRow",
-                  "also": [
-                    "Monster"
-                  ],
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "TentaclePalace"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "GenericEra",
-                    "effect": "CopyLoveDollSummonDuelist"
-                  }
-                ]
-              },
-              {
-                "id": "gyRecover",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "cost": {
-                  "zone": "Monster",
-                  "also": [
-                    "BackRow"
-                  ],
-                  "filter": {
-                    "tag": "Seedbed"
-                  }
-                },
-                "payTo": "Banished",
-                "payAs": "Banish",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Hand"
-                  }
-                ]
-              }
-            ]
+            "desc": "Use only one effect per turn, and only once that turn. ① If your field is Tentacle Palace and your opponent controls no face-up female monster: Special Summon a random eligible female monster from their Deck to their field in Attack Position. If none can be summoned, a valid opposing duelist is required. Generate 10 Living Vines in your GY and Special Summon that duelist to their field in Attack Position with effects negated. ② From your GY, target 1 Seedbed on the field; banish it and return this card to your hand.",
+            "abilities": []
           },
           {
             "id": 99700,
@@ -1102,23 +344,10 @@
             "generatedCards": [
               199700
             ],
-            "desc": "Field Spell treated as 'Tentacle Palace'. Triggers the Vine Palace capture event on activation.",
-            "abilities": [
-              {
-                "id": "activate",
-                "eraEvent": "palace_open",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "BackRow"
-                  }
-                ]
-              }
+            "desc": "You can activate this Field Spell during your opponent's turn, even from your hand. Your field becomes Tentacle Palace. ① If you take direct battle damage from an opposing monster: Destroy this card, then your opponent draws 2 cards. ② At the start of your opponent's Battle Phase: Add 1 Tentacle Trap from your Deck to your hand. ③ If this card would be destroyed, you can send 1 Seedbed from either field to the GY instead. ④ Female monsters must attack if able. ⑤ Fiends you control gain 100 ATK for each Tentacle monster in either GY. ⑥ Once per Duel, if at least 4 Seedbeds are on the field: Shuffle 20 Living Vines into your opponent's Deck.",
+            "abilities": [],
+            "typeline": [
+              "Quick-Play"
             ]
           },
           {
@@ -1135,7 +364,13 @@
             "level": 4,
             "atk": 1500,
             "def": 0,
-            "desc": "Generated by 'Tentacle Palace' cards."
+            "desc": "Treated as a Normal Monster. ① Once per turn, if you control a face-up female monster: Special Summon this card from your hand. ② When drawn and during each End Phase while in your hand: Reveal this card and lose 200 LP. ③ At the start of either Battle Phase: Destroy this card, change all face-up female monsters you control to Attack Position, then you can draw 2 cards.",
+            "abilities": [],
+            "typeline": [
+              "Effect",
+              "Persistent"
+            ],
+            "eraocgId": 199700
           },
           {
             "id": 99701,
@@ -1149,38 +384,8 @@
               "E.R.A"
             ],
             "archetype": "Tentacle",
-            "desc": "When an opponent's monster attacks: Saturate the field with aphrodisiac gas, weakening and negating opponent's Female monsters.",
-            "abilities": [
-              {
-                "id": "gas",
-                "eraEvent": "aphrodisiac_gas",
-                "from": "BackRow",
-                "alternateFrom": "Hand",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Attack",
-                "eventSide": "Opponent",
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "All",
-                    "change": "Silence",
-                    "duration": "Turn",
-                    "choice": {
-                      "zone": "Monster",
-                      "side": "Opponent",
-                      "faceUp": true,
-                      "filter": {
-                        "eraGender": "Female",
-                        "monster": true
-                      }
-                    }
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "desc": "Once per turn. If either field is Tentacle Palace, you can activate this card from your hand. ① When an opposing monster declares an attack: All face-up monsters become aroused and their effects are negated.",
+            "abilities": []
           },
           {
             "id": 99702,
@@ -1193,35 +398,8 @@
               "E.R.A"
             ],
             "archetype": "Tentacle",
-            "desc": "When opponent declares an attack: Special Summon 1 'Tentacle' monster from your Deck.",
-            "abilities": [
-              {
-                "id": "alarm",
-                "from": "BackRow",
-                "alternateFrom": "Hand",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Attack",
-                "eventSide": "Opponent",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "Tentacle",
-                        "monster": true
-                      }
-                    }
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "desc": "Once per turn. If either field is Tentacle Palace, you can activate this card from your hand. ① When an opposing monster declares an attack: Special Summon 1 Tentacle monster from your Deck. If you have at least 5 Tentacle cards in your GY, you can instead Special Summon 1 Tentacle Xyz Monster from your Extra Deck and banish the attacker.",
+            "abilities": []
           },
           {
             "id": 99703,
@@ -1231,46 +409,15 @@
             "race": "Normal",
             "tags": [
               "Tentacle",
-              "E.R.A"
+              "E.R.A",
+              "DiceRoll"
             ],
             "archetype": "Tentacle",
             "generatedCards": [
               199700
             ],
-            "desc": "When opponent declares an attack (can be activated from hand): Target 1 face-up opponent's monster; it loses 1000 ATK this turn, and Special Summon 1 'Living Vine' Token in Attack Position.",
-            "abilities": [
-              {
-                "id": "fallenVine",
-                "eraEvent": "fallen_vine",
-                "from": "BackRow",
-                "alternateFrom": "Hand",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Attack",
-                "eventSide": "Opponent",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Attack",
-                    "amount": -1000,
-                    "duration": "Turn"
-                  },
-                  {
-                    "$type": "GenericEra",
-                    "effect": "GenerateTokenToField",
-                    "param": 199700
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "desc": "Activate up to twice per turn. If either field is Tentacle Palace, you can activate this card from your hand. ① When an opposing monster declares an attack: Special Summon 1 Living Vine in Attack Position, redirect the attack to it and roll a die. On 3–4 the attacker loses half its ATK. On 5–6 negate its effects. If your opponent controls at least 2 monsters, you can return this card to your hand.",
+            "abilities": []
           },
           {
             "id": 99831,
@@ -1283,36 +430,177 @@
               "E.R.A"
             ],
             "archetype": "Tentacle",
-            "desc": "When opponent activates a card or effect: Send 1 'Seedbed' you control to the GY; negate that activation.",
-            "abilities": [
-              {
-                "id": "wallNegate",
-                "eraEvent": "tentacle_wall",
-                "from": "BackRow",
-                "alternateFrom": "Hand",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Response",
-                "opponentResponse": true,
-                "cost": {
-                  "zone": "Monster",
-                  "also": [
-                    "BackRow"
-                  ],
-                  "filter": {
-                    "tag": "Seedbed"
-                  }
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Negate",
-                    "activation": true
-                  }
-                ],
-                "play": true
-              }
+            "desc": "Once per turn. If either field is Tentacle Palace, you can activate this card from your hand. ① When your opponent activates a card or effect: Send 1 face-up Pulsating Tentacle Spawn or Seedbed you control to the GY; negate that effect.",
+            "abilities": [],
+            "generatedCards": [
+              79941
+            ]
+          },
+          {
+            "id": 39930,
+            "eraocgId": 39930,
+            "name": "Breeding Tentacle",
+            "type": "Effect Monster",
+            "tags": [
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Tentacle",
+            "race": "Sea Creature",
+            "attribute": "EARTH",
+            "level": 2,
+            "atk": 1000,
+            "def": 800,
+            "eraGender": "Male",
+            "desc": "Each effect once per turn. ① Send 1 face-up Tentacle monster from either field to the GY; Special Summon this card from your hand or GY. ② If Normal or Special Summoned: Place 1 Pulsating Tentacle Spawn from your Deck, GY or face-up banishment face-up in your Spell & Trap Zone.",
+            "abilities": [],
+            "generatedCards": [
+              79941
+            ]
+          },
+          {
+            "id": 39931,
+            "eraocgId": 39931,
+            "name": "Squeezing Tentacle",
+            "type": "Effect Monster",
+            "tags": [
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Tentacle",
+            "race": "Sea Creature",
+            "attribute": "EARTH",
+            "level": 2,
+            "atk": 400,
+            "def": 1300,
+            "eraGender": "Male",
+            "desc": "① Once per turn, if a Pulsating Tentacle Spawn you control is sent to the GY: Special Summon this card from your hand or GY. Until the end of this turn, each Tentacle monster you currently control gains 500 ATK/DEF and cannot be destroyed by card effects once.",
+            "abilities": [],
+            "generatedCards": [
+              79941
+            ]
+          },
+          {
+            "id": 59930,
+            "eraocgId": 59930,
+            "name": "Writhing Tentacle Soldier",
+            "type": "Fusion Monster",
+            "tags": [
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Tentacle",
+            "race": "Sea Creature",
+            "attribute": "EARTH",
+            "level": 4,
+            "atk": 1500,
+            "def": 2200,
+            "eraGender": "Male",
+            "desc": "2 Tentacle monsters. Once per turn, you can also Fusion Summon this card by sending 1 face-up Pulsating Tentacle Spawn from your Spell & Trap Zone to the GY. You cannot Special Summon from the Extra Deck the turn you use this procedure, except Tentacle monsters. Each effect once per turn. ① If Fusion Summoned: Add 1 Tentacle card from your Deck to your hand. ② Tribute up to 3 Tentacle monsters you control; place that many Pulsating Tentacle Spawn from your Deck, GY or face-up banishment face-up in your Spell & Trap Zone.",
+            "abilities": [],
+            "generatedCards": [
+              79941
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            }
+          },
+          {
+            "id": 59931,
+            "eraocgId": 59931,
+            "name": "Trampling Tentacle Captain",
+            "type": "Fusion Monster",
+            "tags": [
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Tentacle",
+            "race": "Sea Creature",
+            "attribute": "EARTH",
+            "level": 8,
+            "atk": 2600,
+            "def": 2000,
+            "eraGender": "Male",
+            "desc": "1 Tentacle Fusion Monster + 2 Tentacle monsters. Must be Fusion Summoned. Once per turn, you can also Fusion Summon this card by sending 2 face-up Pulsating Tentacle Spawn from your Spell & Trap Zone to the GY. You cannot Special Summon from the Extra Deck the turn you use this procedure, except Tentacle monsters. Each effect once per turn. ① During the End Phase: Place 1 Pulsating Tentacle Spawn from your Deck, GY or face-up banishment face-up in your Spell & Trap Zone. ② (Quick Effect): Tribute 1 Tentacle monster you control; destroy 1 card on the field.",
+            "abilities": [],
+            "generatedCards": [
+              79941
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            }
+          },
+          {
+            "id": 59932,
+            "eraocgId": 59932,
+            "name": "Majestic Tentacle General",
+            "type": "Fusion Monster",
+            "tags": [
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Tentacle",
+            "race": "Sea Creature",
+            "attribute": "EARTH",
+            "level": 12,
+            "atk": 3300,
+            "def": 2900,
+            "eraGender": "Male",
+            "desc": "1 Tentacle Fusion Monster + 3 Tentacle monsters. Must be Fusion Summoned. Once per turn, you can also Fusion Summon this card by sending 3 face-up Pulsating Tentacle Spawn from your Spell & Trap Zone to the GY. You cannot Special Summon from the Extra Deck the turn you use this procedure, except Tentacle monsters. Each effect once per turn. ① During the End Phase: Place 1 Pulsating Tentacle Spawn from your Deck, GY or face-up banishment face-up in your Spell & Trap Zone. ② When your opponent activates a card or effect (Quick Effect): Tribute 1 Tentacle monster you control; negate that effect, and if you do, destroy that card.",
+            "abilities": [],
+            "generatedCards": [
+              79941
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            }
+          },
+          {
+            "id": 79941,
+            "eraocgId": 79941,
+            "name": "Pulsating Tentacle Spawn",
+            "type": "Spell Card",
+            "tags": [
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Tentacle",
+            "race": "Continuous",
+            "desc": "① If this card is destroyed: Special Summon 1 Level 4 or lower Tentacle monster from your Deck, but its ATK and DEF become 0.",
+            "abilities": []
+          },
+          {
+            "id": 99830,
+            "eraocgId": 99830,
+            "name": "Tentacle Assault",
+            "type": "Trap Card",
+            "tags": [
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Tentacle",
+            "race": "Normal",
+            "desc": "① Once per turn: Send 1 face-up Pulsating Tentacle Spawn you control to the GY and target 2 cards your opponent controls; destroy them.",
+            "abilities": [],
+            "generatedCards": [
+              79941
+            ]
+          },
+          {
+            "id": 79940,
+            "eraocgId": 79940,
+            "name": "Tentacle Bedroom",
+            "type": "Spell Card",
+            "tags": [
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Tentacle",
+            "race": "Field",
+            "desc": "Activate only once per turn. Your field counts as Tentacle Palace if your duelist has more than 50 Tentacle births. ① When activated: You can place 1 Pulsating Tentacle Spawn from your Deck or GY face-up in your Spell & Trap Zone. ② Once per turn, if a Pulsating Tentacle Spawn you control is sent to the GY: Place 1 Pulsating Tentacle Spawn from your GY face-up in your Spell & Trap Zone.",
+            "abilities": [],
+            "generatedCards": [
+              79941
             ]
           }
         ]

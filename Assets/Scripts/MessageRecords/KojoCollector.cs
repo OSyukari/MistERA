@@ -231,6 +231,7 @@ public class KojoCollector : I_ResultStorage, I_Records
         newinstance.isDoer = isDoer;
         newinstance.selfRef = selfRef;
         newinstance.targetRef = targetRef;
+        newinstance.targetNameOverride = targetNameOverride;
         newinstance.doerRef = doerRef;
         newinstance.doerAttitude = doerAttitude;
         newinstance.receiverAttitude = receiverAttitude;
@@ -243,6 +244,8 @@ public class KojoCollector : I_ResultStorage, I_Records
         newinstance.isRequestAccepted = isRequestAccepted;
         newinstance.hasPackageData = hasPackageData;
         newinstance.hasPermission = hasPermission;
+        // First-experience kojo copies its tags before lookup. Keep the same AP-scoped voice.
+        if (sourceEP?.Package?.MachinePossession == true) newinstance.sourceEP = sourceEP;
         newinstance.isStrongP = isStrongP;
         newinstance.isPlayerInvolved = isPlayerInvolved;
         newinstance.timestamp = timestamp;
@@ -288,6 +291,7 @@ public class KojoCollector : I_ResultStorage, I_Records
     // first, will need to get self and target character instance
     public int selfRef = -1;
     public int targetRef = -1;
+    [JsonIgnore] public string targetNameOverride;
     public int doerRef = -1;
     public Memory_Attitude doerAttitude = Memory_Attitude.None;
     public int receiverRef = -1;
@@ -358,6 +362,15 @@ public class KojoCollector : I_ResultStorage, I_Records
     }
 
     EvaluationPackage sourceEP;
+
+    // The body stays the collector's owner for role tests, descriptions and portraits.
+    // A machine without a speaking personality leaves the event's narration alone.
+    internal Character_Personality ActionVoice(Character_Personality ordinary)
+    {
+        if (sourceEP?.Package?.MachinePossession == true && selfRef == sourceEP.DoerRef)
+            return sourceEP.Package.MachineVoice;
+        return ordinary;
+    }
 
     public bool UseEPPartnerAsTarget()
     {

@@ -1,0 +1,251 @@
+{
+  "Cards": {
+    "modules": {
+      "EraRogue": {
+        "order": 360,
+        "data": [
+          {
+            "id": 39895,
+            "eraocgId": 39895,
+            "name": "Star Vassal WoⱤꓤdline Draco",
+            "type": "Effect Monster",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "desc": "Each effect of this card’s name can only be used once per turn. ① During your Main Phase: Special Summon this card from your hand or GY, then you can return 1 GⱤꓤendios Extra Deck monster from your GY to the Extra Deck. You cannot Special Summon the turn you activate this effect, except Ɽꓤ monsters. ② If sent to the GY or used as material for an Xyz Summon: You can excavate the top 5 cards of your Deck, add 1 excavated Ɽꓤ card to your hand if possible, then shuffle your Deck.",
+            "abilities": []
+          },
+          {
+            "id": 39896,
+            "eraocgId": 39896,
+            "name": "Star Vassal Ɽꓤubidium",
+            "type": "Effect Monster",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "desc": "① Once per turn per name, when your opponent activates a Spell/Trap Card or effect while you control a GⱤꓤendios monster (Quick Effect): You can send this card from your hand to the GY; negate the activation, and if you do, destroy that card.",
+            "abilities": []
+          },
+          {
+            "id": 39897,
+            "eraocgId": 39897,
+            "name": "Star Vassal Ɽꓤuin Magician",
+            "type": "Effect Monster",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "desc": "Each effect of this card’s name can only be used once per turn. You cannot Special Summon the turn you activate either effect, except Ɽꓤ monsters. ① Send 1 Female monster from your Deck or Extra Deck to the GY; Special Summon this card from your hand. The sent monster’s effects do not trigger. ② If sent to the GY or used as material for an Xyz Summon: You can add 1 Ɽꓤ card from your GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 59865,
+            "eraocgId": 59865,
+            "name": "Star Binder MasteⱤꓤ GⱤꓤendios",
+            "type": "XYZ Monster",
+            "tags": [
+              "Grendios",
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 3000,
+            "level": 10,
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "desc": "Must be Xyz Summoned once per turn per name using 1 Ɽꓤ monster you control while you control no GⱤꓤendios monsters. Banish all cards you control except E.R.A and Fall Lock cards when Summoned this way. Also treated as you on the field. ① Cannot be targeted by effects other than your Imperial StaⱤ-vadeꓤ while you control another Ɽꓤ monster. ② Once per turn per name, during your Main Phase: Discard 1 card; place 1 non-Ɽꓤ Female monster from your Deck, hand or GY face-up in your Spell & Trap Zone as a Fall Lock Continuous Spell, then Special Summon 1 Ɽꓤ Hyperdimension monster from your Extra Deck or GY. It also has the placed card’s name. ③ At the start of the Duel, reveal this card in your Extra Deck. For this Duel your Fall Locks have their effects negated, cannot be destroyed or targeted by effects, turn face-up each End Phase, and go to the GY when their linked monster leaves the field.",
+            "abilities": []
+          },
+          {
+            "id": 59866,
+            "eraocgId": 59866,
+            "eraVariantArtHost": 59866,
+            "name": "Ɽꓤ Unit VindicatoⱤꓤ",
+            "type": "Hyperdimension Monster",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "recipe": {
+              "kind": "Hyperdimension"
+            },
+            "typeline": [
+              "Hyperdimension",
+              "Effect"
+            ],
+            "desc": "If this card would leave the field for the hand, Deck, GY or banishment, it returns to the Extra Deck instead. Each effect of this card’s name can only be used once per turn. ① Turn 1 of your face-up Fall Locks face-down; add 1 Ɽꓤ Spell/Trap from your Deck or GY to your hand. ② If a monster is Special Summoned: You can target 1 face-up monster your opponent controls; turn 1 of your face-up Fall Locks face-down, and if you do, change that target to face-down Defense Position.",
+            "abilities": []
+          },
+          {
+            "id": 59867,
+            "eraocgId": 59867,
+            "eraVariantArtHost": 59866,
+            "name": "Ɽꓤ Unit DestroyeⱤꓤ",
+            "type": "Hyperdimension Monster",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "recipe": {
+              "kind": "Hyperdimension"
+            },
+            "typeline": [
+              "Hyperdimension",
+              "Effect"
+            ],
+            "desc": "If this card would leave the field for the hand, Deck, GY or banishment, it returns to the Extra Deck instead. ① Once per turn: Turn any number of your face-up Fall Locks face-down and target that many cards your opponent controls; banish them. ② While you have a face-down Fall Lock, this card cannot be destroyed and gains 500 ATK for each of your face-down Fall Locks.",
+            "abilities": []
+          },
+          {
+            "id": 59868,
+            "eraocgId": 59868,
+            "eraVariantArtHost": 59866,
+            "name": "Ɽꓤ Unit InterdictoⱤꓤ",
+            "type": "Hyperdimension Monster",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "recipe": {
+              "kind": "Hyperdimension"
+            },
+            "typeline": [
+              "Hyperdimension",
+              "Effect"
+            ],
+            "desc": "If this card would leave the field for the hand, Deck, GY or banishment, it returns to the Extra Deck instead. ① Once per turn: Turn 1 of your face-up Fall Locks face-down; add 1 Ɽꓤ card from your GY or face-up banishment to your hand. ② Once per turn per name, when your opponent activates an effect (Quick Effect): You can turn 1 of your face-up Fall Locks face-down, and if you do, negate that effect.",
+            "abilities": []
+          },
+          {
+            "id": 59869,
+            "eraocgId": 59869,
+            "name": "Star Overlord E.Ɽꓤ.A GⱤꓤendios",
+            "type": "Hyperdimension Monster",
+            "tags": [
+              "Grendios",
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 3000,
+            "level": 11,
+            "recipe": {
+              "kind": "Hyperdimension"
+            },
+            "typeline": [
+              "Hyperdimension",
+              "Effect"
+            ],
+            "desc": "If this card would leave the field for the hand, Deck, GY or banishment, it returns to the Extra Deck instead. Must be Special Summoned by Fall Stride once per turn during your Main Phase after both players’ first turns. Turn 4 of your face-up Fall Locks face-down; overlay this card from your Extra Deck on 1 GⱤꓤendios monster you control, transferring its materials. Also treated as you on the field. ① Other Ɽꓤ Hyperdimension monsters you control gain 1000 ATK and are unaffected by other cards’ effects. ② Cannot be targeted by effects other than your Imperial StaⱤ-vadeꓤ while you control another Ɽꓤ Hyperdimension monster. ③ Once per turn per name, during your Main Phase: You can place 1 non-Ɽꓤ Female monster from your Deck, hand or either GY face-up in your Spell & Trap Zone as a Fall Lock Continuous Spell, then Special Summon 1 Ɽꓤ Hyperdimension monster from your Extra Deck or GY. It also has the placed card’s name.",
+            "abilities": []
+          },
+          {
+            "id": 79875,
+            "eraocgId": 79875,
+            "name": "FAⱤꓤ ⱤꓤELICS",
+            "type": "Spell Card",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Field",
+            "desc": "① Place 2 Relics Counters on this card at activation. ② During your End Phase, place 1 Relics Counter on this card for each non-GⱤꓤendios Ɽꓤ Hyperdimension monster you control. ③ Remove 2 Relics Counters from this card to apply 1 effect (each once per turn per name). ● Add 1 other Ɽꓤ card from your Deck to your hand, except this card’s name. ● If you control a non-GⱤꓤendios Ɽꓤ Hyperdimension monster, place 1 non-Ɽꓤ Female monster from your Deck, hand or GY face-up in your Spell & Trap Zone as a Fall Lock Continuous Spell, then Special Summon 1 Ɽꓤ Hyperdimension monster from your Extra Deck or GY. It also has the placed card’s name.",
+            "abilities": []
+          },
+          {
+            "id": 79876,
+            "eraocgId": 79876,
+            "name": "OMEGA FaⱤꓤ",
+            "type": "Spell Card",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Quick-Play",
+            "desc": "Each effect of this card’s name can only be used once per turn. ① Send 1 Female monster from your Deck or Extra Deck to the GY without triggering its effects, then add 1 Ɽꓤ card from your Deck to your hand. Then you can choose 1 opposing face-up monster and change it to face-down Defense Position. You cannot Special Summon the turn you activate this effect, except Ɽꓤ monsters. ② During either Main Phase: Banish this card from your GY; turn 1 of your face-down Fall Locks face-up.",
+            "abilities": []
+          },
+          {
+            "id": 99720,
+            "eraocgId": 99720,
+            "name": "FaⱤꓤ Domination",
+            "type": "Trap Card",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Normal",
+            "desc": "You can also activate this card from your hand by turning 1 face-up Fall Lock you control face-down. ① Once per turn per name, if you control a GⱤꓤendios monster: You can place 1 non-Ɽꓤ Female monster from your Deck, hand or either GY face-up in your Spell & Trap Zone as a Fall Lock Continuous Spell, then Special Summon 1 Ɽꓤ Hyperdimension monster from your Extra Deck or GY. It also has the placed card’s name. After this resolves, you cannot use this effect again until the end of the next turn.",
+            "abilities": []
+          },
+          {
+            "id": 99721,
+            "eraocgId": 99721,
+            "name": "Imperial StaⱤ-vadeꓤ",
+            "type": "Trap Card",
+            "tags": [
+              "Rogue",
+              "E.R.A"
+            ],
+            "archetype": "Rogue",
+            "race": "Normal",
+            "desc": "You can also activate this card from your hand by turning 1 face-up Fall Lock you control face-down. This card can target your GⱤꓤendios despite that monster’s own targeting protection. ① Target 1 GⱤꓤendios monster and 1 non-GⱤꓤendios Ɽꓤ Hyperdimension monster you control; apply 1 effect (each once per turn per name). ● Until the End Phase, the first gains half the second’s ATK and cannot be destroyed. ● Until the End Phase, the second gains half the first’s ATK and is unaffected by other monsters’ effects. ● Change 1 opposing face-up monster with ATK at most the second’s ATK to face-down Defense Position.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

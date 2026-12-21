@@ -5,10 +5,18 @@
         "order": 140,
         "data": [
           {
-            "id": 68468459, "ocgId": 68468459, "eraocgId": 1884, "category": 268435464,
-            "eraLinks": [1884],
+            "id": 68468459,
+            "ocgId": 68468459,
+            "eraocgId": 1884,
+            "category": 268435464,
+            "eraLinks": [
+              1884
+            ],
             "eraCharacter": "era_duel_1884",
-            "alternateArt": [68468460, 68468461],
+            "alternateArt": [
+              68468460,
+              68468461
+            ],
             "name": "Fallen of Albaz",
             "type": "Effect Monster",
             "tags": [
@@ -55,10 +63,15 @@
             ]
           },
           {
-            "id": 62962630, "ocgId": 62962630, "eraocgId": 1885, "category": 2147746304,
+            "id": 62962630,
+            "ocgId": 62962630,
+            "eraocgId": 1885,
+            "category": 2147746304,
             "eraCharacter": "era_duel_1885",
             "eraGender": "Male",
-            "eraLinks": [1885],
+            "eraLinks": [
+              1885
+            ],
             "alternateArt": [
               62962631
             ],
@@ -138,11 +151,20 @@
             ]
           },
           {
-            "id": 95515789, "ocgId": 95515789, "eraocgId": 1882, "category": 268698624,
+            "id": 95515789,
+            "ocgId": 95515789,
+            "eraocgId": 1882,
+            "category": 268698624,
             "eraCharacter": "era_duel_1882",
             "eraGender": "Female",
-            "alternateArt": [95515790],
-            "references": {"cards": [68468459]},
+            "alternateArt": [
+              95515790
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Blazing Cartesia, the Virtuous",
             "type": "Effect Monster",
             "tags": [
@@ -224,10 +246,19 @@
             ]
           },
           {
-            "id": 45883110, "ocgId": 45883110, "eraocgId": 1883, "category": 262152,
-            "eraLinks": [1883],
+            "id": 45883110,
+            "ocgId": 45883110,
+            "eraocgId": 1883,
+            "category": 262152,
+            "eraLinks": [
+              1883
+            ],
             "eraCharacter": "era_duel_1883",
-            "references": {"cards": [68468459]},
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Guiding Quem, the Virtuous",
             "type": "Effect Monster",
             "tags": [
@@ -304,11 +335,26 @@
             ]
           },
           {
-            "id": 25451383, "ocgId": 25451383, "eraocgId": 16884, "category": 2147746080,
+            "id": 25451383,
+            "eraSourceLinks": [1884],
+            "eraCharacter": "era_duel_1884",
+            "ocgId": 25451383,
+            "eraocgId": 16884,
+            "category": 2147746080,
             "eraGender": "Male",
-            "references": {"cards": [68468459]},
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Albion the Shrouded Dragon",
-            "supportRules": { "fieldGraveName": 68468459, "nameTags": ["Albaz", "Fallen of Albaz"] },
+            "supportRules": {
+              "fieldGraveName": 68468459,
+              "nameTags": [
+                "Albaz",
+                "Fallen of Albaz"
+              ]
+            },
             "type": "Effect Monster",
             "tags": [
               "Albaz",
@@ -329,8 +375,13 @@
                 "cost": {
                   "zone": "Deck",
                   "side": "Mine",
-                  "filter": { "cardId": 68468459 },
-                  "alternativeFilter": { "tag": "Branded", "spellTrap": true }
+                  "filter": {
+                    "cardId": 68468459
+                  },
+                  "alternativeFilter": {
+                    "tag": "Branded",
+                    "spellTrap": true
+                  }
                 },
                 "payTo": "Graveyard",
                 "payAs": "Move",
@@ -359,8 +410,13 @@
                   "zone": "Hand",
                   "side": "Mine",
                   "excludeSelf": true,
-                  "filter": { "cardId": 68468459 },
-                  "alternativeFilter": { "tag": "Branded", "spellTrap": true }
+                  "filter": {
+                    "cardId": 68468459
+                  },
+                  "alternativeFilter": {
+                    "tag": "Branded",
+                    "spellTrap": true
+                  }
                 },
                 "payTo": "Graveyard",
                 "payAs": "Move",
@@ -376,7 +432,10 @@
             ]
           },
           {
-            "id": 36577931, "ocgId": 36577931, "eraocgId": 29882, "category": 1536,
+            "id": 36577931,
+            "ocgId": 36577931,
+            "eraocgId": 29882,
+            "category": 1536,
             "name": "Despian Tragedy",
             "type": "Effect Monster",
             "tags": [
@@ -441,8 +500,16 @@
             ]
           },
           {
-            "id": 45484331, "ocgId": 45484331, "eraocgId": 11891, "category": 268436000,
-            "references": {"cards": [68468459]},
+            "id": 45484331,
+            "eraSourceLinks": [1891],
+            "ocgId": 45484331,
+            "eraocgId": 11891,
+            "category": 268436000,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Springans Kitt",
             "type": "Effect Monster",
             "tags": [
@@ -524,8 +591,15 @@
             ]
           },
           {
-            "id": 19096726, "ocgId": 19096726, "eraocgId": 26893, "category": 2147484160,
-            "references": {"cards": [68468459]},
+            "id": 19096726,
+            "ocgId": 19096726,
+            "eraocgId": 26893,
+            "category": 2147484160,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Tri-Brigade Mercourier",
             "type": "Effect Monster",
             "tags": [
@@ -602,7 +676,10 @@
             ]
           },
           {
-            "id": 32731036, "ocgId": 32731036, "eraocgId": 21090, "category": 512,
+            "id": 32731036,
+            "ocgId": 32731036,
+            "eraocgId": 21090,
+            "category": 512,
             "eraCharacter": "era_duel_1885",
             "eraGender": "Male",
             "name": "The Bystial Lubellion",
@@ -695,7 +772,10 @@
             ]
           },
           {
-            "id": 33854624, "ocgId": 33854624, "eraocgId": 21091, "category": 263684,
+            "id": 33854624,
+            "ocgId": 33854624,
+            "eraocgId": 21091,
+            "category": 263684,
             "eraGender": "Male",
             "name": "Bystial Magnamhut",
             "type": "Effect Monster",
@@ -713,7 +793,10 @@
                 "from": "Hand",
                 "limit": "NameTurn",
                 "timing": "Fast",
-                "fastRequires": { "zone": "Monster", "side": "Opponent" },
+                "fastRequires": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
                 "target": {
                   "zone": "Graveyard",
                   "side": "Either",
@@ -786,7 +869,10 @@
             ]
           },
           {
-            "id": 6637331, "ocgId": 6637331, "eraocgId": 21093, "category": 262156,
+            "id": 6637331,
+            "ocgId": 6637331,
+            "eraocgId": 21093,
+            "category": 262156,
             "eraGender": "Male",
             "name": "Bystial Druiswurm",
             "type": "Effect Monster",
@@ -804,7 +890,10 @@
                 "from": "Hand",
                 "limit": "NameTurn",
                 "timing": "Fast",
-                "fastRequires": { "zone": "Monster", "side": "Opponent" },
+                "fastRequires": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
                 "target": {
                   "zone": "Graveyard",
                   "side": "Either",
@@ -855,7 +944,10 @@
             ]
           },
           {
-            "id": 60242223, "ocgId": 60242223, "eraocgId": 21092, "category": 262156,
+            "id": 60242223,
+            "ocgId": 60242223,
+            "eraocgId": 21092,
+            "category": 262156,
             "eraGender": "Male",
             "name": "Bystial Saronir",
             "type": "Effect Monster",
@@ -873,7 +965,10 @@
                 "from": "Hand",
                 "limit": "NameTurn",
                 "timing": "Fast",
-                "fastRequires": { "zone": "Monster", "side": "Opponent" },
+                "fastRequires": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
                 "target": {
                   "zone": "Graveyard",
                   "side": "Either",
@@ -920,7 +1015,10 @@
                         "monster": true,
                         "exceptId": 60242223
                       },
-                      "alternativeFilter": { "tag": "Branded", "spellTrap": true }
+                      "alternativeFilter": {
+                        "tag": "Branded",
+                        "spellTrap": true
+                      }
                     }
                   }
                 ]
@@ -928,7 +1026,10 @@
             ]
           },
           {
-            "id": 72656408, "ocgId": 72656408, "eraocgId": 21094, "category": 262148,
+            "id": 72656408,
+            "ocgId": 72656408,
+            "eraocgId": 21094,
+            "category": 262148,
             "eraGender": "Male",
             "name": "Bystial Baldrake",
             "type": "Effect Monster",
@@ -946,7 +1047,10 @@
                 "from": "Hand",
                 "limit": "NameTurn",
                 "timing": "Fast",
-                "fastRequires": { "zone": "Monster", "side": "Opponent" },
+                "fastRequires": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
                 "target": {
                   "zone": "Graveyard",
                   "side": "Either",
@@ -1019,7 +1123,10 @@
             ]
           },
           {
-            "id": 69120785, "ocgId": 69120785, "eraocgId": 50617, "category": 2147483652,
+            "id": 69120785,
+            "ocgId": 69120785,
+            "eraocgId": 50617,
+            "category": 2147483652,
             "eraGender": "Male",
             "name": "The Bystial Alba Los",
             "type": "Effect Monster",
@@ -1102,7 +1209,10 @@
             ]
           },
           {
-            "id": 44362883, "ocgId": 44362883, "eraocgId": 62902, "category": 268697600,
+            "id": 44362883,
+            "ocgId": 44362883,
+            "eraocgId": 62902,
+            "category": 268697600,
             "references": {
               "cards": [
                 68468459
@@ -1114,7 +1224,8 @@
             "tags": [
               "FusionSpell",
               "Mentions Albaz",
-              "Branded"
+              "Branded",
+              "PolymerizationFusion"
             ],
             "abilities": [
               {
@@ -1154,7 +1265,10 @@
             ]
           },
           {
-            "id": 36637374, "ocgId": 36637374, "eraocgId": 71911, "category": 17039872,
+            "id": 36637374,
+            "ocgId": 36637374,
+            "eraocgId": 71911,
+            "category": 17039872,
             "name": "Branded Opening",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -1223,8 +1337,15 @@
             ]
           },
           {
-            "id": 82738008, "ocgId": 82738008, "eraocgId": 61884, "category": 268698624,
-            "references": {"cards": [68468459]},
+            "id": 82738008,
+            "ocgId": 82738008,
+            "eraocgId": 61884,
+            "category": 268698624,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Branded in Red",
             "type": "Spell Card",
             "race": "Quick-Play",
@@ -1282,7 +1403,10 @@
             ]
           },
           {
-            "id": 29948294, "ocgId": 29948294, "eraocgId": 71914, "category": 268436992,
+            "id": 29948294,
+            "ocgId": 29948294,
+            "eraocgId": 71914,
+            "category": 268436992,
             "references": {
               "cards": [
                 68468459
@@ -1400,8 +1524,15 @@
             ]
           },
           {
-            "id": 18973184, "ocgId": 18973184, "eraocgId": 71913, "category": 268435968,
-            "references": {"cards": [68468459]},
+            "id": 18973184,
+            "ocgId": 18973184,
+            "eraocgId": 71913,
+            "category": 268435968,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Branded Lost",
             "type": "Spell Card",
             "race": "Continuous",
@@ -1458,7 +1589,10 @@
             ]
           },
           {
-            "id": 34090915, "ocgId": 34090915, "eraocgId": 71912, "category": 263456,
+            "id": 34090915,
+            "ocgId": 34090915,
+            "eraocgId": 71912,
+            "category": 263456,
             "name": "Branded Regained",
             "type": "Spell Card",
             "race": "Continuous",
@@ -1552,7 +1686,10 @@
             ]
           },
           {
-            "id": 32756828, "ocgId": 32756828, "eraocgId": 91911, "category": 1027,
+            "id": 32756828,
+            "ocgId": 32756828,
+            "eraocgId": 91911,
+            "category": 1027,
             "name": "Branded Beast",
             "type": "Trap Card",
             "race": "Continuous",
@@ -1642,7 +1779,10 @@
             ]
           },
           {
-            "id": 17751597, "ocgId": 17751597, "eraocgId": 91914, "category": 2415920128,
+            "id": 17751597,
+            "ocgId": 17751597,
+            "eraocgId": 91914,
+            "category": 2415920128,
             "references": {
               "cards": [
                 68468459
@@ -1733,7 +1873,10 @@
             ]
           },
           {
-            "id": 6763530, "ocgId": 6763530, "eraocgId": 91910, "category": 268697600,
+            "id": 6763530,
+            "ocgId": 6763530,
+            "eraocgId": 91910,
+            "category": 268697600,
             "name": "Branded Banishment",
             "type": "Trap Card",
             "race": "Normal",
@@ -1753,8 +1896,14 @@
                   "zone": "Graveyard",
                   "side": "Mine",
                   "revivable": true,
-                  "filter": { "tag": "Despia", "monster": true },
-                  "alternativeFilter": { "type": "Fusion Monster", "minLevel": 8 }
+                  "filter": {
+                    "tag": "Despia",
+                    "monster": true
+                  },
+                  "alternativeFilter": {
+                    "type": "Fusion Monster",
+                    "minLevel": 8
+                  }
                 },
                 "steps": [
                   {
@@ -1784,10 +1933,17 @@
             ]
           },
           {
-            "id": 70534340, "ocgId": 70534340, "eraocgId": 50604, "category": 268435456,
+            "id": 70534340,
+            "ocgId": 70534340,
+            "eraocgId": 50604,
+            "category": 268435456,
             "eraCharacter": "era_duel_1885",
             "eraGender": "Male",
-            "references": {"cards": [68468459]},
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Lubellion the Searing Dragon",
             "type": "Fusion Monster",
             "tags": [
@@ -1873,13 +2029,24 @@
             ]
           },
           {
-            "id": 44146295, "ocgId": 44146295, "eraocgId": 50602, "category": 6,
-            "alternateArt": [44146296],
+            "id": 44146295,
+            "ocgId": 44146295,
+            "eraocgId": 50602,
+            "category": 6,
+            "alternateArt": [
+              44146296
+            ],
             "eraGender": "Male",
             "eraCharacter": "era_duel_1884",
-            "references": {"cards": [68468459]},
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Mirrorjade the Iceblade Dragon",
-            "supportRules": { "uniqueControl": true },
+            "supportRules": {
+              "uniqueControl": true
+            },
             "type": "Fusion Monster",
             "tags": [
               "Mentions Albaz",
@@ -1997,10 +2164,18 @@
             ]
           },
           {
-            "id": 24915933, "ocgId": 24915933, "eraocgId": 41882, "category": 262152,
+            "id": 24915933,
+            "eraSourceLinks": [1882],
+            "ocgId": 24915933,
+            "eraocgId": 41882,
+            "category": 262152,
             "eraCharacter": "era_duel_1882",
             "eraGender": "Female",
-            "references": {"cards": [95515789]},
+            "references": {
+              "cards": [
+                95515789
+              ]
+            },
             "name": "Granguignol the Dusk Dragon",
             "type": "Fusion Monster",
             "race": "Spellcaster",
@@ -2087,9 +2262,14 @@
                     "fromExtra": true,
                     "choice": {
                       "zone": "ExtraDeck",
-                      "also": ["Deck"],
+                      "also": [
+                        "Deck"
+                      ],
                       "alternativeZone": "Deck",
-                      "alternativeFilter": { "tag": "Dogmatika", "monster": true },
+                      "alternativeFilter": {
+                        "tag": "Dogmatika",
+                        "monster": true
+                      },
                       "side": "Mine",
                       "filter": {
                         "tag": "Despia",
@@ -2102,11 +2282,20 @@
             ]
           },
           {
-            "id": 51409648, "ocgId": 51409648, "eraocgId": 53110, "category": 2147745812,
+            "id": 51409648,
+            "ocgId": 51409648,
+            "eraocgId": 53110,
+            "category": 2147745812,
             "eraGender": "Male",
-            "references": {"cards": [68468459]},
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Rindbrumm the Striking Dragon",
-            "supportRules": { "respondToExtraOnly": true },
+            "supportRules": {
+              "respondToExtraOnly": true
+            },
             "type": "Fusion Monster",
             "tags": [
               "Mentions Albaz",
@@ -2191,20 +2380,32 @@
                     "$type": "ZoneEffect",
                     "kind": "ReviveOneBanishOther",
                     "use": "Choose",
-                    "choice": { "zone": "Graveyard", "side": "Mine" }
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Mine"
+                    }
                   }
                 ]
               }
             ]
           },
           {
-            "id": 41373230, "ocgId": 41373230, "eraocgId": 50600, "category": 33825280,
-
+            "id": 41373230,
+            "ocgId": 41373230,
+            "eraocgId": 50600,
+            "category": 33825280,
             "eraGender": "Male",
             "eraCharacter": "era_duel_1884",
-            "references": {"cards": [68468459]},
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Titaniklad the Ash Dragon",
-            "supportRules": { "attackPerMaterialLevel": 100, "immuneToExtraOnSummon": true },
+            "supportRules": {
+              "attackPerMaterialLevel": 100,
+              "immuneToExtraOnSummon": true
+            },
             "type": "Fusion Monster",
             "tags": [
               "Mentions Albaz",
@@ -2279,12 +2480,21 @@
             ]
           },
           {
-            "id": 38811586, "ocgId": 38811586, "eraocgId": 50603, "category": 33816576,
+            "id": 38811586,
+            "ocgId": 38811586,
+            "eraocgId": 50603,
+            "category": 33816576,
             "eraGender": "Male",
             "eraCharacter": "era_duel_1884",
-            "references": {"cards": [68468459]},
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Albion the Sanctifire Dragon",
-            "supportRules": { "noFusionMaterial": true },
+            "supportRules": {
+              "noFusionMaterial": true
+            },
             "type": "Fusion Monster",
             "tags": [
               "Mentions Albaz",
@@ -2376,8 +2586,15 @@
             ]
           },
           {
-            "id": 72272462, "ocgId": 72272462, "eraocgId": 54151, "category": 270848,
-            "references": {"cards": [68468459]},
+            "id": 72272462,
+            "ocgId": 72272462,
+            "eraocgId": 54151,
+            "category": 270848,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Despian Quaeritis",
             "type": "Fusion Monster",
             "tags": [
@@ -2462,7 +2679,10 @@
             ]
           },
           {
-            "id": 27572350, "ocgId": 27572350, "eraocgId": 50616, "category": 2147745826,
+            "id": 27572350,
+            "ocgId": 27572350,
+            "eraocgId": 50616,
+            "category": 2147745826,
             "eraGender": "Male",
             "name": "Bystial Dis Pater",
             "type": "Synchro Monster",
@@ -2550,10 +2770,24 @@
             ]
           },
           {
-            "id": 45005708, "ocgId": 45005708, "eraocgId": 11885, "category": 266240,
-            "references": { "cards": [68468459] },
+            "id": 45005708,
+            "eraSourceLinks": [1885],
+            "ocgId": 45005708,
+            "eraocgId": 11885,
+            "category": 266240,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "The Bystial Aluber",
-            "supportRules": { "fieldGraveName": 68468459, "nameTags": ["Albaz", "Fallen of Albaz"] },
+            "supportRules": {
+              "fieldGraveName": 68468459,
+              "nameTags": [
+                "Albaz",
+                "Fallen of Albaz"
+              ]
+            },
             "type": "Effect Monster",
             "tags": [
               "Bystial",
@@ -2653,9 +2887,20 @@
             ]
           },
           {
-            "id": 55273560, "ocgId": 55273560, "eraocgId": 11880, "category": 263184,
-            "alternateArt": [55273561, 55273562],
-            "references": { "cards": [68468459] },
+            "id": 55273560,
+            "eraSourceLinks": [1880],
+            "ocgId": 55273560,
+            "eraocgId": 11880,
+            "category": 263184,
+            "alternateArt": [
+              55273561,
+              55273562
+            ],
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Incredible Ecclesia, the Virtuous",
             "type": "Effect Monster",
             "tags": [
@@ -2734,7 +2979,10 @@
             ]
           },
           {
-            "id": 99456344, "ocgId": 99456344, "eraocgId": 29881, "category": 2147745792,
+            "id": 99456344,
+            "ocgId": 99456344,
+            "eraocgId": 29881,
+            "category": 2147745792,
             "name": "Dramaturge of Despia",
             "type": "Effect Monster",
             "tags": [
@@ -2795,7 +3043,10 @@
             ]
           },
           {
-            "id": 81555617, "ocgId": 81555617, "eraocgId": 29880, "category": 268705792,
+            "id": 81555617,
+            "ocgId": 81555617,
+            "eraocgId": 29880,
+            "category": 268705792,
             "name": "Ad Libitum of Despia",
             "type": "Effect Monster",
             "tags": [
@@ -2876,7 +3127,10 @@
             ]
           },
           {
-            "id": 99543666, "ocgId": 99543666, "eraocgId": 71910, "category": 268697600,
+            "id": 99543666,
+            "ocgId": 99543666,
+            "eraocgId": 71910,
+            "category": 268697600,
             "name": "Despia, Theater of the Branded",
             "type": "Spell Card",
             "race": "Field",
@@ -2955,7 +3209,10 @@
             ]
           },
           {
-            "id": 6855503, "ocgId": 6855503, "eraocgId": 54152, "category": 262144,
+            "id": 6855503,
+            "ocgId": 6855503,
+            "eraocgId": 54152,
+            "category": 262144,
             "eraGender": "Male",
             "name": "Masquerade the Blazing Dragon",
             "type": "Fusion Monster",
@@ -3019,7 +3276,10 @@
             ]
           },
           {
-            "id": 18666161, "ocgId": 18666161, "eraocgId": 54150, "category": 4456448,
+            "id": 18666161,
+            "ocgId": 18666161,
+            "eraocgId": 54150,
+            "category": 4456448,
             "name": "Despian Proskenion",
             "type": "Fusion Monster",
             "tags": [
@@ -3103,12 +3363,21 @@
             ]
           },
           {
-            "id": 34995106, "ocgId": 34995106, "category": 268697604,
-            "references": { "cards": [68468459] },
+            "id": 34995106,
+            "ocgId": 34995106,
+            "category": 268697604,
+            "references": {
+              "cards": [
+                68468459
+              ]
+            },
             "name": "Branded in White",
             "type": "Spell Card",
             "race": "Normal",
-            "tags": ["Branded", "Mentions Albaz"],
+            "tags": [
+              "Branded",
+              "Mentions Albaz"
+            ],
             "abilities": [
               {
                 "id": "fuse",
@@ -3141,22 +3410,39 @@
                 "phase": "End",
                 "limit": "NameTurn",
                 "paidForName": 68468459,
-                "steps": [{ "$type": "Move", "use": "Source", "to": "BackRow", "reason": "Set" }]
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
               }
             ]
           },
           {
-            "id": 56196385, "ocgId": 56196385, "eraocgId": 1891, "category": 262156,
-            "alternateArt": [56196386],
+            "id": 56196385,
+            "ocgId": 56196385,
+            "eraocgId": 1891,
+            "category": 262156,
+            "alternateArt": [
+              56196386
+            ],
             "name": "Tri-Brigade Kitt",
             "type": "Effect Monster",
-            "tags": ["Tri-Brigade", "Tri-Brigade Kitt"],
+            "tags": [
+              "Tri-Brigade",
+              "Tri-Brigade Kitt"
+            ],
             "race": "Beast",
             "attribute": "FIRE",
             "atk": 700,
             "def": 1000,
             "level": 2,
-            "eraLinks": [1891],
+            "eraLinks": [
+              1891
+            ],
             "eraCharacter": "era_duel_1891",
             "eraGender": "Female",
             "abilities": [
@@ -3191,7 +3477,14 @@
                 "cost": {
                   "zone": "Graveyard",
                   "side": "Mine",
-                  "filter": { "monster": true, "anyRace": ["Beast", "Beast-Warrior", "Winged Beast"] }
+                  "filter": {
+                    "monster": true,
+                    "anyRace": [
+                      "Beast",
+                      "Beast-Warrior",
+                      "Winged Beast"
+                    ]
+                  }
                 },
                 "payTo": "Banished",
                 "payAs": "Banish",
@@ -3205,7 +3498,14 @@
                     "choice": {
                       "zone": "ExtraDeck",
                       "side": "Mine",
-                      "filter": { "type": "Link Monster", "anyRace": ["Beast", "Beast-Warrior", "Winged Beast"] }
+                      "filter": {
+                        "type": "Link Monster",
+                        "anyRace": [
+                          "Beast",
+                          "Beast-Warrior",
+                          "Winged Beast"
+                        ]
+                      }
                     }
                   }
                 ]
@@ -3213,12 +3513,20 @@
             ]
           },
           {
-            "id": 26847978, "ocgId": 26847978, "eraocgId": 1890, "category": 262432,
-            "eraLinks": [1890],
+            "id": 26847978,
+            "ocgId": 26847978,
+            "eraocgId": 1890,
+            "category": 262432,
+            "eraLinks": [
+              1890
+            ],
             "eraCharacter": "era_duel_1890",
             "name": "Tri-Brigade Ferrijit the Barren Blossom",
             "type": "Link Monster",
-            "tags": ["Tri-Brigade", "Tri-Brigade Ferrijit"],
+            "tags": [
+              "Tri-Brigade",
+              "Tri-Brigade Ferrijit"
+            ],
             "race": "Beast",
             "attribute": "EARTH",
             "atk": 1600,
@@ -3234,9 +3542,15 @@
                   "min": 2,
                   "max": 2,
                   "anyOf": [
-                    { "race": "Beast" },
-                    { "race": "Beast-Warrior" },
-                    { "race": "Winged Beast" }
+                    {
+                      "race": "Beast"
+                    },
+                    {
+                      "race": "Beast-Warrior"
+                    },
+                    {
+                      "race": "Winged Beast"
+                    }
                   ]
                 }
               ]
@@ -3258,7 +3572,11 @@
                       "filter": {
                         "monster": true,
                         "hasLevel": true,
-                        "anyRace": ["Beast", "Beast-Warrior", "Winged Beast"],
+                        "anyRace": [
+                          "Beast",
+                          "Beast-Warrior",
+                          "Winged Beast"
+                        ],
                         "maxLevel": 4
                       }
                     }
@@ -3272,7 +3590,10 @@
                 "on": "SentToGrave",
                 "eventSelf": true,
                 "limit": "NameTurn",
-                "requires": { "zone": "Deck", "side": "Mine" },
+                "requires": {
+                  "zone": "Deck",
+                  "side": "Mine"
+                },
                 "steps": [
                   {
                     "$type": "Draw",
@@ -3292,6 +3613,1306 @@
                 ]
               }
             ]
+          },
+          {
+            "id": 1295442,
+            "eraSourceLinks": [1895],
+            "eraCharacter": "era_duel_1895",
+            "ocgId": 1295442,
+            "eraocgId": 11895,
+            "category": 270336,
+            "name": "Icejade Creation Aegirocassis",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 2000,
+            "def": 2000,
+            "level": 7,
+            "tuner": true,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 3355732,
+            "eraCharacter": "era_duel_1901",
+            "ocgId": 3355732,
+            "eraocgId": 1901,
+            "category": 270336,
+            "name": "Icejade Kosmochlor",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 3000,
+            "level": 10,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 7142724,
+            "ocgId": 7142724,
+            "eraocgId": 61903,
+            "category": 9216,
+            "name": "Icejade Cenote Enion Cradle",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "abilities": []
+          },
+          {
+            "id": 28762303,
+            "ocgId": 28762303,
+            "eraocgId": 1904,
+            "category": 262144,
+            "name": "Icejade Tinola",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1000,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 39354437,
+            "eraCharacter": "era_duel_1902",
+            "ocgId": 39354437,
+            "eraocgId": 1902,
+            "category": 17039872,
+            "name": "Icejade Aegirine",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1000,
+            "def": 2000,
+            "level": 3,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 53742162,
+            "ocgId": 53742162,
+            "eraocgId": 81900,
+            "category": 2147746304,
+            "name": "Icejade Erosion",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "abilities": []
+          },
+          {
+            "id": 55151012,
+            "ocgId": 55151012,
+            "eraocgId": 1905,
+            "category": 262144,
+            "name": "Icejade Tremora",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1500,
+            "def": 1500,
+            "level": 5,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 55343303,
+            "ocgId": 55343303,
+            "eraocgId": 61900,
+            "category": 512,
+            "name": "Icejade Cradle",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "abilities": []
+          },
+          {
+            "id": 66749546,
+            "ocgId": 66749546,
+            "eraocgId": 31090,
+            "category": 262160,
+            "name": "Icejade Creation Kingfisher",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 2500,
+            "def": 2500,
+            "level": 9,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "abilities": []
+          },
+          {
+            "id": 72776252,
+            "ocgId": 72776252,
+            "eraocgId": 61901,
+            "category": 262156,
+            "name": "Icejade Manifestation",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "abilities": []
+          },
+          {
+            "id": 82777208,
+            "eraCharacter": "era_duel_1903",
+            "ocgId": 82777208,
+            "eraocgId": 1903,
+            "category": 262400,
+            "name": "Icejade Acti",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 1000,
+            "def": 1000,
+            "level": 4,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 83670388,
+            "ocgId": 83670388,
+            "eraocgId": 61902,
+            "category": 4194304,
+            "name": "Icejade Curse",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "abilities": []
+          },
+          {
+            "id": 86682165,
+            "eraSourceLinks": [1902],
+            "eraCharacter": "era_duel_1902",
+            "ocgId": 86682165,
+            "eraocgId": 41902,
+            "category": 33816580,
+            "name": "Icejade Gymir Aegirine",
+            "type": "Synchro Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 3000,
+            "def": 1500,
+            "level": 10,
+            "tags": [
+              "Icejade"
+            ],
+            "archetype": "Icejade",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 359563,
+            "ocgId": 359563,
+            "category": 2048,
+            "name": "Evilswarm Nightmare",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 950,
+            "def": 1950,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 3536537,
+            "ocgId": 3536537,
+            "eraocgId": 28165,
+            "category": 2,
+            "name": "Evilswarm Zahak",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1850,
+            "def": 850,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 4058065,
+            "ocgId": 4058065,
+            "category": 8192,
+            "name": "Evilswarm Salamandra",
+            "type": "Effect Monster",
+            "race": "Dinosaur",
+            "attribute": "DARK",
+            "atk": 1850,
+            "def": 950,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 4756629,
+            "ocgId": 4756629,
+            "eraocgId": 28162,
+            "category": 1040,
+            "name": "Evilswarm Kerykeion",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 1550,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 5284653,
+            "ocgId": 5284653,
+            "category": -2147483648,
+            "name": "Evilswarm Obliviwisp",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "DARK",
+            "atk": 450,
+            "def": 2050,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 8814959,
+            "ocgId": 8814959,
+            "category": 262144,
+            "name": "Evilswarm Mandragora",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 1550,
+            "def": 1450,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 22009013,
+            "ocgId": 22009013,
+            "category": 16,
+            "name": "Steelswarm Moth",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2400,
+            "def": 0,
+            "level": 6,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 26722601,
+            "ocgId": 26722601,
+            "eraocgId": 28171,
+            "name": "Steelswarm Gatekeeper",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 1900,
+            "level": 4,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 31456110,
+            "ocgId": 31456110,
+            "eraocgId": 28164,
+            "category": 2097154,
+            "name": "Evilswarm Golem",
+            "type": "Effect Monster",
+            "race": "Rock",
+            "attribute": "DARK",
+            "atk": 2150,
+            "def": 1250,
+            "level": 5,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 35209994,
+            "ocgId": 35209994,
+            "category": 16,
+            "name": "Evilswarm Hraesvelg",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "atk": 1150,
+            "def": 1850,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 35618486,
+            "ocgId": 35618486,
+            "category": 805306370,
+            "name": "Steelswarm Sting",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1850,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 36757171,
+            "ocgId": 36757171,
+            "eraocgId": 54310,
+            "category": 4104,
+            "name": "Evilswarm Bahamut",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2350,
+            "def": 1350,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 37926346,
+            "ocgId": 37926346,
+            "eraocgId": 54100,
+            "category": 3221225474,
+            "name": "Steelswarm Roach",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1900,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 38273745,
+            "ocgId": 38273745,
+            "eraocgId": 54312,
+            "category": 28,
+            "name": "Evilswarm Ouroboros",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2750,
+            "def": 1950,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 40921545,
+            "ocgId": 40921545,
+            "category": 1,
+            "name": "Evilswarm Ketos",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "DARK",
+            "atk": 1750,
+            "def": 1050,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 42679662,
+            "ocgId": 42679662,
+            "category": 32,
+            "name": "Evilswarm Azzathoth",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 750,
+            "def": 1950,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 53116300,
+            "ocgId": 53116300,
+            "eraocgId": 28172,
+            "category": 262144,
+            "name": "Steelswarm Caller",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1700,
+            "def": 0,
+            "level": 4,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 54338958,
+            "ocgId": 54338958,
+            "category": 262144,
+            "name": "Steelswarm Cell",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 58494728,
+            "ocgId": 58494728,
+            "eraocgId": 28178,
+            "category": 8388616,
+            "name": "Steelswarm Girastag",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2600,
+            "def": 0,
+            "level": 7,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 61888819,
+            "ocgId": 61888819,
+            "category": 17039360,
+            "name": "Steelswarm Origin",
+            "type": "Link Monster",
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 2000,
+            "linkRating": 2,
+            "linkMarkers": 130,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 2
+            },
+            "abilities": []
+          },
+          {
+            "id": 62007535,
+            "ocgId": 62007535,
+            "eraocgId": 28180,
+            "category": 2,
+            "name": "Steelswarm Longhorn",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 0,
+            "level": 9,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 62729173,
+            "ocgId": 62729173,
+            "name": "Steelswarm Genome",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 0,
+            "level": 2,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 65884091,
+            "ocgId": 65884091,
+            "eraocgId": 54313,
+            "category": 33554432,
+            "name": "Evilswarm Thanatos",
+            "type": "XYZ Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2350,
+            "def": 1350,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 72429240,
+            "ocgId": 72429240,
+            "category": 2,
+            "name": "Evilswarm O'lantern",
+            "type": "Effect Monster",
+            "race": "Pyro",
+            "attribute": "DARK",
+            "atk": 1650,
+            "def": 1250,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 77542832,
+            "ocgId": 77542832,
+            "eraocgId": 28160,
+            "name": "Evilswarm Heliotrope",
+            "type": "Normal Monster",
+            "race": "Rock",
+            "attribute": "DARK",
+            "atk": 1950,
+            "def": 650,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 77841719,
+            "ocgId": 77841719,
+            "category": 4096,
+            "name": "Evilswarm Coppelia",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "DARK",
+            "atk": 2450,
+            "def": 2050,
+            "level": 6,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 78663366,
+            "ocgId": 78663366,
+            "eraocgId": 28163,
+            "category": 8196,
+            "name": "Evilswarm Thunderbird",
+            "type": "Effect Monster",
+            "race": "Thunder",
+            "attribute": "DARK",
+            "atk": 1650,
+            "def": 1050,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 79785958,
+            "ocgId": 79785958,
+            "eraocgId": 28161,
+            "name": "Evilswarm Castor",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "DARK",
+            "atk": 1750,
+            "def": 550,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "abilities": []
+          },
+          {
+            "id": 84488827,
+            "ocgId": 84488827,
+            "eraocgId": 28179,
+            "category": 3,
+            "name": "Steelswarm Caucastag",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2800,
+            "def": 0,
+            "level": 8,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 85505315,
+            "ocgId": 85505315,
+            "eraocgId": 28176,
+            "category": 262144,
+            "name": "Steelswarm Mantis",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 0,
+            "level": 5,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 90727556,
+            "ocgId": 90727556,
+            "eraocgId": 28170,
+            "category": 262144,
+            "name": "Steelswarm Scout",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 200,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 91279700,
+            "ocgId": 91279700,
+            "eraocgId": 54311,
+            "category": 512,
+            "name": "Evilswarm Ophion",
+            "type": "XYZ Monster",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2550,
+            "def": 1650,
+            "level": 4,
+            "tags": [
+              "Lswarm"
+            ],
+            "archetype": "Lswarm",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 94092230,
+            "ocgId": 94092230,
+            "eraocgId": 28181,
+            "category": 3,
+            "name": "Steelswarm Hercules",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 3200,
+            "def": 0,
+            "level": 10,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 99214782,
+            "ocgId": 99214782,
+            "name": "Steelswarm Sentinel",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 1100,
+            "def": 0,
+            "level": 3,
+            "tags": [
+              "Steelswarm",
+              "Lswarm"
+            ],
+            "archetype": "Steelswarm",
+            "abilities": []
+          },
+          {
+            "id": 5592689,
+            "ocgId": 5592689,
+            "category": 4456448,
+            "name": "Samsara Lotus",
+            "type": "Effect Monster",
+            "race": "Plant",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 17589298,
+            "ocgId": 17589298,
+            "category": 8208,
+            "name": "Sword of Dark Rites",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 30138615,
+            "ocgId": 30138615,
+            "eraocgId": 50203,
+            "category": 16785408,
+            "name": "Nightmare-Eyes Restrict",
+            "type": "Fusion Monster",
+            "race": "Illusion",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "EyesRestrict",
+              "Relinquished"
+            ],
+            "archetype": "EyesRestrict",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 36935434,
+            "ocgId": 36935434,
+            "category": 262144,
+            "name": "Byroad Sacrifice",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 41578483,
+            "ocgId": 41578483,
+            "category": 2147557376,
+            "name": "Millennium-Eyes Restrict",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "EyesRestrict",
+              "MillenniumOCG",
+              "Relinquished"
+            ],
+            "archetype": "EyesRestrict",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 54248491,
+            "ocgId": 54248491,
+            "category": 2,
+            "name": "Relinquished Spider",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 300,
+            "def": 500,
+            "level": 2,
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 62318994,
+            "references": { "tags": ["NightmarePain"] },
+            "ocgId": 62318994,
+            "eraocgId": 28400,
+            "category": 262162,
+            "name": "Samsara D Lotus",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 63250533,
+            "ocgId": 63250533,
+            "category": 2147753984,
+            "alternateArt": [
+              63250534
+            ],
+            "name": "Relinquished the Wicked Eye of Illusion",
+            "type": "Effect Monster",
+            "race": "Illusion",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 63519819,
+            "ocgId": 63519819,
+            "eraocgId": 50201,
+            "category": 16857088,
+            "name": "Thousand-Eyes Restrict",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "EyesRestrict",
+              "Relinquished"
+            ],
+            "archetype": "EyesRestrict",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "abilities": []
+          },
+          {
+            "id": 64631466,
+            "ocgId": 64631466,
+            "eraocgId": 50200,
+            "category": 20983808,
+            "name": "Relinquished",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 72237166,
+            "ocgId": 72237166,
+            "category": 16,
+            "name": "Samsara Kaiser",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "attribute": "EARTH",
+            "atk": 200,
+            "def": 100,
+            "level": 2,
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 78063197,
+            "ocgId": 78063197,
+            "eraocgId": 72051,
+            "category": 268435456,
+            "name": "Relinquished Fusion",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Relinquished",
+              "PolymerizationFusion"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 94185340,
+            "ocgId": 94185340,
+            "category": 1074003968,
+            "name": "Sacrifice Level-Up",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Relinquished"
+            ],
+            "archetype": "Relinquished",
+            "abilities": []
+          },
+          {
+            "id": 11163040,
+            "ocgId": 11163040,
+            "eraocgId": 72751,
+            "category": 67371522,
+            "name": "The Kaiju Files",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 28674152,
+            "ocgId": 28674152,
+            "eraocgId": 28006,
+            "category": 67895296,
+            "name": "Radian, the Multidimensional Kaiju",
+            "type": "Effect Monster",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2800,
+            "def": 2500,
+            "level": 7,
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "generatedCards": [
+              28674153
+            ],
+            "abilities": []
+          },
+          {
+            "id": 29726552,
+            "ocgId": 29726552,
+            "eraocgId": 30202,
+            "category": 2147811328,
+            "name": "Kumongous, the Sticky String Kaiju",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "EARTH",
+            "atk": 2400,
+            "def": 2500,
+            "level": 7,
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 29913783,
+            "ocgId": 29913783,
+            "category": 50593796,
+            "name": "Super Anti-Kaiju War Machine Mecha-Thunder-King",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 2200,
+            "def": 2100,
+            "level": 9,
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 36956512,
+            "ocgId": 36956512,
+            "eraocgId": 30012,
+            "category": 270336,
+            "name": "Gadarla, the Mystery Dust Kaiju",
+            "type": "Effect Monster",
+            "race": "Insect",
+            "attribute": "WIND",
+            "atk": 2700,
+            "def": 1600,
+            "level": 8,
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 48770333,
+            "ocgId": 48770333,
+            "eraocgId": 31009,
+            "category": 294912,
+            "alternateArt": [
+              48770334
+            ],
+            "name": "Thunder King, the Lightningstrike Kaiju",
+            "type": "Effect Monster",
+            "race": "Thunder",
+            "attribute": "LIGHT",
+            "atk": 3300,
+            "def": 2100,
+            "level": 9,
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 55063751,
+            "ocgId": 55063751,
+            "eraocgId": 35210,
+            "category": 2214854660,
+            "name": "Gameciel, the Sea Turtle Kaiju",
+            "type": "Effect Monster",
+            "race": "Aqua",
+            "attribute": "WATER",
+            "atk": 2200,
+            "def": 3000,
+            "level": 8,
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 63941210,
+            "ocgId": 63941210,
+            "eraocgId": 24052,
+            "category": 2147745795,
+            "name": "Jizukiru, the Star Destroying Kaiju",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 3300,
+            "def": 2600,
+            "level": 10,
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 81057455,
+            "ocgId": 81057455,
+            "category": 67111168,
+            "name": "Kaiju Capture Mission",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 84769941,
+            "ocgId": 84769941,
+            "eraocgId": 52025,
+            "category": 270336,
+            "name": "Super Anti-Kaiju War Machine Mecha-Dogoran",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": -2,
+            "def": 2000,
+            "level": 8,
+            "tags": [
+              "Kaiju",
+              "AntiKaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 93332803,
+            "ocgId": 93332803,
+            "eraocgId": 27012,
+            "category": 65538,
+            "name": "Dogoran, the Mad Flame Kaiju",
+            "type": "Effect Monster",
+            "race": "Dinosaur",
+            "attribute": "FIRE",
+            "atk": 3000,
+            "def": 1200,
+            "level": 8,
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
+          },
+          {
+            "id": 99330325,
+            "ocgId": 99330325,
+            "eraocgId": 72752,
+            "category": 262660,
+            "name": "Interrupted Kaiju Slumber",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Kaiju"
+            ],
+            "archetype": "Kaiju",
+            "abilities": []
           }
         ]
       }

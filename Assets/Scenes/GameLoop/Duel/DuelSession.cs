@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MistEra.Duels;
+using MistEra.Duels.Ocg;
 using UnityEngine;
 
 // Session state shared across the duel setup and board canvases.
@@ -26,11 +27,15 @@ public sealed class DuelSession
     public EraDuelHost duelHost;
     // Core (ocgcore) duel, when both decks run on the core (v1: practice only). Owned by the campaign
     // (scr_System_CampaignManager.ActiveOcgDuelHost); practice flag, deck keys and art live on the host.
-    public MistEra.Duels.Ocg.OcgDuelHost ocgHost;
+    public OcgDuelHost ocgHost
+    {
+        get => ocgEventHost;
+        set => AttachOcgEvents(value);
+    }
     public DuelDecks.Ruleset duelRule;
     public string duelBan;
-    public Character_Trainable duelOpponent;
-    public bool onlineRandomOpponent;
+    private Character_Trainable duelOpponent;
+    public bool onlineRandomOpponent { get; private set; }
     public string practiceBotBaseID { get; private set; }
     public bool randomDeck { get; private set; }
     private bool matchRandomDeck;
@@ -51,6 +56,7 @@ public sealed class DuelSession
 
     public void SetRandomDeck(bool enabled, bool practice)
     {
+        if (!practice && onlineRandomOpponent) return;
         randomDeck = enabled;
         if (practice) scr_System_CampaignManager.current.PracticeRandomDeck = enabled;
         else matchRandomDeck = enabled;
@@ -58,6 +64,7 @@ public sealed class DuelSession
 
     public void SelectDeck(int seat, string key, bool practice)
     {
+        if (seat == 1 && !practice && onlineRandomOpponent) return;
         var campaign = scr_System_CampaignManager.current;
         deckChoice[seat] = key;
         duelLibrary = null;
@@ -81,9 +88,9 @@ public sealed class DuelSession
         var campaign = scr_System_CampaignManager.current;
         practiceBotBaseID = campaign.PracticeBotBaseID;
         firstChoice = practice ? campaign.PracticeFirstChoice : matchFirstChoice;
-        randomDeck = practice ? campaign.PracticeRandomDeck : matchRandomDeck;
+        randomDeck = practice ? campaign.PracticeRandomDeck : onlineRandomOpponent || matchRandomDeck;
         deckChoice[0] = campaign.LastPlayerDeckKey;
-        deckChoice[1] = practice ? campaign.LastOpponentDeckKey : campaign.LastMatchOpponentDeckKey;
+        deckChoice[1] = practice ? campaign.LastOpponentDeckKey : onlineRandomOpponent ? null : campaign.LastMatchOpponentDeckKey;
         duelLibrary = null;
         // Retain readable selections across rule changes, but leave missing slots empty.
         for (int seat = 0; seat < deckChoice.Length; seat++)
@@ -101,15 +108,19 @@ public sealed class DuelSession
 
     public void PrepareSession(Character_Trainable player, scr_Menu_DuelCanvas.DuelSetupConfig config)
     {
+        CustomCards.RefreshPlayer(player);
+        duelLibrary = null;
         var campaign = scr_System_CampaignManager.current;
         if (duelPlayer != player) LoadDuelSession(player);
+        // The entry point determines the next setup, never the participants of a live duel.
+        // A destroyed dialogue target must not be mistaken for a phone request.
+        if (!config.practice || (campaign.ActiveDuel == null && campaign.ActiveOcgDuelHost == null))
+        {
+            duelOpponent = config.practice ? null : config.opponent;
+            onlineRandomOpponent = !config.practice && ReferenceEquals(config.opponent, null);
+        }
         if (campaign.ActiveDuel == null && duelHost == null && campaign.ActiveOcgDuelHost == null && ocgHost == null)
         {
-            if (!config.practice && config.opponent != null)
-            {
-                duelOpponent = config.opponent;
-                onlineRandomOpponent = false;
-            }
             duelPage = Page.Setup;
             if (config.playerDeck != null) SelectDeck(0, config.playerDeck, config.practice);
             LoadSetupConfig(config.practice);
@@ -240,7 +251,7 @@ public sealed class DuelSession
         }
     }
 
-    public bool CanOppose(Character_Trainable actor) =>
+    private bool CanOppose(Character_Trainable actor) =>
         actor != null && !actor.isTemporaryActor && duelPlayer != null && actor.RefID != duelPlayer.RefID;
 
     public Character_Trainable SelectedOpponent(scr_System_CampaignManager campaign)
@@ -249,5 +260,389 @@ public sealed class DuelSession
             !ReferenceEquals(campaign.FindInstanceByID(duelOpponent.RefID), duelOpponent))
             duelOpponent = null;
         return duelOpponent;
+    }
+
+    // Setup, test-hand and board canvases share this listener and queue for the
+    // lifetime of the live host, even while a log or choice hides the board.
+    private OcgDuelHost ocgEventHost;
+
+    private void AttachOcgEvents(OcgDuelHost host)
+    {
+        if (ocgEventHost == host) return;
+        if (ocgEventHost != null)
+        {
+            ocgEventHost.StageNotified -= OnOcgStageNotified;
+            if (ocgEventHost.Duel != null) ocgEventHost.Duel.EraSource = null;
+        }
+        waitingOcgEvents.Clear();
+        runningOcgEvent = false;
+        ocgEventHost = host;
+        if (host == null) return;
+        host.StageNotified += OnOcgStageNotified;
+        if (duelRoster != null && duelRoster.ResolveDuelist(0) == null && duelPlayer != null)
+        {
+            duelRoster.BindDuelist(0, duelPlayer.RefID);
+            if (host.OpponentRefId >= 0) duelRoster.BindDuelist(1, host.OpponentRefId);
+        }
+        if (host.Duel != null)
+        {
+            host.Duel.EraSource = (key, corePlayer, code) =>
+            {
+                int ownerSeat = host.CoreToSeat(corePlayer);
+                var owner = duelRoster?.ResolveDuelist(ownerSeat) ?? (ownerSeat == 0 ? duelPlayer : null);
+                if (key == "tentacle_births") return owner?.tentacleBirths ?? 0;
+                if (key == "sensitivity_a")
+                {
+                    var actor = code == OcgDuelHost.DuelistAvatarSeat0 || code == DeckCatalog.PlayerCardId
+                        ? duelRoster?.ResolveDuelist(0) ?? duelPlayer
+                        : code == OcgDuelHost.DuelistAvatarSeat1 ? duelRoster?.ResolveDuelist(1) : duelRoster?.Resolve((int)code);
+                    return actor?.GetSkillLevel("skill_sensitivity_A") ?? 0;
+                }
+                if ((key == "duelist_stats" || key == "duelist_attack") && owner != null)
+                {
+                    // Practice actors carry their own body, but the original player owns the saved card.
+                    var edits = (ownerSeat == 0 ? duelPlayer ?? owner : owner).SavedCardOverrides;
+                    var (attack, level) = DuelistCardStats.Effective(owner.Body?.Size_P?.ID, edits);
+                    bool eligible = owner.Body?.HasBodyTag("penis") == true;
+                    if (key == "duelist_attack")
+                    {
+                        if (!eligible) return -1;
+                        if (code == DeckCatalog.PlayerCardId || code == OcgDuelHost.DuelistAvatarSeat0 ||
+                            code == OcgDuelHost.DuelistAvatarSeat1) return attack + 1;
+                        return OcgLibrary.TryGetCard(code, out var row) ? System.Math.Max(0, row.atk) + 1 : -1;
+                    }
+                    int gender = OcgEraCards.GenderCode(EraDuelRoster.ExactGender(owner));
+                    return attack | (level << 16) | (gender << 24) | (eligible ? 1 << 26 : 0);
+                }
+                if (key == "opp_permission_count")
+                {
+                    var opp = duelRoster?.ResolveDuelist(1 - ownerSeat);
+                    return PermissionService.CountGrantedPermissions(opp, owner);
+                }
+                if (key == "spirit_seller_draw")
+                {
+                    if (owner == null || code == 0) return 1;
+                    var actor = duelRoster?.Resolve((int)code);
+                    if (actor == null)
+                    {
+                        var card = scr_Menu_DuelCanvas.OcgCard(code);
+                        if (card != null) actor = EraDuelActors.FindProjection(EraDuelActors.Identity(card));
+                    }
+                    if (actor == null || actor == owner) return 1;
+                    int perms = PermissionService.CountGrantedPermissions(actor, owner);
+                    int obedience = 0;
+                    var rel = actor.Relationships?.PeekRelationshipWith(owner);
+                    if (rel != null)
+                    {
+                        obedience = (int)(rel.Trust / 50f) + (int)(rel.Fear / 50f);
+                        var attitude = actor.GetCurrentAttitude();
+                        if (attitude != null)
+                            obedience += System.Math.Max(0, attitude.GetObedienceMod(rel));
+                    }
+                    return System.Math.Max(0, (perms + System.Math.Max(0, obedience)) / 3);
+                }
+                if (key == "pot_of_lust_sex_accepted")
+                {
+                    var opp = duelRoster?.ResolveDuelist(1 - ownerSeat);
+                    var control = scr_System_CentralControl.current;
+                    var campaign = scr_System_CampaignManager.current;
+                    var serializer = scr_System_Serializer.current;
+                    if (owner == null || opp == null || opp == owner || opp.isTemporaryActor ||
+                        control == null || control.isSafeMode || campaign == null || serializer == null ||
+                        campaign.FindInstanceByID(owner.RefID) != owner || campaign.FindInstanceByID(opp.RefID) != opp)
+                        return 0;
+                    var cmd = serializer.GetByNameOrID_COM("com_sex_finger_insert_V");
+                    if (cmd == null || cmd.requirements == null || cmd.requirements.requirement == null) return 0;
+                    List<string> tooltip = null;
+                    bool ok = cmd.requirements.requirement.Validate(ref tooltip,
+                        new List<Character_Trainable> { owner },
+                        new List<Character_Trainable> { opp },
+                        out _);
+                    return ok ? 1 : 0;
+                }
+                if (key == "argostars_bond" || key == "argostars_fallen")
+                {
+                    if (owner == null || code == 0) return 0;
+                    var actor = duelRoster?.Resolve((int)code);
+                    if (actor == null)
+                    {
+                        var card = scr_Menu_DuelCanvas.OcgCard(code);
+                        if (card != null) actor = EraDuelActors.FindProjection(EraDuelActors.Identity(card));
+                    }
+                    if (actor == null || actor == owner) return 0;
+                    int perms = PermissionService.CountGrantedPermissions(actor, owner);
+                    var rel = actor.Relationships?.PeekRelationshipWith(owner);
+                    if (key == "argostars_fallen")
+                        return (rel != null && rel.HasPermission_Intimacy_High()) || perms >= 4 ? 1 : 0;
+                    int bond = System.Math.Min(8, perms);
+                    if (rel != null)
+                    {
+                        float peak = System.Math.Max(rel.Goodwill, rel.Fear);
+                        if (peak >= 100f) bond += 5;
+                        else if (peak >= 80f) bond += 4;
+                        else if (peak >= 60f) bond += 3;
+                        else if (peak >= 40f) bond += 2;
+                        else if (peak >= 20f) bond += 1;
+                        if (rel.Trust >= 70f) bond += 2;
+                        else if (rel.Trust >= 30f) bond += 1;
+                        if (rel.Desire >= 70f) bond += 2;
+                        else if (rel.Desire >= 30f) bond += 1;
+                        if (rel.HasPermission_Intimacy_High()) bond += 2;
+                        if (rel.HasPermission_Intimacy_Medium()) bond += 2;
+                    }
+                    int corruption = actor.Relationships != null ? actor.Relationships.Corruption : 0;
+                    if (corruption >= 70) bond += 2;
+                    else if (corruption >= 30) bond += 1;
+                    return System.Math.Max(0, System.Math.Min(20, bond));
+                }
+                return 0;
+            };
+        }
+    }
+
+    private readonly Queue<(string text, int seat, int[] values, int[] cards)> waitingOcgEvents = new();
+    private bool runningOcgEvent, pumpingOcgEvents;
+
+    private void OnOcgStageNotified(string text, int seat, int[] values)
+    {
+        if (string.IsNullOrEmpty(text) || !text.StartsWith("duel:")) return;
+        // A chain can emit multiple events before the player advances the first log.
+        // Keep later snapshots inert until the prior AP has finished using its actors.
+        waitingOcgEvents.Enqueue((text, seat, values, ocgEventHost.CopyEventCards()));
+        PumpOcgEvents();
+    }
+
+    private void PumpOcgEvents()
+    {
+        if (pumpingOcgEvents || runningOcgEvent || ocgEventHost == null) return;
+        pumpingOcgEvents = true;
+        try
+        {
+            while (!runningOcgEvent && waitingOcgEvents.Count > 0)
+            {
+                var ev = waitingOcgEvents.Dequeue();
+                DispatchOcgEvent(ev.text, ev.seat, ev.values, ev.cards);
+            }
+        }
+        finally { pumpingOcgEvents = false; }
+    }
+
+    private void DispatchOcgEvent(string text, int seat, int[] values, IReadOnlyList<int> records)
+    {
+        int sep = text.IndexOf(':', 5);
+        if (sep <= 5 || sep >= text.Length - 1) return;
+        if (!int.TryParse(text.Substring(5, sep - 5), out int cardId)) return;
+        string trigger = text.Substring(sep + 1);
+        var cm = scr_System_CampaignManager.current;
+        if (cm == null) return;
+
+        int sourceCode = values != null && values.Length > 0 ? values[0] : cardId;
+        int counters = values != null && values.Length > 1 ? values[1] : 0;
+        int targetCount = values != null && values.Length > 2 ? values[2] : 0;
+
+        Character_Trainable ResolveCardIdentity(int code)
+        {
+            if (code == 0) return null;
+            if (code == OcgDuelHost.DuelistAvatarSeat0 || code == DeckCatalog.PlayerCardId) return duelRoster?.ResolveDuelist(0) ?? cm.Player;
+            if (code == OcgDuelHost.DuelistAvatarSeat1) return duelRoster?.ResolveDuelist(1);
+            if (duelRoster != null)
+            {
+                var actor = duelRoster.Resolve(code);
+                if (actor != null || duelRoster.Isolated) return actor;
+            }
+            var card = scr_Menu_DuelCanvas.OcgCard((uint)code);
+            return card != null ? EraDuelActors.FindProjection(EraDuelActors.Identity(card)) : null;
+        }
+
+        Character_Trainable ResolveCardActor(int code) =>
+            duelRoster?.UnnumberedActor(code, ResolveCardIdentity(code));
+
+        // Read the event-time snapshot. The board can already have moved, reset or
+        // concealed these cards by the time the core yields its messages.
+        bool snapshot = records != null && records.Count > 0 && duelRoster != null;
+        Character_Trainable Participant(int offset)
+        {
+            int code = records[offset + 1];
+            if (records[offset + 2] <= 0) return ResolveCardActor(code);
+            var identity = ResolveCardIdentity(code);
+            int packed = records[offset + 3];
+            string gender = OcgEraCards.GenderName(packed & 255);
+            List<string> providers = null;
+            for (int j = offset + 5; j < records.Count && records[j] is -3 or -4; j += 5)
+            {
+                if (records[j + 2] != records[offset + 2]) break;
+                var provider = scr_Menu_DuelCanvas.OcgCard((uint)records[j + 1]);
+                EraCardTags.Add(ref providers, records[j] == -3 ? provider?.eraEquipTargetTags : provider?.eraEquippedCardTags);
+            }
+            return duelRoster.BodyActor(records[offset + 2], identity, gender, packed >> 8,
+                scr_Menu_DuelCanvas.OcgCard((uint)records[offset + 4]), providers);
+        }
+
+        Character_Trainable source = null;
+        bool suppliedSource = false;
+        var targets = new List<Character_Trainable>();
+        var females = new List<Character_Trainable>();
+        var males = new List<Character_Trainable>();
+        int suppliedTargets = 0;
+        if (snapshot)
+        {
+            for (int i = 0; i < records.Count; i += 5)
+            {
+                int role = records[i];
+                if (role < -2) continue;
+                var actor = Participant(i);
+                if (role == 0) { source = actor; suppliedSource = true; }
+                else if (role > 0)
+                {
+                    suppliedTargets = role;
+                    if (actor != null && !targets.Contains(actor)) targets.Add(actor);
+                }
+                else if (actor != null)
+                {
+                    int gender = records[i + 3] & 255;
+                    if (gender == 1 || gender == 3) females.Add(actor);
+                    else if (gender == 2) males.Add(actor);
+                }
+            }
+        }
+        if (!suppliedSource) source = ResolveCardActor(sourceCode);
+        if (values != null)
+        {
+            for (int i = suppliedTargets; i < targetCount && 3 + i * 2 + 1 < values.Length; i++)
+            {
+                var t = ResolveCardActor(values[3 + i * 2 + 1]);
+                if (t != null && !targets.Contains(t)) targets.Add(t);
+            }
+        }
+        var owner = seat >= 0 ? duelRoster?.DuelistBody(seat) : null;
+        var opponent = seat >= 0 ? duelRoster?.DuelistBody(1 - seat) : null;
+        // Apply once on committed notifications, never during replay or hand testing.
+        if (ocgEventHost?.Transient == false && counters > 0 &&
+            ((cardId == 79875 && trigger == "relics") || (cardId == 99721 && (trigger == "master" || trigger == "unit"))))
+        {
+            var recipient = trigger == "unit" ? (targets.Count == 0 ? null : targets[0]) : owner;
+            var stats = recipient?.Stats;
+            float fraction = System.Math.Min(counters, 1000) / 1000f;
+            stats?.Energy?.ModValue(stats.Energy.MaxValue * fraction);
+            stats?.Stamina?.ModValue(stats.Stamina.MaxValue * fraction);
+        }
+        if (targets.Count == 0 && cardId == 79651 && trigger == "den" && opponent != null)
+            targets.Add(opponent);
+        if (cardId == 0 && trigger == "arousal_clear")
+        {
+            if (!snapshot && duelRoster != null)
+                foreach (var t in targets) duelRoster.SetOcgArousal(t, false);
+            return;
+        }
+        if (!snapshot && cardId == 0 && trigger == "arousal_set" && duelRoster != null)
+        {
+            foreach (var t in targets) duelRoster.SetOcgArousal(t, true);
+        }
+        // Avatar summons still have a board status when there is no controlled
+        // character to participate in a machine-to-duelist event.
+        if (cardId == 0 && trigger == "arousal_set" && sourceCode == 39913 &&
+            duelRoster?.HasDefinedActor(source) != true) return;
+        if (cardId == 0 && trigger.StartsWith("mat_generic_", System.StringComparison.Ordinal) && source != null)
+            targets.RemoveAll(t => t == null || t == source || t.RefID == source.RefID);
+        var selfActor = source ?? owner ?? duelRoster?.DuelistBody(0);
+        if (selfActor == null) return;
+
+        if (!snapshot && ocgHost != null)
+        {
+            for (int p = 0; p < 2; p++)
+            {
+                var pl = ocgHost.Board.Players[p];
+                if (pl == null) continue;
+                for (int i = 0; i < pl.MZone.Length; i++)
+                {
+                    var mc = pl.MZone[i];
+                    if (mc == null || mc.Code == 0) continue;
+                    var a = ResolveCardActor((int)mc.Code);
+                    if (a == null) continue;
+                    string g = EraDuelRoster.ExactGender(a);
+                    if ((g == "Female" || g == "Futanari") && !females.Contains(a)) females.Add(a);
+                    else if (g == "Male" && !males.Contains(a)) males.Add(a);
+                }
+            }
+        }
+
+        var all = new List<Character_Trainable>();
+        if (source != null) all.Add(source);
+        foreach (var t in targets) if (!all.Contains(t)) all.Add(t);
+        if (owner != null && !all.Contains(owner)) all.Add(owner);
+        if (opponent != null && !all.Contains(opponent)) all.Add(opponent);
+        foreach (var f in females) if (!all.Contains(f)) all.Add(f);
+        foreach (var m in males) if (!all.Contains(m)) all.Add(m);
+
+        var scopes = new Dictionary<string, List<Character_Trainable>>
+        {
+            ["duelSource"] = source != null ? new List<Character_Trainable> { source } : new List<Character_Trainable>(),
+            ["duelTargets"] = targets,
+            ["duelOwner"] = owner != null ? new List<Character_Trainable> { owner } : new List<Character_Trainable>(),
+            ["duelOpponent"] = opponent != null ? new List<Character_Trainable> { opponent } : new List<Character_Trainable>(),
+            ["duelFieldFemales"] = females,
+            ["duelFieldMales"] = males,
+            ["duelAll"] = all
+        };
+        var append = new Dictionary<string, List<string>>
+        {
+            ["duelCardId"] = new List<string> { cardId.ToString(System.Globalization.CultureInfo.InvariantCulture) },
+            ["duelTrigger"] = new List<string> { trigger },
+            ["duelCounters"] = new List<string> { counters.ToString(System.Globalization.CultureInfo.InvariantCulture) },
+            ["duelCardName"] = new List<string> { DuelNames.Card(cardId == 0 ? sourceCode : cardId, (cardId == 0 ? sourceCode : cardId).ToString(System.Globalization.CultureInfo.InvariantCulture)) }
+        };
+        if (cardId == 0 && trigger.StartsWith("mat_", System.StringComparison.Ordinal))
+        {
+            append["duelSummonKind"] = new List<string> { OcgSummonKindKey(counters) };
+            append["duelRandom2"] = new List<string> { Random.Range(0, 2).ToString(System.Globalization.CultureInfo.InvariantCulture) };
+            append["duelRandom3"] = new List<string> { Random.Range(0, 3).ToString(System.Globalization.CultureInfo.InvariantCulture) };
+        }
+        var host = ocgEventHost;
+        runningOcgEvent = true;
+        void Finished()
+        {
+            if (host != ocgEventHost) return;
+            runningOcgEvent = false;
+            PumpOcgEvents();
+        }
+        if (!EraDuelEvents.TryStartTrigger(selfActor, scopes, append, Finished, null,
+            reason => Debug.LogWarning($"[OcgDuelTrigger skipped] card={cardId} trigger={trigger} source={source?.FirstName ?? "none"} targets={targets.Count}: {reason}"),
+            allowSafeMode: cardId == 0 && IsSfwMaterialTrigger(trigger), roster: duelRoster)) Finished();
+    }
+
+    private static string OcgSummonKindKey(int kind)
+    {
+        switch (kind)
+        {
+            case 1: return "fusion";
+            case 2: return "synchro";
+            case 3: return "xyz";
+            case 4: return "link";
+            case 5: return "ritual";
+            default: return "special";
+        }
+    }
+
+    private static bool IsSfwMaterialTrigger(string trigger)
+    {
+        switch (trigger)
+        {
+            case "mat_exo_elis":
+            case "mat_exo_stella":
+            case "mat_exo_sophia":
+            case "mat_exo_irene":
+            case "mat_exo_martha":
+            case "mat_cry_elis":
+            case "mat_cry_stella":
+            case "mat_cry_sophia":
+            case "mat_cry_irene":
+            case "mat_albaz_ecclesia":
+            case "mat_aluber_ecclesia":
+            case "mat_fiendsmith_crysister":
+            case "mat_vaalmonica_lascivia":
+                return true;
+            default:
+                return false;
+        }
     }
 }

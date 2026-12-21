@@ -105,7 +105,8 @@
             "def": 3000,
             "tags": [
               "Photon",
-              "Galaxy-Eyes"
+              "Galaxy-Eyes",
+              "Galaxy"
             ],
             "recipe": {
               "kind": "Xyz",
@@ -252,6 +253,9 @@
           },
           {
             "id": 72167543,
+            "eraSourceLinks": [1431],
+            "eraCharacter": "era_duel_1431",
+            "tags": ["SlackerMagician"],
             "ocgId": 72167543,
             "eraocgId": 41431,
             "category": 24576,
@@ -291,6 +295,7 @@
           },
           {
             "id": 91949988,
+            "references": { "tags": ["GaiaTheFierceKnight"] },
             "ocgId": 91949988,
             "eraocgId": 50630,
             "category": 16384,

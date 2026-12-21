@@ -1,0 +1,770 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_59865_converted",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59865"]},{"parameters":["appendStringEquals","duelTrigger","converted"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_converted","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59869_converted",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59869"]},{"parameters":["appendStringEquals","duelTrigger","converted"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_converted","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_converted",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","converted"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_converted","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99720_converted",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99720"]},{"parameters":["appendStringEquals","duelTrigger","converted"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_converted","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59865_capture_penetrate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59865"]},{"parameters":["appendStringEquals","duelTrigger","capture"]},{"parameters":["appendStringEquals","rogueAction","penetrate"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_P_missionary_force","apSegmentLines":["ed_rogue_penetrate","",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_P_missionary_force","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59865_capture_caress",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59865"]},{"parameters":["appendStringEquals","duelTrigger","capture"]},{"parameters":["appendStringEquals","rogueAction","caress"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_caress","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_body_caress","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["owner","host","com_eraduel_body_caress","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99720_capture_penetrate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99720"]},{"parameters":["appendStringEquals","duelTrigger","capture"]},{"parameters":["appendStringEquals","rogueAction","penetrate"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_P_missionary_force","apSegmentLines":["ed_rogue_penetrate","",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_P_missionary_force","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99720_capture_caress",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99720"]},{"parameters":["appendStringEquals","duelTrigger","capture"]},{"parameters":["appendStringEquals","rogueAction","caress"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_caress","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_body_caress","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["owner","host","com_eraduel_body_caress","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59866_lock_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59866"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","milk"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["ed_rogue_milk",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_B_force","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"stage_1","apFailureLabel":"stage_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","stage_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage_1","options":[{"option":"execute com_sex_finger_caress_C","apSegmentLines":["ed_rogue_clit",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_C","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59866_lock_mark",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59866"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","mark"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_mark","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_lust_mark_pulse","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_lust_mark_pulse","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59866_lock_insert",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59866"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","insert"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_insert_V","apSegmentLines":["ed_rogue_insert",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_insert_V","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59866_lock_shock",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59866"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","shock"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_shock","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59866_lock_beam",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59866"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","beam"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_beam","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59867_lock_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59867"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","milk"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["ed_rogue_milk",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_B_force","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"stage_1","apFailureLabel":"stage_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","stage_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage_1","options":[{"option":"execute com_sex_finger_caress_C","apSegmentLines":["ed_rogue_clit",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_C","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59867_lock_mark",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59867"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","mark"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_mark","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_lust_mark_pulse","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_lust_mark_pulse","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59867_lock_insert",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59867"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","insert"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_insert_V","apSegmentLines":["ed_rogue_insert",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_insert_V","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59867_lock_shock",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59867"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","shock"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_shock","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59867_lock_beam",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59867"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","beam"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_beam","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59868_lock_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59868"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","milk"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["ed_rogue_milk",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_B_force","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"stage_1","apFailureLabel":"stage_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","stage_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage_1","options":[{"option":"execute com_sex_finger_caress_C","apSegmentLines":["ed_rogue_clit",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_C","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59868_lock_mark",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59868"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","mark"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_mark","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_lust_mark_pulse","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_lust_mark_pulse","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59868_lock_insert",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59868"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","insert"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_insert_V","apSegmentLines":["ed_rogue_insert",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_insert_V","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59868_lock_shock",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59868"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","shock"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_shock","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59868_lock_beam",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59868"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","beam"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_beam","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99720_lock_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99720"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","milk"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["ed_rogue_milk",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_B_force","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"stage_1","apFailureLabel":"stage_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","stage_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage_1","options":[{"option":"execute com_sex_finger_caress_C","apSegmentLines":["ed_rogue_clit",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_C","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99720_lock_mark",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99720"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","mark"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_mark","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_lust_mark_pulse","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_lust_mark_pulse","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99720_lock_insert",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99720"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","insert"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_insert_V","apSegmentLines":["ed_rogue_insert",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_insert_V","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99720_lock_shock",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99720"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","shock"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_shock","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99720_lock_beam",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99720"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","beam"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_beam","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_lock_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","milk"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["ed_rogue_milk",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_B_force","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"stage_1","apFailureLabel":"stage_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","stage_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage_1","options":[{"option":"execute com_sex_finger_caress_C","apSegmentLines":["ed_rogue_clit",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_C","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_lock_mark",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","mark"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_mark","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_lust_mark_pulse","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_lust_mark_pulse","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_lock_insert",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","insert"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_insert_V","apSegmentLines":["ed_rogue_insert",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_insert_V","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_lock_shock",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","shock"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_shock","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_lock_beam",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","lock"]},{"parameters":["appendStringEquals","rogueAction","beam"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_beam","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59866_search",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59866"]},{"parameters":["appendStringEquals","duelTrigger","search"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_search","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59866_suppress",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59866"]},{"parameters":["appendStringEquals","duelTrigger","suppress"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_suppress","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59867_destroy",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59867"]},{"parameters":["appendStringEquals","duelTrigger","destroy"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_destroy","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59868_recover",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59868"]},{"parameters":["appendStringEquals","duelTrigger","recover"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_recover","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59868_negate",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59868"]},{"parameters":["appendStringEquals","duelTrigger","negate"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_negate","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_relics",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","relics"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_relics","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_master",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","master"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_master","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_unit",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","unit"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_unit","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59869_stride",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59869"]},{"parameters":["appendStringEquals","duelTrigger","stride"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_stride","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_chain",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","chain"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["partner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_chain","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_body_caress","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["partner","host","com_eraduel_body_caress","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_feast_self",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","feast"]},{"parameters":["appendStringEquals","rogueAction","self"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_self","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_masturbate_c","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_masturbate_c","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_feast_paired",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","feast"]},{"parameters":["appendStringEquals","rogueAction","paired"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_paired","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_body_caress","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_body_caress","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_feast_tendril",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","feast"]},{"parameters":["appendStringEquals","rogueAction","tendril"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_tendril","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_body_caress","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_body_caress","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_feast_caress",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","feast"]},{"parameters":["appendStringEquals","rogueAction","caress"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_caress","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_body_caress","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_body_caress","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_feast_kiss",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","feast"]},{"parameters":["appendStringEquals","rogueAction","kiss"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["ed_rogue_kiss","",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_oral_kiss_tongue","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_feast_oral",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","feast"]},{"parameters":["appendStringEquals","rogueAction","oral"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["ed_rogue_oral","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_oral_P","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_feast_lick",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","feast"]},{"parameters":["appendStringEquals","rogueAction","lick"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_oral_V","apSegmentLines":["ed_rogue_lick","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_oral_V","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79875_feast_breast",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79875"]},{"parameters":["appendStringEquals","duelTrigger","feast"]},{"parameters":["appendStringEquals","rogueAction","breast"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_breast_P","apSegmentLines":["ed_rogue_breast","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_breast_P","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_master_milk",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_master"]},{"parameters":["appendStringEquals","rogueAction","milk"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_finger_caress_B_force","apSegmentLines":["ed_rogue_milk","",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_B_force","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"stage_1","apFailureLabel":"stage_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","stage_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage_1","options":[{"option":"execute com_sex_finger_caress_C","apSegmentLines":["ed_rogue_clit","",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_finger_caress_C","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_master_kiss",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_master"]},{"parameters":["appendStringEquals","rogueAction","kiss"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["ed_rogue_kiss","","",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_oral_kiss_tongue","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_master_oral",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_master"]},{"parameters":["appendStringEquals","rogueAction","oral"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["ed_rogue_oral","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_oral_P","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"stage_1","apFailureLabel":"stage_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","stage_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage_1","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["ed_rogue_oral","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_oral_P","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_master_lick",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_master"]},{"parameters":["appendStringEquals","rogueAction","lick"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_oral_V","apSegmentLines":["ed_rogue_lick","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_oral_V","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"stage_1","apFailureLabel":"stage_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","stage_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage_1","options":[{"option":"execute com_sex_oral_V","apSegmentLines":["ed_rogue_lick","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_oral_V","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_master_breast",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_master"]},{"parameters":["appendStringEquals","rogueAction","breast"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_breast_P","apSegmentLines":["ed_rogue_breast","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_breast_P","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_unit_beam",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_unit"]},{"parameters":["appendStringEquals","rogueAction","beam"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_rogue_beam","UISpec":{"portraitRefKey":"host"},"nextEntryLabel":"ap_0"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ap_0","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["host","none","com_eraduel_forced_climax","1","false","true","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_unit_kiss",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_unit"]},{"parameters":["appendStringEquals","rogueAction","kiss"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["ed_rogue_kiss","","",""],"apPreviews":[{"doer":"owner","receiver":"host","com":"com_sex_oral_kiss_tongue","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_unit_oral",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_unit"]},{"parameters":["appendStringEquals","rogueAction","oral"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["ed_rogue_oral","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_oral_P","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_unit_lick",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_unit"]},{"parameters":["appendStringEquals","rogueAction","lick"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_oral_V","apSegmentLines":["ed_rogue_lick","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_oral_V","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99721_edict_unit_ride",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99721"]},{"parameters":["appendStringEquals","duelTrigger","edict_unit"]},{"parameters":["appendStringEquals","rogueAction","ride"]}]},
+        "TargetValidators": [{"refKeys":["host"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["ed_rogue_ride","",""],"apPreviews":[{"doer":"host","receiver":"owner","com":"com_sex_P_cowgirl","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      }
+    ]
+  }
+}

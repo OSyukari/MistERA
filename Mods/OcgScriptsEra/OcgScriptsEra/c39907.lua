@@ -1,5 +1,6 @@
 --ィークギア・ラクシュリーメイドノイド (MadMachine Luxury Maidnoid)
 function c39907.initial_effect(c)
+	Era.MachineEnd(c)
 	c:EnableReviveLimit()
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	aux.AddFusionProcMix(c,true,true,c39907.mat1,c39907.mat2,c39907.mat2)
@@ -90,6 +91,7 @@ function c39907.exsop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.Release(g1,REASON_EFFECT)==3 and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0 then
 		if Duel.SpecialSummon(c,0,tp,tp,true,false,POS_FACEUP)>0 then
 			c:CompleteProcedure()
+			if tc:GetFlagEffect(ERA_FLAG_ORIGIN_CODE)>0 then Era.MachineIntake(c,tc) end
 		end
 	end
 end
@@ -115,13 +117,15 @@ function c39907.revtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 		and Duel.IsExistingTarget(c39907.revfilter,tp,LOCATION_GRAVE,0,1,nil,e,tp) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local g=Duel.SelectTarget(tp,c39907.revfilter,tp,LOCATION_GRAVE,0,1,1,nil,e,tp)
+	e:SetLabelObject(e:GetHandler():GetBattleTarget())
 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,g,1,0,0)
 end
 function c39907.revop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local tc=Duel.GetFirstTarget()
 	if tc and tc:IsRelateToEffect(e) and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
-		Era.Trigger(c,"restore",tc,0,c)
+		local defeated=e:GetLabelObject()
+		if defeated then Era.Trigger(c,"restore",defeated,0,c) end
 	end
 end
 function c39907.rmfem(c)

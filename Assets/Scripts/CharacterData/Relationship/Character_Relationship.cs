@@ -946,6 +946,20 @@ public class Character_Relationship
     [JsonIgnore] public string TargetBaseID { get { return targetBaseID; } }
     [JsonIgnore] public string TargetRaceID { get { return targetRaceID; } }
     [JsonProperty] float[] relationshipScores = new float[5] { 0f, 0f, 0f, 0f, 0f };
+
+    [System.Runtime.Serialization.OnDeserialized]
+    void OnDeserialized(System.Runtime.Serialization.StreamingContext context)
+    {
+        FloorScores(relationshipScores);
+    }
+
+    internal static void FloorScores(float[] scores)
+    {
+        if (scores == null) return;
+        for (int i = 0; i < scores.Length; i++)
+            if (scores[i] < 0 && !float.IsInfinity(scores[i])) scores[i] = 0;
+    }
+
     [JsonIgnore]
     protected int relationshipScoresSum { get
         {
@@ -1001,7 +1015,7 @@ public class Character_Relationship
     {
         get
         {
-            return Trust_Base + Trust_Bonus;
+            return Math.Max(0f, Trust_Base + Trust_Bonus);
         }
     }
     [JsonIgnore]
@@ -1057,7 +1071,7 @@ public class Character_Relationship
     {
         get
         {
-            return Fear_Base + Fear_Bonus;
+            return Math.Max(0f, Fear_Base + Fear_Bonus);
         }
     }
     protected float Fear_Mult
@@ -1112,7 +1126,7 @@ public class Character_Relationship
     {
         get
         {
-            return Badwill_Base + Badwill_Bonus;
+            return Math.Max(0f, Badwill_Base + Badwill_Bonus);
         }
     }
 
@@ -1221,7 +1235,7 @@ public class Character_Relationship
     {
         get
         {
-           return Goodwill_Base + Goodwill_Bonus;
+            return Math.Max(0f, Goodwill_Base + Goodwill_Bonus);
         }
     }
 
@@ -1277,7 +1291,7 @@ public class Character_Relationship
     {
         get
         {
-            return Desire_Base + Desire_Bonus;
+            return Math.Max(0f, Desire_Base + Desire_Bonus);
         }
     }
 
@@ -1523,29 +1537,21 @@ public class Character_Relationship
 
     internal void RestoreInheritedTrust(float trust)
     {
-        relationshipScores[(int)RelationshipScoreType.Trust] = trust;
+        relationshipScores[(int)RelationshipScoreType.Trust] = Math.Max(0f, trust);
         _debugScoreTooltip.Clear();
         Manager?.MarkMoodletsDirty();
     }
 
     public void ModRelationValue(RelationshipScoreType type, float value, bool silent = true)
     {
-        if (type == RelationshipScoreType.Goodwill || type == RelationshipScoreType.Badwill)
-        {
-            relationshipScores[(int)type] = Math.Max(0, relationshipScores[(int)type] + value);
-        }
-        else if (type == RelationshipScoreType.Trust)
+        float current = relationshipScores[(int)type];
+        float next = current + value;
+        if (type == RelationshipScoreType.Trust && value > 0)
         {
             // Inheritance or a relationship downgrade can leave Trust above the current cap.
-            float current = relationshipScores[(int)type];
-            relationshipScores[(int)type] = value > 0
-                ? Math.Min(current + value, Math.Max(current, TrustCap))
-                : current + value;
+            next = Math.Min(next, Math.Max(current, TrustCap));
         }
-        else
-        {
-            relationshipScores[(int)type] += value;
-        }
+        relationshipScores[(int)type] = Math.Max(0f, next);
 
         _debugScoreTooltip.Clear();
         Manager?.MarkMoodletsDirty();   // Trust/Fear, Goodwill/Badwill bands drive this owner's moodlets

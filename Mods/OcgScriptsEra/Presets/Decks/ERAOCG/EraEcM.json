@@ -1,0 +1,31 @@
+{
+  "name": "援交伴侣",
+  "ruleset": "NoRules",
+  "signatures": [
+    59690,
+    59691,
+    59694
+  ],
+  "main": [
+    { "id": 59690, "copies": 3 },
+    { "id": 59691, "copies": 3 },
+    { "id": 59692, "copies": 3 },
+    { "id": 59693, "copies": 3 },
+    { "id": 59695, "copies": 2 },
+    { "id": 79720, "copies": 3 },
+    { "id": 79721, "copies": 3 },
+    { "id": 79722, "copies": 3 },
+    { "id": 79723, "copies": 2 },
+    { "id": 79724, "copies": 2 },
+    { "id": 79725, "copies": 3 },
+    { "id": 79726, "copies": 2 },
+    { "id": 79727, "copies": 2 },
+    { "id": 34541940, "copies": 2 },
+    { "id": 97434754, "copies": 2 },
+    { "id": 14558127, "copies": 2 }
+  ],
+  "extra": [
+    { "id": 59694, "copies": 3 },
+    { "id": 34755994, "copies": 2 }
+  ]
+}

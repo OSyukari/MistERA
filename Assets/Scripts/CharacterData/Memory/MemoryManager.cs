@@ -778,7 +778,7 @@ public class MemoryManager
         List<string> selfTags, targetTags;
         Memory_Attitude attitude;
         List<int> targets = new List<int>();
-        foreach(var i in ep.Actors) if (i != Owner) targets.Add(i.RefID);
+        foreach(var i in ep.Actors) if (i != Owner) targets.Add(i.SocialIdentity.RefID);
         bool isDoer = false;
         string description = ep.Package.DescriptionText(Owner.RefID);
 
@@ -820,7 +820,7 @@ public class MemoryManager
         var roomRef = ep == null || ep.Package == null ? -1 : ep.Package.RoomKey;
         var jobDesc = ep == null || ep.Package == null || ep.Package.job == null || !ep.job.MemoryEntrySoftMerge ? "" : ep.Package.job.GetJobDescription(Owner.RefID);
 
-        MemInstance memInstance = new MemInstance(targets, targetTags, ep.targetCOM == null ? "" : ep.targetCOM.ID, ep.VariantID, ep.Master == null ? -1 : ep.Master.RefID, isDoer, interrupted ? Memory_Response.Interrupted : ep.Response, attitude, description);
+        MemInstance memInstance = new MemInstance(targets, targetTags, ep.targetCOM == null ? "" : ep.targetCOM.ID, ep.VariantID, ep.Master == null ? -1 : ep.Master.SocialIdentity.RefID, isDoer, interrupted ? Memory_Response.Interrupted : ep.Response, attitude, description);
         if (memInstance.response == Memory_Response.None) Debug.LogError($"Logging Null response memory on {Owner.FirstName} about {memInstance.description}");
 
         if ((ep.Response == Memory_Response.Accept || ep.Response >= Memory_Response.Success) && ep.targetCOM != null && ep.targetCOM.DifficultyCheck != null)
@@ -829,7 +829,8 @@ public class MemoryManager
             memInstance.AddMoodletScore(dc.moodMod, dc.stressMod, dc.lustMod);
         }
 
-        Memory_Entry entry = new Memory_Entry(Owner, job, roomRef, selfTags, memInstance, jobDesc, memDuration, true);
+        var identity = Owner.SocialIdentity;
+        Memory_Entry entry = new Memory_Entry(identity, job, roomRef, selfTags, memInstance, jobDesc, memDuration, true);
         // job resolves through jobRefID and is null once the job is gone (or for job-less packages)
         var jobStartTime = job == null ? DateTime.MinValue : job.GetActorLastJoinTime(Owner.RefID);
         entry.StartTime = ep.Package.StartTime < jobStartTime ? jobStartTime : ep.Package.StartTime;
@@ -844,7 +845,7 @@ public class MemoryManager
             entry.MergeWithAll = mergeWithAll;
         }
 
-        return StoreOrMerge(entry);
+        return identity.Memory.StoreOrMerge(entry);
     }
 
 

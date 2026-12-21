@@ -12,7 +12,8 @@
             "name": "Shaddoll Squamata",
             "type": "Effect Monster",
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Flip"
             ],
             "archetype": "Shaddoll",
             "race": "Spellcaster",
@@ -53,7 +54,8 @@
             "name": "Shaddoll Hedgehog",
             "type": "Effect Monster",
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Flip"
             ],
             "archetype": "Shaddoll",
             "race": "Spellcaster",
@@ -96,7 +98,8 @@
             "name": "Shaddoll Beast",
             "type": "Effect Monster",
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Flip"
             ],
             "archetype": "Shaddoll",
             "race": "Spellcaster",
@@ -129,7 +132,8 @@
             "name": "Shaddoll Dragon",
             "type": "Effect Monster",
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Flip"
             ],
             "archetype": "Shaddoll",
             "race": "Spellcaster",
@@ -168,7 +172,8 @@
             "name": "Shaddoll Falco",
             "type": "Effect Monster",
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Flip"
             ],
             "archetype": "Shaddoll",
             "race": "Spellcaster",
@@ -206,7 +211,8 @@
             "race": "Normal",
             "tags": [
               "FusionSpell",
-              "Shaddoll"
+              "Shaddoll",
+              "PolymerizationFusion"
             ],
             "archetype": "Shaddoll",
             "abilities": [
@@ -243,7 +249,8 @@
             "race": "Quick-Play",
             "tags": [
               "Shaddoll",
-              "FusionSpell"
+              "FusionSpell",
+              "PolymerizationFusion"
             ],
             "archetype": "Shaddoll",
             "abilities": [
@@ -283,7 +290,8 @@
             "name": "El Shaddoll Winda",
             "type": "Fusion Monster",
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Winda"
             ],
             "archetype": "Shaddoll",
             "race": "Spellcaster",
@@ -356,6 +364,8 @@
           },
           {
             "id": 20366274,
+            "eraSourceLinks": [1832],
+            "eraCharacter": "era_duel_1832",
             "ocgId": 20366274,
             "eraocgId": 41832,
             "category": 1034,
@@ -471,6 +481,7 @@
           },
           {
             "id": 32467459,
+            "eraSourceLinks": [1830],
             "ocgId": 32467459,
             "eraCharacter": "era_duel_1830",
             "eraocgId": 41830,
@@ -483,7 +494,8 @@
             "def": 1000,
             "level": 10,
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Winda"
             ],
             "archetype": "Shaddoll",
             "eraGender": "Female",
@@ -526,7 +538,8 @@
             "def": 2000,
             "level": 6,
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Ariel"
             ],
             "archetype": "Shaddoll",
             "eraGender": "Female",
@@ -597,6 +610,8 @@
           },
           {
             "id": 74822425,
+            "eraSourceLinks": [1832],
+            "eraCharacter": "era_duel_1832",
             "ocgId": 74822425,
             "eraocgId": 46832,
             "name": "El Shaddoll Shekhinaga",
@@ -675,6 +690,8 @@
           },
           {
             "id": 8852158,
+            "eraSourceLinks": [1821],
+            "eraCharacter": "era_duel_1821",
             "ocgId": 8852158,
             "eraocgId": 16821,
             "category": 2064,
@@ -757,6 +774,8 @@
           },
           {
             "id": 51023024,
+            "eraSourceLinks": [1821],
+            "eraCharacter": "era_duel_1821",
             "ocgId": 51023024,
             "eraocgId": 11821,
             "category": 262144,
@@ -768,7 +787,8 @@
             "def": 1000,
             "level": 3,
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Flip"
             ],
             "archetype": "Shaddoll",
             "eraGender": "Female",
@@ -847,13 +867,16 @@
             "def": 1950,
             "level": 7,
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Flip"
             ],
             "archetype": "Shaddoll",
             "abilities": []
           },
           {
             "id": 97518132,
+            "eraSourceLinks": [1831],
+            "eraCharacter": "era_duel_1831",
             "ocgId": 97518132,
             "eraocgId": 11831,
             "category": 262148,
@@ -865,7 +888,9 @@
             "def": 1800,
             "level": 4,
             "tags": [
-              "Shaddoll"
+              "Shaddoll",
+              "Ariel",
+              "Flip"
             ],
             "archetype": "Shaddoll",
             "eraGender": "Female",

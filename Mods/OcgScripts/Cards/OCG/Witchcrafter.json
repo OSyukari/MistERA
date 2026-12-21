@@ -386,7 +386,9 @@
       ]
     },
     {
-      "id": 9603252, "ocgId": 9603252, "eraocgId": 42041, "category": 1311747,
+      "id": 9603252,
+      "eraSourceLinks": [2041],
+      "eraCharacter": "era_duel_2041", "ocgId": 9603252, "eraocgId": 42041, "category": 1311747,
       "eraGender": "Female",
       "alternateArt": [9603253],
       "name": "Witchcrafter Vice-Madame",
@@ -555,7 +557,7 @@
       "name": "Witchcrafter Confusion Confession",
       "type": "Spell Card",
       "race": "Normal",
-      "tags": ["Witchcrafter", "FusionSpell"],
+      "tags": ["Witchcrafter", "FusionSpell", "PolymerizationFusion"],
       "abilities": [
         {
           "id": "fuse",

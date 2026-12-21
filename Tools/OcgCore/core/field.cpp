@@ -822,7 +822,7 @@ uint32_t field::get_linked_zone(int32_t playerid) {
 }
 uint32_t field::get_rule_zone_fromex(int32_t playerid, card* pcard) {
 	if(core.duel_rule >= NEW_MASTER_RULE) {
-		if(core.duel_rule >= MASTER_RULE_2020 && pcard && (pcard->data.type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ))
+		if(core.duel_rule >= MASTER_RULE_2020 && pcard && (pcard->data.type & (TYPE_FUSION | TYPE_SYNCHRO | TYPE_XYZ | TYPE_HYPERDIMENSION))
 			&& (pcard->is_position(POS_FACEDOWN) || !(pcard->data.type & TYPE_PENDULUM)))
 			return 0x7f;
 		else

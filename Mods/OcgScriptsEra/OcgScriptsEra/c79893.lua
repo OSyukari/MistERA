@@ -1,5 +1,14 @@
 --ィークギア・プリズンキャッスル (MadMachine Prison Castle)
 function c79893.initial_effect(c)
+	local attack=Effect.CreateEffect(c)
+	attack:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	attack:SetRange(LOCATION_SZONE)
+	attack:SetCode(EVENT_ATTACK_ANNOUNCE)
+	attack:SetOperation(function(e,tp)
+		local a=Duel.GetAttacker()
+		if a and a:IsControler(1-tp) then Era.Trigger(e:GetHandler(),"attack",a,0,e:GetHandler()) end
+	end)
+	c:RegisterEffect(attack)
 	c:EnableCounterPermit(COUNTER_MADMACHINE_CASTLE,LOCATION_SZONE)
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	--① Activate (HOPT): optionally banish 1 Female from your field or either GY -> place Castle Counters = its Level
@@ -99,10 +108,12 @@ function c79893.sprop(e,tp,eg,ep,ev,re,r,rp)
 	local doer=Era.MadMachineDoer(tp,c)
 	local g=Duel.GetMatchingGroup(function(tc) return tc:IsFaceup() and Era.IsGendered(tc) end,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
 	for tc in aux.Next(g) do
-		Era.SetAroused(tc,c,nil,tc:IsSetCard(SET_MAD_MACHINE),doer)
 		Era.AddAphrodisiacCounter(tc,c,1,doer)
 	end
 	c:AddCounter(COUNTER_MADMACHINE_CASTLE,1)
+	for tc in aux.Next(g) do
+		Era.SetAroused(tc,c,nil,tc:IsSetCard(SET_MAD_MACHINE),doer)
+	end
 	if #g>0 then
 		Era.Trigger(c,"spread",g,c:GetCounter(COUNTER_MADMACHINE_CASTLE),doer)
 	end

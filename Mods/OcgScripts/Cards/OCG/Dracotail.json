@@ -746,7 +746,9 @@
             ]
           },
           {
-            "id": 33760966, "ocgId": 33760966, "eraocgId": 42235, "category": 262160,
+            "id": 33760966,
+            "eraSourceLinks": [2235],
+            "eraCharacter": "era_duel_2235", "ocgId": 33760966, "eraocgId": 42235, "category": 262160,
             "eraGender": "Male",
             "name": "Dracotail Arthalion",
             "type": "Fusion Monster",
@@ -833,7 +835,9 @@
             ]
           },
           {
-            "id": 79755671, "ocgId": 79755671, "eraocgId": 42236, "category": 262147,
+            "id": 79755671,
+            "eraSourceLinks": [2236],
+            "eraCharacter": "era_duel_2236", "ocgId": 79755671, "eraocgId": 42236, "category": 262147,
             "eraGender": "Female",
             "name": "Dracotail Gulamel",
             "type": "Fusion Monster",
@@ -913,7 +917,9 @@
             ]
           },
           {
-            "id": 42125140, "ocgId": 42125140, "eraocgId": 42237, "category": 263200,
+            "id": 42125140,
+            "eraSourceLinks": [2237],
+            "eraCharacter": "era_duel_2237", "ocgId": 42125140, "eraocgId": 42237, "category": 263200,
             "name": "Dracotail Shaulas",
             "type": "Fusion Monster",
             "tags": [

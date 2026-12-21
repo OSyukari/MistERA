@@ -56,6 +56,7 @@
           },
           {
             "id": 59667,
+            "eraOutfitTags": ["dealer"],
             "eraocgId": 59667,
             "eraLinks": [
               2075
@@ -86,6 +87,7 @@
           },
           {
             "id": 59668,
+            "eraOutfitTags": ["dealer"],
             "eraocgId": 59668,
             "eraLinks": [
               2076
@@ -116,6 +118,7 @@
           },
           {
             "id": 59669,
+            "eraCharacter": "era_duel_2075",
             "eraocgId": 59669,
             "eraLinks": [
               2075,
@@ -230,7 +233,7 @@
             "archetype": "EvilWin",
             "tags": [
               "EvilWin",
-              "Evil",
+              "Live",
               "E.R.A"
             ],
             "desc": "You can only activate 1 \"Double Up★Challenge\" per turn. (1) During the Main Phase, if you control a \"Ki-sikil\" or \"Lil-la\" monster: Choose \"Ki-sikil\", \"Lil-la\", or both (among those you control), roll a six-sided die and toss a coin to spend Bonus Time with the chosen partner(s). If Heads and the die is 3+ (or Tails and the die is 5+), you satisfy the chosen partner(s) and for the rest of this Duel, once per turn, you can apply the following to your \"Live☆Win\" card effect:\n● Ki-sikil satisfied: Treat 1 Tails coin toss as Heads.\n● Lil-la satisfied: Treat all die rolls of 3 or lower as 7.\nIf Heads and the die is 5+, you are drained and take 1000 damage.",

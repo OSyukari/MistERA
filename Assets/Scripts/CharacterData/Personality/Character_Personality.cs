@@ -441,6 +441,10 @@ public class Character_Personality
     /// requireCOMStrongVariant lines there apply, the upgrade being the strong round (EvaluationPackage.isStrongP).
     /// </summary>
     public MessageCollect_KojoEntry GetKOJOMessage(KojoCollector kol)
+        => kol.ActionVoice(this)?.ResolveActionKojo(kol);
+
+    // Select the speaker once. Upgrade and personality fallbacks must stay in that chain.
+    MessageCollect_KojoEntry ResolveActionKojo(KojoCollector kol)
     {
         if (kol.Owner.RefID != 0 && kol.kojoFallbackKeys != null && kol.kojoFallbackKeys.Count > 0)
         {
@@ -465,7 +469,7 @@ public class Character_Personality
         if (com == null || !com.IsUpgrade) return message;
         var upgradeID = kol.eventID;
         kol.eventID = com.upgradeFrom;
-        var parentMessage = GetKOJOMessage(kol);
+        var parentMessage = ResolveActionKojo(kol);
         if (HasKojoText(parentMessage)) return parentMessage;
         kol.eventID = upgradeID;
         return message;
@@ -558,7 +562,7 @@ public class Character_Personality
                     if (parentMessage != null || Fallback == null) return parentMessage;
                     // no branch matched: the fallback personality answers, from the command itself
                     kol.eventID = backup;
-                    return Fallback.GetKOJOMessage(kol);
+                    return Fallback.ResolveActionKojo(kol);
                 }
                 else
                 {
@@ -566,14 +570,14 @@ public class Character_Personality
                 }
             }
 
-            if (this.Fallback != null) return Fallback.GetKOJOMessage(kol);
+            if (this.Fallback != null) return Fallback.ResolveActionKojo(kol);
             else if (scr_System_CentralControl.current.LogPrefs.DLog_UnimplementedKojo) Debug.Log("Personality [" + this.DisplayName + "] unimplemented event response for [" + kol.eventID + "] and for target [" + kol.Target.FirstName + "]");
             return null;
         }
         if (!entries[key].Validate(kol.Owner))
         {
             if (scr_System_CentralControl.current.LogPrefs.DLog_KojoEvents) Debug.Log($"Character_Personality GetKOJOMessage evID[{kol.eventID}{kol.suffix}] [{(kol.Owner.FirstName)}{(kol.Target == null ? "" : $" -> {kol.Target.FirstName}")}] self validation failed");
-            return Fallback != null ? Fallback.GetKOJOMessage(kol) : null;
+            return Fallback != null ? Fallback.ResolveActionKojo(kol) : null;
         }
 
         var eventID = entries[key].CheckRedirect(key);
@@ -582,7 +586,7 @@ public class Character_Personality
 
         var message = entries[eventID].GetResponse(kol);
         // an own entry with no matching branch doesn't silence the fallback personality
-        if (message == null && Fallback != null) return Fallback.GetKOJOMessage(kol);
+        if (message == null && Fallback != null) return Fallback.ResolveActionKojo(kol);
         return message;
     }
 

@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using MistEra.Duels;
+using MistEra.Duels.Ocg;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -235,12 +236,13 @@ public class CardDefinitionTests
                 new PointerEventData(null) { button = PointerEventData.InputButton.Left },
                 ExecuteEvents.pointerClickHandler);
         }
+        string Caption(string text) => System.Text.RegularExpressions.Regex.Replace(text, "<[^>]+>", "");
         void Check(int selected)
         {
             for (int i = 0; i < buttons.Length; i++)
             {
                 Assert.IsTrue(buttons[i].gameObject.activeInHierarchy);
-                Assert.AreEqual(DuelCatalog.Current.Fields.Label(keys[i]), buttons[i].Text.text);
+                Assert.AreEqual("[" + fields.Label(keys[i]) + "]", Caption(buttons[i].Text.text));
                 Assert.AreEqual(i == selected, buttons[i].IsToggled, keys[i]);
             }
             if (selected < 0)
@@ -248,7 +250,7 @@ public class CardDefinitionTests
                 CollectionAssert.AreEquivalent(unfiltered, VisibleIds());
                 return;
             }
-            Assert.AreEqual(buttons[selected].Text.text, f.seriesSelectedLabel.replaceText);
+            Assert.AreEqual(fields.Label(keys[selected]), f.seriesSelectedLabel.replaceText);
             string key = keys[selected];
             var expected = unfiltered.Where(id => fields.Members(id).Contains(key) ||
                 fields.References(id).Contains(key) || fields.Exclusions(id).Contains(key));
@@ -269,6 +271,15 @@ public class CardDefinitionTests
             }
             Click(f.closeFiltersButton);
             Click(builder.editorSection.filtersButton);
+            Check(2);
+            Assert.IsTrue(f.TryGetSection("Rank", out var rank));
+            string rankTitle = rank.titleLabel.replaceText;
+            scr_SelectableText RankOption() => rank.optionsContainer.GetComponentsInChildren<scr_SelectableText>()
+                .Single(b => Caption(b.Text.text) == "[2]");
+            Click(RankOption());
+            Assert.AreNotEqual(rankTitle, rank.titleLabel.replaceText);
+            Click(RankOption());
+            Assert.AreEqual(rankTitle, rank.titleLabel.replaceText);
             Check(2);
             Click(buttons[2]);
             Check(-1);
@@ -1428,6 +1439,391 @@ public class CardDefinitionTests
                 grave = ReadField("grave"), monsters = ReadField("monsters"), layout = ReadField("layout")
             });
         }).ToArray();
+    }
+
+    static void CheckPortableMonsters(DeckCatalog catalog)
+    {
+        const int raye = 26077387;
+        var deck = new JObject
+        {
+            ["main"] = new JArray(new JObject { ["id"] = raye, ["copies"] = 1 },
+                Edited("LIGHT", "Dragon"), Edited("WATER", "Machine")),
+            ["extra"] = new JArray()
+        };
+        JObject Edited(string attribute, string race) => new JObject
+        {
+            ["id"] = raye, ["copies"] = 1, ["uuid"] = System.Guid.NewGuid().ToString("D"),
+            ["overrides"] = new JObject { ["attribute"] = attribute, ["race"] = race }
+        };
+        var draft = catalog.Preview(deck.ToString());
+        var json = draft.Json();
+        Assert.AreEqual(3, draft.Main);
+        var original = catalog.AllCards.Single(c => c.id == raye);
+        Assert.IsFalse(draft.CanAdd(original));
+        Assert.AreEqual(CardAttribute.DARK, original.attribute);
+        Assert.AreEqual("Warrior", original.race);
+        var slots = (JArray)JObject.Parse(json)["main"];
+        Assert.IsTrue(slots.All(slot => (int)slot["id"] == raye));
+        Assert.AreEqual(2, slots.Count(slot => slot["uuid"] != null));
+        Assert.AreEqual(json, catalog.Preview(json).Json());
+        var cards = catalog.FromJson(json).data.Where(c => c.copies > 0).OrderBy(c => c.attribute).ToArray();
+        Assert.AreEqual(3, cards.Length);
+        Assert.AreEqual(3, cards.Select(c => c.id).Distinct().Count());
+        OcgLibrary.InitializeDefault(Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Data"));
+        using var duel = OcgDuel.Create(492);
+        for (int i = 0; i < cards.Length; ++i)
+        {
+            Assert.IsTrue(OcgDuelHost.Supports((uint)cards[i].id));
+            duel.AddCard((uint)cards[i].id, 0, 0, OcgLocation.MZone, i, OcgPosition.FaceUpAttack);
+        }
+        var board = new OcgBoard();
+        board.Read(duel);
+        for (int i = 0; i < cards.Length; ++i)
+        {
+            var actual = board.Players[0].MZone[i];
+            Assert.AreEqual((uint)cards[i].id, actual.Code);
+            Assert.AreEqual(1500, actual.Attack);
+            Assert.AreEqual(new uint[] { 32, 2, 16 }[i], actual.Attribute);
+            Assert.AreNotEqual(0u, actual.Race & new uint[] { 1, 32, 8192 }[i]);
+        }
+    }
+
+    static void CheckPlayerCard(DeckCatalog catalog)
+    {
+        var player = catalog.AllCards.Single(c => c.id == DeckCatalog.PlayerCardId);
+        Assert.AreEqual("Normal Monster", player.type);
+        var draft = new DuelDecks.Draft { Ruleset = DuelDecks.Ruleset.NoRules };
+        Assert.IsTrue(draft.Add(player));
+        Assert.IsFalse(draft.CanAdd(player));
+        var entry = (JObject)JObject.Parse(draft.Json())["main"][0];
+        Assert.AreEqual(9990, (int)entry["id"]);
+        Assert.AreEqual(2, entry.Count, "Player details must stay out of portable decks.");
+        Assert.Throws<JsonSerializationException>(() =>
+            catalog.FromJson(@"{""main"":[{""id"":9990,""copies"":1}],""extra"":[],""side"":[{""id"":9990,""copies"":1}]}"));
+        var instance = new CardInstance(9990);
+        instance.overrides.attribute = "LIGHT";
+        instance.overrides.race = "Dragon";
+        instance.overrides.atk = 0;
+        instance.overrides.def = 9999;
+        instance.overrides.level = 12;
+        instance.overrides.tuner = true;
+        var saved = JObject.FromObject(instance);
+        Assert.IsNull(saved["uuid"]);
+        var loaded = saved.ToObject<CardInstance>();
+        Assert.AreEqual(9990, loaded.baseCardId);
+        Assert.AreEqual("Dragon", loaded.overrides.race);
+        Assert.AreEqual("LIGHT", loaded.overrides.attribute);
+        Assert.AreEqual(0, loaded.overrides.atk);
+        Assert.AreEqual(9999, loaded.overrides.def);
+        Assert.AreEqual(12, loaded.overrides.level);
+        Assert.IsTrue(loaded.overrides.tuner.Value);
+        Assert.AreEqual("Warrior", player.race);
+    }
+
+    [Test]
+    public void PlayerAndPortableCards()
+    {
+        var tournament = DuelCatalog.Current;
+        CheckPlayerCard(tournament);
+        CardConflictChecks.Run(copy => RunDeckScreen((builder, draft) =>
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var type = typeof(scr_Menu_DuelCanvas);
+            var page = type.GetField("builderPage", flags);
+            page.SetValue(builder, System.Enum.Parse(page.FieldType, "Deck"));
+            type.GetMethod("SelectBuilderPage", flags).Invoke(builder, null);
+            var side = builder.sidebarSection;
+            side.builderDetailsContent.gameObject.SetActive(true);
+            var info = builder.infoSection;
+            var usage = CardConflicts.GetUsage(copy.id);
+            Assert.IsNotEmpty(usage.Decks);
+            Assert.IsTrue(draft.Add(copy));
+            void Draw(CardsDB.CardInfo card) =>
+                type.GetMethod("DrawCopyActions", flags).Invoke(builder, new object[] { card });
+            var original = tournament.AllCards.Single(c => c.id == CustomCards.BaseId(copy.id));
+            foreach (bool initial in new[] { false, true })
+            {
+                side.deleteCopy.gameObject.SetActive(initial);
+                Draw(copy);
+                Assert.IsTrue(side.deleteCopy.gameObject.activeInHierarchy);
+                var hint = side.deleteCopy.GetCustomTooltip();
+                StringAssert.Contains("替换为原卡", hint);
+                StringAssert.Contains("当前草稿「Original」× 1", hint);
+                foreach (var deck in usage.Decks)
+                    StringAssert.Contains(deck.name + (deck.copies == 0 ? "（仅引用）" : " × " + deck.copies), hint);
+                side.deleteCopy.OnPointerClick(new PointerEventData(null) { pointerId = -1 });
+                Assert.IsTrue(info.namePaneRoot.gameObject.activeInHierarchy);
+                Assert.IsFalse(info.copyNameInput.gameObject.activeSelf);
+                Assert.IsFalse(info.cardStatsRoot.gameObject.activeSelf);
+                Assert.IsFalse(info.firstChoice.gameObject.activeSelf);
+                StringAssert.Contains("替换为原卡", info.confirmNameButton.GetCustomTooltip());
+                info.closeNameButton.OnPointerClick(new PointerEventData(null) { pointerId = -1 });
+                Assert.IsFalse(info.namePaneRoot.gameObject.activeSelf);
+                Assert.AreEqual(1, draft.Count(copy.id));
+                Assert.AreSame(usage, CardConflicts.GetUsage(copy.id));
+                Draw(original);
+                Assert.IsFalse(side.deleteCopy.gameObject.activeSelf);
+                Draw(tournament.AllCards.Single(c => c.id == DeckCatalog.PlayerCardId));
+                Assert.IsFalse(side.deleteCopy.gameObject.activeSelf);
+            }
+            Assert.IsTrue(draft.Remove(copy.id));
+            var alternative = new DuelDecks.Goal();
+            alternative.Placements.Add(new DuelDecks.Requirement { CardId = copy.id });
+            var goal = new DuelDecks.Goal();
+            goal.Alternatives.Add(alternative);
+            draft.Goals.Add(goal);
+            Draw(copy);
+            StringAssert.Contains("当前草稿（仅引用）", side.deleteCopy.GetCustomTooltip());
+            draft.Goals.Clear();
+
+            // Exercise confirmation with an independent copy in the temporary library.
+            // Suppress the campaign redraw on this EditMode host.
+            type.GetField("rendering", flags).SetValue(builder, true);
+            var extra = CardConflicts.CreateCopy(original.id, new CardOverrides { atk = 2010 });
+            Assert.IsTrue(draft.Add(extra));
+            draft.SetArt(extra.id, 0, false, "custom-art");
+            Draw(original);
+            side.addCopy.OnPointerClick(new PointerEventData(null) { pointerId = -1 });
+            Assert.AreEqual(1, draft.Count(original.id));
+            Draw(extra);
+            side.deleteCopy.OnPointerClick(new PointerEventData(null) { pointerId = -1 });
+            info.confirmNameButton.OnPointerClick(new PointerEventData(null) { pointerId = -1 });
+            Assert.IsFalse(info.namePaneRoot.gameObject.activeSelf);
+            Assert.IsNull(CardConflicts.GetUsage(extra.id));
+            var merged = (DuelDecks.Draft)type.GetField("draft", flags).GetValue(builder);
+            Assert.AreEqual(2, merged.Count(original.id));
+            Assert.AreEqual(0, merged.Count(extra.id));
+            type.GetMethod("UndoDeckEdit", flags).Invoke(builder, null);
+            Assert.AreEqual(1, merged.Count(original.id));
+            Assert.AreEqual("custom-art", merged.Art(original.id, 0, false));
+        }));
+        CheckPortableMonsters(tournament);
+        CheckStatRestrictions(tournament);
+        RunDeckScreen((builder, _) => CheckSplitCatalog(builder, tournament));
+        OcgEraGenericChecks.DuelistMonsterRowsAreLocalAndReplayable();
+        OcgEraGenericChecks.PortableMonsterRowsKeepEffectsAndIndependentStats();
+        OcgEraGenericChecks.Card79672RequiresAnEligibleDuelistAndUsesTheirAttack();
+        new DuelCanvasPrefabChecks().DuelPrefabsHaveCleanScriptsWiredFieldsAndUniqueOptionIds();
+        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/Scenes/GameLoop/Duel/Canvas_DeckBuilder.prefab");
+        var builder = Object.Instantiate(prefab).GetComponent<scr_Menu_DeckBuilder>();
+        try
+        {
+            var info = builder.infoSection;
+            Assert.IsNotNull(builder.resolveCardConflicts);
+            Assert.IsNotNull(builder.GetComponentInChildren<initScript_DeckBuilderSidebar>(true).editCard);
+            foreach (bool initial in new[] { true, false })
+            {
+                foreach (var dropdown in new[] { info.firstChoice, info.secondChoice, info.cardTunerChoice })
+                {
+                    Assert.IsNotNull(dropdown.template);
+                    Assert.IsNotNull(dropdown.template.GetComponentInChildren<UnityEngine.UI.Toggle>(true));
+                    dropdown.gameObject.SetActive(initial);
+                    dropdown.template.gameObject.SetActive(initial);
+                }
+                info.namePaneRoot.gameObject.SetActive(initial);
+                builder.PrepareInitialVisibility();
+                Assert.IsFalse(info.namePaneRoot.gameObject.activeSelf);
+                Assert.IsFalse(info.firstChoice.template.gameObject.activeSelf);
+                Assert.IsFalse(info.secondChoice.template.gameObject.activeSelf);
+                Assert.IsFalse(info.cardTunerChoice.template.gameObject.activeSelf);
+                foreach (var mode in new[] { 1, 2, 0, 2, 1 })
+                {
+                    info.ShowChoices(mode != 0, mode == 2);
+                    Assert.AreEqual(mode != 0, info.firstChoice.gameObject.activeSelf);
+                    Assert.AreEqual(mode != 0, info.secondChoice.gameObject.activeSelf);
+                    Assert.AreEqual(mode == 2, info.splitVariants.gameObject.activeSelf);
+                    Assert.AreEqual(mode == 0, info.copyNameInput.gameObject.activeSelf);
+                    Assert.AreEqual(mode == 1, info.cardStatsRoot.gameObject.activeSelf);
+                    Assert.AreEqual(mode == 1, info.cardTunerChoice.gameObject.activeSelf);
+                    foreach (var input in new[] { info.cardAtkInput, info.cardDefInput, info.cardLevelInput })
+                    {
+                        Assert.AreEqual(mode == 1, input.gameObject.activeSelf);
+                        Assert.IsNotNull(input.placeholder);
+                        Assert.IsNotNull(input.textComponent);
+                    }
+                }
+            }
+        }
+        finally { Object.DestroyImmediate(builder.gameObject); }
+    }
+
+    static void CheckStatRestrictions(DeckCatalog catalog)
+    {
+        var link = catalog.AllCards.First(c => c.type == "Link Monster");
+        var xyz = catalog.AllCards.First(c => c.type == "XYZ Monster");
+        void Invalid(int id, string field, JToken value)
+        {
+            var entry = new JObject { ["id"] = id, ["copies"] = 1, ["uuid"] = System.Guid.NewGuid().ToString(),
+                ["overrides"] = new JObject { [field] = value } };
+            var deck = new JObject { ["main"] = new JArray(), ["extra"] = new JArray() };
+            ((JArray)deck[id == 26077387 ? "main" : "extra"]).Add(entry);
+            Assert.Throws<JsonSerializationException>(() => catalog.Preview(deck.ToString()), field);
+        }
+        foreach (var card in new[] { link, xyz })
+        {
+            Invalid(card.id, "level", 3);
+            Invalid(card.id, "tuner", true);
+        }
+        Invalid(link.id, "def", 0);
+        Invalid(26077387, "level", 0);
+        Invalid(26077387, "level", 13);
+        Invalid(26077387, "atk", 10000);
+        Invalid(26077387, "def", -1);
+        Invalid(26077387, "atk", "1500");
+        Invalid(26077387, "tuner", 1);
+    }
+
+    static void CheckSplitCatalog(scr_Menu_DeckBuilder builder, DeckCatalog catalog)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var type = typeof(scr_Menu_DuelCanvas);
+        type.GetField("cardPage", flags).SetValue(builder, builder.gameObject);
+        var page = type.GetField("builderPage", flags);
+        page.SetValue(builder, System.Enum.Parse(page.FieldType, "Deck"));
+        type.GetMethod("SelectBuilderPage", flags).Invoke(builder, null);
+        var ed = builder.editorSection;
+        var custom = ed.customCatalog;
+        var regular = ed.regularCatalog;
+        Assert.AreSame(ed.catalogContent, custom.parent);
+        Assert.AreSame(ed.catalogContent, regular.parent);
+        Assert.AreEqual(0, custom.GetSiblingIndex());
+        Assert.AreEqual(1, regular.GetSiblingIndex());
+        foreach (var rect in new[] { custom, regular })
+        {
+            Assert.IsNotNull(rect.GetComponent<Canvas>());
+            Assert.IsNotNull(rect.GetComponent<UnityEngine.UI.GraphicRaycaster>());
+        }
+        var player = catalog.AllCards.Single(c => c.id == 9990);
+        var original = catalog.AllCards.Single(c => c.id == 26077387);
+        var edited = catalog.FromJson(@"{""main"":[{""id"":26077387,""copies"":1,
+            ""uuid"":""ccd44a16-74d2-433c-8f22-6aa0c63f0275"",""overrides"":{""race"":""Dragon""}}],""extra"":[]}")
+            .data.Single(c => c.copies > 0);
+        var filters = (System.Collections.IDictionary)type.GetField("conditions", flags).GetValue(builder);
+        filters.Add(System.Enum.Parse(type.GetNestedType("CardFilter", BindingFlags.NonPublic), "Series"),
+            new HashSet<string>(catalog.Fields.Members(original.id)));
+        Assert.IsTrue((bool)type.GetMethod("MatchesCardFilters", BindingFlags.Static | BindingFlags.NonPublic)
+            .Invoke(null, new object[] { edited, catalog, filters }));
+        filters.Clear();
+        var bind = type.GetMethod("BindBuilderGrid", flags);
+        void Bind(params CardsDB.CardInfo[] cards) =>
+            bind.Invoke(builder, new object[] { cards.ToList(), true, true });
+        // The EditMode host has no screen layout pass. Size the column using the
+        // prefab's reference canvas, then lay out its nested viewport.
+        var column = (RectTransform)ed.catalogPane.parent.parent;
+        var reference = builder.GetComponent<UnityEngine.UI.CanvasScaler>().referenceResolution;
+        column.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, reference.x * (column.anchorMax.x - column.anchorMin.x));
+        column.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, reference.y);
+        UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(column);
+        Assert.Greater(ed.catalogPane.rect.width, 0);
+        Assert.Greater(ed.catalogPane.rect.height, 0);
+        foreach (bool initial in new[] { false, true })
+        {
+            custom.gameObject.SetActive(initial);
+            regular.gameObject.SetActive(initial);
+            Bind(original, edited, player);
+            var section = type.GetField("customGrid", flags).GetValue(builder);
+            CollectionAssert.AreEqual(new[] { player, edited },
+                (List<CardsDB.CardInfo>)section.GetType().GetField("cards", flags).GetValue(section));
+            Assert.IsTrue(custom.gameObject.activeInHierarchy && regular.gameObject.activeInHierarchy);
+            Assert.AreEqual(custom.rect.height + regular.rect.height, ed.catalogContent.rect.height, 0.1f);
+            Assert.AreEqual(-custom.rect.height, regular.anchoredPosition.y, 0.1f);
+            Bind(original);
+            Assert.IsFalse(custom.gameObject.activeSelf);
+            Assert.AreEqual(0, regular.anchoredPosition.y, 0.1f);
+            Bind(player);
+            Assert.IsFalse(regular.gameObject.activeSelf);
+            Assert.AreEqual(custom.rect.height, ed.catalogContent.rect.height, 0.1f);
+        }
+        Bind(Enumerable.Repeat(edited, 300).Append(original).ToArray());
+        Assert.Less(custom.childCount, 300);
+        ed.catalogContent.anchoredPosition = Vector2.up * (ed.catalogContent.rect.height - ed.catalogPane.rect.height);
+        type.GetMethod("UpdateBuilderGrid", flags).Invoke(builder, null);
+        Assert.IsTrue(regular.GetChild(0).gameObject.activeInHierarchy);
+        Assert.Less(custom.childCount, 300);
+        Bind(player);
+        Assert.AreEqual(0, ed.catalogContent.anchoredPosition.y, 0.1f);
+        CheckPortraitFrame(custom.GetComponentInChildren<DuelCardView>(true), builder.sidebarSection);
+        var open = type.GetMethod("OpenCardEditor", flags);
+        var close = type.GetMethod("CloseCopyName", flags);
+        var info = builder.infoSection;
+        foreach (var monster in new[] { catalog.AllCards.First(c => c.type == "Link Monster"),
+            catalog.AllCards.First(c => c.type == "XYZ Monster"), edited, original })
+        {
+            open.Invoke(builder, new object[] { monster });
+            Assert.IsTrue(info.cardAtkInput.interactable);
+            Assert.AreEqual(monster.type != "Link Monster", info.cardDefInput.interactable);
+            Assert.AreEqual(monster == edited || monster == original, info.cardLevelInput.interactable);
+            Assert.AreEqual(info.cardLevelInput.interactable, info.cardTunerChoice.interactable);
+            Assert.AreEqual(3, info.cardTunerChoice.options.Count);
+            Assert.IsEmpty(info.cardAtkInput.text);
+            info.cardAtkInput.SetTextWithoutNotify("1111");
+            close.Invoke(builder, null);
+        }
+    }
+
+    static void CheckPortraitFrame(DuelCardView tile, initScript_DeckBuilderSidebar sidebar)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var type = typeof(DuelCardView);
+        var image = new PortraitManager.CharaPortrait_Image
+        {
+            portrait_offset_x = 24, portrait_offset_y = -200, portrait_offset_size = .9f
+        };
+        var texture = new Texture2D(96, 192);
+        var sprite = Sprite.Create(texture, new Rect(0, 0, 96, 192), Vector2.one * .5f);
+        void Check(DuelCardView view, RectTransform picture)
+        {
+            var frame = ((UnityEngine.UI.Image)type.GetField("art", flags).GetValue(view)).rectTransform;
+            Assert.AreEqual(new Vector2(480, 767), frame.rect.size);
+            Assert.IsTrue(frame.GetComponent<UnityEngine.UI.RectMask2D>().enabled);
+            Assert.IsTrue(picture.IsChildOf(frame));
+            Assert.AreEqual(new Vector2(24, -200), picture.anchoredPosition);
+            Assert.AreEqual(.9f, picture.localScale.x, .001f);
+            var available = ((RectTransform)frame.parent).rect.size;
+            var scale = Mathf.Min(available.x / 480, available.y / 767);
+            Assert.Greater(scale, 0);
+            Assert.AreEqual(scale, frame.localScale.x, .001f);
+            Assert.AreEqual(scale, frame.localScale.y, .001f);
+        }
+        try
+        {
+            var still = (UnityEngine.UI.Image)type.GetField("portraitStill", flags).GetValue(tile);
+            var native = new Vector2(640, 1280);
+            type.GetMethod("SetPortraitStill", flags).Invoke(tile, new object[] { sprite, image, native });
+            Assert.AreEqual(native, still.rectTransform.sizeDelta);
+            Check(tile, still.rectTransform);
+            ((RectTransform)tile.transform).sizeDelta *= 2;
+            type.GetMethod("OnRectTransformDimensionsChange", flags).Invoke(tile, null);
+            Check(tile, still.rectTransform);
+            type.GetMethod("SetArt", flags).Invoke(tile, new object[] { sprite, false });
+            Assert.IsFalse(still.gameObject.activeSelf);
+            Assert.IsFalse(still.transform.parent.GetComponent<UnityEngine.UI.RectMask2D>().enabled);
+            Assert.AreEqual(Vector3.one, still.transform.parent.localScale);
+            Assert.IsTrue(still.transform.parent.GetComponent<UnityEngine.UI.AspectRatioFitter>().enabled);
+
+            var box = sidebar.SidebarPortrait;
+            var large = sidebar.sidebarCard.View;
+            // This EditMode host has no screen layout pass for the sidebar.
+            var largeRect = (RectTransform)large.transform;
+            largeRect.GetComponent<UnityEngine.UI.AspectRatioFitter>().enabled = false;
+            largeRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 274);
+            largeRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 400);
+            typeof(scr_CharPortraitBox).GetMethod("Awake", flags).Invoke(box, null);
+            typeof(scr_CharPortraitBox).GetField("deckPreview", flags).SetValue(box, large);
+            box.picture.sprite = sprite;
+            box.UpdateAnchor(image);
+            Check(large, box.picture.rectTransform);
+            Assert.IsFalse(box.picture_fitter.enabled);
+            image.portrait_offset_x = image.portrait_offset_y = image.portrait_offset_size = 0;
+            box.UpdateAnchor(image);
+            Assert.IsTrue(box.picture_fitter.enabled);
+        }
+        finally
+        {
+            Object.DestroyImmediate(sprite);
+            Object.DestroyImmediate(texture);
+        }
     }
 
     [Test]

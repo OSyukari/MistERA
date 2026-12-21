@@ -7,9 +7,54 @@ using UnityEngine;
 
 public static class EraCatalogChecks
 {
+    // Same 12-bit family and 4-bit subtype test as ocgcore's check_setcode.
+    // A parent is searchable even when the official data only stores the child.
+    static void CheckOfficialFields(DeckCatalog catalog)
+    {
+        string root = Path.Combine(Application.dataPath, "..", "Data", "OcgCards");
+        var definitions = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "era_archetypes.json")));
+        var keys = definitions["setcodes"].ToObject<Dictionary<string, string>>()
+            .ToDictionary(p => p.Key, p => System.Convert.ToUInt16(p.Value, 16));
+        var installed = new HashSet<int>(catalog.AllCards.Select(c => c.id));
+        var data = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "cards.json")));
+        foreach (var row in data["cards"])
+        {
+            int id = (int)row[0];
+            if (!installed.Contains(id)) continue;
+            for (ulong bits = unchecked((ulong)(long)row[2]); bits != 0; bits >>= 16)
+            {
+                int code = (int)(bits & 0xffff);
+                foreach (var pair in keys)
+                    if ((code & 0xfff) == (pair.Value & 0xfff) && (code & pair.Value) == pair.Value)
+                        CollectionAssert.Contains(catalog.Fields.Members(id), pair.Key, id + " missing " + pair.Key);
+            }
+        }
+    }
+
     public static void Run()
     {
         var catalog = DuelCatalog.Current;
+        CheckOfficialFields(catalog);
+        void RequireField(string field, params int[] ids)
+        {
+            foreach (int id in ids)
+                CollectionAssert.Contains(catalog.Fields.Members(id), field, id + " missing " + field);
+        }
+        RequireField("Winda", 39960, 59565, 11830, 94977269, 32467459);
+        RequireField("Ariel", 39962, 59567, 97518132, 50907446);
+        RequireField("Emilia", 39963, 59568);
+        RequireField("Ritual", 59567, 59568);
+        RequireField("Live", 99674);
+        RequireField("EvilWin", 99674);
+        CollectionAssert.DoesNotContain(catalog.Fields.Members(99674), "Evil");
+        RequireField("Rabbit", 59791, 59438930, 69272449);
+        RequireField("SpellCounter", 79858, 38943357, 45819647);
+        RequireField("Horus", 79555, 79556, 79557, 79558, 79559, 179556, 179557, 179558, 179559);
+        foreach (var card in catalog.AllCards.Where(c => c.tags?.Contains("Steelswarm") == true))
+            RequireField("Lswarm", card.id);
+        CollectionAssert.DoesNotContain(catalog.Fields.Members(59530), "Winda");
+        CollectionAssert.Contains(catalog.Fields.References(22283204), "DarkMagicianGirl");
+        CollectionAssert.DoesNotContain(catalog.Fields.Members(22283204), "DarkMagicianGirl");
         var translations = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(
             Application.dataPath, "..", "Data", "Dictionary_UI", "dictionary_Duel.json")))["Dictionary"]["Entries"];
         foreach (var card in catalog.AllCards.Where(c => c.tags?.Contains("E.R.A") == true))
@@ -19,7 +64,9 @@ public static class EraCatalogChecks
         CardsDB Load(string deck) => catalog.FromJson(
             File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deck + ".json")));
 
-        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12), ("EraIndecenturion", 8), ("EraSexPatron", 14), ("EraShadDOLL", 6), ("EraDragonmaid", 11), ("EraArgostars", 5), ("EraWaterKin", 12), ("EraPinzhen", 12) })
+        foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12), ("EraIndecenturion", 8), ("EraSexPatron", 14), ("EraShadDOLL", 6), ("EraDragonmaid", 11), ("EraArgostars", 5), ("EraWaterKin", 12), ("EraPinzhen", 12), ("EraEcM", 14),
+            ("EraSealedToys", 8), ("EraMIA", 11), ("EraSlime", 18), ("EraTentacle", 28), ("EraSugarRush", 12),
+            ("EraHolstein", 9), ("EraKaikanju", 15), ("EraSlavelswarm", 9), ("EraIllusionEyes", 11), ("EraRogue", 12) })
         {
             var deck = Load(module);
             int mainCount = deck.data.Where(c => c.recipe == null).Sum(c => c.copies);
@@ -44,12 +91,18 @@ public static class EraCatalogChecks
 
         var legacy = Load("EvilTwin");
         var era = legacy.data.Where(c => c.tags?.Contains("E.R.A") == true).ToArray();
-        Assert.AreEqual(349, era.Length);
+        Assert.AreEqual(475, era.Length);
+        var playerMonster = era.Single(c => c.id == DeckCatalog.PlayerCardId);
+        Assert.AreEqual("Normal Monster", playerMonster.type);
+        Assert.IsEmpty(playerMonster.abilities);
+        CollectionAssert.Contains(playerMonster.tags, "Duelist");
         Assert.IsTrue(era.All(c => c.copies == 0));
         CollectionAssert.AreEquivalent(new[] { 159773, 179776, 139907, 139911, 159647, 666, 159793, 179530, 139614, 199700, 179680, 139714,
-                100050, 100051, 100052, 100053, 100054, 100055, 100056, 100057, 100058, 100059, 100060, 100061, 100062, 100063, 100064, 100065, 100067 },
+                128162, 179556, 179557, 179558, 179559, 179851, 188005, 188009, 199615,
+                159560, 39760, 100050, 100051, 100052, 100053, 100054, 100055, 100056, 100057, 100058, 100059, 100060, 100061, 100062, 100063, 100064, 100065, 100067 },
             era.Where(c => c.type == "Token").Select(c => c.id));
-        CollectionAssert.AreEquivalent(Enumerable.Range(79840, 9),
+        CollectionAssert.AreEquivalent(Enumerable.Range(79840, 20).Concat(new[] { 39870, 39871, 39872, 59840, 59841, 59842,
+                79885, 99730, 99731, 99734, 99735, 99736, 99737, 179851 }),
             era.Where(c => catalog.Module(c.id) == "EraMindControl").Select(c => c.id));
 
         // The two Kama tokens share a display name but only one has linked identities.

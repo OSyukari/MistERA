@@ -379,7 +379,8 @@
             "def": 1500,
             "level": 8,
             "tags": [
-              "UnchainedSoul"
+              "UnchainedSoul",
+              "Unchained"
             ],
             "archetype": "UnchainedSoul",
             "eraGender": "Male",
@@ -398,7 +399,8 @@
             "linkRating": 3,
             "linkMarkers": 42,
             "tags": [
-              "UnchainedSoul"
+              "UnchainedSoul",
+              "Unchained"
             ],
             "archetype": "UnchainedSoul",
             "eraGender": "Female",
@@ -538,7 +540,8 @@
             "type": "Spell Card",
             "race": "Continuous",
             "tags": [
-              "UnchainedSoul"
+              "UnchainedSoul",
+              "Unchained"
             ],
             "archetype": "UnchainedSoul",
             "abilities": []
@@ -589,7 +592,8 @@
             "def": 1500,
             "level": 6,
             "tags": [
-              "UnchainedSoul"
+              "UnchainedSoul",
+              "Unchained"
             ],
             "archetype": "UnchainedSoul",
             "eraGender": "Female",
@@ -608,7 +612,8 @@
             "def": 3000,
             "level": 8,
             "tags": [
-              "UnchainedSoul"
+              "UnchainedSoul",
+              "Unchained"
             ],
             "archetype": "UnchainedSoul",
             "abilities": []
@@ -626,7 +631,8 @@
             "linkRating": 3,
             "linkMarkers": 133,
             "tags": [
-              "UnchainedSoul"
+              "UnchainedSoul",
+              "Unchained"
             ],
             "archetype": "UnchainedSoul",
             "eraGender": "Male",

@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 59645,
+            "eraOutfitTags": ["alive_twin"],
             "eraocgId": 59645,
             "eraLinks": [
               2077
@@ -37,6 +38,7 @@
           },
           {
             "id": 59646,
+            "eraOutfitTags": ["alive_twin"],
             "eraocgId": 59646,
             "eraLinks": [
               2078
@@ -68,6 +70,8 @@
           },
           {
             "id": 59647,
+            "eraCharacter": "era_duel_2077",
+            "eraOutfitTags": ["alive_twin"],
             "eraocgId": 59647,
             "eraLinks": [
               2077,
@@ -104,6 +108,8 @@
           },
           {
             "id": 159647,
+            "eraCharacter": "era_duel_2077",
+            "eraOutfitTags": ["alive_twin", "phantom"],
             "eraLinks": [
               2077,
               2078

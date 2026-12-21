@@ -8,7 +8,7 @@
             "id": 39760,
             "eraocgId": 39760,
             "name": "MIA Power Cell",
-            "type": "Effect Monster",
+            "type": "Token",
             "tags": [
               "MIA",
               "LivingPart",
@@ -16,29 +16,14 @@
             ],
             "archetype": "MIA",
             "race": "Machine",
-            "attribute": "DARK",
-            "level": 1,
+            "level": 0,
             "atk": 0,
             "def": 0,
-            "desc": "While banished during opponent's End Phase: Opponent gains 200 LP.",
-            "abilities": [
-              {
-                "id": "cellDrain",
-                "eraEvent": "living_part",
-                "from": "Banished",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "opponentTurn": true,
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 200,
-                    "opponent": true
-                  }
-                ]
-              }
+            "desc": "Cannot be Normal Summoned/Set or Special Summoned. ① While this card is banished, DARK Machines your opponent controls gain 100 ATK/DEF. ② During your opponent's End Phase, if this card is banished, your opponent gains 200 LP.",
+            "abilities": [],
+            "typeline": [
+              "Effect",
+              "Persistent"
             ]
           },
           {
@@ -57,77 +42,8 @@
             "atk": 100,
             "def": 100,
             "eraGender": "Female",
-            "desc": "Tribute this card: Special Summon 1 Level 4 or lower 'MIA' monster from Deck (except itself). Banish from GY: Special Summon 1 Rank 5 'MIA' Xyz Monster from Extra Deck. While banished during your End Phase: Gain 200 LP.",
-            "abilities": [
-              {
-                "id": "recruit",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "selfTribute": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "MIA",
-                        "monster": true,
-                        "maxLevel": 4,
-                        "exceptId": 39761
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "rankUp",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "requires": {
-                  "zone": "Monster",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "MIA",
-                    "type": "XYZ Monster"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "ExtraDeck",
-                      "filter": {
-                        "tag": "MIA",
-                        "type": "XYZ Monster",
-                        "minLevel": 5
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "banishHeal",
-                "from": "Banished",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "ownTurn": true,
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 200
-                  }
-                ]
-              }
-            ]
+            "desc": "You can use each of ① and ② of this name once per turn. ① During your Main Phase, you can Tribute this card and Special Summon 1 Level 4 or lower 'MIA' monster from your Deck, except 'MIA Victim'. If you do, you can only Special Summon Machines for the rest of this turn. ② You can banish this card from your GY to Xyz Summon an 'MIA' Xyz Monster 1 Rank higher using an 'MIA' Xyz Monster you control. Transfer its materials. The Summoned monster awakens. ③ During your End Phase, if this card is banished, gain 200 LP.",
+            "abilities": []
           },
           {
             "id": 39762,
@@ -144,85 +60,8 @@
             "level": 4,
             "atk": 1800,
             "def": 1000,
-            "desc": "If you control no monsters: Special Summon from hand. If Summoned: Add 1 other DARK Machine monster from Deck to hand. End Phase if opponent has banished cards: Shuffle this card and 1 DARK Machine from GY into Deck, take 300 damage, draw 1.",
-            "abilities": [
-              {
-                "id": "deploy",
-                "from": "Hand",
-                "limit": "NameTurn",
-                "inherent": true,
-                "emptyField": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "search",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "race": "Machine",
-                        "attribute": "DARK",
-                        "exceptId": 39762
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "recycleDraw",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "requires": {
-                  "zone": "Banished",
-                  "side": "Opponent"
-                },
-                "cost": {
-                  "zone": "Graveyard",
-                  "excludeSelf": true,
-                  "filter": {
-                    "race": "Machine",
-                    "attribute": "DARK"
-                  }
-                },
-                "payTo": "Deck",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Deck"
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -300
-                  },
-                  {
-                    "$type": "Draw",
-                    "count": 1
-                  }
-                ]
-              }
-            ]
+            "desc": "You can use each effect of this name once per turn. ① If you control no monsters or your opponent controls a monster, you can Special Summon this card from your hand. ② If Normal or Special Summoned, you can add 1 DARK Machine from your Deck to your hand, except 'MIA Vanguard'. ③ During either End Phase, if your opponent has any banished cards, you can shuffle this card and 1 other DARK Machine from your GY into the Deck, take 300 damage, then draw 1 card.",
+            "abilities": []
           },
           {
             "id": 39763,
@@ -239,90 +78,8 @@
             "level": 4,
             "atk": 1200,
             "def": 1600,
-            "desc": "While you control another 'MIA' monster: Special Summon from hand. If Summoned: Add 1 'MIA' Spell/Trap from Deck to hand. End Phase if opponent has banished cards: Recycle self + 1 DARK Machine, take 300 damage, draw 1.",
-            "abilities": [
-              {
-                "id": "deploy",
-                "from": "Hand",
-                "inherent": true,
-                "requires": {
-                  "zone": "Monster",
-                  "faceUp": true,
-                  "filter": {
-                    "tag": "MIA",
-                    "exceptId": 39763
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Monster",
-                    "reason": "Summon"
-                  }
-                ]
-              },
-              {
-                "id": "searchSt",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "MIA",
-                        "spellTrap": true
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "recycleDraw",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "requires": {
-                  "zone": "Banished",
-                  "side": "Opponent"
-                },
-                "cost": {
-                  "zone": "Graveyard",
-                  "excludeSelf": true,
-                  "filter": {
-                    "race": "Machine",
-                    "attribute": "DARK"
-                  }
-                },
-                "payTo": "Deck",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Deck"
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -300
-                  },
-                  {
-                    "$type": "Draw",
-                    "count": 1
-                  }
-                ]
-              }
-            ]
+            "desc": "You can use each of ② and ③ of this name once per turn. ① If you control an 'MIA' monster other than 'MIA Follower', you can Special Summon this card from your hand. ② If Normal or Special Summoned, you can add 1 'MIA' Spell/Trap from your Deck to your hand. ③ During either End Phase, if your opponent has any banished cards, you can shuffle this card and 1 other DARK Machine from your GY into the Deck, take 300 damage, then draw 1 card.",
+            "abilities": []
           },
           {
             "id": 39764,
@@ -339,94 +96,8 @@
             "level": 4,
             "atk": 1400,
             "def": 1400,
-            "desc": "If Summoned: Send 1 other DARK Machine monster from Deck to GY. Main Phase: Special Summon 1 other Genderless DARK Machine from hand or GY. End Phase if opponent has banished cards: Recycle self + 1 DARK Machine, take 300 damage, draw 1.",
-            "abilities": [
-              {
-                "id": "foolish",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "race": "Machine",
-                        "attribute": "DARK",
-                        "exceptId": 39764
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "reviveMachine",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Hand",
-                      "also": [
-                        "Graveyard"
-                      ],
-                      "filter": {
-                        "eraGender": "Genderless",
-                        "race": "Machine",
-                        "attribute": "DARK",
-                        "exceptId": 39764
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "recycleDraw",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "requires": {
-                  "zone": "Banished",
-                  "side": "Opponent"
-                },
-                "cost": {
-                  "zone": "Graveyard",
-                  "excludeSelf": true,
-                  "filter": {
-                    "race": "Machine",
-                    "attribute": "DARK"
-                  }
-                },
-                "payTo": "Deck",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Deck"
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -300
-                  },
-                  {
-                    "$type": "Draw",
-                    "count": 1
-                  }
-                ]
-              }
-            ]
+            "desc": "You can use each effect of this name once per turn. ① If Normal or Special Summoned, you can send 1 DARK Machine from your Deck to the GY, except 'MIA Loader'. ② During your Main Phase, you can Special Summon 1 genderless DARK Machine from your hand or GY, except 'MIA Loader'. If you do, you can only Special Summon Machines for the rest of this turn. ③ During either End Phase, if your opponent has any banished cards, you can shuffle this card and 1 other DARK Machine from your GY into the Deck, take 300 damage, then draw 1 card.",
+            "abilities": []
           },
           {
             "id": 59760,
@@ -443,7 +114,7 @@
             "level": 4,
             "atk": 2400,
             "def": 1600,
-            "desc": "2 Level 4 DARK Machine monsters. Detach 1 material: Banish up to 3 cards from opponent's Deck. End Phase from GY: Return to Extra Deck, take 300 damage, add 1 DARK Machine from Deck to hand. Piercing.",
+            "desc": "2 Level 4 DARK Machines. You can use ① and ③ of this name once each per turn. This card awakens when your opponent has at least 3 face-up banished monsters and stays awake while face-up. ① You can detach 1 material to banish the top 3 cards of your opponent's Deck. Cards banished this way cannot activate their own effects triggered by that banishment. ② While awake, this card inflicts piercing battle damage and can attack twice per Battle Phase. ③ During either End Phase, you can return this card from your GY to the Extra Deck, take 300 damage, then add 1 DARK Machine from your Deck to your hand.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -463,97 +134,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "millBanish",
-                "eraEvent": "living_part",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "detach": 1,
-                "cost": {
-                  "zone": "Attached",
-                  "attachedToSelf": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "choice": {
-                      "zone": "Deck",
-                      "side": "Opponent"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "side": "Opponent"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "side": "Opponent"
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "gySearch",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "ExtraDeck"
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -300
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "race": "Machine",
-                        "attribute": "DARK"
-                      }
-                    }
-                  }
-                ]
-              }
-            ],
-            "auras": [
-              {
-                "kind": "Piercing",
-                "sourceZone": "Monster",
-                "targetSide": "Mine",
-                "targetFilter": {
-                  "cardId": 59760
-                }
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 59761,
@@ -570,7 +151,7 @@
             "level": 4,
             "atk": 2200,
             "def": 1800,
-            "desc": "2 Level 4 DARK Machine monsters. Detach 1 material: Banish up to 3 cards from opponent's GY. End Phase from GY: Return to Extra Deck, take 300 damage, add 1 DARK Machine from Deck to hand.",
+            "desc": "2 Level 4 DARK Machines. You can use ① and ③ of this name once each per turn. This card awakens when your opponent has at least 3 face-up banished monsters and stays awake while face-up. ① You can detach 1 material to banish as many cards as possible from your opponent's GY, up to 3. Cards banished this way cannot activate their own effects triggered by that banishment. ② While awake, monsters battling this card have their effects negated and their ATK/DEF become 0. ③ During either End Phase, you can return this card from your GY to the Extra Deck, take 300 damage, then add 1 DARK Machine from your Deck to your hand.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -590,87 +171,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "gyBanish",
-                "eraEvent": "living_part",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "detach": 1,
-                "cost": {
-                  "zone": "Attached",
-                  "attachedToSelf": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Opponent"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Opponent"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Opponent"
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "gySearch",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "ExtraDeck"
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -300
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "race": "Machine",
-                        "attribute": "DARK"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 59762,
@@ -687,7 +188,7 @@
             "level": 5,
             "atk": 2400,
             "def": 2400,
-            "desc": "2 Level 5 DARK Machine monsters. Response while opponent has banished cards: Detach 1 material; negate and destroy opponent's activation. End Phase from GY: Return to Extra Deck, take 300 damage, Special Summon 1 DARK Machine from Deck.",
+            "desc": "2 Level 5 DARK Machines. You can use each effect of this name once per turn. This card awakens when your opponent has at least 3 face-up banished monsters and stays awake while face-up. ① While awake, when your opponent activates a card or effect, you can detach 1 material to negate the activation and banish that card. ② During either End Phase, you can return this card from your GY to the Extra Deck, take 300 damage, then Special Summon 1 DARK Machine from your Deck.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -707,66 +208,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "negate",
-                "eraEvent": "living_part",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Response",
-                "opponentResponse": true,
-                "requires": {
-                  "zone": "Banished",
-                  "side": "Opponent"
-                },
-                "detach": 1,
-                "cost": {
-                  "zone": "Attached",
-                  "attachedToSelf": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Negate",
-                    "activation": true,
-                    "destroy": true
-                  }
-                ]
-              },
-              {
-                "id": "gySummon",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "PhaseStart",
-                "phase": "End",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "ExtraDeck"
-                  },
-                  {
-                    "$type": "Life",
-                    "amount": -300
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "race": "Machine",
-                        "attribute": "DARK"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 79760,
@@ -782,55 +224,8 @@
             "generatedCards": [
               39760
             ],
-            "desc": "Add 1 Level 4 or lower DARK Machine monster from Deck to hand. Return from GY to Deck: Trigger MIA living-part torture event.",
-            "abilities": [
-              {
-                "id": "search",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "race": "Machine",
-                        "attribute": "DARK",
-                        "maxLevel": 4
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "processParts",
-                "eraEvent": "torture_process",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "requires": {
-                  "zone": "Banished",
-                  "side": "Opponent"
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Deck"
-                  },
-                  {
-                    "$type": "GenericEra",
-                    "effect": "MiaConvertPowerCell",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "desc": "You can use each effect of this name once per turn. ① Add 1 Level 4 or lower DARK Machine from your Deck to your hand. ② You can place this card from your GY on the bottom of your Deck to convert all your opponent's face-up banished female cards into 'MIA Power Cells', retaining their stored identities.",
+            "abilities": []
           },
           {
             "id": 79761,
@@ -846,90 +241,8 @@
             "generatedCards": [
               39760
             ],
-            "desc": "Send 1 DARK Machine monster from hand/Deck to GY: Banish up to 3 cards from opponent's GY. Return from GY to Deck: Trigger MIA living-part torture event.",
-            "abilities": [
-              {
-                "id": "assault",
-                "eraEvent": "torture_process",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "choice": {
-                      "zone": "Hand",
-                      "also": [
-                        "Deck"
-                      ],
-                      "filter": {
-                        "race": "Machine",
-                        "attribute": "DARK"
-                      }
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Opponent"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Opponent"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Graveyard",
-                      "side": "Opponent"
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "processParts",
-                "eraEvent": "torture_process",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "requires": {
-                  "zone": "Banished",
-                  "side": "Opponent"
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "Deck"
-                  },
-                  {
-                    "$type": "GenericEra",
-                    "effect": "MiaConvertPowerCell",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "desc": "You can use each effect of this name once per turn. ① Send 1 DARK Machine from your hand or Deck to the GY to activate. Send the top 3 cards of your opponent's Deck to the GY, then banish as many monsters as possible from their GY, up to 3. Your opponent's cards moved this way cannot activate their own effects triggered by that move. ② You can place this card from your GY on the bottom of your Deck to convert all your opponent's face-up banished female cards into 'MIA Power Cells', retaining their stored identities.",
+            "abilities": []
           },
           {
             "id": 99760,
@@ -946,73 +259,8 @@
               39760,
               39761
             ],
-            "desc": "When activated: Special Summon 1 Rank 4 'MIA' Xyz Monster from Extra Deck. Quick Effect OPT: Discard 1 card; banish 1 opponent's field/GY Female monster.",
-            "abilities": [
-              {
-                "id": "activate",
-                "eraEvent": "torture_process",
-                "from": "BackRow",
-                "continuous": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "optional": true,
-                    "choice": {
-                      "zone": "ExtraDeck",
-                      "filter": {
-                        "tag": "MIA",
-                        "type": "XYZ Monster",
-                        "maxLevel": 4
-                      }
-                    }
-                  }
-                ],
-                "play": true
-              },
-              {
-                "id": "captureVictim",
-                "eraEvent": "torture_process",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "cost": {
-                  "zone": "Hand"
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "target": {
-                  "zone": "Monster",
-                  "also": [
-                    "Graveyard"
-                  ],
-                  "side": "Opponent",
-                  "filter": {
-                    "eraGender": "Female",
-                    "monster": true
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Banished",
-                    "reason": "Banish"
-                  },
-                  {
-                    "$type": "GenericEra",
-                    "effect": "MiaConvertPowerCell",
-                    "use": "Target",
-                    "ifSuccess": true
-                  }
-                ]
-              }
-            ]
+            "desc": "You can use each effect of this name once per turn. ① When this card is activated, you can Special Summon 1 Rank 4 'MIA' Xyz Monster from your Extra Deck, ignoring its Summoning conditions. ② During either Main Phase, you can send 1 card from your hand to the GY, then convert 1 female monster on your opponent's field or female card in their GY into 'MIA Victim' and add it to your hand, retaining its stored identity. ③ During either End Phase, you can add 1 'MIA Power Cell' from outside the Duel to your opponent's face-up banished cards.",
+            "abilities": []
           },
           {
             "id": 99761,
@@ -1025,83 +273,8 @@
               "E.R.A"
             ],
             "archetype": "MIA",
-            "desc": "Destroy 1 DARK Machine monster you control and banish up to 2 cards opponent controls. Banish from GY: Return 1 banished 'MIA' card to Deck.",
-            "abilities": [
-              {
-                "id": "detonate",
-                "eraEvent": "living_part",
-                "from": "BackRow",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Mine",
-                  "faceUp": true,
-                  "filter": {
-                    "race": "Machine",
-                    "attribute": "DARK"
-                  }
-                },
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Graveyard",
-                    "reason": "Destroy"
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "ifSuccess": true,
-                    "choice": {
-                      "zone": "Monster",
-                      "also": [
-                        "BackRow"
-                      ],
-                      "side": "Opponent"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Banished",
-                    "reason": "Banish",
-                    "optional": true,
-                    "choice": {
-                      "zone": "Monster",
-                      "also": [
-                        "BackRow"
-                      ],
-                      "side": "Opponent"
-                    }
-                  }
-                ],
-                "play": true
-              },
-              {
-                "id": "gyRecycle",
-                "from": "Graveyard",
-                "limit": "NameTurn",
-                "selfBanish": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Deck",
-                    "choice": {
-                      "zone": "Banished",
-                      "side": "Mine",
-                      "filter": {
-                        "tag": "MIA"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "You can use each effect of this name once per turn. ① Destroy 1 DARK Machine you control, then banish 2 cards your opponent controls. ② You can banish this card from your GY to return your face-up banished 'MIA' cards to the bottom of the Deck, up to the number of your opponent's face-up banished Living Parts.",
+            "abilities": []
           }
         ]
       }

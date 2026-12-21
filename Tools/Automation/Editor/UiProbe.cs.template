@@ -170,6 +170,19 @@ namespace MistEraAutomation
                 if (!RoutesTo(target, hit, click)) continue;
                 if (hit.TryGetComponent<Graphic>(out var graphic) && !Drawn(graphic))
                 {
+                    // Duel cards also use a transparent pointer surface above rendered art.
+                    // Require a visible child at this exact point and the card's own click handler.
+                    var handler = target.GetComponent<IPointerClickHandler>()?.GetType();
+                    if (hit == target && graphic.isActiveAndEnabled && graphic.raycastTarget &&
+                        graphic.color.a == 0 && handler?.Name == "CardPointer" &&
+                        handler.DeclaringType == typeof(scr_Menu_DuelCanvas) &&
+                        RoutesTo(target, hit, true))
+                    {
+                        foreach (var child in target.GetComponentsInChildren<Graphic>())
+                            if (child != graphic && Drawn(child) &&
+                                RectTransformUtility.RectangleContainsScreenPoint(child.rectTransform, p.position, p.enterEventCamera))
+                                return p;
+                    }
                     // The room portrait has an intentionally transparent hover surface.
                     // Require the live raycast to land on that surface itself. A hidden
                     // CanvasGroup, a clipped surface or any click still fails this check.

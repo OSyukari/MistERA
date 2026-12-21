@@ -63,6 +63,16 @@ int32_t scriptlib::duel_get_turn_player(lua_State *L) {
 	lua_pushinteger(L, pduel->game_field->infos.turn_player);
 	return 1;
 }
+int32_t scriptlib::duel_get_random_number(lua_State *L) {
+	check_action_permission(L);
+	const auto low = luaL_checkinteger(L, 1);
+	const auto high = luaL_checkinteger(L, 2);
+	if(low < INT32_MIN || high > INT32_MAX || high < low || high - low >= INT32_MAX)
+		return luaL_error(L, "Invalid random number interval");
+	auto* pduel = interpreter::get_duel_info(L);
+	lua_pushinteger(L, low == high ? low : pduel->get_next_integer(static_cast<int32_t>(low), static_cast<int32_t>(high)));
+	return 1;
+}
 int32_t scriptlib::duel_get_turn_count(lua_State *L) {
 	duel* pduel = interpreter::get_duel_info(L);
 	if(lua_gettop(L) > 0) {
@@ -248,6 +258,37 @@ int32_t scriptlib::duel_remove(lua_State *L) {
 	return lua_yieldk(L, 0, (lua_KContext)pduel, [](lua_State *L, int32_t status, lua_KContext ctx) {
 		duel* pduel = (duel*)ctx;
 		lua_pushinteger(L, pduel->game_field->returns.ivalue[0]);
+		return 1;
+	});
+}
+// A zero destination uses the existing token departure path. Unlike banishment
+// it creates no recoverable copy and raises no banishment event.
+int32_t scriptlib::duel_vanish(lua_State *L) {
+	check_action_permission(L);
+	check_param_count(L, 2);
+	auto* d = interpreter::get_duel_info(L);
+	auto* f = d->game_field;
+	const auto reason = luaL_checkinteger(L, 2);
+	if(reason != REASON_RULE && reason != REASON_COST)
+		return luaL_error(L, "Vanish requires rule or cost");
+	{
+	card_set targets;
+	if(check_param(L, PARAM_TYPE_CARD, 1, TRUE))
+		targets.insert(*(card**)lua_touserdata(L, 1));
+	else {
+		check_param(L, PARAM_TYPE_GROUP, 1);
+		targets = (*(group**)lua_touserdata(L, 1))->container;
+	}
+	for(auto* t : targets) {
+		if(!t->current.location || (reason == REASON_COST && t->is_affected_by_effect(EFFECT_CANNOT_USE_AS_COST))) {
+			lua_pushinteger(L, 0);
+			return 1;
+		}
+	}
+	f->send_to(targets, f->core.reason_effect, REASON_RULE | reason, f->core.reason_player, PLAYER_NONE, 0, 0, POS_FACEUP);
+	}
+	return lua_yieldk(L, 0, (lua_KContext)d, [](lua_State *L, int32_t, lua_KContext ctx) {
+		lua_pushinteger(L, ((duel*)ctx)->game_field->returns.ivalue[0]);
 		return 1;
 	});
 }
@@ -4860,6 +4901,7 @@ static const struct luaL_Reg duellib[] = {
 	{ "IsTurnPlayer", scriptlib::duel_is_turn_player },
 	{ "GetTurnPlayer", scriptlib::duel_get_turn_player },
 	{ "GetTurnCount", scriptlib::duel_get_turn_count },
+	{ "GetRandomNumber", scriptlib::duel_get_random_number },
 	{ "GetDrawCount", scriptlib::duel_get_draw_count },
 	{ "RegisterEffect", scriptlib::duel_register_effect },
 	{ "RegisterFlagEffect", scriptlib::duel_register_flag_effect },
@@ -4870,6 +4912,7 @@ static const struct luaL_Reg duellib[] = {
 	{ "Destroy", scriptlib::duel_destroy },
 	{ "Remove", scriptlib::duel_remove },
 	{ "SendtoGrave", scriptlib::duel_sendto_grave },
+	{ "Vanish", scriptlib::duel_vanish },
 	{ "SendtoHand", scriptlib::duel_sendto_hand },
 	{ "SendtoDeck", scriptlib::duel_sendto_deck },
 	{ "SendtoExtraP", scriptlib::duel_sendto_extra },

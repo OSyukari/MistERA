@@ -1,0 +1,268 @@
+{
+  "Cards": {
+    "modules": {
+      "EraHolstein": {
+        "order": 361,
+        "data": [
+          {
+            "id": 79555,
+            "eraocgId": 79555,
+            "name": "Holstein Milk Farm",
+            "type": "Spell Card",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A",
+              "Horus"
+            ],
+            "race": "Field",
+            "desc": "① Discard 1 card. For a monster, send a Holstein monster from Deck to GY and gain 1000 LP. For a Spell or Trap, add a Holstein Normal Spell or Trap respectively from Deck. ② Once per turn in either Battle Phase, each registered Normal Holstein can be milked and become aroused.",
+            "abilities": []
+          },
+          {
+            "id": 79556,
+            "eraocgId": 79556,
+            "name": "Holstein Registration – Beauty",
+            "type": "Spell Card",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A",
+              "Horus"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179556
+            ],
+            "desc": "① Once per turn, select a non-Holstein female monster in your hand, Deck or Monster Zone. Rewrite it and all copies in those zones and your GY into Beauty Holsteins, preserving their identity. Add a new copy to your hand. Then Special Summon one such copy from your hand or add Holstein Milk Farm from Deck to hand.",
+            "abilities": []
+          },
+          {
+            "id": 79557,
+            "eraocgId": 79557,
+            "name": "Holstein Registration – Pretty",
+            "type": "Spell Card",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A",
+              "Horus"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179557
+            ],
+            "desc": "① Once per turn, select a non-Holstein female monster in your hand, Deck or Monster Zone. Rewrite it and all copies in those zones and your GY into Pretty Holsteins, preserving their identity. Add a new copy to your hand. Then Special Summon one such copy from your hand or add a Holstein Normal Spell from Deck to hand.",
+            "abilities": []
+          },
+          {
+            "id": 79558,
+            "eraocgId": 79558,
+            "name": "Holstein Registration – Delicious",
+            "type": "Spell Card",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A",
+              "Horus"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179558
+            ],
+            "desc": "① Once per turn, select a non-Holstein female monster in your hand, Deck or Monster Zone. Rewrite it and all copies in those zones and your GY into Delicious Holsteins, preserving their identity. Add a new copy to your hand. Then Special Summon one such copy from your hand or add a Holstein Trap from Deck to hand.",
+            "abilities": []
+          },
+          {
+            "id": 79559,
+            "eraocgId": 79559,
+            "name": "Holstein Registration – Extra",
+            "type": "Spell Card",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A",
+              "Horus"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179559
+            ],
+            "desc": "① Once per turn, select a non-Holstein female monster in your hand, Deck, Extra Deck or Monster Zone. Rewrite it and all copies in those zones and your GY into Extra Holsteins, preserving their identity. Add a new copy to your Extra Deck. Then Special Summon a Holstein from your Deck or GY or add a Holstein card from Deck to hand.",
+            "abilities": []
+          },
+          {
+            "id": 99553,
+            "eraocgId": 99553,
+            "name": "Holstein Import",
+            "type": "Trap Card",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "If you have no Set back row, you can activate this Trap from hand. Each effect once per turn. ① During either Main or Battle Phase, return another card you control to hand and add a Holstein from Deck. ② During the Battle Phase, banish this from GY to place Milk Farm from hand or Deck face-up.",
+            "abilities": []
+          },
+          {
+            "id": 99554,
+            "eraocgId": 99554,
+            "name": "Holstein Drip",
+            "type": "Trap Card",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "If you have no Set back row, you can activate this Trap from hand. Each effect once per turn. ① During either Main or Battle Phase, Special Summon a Holstein from hand or GY and arouse it. For this duel it is milked each Standby Phase to gain 250 ATK/DEF, and whenever a non-Holstein effect activates while it is in Defense, you gain 100 LP and milk it. ② During the Battle Phase banish this from GY to arouse a female you control. Neither effect interrupts attacks.",
+            "abilities": []
+          },
+          {
+            "id": 99555,
+            "eraocgId": 99555,
+            "name": "Holstein Inflation",
+            "type": "Trap Card",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "desc": "If you have no Set back row, you can activate this Trap from hand. Effect ② once per turn. ① During either Main or Battle Phase, arouse the largest-busted Holstein you control and optionally increase her size one step. Arouse a female monster on either field, matching that size or increasing hers one step if you have no Holstein. Sizes last this duel. ② If you have a Normal Beast on field or in GY, return this from GY to hand.",
+            "abilities": []
+          },
+          {
+            "id": 99556,
+            "eraocgId": 99556,
+            "name": "Holstein Impression",
+            "type": "Trap Card",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "generatedCards": [
+              179556,
+              179557,
+              179558,
+              179559
+            ],
+            "desc": "If you have no Set back row, you can activate this Trap from hand. Effect ② once per turn. ① During the Battle Phase or your Main Phase, send a Holstein Normal Spell from Deck or hand and a Holstein monster you control to GY. Send another face-up non-Holstein card to GY, or if female, take control and ownership and rewrite her using the sent Spell. ② Banish this from GY to return another Holstein from GY to hand.",
+            "abilities": []
+          },
+          {
+            "id": 179556,
+            "eraocgId": 179556,
+            "eraVariantArtHost": 79556,
+            "name": "Beauty Holstein",
+            "type": "Token",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A",
+              "Horus"
+            ],
+            "race": "Beast",
+            "attribute": "DARK",
+            "eraGender": "Female",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "typeline": [
+              "Persistent",
+              "Normal"
+            ],
+            "desc": "Original stats. With Milk Farm, becomes DARK and gains these effects. ① Once per name per turn, Special Summon this from GY. ② When aroused, interrupt its attack to halve the target’s ATK/DEF, clear arousal and attack again.",
+            "abilities": []
+          },
+          {
+            "id": 179557,
+            "eraocgId": 179557,
+            "eraVariantArtHost": 79557,
+            "name": "Pretty Holstein",
+            "type": "Token",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A",
+              "Horus"
+            ],
+            "race": "Beast",
+            "attribute": "EARTH",
+            "eraGender": "Female",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "typeline": [
+              "Persistent",
+              "Normal"
+            ],
+            "desc": "ATK and DEF each become 3000 minus the original value, minimum 0. With Milk Farm, becomes EARTH and gains these effects. ① Once per name per turn, Special Summon this from GY. ② Can attack in Defense and inflict piercing damage. Interrupt its aroused attack to turn the target to Defense, negate it if this card is small-busted, clear arousal and attack again.",
+            "abilities": []
+          },
+          {
+            "id": 179558,
+            "eraocgId": 179558,
+            "eraVariantArtHost": 79558,
+            "name": "Delicious Holstein",
+            "type": "Token",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A",
+              "Horus"
+            ],
+            "race": "Beast",
+            "attribute": "WIND",
+            "eraGender": "Female",
+            "atk": 0,
+            "def": 0,
+            "level": 1,
+            "typeline": [
+              "Persistent",
+              "Normal"
+            ],
+            "desc": "ATK and DEF each become 3000 minus twice their original distance from 1500, minimum 0. With Milk Farm, becomes WIND and gains these effects. ① Once per name per turn, Special Summon this from GY. ② Once per turn when destroyed, revive a Holstein. Interrupt its aroused attack to take control of its target until turn end, clear arousal and switch this card to Defense.",
+            "abilities": []
+          },
+          {
+            "id": 179559,
+            "eraocgId": 179559,
+            "eraVariantArtHost": 79559,
+            "name": "Extra Holstein",
+            "type": "Token",
+            "archetype": "Holstein",
+            "tags": [
+              "Holstein",
+              "E.R.A",
+              "Horus"
+            ],
+            "race": "Beast",
+            "attribute": "WATER",
+            "eraGender": "Female",
+            "atk": 0,
+            "def": 0,
+            "level": 3,
+            "typeline": [
+              "Persistent",
+              "Link",
+              "Effect"
+            ],
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "recipe": {
+              "kind": "Link",
+              "min": 3,
+              "max": 3
+            },
+            "desc": "3 Holsteins. WATER with Milk Farm. ① Once per turn on Link Summon, without an opposing response, send your other monsters to GY and Special Summon 2 differently named Holsteins from GY in Defense for Maximum. ② While Maximum, Defense monsters cannot attack or change position. While aroused, gain one extra attack per Defense monster. ③ Interrupt an aroused attack to switch the target to Defense and ignore it for future attacks.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

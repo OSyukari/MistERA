@@ -4024,6 +4024,10 @@ int32_t field::send_to(uint16_t step, group * targets, effect * reason_effect, u
 		adjust_disable_check_list();
 		for(auto& pcard : targets->container) {
 			dest = pcard->sendto_param.location;
+			if(!dest || ((pcard->data.type & TYPE_EPHEMERAL) && pcard->current.location == LOCATION_MZONE)) {
+				pcard->sendto_param.location = 0;
+				continue;
+			}
 			redirect = 0;
 			redirect_seq = 0;
 			check_cb = 0;
@@ -4092,7 +4096,7 @@ int32_t field::send_to(uint16_t step, group * targets, effect * reason_effect, u
 		if(check_cb)
 			param->predirect = pcard->is_affected_by_effect(EFFECT_TO_GRAVE_REDIRECT_CB);
 		pcard->enable_field_effect(false);
-		if(pcard->data.type & TYPE_TOKEN) {
+		if((pcard->data.type & TYPE_TOKEN) || !pcard->sendto_param.location) {
 			pduel->write_buffer8(MSG_MOVE);
 			pduel->write_buffer32(pcard->data.code);
 			if(pcard->overlay_target) {
@@ -4275,7 +4279,7 @@ int32_t field::send_to(uint16_t step, group * targets, effect * reason_effect, u
 			}
 		}
 		for(auto& pcard : param->targets->container) {
-			if(!(pcard->data.type & TYPE_TOKEN))
+			if(pcard->current.location && !(pcard->data.type & TYPE_TOKEN))
 				pcard->enable_field_effect(true);
 			uint8_t nloc = pcard->current.location;
 			if(nloc == LOCATION_HAND)
@@ -4867,7 +4871,7 @@ int32_t field::change_position(uint16_t step, group * targets, effect * reason_e
 			uint8_t npos = pcard->position_param & 0xff;
 			uint8_t opos = pcard->current.position;
 			if ((pcard->current.location != LOCATION_MZONE && pcard->current.location != LOCATION_SZONE)
-				|| (pcard->data.type & TYPE_LINK)
+				|| ((pcard->data.type & TYPE_LINK) && pcard->current.location == LOCATION_MZONE)
 				|| pcard->get_status(STATUS_SUMMONING | STATUS_SPSUMMON_STEP)
 				|| !pcard->is_affect_by_effect(reason_effect) || npos == opos
 				|| ((opos & POS_FACEUP) && (npos & POS_FACEDOWN) && !pcard->is_capable_turn_set(reason_player))) {

@@ -172,6 +172,42 @@ public class CampaignInheritanceTests
             Assert.AreEqual(15f, restored.Trust_Base);
             restored.ModRelationValue(trust, 20);
             Assert.AreEqual(25f, restored.Trust_Base);
+
+            Inherit(JObject.Parse(@"{'Characters':{
+                '0':{'baseID':'old_player','Relationships':{'relationships':{'42':{'relationshipScores':[-4,-3,-2,-1,-5]}}}},
+                '42':{'baseID':'TCoAaL_Char_Andrew'}
+            }}"));
+            AssertScores(immediate, 0);
+            var legacy = Newtonsoft.Json.JsonConvert.DeserializeObject<Character_Relationship>(
+                @"{'relationshipScores':[-4,-3,-2,-1,-5]}", UtilityEX.SerializerSettings);
+            AssertScores(legacy, 0);
+            SetCap(legacy, 25);
+            for (int i = 0; i < 5; i++)
+            {
+                legacy.ModRelationValue((RelationshipScoreType)i, 3);
+                legacy.ModRelationValue((RelationshipScoreType)i, -10);
+            }
+            AssertScores(legacy, 0);
+            for (int i = 0; i < 5; i++) legacy.ModRelationValue((RelationshipScoreType)i, 1.5f);
+            AssertScores(legacy, 1.5f);
+
+            var penalty = new RelationshipType();
+            typeof(RelationshipType).GetField("RelationshipMod", fields).SetValue(penalty, new[] {-2,-2,-2,-2,-2});
+            typeof(Character_Relationship).GetField("_target", fields).SetValue(legacy, andrew);
+            typeof(Character_Relationship).GetField("relationshipTypeID_Personal", fields).SetValue(legacy, "penalty");
+            typeof(Character_Relationship).GetField("_Relationship_Personal", fields).SetValue(legacy, penalty);
+            legacy.Manager = player.Relationships;
+            Assert.AreEqual(-2f, legacy.Trust_Bonus);
+            Assert.AreEqual(0f, legacy.Trust);
+            Assert.AreEqual(0f, legacy.Trust_Raw);
+            Assert.AreEqual(0f, legacy.Goodwill_Raw);
+            Assert.AreEqual(0f, legacy.Desire_Raw);
+            Assert.AreEqual(0f, legacy.Badwill_Raw);
+            Assert.AreEqual(0f, legacy.Fear_Raw);
+            AssertScores(legacy, 1.5f);
+            legacy.ModRelationValue(RelationshipScoreType.Fear, 1);
+            Assert.AreEqual(-0.5f, legacy.Positivity_Raw);
+            Assert.AreEqual(-0.5f, legacy.Friendliness_Raw);
         }
         finally
         {
@@ -181,6 +217,15 @@ public class CampaignInheritanceTests
             UnityEngine.Object.DestroyImmediate(host);
             File.Delete(file);
         }
+    }
+
+    static void AssertScores(Character_Relationship relation, float expected)
+    {
+        Assert.AreEqual(expected, relation.Trust_Base);
+        Assert.AreEqual(expected, relation.Goodwill_Base);
+        Assert.AreEqual(expected, relation.Desire_Base);
+        Assert.AreEqual(expected, relation.Badwill_Base);
+        Assert.AreEqual(expected, relation.Fear_Base);
     }
 
     [Test]

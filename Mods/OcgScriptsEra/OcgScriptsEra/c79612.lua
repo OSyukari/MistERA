@@ -36,6 +36,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET)
 		e1:SetValue(TYPE_SPELL+TYPE_CONTINUOUS)
 		tc:RegisterEffect(e1)
+		Era.SetStatus(tc,ERA_FLAG_RESTRAINED,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET)
 		Era.Trigger(e:GetHandler(),"display",tc,0,e:GetHandler())
 	end
 end

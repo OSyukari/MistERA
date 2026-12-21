@@ -1,7 +1,7 @@
 #requires -Version 7.2
 # The caller holds the same exclusive lock until its Unity process has exited.
 [CmdletBinding()]
-param([switch]$Inspect, [IO.FileStream]$RunnerLock, [switch]$InspectionCore)
+param([switch]$Inspect, [IO.FileStream]$RunnerLock, [switch]$InspectionCore, [switch]$DuelPortraits)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $source = [IO.Path]::GetFullPath("$PSScriptRoot\..\..")
@@ -111,6 +111,15 @@ $inputs = @{}
 $changed = [Collections.Generic.List[string]]::new()
 $stale = [Collections.Generic.List[string]]::new()
 $files = @('Assets','Packages','ProjectSettings','Data','FontAssets','Presets','Mods\OcgScripts','Mods\OcgScriptsEra' | Where-Object { Test-Path -LiteralPath "$source\$_" } | ForEach-Object { Get-SourceFiles $_ })
+if ($DuelPortraits) {
+    # Opt in to the normal Raye portrait for setup/board visual checks only.
+    $path = 'Mods'
+    foreach ($part in 'Assetpacks','_EraOCGArt','eraocg_2000','eraocg_2000_portrait','2000_body_1.webp') {
+        $path = Join-Path $path $part
+        Assert-PlainPath "$source\$path"
+    }
+    $files += $path
+}
 foreach ($key in ($files + $template)) {
     $hash = Get-ContentHash (Get-InputPath $key)
     $inputs.Add($key, $hash)

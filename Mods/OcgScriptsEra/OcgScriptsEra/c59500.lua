@@ -95,6 +95,7 @@ function s.reptg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if Duel.SelectEffectYesNo(tp,c,96) then
 		Duel.Recover(tp,1500,REASON_EFFECT)
 		Duel.Recover(1-tp,1500,REASON_EFFECT)
+		Era.NotifyCards(tp,c)
 		Stage.Notify("duel:59500:zero_torture",tp,id,500,2,tp,26077387,tp,37351133)
 		return true
 	end
@@ -106,5 +107,6 @@ function s.bdcon(e,tp,eg,ep,ev,re,r,rp)
 	return ep==tp and c:GetAttack()==0 and (Duel.GetAttacker()==c or Duel.GetAttackTarget()==c)
 end
 function s.bdop(e,tp,eg,ep,ev,re,r,rp)
+	Era.NotifyCards(tp,e:GetHandler())
 	Stage.Notify("duel:59500:zero_torture",tp,id,ev,2,tp,26077387,tp,37351133)
 end

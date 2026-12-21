@@ -2,7 +2,6 @@ using UnityEngine;
 using System.Collections.Generic;
 
 // Subsection of Canvas_DeckBuilder: left sidebar (deck info signatures and editor card preview/actions/details).
-// prefab_deckSelect's sidebar uses only the signature fan.
 [DisallowMultipleComponent]
 public sealed class initScript_DeckBuilderSidebar : MonoBehaviour
 {
@@ -32,6 +31,8 @@ public sealed class initScript_DeckBuilderSidebar : MonoBehaviour
     public RectTransform cardCopyActions;
     public scr_SelectableText addCopy;
     public scr_SelectableText removeCopy;
+    public scr_SelectableText editCard;
+    public scr_SelectableText deleteCopy;
     public RectTransform builderDetailsPane;
     public RectTransform builderDetailsContent;
     public DuelCardDetails cardDetails;

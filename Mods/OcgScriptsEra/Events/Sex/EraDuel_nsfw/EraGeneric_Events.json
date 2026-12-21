@@ -1639,18 +1639,6 @@
         "TargetValidators": [
           {
             "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
               "receiver"
             ],
             "baseScope": "ScopeWithinRef",
@@ -1682,10 +1670,10 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "none",
                       "com_eraduel_restraint_expose",
-                      "1",
+                      "6",
                       "false",
                       "false",
                       "skip",

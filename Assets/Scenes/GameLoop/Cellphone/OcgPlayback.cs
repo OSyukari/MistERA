@@ -19,8 +19,9 @@ public abstract partial class scr_Menu_DuelCanvas
     private readonly List<Flight> flights = new();
     private int flightCount;
 
-    private sealed class Flight
+    private sealed class Flight : DuelCardAnimator.FlightState
     {
+        internal int slot;
         internal RectTransform rect;
         internal DuelCardView view;
         internal OcgCardRef destination;
@@ -112,15 +113,16 @@ public abstract partial class scr_Menu_DuelCanvas
                     continue;
                 }
                 int next = i + 1;
-                if (kind == MotionKind.Draw)
+                bool movement = entry.Kind is OcgMsg.Draw or OcgMsg.Move;
+                int previousCount = flightCount;
+                if (movement)
                 {
-                    entry.To.Sequence = (byte)PlaybackHandCount(entry.Seat);
-                    entry.Code = entry.To.Code = entry.Cards != null ? entry.Cards[drawIndex] : 0;
-                    entry.Value = 1;
+                    next = ReadMovement(host.Log, i, end, ref entry, ref drawIndex);
                     PrepareFlight(entry, kind.Value);
-                    ApplyPlaybackEvent(entry);
-                    if (++drawIndex < host.Log[i].Value) next = i;
-                    else drawIndex = 0;
+                    ApplyFlightEvent(entry);
+                    int slot = PlaybackSlot(entry.To);
+                    if (flightCount > previousCount) flights[previousCount].slot = slot;
+                    else pendingPileArrivals.Remove(slot);
                 }
                 else
                 {
@@ -131,17 +133,22 @@ public abstract partial class scr_Menu_DuelCanvas
                 // A multi-draw tooltip contains the entire list. Publish it on the last draw.
                 playbackHistoryEnd = next;
                 DrawOcgHistory(host);
-                RenderPlaybackBoard();
-                for (int j = 0; j < flightCount; j++) LaunchFlight(flights[j]);
-                while (AdvanceFlights())
+                // Restore masks before pooled tiles are rebound to new hand positions.
+                RefreshFlightTargets(previousCount);
+                for (int j = previousCount; j < flightCount; j++) LaunchFlight(flights[j]);
+                var latest = flightCount > previousCount ? flights[flightCount - 1] : null;
+                AdvanceFlights(previousCount);
+                bool continues = movement && next < end && Together(entry, host.Log[next]);
+                while (flightCount > 0)
                 {
+                    if (continues && (latest == null || latest.CanStartNext(settings)) &&
+                        !MovingAgain(host.Log[next])) break;
                     yield return null;
                     if (!PlaybackLive(host)) yield break;
+                    AdvanceFlights(0);
                 }
-                bool landed = pendingPileArrivals.Count != 0;
-                ReleaseFlights();
-                if (landed) RenderPlaybackBoard();
                 i = next;
+                if (continues) continue;
                 for (float t = 0; i < end && t < settings.delayBetweenActions && settings.Speed > 0;)
                 {
                     yield return null;
@@ -156,6 +163,26 @@ public abstract partial class scr_Menu_DuelCanvas
             FinishPlayback();
             if (PlaybackLive(host)) RebuildDuel();
         }
+    }
+
+    // Return the next journal index, keeping a multi-draw private until its last launch.
+    private int ReadMovement(List<OcgLogEntry> log, int index, int end, ref OcgLogEntry entry, ref int drawIndex)
+    {
+        if (entry.Kind == OcgMsg.Draw)
+        {
+            entry.To.Sequence = (byte)PlaybackHandCount(entry.Seat);
+            entry.Code = entry.To.Code = entry.Cards != null ? entry.Cards[drawIndex] : 0;
+            int count = entry.Value;
+            entry.Value = 1;
+            if (++drawIndex < count) return index;
+            drawIndex = 0;
+        }
+        // A matching set/summon announcement describes this move. An activation
+        // has its own animation and must still interrupt a run of placements.
+        int next = index + 1;
+        if (next < end && entry.Link == log[next].Link && PlacementPair(entry, log[next]) &&
+            AnimationFor(log[next]) == null) ++next;
+        return next;
     }
 
     private bool PlaybackLive(OcgDuelHost host) => this != null && host == ocgHost && liveBoard &&
@@ -201,7 +228,7 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     private static bool MaskDestination(MotionKind kind, byte location, bool sameFace) =>
-        kind != MotionKind.Shuffle && kind != MotionKind.Attach && kind != MotionKind.Target &&
+        kind != MotionKind.Attach && kind != MotionKind.Target &&
         !(kind == MotionKind.Reveal && sameFace) && !IsPublicPile(location) &&
         location != OcgLocation.Deck && location != OcgLocation.Extra && (location & OcgLocation.Overlay) == 0;
 
@@ -260,19 +287,26 @@ public abstract partial class scr_Menu_DuelCanvas
         return (e.To.Position & OcgPosition.FaceDown) != 0 ? MotionKind.Set : MotionKind.Play;
     }
 
-    // Native Move has no simultaneous-action ID. Only coalesce adjacent destruction
-    // of different field slots with the same cause and chain link, never an onward move.
+    private static byte MovementZone(byte location) =>
+        location is OcgLocation.MZone or OcgLocation.SZone ? OcgLocation.OnField : location;
+
     private static bool Together(OcgLogEntry a, OcgLogEntry b)
     {
-        if (a.Kind != b.Kind || a.Group != b.Group || a.Link != b.Link) return false;
+        if (a.Group != b.Group || a.Link != b.Link) return false;
+        if (a.Kind is OcgMsg.Draw or OcgMsg.Move && b.Kind is OcgMsg.Draw or OcgMsg.Move)
+        {
+            if (a.Kind == OcgMsg.Draw && a.Value <= 0 || b.Kind == OcgMsg.Draw && b.Value <= 0) return false;
+            return a.From.Location != 0 && a.To.Location != 0 &&
+                a.From.Controller == b.From.Controller && a.To.Controller == b.To.Controller &&
+                MovementZone(a.From.Location) == MovementZone(b.From.Location) &&
+                MovementZone(a.To.Location) == MovementZone(b.To.Location);
+        }
+        if (a.Kind != b.Kind) return false;
         if (a.Kind == OcgMsg.BecomeTarget || a.Kind == OcgMsg.RandomSelected) return true;
         if (a.Kind == OcgMsg.CardTarget)
             return a.From.Controller == b.From.Controller && a.From.Location == b.From.Location &&
                 a.From.Sequence == b.From.Sequence;
-        return a.Kind == OcgMsg.Move && (a.Reason & ReasonDestroy) != 0 && a.Reason == b.Reason &&
-            (a.From.Location & OcgLocation.OnField) != 0 && (b.From.Location & OcgLocation.OnField) != 0 &&
-            (a.To.Location & OcgLocation.OnField) == 0 && (b.To.Location & OcgLocation.OnField) == 0 &&
-            PlaybackAnchor(a.From) != PlaybackAnchor(b.From);
+        return false;
     }
 
     private void PrepareFlight(OcgLogEntry e, MotionKind kind)
@@ -282,9 +316,27 @@ public abstract partial class scr_Menu_DuelCanvas
         if (kind == MotionKind.Shuffle)
         {
             from.Controller = (byte)e.Seat;
-            from.Location = e.Kind == OcgMsg.ShuffleExtra ? OcgLocation.Extra :
-                e.Kind == OcgMsg.ShuffleHand ? OcgLocation.Hand : OcgLocation.Deck;
-            if (from.Location == OcgLocation.Hand) from.Sequence = (byte)(PlaybackHandCount(e.Seat) / 2);
+            if (e.Kind == OcgMsg.ShuffleHand)
+            {
+                int count = PlaybackHandCount(e.Seat);
+                if (count < 2) return;
+                int first = flightCount;
+                for (int i = 0; i < count; i++)
+                {
+                    int slot = PlaybackHandSlot(e.Seat, i);
+                    if (slot < 0) continue;
+                    var card = playbackRefs[slot];
+                    int before = flightCount;
+                    TakeFlight(kind, card, card, card.Code, card.Code);
+                    // ApplyPlaybackEvent will change sequence numbers, not physical slots.
+                    if (flightCount > before) flights[before].slot = slot;
+                }
+                if (flightCount == first) return;
+                var center = (flights[first].rect.position + flights[flightCount - 1].rect.position) * .5f;
+                for (int i = first; i < flightCount; i++) flights[i].shuffleCenter = center;
+                return;
+            }
+            from.Location = e.Kind == OcgMsg.ShuffleExtra ? OcgLocation.Extra : OcgLocation.Deck;
             TakeFlight(kind, from, from, 0, 0, -1);
             TakeFlight(kind, from, from, 0, 0, 1);
             return;
@@ -347,6 +399,9 @@ public abstract partial class scr_Menu_DuelCanvas
                 aspect = view.Rect.GetComponent<UnityEngine.UI.AspectRatioFitter>().aspectRatio });
         }
         var f = flights[flightCount++];
+        f.slot = -1;
+        f.shuffleCenter = null;
+        f.progress = 0;
         f.kind = kind;
         f.centered = centered;
         f.direction = direction;
@@ -392,12 +447,36 @@ public abstract partial class scr_Menu_DuelCanvas
             if (!artwork.TryGetCached(card, art, out var sprite, thumb: true)) sprite = artwork.Get(card, art);
             face = artwork.Face(card, sprite);
         }
+        f.view.Artwork = artwork;
         f.view.Bind(card, face, card == null ? artwork.Back() : null, fallbackBack, card == null, false);
         if (card != null)
         {
             f.view.SetAttributeIcon(artwork.Attribute(card));
             f.view.SetName(DuelNames.Card(card));
         }
+    }
+
+    // A field-to-field sequence may move the same physical card twice.
+    private bool MovingAgain(OcgLogEntry entry)
+    {
+        if (entry.Kind != OcgMsg.Move) return false;
+        int slot = PlaybackSlot(entry.From);
+        for (int i = 0; slot >= 0 && i < flightCount; i++)
+            if (flights[i].slot == slot) return true;
+        return false;
+    }
+
+    private static void Unmask(Flight f)
+    {
+        if (f.masked) f.masked.alpha = f.previousAlpha;
+        f.masked = null;
+    }
+
+    private void RefreshFlightTargets(int previousCount)
+    {
+        for (int i = previousCount - 1; i >= 0; i--) Unmask(flights[i]);
+        RenderPlaybackBoard();
+        for (int i = 0; i < previousCount; i++) SetFlightTarget(flights[i]);
     }
 
     private void LaunchFlight(Flight f)
@@ -408,48 +487,61 @@ public abstract partial class scr_Menu_DuelCanvas
                 f.rect.localScale, f.rect.localEulerAngles.z);
             return;
         }
-        if (!playbackAnchors.TryGetValue(PlaybackAnchor(f.destination), out var target)) return;
-        var end = target.TransformPoint(target.rect.center);
-        var scale = FlightScale(f, target);
-        var angle = (Quaternion.Inverse(BoardCanvas.animationLayer.rotation) * target.rotation).eulerAngles.z;
+        if (!SetFlightTarget(f)) return;
+        System.Action flip = f.startCode == f.endCode ? null : () => BindFlight(f, f.endCode);
+        System.Action conceal = f.kind == MotionKind.Reveal && flip != null ? () => BindFlight(f, f.startCode) : null;
+        f.motion = DuelCardAnimator.Play(BoardCanvas.animationSettings, f.kind, f.rect, f.endPosition, f.endScale,
+            f.endAngle, flip, f.kind == MotionKind.Search && f.endCode != 0, f.direction, conceal: conceal,
+            flight: f.slot >= 0 ? f : null);
+    }
+
+    private bool SetFlightTarget(Flight f)
+    {
+        if (f.slot >= 0) f.destination = playbackRefs[f.slot];
+        if (!playbackAnchors.TryGetValue(PlaybackAnchor(f.destination), out var target)) return false;
+        f.endPosition = target.TransformPoint(target.rect.center);
+        f.endScale = FlightScale(f, target);
+        f.endAngle = (Quaternion.Inverse(BoardCanvas.animationLayer.rotation) * target.rotation).eulerAngles.z;
         if (MaskDestination(f.kind, f.destination.Location, f.startCode == f.endCode))
         {
-            if (!target.TryGetComponent<CanvasGroup>(out var mask)) mask = target.gameObject.AddComponent<CanvasGroup>();
+            // Hand concealment artwork is a sibling of Art. Hide the whole tile during the shuffle.
+            Transform masked = f.kind == MotionKind.Shuffle ? target.parent : target;
+            if (!masked.TryGetComponent<CanvasGroup>(out var mask)) mask = masked.gameObject.AddComponent<CanvasGroup>();
             f.masked = mask;
             f.previousAlpha = mask.alpha;
             mask.alpha = 0;
         }
-        System.Action flip = f.startCode == f.endCode ? null : () => BindFlight(f, f.endCode);
-        System.Action conceal = f.kind == MotionKind.Reveal && flip != null ? () => BindFlight(f, f.startCode) : null;
-        f.motion = DuelCardAnimator.Play(BoardCanvas.animationSettings, f.kind, f.rect, end, scale, angle,
-            flip, f.kind == MotionKind.Search && f.endCode != 0, f.direction, conceal: conceal);
+        return true;
     }
 
-    private bool AdvanceFlights()
+    private void AdvanceFlights(int first)
     {
-        bool active = false;
-        for (int i = 0; i < flightCount; i++)
+        bool landed = false;
+        for (int i = flightCount - 1; i >= first; i--)
         {
             var f = flights[i];
-            if (f.motion == null) continue;
-            if (f.motion.MoveNext()) active = true;
-            else f.motion = null;
+            if (f.motion != null && f.motion.MoveNext()) continue;
+            landed |= pendingPileArrivals.Remove(f.slot);
+            ReleaseFlight(f);
+            flights[i] = flights[--flightCount];
+            flights[flightCount] = f;
         }
-        return active;
+        if (landed) RefreshFlightTargets(flightCount);
+    }
+
+    private static void ReleaseFlight(Flight f)
+    {
+        Unmask(f);
+        f.motion = null;
+        f.progress = 1;
+        if (!f.rect) return;
+        DuelCardAnimator.Reset(f.rect);
+        f.rect.gameObject.SetActive(false);
     }
 
     private void ReleaseFlights()
     {
         pendingPileArrivals.Clear();
-        while (flightCount > 0)
-        {
-            var f = flights[--flightCount];
-            if (f.masked) f.masked.alpha = f.previousAlpha;
-            f.masked = null;
-            f.motion = null;
-            if (!f.rect) continue;
-            DuelCardAnimator.Reset(f.rect);
-            f.rect.gameObject.SetActive(false);
-        }
+        while (flightCount > 0) ReleaseFlight(flights[--flightCount]);
     }
 }

@@ -15,7 +15,7 @@
         "ed_39614_parasite_0": "寄成蜂帕拉赛多特亮出滴落淫毒的产卵针，狠狠扎入$receiver.firstname$的卡组深处，将蠢蠢欲动的寄生淫虫卵强行注入其中！",
         "ed_139614_draw_0": "抽出的瞬间，寄生淫虫帕拉赛德猛然扑向$receiver.firstname$，顺着大腿内侧钻入小穴深处疯狂蠕动摩擦，激起一阵阵失控的痉挛快感！",
         "ed_39660_seduce_0": "诱惑的女忍者解开忍服露出雪白娇躯，含住$receiver.firstname$的肉棒娴熟舔吮，瞬间将其彻底俘虏到自己阵营！",
-        "ed_39669_hijack_0": "寄生装置邮件托管伸出无数冰冷的数据触手死死缠住$receiver.firstname$，强行夺取控制权并将其拘束示众！",
+        "ed_39669_hijack_0": "寄生装置 邮件托管将$receiver.firstname$拘束示众，强迫其身体违背意志地行动。",
         "ed_39670_revive_0": "魅惑的吸血鬼夫人轻咬$receiver.firstname$的脖颈注入淫靡魔血，跨坐其上将其从墓地唤醒化作忠实的淫欲血仆！",
         "ed_59539_ransom_0": "泡沫木马坏笑着敲下回车，将一串粉色的「精神控制」勒索病毒强行塞进了$receiver.firstname$的卡组深处！",
         "ed_59539_end_0": "满屏桃色勒索弹窗瞬间锁死了$receiver.firstname$的场地，怪兽们浑身瘫软失去战力！",
@@ -84,8 +84,8 @@
         "ed_99655_place_hole_0": "欢迎光临拉比林斯肉穴！$receiver.firstname$被嵌入迷宫石壁之中，光洁圆润的臀部与湿润花穴直接暴露在通道外侧！",
         "ed_99655_drain_0": "$doer.firstname$被迷宫石壁里湿润紧致的肉穴牢牢吸住，粗大肉棒直插进$receiver.firstname$温暖的花穴深处！$receiver.firstname$的肉壁疯狂蠕动绞榨，将$doer.firstname$的攻击力与精液彻底榨干！",
         "ed_0_obtain_card_0": "$receiver.firstname$的所有权已被彻底改写，身心从此完全归属于$doer.firstname$。获得了《$duelCardName$》！",
-        "ed_0_arousal_set_0": "{receiver}的双颊泛起潮红，滚烫的淫欲席卷全身，双腿发软地陷入发情状态，连正常攻击都难以集中。",
-        "ed_0_aphrodisiac_counter_0": "浓烈的媚药蒸汽渗入{receiver}的肌肤与敏感带，体内燥热不断累积，淫荡的快感令呼吸愈发急促。"
+        "ed_0_arousal_set_0": "$receiver.firstname$的双颊泛起潮红，滚烫的淫欲席卷全身，双腿发软地陷入发情状态，连正常攻击都难以集中。",
+        "ed_0_aphrodisiac_counter_0": "浓烈的媚药蒸汽渗入$receiver.firstname$的肌肤与敏感带，体内燥热不断累积，淫荡的快感令呼吸愈发急促。"
       },
       "en-us": {
         "ed_39222_summon_0": "Hermaphrodite God An=gy descends! Lewd radiance washes over the field as $receiver.firstname$ and every monster sprout throbbing cocks in helpless arousal!",
@@ -101,7 +101,7 @@
         "ed_39614_parasite_0": "Parasidote Wasp drives its dripping ovipositor deep into $receiver.firstname$'s Deck, injecting wriggling lewd parasite eggs!",
         "ed_139614_draw_0": "The moment it is drawn, Lewd Parasite Paracide leaps onto $receiver.firstname$ and burrows straight into her pussy, writhing wildly!",
         "ed_39660_seduce_0": "Slipping out of her kunoichi garb, Tempting Kunoichi takes $receiver.firstname$'s cock into her mouth and seduces him straight to her side!",
-        "ed_39669_hijack_0": "Parasite Device Mailfactor lashes cold cables around $receiver.firstname$, hijacking control and binding her on display!",
+        "ed_39669_hijack_0": "Parasite Device Mailfactor holds $receiver.firstname$ on display, forcing each movement against their will.",
         "ed_39670_revive_0": "Alluring Vampire Lady bites $receiver.firstname$'s neck and rides him back from the Graveyard as her lust-bound thrall!",
         "ed_59539_ransom_0": "Giggling wickedly, Burble Dropper injects a pink Mind Control ransomware payload deep into $receiver.firstname$'s Deck!",
         "ed_59539_end_0": "Lewd ransomware popups flood $receiver.firstname$'s field, draining her monsters' strength to zero!",
@@ -170,8 +170,8 @@
         "ed_99655_place_hole_0": "Welcome to the Labrynth Hole! $receiver.firstname$ is locked into the dungeon wall with her bare ass and wet pussy exposed!",
         "ed_99655_drain_0": "$doer.firstname$ is drawn straight into the dungeon wall's tight, slick hole, thrusting deep into $receiver.firstname$'s warm pussy! $receiver.firstname$'s clinging walls milk $doer.firstname$ relentlessly, draining every drop of ATK and cum!",
         "ed_0_obtain_card_0": "$receiver.firstname$'s ownership has been rewritten — she now belongs completely to $doer.firstname$. Obtained \"$duelCardName$\"!",
-        "ed_0_arousal_set_0": "{receiver} flushes deep red as scorching lust floods their body, leaving them trembling in heat and unable to focus on attacking.",
-        "ed_0_aphrodisiac_counter_0": "Thick aphrodisiac mist seeps into {receiver}'s skin and erogenous zones, stacking searing heat and ragged, lustful breaths."
+        "ed_0_arousal_set_0": "$receiver.firstname$ flushes deep red as scorching lust floods their body, leaving them trembling in heat and unable to focus on attacking.",
+        "ed_0_aphrodisiac_counter_0": "Thick aphrodisiac mist seeps into $receiver.firstname$'s skin and erogenous zones, stacking searing heat and ragged, lustful breaths."
       }
     }
   }

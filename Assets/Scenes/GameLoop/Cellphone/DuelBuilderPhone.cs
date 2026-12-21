@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using MistEra.Duels;
+using MistEra.Duels.Ocg;
 using TMPro;
 using UnityEngine;
 using Callback = System.Action;
@@ -37,6 +38,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private readonly List<string> builderBanlists = new List<string>();
     private bool showingDeckInfo;
     private bool CopyNameOpen => liveBuilder && BuilderCanvas.infoSection.namePaneRoot.gameObject.activeSelf;
+    private IReadOnlyList<CardConflicts.Conflict> displayedConflicts;
     private bool ReadOnlyDeck => selectedDeck != null && !selectedDeck.editable;
     // The nested prefab_deckSelect of the builder or setup canvas. The board has none.
     private initScript_DeckBuilderLibrary DeckSelect =>
@@ -184,7 +186,7 @@ public abstract partial class scr_Menu_DuelCanvas
         side.builderDisplay.gameObject.SetActive(showDetails);
         side.builderSwitch.gameObject.SetActive(editing && !info);
         side.builderDetailsPane.gameObject.SetActive(showDetails);
-        if (!editing && CopyNameOpen) CloseCopyName();
+        if (CopyNameOpen && (displayedConflicts != null ? !libraryOpen : !editing)) CloseCopyName();
     }
 
     private void InvalidateDeckList()
@@ -278,6 +280,11 @@ public abstract partial class scr_Menu_DuelCanvas
                 library = DuelDecks.List();
                 BuilderLog("Library DuelDecks.List", step, null, library.Count);
             }
+            int conflicts = CardConflicts.Groups.Count;
+            if (conflicts > 0)
+                BindButton(b.libraryHeaderRow, b.resolveCardConflicts, BuilderText("conflicts", conflicts),
+                    OpenCardConflicts, BuilderText("conflicts_hint"));
+            else b.resolveCardConflicts.gameObject.SetActive(false);
             if (!string.IsNullOrEmpty(builderNotice))
                 BindLabel(b.libraryHeaderRow, b.libraryNoticeLabel, builderNotice);
             else
@@ -309,7 +316,12 @@ public abstract partial class scr_Menu_DuelCanvas
                     if (previewActions.editing != (builderPage == BuilderPage.Deck) ||
                         previewActions.readOnly != ReadOnlyDeck ||
                         previewActions.sideTarget != (selectedArea == DeckArea.Side)) DrawBuilderDetails();
-                    else if (previewActions != BuilderActions(selectedCard)) DrawSignatureAction(selectedCard);
+                    else
+                    {
+                        if (previewActions != BuilderActions(selectedCard)) DrawSignatureAction(selectedCard);
+                        if (builderPage == BuilderPage.Deck && CustomCards.BaseId(selectedCard.id) != selectedCard.id)
+                            BindDeleteCopy(selectedCard);
+                    }
                     if (!artwork.TryGetCached(selectedCard, PreviewArt, out _)) DrawPreviewImage();
                 }
                 else if (selectedArt.card == selectedCard)
@@ -416,8 +428,7 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             var contents = DuelCatalog.Current.Preview(deck.json);
             cards = new List<(Card, bool, string)>(deck.main + deck.extra + deck.side);
-            foreach (var card in SortBuilderCards(DuelCatalog.Current.AllCards.Where(c =>
-                contents.Count(c.id) > 0 || contents.SideCount(c.id) > 0)))
+            foreach (var card in SortBuilderCards(contents.DeckCards))
             {
                 for (int i = 0; i < contents.Count(card.id); i++) cards.Add((card, false, contents.Art(card.id, i, false)));
                 for (int i = 0; i < contents.SideCount(card.id); i++) cards.Add((card, true, contents.Art(card.id, i, true)));
@@ -431,7 +442,7 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var lib = DeckSelect;
         ResetTileSteps();
-        if (deck != null)
+        if (deck != null && deck.loadError == null)
         {
             foreach (var (card, sideCard, art) in DeckPreviewCards(deck))
             {
@@ -443,17 +454,20 @@ public abstract partial class scr_Menu_DuelCanvas
         TrimStrip(lib.previewMainCards);
         TrimStrip(lib.previewExtraCards);
         TrimStrip(lib.previewSideCards);
-        DrawSignaturePreview(lib.deckSidebar, deck?.signatures);
+        var side = lib.deckSidebar;
+        side.signaturesRoot.gameObject.SetActive(true);
+        DrawSignaturePreview(side.signatureLeft, side.signatureMiddle, side.signatureRight, deck?.signatures);
         LogTileSteps("library");
     }
 
-    private void DrawSignaturePreview(initScript_DeckBuilderSidebar sidebar, IReadOnlyList<int> signatures)
+    private void DrawSignaturePreview(RectTransform left, RectTransform middle, RectTransform right,
+        IReadOnlyList<int> signatures)
     {
         var catalog = DuelCatalog.Current.AllCards;
         for (int slot = 0; slot < 3; slot++)
         {
             int id = signatures != null && slot < signatures.Count ? signatures[slot] : 0;
-            var root = (slot == 0 ? sidebar.signatureLeft : slot == 1 ? sidebar.signatureMiddle : sidebar.signatureRight).gameObject;
+            var root = (slot == 0 ? left : slot == 1 ? middle : right).gameObject;
             var card = id == 0 ? null : catalog.FirstOrDefault(c => c.id == id);
             if (!boardTiles.TryGetValue(root, out var entry))
             {
@@ -485,8 +499,8 @@ public abstract partial class scr_Menu_DuelCanvas
         lib.previewSideTitleLabel.gameObject.SetActive(deck != null);
         if (liveBuilder)
             BindButton(null, lib.editDeckButton, BuilderText("edit"),
-                deck == null ? null : (Callback)(() => EditDeck(deck)),
-                deck == null ? BuilderText("library_empty") : BuilderText(deck.custom ? "edit_custom_hint" :
+                deck == null || deck.loadError != null ? null : (Callback)(() => EditDeck(deck)),
+                deck == null ? BuilderText("library_empty") : deck.loadError ?? BuilderText(deck.custom ? "edit_custom_hint" :
                     deck.editable ? "edit_preset_hint" : "edit_selected_hint", deck.name));
         else lib.editDeckButton.gameObject.SetActive(false);
         DrawDeckDetails(deck);
@@ -501,6 +515,8 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var inf = DeckSelect.deckInfo;
         var menu = inf.infoMenuContent;
+        inf.infoPaneRoot.gameObject.SetActive(true);
+        menu.gameObject.SetActive(true);
         ClearRows(menu);
         inf.deckNameInput.gameObject.SetActive(false);
         inf.deckCommentInput.gameObject.SetActive(false);
@@ -566,6 +582,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private static string DeckTooltip(DuelDecks.Entry deck, string actionHint = null, string status = null)
     {
+        if (deck.loadError != null) return deck.loadError;
         var lines = new List<string>
         {
             deck.name,
@@ -593,6 +610,7 @@ public abstract partial class scr_Menu_DuelCanvas
         var extraParts = new List<string>(4);
         if (b.Fusion > 0) extraParts.Add(BuilderValue("Fusion Monster") + " " + b.Fusion);
         if (b.Synchro > 0) extraParts.Add(BuilderValue("Synchro Monster") + " " + b.Synchro);
+        if (b.Hyperdimension > 0) extraParts.Add(BuilderValue("Hyperdimension Monster") + " " + b.Hyperdimension);
         if (b.Xyz > 0) extraParts.Add(BuilderValue("XYZ Monster") + " " + b.Xyz);
         if (b.Link > 0) extraParts.Add(BuilderValue("Link Monster") + " " + b.Link);
         if (b.OtherExtra > 0) extraParts.Add(BuilderText("other_extra", b.OtherExtra));
@@ -604,6 +622,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void OpenCopyName()
     {
         var inf = BuilderCanvas.infoSection;
+        inf.ShowChoices(false, false);
         builderInput = BuilderText("copy_name", CurrentDeckTitle());
         inf.SetCopyName(builderInput);
         var pane = inf.namePaneRoot;
@@ -621,9 +640,309 @@ public abstract partial class scr_Menu_DuelCanvas
     private void CloseCopyName()
     {
         var inf = BuilderCanvas.infoSection;
+        inf.firstChoice.onValueChanged.RemoveListener(SelectConflict);
+        inf.secondChoice.onValueChanged.RemoveListener(SelectVariant);
+        displayedConflicts = null;
         inf.copyNameInput.DeactivateInputField();
         ClearRows(inf.namePaneRoot);
         inf.namePaneRoot.gameObject.SetActive(false);
+    }
+
+    private static void SetChoices(TMP_Dropdown dropdown, IEnumerable<string> options, int index)
+    {
+        dropdown.ClearOptions();
+        dropdown.AddOptions(options.ToList());
+        dropdown.SetValueWithoutNotify(index);
+        dropdown.RefreshShownValue();
+    }
+
+    private void OpenCardDialog(bool conflict, string title, string prompt, bool confirmOnly = false)
+    {
+        var inf = BuilderCanvas.infoSection;
+        var pane = inf.namePaneRoot;
+        pane.SetAsLastSibling();
+        pane.gameObject.SetActive(true);
+        inf.ShowChoices(!confirmOnly, conflict, confirmOnly);
+        SetBuilderLabel(inf.nameHeaderTitle, title, null);
+        SetBuilderLabel(inf.namePromptLabel, prompt, null);
+        BindButton(pane, inf.closeNameButton, ExitCaption(), CloseCopyName, BuilderText("cancel_card_hint"));
+    }
+
+    private static bool ReadCardStat(TMP_InputField input, int min, int max, out int? value)
+    {
+        value = null;
+        if (!input.interactable || string.IsNullOrWhiteSpace(input.text)) return true;
+        if (!int.TryParse(input.text, System.Globalization.NumberStyles.None,
+            System.Globalization.CultureInfo.InvariantCulture, out int number) || number < min || number > max) return false;
+        value = number;
+        return true;
+    }
+
+    private static void BindCardStat(TMP_InputField input, int? value, int fallback, bool enabled)
+    {
+        input.interactable = enabled;
+        input.SetTextWithoutNotify(enabled ? value?.ToString() ?? "" : "");
+        ((TMP_Text)input.placeholder).SetText(enabled ? BuilderText("card_default", fallback) : BuilderText("card_na"));
+    }
+
+    private void OpenCardEditor(Card card)
+    {
+        bool player = card.id == DeckCatalog.PlayerCardId;
+        if (player && duelPlayer == null) return;
+        // The core loads the additional ERA race definitions when first initialized.
+        EnsureOcgLibrary();
+        var original = player ? card : DuelCatalog.Current.Definition(CustomCards.BaseId(card.id));
+        var saved = player ? duelPlayer.SavedCardOverrides :
+            CustomCards.TryGetInstance(card.id, out var source) ? source.overrides : null;
+        var attributes = OcgEraCards.SupportedAttributes.ToList();
+        var races = OcgEraCards.SupportedRaces.OrderBy(BuilderValue).ToList();
+        int attribute = attributes.IndexOf(card.attribute.ToString());
+        int race = races.IndexOf(card.race);
+        if (attribute < 0 || race < 0)
+        {
+            ShowBuilder(BuilderPage.Deck, BuilderText("card_unavailable"));
+            return;
+        }
+        bool update = !player && saved != null;
+        OpenCardDialog(false, BuilderText(player || update ? "edit_card" : "copy_card"), DuelNames.Card(card));
+        var inf = BuilderCanvas.infoSection;
+        SetChoices(inf.firstChoice, attributes.Select(BuilderValue), attribute);
+        SetChoices(inf.secondChoice, races.Select(BuilderValue), race);
+        var defaults = player ? DuelistCardStats.ForSize(duelPlayer.Body?.Size_P?.ID) : (original.atk, original.level);
+        bool hasLevel = player || CardOverrides.HasLevel(original);
+        SetBuilderLabel(inf.cardAtkLabel, BuilderText("Attack"), null);
+        SetBuilderLabel(inf.cardDefLabel, BuilderText("Defense"), null);
+        SetBuilderLabel(inf.cardLevelLabel, BuilderText("Level"), null);
+        SetBuilderLabel(inf.cardTunerLabel, BuilderValue("Tuner"), null);
+        BindCardStat(inf.cardAtkInput, saved?.atk, defaults.Item1, true);
+        BindCardStat(inf.cardDefInput, saved?.def, player ? 0 : original.def, CardOverrides.HasDefense(original));
+        BindCardStat(inf.cardLevelInput, saved?.level, defaults.Item2, hasLevel);
+        string yes = BuilderText("card_yes"), no = BuilderText("card_no");
+        inf.cardTunerChoice.interactable = hasLevel;
+        SetChoices(inf.cardTunerChoice, new[] { hasLevel ? BuilderText("card_default",
+            !player && DuelFaceLabels.IsTuner(original) ? yes : no) : BuilderText("card_na"), yes, no },
+            saved?.tuner == null ? 0 : saved.tuner.Value ? 1 : 2);
+        void Notice(string key) => SetBuilderLabel(inf.nameNoticeLabel, BuilderText(key), null);
+        Notice(player ? "card_fields" : update ? "update_fields" : "copy_fields");
+        BindButton(inf.namePaneRoot, inf.confirmNameButton,
+            BuilderText(player ? "apply_card" : update ? "update_card" : "save_card_copy"), () => {
+            var edits = new CardOverrides();
+            if (!ReadCardStat(inf.cardAtkInput, 0, 9999, out edits.atk) ||
+                !ReadCardStat(inf.cardDefInput, 0, 9999, out edits.def) ||
+                !ReadCardStat(inf.cardLevelInput, 1, 12, out edits.level))
+            {
+                Notice("invalid_card_stats");
+                return;
+            }
+            if (inf.cardTunerChoice.interactable && inf.cardTunerChoice.value != 0)
+                edits.tuner = inf.cardTunerChoice.value == 1;
+            string attr = attributes[inf.firstChoice.value], kind = races[inf.secondChoice.value];
+            if (player || attr != original.attribute.ToString()) edits.attribute = attr;
+            if (player || kind != original.race) edits.race = kind;
+            if (player)
+            {
+                var target = duelPlayer.PlayerCardOverrides;
+                target.attribute = edits.attribute;
+                target.race = edits.race;
+                target.atk = edits.atk;
+                target.def = edits.def;
+                target.level = edits.level;
+                target.tuner = edits.tuner;
+                CustomCards.RefreshPlayer(duelPlayer);
+            }
+            else
+            {
+                if (update ? edits.Key == saved.Key : edits.Key == default)
+                {
+                    Notice("card_unchanged");
+                    return;
+                }
+                try
+                {
+                    if (update)
+                    {
+                        selectedCard = CardConflicts.UpdateCopy(card.id, edits, draft, out var revised);
+                        RefreshEditedVariant(card, selectedCard, revised);
+                    }
+                    else selectedCard = CardConflicts.CreateCopy(card.id, edits);
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is Newtonsoft.Json.JsonException)
+                {
+                    Debug.LogWarning("Cannot save custom card: " + ex.Message);
+                    Notice("card_copy_failed");
+                    return;
+                }
+                selectedArt = default;
+                selectedArea = DeckArea.Catalog;
+            }
+            CloseCopyName();
+            builderSearchCards = null;
+            previewCard = null;
+            ShowBuilder(BuilderPage.Deck);
+        }, BuilderText(player ? "apply_card_hint" : update ? "update_card_hint" : "copy_card_hint"));
+    }
+
+    private void RefreshEditedVariant(Card previous, Card replacement, DuelDecks.Draft revised)
+    {
+        // Preserve the category objects referenced by undo callbacks and the probability editor.
+        foreach (var category in draft.Categories)
+        {
+            int index = category.CardIds.IndexOf(previous.id);
+            if (index < 0) continue;
+            if (category.CardIds.Contains(replacement.id)) category.CardIds.RemoveAt(index);
+            else category.CardIds[index] = replacement.id;
+        }
+        if (revised != draft)
+        {
+            revised.Categories.Clear();
+            revised.Categories.AddRange(draft.Categories);
+        }
+        for (int i = 0; i < draft.Goals.Count && i < revised.Goals.Count; i++)
+            if (goalOverrides.Remove(draft.Goals[i])) goalOverrides.Add(revised.Goals[i]);
+        draft = revised;
+        if (relatedTo?.id == previous.id) relatedTo = replacement;
+        for (int i = 0; i < sampleHand.Count; i++)
+            if (sampleHand[i].id == previous.id) sampleHand[i] = replacement;
+        InvalidateDeckList();
+        if (selectedDeck == null) return;
+        library = DuelDecks.List();
+        selectedDeck = library.FirstOrDefault(d => d.key == selectedDeck.key) ?? selectedDeck;
+    }
+
+    private string DeleteCopyHint(Card card, CardConflicts.Usage usage)
+    {
+        var lines = new List<string> { BuilderText("delete_copy_hint", DuelNames.Card(card)) };
+        if (usage.Decks.Count == 0) lines.Add(BuilderText("delete_copy_unused"));
+        else
+        {
+            lines.Add(BuilderText("delete_copy_decks"));
+            foreach (var deck in usage.Decks)
+                lines.Add(BuilderText(deck.copies == 0 ? "delete_copy_reference" : "card_choice", deck.name, deck.copies));
+        }
+        int copies = draft.Count(card.id) + draft.SideCount(card.id);
+        if (copies > 0) lines.Add(BuilderText("delete_copy_draft", CurrentDeckTitle(), copies));
+        else if (draft.Goals.Any(ReferencesCopy))
+            lines.Add(BuilderText("delete_copy_reference", BuilderText("delete_copy_open")));
+        return string.Join("\n", lines);
+
+        bool ReferencesCopy(DuelDecks.Goal goal) =>
+            goal.Requirements.Any(Matches) || goal.Placements.Any(Matches) ||
+            goal.Hints.Any(h => h.CardId == card.id || h.TargetId == card.id) ||
+            goal.Alternatives.Any(ReferencesCopy);
+        bool Matches(DuelDecks.Requirement item) => item.CardId == card.id || item.HostId == card.id;
+    }
+
+    private void BindDeleteCopy(Card card)
+    {
+        var side = BuilderCanvas.sidebarSection;
+        var usage = CardConflicts.GetUsage(card.id);
+        BindButton(side.cardCopyActions, side.deleteCopy, BuilderText("delete_copy"),
+            usage == null ? null : () => OpenDeleteCopy(card, usage),
+            usage == null ? BuilderText("delete_copy_failed") : DeleteCopyHint(card, usage));
+    }
+
+    private void OpenDeleteCopy(Card card, CardConflicts.Usage usage)
+    {
+        var inf = BuilderCanvas.infoSection;
+        string hint = DeleteCopyHint(card, usage);
+        string pending = draft.Json();
+        OpenCardDialog(false, BuilderText("delete_copy"), BuilderText("delete_copy_prompt", DuelNames.Card(card)), true);
+        SetBuilderLabel(inf.nameNoticeLabel, BuilderText("delete_copy_notice", usage.Decks.Count), hint);
+        BindButton(inf.namePaneRoot, inf.confirmNameButton, BuilderText("delete_copy_confirm"), () =>
+        {
+            Card replacement;
+            DuelDecks.Draft revised;
+            try
+            {
+                if (pending != draft.Json()) throw new IOException("The open deck changed before confirmation.");
+                replacement = CardConflicts.DeleteCopy(usage, draft, out revised);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is Newtonsoft.Json.JsonException)
+            {
+                Debug.LogWarning("Cannot delete custom card: " + ex.Message);
+                SetBuilderLabel(inf.nameNoticeLabel, BuilderText("delete_copy_failed"), null);
+                BindButton(inf.namePaneRoot, inf.confirmNameButton, BuilderText("delete_copy_confirm"), null,
+                    BuilderText("delete_copy_failed"));
+                return;
+            }
+            CloseCopyName();
+            selectedCard = replacement;
+            selectedArt = default;
+            selectedArea = DeckArea.Catalog;
+            previewCard = null;
+            builderSearchCards = null;
+            RefreshEditedVariant(card, replacement, revised);
+            ShowBuilder(BuilderPage.Deck, BuilderText("delete_copy_done", DuelNames.Card(replacement)));
+        }, hint);
+    }
+
+    private void OpenCardConflicts()
+    {
+        var groups = CardConflicts.Groups;
+        if (groups.Count == 0) { ReloadLibrary(); return; }
+        displayedConflicts = groups;
+        OpenCardDialog(true, BuilderText("conflicts", groups.Count), BuilderText("conflict_fields"));
+        var inf = BuilderCanvas.infoSection;
+        SetChoices(inf.firstChoice, groups.Select((g, i) => BuilderText("conflict_group", i + 1,
+            DuelNames.Card(DuelCatalog.Current.Definition(g.BaseCardId)))), 0);
+        inf.firstChoice.onValueChanged.AddListener(SelectConflict);
+        inf.secondChoice.onValueChanged.AddListener(SelectVariant);
+        SelectConflict(0);
+        BindButton(inf.namePaneRoot, inf.confirmNameButton, BuilderText("overwrite_card"),
+            () => ResolveConflict(false), BuilderText("overwrite_card_hint"));
+        BindButton(inf.namePaneRoot, inf.splitVariants, BuilderText("split_card"),
+            () => ResolveConflict(true), BuilderText("split_card_hint"));
+    }
+
+    private void SelectConflict(int index)
+    {
+        var variants = displayedConflicts[index].Variants;
+        SetChoices(BuilderCanvas.infoSection.secondChoice,
+            variants.Select((v, i) => BuilderText("conflict_variant", i + 1, VariantLabel(v))), 0);
+        SelectVariant(0);
+    }
+
+    private static string VariantLabel(CardConflicts.Variant choice)
+    {
+        var edits = choice.Value.ToObject<CardOverrides>();
+        var fields = new List<string>();
+        if (edits.attribute != null) fields.Add(BuilderValue(edits.attribute));
+        if (edits.race != null) fields.Add(BuilderValue(edits.race));
+        if (edits.atk.HasValue) fields.Add(BuilderText("Attack") + " " + edits.atk);
+        if (edits.def.HasValue) fields.Add(BuilderText("Defense") + " " + edits.def);
+        if (edits.level.HasValue) fields.Add(BuilderText("Level") + " " + edits.level);
+        if (edits.tuner.HasValue) fields.Add(BuilderValue("Tuner") + " " + BuilderText(edits.tuner.Value ? "card_yes" : "card_no"));
+        return string.Join(" / ", fields);
+    }
+
+    private void SelectVariant(int index)
+    {
+        var inf = BuilderCanvas.infoSection;
+        var group = displayedConflicts[inf.firstChoice.value];
+        var choice = group.Variants[index];
+        string summary = BuilderText("conflict_traits", DuelNames.Card(DuelCatalog.Current.Definition(group.BaseCardId)),
+            VariantLabel(choice));
+        string source = BuilderText("conflict_source", choice.Sources.Count, Path.GetFileName(choice.Sources[0]));
+        string hint = summary + "\n" + group.BaseCardId + " · " + group.Uuid + "\n" + string.Join("\n", choice.Sources);
+        SetBuilderLabel(inf.nameNoticeLabel, summary + "\n" + source, hint);
+    }
+
+    private void ResolveConflict(bool split)
+    {
+        var inf = BuilderCanvas.infoSection;
+        bool current = displayedConflicts == CardConflicts.Groups;
+        try
+        {
+            if (current) CardConflicts.Resolve(inf.firstChoice.value, inf.secondChoice.value, split);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("Could not resolve card conflict: " + e.Message);
+            current = false;
+        }
+        CloseCopyName();
+        InvalidateDeckList();
+        ShowBuilder(BuilderPage.Library, BuilderText(current ? "conflict_saved" : "conflict_failed"));
     }
 
     private void ConfirmCopyName()
@@ -732,7 +1051,8 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var inf = BuilderCanvas.infoSection;
         var menu = inf.infoMenuContent;
-        DrawSignaturePreview(BuilderCanvas.sidebarSection, draft.Signatures);
+        var side = BuilderCanvas.sidebarSection;
+        DrawSignaturePreview(side.signatureLeft, side.signatureMiddle, side.signatureRight, draft.Signatures);
         ClearRows(menu);
         inf.infoNameLabel.gameObject.SetActive(false);
         inf.infoDescriptionLabel.gameObject.SetActive(false);
@@ -840,8 +1160,13 @@ public abstract partial class scr_Menu_DuelCanvas
         CommitOpeningLearning(draft, selectedDeck.key);
         InvalidateDeckList();
         string notice = BuilderText(draft.Legal ? "saved" : "saved_draft");
+        // New decks, copies and overwrites can all change the affected deck list.
+        if (DuelCatalog.Current.AllCards.Any(c => CustomCards.BaseId(c.id) != c.id))
+            CardConflicts.Refresh();
         if (original != null && !copy)
         {
+            if (selectedCard != null && CustomCards.BaseId(selectedCard.id) != selectedCard.id)
+                BindDeleteCopy(selectedCard);
             // Keep the deck's current selection, scroll position and undo history.
             builderNotice = notice;
             SetBuilderLabel(BuilderCanvas.editorSection.editorNoticeLabel, notice, null);
@@ -1128,7 +1453,6 @@ public abstract partial class scr_Menu_DuelCanvas
         try
         {
             duelRoster.Prepare(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary);
-            duelRoster.IsolatePractice(campaign.CreatePracticeCopy);
             foreach (var actor in duelRoster.CardActors()) campaign.WakeInReserve(actor);
             if (TryStartOcgDuel(deck, deck, true, false, null, opening.ToArray(), sampleHand.Count))
             {
@@ -1207,8 +1531,9 @@ public abstract partial class scr_Menu_DuelCanvas
         builderPage = BuilderPage.Hand;
     }
 
-    private static string FilterLabel(CardFilter filter, string value) => filter switch
+    private string FilterLabel(CardFilter filter, string value) => filter switch
     {
+        CardFilter.Series when fieldNames != null && fieldNames.TryGetValue(value, out var names) => names.localized,
         CardFilter.Series => DuelCatalog.Current.Fields.Label(value),
         CardFilter.Arrow => BuilderText("arrow_" + value),
         _ => BuilderValue(value)
@@ -1251,7 +1576,21 @@ public abstract partial class scr_Menu_DuelCanvas
         var actions = side.cardCopyActions;
         ClearRows(actions);
         bool editable = builderPage == BuilderPage.Deck && !ReadOnlyDeck;
-        actions.gameObject.SetActive(editable);
+        bool player = card.id == DeckCatalog.PlayerCardId;
+        bool canEdit = builderPage == BuilderPage.Deck && (player ? duelPlayer != null :
+            DuelDecks.Deckable(card) && card.type.EndsWith("Monster", StringComparison.Ordinal));
+        actions.gameObject.SetActive(editable || canEdit);
+        side.editCard.gameObject.SetActive(canEdit);
+        side.deleteCopy.gameObject.SetActive(false);
+        side.addCopy.gameObject.SetActive(editable);
+        side.removeCopy.gameObject.SetActive(editable);
+        if (canEdit)
+        {
+            bool update = CustomCards.BaseId(card.id) != card.id;
+            BindButton(actions, side.editCard, BuilderText(player || update ? "edit_card" : "copy_card"),
+                () => OpenCardEditor(card), BuilderText(player ? "edit_card_hint" : update ? "update_card_hint" : "copy_card_hint"));
+            if (update) BindDeleteCopy(card);
+        }
         if (!editable) return;
         string name = DuelNames.Card(card);
         bool targetSide = selectedArea == DeckArea.Side;
@@ -1301,7 +1640,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void DrawBuilderTile(Transform parent, Card card, bool editable, int copy = -1, string previewArt = null)
     {
         var b = BuilderCanvas;
-        bool catalog = parent == b.editorSection.catalogContent;
+        bool catalog = parent == b.editorSection.customCatalog || parent == b.editorSection.regularCatalog;
         bool isSide = parent == b.editorSection.sideCards;
         bool isPreview = parent == b.librarySection.previewMainCards ||
             parent == b.librarySection.previewExtraCards || parent == b.librarySection.previewSideCards;
@@ -1421,10 +1760,22 @@ public abstract partial class scr_Menu_DuelCanvas
         // Copy indexes shift after a change, so the art buttons fall back to the card's default.
         if (selectedArt.card == card) selectedArt = default;
         if (previewCard == card && previewArtKey != null) Preview(card);
+        // Draft.Json orders printed copies before variants. A deletion can append
+        // converted copies to this stack, so the inserted card need not remain last.
+        int inserted = to == DeckArea.Side ? draft.SideCount(card.id) - 1 : draft.Count(card.id) - 1;
         deckEdits.Push(() => {
+            // A shared edit may have changed this variant's runtime code since the move.
+            if (CustomCards.TryGetInstance(card.id, out var old))
+            {
+                card = DuelCatalog.Current.AllCards.FirstOrDefault(c =>
+                    CustomCards.TryGetInstance(c.id, out var current) && current.uuid == old.uuid &&
+                    current.baseCardId == old.baseCardId) ?? DuelCatalog.Current.Definition(old.baseCardId);
+                if (card.id == old.baseCardId) inserted = -1;
+            }
             if (to == DeckArea.Catalog) draft.RestoreRemovedCopy(card, from == DeckArea.Side, removedArt);
-            else if (!TransferCard(card, to, from)) return;
-            if (ace >= 0 && SignatureAt(ace) == 0) draft.ToggleSignature(card.id, ace);
+            else if (!TransferCard(card, to, from, inserted)) return;
+            if (ace >= 0 && SignatureAt(ace) == 0 && !draft.Signatures.Contains(card.id))
+                draft.ToggleSignature(card.id, ace);
             if (categories != null)
                 foreach (var category in categories)
                     if (draft.Categories.Contains(category) && !category.CardIds.Contains(card.id))
@@ -1506,7 +1857,7 @@ public abstract partial class scr_Menu_DuelCanvas
         if (card.id == other.id) return true;
         if (card.name == other.name || (card.alias > 0 ? card.alias : card.id) ==
             (other.alias > 0 ? other.alias : other.id)) return true;
-        return DuelCatalog.Current.Fields.Related(card.id, other.id);
+        return DuelCatalog.Current.Fields.Related(CustomCards.BaseId(card.id), CustomCards.BaseId(other.id));
     }
 
     private static IEnumerable<string> FilterValues(Card card, CardFilter filter)

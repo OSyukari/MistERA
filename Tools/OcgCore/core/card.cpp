@@ -382,6 +382,20 @@ int32_t card::get_infos(uint8_t* buf, uint32_t query_flag, int32_t use_cache) {
 				query_flag &= ~QUERY_LINK;
 		}
 	}
+	if(query_flag & QUERY_ERA_ART) {
+		// Read only instance-local flag labels. QUERY_ALIAS remains the rules name.
+		auto flag_label = [this](uint32_t flag) -> uint32_t {
+			auto it = single_effect.find(flag | EFFECT_FLAG_EFFECT);
+			return it != single_effect.end() && !it->second->label.empty() ? it->second->label[0] : 0;
+		};
+		uint32_t origin = flag_label(0xe0e1); // ERA_FLAG_ORIGIN_CODE
+		uint32_t host = flag_label(0xe0f3); // ERA_FLAG_ART_HOST
+		if(origin || host) {
+			buffer_write<uint32_t>(p, origin);
+			buffer_write<uint32_t>(p, host);
+		} else
+			query_flag &= ~QUERY_ERA_ART;
+	}
 	uint8_t* finalize = buf;
 	buffer_write<int32_t>(finalize, (int32_t)(p - buf));
 	buffer_write<uint32_t>(finalize, query_flag);
@@ -2297,6 +2311,10 @@ void card::release_relation(effect* peffect) {
 	relate_effect.erase(effect_relation::value_type(peffect, 0));
 }
 int32_t card::leave_field_redirect(uint32_t reason) {
+	// The field routes Extra Deck monsters sent to the Deck face-down to Extra.
+	// Use the same destination for cost legality and the actual move.
+	if(data.type & TYPE_HYPERDIMENSION)
+		return LOCATION_DECK;
 	effect_set es;
 	uint32_t redirect;
 	uint32_t redirects = 0;
@@ -2328,6 +2346,8 @@ int32_t card::leave_field_redirect(uint32_t reason) {
 	return 0;
 }
 int32_t card::destination_redirect(uint8_t destination, uint32_t reason) {
+	if((data.type & TYPE_HYPERDIMENSION) && (current.location & LOCATION_ONFIELD) && destination == LOCATION_DECK)
+		return 0;
 	effect_set es;
 	uint32_t redirect;
 	if(data.type & TYPE_TOKEN)
@@ -4026,7 +4046,7 @@ uint8_t card::get_cannot_change_position_by_effect_mask(effect* reason_effect, u
 	return mask;
 }
 int32_t card::is_capable_turn_set(uint8_t playerid) {
-	if(data.type & (TYPE_LINK | TYPE_TOKEN))
+	if((data.type & TYPE_TOKEN) || ((data.type & TYPE_LINK) && current.location != LOCATION_SZONE))
 		return FALSE;
 	if(is_position(POS_FACEDOWN))
 		return FALSE;

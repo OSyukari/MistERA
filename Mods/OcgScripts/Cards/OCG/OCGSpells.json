@@ -55,6 +55,7 @@
     },
     {
       "id": 35261759, "ocgId": 35261759, "eraocgId": 70020, "category": 260,
+      "tags": ["Pot"],
       "name": "Pot of Desires",
       "type": "Spell Card",
       "race": "Normal",

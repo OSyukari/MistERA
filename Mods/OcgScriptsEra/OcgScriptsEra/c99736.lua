@@ -1,0 +1,16 @@
+local s,id=GetID()
+local M=Era.MC
+function s.initial_effect(c)
+	c:EnableReviveLimit()
+	aux.AddSynchroProcedure(c,nil,aux.NonTuner(nil),1)
+	M.stat(c,LOCATION_MZONE,false,nil,function(e)
+		return -300*Duel.GetMatchingGroup(M.spell,e:GetHandlerPlayer(),0,LOCATION_GRAVE,nil):GetClassCount(Card.GetCode)
+	end)
+	M.rewrite(c,id,TYPE_MONSTER,LOCATION_MZONE)
+	local endphase=M.effect(c,EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F,EVENT_PHASE+PHASE_END,LOCATION_MZONE,nil,function(e,tp)
+		M.create(1-tp,LOCATION_HAND,Duel.GetFieldGroupCount(tp,0,LOCATION_SZONE),M.standard)
+	end)
+	endphase:SetCondition(function(_,tp) return Duel.GetTurnPlayer()==tp and Duel.GetFieldGroupCount(tp,0,LOCATION_SZONE)>0 end)
+	endphase:SetCountLimit(1)
+	c:RegisterEffect(endphase)
+end

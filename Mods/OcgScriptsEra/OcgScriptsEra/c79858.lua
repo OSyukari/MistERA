@@ -1,0 +1,31 @@
+local s,id=GetID()
+local M=Era.MC
+function s.initial_effect(c)
+	c:EnableCounterPermit(0x1,LOCATION_SZONE)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_ACTIVATE)
+	e:SetCode(EVENT_FREE_CHAIN)
+	c:RegisterEffect(e)
+	local gain=M.effect(c,EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS,EVENT_CHAIN_SOLVED,LOCATION_SZONE,nil,function()
+		c:AddCounter(0x1,1)
+	end)
+	gain:SetCondition(function(e,tp,eg,ep,ev,re)
+		return re:IsHasType(EFFECT_TYPE_ACTIVATE) and re:GetHandler():GetOriginalType()==TYPE_SPELL
+	end)
+	c:RegisterEffect(gain)
+	local draw=M.effect(c,EFFECT_TYPE_IGNITION,nil,LOCATION_SZONE,nil,function(e,tp)
+		Duel.Draw(tp,1,REASON_EFFECT)
+		Duel.Draw(1-tp,1,REASON_EFFECT)
+	end)
+	draw:SetCategory(CATEGORY_DRAW)
+	draw:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return c:IsCanRemoveCounter(tp,0x1,5,REASON_COST) end
+		c:RemoveCounter(tp,0x1,5,REASON_COST)
+	end)
+	draw:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.IsPlayerCanDraw(tp,1) and Duel.IsPlayerCanDraw(1-tp,1) end
+		Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,PLAYER_ALL,1)
+	end)
+	c:RegisterEffect(draw)
+	M.stat(c,LOCATION_SZONE,true,Era.IsEraCard,function() return c:GetCounter(0x1)*100 end)
+end

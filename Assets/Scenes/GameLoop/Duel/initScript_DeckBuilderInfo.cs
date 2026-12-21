@@ -29,14 +29,56 @@ public sealed class initScript_DeckBuilderInfo : MonoBehaviour
     public scr_HoverableText infoLine1Label;
     public scr_HoverableText infoLine2Label;
 
-    [Header("Copy name dialog")]
+    [Header("Deck name, card editor and conflict dialog")]
     public RectTransform namePaneRoot;
+    public RectTransform nameDialog;
     public scr_HoverableText nameHeaderTitle;
     public scr_HoverableText namePromptLabel;
     public scr_HoverableText nameNoticeLabel;
     public TMP_InputField copyNameInput;
     public scr_SelectableText closeNameButton;
     public scr_SelectableText confirmNameButton;
+    public TMP_Dropdown firstChoice;
+    public TMP_Dropdown secondChoice;
+    public scr_SelectableText splitVariants;
+
+    [Header("Monster stats")]
+    public RectTransform cardStatsRoot;
+    public scr_HoverableText cardAtkLabel;
+    public scr_HoverableText cardDefLabel;
+    public scr_HoverableText cardLevelLabel;
+    public scr_HoverableText cardTunerLabel;
+    public TMP_InputField cardAtkInput;
+    public TMP_InputField cardDefInput;
+    public TMP_InputField cardLevelInput;
+    public TMP_Dropdown cardTunerChoice;
+    private float? compactDialogHeight;
+
+    public void ShowChoices(bool choices, bool conflict, bool confirmOnly = false)
+    {
+        bool editStats = choices && !conflict;
+        compactDialogHeight ??= nameDialog.rect.height;
+        nameDialog.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+            compactDialogHeight.Value + (editStats ? cardStatsRoot.rect.height : 0));
+        nameDialog.gameObject.SetActive(true);
+        copyNameInput.gameObject.SetActive(!choices && !confirmOnly);
+        firstChoice.gameObject.SetActive(choices);
+        secondChoice.gameObject.SetActive(choices);
+        splitVariants.gameObject.SetActive(conflict);
+        cardStatsRoot.gameObject.SetActive(editStats);
+        cardTunerChoice.template.gameObject.SetActive(false);
+        ShowStat(cardAtkLabel, cardAtkInput, editStats);
+        ShowStat(cardDefLabel, cardDefInput, editStats);
+        ShowStat(cardLevelLabel, cardLevelInput, editStats);
+        ShowStat(cardTunerLabel, cardTunerChoice, editStats);
+    }
+
+    private static void ShowStat(scr_HoverableText label, Component control, bool visible)
+    {
+        label.transform.parent.gameObject.SetActive(visible);
+        label.gameObject.SetActive(visible);
+        control.gameObject.SetActive(visible);
+    }
 
     public scr_HoverableText SignatureNameLabel(int slot) => slot switch
     {

@@ -152,6 +152,32 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
         //Debug.Log("BodyPart_Instance : baseID [" + baseID+"] refID ["+ownerRefID+"]");
 
         basePointer = scr_System_Serializer.current.GetByNameOrID_BodyPart_Base(baseID);
+        BuildInternals(c);
+    }
+
+    internal void DetachDuelItems()
+    {
+        contentsIndex.Clear();
+        coversIndex.Clear();
+        foreach (var organ in internals) organ.DetachDuelItems();
+    }
+
+    // Inactive organs stay attached to this particular card, including their
+    // physical state. Only active organs participate in AP queries and womb registration.
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    List<BodyInternal_Instance> inactiveDuelOrgans;
+
+    internal void ReconcileDuelOrgans()
+    {
+        inactiveDuelOrgans ??= new List<BodyInternal_Instance>();
+        inactiveDuelOrgans.AddRange(internals);
+        internals.Clear();
+        BuildInternals(Owner, inactiveDuelOrgans);
+        if (inactiveDuelOrgans.Count == 0) inactiveDuelOrgans = null;
+    }
+
+    void BuildInternals(Character_Trainable c, List<BodyInternal_Instance> previous = null)
+    {
         foreach (string s in Base.internalID)
         {
             if (s.Length < 1) continue;
@@ -164,6 +190,19 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
             else if (inter.hasTag("breast") && !Owner.Body.HasFemaleParts) { }
             else
             {
+                if (previous != null)
+                {
+                    int index = 0;
+                    while (index < previous.Count && previous[index].baseID != inter.baseID) index++;
+                    if (index < previous.Count)
+                    {
+                        var retained = previous[index];
+                        previous.RemoveAt(index);
+                        internals.Add(retained);
+                        retained.ReEstablishParent(this);
+                        continue;
+                    }
+                }
                 this.internals.Add(inter);
 
                 if (inter.hasTag("womb") && Owner.Race != null)

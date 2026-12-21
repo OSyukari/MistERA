@@ -7,7 +7,26 @@
     "raceTemplate": "humanRaceAddon_standard",
     "Template": {
         "Appearance": "Male",
-        "personalityID": "personality_default"
+        "personalityID": "personality_default",
+        "initialInventory": [
+            {
+                "ID": "clothing_jp_boxer_briefs"
+            },
+            {
+                "ID": "clothing_skin_socks"
+            },
+            {
+                "ID": "clothing_inner_shirt"
+            },
+            {
+                "ID": "clothing_inner_pants"
+            },
+            {
+                "ID": "clothing_jp_casual_sneakers"
+            }
+        ],
+        "Height": 192,
+        "Weight": 78
     },
     "Portrait": {
         "portraitPriorityList": [

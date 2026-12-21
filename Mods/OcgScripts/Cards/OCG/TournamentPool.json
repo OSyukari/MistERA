@@ -37,7 +37,8 @@
             "def": 1000,
             "level": 4,
             "tags": [
-              "Magistus"
+              "Magistus",
+              "Crowley"
             ],
             "archetype": "Magistus",
             "eraGender": "Male",
@@ -58,6 +59,8 @@
           },
           {
             "id": 1280391,
+            "references": { "tags": ["Umi"] },
+            "tags": ["Atlantis"],
             "ocgId": 1280391,
             "eraocgId": 73517,
             "category": 512,
@@ -89,7 +92,8 @@
             "def": 2500,
             "level": 5,
             "tags": [
-              "XyzDragon"
+              "XyzDragon",
+              "Xyz"
             ],
             "archetype": "XyzDragon",
             "eraGender": "Male",
@@ -119,6 +123,7 @@
           },
           {
             "id": 1769875,
+            "references": { "tags": ["Chimera"] },
             "ocgId": 1769875,
             "eraocgId": 52805,
             "category": 262208,
@@ -235,6 +240,8 @@
           },
           {
             "id": 4993187,
+            "eraSourceLinks": [1320,1335],
+            "eraCharacter": "era_duel_1320",
             "ocgId": 4993187,
             "eraocgId": 41335,
             "category": 2147745796,
@@ -333,6 +340,7 @@
           },
           {
             "id": 6387204,
+            "references": { "tags": ["Chaos"] },
             "ocgId": 6387204,
             "eraocgId": 58246,
             "name": "Number C6: Chronomaly Chaos Atlandis",
@@ -344,7 +352,8 @@
             "level": 7,
             "tags": [
               "NumberC",
-              "Chronomaly"
+              "Chronomaly",
+              "Number"
             ],
             "archetype": "NumberC",
             "recipe": {
@@ -408,6 +417,8 @@
           },
           {
             "id": 7656689,
+            "eraSourceLinks": [2042],
+            "eraCharacter": "era_duel_2042",
             "ocgId": 7656689,
             "eraocgId": 12042,
             "category": 262148,
@@ -440,7 +451,8 @@
             "tags": [
               "Number",
               "Galaxy-Eyes",
-              "Photon"
+              "Photon",
+              "Galaxy"
             ],
             "archetype": "Number",
             "recipe": {
@@ -450,6 +462,7 @@
           },
           {
             "id": 8240199,
+            "tags": ["EyesOfBlue"],
             "ocgId": 8240199,
             "eraocgId": 21104,
             "category": 262664,
@@ -466,6 +479,8 @@
           },
           {
             "id": 8264361,
+            "eraSourceLinks": [1255],
+            "eraCharacter": "era_duel_1255",
             "ocgId": 8264361,
             "eraocgId": 41255,
             "category": 262656,
@@ -523,6 +538,8 @@
           },
           {
             "id": 8660395,
+            "eraSourceLinks": [2043],
+            "eraCharacter": "era_duel_2043",
             "ocgId": 8660395,
             "eraocgId": 42043,
             "category": 1073775633,
@@ -572,6 +589,7 @@
           },
           {
             "id": 9453320,
+            "eraSourceLinks": [1485],
             "ocgId": 9453320,
             "eraocgId": 41485,
             "category": 262656,
@@ -638,6 +656,7 @@
           },
           {
             "id": 9627299,
+            "tags": ["Spirit"],
             "ocgId": 9627299,
             "eraocgId": 28152,
             "category": 528,
@@ -1028,7 +1047,8 @@
             "level": 4,
             "tags": [
               "Rebellion",
-              "XyzDragon"
+              "XyzDragon",
+              "Xyz"
             ],
             "archetype": "Rebellion",
             "eraGender": "Male",
@@ -1138,6 +1158,7 @@
           },
           {
             "id": 17725109,
+            "references": { "tags": ["BlueEyesWhiteDragon"] },
             "ocgId": 17725109,
             "eraocgId": 72132,
             "category": 268697600,
@@ -1161,6 +1182,7 @@
           },
           {
             "id": 17947697,
+            "tags": ["EyesOfBlue"],
             "eraCharacter": "era_duel_1021",
             "ocgId": 17947697,
             "eraocgId": 1021,
@@ -1178,6 +1200,8 @@
           },
           {
             "id": 18494511,
+            "eraSourceLinks": [1902],
+            "eraCharacter": "era_duel_1902",
             "ocgId": 18494511,
             "eraocgId": 11902,
             "category": 786432,
@@ -1329,6 +1353,8 @@
           },
           {
             "id": 22623509,
+            "eraSourceLinks": [2040],
+            "eraCharacter": "era_duel_2040",
             "ocgId": 22623509,
             "eraocgId": 12040,
             "category": 270848,
@@ -1444,6 +1470,7 @@
           },
           {
             "id": 24749710,
+            "tags": ["LightAndDarknessRitual"],
             "ocgId": 24749710,
             "eraocgId": 92008,
             "category": 262736,
@@ -1454,6 +1481,7 @@
           },
           {
             "id": 24842059,
+            "references": { "tags": ["Kuriboh"] },
             "ocgId": 24842059,
             "eraocgId": 57000,
             "category": 2147745796,
@@ -1512,7 +1540,8 @@
             "def": 1600,
             "level": 3,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
@@ -1560,7 +1589,8 @@
             "linkRating": 3,
             "linkMarkers": 37,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "recipe": {
@@ -1604,6 +1634,7 @@
           },
           {
             "id": 28776350,
+            "tags": ["Akashic"],
             "eraCharacter": "era_duel_1432",
             "ocgId": 28776350,
             "eraocgId": 1432,
@@ -1637,7 +1668,8 @@
             "level": 4,
             "tags": [
               "ThePhantomKnights",
-              "Raidraptor"
+              "Raidraptor",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "eraGender": "Male",
@@ -1682,6 +1714,8 @@
           },
           {
             "id": 30118811,
+            "eraSourceLinks": [1200],
+            "eraCharacter": "era_duel_1200",
             "ocgId": 30118811,
             "eraocgId": 11200,
             "category": 262656,
@@ -1702,6 +1736,7 @@
           },
           {
             "id": 30397786,
+            "references": { "tags": ["BlueEyesWhiteDragon"] },
             "ocgId": 30397786,
             "eraocgId": 21114,
             "category": 2147745794,
@@ -1751,6 +1786,9 @@
           },
           {
             "id": 30674956,
+            "eraSourceLinks": [1251],
+            "eraCharacter": "era_duel_1251",
+            "references": { "tags": ["Gusto"] },
             "ocgId": 30674956,
             "eraocgId": 41251,
             "category": 262656,
@@ -1786,7 +1824,8 @@
             "def": 1000,
             "level": 9,
             "tags": [
-              "AssaultBlackwing"
+              "AssaultBlackwing",
+              "Blackwing"
             ],
             "archetype": "AssaultBlackwing",
             "recipe": {
@@ -1894,6 +1933,7 @@
           },
           {
             "id": 33599853,
+            "tags": ["LightAndDarknessRitual", "儀式魔法"],
             "ocgId": 33599853,
             "eraocgId": 72023,
             "category": 263188,
@@ -1915,7 +1955,8 @@
             "def": 1800,
             "level": 7,
             "tags": [
-              "Rose"
+              "Rose",
+              "DuelDragon"
             ],
             "archetype": "Rose",
             "eraGender": "Female",
@@ -1940,6 +1981,8 @@
           },
           {
             "id": 33781156,
+            "eraSourceLinks": [1890],
+            "eraCharacter": "era_duel_1890",
             "ocgId": 33781156,
             "eraocgId": 11890,
             "category": 2056,
@@ -2078,7 +2121,8 @@
             "def": 1500,
             "level": 6,
             "tags": [
-              "Evolzar"
+              "Evolzar",
+              "Evol"
             ],
             "archetype": "Evolzar",
             "recipe": {
@@ -2138,13 +2182,16 @@
             "def": 1200,
             "level": 3,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
           },
           {
             "id": 37092104,
+            "references": { "tags": ["Umi"] },
+            "tags": ["Atlantis"],
             "ocgId": 37092104,
             "eraocgId": 35141,
             "category": 2147745792,
@@ -2325,6 +2372,8 @@
           },
           {
             "id": 38391684,
+            "references": { "tags": ["Umi"] },
+            "tags": ["Atlantis"],
             "ocgId": 38391684,
             "eraocgId": 73515,
             "name": "Atlantis, City of the Sea Dragon",
@@ -2347,6 +2396,7 @@
           },
           {
             "id": 38943357,
+            "tags": ["SpellCounter"],
             "ocgId": 38943357,
             "eraocgId": 76030,
             "category": 67109376,
@@ -2412,6 +2462,7 @@
           },
           {
             "id": 41350417,
+            "references": { "tags": ["DarkMagician", "DarkMagicianGirl"] },
             "ocgId": 41350417,
             "eraocgId": 72006,
             "category": 262656,
@@ -2429,6 +2480,7 @@
           },
           {
             "id": 41570943,
+            "references": { "tags": ["Umi"] },
             "ocgId": 41570943,
             "eraocgId": 57556,
             "category": 262152,
@@ -2440,7 +2492,8 @@
             "linkRating": 4,
             "linkMarkers": 135,
             "tags": [
-              "Daedalus"
+              "Daedalus",
+              "Atlantis"
             ],
             "archetype": "Daedalus",
             "recipe": {
@@ -2475,6 +2528,7 @@
           },
           {
             "id": 42097666,
+            "tags": ["EyesOfBlue"],
             "ocgId": 42097666,
             "eraocgId": 50707,
             "category": 262664,
@@ -2534,6 +2588,7 @@
           },
           {
             "id": 43219114,
+            "references": { "tags": ["BlueEyesWhiteDragon"] },
             "ocgId": 43219114,
             "eraocgId": 90101,
             "category": 262147,
@@ -2544,6 +2599,7 @@
           },
           {
             "id": 43321985,
+            "tags": ["AncientFairy"],
             "ocgId": 43321985,
             "eraocgId": 50561,
             "category": 768,
@@ -2621,6 +2677,9 @@
           },
           {
             "id": 45819647,
+            "eraSourceLinks": [2049],
+            "eraCharacter": "era_duel_2049",
+            "tags": ["SpellCounter"],
             "ocgId": 45819647,
             "eraocgId": 42049,
             "category": 67371008,
@@ -2652,7 +2711,8 @@
             "def": 300,
             "level": 3,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
@@ -2828,6 +2888,7 @@
           },
           {
             "id": 49238328,
+            "tags": ["Pot"],
             "ocgId": 49238328,
             "eraocgId": 70021,
             "category": 260,
@@ -2943,7 +3004,8 @@
             "level": 4,
             "tags": [
               "ThePhantomKnights",
-              "Raidraptor"
+              "Raidraptor",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
@@ -3319,7 +3381,8 @@
             "level": 7,
             "tags": [
               "Atlantean",
-              "Abyss"
+              "Abyss",
+              "Poseidra"
             ],
             "archetype": "Atlantean",
             "eraGender": "Male",
@@ -3386,6 +3449,7 @@
           },
           {
             "id": 62089826,
+            "references": { "tags": ["BlueEyesWhiteDragon"] },
             "ocgId": 62089826,
             "eraocgId": 81020,
             "category": 33817090,
@@ -3404,7 +3468,8 @@
             "race": "Normal",
             "tags": [
               "ThePhantomKnights",
-              "RUM"
+              "RUM",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
@@ -3437,7 +3502,8 @@
             "def": 1000,
             "level": 3,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "recipe": {
@@ -3487,6 +3553,8 @@
           },
           {
             "id": 63481713,
+            "references": { "tags": ["Umi"] },
+            "tags": ["Atlantis"],
             "ocgId": 63481713,
             "eraocgId": 1779,
             "category": 262152,
@@ -3556,7 +3624,8 @@
             "def": 500,
             "level": 3,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
@@ -3575,7 +3644,8 @@
             "level": 5,
             "tags": [
               "XyzDragon",
-              "Rebellion"
+              "Rebellion",
+              "Xyz"
             ],
             "archetype": "XyzDragon",
             "eraGender": "Male",
@@ -3600,6 +3670,7 @@
           },
           {
             "id": 64603351,
+            "references": { "tags": ["Umi"] },
             "ocgId": 64603351,
             "eraocgId": 35140,
             "category": 262664,
@@ -3611,7 +3682,8 @@
             "def": 1500,
             "level": 7,
             "tags": [
-              "Daedalus"
+              "Daedalus",
+              "Atlantis"
             ],
             "archetype": "Daedalus",
             "abilities": []
@@ -3632,6 +3704,7 @@
           },
           {
             "id": 65711558,
+            "references": { "tags": ["LiuXuan"] },
             "ocgId": 65711558,
             "eraocgId": 52555,
             "category": 8728,
@@ -3772,6 +3845,8 @@
           },
           {
             "id": 69964858,
+            "eraSourceLinks": [2046,2044,2045],
+            "eraCharacter": "era_duel_2046",
             "ocgId": 69964858,
             "eraocgId": 42046,
             "category": 520,
@@ -3794,6 +3869,8 @@
           },
           {
             "id": 70686400,
+            "eraSourceLinks": [2044],
+            "eraCharacter": "era_duel_2044",
             "ocgId": 70686400,
             "eraocgId": 12044,
             "category": 268697616,
@@ -3869,6 +3946,7 @@
           },
           {
             "id": 71197066,
+            "tags": ["Gizmek"],
             "ocgId": 71197066,
             "eraocgId": 24300,
             "category": 262150,
@@ -4037,6 +4115,7 @@
           },
           {
             "id": 73218989,
+            "references": { "tags": ["Blackwing", "BlackWingedDragon"] },
             "ocgId": 73218989,
             "eraocgId": 50563,
             "category": 71565315,
@@ -4281,7 +4360,8 @@
             "def": 0,
             "level": 3,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "recipe": {
@@ -4291,6 +4371,7 @@
           },
           {
             "id": 78579058,
+            "references": { "tags": ["Umi"] },
             "ocgId": 78579058,
             "eraocgId": 57555,
             "category": 262464,
@@ -4302,7 +4383,8 @@
             "linkRating": 3,
             "linkMarkers": 7,
             "tags": [
-              "Daedalus"
+              "Daedalus",
+              "Atlantis"
             ],
             "archetype": "Daedalus",
             "recipe": {
@@ -4354,6 +4436,8 @@
           },
           {
             "id": 80326401,
+            "references": { "tags": ["BlueEyesWhiteDragon"] },
+            "tags": ["EyesOfBlue"],
             "ocgId": 80326401,
             "eraocgId": 61020,
             "category": 8704,
@@ -4387,7 +4471,8 @@
             "def": 2000,
             "level": 12,
             "tags": [
-              "AssaultBlackwing"
+              "AssaultBlackwing",
+              "Blackwing"
             ],
             "archetype": "AssaultBlackwing",
             "recipe": {
@@ -4475,13 +4560,15 @@
             "def": 1400,
             "level": 3,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
           },
           {
             "id": 84211599,
+            "tags": ["Pot"],
             "ocgId": 84211599,
             "eraocgId": 70022,
             "category": 516,
@@ -4499,7 +4586,8 @@
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
@@ -4680,7 +4768,8 @@
             "def": 600,
             "level": 3,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
@@ -4739,7 +4828,8 @@
             "def": 2500,
             "level": 8,
             "tags": [
-              "BlueEyes"
+              "BlueEyes",
+              "BlueEyesWhiteDragon"
             ],
             "archetype": "BlueEyes",
             "eraGender": "Female",
@@ -4773,7 +4863,10 @@
             "tags": [
               "Rebellion",
               "XyzDragon",
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights",
+              "FourHeavenlyDragons",
+              "Xyz"
             ],
             "archetype": "Rebellion",
             "eraGender": "Male",
@@ -4784,6 +4877,8 @@
           },
           {
             "id": 90098000,
+            "references": { "tags": ["Umi"] },
+            "tags": ["Atlantis"],
             "ocgId": 90098000,
             "eraocgId": 35142,
             "category": 262656,
@@ -4810,7 +4905,8 @@
             "def": 1000,
             "level": 3,
             "tags": [
-              "ThePhantomKnights"
+              "ThePhantomKnights",
+              "PhantomKnights"
             ],
             "archetype": "ThePhantomKnights",
             "abilities": []
@@ -4836,6 +4932,7 @@
           },
           {
             "id": 90809975,
+            "references": { "tags": ["Frog"] },
             "ocgId": 90809975,
             "eraocgId": 55540,
             "category": 2147746832,
@@ -4917,7 +5014,8 @@
             "def": 0,
             "level": 9,
             "tags": [
-              "Galaxy-Eyes"
+              "Galaxy-Eyes",
+              "Galaxy"
             ],
             "archetype": "Galaxy-Eyes",
             "recipe": {
@@ -4927,6 +5025,7 @@
           },
           {
             "id": 93437091,
+            "references": { "tags": ["BlueEyesWhiteDragon"] },
             "ocgId": 93437091,
             "eraocgId": 72134,
             "category": 2147483904,
@@ -4982,6 +5081,7 @@
           },
           {
             "id": 95113856,
+            "references": { "tags": ["MechaPhantomBeast"] },
             "ocgId": 95113856,
             "eraocgId": 52194,
             "category": 4,
@@ -5010,7 +5110,8 @@
             "linkRating": 4,
             "linkMarkers": 135,
             "tags": [
-              "RitualBeastUlti"
+              "RitualBeastUlti",
+              "RitualBeast"
             ],
             "archetype": "RitualBeastUlti",
             "recipe": {
@@ -5096,13 +5197,15 @@
             "type": "Trap Card",
             "race": "Normal",
             "tags": [
-              "DominusPurgeDominus"
+              "DominusPurgeDominus",
+              "Dominus"
             ],
             "archetype": "DominusPurgeDominus",
             "abilities": []
           },
           {
             "id": 97462632,
+            "tags": ["LightAndDarknessRitual"],
             "ocgId": 97462632,
             "eraocgId": 28026,
             "name": "Griffoh",
@@ -5166,7 +5269,8 @@
             "def": 2500,
             "level": 8,
             "tags": [
-              "Chaos"
+              "Chaos",
+              "LightAndDarknessRitual"
             ],
             "archetype": "Chaos",
             "eraGender": "Male",
@@ -5185,7 +5289,8 @@
             "def": 1600,
             "level": 7,
             "tags": [
-              "Atlantean"
+              "Atlantean",
+              "Poseidra"
             ],
             "archetype": "Atlantean",
             "eraGender": "Male",

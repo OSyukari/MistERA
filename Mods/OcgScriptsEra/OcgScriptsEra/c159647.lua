@@ -37,6 +37,7 @@ function s.evcon(e,tp,eg,ep,ev,re,r,rp)
 	return Duel.GetAttackTarget()==nil
 end
 function s.evop(e,tp,eg,ep,ev,re,r,rp)
+	Era.NotifyCards(tp,e:GetHandler(),nil,59647)
 	Stage.Notify("duel:59647:phantom",tp,59647,0,0)
 end
 function s.bdtg(e,tp,eg,ep,ev,re,r,rp,chk)

@@ -2,10 +2,21 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-// Operates on a presentation card, never the actual field tile. The caller advances all
-// members of one simultaneous action together, so this iterator only yields null.
+// Operates on a presentation card, never the actual field tile.
 public static class DuelCardAnimator
 {
+    // A hand can reflow while a previous draw is travelling to it.
+    public class FlightState
+    {
+        public Vector3 endPosition, endScale;
+        public Vector3? shuffleCenter;
+        public float endAngle;
+        public float progress;
+
+        public bool CanStartNext(DuelAnimationSettings settings) =>
+            settings.Speed == 0 || progress >= (100f - Mathf.Clamp(settings.movementOverlap, 0, 100)) / 100f;
+    }
+
     public enum Kind
     {
         Draw, Reveal, Search, Play, Set, Activate, Target, Resolve, Discard, Destroy,
@@ -46,6 +57,13 @@ public static class DuelCardAnimator
             ? Mathf.SmoothStep(0, 1, t) : settings.movementCurve.Evaluate(t);
     }
 
+    private static Vector3 ShufflePosition(Vector3 start, Vector3 middle, Vector3 end, float t)
+    {
+        // Ease to a complete stop at the shared midpoint before spreading out.
+        return t < .5f ? Vector3.Lerp(start, middle, Mathf.SmoothStep(0, 1, 2 * t))
+            : Vector3.Lerp(middle, end, Mathf.SmoothStep(0, 1, 2 * t - 1));
+    }
+
     // Called when returning an interrupted card to the pool, even if its iterator was abandoned.
     public static void Reset(RectTransform card)
     {
@@ -60,7 +78,7 @@ public static class DuelCardAnimator
     public static IEnumerator Play(DuelAnimationSettings settings, Kind kind, RectTransform card,
         Vector3 endWorldPosition, Vector3 endLocalScale, float endLocalAngle,
         Action flip = null, bool revealSearch = false, float shuffleDirection = 1,
-        Action conceal = null)
+        Action conceal = null, FlightState flight = null)
     {
         if (!card || !settings) yield break;
         bool reveal = kind == Kind.Reveal || kind == Kind.Search && (revealSearch || flip != null);
@@ -71,6 +89,7 @@ public static class DuelCardAnimator
         var layer = card.parent as RectTransform;
         Vector3 up = layer ? layer.TransformVector(Vector3.up) : Vector3.up;
         Vector3 right = layer ? layer.TransformVector(Vector3.right) : Vector3.right;
+        Vector3 shuffleMiddle = flight?.shuffleCenter ?? start + right * (shuffleDirection * settings.shuffleDistance);
         if (kind == Kind.Reveal || kind == Kind.Target)
         {
             endWorldPosition = start;
@@ -90,7 +109,7 @@ public static class DuelCardAnimator
 
         float elapsed = 0;
         bool turned = false, hidden = false;
-        while (settings && card && settings.Speed > 0)
+        while (settings && card)
         {
             float duration = reveal
                 ? kind == Kind.Search ? settings.searchDuration : flip != null ? settings.flipDuration : 0
@@ -98,7 +117,14 @@ public static class DuelCardAnimator
             float impact = kind == Kind.Destroy ? settings.destructionDuration : 0;
             float show = reveal ? duration + settings.holdDuration : 0;
             float total = reveal ? show + (conceal != null ? settings.flipDuration : 0) : duration + impact;
-            if (elapsed >= total) break;
+            if (flight != null)
+            {
+                endWorldPosition = flight.endPosition;
+                endLocalScale = flight.endScale;
+                endLocalAngle = flight.endAngle;
+                flight.progress = total > 0 ? Mathf.Clamp01(elapsed / total) : 1;
+            }
+            if (settings.Speed == 0 || elapsed >= total) break;
 
             Vector3 position, size;
             float rotation;
@@ -125,6 +151,12 @@ public static class DuelCardAnimator
                     size.x *= Mathf.Abs(Mathf.Cos(Mathf.PI * face));
                 }
             }
+            else if (kind == Kind.Shuffle)
+            {
+                position = ShufflePosition(start, shuffleMiddle, endWorldPosition, elapsed / duration);
+                size = scale;
+                rotation = angle;
+            }
             else
             {
                 float t = elapsed < impact ? 0 : (elapsed - impact) / duration;
@@ -133,9 +165,7 @@ public static class DuelCardAnimator
                 position = Vector3.LerpUnclamped(start, endWorldPosition, travel);
                 rotation = Mathf.LerpAngle(angle, endLocalAngle, travel);
                 size = Vector3.LerpUnclamped(scale, endLocalScale, travel);
-                if (kind == Kind.Shuffle)
-                    position += right * (shuffleDirection * settings.shuffleDistance * Mathf.Sin(4 * Mathf.PI * t) * lift);
-                else if (kind != Kind.Target)
+                if (kind != Kind.Target)
                 {
                     if (start != endWorldPosition) position += up * (settings.movementArcHeight * lift);
                     size *= Mathf.Lerp(1, settings.liftScale, lift);
@@ -165,6 +195,7 @@ public static class DuelCardAnimator
             yield return null;
             if (settings) elapsed += Time.unscaledDeltaTime * settings.Speed;
         }
+        if (flight != null) flight.progress = 1;
         if (glow) glow.gameObject.SetActive(false);
         if (!card || !settings) yield break;
         // A speed change to Instant (or a very short clip) can skip either midpoint.

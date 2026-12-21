@@ -20,7 +20,7 @@
             "atk": 1200,
             "def": 1800,
             "eraGender": "Female",
-            "desc": "1 Tuner + 1+ non-Tuner monsters. If Special Summoned: Add 1 'Sugar Rush' or 'Trip Treat' card from Deck to hand.",
+            "desc": "1 Tuner + 1+ non-Tuners. While you control Happy Friend, this card cannot be attacked or targeted by effects. Cannot be used as material without Trip Treat Truck! in your Field Zone. Once per turn, if Special Summoned, you can add 1 Sugar Rush or Trip Treat card from your Deck to your hand. When a Sugar Rush Spell/Trap is activated, you can give your opponent 1 Happy Counter.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
@@ -39,33 +39,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "search",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "timing": "Trigger",
-                "on": "Summoned",
-                "eventSelf": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "anyTag": [
-                          "SugarRush",
-                          "TripTreat"
-                        ]
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 59681,
@@ -84,9 +58,10 @@
             "def": 1500,
             "eraGender": "Male",
             "generatedCards": [
-              179680
+              179680,
+              100050
             ],
-            "desc": "2 Level 4 monsters. Quick Effect: Detach 2 materials and target 1 face-up opponent's monster; negate its effects, then Special Summon 1 'Happy Friend' Token.",
+            "desc": "2 Level 4 monsters. While you control Happy Friend, this card cannot be attacked or targeted by effects. Cannot be used as material without Trip Treat Truck! in your Field Zone. When a Sugar Rush Spell/Trap is activated, you can have both players gain 500 LP and add 1 Xyz Material to this card. During either turn, detach 2 materials to negate 1 face-up opposing monster’s effects and prevent it from attacking, then you may Special Summon 1 Happy Friend.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -104,39 +79,7 @@
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "bartenderLock",
-                "eraEvent": "bartender",
-                "from": "Monster",
-                "timing": "Fast",
-                "detach": 2,
-                "cost": {
-                  "zone": "Attached",
-                  "attachedToSelf": true
-                },
-                "payTo": "Graveyard",
-                "payAs": "Move",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence",
-                    "duration": "UntilLeaves"
-                  },
-                  {
-                    "$type": "GenericEra",
-                    "effect": "GenerateTokenToField",
-                    "param": 179680
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 59682,
@@ -154,7 +97,7 @@
             "atk": 1800,
             "def": 1200,
             "eraGender": "Female",
-            "desc": "2 'Happy Friend' monsters. If Special Summoned: Mill 3 cards. When a 'Sugar Rush' Spell/Trap activates: Draw 2, then discard 2.",
+            "desc": "2 Happy Friends. While you control Happy Friend, this card cannot be attacked or targeted by effects. Cannot be used as material without Trip Treat Truck! in your Field Zone. Once per turn each, if Special Summoned, you can send the top 3 cards of your Deck to the GY. When a Sugar Rush Spell/Trap is activated, you can draw 2 cards, then discard 2.",
             "recipe": {
               "kind": "Fusion",
               "min": 2,
@@ -163,65 +106,27 @@
                 {
                   "min": 2,
                   "max": 2,
-                  "anyOf": [
-                    {
-                      "cardId": 179680
-                    },
-                    {
-                      "tag": "SugarRush",
-                      "monster": true
-                    }
-                  ]
+                  "anyOf": [{ "cardId": 179680 }]
                 }
               ]
             },
-            "abilities": [
-              {
-                "id": "cycleDraw",
-                "from": "Monster",
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Draw",
-                    "count": 2
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "reason": "Discard",
-                    "choice": {
-                      "zone": "Hand"
-                    }
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Graveyard",
-                    "reason": "Discard",
-                    "choice": {
-                      "zone": "Hand"
-                    }
-                  }
-                ]
-              }
-            ]
+            "abilities": []
           },
           {
             "id": 179680,
+            "eraocgId": 179680,
             "name": "Happy Friend",
             "type": "Token",
             "tags": [
-              "SugarRush",
               "E.R.A"
             ],
-            "archetype": "SugarRush",
             "race": "Fairy",
             "attribute": "DARK",
             "level": 1,
             "atk": 0,
             "def": 0,
-            "desc": "Generated by 'Sugar Rush' cards."
+            "desc": "Gains 300 DEF per Happy Counter on your opponent. If this Token would be destroyed by battle or effect, you can remove 1 Happy Counter from your opponent instead.",
+            "abilities": []
           },
           {
             "id": 79680,
@@ -234,42 +139,8 @@
               "E.R.A"
             ],
             "archetype": "SugarRush",
-            "generatedCards": [
-              179680
-            ],
-            "desc": "Opponent gains 500 LP, and you can add 1 'Trip Treat' card from your Deck to your hand.",
-            "abilities": [
-              {
-                "id": "sugarChoco",
-                "eraEvent": "sugar_drug",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 500,
-                    "opponent": true
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "optional": true,
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "TripTreat"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "desc": "Once per turn, give your opponent or 1 face-up monster they control 1 Happy Counter. Your opponent gains 100 LP per Happy Counter on them and both fields. You may then apply the chosen effect (thresholds count the player’s counters).\nPlayer — Shuffle your hand into the Deck and draw that many. At 7+, skip this turn’s Battle Phase.\nMonster — Search 1 Trip Treat card, then take control of all opposing monsters with 2+ Happy Counters that you can take.",
+            "abilities": []
           },
           {
             "id": 79681,
@@ -285,37 +156,8 @@
             "generatedCards": [
               179680
             ],
-            "desc": "Target 1 face-up opponent's monster: Opponent gains 500 LP and target's effects are negated this turn.",
-            "abilities": [
-              {
-                "id": "sugarCastella",
-                "eraEvent": "sugar_drug",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "target": {
-                  "zone": "Monster",
-                  "side": "Opponent",
-                  "faceUp": true
-                },
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 500,
-                    "opponent": true
-                  },
-                  {
-                    "$type": "Modify",
-                    "use": "Target",
-                    "change": "Silence",
-                    "duration": "Turn"
-                  }
-                ]
-              }
-            ]
+            "desc": "Once per turn, give your opponent or 1 face-up monster they control 1 Happy Counter. Your opponent gains 100 LP per Happy Counter on them and both fields. You may then apply the chosen effect (thresholds count the player’s counters).\nPlayer — Excavate 3, add 1 Sugar Rush card among them if possible and shuffle the rest back. At 3+, protect your Trip Treat Spells/Traps from effect targeting and destruction this turn.\nMonster — Negate its effects and prevent its use as Fusion, Synchro, Xyz or Link Material this turn, then you can Special Summon up to 2 Happy Friends.",
+            "abilities": []
           },
           {
             "id": 79682,
@@ -328,38 +170,8 @@
               "E.R.A"
             ],
             "archetype": "SugarRush",
-            "desc": "Discard 1 'Sugar Rush' card: Opponent gains 500 LP and you draw 2 cards.",
-            "abilities": [
-              {
-                "id": "sugarCookie",
-                "eraEvent": "sugar_drug",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "cost": {
-                  "zone": "Hand",
-                  "filter": {
-                    "tag": "SugarRush"
-                  }
-                },
-                "payTo": "Graveyard",
-                "payAs": "Discard",
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 500,
-                    "opponent": true
-                  },
-                  {
-                    "$type": "Draw",
-                    "count": 2
-                  }
-                ]
-              }
-            ]
+            "desc": "Once per turn, give your opponent or 1 face-up monster they control 1 Happy Counter. Your opponent gains 100 LP per Happy Counter on them and both fields. You may then apply the chosen effect (thresholds count the player’s counters).\nPlayer — Discard 1 Sugar Rush card and draw 2. At 8+, your opponent cannot Special Summon from the Extra Deck this turn.\nMonster — Special Summon 1 Sugar Rush monster from the Extra Deck, then change opposing monsters with Happy Counters to Defense Position.",
+            "abilities": []
           },
           {
             "id": 79684,
@@ -369,48 +181,11 @@
             "race": "Field",
             "tags": [
               "TripTreat",
-              "SugarRush",
               "E.R.A"
             ],
-            "archetype": "SugarRush",
-            "desc": "Field Spell. Allows activating 'Sugar Rush' Quick-Play Spells/Traps from hand. Return 2 'Sugar Rush' cards from GY to Deck: Draw 1.",
-            "abilities": [
-              {
-                "id": "activate",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "continuous": true,
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Source",
-                    "to": "BackRow"
-                  }
-                ]
-              },
-              {
-                "id": "truckCycle",
-                "from": "BackRow",
-                "requireFaceUp": true,
-                "limit": "CopyTurn",
-                "cost": {
-                  "zone": "Graveyard",
-                  "filter": {
-                    "tag": "SugarRush"
-                  }
-                },
-                "minimum": 2,
-                "payTo": "Deck",
-                "payAs": "Move",
-                "steps": [
-                  {
-                    "$type": "Draw",
-                    "count": 1
-                  }
-                ]
-              }
-            ]
+            "archetype": "TripTreat",
+            "desc": "You can activate Sugar Rush Quick-Play Spells and Traps from your hand during either turn. When one is activated, you can shuffle 2 such cards from your GY into the Deck to draw 1 card.",
+            "abilities": []
           },
           {
             "id": 79685,
@@ -420,29 +195,11 @@
             "race": "Normal",
             "tags": [
               "TripTreat",
-              "SugarRush",
               "E.R.A"
             ],
-            "archetype": "SugarRush",
-            "desc": "Opponent gains 2000 LP and triggers the Trip Treat Paradise euphoria event.",
-            "abilities": [
-              {
-                "id": "paradise",
-                "eraEvent": "paradise",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 2000,
-                    "opponent": true
-                  }
-                ]
-              }
-            ]
+            "archetype": "TripTreat",
+            "desc": "Once per turn, your opponent gains 500 LP per Happy Counter on them and on both fields combined. Then, if they have at least 30000 LP, you win the Duel.",
+            "abilities": []
           },
           {
             "id": 79686,
@@ -452,36 +209,11 @@
             "race": "Normal",
             "tags": [
               "TripTreat",
-              "SugarRush",
               "E.R.A"
             ],
-            "archetype": "SugarRush",
-            "desc": "Add 1 'Sugar Rush' Quick-Play Spell or Normal Trap from your Deck to your hand.",
-            "abilities": [
-              {
-                "id": "search",
-                "from": "Hand",
-                "alternateFrom": "BackRow",
-                "play": true,
-                "dispose": true,
-                "limit": "NameTurn",
-                "steps": [
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Hand",
-                    "revealToOpponent": true,
-                    "choice": {
-                      "zone": "Deck",
-                      "filter": {
-                        "tag": "SugarRush",
-                        "spellTrap": true
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
+            "archetype": "TripTreat",
+            "desc": "Once per turn, add 1 Sugar Rush Quick-Play Spell or Normal Trap from your Deck to your hand. Then, if your opponent has at least 20000 LP, add 1 Trip Treat Paradise from your Deck or GY to your hand.",
+            "abilities": []
           },
           {
             "id": 99680,
@@ -494,40 +226,8 @@
               "E.R.A"
             ],
             "archetype": "SugarRush",
-            "desc": "Can be activated from hand. Opponent gains 500 LP, and you can Special Summon 1 'Sugar Rush' monster from your Extra Deck.",
-            "abilities": [
-              {
-                "id": "sugarCola",
-                "eraEvent": "sugar_drug",
-                "from": "BackRow",
-                "alternateFrom": "Hand",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 500,
-                    "opponent": true
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "optional": true,
-                    "choice": {
-                      "zone": "ExtraDeck",
-                      "filter": {
-                        "tag": "SugarRush",
-                        "monster": true
-                      }
-                    }
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "desc": "Once per turn, give your opponent or 1 face-up monster they control 1 Happy Counter. Your opponent gains 100 LP per Happy Counter on them and both fields. You may then apply the chosen effect (thresholds count the player’s counters).\nPlayer — Shuffle up to 3 cards from either GY into the Deck. At 9+, your opponent cannot draw this turn.\nMonster — Special Summon 1 Sugar Rush monster from the Extra Deck, then opposing monsters with Happy Counters cannot be used as Fusion, Synchro, Xyz or Link Material.",
+            "abilities": []
           },
           {
             "id": 99681,
@@ -540,36 +240,8 @@
               "E.R.A"
             ],
             "archetype": "SugarRush",
-            "desc": "Can be activated from hand. Target 1 Spell/Trap opponent controls: Opponent gains 500 LP and destroy that target.",
-            "abilities": [
-              {
-                "id": "sugarLemonade",
-                "eraEvent": "sugar_drug",
-                "from": "BackRow",
-                "alternateFrom": "Hand",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "target": {
-                  "zone": "BackRow",
-                  "side": "Opponent"
-                },
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 500,
-                    "opponent": true
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Target",
-                    "to": "Graveyard",
-                    "reason": "Destroy"
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "desc": "Once per turn, give your opponent or 1 face-up monster they control 1 Happy Counter. Your opponent gains 100 LP per Happy Counter on them and both fields. You may then apply the chosen effect (thresholds count the player’s counters).\nPlayer — Destroy 1 opposing Spell/Trap. At 5+, your opponent also discards 1 random card.\nMonster — Negate its effects this turn, then you may Special Summon Sugar Rush monsters from your GY up to the number of opposing monsters with Happy Counters.",
+            "abilities": []
           },
           {
             "id": 99682,
@@ -582,40 +254,8 @@
               "E.R.A"
             ],
             "archetype": "SugarRush",
-            "desc": "Can be activated from hand. Opponent gains 500 LP, and you can Special Summon 1 'Sugar Rush' monster from your Extra Deck.",
-            "abilities": [
-              {
-                "id": "sugarIceCream",
-                "eraEvent": "sugar_drug",
-                "from": "BackRow",
-                "alternateFrom": "Hand",
-                "dispose": true,
-                "limit": "NameTurn",
-                "timing": "Fast",
-                "steps": [
-                  {
-                    "$type": "Life",
-                    "amount": 500,
-                    "opponent": true
-                  },
-                  {
-                    "$type": "Move",
-                    "use": "Choose",
-                    "to": "Monster",
-                    "reason": "Summon",
-                    "optional": true,
-                    "choice": {
-                      "zone": "ExtraDeck",
-                      "filter": {
-                        "tag": "SugarRush",
-                        "monster": true
-                      }
-                    }
-                  }
-                ],
-                "play": true
-              }
-            ]
+            "desc": "Once per turn, give your opponent or 1 face-up monster they control 1 Happy Counter. Your opponent gains 100 LP per Happy Counter on them and both fields. You may then apply the chosen effect (thresholds count the player’s counters).\nPlayer — Your opponent shuffles their hand into the Deck and draws that many. At 7+, they cannot activate monsters’ own Normal or Special Summon triggers this turn.\nMonster — Special Summon 1 Sugar Rush monster from the Extra Deck, then opposing monsters with Happy Counters cannot attack.",
+            "abilities": []
           }
         ]
       }

@@ -419,6 +419,29 @@ public class PortraitManager
     {
         this._owner = c;
     }
+    // Board previews can exist before any event has needed a physical actor.
+    // Give each appearance its own handlers without editing the campaign portrait.
+    [NonSerialized] string[] cardOutfit;
+    [JsonIgnore] internal bool IsCardPreview => cardOutfit != null;
+    [JsonIgnore] bool CardNaked => IsCardPreview && Array.IndexOf(cardOutfit, "naked") >= 0;
+    internal PortraitManager CardPreview(string[] outfit)
+    {
+        var view = new PortraitManager(Owner) { cardOutfit = outfit ?? Array.Empty<string>() };
+        view.InitFromTemplate(portraitBaseIDOverride);
+        if (serializedData != null)
+        {
+            view.serializedData = new List<CharaPortrait>(serializedData.Count);
+            foreach (var handler in serializedData)
+            {
+                var copy = handler?.Copy();
+                if (copy == null) continue;
+                copy.Owner = view;
+                copy.RebuildInternal();
+                view.serializedData.Add(copy);
+            }
+        }
+        return view;
+    }
     protected Character_Trainable _owner = null;
     [JsonIgnore] public Character_Trainable Owner { get { return _owner; } }
 
@@ -666,6 +689,7 @@ public class PortraitManager
                 {
                     var candidate = portraitPriorityList[n];
                     if (candidate == null || !candidate.isValid() || (forIcon && IsLandscapeOnly(candidate))) continue;
+                    if (!anyBox && box != null && box.isDuelBox && !candidate.isValidForBox(box)) continue;
                     portrait = candidate.PortraitPath(keywords, box);
                     icon = candidate.IconPath(keywords);
                     if (string.IsNullOrEmpty(icon)) icon = portrait;
@@ -783,7 +807,8 @@ public class PortraitManager
         {
             box.currentHandler = handler;
            // box.currentPortrait = path;
-            scr_System_CampaignManager.current.CurrentTargetEXPortrait = box.currentHandler;
+            // A duel preview must not replace the current room portrait.
+            if (!box.isDuelBox) scr_System_CampaignManager.current.CurrentTargetEXPortrait = box.currentHandler;
             box.Draw(handler.DrawPortrait(box, path));
         }
         else if (path != "" && !(handler is CharaPortrait_Spine) && !box.IsShowingWebp(path) && !scr_System_CentralControl.current.GetSprite(path, out _))
@@ -815,12 +840,16 @@ public class PortraitManager
     /// fallback of an animated or layered portrait). "" if there is none. For views that show many portraits at once.
     /// Each call may pick another random image, so callers cache the result.
     /// </summary>
-    public string StillPortraitPath()
+    public string StillPortraitPath() => StillPortraitPath(out _);
+
+    public string StillPortraitPath(out CharaPortrait_Image image)
     {
         var none = new List<string>();
         GetValidPortraitInner(none, none, out var handler, out var path, out _, null, true);
-        if (handler is CharaPortrait_Image && !string.IsNullOrEmpty(path)) return path;
-        return TryPickTemplateRandomPortrait(out _, out path, out _) ? path : "";
+        if (!(handler is CharaPortrait_Image) || string.IsNullOrEmpty(path))
+            if (!TryPickTemplateRandomPortrait(out handler, out path, out _)) path = "";
+        image = handler as CharaPortrait_Image;
+        return path;
     }
 
     bool TryPickTemplateRandomPortrait(out CharaPortrait handler, out string path, out string icon)
@@ -1074,7 +1103,7 @@ public class PortraitManager
     {
         if (Owner == null || tags?.Contains(EquipmentSnapshotKey) == true) return tags;
         var entries = GlobalHandlerEntries;
-        if (!HasEquipmentSelectors(entries)) return tags;
+        if (!IsCardPreview && !Owner.HasDuelPresentation && !HasEquipmentSelectors(entries)) return tags;
         var result = tags == null ? new List<string>() : new List<string>(tags);
         AddGlobalEquipmentTags(result, entries);
         return result;
@@ -1100,16 +1129,26 @@ public class PortraitManager
 
     void AddGlobalEquipmentTags(List<string> tags, List<GlobalHandlerEntry> entries)
     {
-        if (Owner == null || !HasEquipmentSelectors(entries)) return;
+        if (Owner == null || (!IsCardPreview && !Owner.HasDuelPresentation && !HasEquipmentSelectors(entries))) return;
         // A snapshot with no matches still records that equipment was evaluated.
         tags.Add(EquipmentSnapshotKey);
-        if (Owner.Body == null || ImageSpriteEquipSelector.AssumeNeutralClothing(Owner)) return;
+        bool neutral = IsCardPreview ? !CardNaked : ImageSpriteEquipSelector.AssumeNeutralClothing(Owner);
+        if (IsCardPreview)
+        {
+            tags.Add(CardNaked ? "portrait_card_naked" : "portrait_card_clothed");
+            tags.AddRange(cardOutfit);
+        }
+        else if (Owner.HasDuelPresentation) Owner.AppendDuelOutfitTags(tags);
+        else if (Owner.Body == null || neutral) return;
         for (int i = 0; i < entries.Count; i++)
         {
             var entry = entries[i];
             if (entry == null || !entry.HasEquipmentCondition) continue;
-            if (entry.equip?.Count > 0 && !entry.equip.All(selector => selector != null && selector.Matches(Owner.Body))) continue;
-            if (entry.outfitTags?.Count > 0 && !Owner.MatchesPortraitOutfit(entry, entries)) continue;
+            if (entry.equip?.Count > 0 && !entry.equip.All(selector => selector != null &&
+                (neutral ? selector.MatchesNeutral() : !IsCardPreview && selector.Matches(Owner.Body)))) continue;
+            if (entry.outfitTags?.Count > 0 && !(IsCardPreview
+                ? Array.Exists(cardOutfit, entry.outfitTags.Contains)
+                : Owner.MatchesPortraitOutfit(entry, entries))) continue;
             tags.Add(entry.EquipmentKey(i));
         }
     }
@@ -1120,6 +1159,11 @@ public class PortraitManager
         if (Owner == null) return result;
 
         UtilityEX.GetActorTag(ref result, Owner);
+        if (IsCardPreview)
+        {
+            AddGlobalEquipmentTags(result);
+            return result;
+        }
         // portrait-only bare part keys (naked_torso, naked_lower) - skip when assuming neutral clothing (e.g. CharacterEditor)
         if (Owner.Body != null && !ImageSpriteEquipSelector.AssumeNeutralClothing(Owner))
             result.AddRange(Owner.Body.ExposedPortraitKeys);
@@ -1164,7 +1208,7 @@ public class PortraitManager
     public List<string> GetOwnerActionTargetTagsByPriority()
     {
         var result = new List<string>();
-        if (Owner == null) return result;
+        if (Owner == null || IsCardPreview) return result;
         var packages = new List<ActionPackage>();
         if (Owner.InteractionJob != null && Owner.InteractionJob.isActive)
         {
@@ -1394,7 +1438,7 @@ public class PortraitManager
         }
         [JsonIgnore] protected List<string> _portraitOnlyImagePaths = null;
 
-        public bool Validate(Character_Trainable c)
+        public bool Validate(Character_Trainable c, List<string> portraitTags = null)
         {
             if (!Enable) return false;
             if (charaReq != null)
@@ -1404,7 +1448,7 @@ public class PortraitManager
                 if (!CharaReqUtility.Validate(charaReq, ref tooltip, c, out bool hardlock)) return false;
             }
             if (Conditions == null || Conditions.Count < 1) return true;
-            foreach(var i in Conditions) if (c == null || !i.Validate(c)) return false;
+            foreach(var i in Conditions) if (c == null || !i.Validate(c, portraitTags)) return false;
 
             return true;
         }
@@ -1422,10 +1466,16 @@ public class PortraitManager
     {
         public string requireNaked = "";
         public bool requireUnconscious = false;
-        public bool Validate(Character_Trainable c)
+        public bool Validate(Character_Trainable c, List<string> portraitTags = null)
         {
             bool returnVal = true;
-            returnVal = (requireNaked == "" || c.Body.GetRevealingScoreByTag(requireNaked, BodyEquipLayer.None) <= 0) && returnVal;
+            if (requireNaked != "")
+            {
+                if (portraitTags?.Contains("portrait_card_clothed") == true) return false;
+                if (portraitTags?.Contains("portrait_card_naked") != true)
+                    returnVal = c.HasDuelPresentation ? c.IsDuelNaked :
+                        c.Body.GetRevealingScoreByTag(requireNaked, BodyEquipLayer.None) <= 0;
+            }
             //if (requireUnconscious) Debug.Log($"RequireUnconscious, result {(requireUnconscious)} {c.Stats.isConsciousnessUnconscious} {c.Stats.Consciousness.SeverityDisplayName}");
             returnVal = (!requireUnconscious || c.Stats.isConsciousnessUnconscious ) && returnVal;
             return returnVal;
@@ -1651,7 +1701,7 @@ public class PortraitManager
         {
             if (this.Variants != null)
             {
-                foreach (var i in this.Variants) if (i.IconVariantData != "" && i.IconVariantData.Length > 0 && i.Validate(tags) && i.Validate(Owner == null ? null : Owner.Owner) ) return i.IconVariantData;
+                foreach (var i in this.Variants) if (i.IconVariantData != "" && i.IconVariantData.Length > 0 && i.Validate(tags) && i.Validate(Owner == null ? null : Owner.Owner, tags) ) return i.IconVariantData;
             }
             return icon_path;
         }
@@ -1662,7 +1712,7 @@ public class PortraitManager
             {
                 if (tags.Count > 0 && scr_System_CentralControl.current.LogPrefs.DLog_Portraits) Debug.Log($"Validating variants with tags {String.Join("|", tags)}");
                 // image count first: variants with no images are skipped before the (costlier) tag/chara validation
-                foreach (var i in this.Variants) if (i.ImagePaths.Count > 0 && i.Validate(tags) && i.Validate(Owner == null ? null : Owner.Owner)) return Utility.GetRandomElement(i.ImagePaths);
+                foreach (var i in this.Variants) if (i.ImagePaths.Count > 0 && i.Validate(tags) && i.Validate(Owner == null ? null : Owner.Owner, tags)) return Utility.GetRandomElement(i.ImagePaths);
             }
             if (this.random_portrait_path.Count > 0) return Utility.GetRandomElement(this.random_portrait_path);
             else return portrait_path;
@@ -1704,7 +1754,7 @@ public class PortraitManager
                 {
                     if (stopIndex != int.MinValue && i.templateIndex != stopIndex) { stopped = true; return ""; }
                     if (i.ImagePaths.Count == 0 && !i.stopRecursion) continue;
-                    if (!i.Validate(tags) || !i.Validate(character)) continue;
+                    if (!i.Validate(tags) || !i.Validate(character, tags)) continue;
                     var paths = portraitOnly ? i.PortraitOnlyImagePaths : i.ImagePaths;
                     if (paths.Count > 0)
                     {
@@ -2043,7 +2093,7 @@ public class PortraitManager
         {
             if (this.Variants != null)
             {
-                foreach (var i in this.Variants) if (i.IconVariantData != "" && i.IconVariantData.Length > 0 && i.Validate(tags) && i.Validate(Owner == null ? null : Owner.Owner)) return i.IconVariantData;
+                foreach (var i in this.Variants) if (i.IconVariantData != "" && i.IconVariantData.Length > 0 && i.Validate(tags) && i.Validate(Owner == null ? null : Owner.Owner, tags)) return i.IconVariantData;
             }
             return icon_path;
         }
@@ -2052,7 +2102,7 @@ public class PortraitManager
         {
             if (this.Variants != null)
             {
-                foreach (var i in this.Variants) if (i.Validate(tags) && i.Validate(Owner == null ? null : Owner.Owner) && i.PortraitVariantData.Count > 0) return Utility.GetRandomElement(i.PortraitVariantData);
+                foreach (var i in this.Variants) if (i.Validate(tags) && i.Validate(Owner == null ? null : Owner.Owner, tags) && i.PortraitVariantData.Count > 0) return Utility.GetRandomElement(i.PortraitVariantData);
             }
             return this.addonAnimName;
         }
@@ -2173,7 +2223,7 @@ public class PortraitManager
                 return tags != null && Utility.ListContainsStrict(tags, tagsMatch);
             }
 
-            public bool Validate(Character_Trainable c)
+            public bool Validate(Character_Trainable c, List<string> portraitTags = null)
             {
                 if (!Enable) return false;
                 if (hpBelowPercent.HasValue)
@@ -2188,7 +2238,7 @@ public class PortraitManager
                     if (!CharaReqUtility.Validate(charaReq, ref tooltip, c, out bool _)) return false;
                 }
                 if (Conditions == null || Conditions.Count < 1) return true;
-                foreach (var cond in Conditions) if (c == null || !cond.Validate(c)) return false;
+                foreach (var cond in Conditions) if (c == null || !cond.Validate(c, portraitTags)) return false;
                 return true;
             }
         }
@@ -2230,7 +2280,7 @@ public class PortraitManager
                 }
                 if (Conditions != null && Conditions.Count > 0)
                 {
-                    foreach (var cond in Conditions) if (c == null || !cond.Validate(c)) return false;
+                    foreach (var cond in Conditions) if (c == null || !cond.Validate(c, tags)) return false;
                 }
                 return true;
             }
@@ -2761,7 +2811,12 @@ public class PortraitManager
         /// </summary>
         static void AppendClothingSummaryTags(Character_Trainable c, List<string> tags)
         {
-            if (ImageSpriteEquipSelector.AssumeNeutralClothing(c))
+            if (tags.Contains("portrait_card_naked"))
+            {
+                tags.Add("sprite_naked");
+                return;
+            }
+            if (tags.Contains("portrait_card_clothed") || ImageSpriteEquipSelector.AssumeNeutralClothing(c))
             {
                 tags.Add("sprite_has_inner_torso_or_lower");
                 tags.Add("portrait_clothes_intact");
@@ -3243,7 +3298,7 @@ public class PortraitManager
                     {
                         var variant = layer.variants[vi];
                         if (variant == null) continue;
-                        if (!variant.Validate(evalTags) || !variant.Validate(character)) continue;
+                        if (!variant.Validate(evalTags) || !variant.Validate(character, evalTags)) continue;
 
                         AppendVariantPieces(variant, targetList);
                         if (layer.mode == LayerMatchMode.first) break;

@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 12163590,
+            "eraSourceLinks": [2058],
             "ocgId": 12163590,
             "eraocgId": 12058,
             "category": 17039376,
@@ -76,6 +77,7 @@
           },
           {
             "id": 15848542,
+            "eraSourceLinks": [2057],
             "ocgId": 15848542,
             "eraocgId": 12057,
             "category": 17039376,
@@ -116,6 +118,7 @@
           },
           {
             "id": 24799107,
+            "eraSourceLinks": [2055],
             "ocgId": 24799107,
             "eraocgId": 42055,
             "category": 2147745827,
@@ -219,6 +222,7 @@
           },
           {
             "id": 42055234,
+            "eraSourceLinks": [2056],
             "ocgId": 42055234,
             "eraocgId": 12056,
             "category": 17047568,
@@ -262,6 +266,7 @@
           },
           {
             "id": 49575521,
+            "eraSourceLinks": [2060],
             "ocgId": 49575521,
             "eraocgId": 12060,
             "category": 17040440,
@@ -296,6 +301,7 @@
           },
           {
             "id": 76782778,
+            "eraSourceLinks": [2059],
             "ocgId": 76782778,
             "eraocgId": 12059,
             "category": 17039376,

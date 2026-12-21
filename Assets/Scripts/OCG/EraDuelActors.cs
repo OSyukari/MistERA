@@ -5,7 +5,7 @@ namespace MistEra.Duels
         // Only specific source character records can match a recruited actor.
         // Two unrelated monsters may use the same racial base.
         // A card names its character with eraCharacter (character baseID). One card serves every card
-        // of its identity (eraLinks[0], else the card ID). Characters never claim cards.
+        // of its identity. Characters never claim cards.
         private static System.Collections.Generic.Dictionary<int, string> dedicated;
         private static System.Collections.Generic.Dictionary<string, int[]> characterCards;
 
@@ -13,9 +13,12 @@ namespace MistEra.Duels
         public static void Configure(System.Collections.Generic.IReadOnlyList<CardsDB.CardInfo> cards)
         {
             var byIdentity = new System.Collections.Generic.Dictionary<int, string>();
+            var declared = new System.Collections.Generic.Dictionary<int, string>();
             foreach (var card in cards)
             {
                 if (string.IsNullOrEmpty(card.eraCharacter)) continue;
+                int assigned = card.AssignedEraId();
+                if (assigned > 0) declared[assigned] = card.eraCharacter;
                 int identity = Identity(card);
                 if (byIdentity.TryGetValue(identity, out var other))
                 {
@@ -24,14 +27,40 @@ namespace MistEra.Duels
                 }
                 else byIdentity.Add(identity, card.eraCharacter);
             }
+            // A generated character can occur only in a secondary slot. Character_Bases is
+            // registered before Cards in MasterList. Standalone catalogs still have declarations.
+            var bases = scr_System_Serializer.current?.MasterList?.Character_Bases;
+            foreach (var card in cards)
+            {
+                var source = card.CompatibleSourceLinks();
+                if (source == null) continue;
+                foreach (int link in source)
+                {
+                    if (link <= 0 || byIdentity.ContainsKey(link)) continue;
+                    if (!declared.TryGetValue(link, out var template))
+                    {
+                        template = "era_duel_" + link;
+                        if (bases?.GetByID(template) == null) continue;
+                    }
+                    byIdentity.Add(link, template);
+                }
+            }
             dedicated = byIdentity;
             characterCards = new System.Collections.Generic.Dictionary<string, int[]>(System.StringComparer.Ordinal);
             var lists = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<int>>(System.StringComparer.Ordinal);
+            void Register(int identity, int cardId)
+            {
+                if (!byIdentity.TryGetValue(identity, out var baseID)) return;
+                if (!lists.TryGetValue(baseID, out var list)) lists.Add(baseID, list = new System.Collections.Generic.List<int>());
+                if (!list.Contains(cardId)) list.Add(cardId);
+            }
+            // Primary appearances stay first for character selection.
+            foreach (var card in cards) Register(Identity(card), card.id);
             foreach (var card in cards)
             {
-                if (!byIdentity.TryGetValue(Identity(card), out var baseID)) continue;
-                if (!lists.TryGetValue(baseID, out var list)) lists.Add(baseID, list = new System.Collections.Generic.List<int>());
-                list.Add(card.id);
+                var links = card.LinkedIdentities();
+                if (links == null) continue;
+                for (int i = 1; i < links.Length; i++) Register(links[i], card.id);
             }
             foreach (var pair in lists) characterCards.Add(pair.Key, pair.Value.ToArray());
             // A reloaded master list brings a new catalog and replaces the definitions.
@@ -93,8 +122,17 @@ namespace MistEra.Duels
 
         public static bool HasResident(int identity) => Dedicated(identity) != null;
 
-        // A card stands for its first eraLinks character, else its own ID.
-        public static int Identity(CardsDB.CardInfo card) => card.eraLinks?.Length > 0 ? card.eraLinks[0] : card.id;
+        public static int Identity(CardsDB.CardInfo card) =>
+            card.eraLinks?.Length > 0 ? card.eraLinks[0] : card.CompatibleSourceLinks()?[0] ?? card.id;
+
+        internal static int IdentityForCharacter(CardsDB.CardInfo card, string baseID)
+        {
+            var links = card.LinkedIdentities();
+            if (links != null)
+                foreach (int identity in links)
+                    if (Dedicated(identity) == baseID) return identity;
+            return Identity(card);
+        }
 
         // Outside duels, a defined character that does not exist yet is shown from its definition: an owner-less
         // portrait (portraits, generated handlers and icon), so browsing cards never instantiates anyone.
@@ -118,15 +156,17 @@ namespace MistEra.Duels
         // handler, without building a portrait manager. Uses portrait_path first (fixed still injected for generated
         // ERAOCG characters), else a random pick from random_portrait_folder (campaign characters), else an exact
         // literal entry in Variants. Regex patterns are intentionally not scanned here. Full path, or "" when none.
-        private static readonly System.Collections.Generic.Dictionary<string, string> templateStills =
-            new System.Collections.Generic.Dictionary<string, string>();
+        private static readonly System.Collections.Generic.Dictionary<string,
+            (string path, PortraitManager.CharaPortrait_Image image)> templateStills = new();
 
-        public static string TemplateStill(int identity)
+        public static string TemplateStill(int identity) => TemplateStillInfo(identity).path;
+
+        // Setup also needs the template's framing and flip settings for the full-size still.
+        internal static (string path, PortraitManager.CharaPortrait_Image image) TemplateStillInfo(int identity)
         {
             string id = Dedicated(identity);
-            if (id == null) return "";
-            if (templateStills.TryGetValue(id, out var path)) return path;
-            path = "";
+            if (id == null) return ("", null);
+            if (templateStills.TryGetValue(id, out var cached)) return cached;
             var serializer = scr_System_Serializer.current;
             var list = serializer?.MasterList?.Character_Bases?.GetByID(id)?.Portrait?.portraitPriorityList;
             if (list != null && list.Count > 0 && list[list.Count - 1] is PortraitManager.CharaPortrait_Image image &&
@@ -151,9 +191,9 @@ namespace MistEra.Duels
                         if (!string.IsNullOrEmpty(key)) break;
                     }
                 }
-                if (!string.IsNullOrEmpty(key)) path = serializer.GetFullPath(key);
+                if (!string.IsNullOrEmpty(key)) return templateStills[id] = (serializer.GetFullPath(key), image);
             }
-            return templateStills[id] = path;
+            return templateStills[id] = ("", null);
         }
 
         public static Character_Trainable Resident(int identity)
@@ -209,8 +249,7 @@ namespace MistEra.Duels
                 {
                     var c = all[i];
                     if (c == null) continue;
-                    if ((c.eraLinks != null && c.eraLinks.Length > 0 && c.eraLinks[0] == charId) ||
-                        c.eraocgId == charId || c.id == charId)
+                    if (Identity(c) == charId || c.eraocgId == charId || c.id == charId)
                     {
                         string cardName = DuelNames.Card(c);
                         if (!string.IsNullOrEmpty(cardName)) return cardName;

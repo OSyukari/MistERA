@@ -126,6 +126,37 @@ public abstract partial class scr_Menu_DuelCanvas
     private bool FirstLimit(OcgEffectInfo e) => e.Action && e.Maximum > 0 &&
         (e.CountCode == 0 || displayedLimits.Add(e.CountCode));
 
+    private static string AddedArchetype(OcgEffectInfo e) =>
+        e.Granted && !e.Action && e.Code == 334 && e.Value != 0 ? OcgEraCards.ArchetypeName(e.Value) : null;
+
+    private static HashSet<string> AddLiveMembers(List<OcgEffectInfo> effects, HashSet<string> seen, List<string> members)
+    {
+        HashSet<string> added = null;
+        foreach (var e in effects)
+            if (!e.Conditional && AddedArchetype(e) is string key && seen.Add(key))
+            {
+                members.Add(key);
+                (added ??= new HashSet<string>(seen.Comparer)).Add(key);
+            }
+        return added;
+    }
+
+    private static bool InactiveArousalLimit(OcgEffectInfo e, List<OcgEffectInfo> effects)
+    {
+        // Era.SetAroused installs a conditional, non-disableable single effect in era.lua.
+        // Card-script conditions have a script ID. Keep independent attack limits visible.
+        if (e.Code != 85 || e.Type != 1 || !e.Conditional || e.Script != 0 || (e.Flags & 0x400) == 0)
+            return false;
+        bool installed = false, aroused = false, exempt = false;
+        foreach (var other in effects)
+        {
+            installed |= other.Code == 0x2000e0e7; // ERA_FLAG_AROUSED_EFFECT
+            aroused |= other.Aroused;
+            exempt |= other.Code == 0x2000e0e6 || (other.Code == 191 && !other.Conditional);
+        }
+        return installed && (!aroused || exempt);
+    }
+
     private static (string label, string color) Protection(OcgEffectInfo e)
     {
         string label = StatusText("s" + e.Code);
@@ -141,9 +172,16 @@ public abstract partial class scr_Menu_DuelCanvas
         return (label, color);
     }
 
-    private void DrawStatus(Transform root, OcgCardInfo card, OcgCardHints hints)
+    private void InspectPreviewEffects(bool hasLive)
     {
         inspectedEffects.Clear();
+        if (!hasLive) return;
+        var meta = ocgSlotMeta[previewSlot];
+        OcgInspection.Card(ocgHost, meta.seat, meta.location, meta.sequence, inspectedEffects, OcgViewer);
+    }
+
+    private void DrawStatus(Transform root, OcgCardInfo card, OcgCardHints hints)
+    {
         overlayLines.Clear();
         displayedLimits.Clear();
         string heading = null;
@@ -162,8 +200,6 @@ public abstract partial class scr_Menu_DuelCanvas
 
         if (card != null)
         {
-            var meta = ocgSlotMeta[previewSlot];
-            OcgInspection.Card(ocgHost, meta.seat, meta.location, meta.sequence, inspectedEffects, OcgViewer);
             if (card.Disabled) Row("current", BuilderText("live_negated"), "bad");
             if (card.Forbidden) Row("current", BuilderText("live_forbidden"), "bad");
             foreach (uint packed in card.Counters)
@@ -182,7 +218,8 @@ public abstract partial class scr_Menu_DuelCanvas
 
         foreach (var e in inspectedEffects)
         {
-            if (e.Action || e.Aroused || !LocalizeDictionary.HasKey("duel_Board_status_s" + e.Code)) continue;
+            if (e.Action || e.Aroused || InactiveArousalLimit(e, inspectedEffects) ||
+                !LocalizeDictionary.HasKey("duel_Board_status_s" + e.Code)) continue;
             var (label, color) = Protection(e);
             Row("protection", label, color, StatusOrigin(e), UsageText(e));
         }
@@ -212,7 +249,12 @@ public abstract partial class scr_Menu_DuelCanvas
         }
 
         foreach (var e in inspectedEffects)
-            if (e.Granted && e.Action)
+            if (AddedArchetype(e) is string tag)
+            {
+                string label = StatusText("archetype", BuilderValue(tag));
+                Row("granted", e.Conditional ? StatusText("conditional", label) : label, "added", StatusOrigin(e));
+            }
+            else if (e.Granted && e.Action)
             {
                 var effect = DescribeEffect(e);
                 Row("granted", effect.name, "added", StatusOrigin(e), effect.tip);

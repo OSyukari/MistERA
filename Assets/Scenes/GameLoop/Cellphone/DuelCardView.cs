@@ -16,6 +16,10 @@ public sealed class DuelCardView : MonoBehaviour
     [SerializeField] Image plate;
     [SerializeField] Image art;
     [SerializeField] AspectRatioFitter artFit;
+    [SerializeField] Vector2 portraitFrameSize;
+    [SerializeField] Image portraitStill;
+    [SerializeField] RectMask2D portraitMask;
+    bool fixedPortraitFrame;
     [SerializeField] Image sleeve;
     [SerializeField] RawImage defaultSleeve;
     [SerializeField] AspectRatioFitter sleeveFit;
@@ -34,6 +38,8 @@ public sealed class DuelCardView : MonoBehaviour
     [SerializeField] RectTransform edgeOverlay;
     [SerializeField] GameObject smallHeader;
     [SerializeField] scr_HoverableText smallName;
+    [Tooltip("Multiline title on the small card face when artwork is missing.")]
+    public scr_HoverableText smallNoArtName;
     [SerializeField] DuelAttributeBadge smallAttributeBadge;
     [SerializeField] scr_HoverableText smallAttribute;
     [SerializeField] Image smallAttributeIcon;
@@ -74,7 +80,11 @@ public sealed class DuelCardView : MonoBehaviour
     internal prefab_DuelCardView Prefab => prefab;
     internal Image Art => art;
     internal CardsDB.CardInfo BoundCard => boundCard;
-    scr_HoverableText ActiveName => mode == DisplayMode.Small ? smallName : cardName;
+    internal DuelArtwork Artwork { get; set; }
+    bool showingPortrait;
+    bool showingNoArtName;
+    scr_HoverableText ActiveName => mode == DisplayMode.Large ? cardName :
+        showingNoArtName ? smallNoArtName : smallName;
     internal TextMeshProUGUI NameText => ActiveName.GetComponent<TextMeshProUGUI>();
     CardsDB.CardInfo boundCard;
     string displayName;
@@ -140,6 +150,7 @@ public sealed class DuelCardView : MonoBehaviour
     // header at its prefab height so that the attribute stays readable.
     void OnRectTransformDimensionsChange()
     {
+        if (fixedPortraitFrame) FitPortraitFrame();
         if (edgeOverlay == null) return;
         var size = edgeOverlay.sizeDelta;
         if (size.x <= 0 || size.y <= 0) return;
@@ -153,6 +164,7 @@ public sealed class DuelCardView : MonoBehaviour
         mode = value;
         smallHeader.SetActive(mode == DisplayMode.Small);
         inscriptions.gameObject.SetActive(mode == DisplayMode.Large);
+        RefreshTitle();
         if (boundCard == null) return;
         ActiveName.SetText(displayName);
         SetAttributeIcon(icon);
@@ -163,6 +175,19 @@ public sealed class DuelCardView : MonoBehaviour
     {
         displayName = value;
         ActiveName.SetText(value);
+    }
+
+    void RefreshTitle()
+    {
+        bool small = mode == DisplayMode.Small;
+        bool missing = art.sprite == null || Artwork?.IsPlaceholder(art.sprite) == true;
+        bool overlay = small && smallNoArtName != null && boundCard != null &&
+            !showingPortrait && missing && !motionReady;
+        smallName.gameObject.SetActive(small && !overlay);
+        if (smallNoArtName != null) smallNoArtName.gameObject.SetActive(overlay);
+        if (showingNoArtName == overlay) return;
+        showingNoArtName = overlay;
+        if (displayName != null) ActiveName.SetText(displayName);
     }
 
     internal void SetAttributeIcon(Sprite icon) =>
@@ -212,6 +237,7 @@ public sealed class DuelCardView : MonoBehaviour
         motionPlayer.Stop();
         motion.texture = null;
         motion.enabled = false;
+        RefreshTitle();
         if (path == null) return;
         motionPlayer.playOnAwake = false;
         motionPlayer.isLooping = true;
@@ -233,6 +259,7 @@ public sealed class DuelCardView : MonoBehaviour
     {
         if (motionPath == null) return;
         motionReady = true;
+        RefreshTitle();
         motion.texture = player.texture;
         player.Play();
         ShowMotion();
@@ -244,6 +271,7 @@ public sealed class DuelCardView : MonoBehaviour
         motionPath = null;
         motionReady = false;
         motion.enabled = false;
+        RefreshTitle();
     }
 
     void ShowMotion()
@@ -271,19 +299,69 @@ public sealed class DuelCardView : MonoBehaviour
         if (motionPlayer != null && motionPlayer.isActiveAndEnabled && motionPath != null) motionPlayer.Pause();
     }
 
-    internal void SetPortrait(bool portrait)
+    // The character editor stores native image offsets in a fixed portrait canvas.
+    // Scale that canvas once, including its offsets, after the card has been laid out.
+    void FitPortraitFrame()
     {
-        art.enabled = !portrait && art.sprite != null;
-        ShowMotion();
-        artFit.enabled = art.enabled;
-        if (art.enabled) artFit.aspectRatio = art.sprite.rect.width / art.sprite.rect.height;
-        else if (portrait)
+        var frame = art.rectTransform;
+        var available = ((RectTransform)frame.parent).rect.size;
+        float scale = Mathf.Max(0, Mathf.Min(available.x / portraitFrameSize.x, available.y / portraitFrameSize.y));
+        frame.localScale = Vector3.one * scale;
+    }
+
+    internal void SetPortraitFrame(bool fixedSize)
+    {
+        fixedPortraitFrame = fixedSize;
+        portraitMask.enabled = fixedSize;
+        var box = art.rectTransform;
+        if (fixedSize)
         {
-            var box = art.rectTransform;
+            artFit.enabled = false;
+            art.enabled = false;
+            box.anchorMin = box.anchorMax = Vector2.one * .5f;
+            box.sizeDelta = portraitFrameSize;
+            box.anchoredPosition = Vector2.zero;
+            FitPortraitFrame();
+        }
+        else
+        {
+            box.localScale = Vector3.one;
             box.anchorMin = Vector2.zero;
             box.anchorMax = Vector2.one;
             box.offsetMin = box.offsetMax = Vector2.zero;
         }
+    }
+
+    internal void SetPortraitStill(Sprite sprite, PortraitManager.CharaPortrait_Image image, Vector2 nativeSize)
+    {
+        if (image == null || scr_CharPortraitBox.HasDefaultOffsets(image) || nativeSize.x <= 0 || nativeSize.y <= 0)
+        {
+            SetArt(sprite, false);
+            return;
+        }
+        showingPortrait = true;
+        RefreshTitle();
+        SetPortraitFrame(true);
+        var picture = portraitStill.rectTransform;
+        picture.sizeDelta = nativeSize;
+        picture.anchoredPosition = new Vector2(image.portrait_offset_x, image.portrait_offset_y);
+        picture.localScale = Vector3.one * (Mathf.Approximately(image.portrait_offset_size, 0) ? 1 : image.portrait_offset_size);
+        portraitStill.sprite = sprite;
+        portraitStill.gameObject.SetActive(true);
+    }
+
+    internal void SetPortrait(bool portrait)
+    {
+        if (fixedPortraitFrame) SetPortraitFrame(false);
+        portraitStill.gameObject.SetActive(false);
+        portraitStill.sprite = null;
+        showingPortrait = portrait;
+        art.enabled = !portrait && art.sprite != null;
+        RefreshTitle();
+        ShowMotion();
+        artFit.enabled = art.enabled;
+        if (artFit.enabled) artFit.aspectRatio = art.sprite.rect.width / art.sprite.rect.height;
+        else if (portrait) SetPortraitFrame(false);
     }
 
     internal void Bind(CardsDB.CardInfo card, Sprite sprite, Sprite back,
@@ -350,7 +428,8 @@ public sealed class DuelCardView : MonoBehaviour
         string cardTypeName = MistEra.Duels.Ocg.OcgEraCards.CardTypeName(info.Type) ?? boundCard.type;
         CardAttribute liveAttr = DuelFaceLabels.ParseAttribute(
             MistEra.Duels.Ocg.OcgEraCards.PrimaryAttributeName(info.Attribute));
-        string frame = DuelArtwork.FrameName(cardTypeName);
+        string frame = DuelArtwork.FrameName(cardTypeName,
+            (info.Type & MistEra.Duels.Ocg.OcgEraCards.TypeRitual) != 0);
         if (palette.Count == 0) EnsurePalette(prefab);
         if (palette.Count == 0) EnsureTemplate();
         plate.color = frame != null && palette.TryGetValue(frame, out var tint) ? tint : palette["Default"];

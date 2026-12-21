@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 39901,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39901,
             "references": {
               "tags": [
@@ -97,6 +98,7 @@
           },
           {
             "id": 39902,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39902,
             "references": {
               "tags": [
@@ -187,6 +189,7 @@
           },
           {
             "id": 39903,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39903,
             "name": "ィークギア・フェイクペニスポーン",
             "type": "Effect Monster",
@@ -258,6 +261,7 @@
           },
           {
             "id": 39904,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39904,
             "name": "ィークギア・アクメレーザーポーン",
             "type": "Effect Monster",
@@ -359,6 +363,7 @@
           },
           {
             "id": 39905,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39905,
             "name": "ィークギア・リムズカットサンドバッグ",
             "type": "Effect Monster",
@@ -416,6 +421,7 @@
           },
           {
             "id": 39906,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39906,
             "name": "ィークギア・ウェアドッグゴーレム",
             "type": "Effect Monster",
@@ -475,6 +481,7 @@
           },
           {
             "id": 39907,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39907,
             "references": {
               "cards": [
@@ -585,6 +592,7 @@
           },
           {
             "id": 139907,
+            "eraStoredTags": ["machine"],
             "name": "狂逝の機械雑兵",
             "type": "Token",
             "race": "Machine",
@@ -602,6 +610,7 @@
           },
           {
             "id": 39908,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39908,
             "name": "ィークギア・リトセントエスコートノイド",
             "type": "Fusion Monster",
@@ -691,6 +700,7 @@
           },
           {
             "id": 39909,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39909,
             "name": "ィークギア・リビルドテックノイド",
             "type": "Fusion Monster",
@@ -859,6 +869,8 @@
           },
           {
             "id": 39910,
+            "eraEquipTargetTags": ["restrained", "mindcontrolled"],
+            "eraStoredTags": ["machine"],
             "eraocgId": 39910,
             "references": {
               "tags": [
@@ -924,6 +936,7 @@
           },
           {
             "id": 39911,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39911,
             "name": "ィークギア・スプレンドバトラーノイド",
             "type": "Fusion Monster",
@@ -1058,6 +1071,7 @@
           },
           {
             "id": 39912,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39912,
             "name": "ィークギア・ドラッグプラントボックス",
             "type": "Effect Monster",
@@ -1140,6 +1154,7 @@
           },
           {
             "id": 39913,
+            "eraStoredTags": ["machine"],
             "eraocgId": 39913,
             "name": "ィークギア・スレイヴプレイハウスフィールド",
             "type": "Fusion Monster",

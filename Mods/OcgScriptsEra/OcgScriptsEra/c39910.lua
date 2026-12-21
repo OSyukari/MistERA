@@ -1,5 +1,6 @@
 --ィークギア・スレイヴチェインプルマシン (MadMachine Slave Chain Pull Machine)
 function c39910.initial_effect(c)
+	Era.MachineEnd(c)
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	--① From hand (HOPT): SS 1 Female from your GY/opp GY (negated) or choose 1 Female on your field, then equip this card to it
 	local e1=Effect.CreateEffect(c)

@@ -87,6 +87,8 @@ function c99666.sprop(e,tp,eg,ep,ev,re,r,rp)
 	local doer=Era.MadMachineDoer(tp,c,g:GetFirst())
 	for tc in aux.Next(g) do
 		Era.AddAphrodisiacCounter(tc,c,1,doer)
+	end
+	for tc in aux.Next(g) do
 		Era.SetAroused(tc,c,nil,tc:IsSetCard(SET_MAD_MACHINE),doer)
 	end
 	if #g>0 then

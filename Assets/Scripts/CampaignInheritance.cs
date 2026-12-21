@@ -216,6 +216,7 @@ public sealed class CampaignInheritance
                         !(link.Value is JObject rel) || !(rel["relationshipScores"] is JArray scores) ||
                         scores.Count != 5 || scores.Any(v => v.Type != JTokenType.Float && v.Type != JTokenType.Integer)) continue;
                     var raw = scores.Values<float>().ToArray();
+                    Character_Relationship.FloorScores(raw);
                     if (!raw.Any(v => float.IsNaN(v) || float.IsInfinity(v))) values.Add((other, raw));
                 }
                 data.pairs[id] = values;
@@ -433,6 +434,12 @@ public sealed class PendingInheritance
     {
         public int From, To;
         public float[] Scores;
+
+        [System.Runtime.Serialization.OnDeserialized]
+        void OnDeserialized(System.Runtime.Serialization.StreamingContext context)
+        {
+            Character_Relationship.FloorScores(Scores);
+        }
     }
 
     public bool General, Sexual;

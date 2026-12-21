@@ -1,0 +1,10 @@
+-- Sealed Toy - Clit Sucker
+function c79642.initial_effect(c)
+	Era.Toys.once(c,EFFECT_TYPE_TRIGGER_F,EVENT_PHASE+PHASE_END,
+		function(_,tp) return Duel.GetTurnPlayer()~=tp and Duel.IsExistingMatchingCard(Card.IsAbleToGrave,tp,0,LOCATION_HAND,1,nil) end,
+		function(_,tp)
+			Duel.Hint(HINT_SELECTMSG,1-tp,HINTMSG_TOGRAVE)
+			local g=Duel.SelectMatchingCard(1-tp,Card.IsAbleToGrave,1-tp,LOCATION_HAND,0,1,1,nil)
+			Duel.SendtoGrave(g,REASON_EFFECT)
+		end)
+end

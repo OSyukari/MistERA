@@ -1,7 +1,7 @@
 --39669 奇生装置メイルファクター (Parasite Device Mailfactor)
 local s,id=GetID()
 function s.initial_effect(c)
-	--① Main Phase (Hand): discard self -> destroy 1 Machine monster card on either field, then add 1 other genderless Machine monster from Deck
+	--① Discard, destroy a Machine, then search another genderless DARK Machine.
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))
 	e1:SetCategory(CATEGORY_DESTROY+CATEGORY_TOHAND+CATEGORY_SEARCH)
@@ -34,6 +34,13 @@ function s.initial_effect(c)
 	e4:SetCode(EVENT_LEAVE_FIELD)
 	e4:SetOperation(s.leaveop)
 	c:RegisterEffect(e4)
+	local e5=Effect.CreateEffect(c)
+	e5:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e5:SetCode(EVENT_PHASE+PHASE_END)
+	e5:SetRange(LOCATION_SZONE)
+	e5:SetCountLimit(1)
+	e5:SetOperation(s.reaction)
+	c:RegisterEffect(e5)
 end
 
 function s.descost(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -44,7 +51,8 @@ function s.desfilter(c)
 	return c:IsFaceup() and c:IsRace(RACE_MACHINE) and (c:IsType(TYPE_MONSTER) or c:GetOriginalType()&TYPE_MONSTER~=0)
 end
 function s.thfilter(c)
-	return c:IsType(TYPE_MONSTER) and c:IsRace(RACE_MACHINE) and Era.Gender(c)==ERA_GENDER_NONE
+	return c:IsType(TYPE_MONSTER) and c:IsRace(RACE_MACHINE) and c:IsAttribute(ATTRIBUTE_DARK)
+		and Era.Gender(c)==ERA_GENDER_NONE
 		and not c:IsCode(id) and c:IsAbleToHand()
 end
 function s.destg(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -84,7 +92,7 @@ function s.eqop(e,tp,eg,ep,ev,re,r,rp)
 	if not c:IsRelateToEffect(e) or Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 or Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_CONTROL)
 	local tc=Duel.SelectMatchingCard(tp,s.ctfilter,tp,0,LOCATION_MZONE,1,1,nil):GetFirst()
-	if tc and Duel.GetControl(tc,tp) and Duel.Equip(tp,c,tc,true) then
+	if tc and Duel.GetControl(tc,tp)>0 and Duel.Equip(tp,c,tc,true) then
 		local e1=Effect.CreateEffect(c)
 		e1:SetType(EFFECT_TYPE_SINGLE)
 		e1:SetCode(EFFECT_EQUIP_LIMIT)
@@ -93,13 +101,21 @@ function s.eqop(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetLabelObject(tc)
 		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 		c:RegisterEffect(e1)
-		c:SetCardTarget(tc)
+		Era.Trigger(c,"hijack",tc,0,c)
+	end
+end
+
+function s.reaction(e)
+	local c=e:GetHandler()
+	local tc=c:GetEquipTarget()
+	if tc and tc:IsFaceup() and tc:IsLocation(LOCATION_MZONE) then
 		Era.Trigger(c,"hijack",tc,0,c)
 	end
 end
 
 function s.leaveop(e,tp,eg,ep,ev,re,r,rp)
-	local tc=e:GetHandler():GetFirstCardTarget()
+	-- EVENT_LEAVE_FIELD runs before this core clears the equip link.
+	local tc=e:GetHandler():GetEquipTarget()
 	if tc and tc:IsLocation(LOCATION_MZONE) then
 		Duel.Destroy(tc,REASON_EFFECT)
 	end

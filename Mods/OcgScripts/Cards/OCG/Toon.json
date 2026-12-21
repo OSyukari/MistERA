@@ -193,6 +193,7 @@
           },
           {
             "id": 33453260, "ocgId": 33453260, "eraocgId": 78303, "category": 135168,
+            "references": { "tags": ["Toon"] },
             "name": "Comic Hand",
             "type": "Spell Card",
             "race": "Equip",
@@ -319,7 +320,9 @@
             "specialOnly": true,
             "tags": [
               "Mentions Toon World",
-              "Toon"
+              "Toon",
+              "Chaos",
+              "BlackLusterSoldier"
             ],
             "archetype": "Toon",
             "race": "Warrior",
@@ -391,7 +394,8 @@
             "type": "Effect Monster",
             "tags": [
               "Mentions Toon World",
-              "Toon"
+              "Toon",
+              "DarkMagician"
             ],
             "archetype": "Toon",
             "race": "Spellcaster",
@@ -472,7 +476,10 @@
             "specialOnly": true,
             "tags": [
               "Mentions Toon World",
-              "Toon"
+              "Toon",
+              "DarkMagicianGirl",
+              "MagicianGirl",
+              "DarkMagician"
             ],
             "archetype": "Toon",
             "race": "Spellcaster",
@@ -516,7 +523,8 @@
             "type": "Effect Monster",
             "tags": [
               "Mentions Toon World",
-              "Toon"
+              "Toon",
+              "Harpie"
             ],
             "archetype": "Toon",
             "race": "Winged Beast",
@@ -608,7 +616,9 @@
             "type": "Effect Monster",
             "tags": [
               "Mentions Toon World",
-              "Toon"
+              "Toon",
+              "Cyber",
+              "CyberDragon"
             ],
             "archetype": "Toon",
             "race": "Machine",
@@ -641,7 +651,8 @@
             "type": "Effect Monster",
             "tags": [
               "Mentions Toon World",
-              "Toon"
+              "Toon",
+              "Red-Eyes"
             ],
             "archetype": "Toon",
             "race": "Dragon",
@@ -682,7 +693,8 @@
             "specialOnly": true,
             "tags": [
               "Mentions Toon World",
-              "Toon"
+              "Toon",
+              "BlueEyes"
             ],
             "archetype": "Toon",
             "race": "Dragon",

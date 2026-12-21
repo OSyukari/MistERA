@@ -1,0 +1,260 @@
+{
+  "Cards": {
+    "modules": {
+      "EraSlavelswarm": {
+        "order": 311,
+        "data": [
+          {
+            "id": 39960,
+            "eraSourceLinks": [1815],
+            "eraCharacter": "era_duel_1815",
+            "eraocgId": 39960,
+            "name": "Slavelswarm Seeker",
+            "type": "Effect Monster",
+            "archetype": "Slavelswarm",
+            "tags": [
+              "Slavelswarm",
+              "Lswarm",
+              "E.R.A",
+              "Winda"
+            ],
+            "race": "Psychic",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 1050,
+            "def": 350,
+            "eraGender": "Female",
+            "desc": "Each effect once per turn by name. ①: Target 1 \"lswarm\" monster you control. Special Summon this card from your hand or GY and increase its Level by the target's Level. If Summoned from the GY this way, banish it when it leaves the field. ②: On Normal or Special Summon, Special Summon a Level 4 or lower \"lswarm\" monster from your Deck. ③: Tribute this card and 1 lower-Level face-up DARK non-Tuner you control. Special Summon a Synchro Monster from your Extra Deck whose Level equals the Level difference. Treat this as a Synchro Summon. For the rest of the turn after ③ resolves you can only Special Summon \"lswarm\" monsters from the Extra Deck.",
+            "abilities": [],
+            "tuner": true
+          },
+          {
+            "id": 39961,
+            "eraSourceLinks": [1816],
+            "eraCharacter": "era_duel_1816",
+            "eraocgId": 39961,
+            "name": "Slavelswarm Sturm",
+            "type": "Effect Monster",
+            "archetype": "Slavelswarm",
+            "tags": [
+              "Slavelswarm",
+              "Lswarm",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1750,
+            "def": 1050,
+            "eraGender": "Female",
+            "desc": "Each effect once per turn by name. ①: Target 1 \"lswarm\" monster you control. Special Summon this card from your hand or GY and increase its Level by the target's Level. If Summoned from the GY this way, banish it when it leaves the field. ②: On Normal or Special Summon, shuffle an \"lswarm\" monster from your GY into the Deck, then draw 1. ③: Tribute this card and 1 lower-Level face-up DARK non-Tuner you control. Special Summon a Synchro Monster from your Extra Deck whose Level equals the Level difference. Treat this as a Synchro Summon. For the rest of the turn after ③ resolves you can only Special Summon \"lswarm\" monsters from the Extra Deck.",
+            "abilities": [],
+            "tuner": true
+          },
+          {
+            "id": 39962,
+            "eraSourceLinks": [1810],
+            "eraCharacter": "era_duel_1810",
+            "eraocgId": 39962,
+            "name": "Slavelswarm Denebola",
+            "type": "Effect Monster",
+            "archetype": "Slavelswarm",
+            "tags": [
+              "Slavelswarm",
+              "Lswarm",
+              "E.R.A",
+              "Ariel"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1050,
+            "def": 1750,
+            "eraGender": "Female",
+            "desc": "Each effect once per turn by name. ①: On Normal or Special Summon, send 1 \"Slavelswarm\" monster from your Deck to the GY. ②: If this card leaves the field, add 1 Level 4 or lower \"lswarm\" monster from your GY to your hand. ③: Tribute this card. Tribute \"lswarm\" monsters from your hand or field with total Levels of 4 or more and Ritual Summon a Level 4 Elemental \"lswarm\" monster from your Extra Deck. For the rest of the turn after ③ resolves you can only Special Summon \"lswarm\" monsters from the Extra Deck.",
+            "abilities": []
+          },
+          {
+            "id": 39963,
+            "eraSourceLinks": [1811],
+            "eraCharacter": "era_duel_1811",
+            "eraocgId": 39963,
+            "name": "Slavelswarm Aemul",
+            "type": "Effect Monster",
+            "archetype": "Slavelswarm",
+            "tags": [
+              "Slavelswarm",
+              "Lswarm",
+              "E.R.A",
+              "Emilia"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1650,
+            "def": 750,
+            "eraGender": "Female",
+            "desc": "Each effect once per turn by name. ①: On Normal or Special Summon, add an \"Infestation\" Spell from your Deck to your hand. ②: If this card leaves the field, generate a \"Remnant of Starbirth\" in your hand. ③: Tribute this card. Tribute \"lswarm\" monsters from your hand or field with total Levels of 4 or more and Ritual Summon a Level 4 Sea Creature \"lswarm\" monster from your Extra Deck. For the rest of the turn after ③ resolves you can only Special Summon \"lswarm\" monsters from the Extra Deck.",
+            "abilities": [],
+            "generatedCards": [
+              128162
+            ]
+          },
+          {
+            "id": 128162,
+            "eraocgId": 128162,
+            "name": "Remnant of Starbirth",
+            "type": "Token",
+            "archetype": "Lswarm",
+            "tags": [
+              "Lswarm",
+              "Constellar",
+              "E.R.A"
+            ],
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "level": 1,
+            "atk": 0,
+            "def": 0,
+            "desc": "Also DARK and Fiend. Vanishes when it leaves the field from a Monster Zone. ①: While you control an \"lswarm\" or \"Constellar\" Xyz Monster, this card becomes Level 4.",
+            "abilities": [],
+            "typeline": [
+              "Persistent",
+              "Ephemeral",
+              "Effect"
+            ]
+          },
+          {
+            "id": 59565,
+            "eraSourceLinks": [1815],
+            "eraCharacter": "era_duel_1815",
+            "eraocgId": 59565,
+            "name": "Captivelswarm Morrigan",
+            "type": "Synchro Monster",
+            "archetype": "Captivelswarm",
+            "tags": [
+              "Captivelswarm",
+              "Lswarm",
+              "E.R.A",
+              "Winda"
+            ],
+            "race": "Psychic",
+            "attribute": "DARK",
+            "level": 2,
+            "atk": 2250,
+            "def": 750,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "Only Special Summoned from the Extra Deck by card effects. You can only control 1 face-up copy. ① and ② each once per turn by name. ①: On Special Summon, add an \"lswarm\" or \"Infestation\" card from your Deck to your hand. ②: Shuffle 1 of your banished or GY \"lswarm\" monsters into the Deck. Halve the ATK of an opposing female monster until the end of this turn and gain LP equal to half its original ATK. ③: While you control another face-up \"Captivelswarm\" monster, your opponent can only Special Summon from the Extra Deck once per turn.",
+            "abilities": []
+          },
+          {
+            "id": 59566,
+            "eraSourceLinks": [1816],
+            "eraCharacter": "era_duel_1816",
+            "eraocgId": 59566,
+            "name": "Captivelswarm Poleia",
+            "type": "Synchro Monster",
+            "archetype": "Captivelswarm",
+            "tags": [
+              "Captivelswarm",
+              "Lswarm",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 1850,
+            "def": 750,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "desc": "Only Special Summoned from the Extra Deck by card effects. You can only control 1 face-up copy. ① and ② each once per turn by name. ①: On Special Summon, Special Summon an \"lswarm\" monster from your GY. ②: When a female monster on your opponent’s field activates its effect (Quick Effect), banish 1 card from your GY to negate that monster’s effects this turn. ③: While you control another face-up \"Captivelswarm\" monster, your opponent cannot activate female monsters’ effects in the GY.",
+            "abilities": []
+          },
+          {
+            "id": 59567,
+            "eraSourceLinks": [1810],
+            "eraCharacter": "era_duel_1810",
+            "eraocgId": 59567,
+            "name": "Captivelswarm Boaz",
+            "type": "Hyperdimension Monster",
+            "archetype": "Captivelswarm",
+            "tags": [
+              "Captivelswarm",
+              "Lswarm",
+              "E.R.A",
+              "Ariel",
+              "Ritual"
+            ],
+            "race": "Elemental",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 2550,
+            "def": 1950,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Hyperdimension"
+            },
+            "desc": "Only Ritual Summoned from the Extra Deck. You can only control 1 face-up copy. ① and ② each once per turn by name. ①: On Special Summon, send 1 female monster from your opponent’s Deck to the GY. ②: Target 1 female monster in either GY. Special Summon it in Defense Position and this card gains half its original ATK until the end of this turn. ③: While you control another face-up \"Captivelswarm\" monster, each of your \"lswarm\" monsters cannot be destroyed by battle or card effects once per turn.",
+            "abilities": [],
+            "typeline": [
+              "Hyperdimension",
+              "Ritual",
+              "Effect"
+            ]
+          },
+          {
+            "id": 59568,
+            "eraSourceLinks": [1811],
+            "eraCharacter": "era_duel_1811",
+            "eraocgId": 59568,
+            "name": "Captivelswarm Charybdis",
+            "type": "Hyperdimension Monster",
+            "archetype": "Captivelswarm",
+            "tags": [
+              "Captivelswarm",
+              "Lswarm",
+              "E.R.A",
+              "Emilia",
+              "Ritual"
+            ],
+            "race": "Sea Creature",
+            "attribute": "DARK",
+            "level": 4,
+            "atk": 2450,
+            "def": 950,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Hyperdimension"
+            },
+            "desc": "Only Ritual Summoned from the Extra Deck. You can only control 1 face-up copy. ① and ② each once per turn by name. ①: On Special Summon, send 1 female monster from your opponent’s Extra Deck to the GY. ②: Target 1 female monster in either GY. Equip it to this card as an Equip Spell that gives it 600 ATK. ③: While you control another face-up \"Captivelswarm\" monster, each card in your Spell & Trap Zone cannot be destroyed by card effects once per turn.",
+            "abilities": [],
+            "typeline": [
+              "Hyperdimension",
+              "Ritual",
+              "Effect"
+            ]
+          },
+          {
+            "id": 79816,
+            "eraocgId": 79816,
+            "name": "Infestation Aphrodisia",
+            "type": "Spell Card",
+            "archetype": "Infestation",
+            "tags": [
+              "Infestation",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "desc": "Activate only 1 copy per turn. ①: At activation you can add a female \"lswarm\" monster from your Deck to your hand. ②: Female monsters on the field also become \"lswarm\" monsters. Monsters you control owned by your opponent that have Levels become Level 4. ③: Once per turn by name, target a \"Slavelswarm\" monster you control and increase its Level by 4 until the end of this turn.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 --ィークギア・シリコンチェーンソーゴーレム (MadMachine Silicone Chainsaw Golem)
 function c39902.initial_effect(c)
+	Era.MachineEnd(c)
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	local e0=Effect.CreateEffect(c)
 	e0:SetType(EFFECT_TYPE_SINGLE)

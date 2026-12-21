@@ -489,10 +489,88 @@ public class Character_Body
         this.ReEstablishParent(c);
     }
 
+    // Stored on the card's temporary body only. The dormant organs live on
+    // their original parts so a later reversal preserves their state on load.
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    DuelAnatomy duelAnatomy;
+
+    sealed class DuelAnatomy
+    {
+        public Humanoid_GenderAppearance appearance;
+        public string original, current;
+        public List<string> traits;
+    }
+
+    public static Character_Body CreateDuelCopy(Character_Trainable owner, Character_Body source)
+    {
+        if (owner == null || !owner.isTemporaryActor || source?.Owner == null || owner == source.Owner)
+            throw new ArgumentException("A duel body requires a separate temporary actor and source body.");
+
+        var settings = UtilityEX.SerializerSettings;
+        var copy = JsonConvert.DeserializeObject<Character_Body>(JsonConvert.SerializeObject(source, settings), settings);
+        owner.Body = copy;
+        owner.wombs.Clear();
+        owner.Appearance = source.Owner.Appearance;
+        if (copy.body != null)
+            foreach (var part in copy.body) part.DetachDuelItems();
+        copy.ReEstablishParent(owner);
+        var gender = MistEra.Duels.EraDuelRoster.ExactGender(source.Owner);
+        copy.duelAnatomy = new DuelAnatomy
+        {
+            appearance = owner.Appearance, current = gender, original = gender,
+            traits = new List<string>(copy.bodyTraits)
+        };
+        copy.ClearBodyCaches();
+        owner.InvalidateActorTags();
+        copy.RefreshOwnerTraitStats();
+        return copy;
+    }
+
+    public void ApplyDuelGender(string gender)
+    {
+        var state = duelAnatomy;
+        if (state == null || Owner == null || Owner.Body != this || !Owner.isTemporaryActor)
+            throw new InvalidOperationException("Only a mounted duel body can change duel gender.");
+        if (gender != "Male" && gender != "Female" && gender != "Futanari") gender = state.original;
+        if (state.current == gender) return;
+        state.current = gender;
+        Owner.Appearance = DuelAppearance(state);
+        bodyTraits.Clear();
+        bodyTraits.AddRange(state.traits);
+        ClearBodyTraitCache();
+        if (gender != state.original && !scr_System_CentralControl.current.isSafeMode)
+        {
+            bool male = gender != "Female", female = gender != "Male";
+            if (male != HasMaleParts)
+                BodyTraitUtility.SetInList(bodyTraits, BodyTraitUtility.GetDefault(BodyTraitUtility.Group_Size_P,
+                    male ? Humanoid_GenderAppearance.Male : Humanoid_GenderAppearance.Female));
+            if (female != HasFemaleParts)
+            {
+                BodyTraitUtility.SetInList(bodyTraits, BodyTraitUtility.GetDefault(BodyTraitUtility.Group_Size_V, Owner.Appearance));
+                BodyTraitUtility.SetInList(bodyTraits, BodyTraitUtility.GetDefault(BodyTraitUtility.Group_Size_B, Owner.Appearance));
+            }
+            ClearBodyTraitCache();
+            FillMissingBodyTraits(Owner, Owner.Appearance);
+        }
+        if (!scr_System_CentralControl.current.isSafeMode)
+        {
+            Owner.wombs.Clear();
+            foreach (var part in Body) part.ReconcileDuelOrgans();
+            NotifyTracesChanged();
+        }
+        ClearBodyCaches();
+        RefreshOwnerTraitStats();
+    }
+
+    static Humanoid_GenderAppearance DuelAppearance(DuelAnatomy state) =>
+        state.current == state.original ? state.appearance :
+        state.current == "Male" ? Humanoid_GenderAppearance.Male : Humanoid_GenderAppearance.Female;
+
     public void ReEstablishParent(Character_Trainable c)
     {
         this.owner = c;
         this.ownerRefID = c.RefID;
+        if (duelAnatomy != null && c.isTemporaryActor) c.Appearance = DuelAppearance(duelAnatomy);
 
         if (this.body != null) foreach (var i in this.body) i.ReEstablishParent(c);
 
@@ -1770,21 +1848,25 @@ public class Character_Body
     [JsonIgnore] public int LastClimaxPartCount { get; private set; }
     [JsonIgnore] public bool ClimaxStartedThisRound { get; private set; }
     [JsonIgnore] MessageCollect eventActCollector;
+    [JsonIgnore] COM_MadMachine eventMachine;
 
     /// <summary>Event AP boundary only. Does not touch stimulation, aftermath, or normal recovery.</summary>
-    public IDisposable BeginEventAct(MessageCollect collector)
+    public IDisposable BeginEventAct(MessageCollect collector, COM_MadMachine machine = null)
     {
-        return new EventActScope(this, collector);
+        return new EventActScope(this, collector, machine);
     }
 
     sealed class EventActScope : IDisposable
     {
         Character_Body body;
         readonly MessageCollect previous;
+        readonly COM_MadMachine previousMachine;
 
-        public EventActScope(Character_Body body, MessageCollect collector)
+        public EventActScope(Character_Body body, MessageCollect collector, COM_MadMachine machine)
         {
             this.body = body;
+            previousMachine = body.eventMachine;
+            body.eventMachine = machine;
             previous = body.eventActCollector;
             body.eventActCollector = collector;
             body.ResetEventClimaxBlocker();
@@ -1795,6 +1877,7 @@ public class Character_Body
             if (body == null) return;
             body.ResetEventClimaxBlocker();
             body.eventActCollector = previous;
+            body.eventMachine = previousMachine;
             body = null;
         }
     }
@@ -1938,6 +2021,13 @@ public class Character_Body
             // RequiredCOMTags decides which (if any) actually grant from the merged pool.
             List<string> allClimaxOwnerTags = new List<string>();
             List<string> allClimaxComTags = new List<string>();
+            if (eventMachine != null)
+            {
+                // A duel uses an interaction job, so its solo AP isn't in the
+                // sex-scene partner list collected below.
+                allClimaxOwnerTags.AddRange(eventMachine.comTags);
+                if (eventMachine.Masturbation) allClimaxOwnerTags.Add("masturbate");
+            }
             // induced ovulation is triggered by vaginal stimulation only (Womb_Induced.NotifyClimax)
             bool vClimax = false;
             int climaxParts = 0;
@@ -2205,6 +2295,7 @@ public class Character_Body
                     foreach (var c in relevantActorRefs)
                     {
                         var target = scr_System_CampaignManager.current.FindInstanceByID(c);
+                        if (target != null && target != Owner && target.SocialIdentity == Owner.SocialIdentity) continue;
                         var rel = target == null ? null : Owner.Relationships.FindRelationshipWith(target);
                         if (rel != null)
                         {

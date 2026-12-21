@@ -46,6 +46,11 @@ namespace MistEra.Duels.Ocg
         public bool dark;
         public Dictionary<int, int> genders;    // card code -> gender at duel start (OcgDuelHost.Genders)
         public int[] duelistCodes;              // duelist card/avatar code per seat (0 = dummy)
+        public OcgLibrary.CardRow[] duelistRows;
+        public bool[] duelistHasPenis;
+#if UNITY_5_3_OR_NEWER
+        public Dictionary<int, CardInstance> variants;
+#endif
 
         // Replay
         public List<OcgReply> replies = new List<OcgReply>();

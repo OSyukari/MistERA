@@ -200,6 +200,7 @@ public abstract partial class scr_Menu_DuelCanvas
         internal DuelCardView view;
         internal Card card;
         internal Character_Trainable actor;
+        internal PortraitManager face;
         internal string caption, iconLabel;
         // The art choice the tile shows, and where a deck copy reads it. Null uses the card's default choice.
         internal string art;

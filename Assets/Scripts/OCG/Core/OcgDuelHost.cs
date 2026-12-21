@@ -108,6 +108,10 @@ namespace MistEra.Duels.Ocg
         List<OcgDebugOp> replayDebug;
         int replayDebugPos;
         readonly List<int> notifyValues = new List<int>();
+        // Lua emits five integers per participant in chunks before the matching duel event.
+        // Keep these private to the synchronous callback, outside history and replay.
+        readonly List<int> eventCards = new List<int>();
+        internal int[] CopyEventCards() => eventCards.ToArray();
         readonly Dictionary<int, OcgCardHints> cardHints = new Dictionary<int, OcgCardHints>();
         byte[] promptBytes = new byte[0];
         int actionsThisTurn, actionTurn;
@@ -145,18 +149,22 @@ namespace MistEra.Duels.Ocg
         public const int DuelistAvatarSeat0 = 100068, DuelistAvatarSeat1 = 100069;
         public readonly Dictionary<int, int> Genders;
         public readonly int[] DuelistCodes;
+        public readonly bool[] DuelistHasPenis;
+        readonly int[] lastDuelistStats = new int[2];
         public readonly bool Dark;
         static int genderScriptSerial;
 
         // mains / extras are indexed by seat. Decks are shuffled here with the seed (the core does not shuffle on start).
         public OcgDuelHost(uint seed, uint[][] mains, uint[][] extras, int firstSeat, bool bot0, bool bot1,
             int lp = 8000, int startHand = 5, int drawCount = 1, Dictionary<int, int> genders = null, bool dark = false,
-            int[] duelistCodes = null, int[] startHands = null, uint[][] topCards = null)
+            int[] duelistCodes = null, int[] startHands = null, uint[][] topCards = null,
+            OcgLibrary.CardRow[] duelistRows = null, bool[] duelistHasPenis = null)
         {
             this.startHands = startHands;
             this.topCards = topCards;
             Genders = genders ?? new Dictionary<int, int>();
             DuelistCodes = duelistCodes != null && duelistCodes.Length >= 2 ? new[] { duelistCodes[0], duelistCodes[1] } : new int[2];
+            DuelistHasPenis = duelistHasPenis?.Length == 2 ? (bool[])duelistHasPenis.Clone() : new bool[2];
             Dark = dark;
             FirstSeat = firstSeat;
             Bot[0] = bot0;
@@ -168,6 +176,8 @@ namespace MistEra.Duels.Ocg
             this.startHand = startHand;
             this.drawCount = drawCount;
             Duel = OcgDuel.Create(seed);
+            if (duelistRows?.Length == 2)
+                Duel.DuelistRows = (OcgLibrary.CardRow[])duelistRows.Clone();
             var rng = new Random((int)seed);
             for (int seat = 0; seat < 2; seat++)
             {
@@ -220,12 +230,32 @@ namespace MistEra.Duels.Ocg
                     if (seen.Add(c) && OcgLibrary.IsEraCard((int)c))
                         sb.Append('[').Append(c).Append("]=true,");
             }
+            foreach (var code in seen)
+            {
+                int source = OcgLibrary.BaseId((int)code);
+                if (source != code && !seen.Contains((uint)source) && OcgLibrary.IsEraCard(source))
+                    sb.Append('[').Append(source).Append("]=true,");
+            }
             sb.Append("}\nEraCharacterTable={");
             foreach (var cid in OcgLibrary.AllCharacterCardIds())
                 sb.Append('[').Append(cid).Append("]=true,");
+            foreach (var code in seen)
+                if (OcgLibrary.BaseId((int)code) != code && OcgLibrary.HasCharacter((int)code))
+                    sb.Append('[').Append(code).Append("]=true,");
+            sb.Append("}\nEraDuelistAttack={");
+            for (int seat = 0; seat < 2; seat++)
+            {
+                int code = DuelistCodes[seat];
+                if (code <= 0 || !DuelistHasPenis[seat]) continue;
+                int attack = Duel.DuelistRows != null && Duel.DuelistRows[seat].code == code
+                    ? Duel.DuelistRows[seat].atk
+                    : OcgLibrary.TryGetCard((uint)code, out var row) ? row.atk : 0;
+                sb.Append('[').Append(SeatToCore(seat)).Append("]=").Append(Math.Max(0, attack)).Append(',');
+            }
             sb.Append("}\nEraDuelistCode={[0]=").Append(DuelistCodes[CoreToSeat(0)])
               .Append(",[1]=").Append(DuelistCodes[CoreToSeat(1)])
               .Append("}\nif Era and Era.InstallMaterialEvents then Era.InstallMaterialEvents() end");
+            sb.Append("\nEraMasterPlayer=").Append(SeatToCore(0)).Append('\n');
             string name = "era_genders_" + System.Threading.Interlocked.Increment(ref genderScriptSerial) + ".lua";
             OcgLibrary.SetVirtualScript(name, sb.ToString());
             Duel.LoadScript(name);
@@ -241,8 +271,10 @@ namespace MistEra.Duels.Ocg
             {
                 int id = (int)code;
                 if (table.ContainsKey(id)) continue;
-                int g = linked != null && linked.TryGetValue(id, out var s) ? OcgEraCards.GenderCode(s) : OcgLibrary.CatalogGender(id);
-                if (g != OcgEraCards.GenderNone) table[id] = g;
+                int source = OcgLibrary.BaseId(id);
+                int g = linked != null && (linked.TryGetValue(source, out var s) || linked.TryGetValue(id, out s))
+                    ? OcgEraCards.GenderCode(s) : OcgLibrary.CatalogGender(source);
+                if (g != OcgEraCards.GenderNone) table[source] = table[id] = g;
             }
             return table;
         }
@@ -261,6 +293,10 @@ namespace MistEra.Duels.Ocg
                 lp = lp, startHand = startHand, drawCount = drawCount, startHands = startHands, topCards = topCards,
                 dark = Dark, genders = new Dictionary<int, int>(Genders),
                 duelistCodes = new[] { DuelistCodes[0], DuelistCodes[1] },
+                duelistRows = Duel.DuelistRows, duelistHasPenis = DuelistHasPenis,
+#if UNITY_5_3_OR_NEWER
+                variants = CustomCards.Snapshot(mains, extras),
+#endif
                 replies = new List<OcgReply>(Replies),
                 debugOps = DebugOps.Count > 0 ? new List<OcgDebugOp>(DebugOps) : null,
                 eraLog = new List<int>(Duel.EraLog),
@@ -273,9 +309,12 @@ namespace MistEra.Duels.Ocg
         // ends on a different board than the save recorded.
         public static OcgDuelHost Restore(OcgDuelSave save, Func<string, int, uint, int> eraSource = null)
         {
+#if UNITY_5_3_OR_NEWER
+            CustomCards.Restore(save.variants);
+#endif
             var host = new OcgDuelHost(save.seed, save.mains, save.extras, save.firstSeat, save.bots[0], save.bots[1],
                 save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes,
-                save.startHands, save.topCards) { RestoredFrom = save };
+                save.startHands, save.topCards, save.duelistRows, save.duelistHasPenis) { RestoredFrom = save };
             host.CopyMeta(save);
             host.Duel.EraSource = eraSource;
             host.Duel.ReplayEra(save.eraLog ?? new List<int>());
@@ -300,9 +339,12 @@ namespace MistEra.Duels.Ocg
         // A fresh duel from the same config (new seed): the restart after a failed restore.
         public static OcgDuelHost Restart(OcgDuelSave save, uint newSeed)
         {
+#if UNITY_5_3_OR_NEWER
+            CustomCards.Restore(save.variants);
+#endif
             var host = new OcgDuelHost(newSeed, save.mains, save.extras, save.firstSeat, save.bots[0], save.bots[1],
                 save.lp, save.startHand, save.drawCount, save.genders, save.dark, save.duelistCodes,
-                save.startHands, save.topCards);
+                save.startHands, save.topCards, save.duelistRows, save.duelistHasPenis);
             host.CopyMeta(save);
             host.Step();
             return host;
@@ -545,6 +587,29 @@ namespace MistEra.Duels.Ocg
 
         void Send(OcgReply reply)
         {
+            // Commands are replay boundaries. Record the same live readings during play and
+            // consume them in order on replay, even if the characters have since changed.
+            if (Duel.DuelistRows != null)
+                for (int seat = 0; seat < 2; seat++)
+                {
+                    var row = Duel.DuelistRows[seat];
+                    if (row.code == 0) continue;
+                    int tp = SeatToCore(seat);
+                    int stats = Duel.ReadEra("duelist_stats", tp, row.code);
+                    if (stats == 0 || stats == lastDuelistStats[seat]) continue;
+                    int previous = lastDuelistStats[seat];
+                    lastDuelistStats[seat] = stats;
+                    int attack = stats & 0xffff, level = (stats >> 16) & 0xff, gender = (stats >> 24) & 3;
+                    bool eligible = (stats & (1 << 26)) != 0;
+                    if (previous == 0 && attack == row.atk && level == row.level &&
+                        eligible == DuelistHasPenis[seat] && Genders.TryGetValue((int)row.code, out int initial) && gender == initial)
+                        continue;
+                    string name = "era_duelist_" + System.Threading.Interlocked.Increment(ref genderScriptSerial) + ".lua";
+                    string source = $"if Era and Era.UpdateDuelist then Era.UpdateDuelist({tp},{attack},{level},{gender},{(eligible ? "true" : "false")}) end";
+                    OcgLibrary.SetVirtualScript(name, source);
+                    try { Duel.LoadScript(name); }
+                    finally { OcgLibrary.RemoveVirtualScript(name); }
+                }
             Replies.Add(reply);
             Duel.Respond(reply);
             HasPrompt = false;
@@ -1011,10 +1076,21 @@ namespace MistEra.Duels.Ocg
                 case OcgMsg.StageNotify:
                 {
                     string text = OcgStage.ReadNotify(b, o, out int player, notifyValues);
+                    if (text == "era:cards" || text == "era:cards+")
+                    {
+                        if (text == "era:cards") eventCards.Clear();
+                        if (replay == null && notifyValues.Count % 5 == 0)
+                            eventCards.AddRange(notifyValues);
+                        break;
+                    }
                     int seat = player > 1 ? -1 : CoreToSeat(player);
                     Add(id, seat, 0, notifyValues.Count > 0 ? notifyValues[0] : 0, text: text);
-                    if (StageNotified != null && replay == null)
-                        StageNotified.Invoke(text, seat, notifyValues.Count > 0 ? notifyValues.ToArray() : Array.Empty<int>());
+                    try
+                    {
+                        if (StageNotified != null && replay == null)
+                            StageNotified.Invoke(text, seat, notifyValues.Count > 0 ? notifyValues.ToArray() : Array.Empty<int>());
+                    }
+                    finally { eventCards.Clear(); }
                     break;
                 }
                 case OcgMsg.Win: Finish(CoreToSeat(b[o + 1]), b[o + 2], null); break;

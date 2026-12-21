@@ -26,6 +26,7 @@ namespace MistEra.Duels.Ocg
         // order; a saved duel stores EraLog with its replay log and feeds it back through ReplayEra, so a rebuilt duel
         // sees the same values even if the game state changed since.
         public Func<string, int, uint, int> EraSource;
+        internal OcgLibrary.CardRow[] DuelistRows;
         public readonly List<int> EraLog = new List<int>();
         List<int> eraReplay;
 
@@ -54,7 +55,10 @@ namespace MistEra.Duels.Ocg
             => OcgNative.set_player_info(Handle, player, lp, startHand, drawCount);
 
         public void AddCard(uint code, int owner, int player, byte location, int sequence, byte position)
-            => OcgNative.new_card(Handle, code, (byte)owner, (byte)player, location, (byte)sequence, position);
+        {
+            using var scope = new OcgLibrary.CardScope(DuelistRows);
+            OcgNative.new_card(Handle, code, (byte)owner, (byte)player, location, (byte)sequence, position);
+        }
 
         // Deck cards in list order (index 0 ends up at the bottom; the core draws from the end).
         public void AddDeck(int player, uint[] main, uint[] extra)
@@ -65,14 +69,22 @@ namespace MistEra.Duels.Ocg
         }
 
         public void Start(int rule = MasterRule2020, uint options = 0)
-            => OcgNative.start_duel(Handle, ((uint)rule << 16) | (options & 0xffff));
+        {
+            using var scope = new OcgLibrary.CardScope(DuelistRows);
+            OcgNative.start_duel(Handle, ((uint)rule << 16) | (options & 0xffff));
+        }
 
         // Loads a script into this duel's Lua state (puzzle setup, stage scripts, generated DuelCtx). Safe mid-duel.
-        public bool LoadScript(string name) => OcgNative.preload_script(Handle, name) != 0;
+        public bool LoadScript(string name)
+        {
+            using var scope = new OcgLibrary.CardScope(DuelistRows);
+            return OcgNative.preload_script(Handle, name) != 0;
+        }
 
         // Runs until the core produces messages, waits for a response, or ends.
         public void Process()
         {
+            using var scope = new OcgLibrary.CardScope(DuelistRows);
             uint result = OcgNative.process(Handle);
             int len = (int)(result & OcgNative.ProcessorBufferLen);
             if (len > Buffer.Length) Buffer = new byte[Math.Max(len, Buffer.Length * 2)];
@@ -154,7 +166,10 @@ namespace MistEra.Duels.Ocg
         public int QueryFieldInfo(byte[] buf) => OcgNative.query_field_info(Handle, buf);
 
         public int QueryFieldCard(int player, byte location, uint flags, byte[] buf)
-            => OcgNative.query_field_card(Handle, (byte)player, location, flags, buf, 0);
+        {
+            using var scope = new OcgLibrary.CardScope(DuelistRows);
+            return OcgNative.query_field_card(Handle, (byte)player, location, flags, buf, 0);
+        }
 
         public void Dispose()
         {

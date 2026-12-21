@@ -17,6 +17,8 @@ public sealed class initScript_DuelSettings : MonoBehaviour
     [Header("Opponent")]
     public RectTransform opponentLabelRow;
     public TMP_Dropdown opponentSelect;
+    [Tooltip("Character base IDs available as practice BOTs, in menu order. Empty BOT is always available.")]
+    public System.Collections.Generic.List<string> practiceBotBaseIDs = new();
     public TMP_Dropdown difficultySelect;
     public scr_SelectableText randomDeckButton;
 

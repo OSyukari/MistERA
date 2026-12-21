@@ -82,6 +82,7 @@ function c39911.exsop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.Release(g1,REASON_EFFECT)==3 and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0 then
 		if Duel.SpecialSummon(c,0,tp,tp,true,false,POS_FACEUP)>0 then
 			c:CompleteProcedure()
+			if tc:GetFlagEffect(ERA_FLAG_ORIGIN_CODE)>0 then Era.MachineIntake(c,tc) end
 		end
 	end
 end
@@ -150,6 +151,7 @@ function c39911.bindop(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetCode(EFFECT_DISABLE_EFFECT)
 		tc:RegisterEffect(e2)
 		Era.CannotBeMaterial(tc,c,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+		Era.SetStatus(tc,ERA_FLAG_RESTRAINED,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
 		Era.AddAphrodisiacCounter(tc,c,1,c)
 		Era.Trigger(c,"bind",tc,tc:GetCounter(COUNTER_APHRODISIAC),c)
 	end
@@ -191,6 +193,7 @@ function c39911.relop(e,tp,eg,ep,ev,re,r,rp)
 			e0:SetReset(0)
 			tc:RegisterEffect(e0,true)
 			Era.SetStoredCharacter(tc,c,origCode,origOwner)
+			Era.MachineIntake(tc,tc)
 		end
 		Era.Trigger(c,"release",tc,0,c)
 	end

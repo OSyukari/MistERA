@@ -141,7 +141,7 @@ public partial class ResponseEntry
             if (responses.Count > 0)
             {
                 result = LocalizeDictionary.QueryThenParse(Utility.GetRandomElement(responses));
-                result = result.Replace("$self$", kol.Owner.FirstName).Replace("$target$", kol.Target == null ? "null" : kol.Target.FirstName);
+                result = result.Replace("$self$", kol.Owner.FirstName).Replace("$target$", kol.Target != null ? kol.Target.FirstName : !string.IsNullOrEmpty(kol.targetNameOverride) ? kol.targetNameOverride : "null");
             }
 
             MessageCollect_KojoEntry sss = null;

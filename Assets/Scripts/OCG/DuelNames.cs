@@ -240,7 +240,7 @@ namespace MistEra.Duels
         public static string Description(CardsDB.CardInfo card)
         {
             if (card == null || card.id == DuelState.MaterialTokenId) return string.Empty;
-            string key = "duel_card_desc_" + card.id.ToString(CultureInfo.InvariantCulture);
+            string key = "duel_card_desc_" + CustomCards.BaseId(card.id).ToString(CultureInfo.InvariantCulture);
             // Only the curated dictionary supplies Simplified Chinese card text.
             // An untranslated card or a token without its own effect stays blank.
             string text;
@@ -261,10 +261,11 @@ namespace MistEra.Duels
         }
 
         public static string Card(CardsDB.CardInfo card) =>
-            card == null ? string.Empty : Card(card.id, card.name);
+            card == null ? string.Empty : card.id == DeckCatalog.PlayerCardId ? card.name : Card(card.id, card.name);
 
         public static string Card(int id, string fallback)
         {
+            id = CustomCards.BaseId(id);
             if (id == DuelState.MaterialTokenId && LocalizeDictionary.Instance != null &&
                 LocalizeDictionary.HasKey("duel_MaterialToken")) return LocalizeDictionary.QueryThenParse("duel_MaterialToken");
             if (id <= 0 || LocalizeDictionary.Instance == null) return fallback;
@@ -277,6 +278,7 @@ namespace MistEra.Duels
 
         public static string AlternateName(int id)
         {
+            id = CustomCards.BaseId(id);
             if (id <= 0 || LocalizeDictionary.Instance == null) return string.Empty;
             string key = "duel_card_alt_" + id.ToString(CultureInfo.InvariantCulture);
             return LocalizeDictionary.HasKey(key) ? LocalizeDictionary.QueryThenParse(key) : string.Empty;

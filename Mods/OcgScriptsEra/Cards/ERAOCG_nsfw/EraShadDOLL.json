@@ -6,6 +6,8 @@
         "data": [
           {
             "id": 59530,
+            "eraCharacter": "era_duel_1830",
+            "eraOutfitTags": ["shaddoll"],
             "eraocgId": 59530,
             "eraLinks": [
               1830
@@ -61,6 +63,7 @@
           },
           {
             "id": 59533,
+            "eraOutfitTags": ["shaddoll"],
             "eraCharacter": "era_duel_1833",
             "eraocgId": 59533,
             "eraLinks": [
@@ -133,7 +136,8 @@
             "type": "Token",
             "tags": [
               "EraShadDOLL",
-              "E.R.A"
+              "E.R.A",
+              "Shaddoll"
             ],
             "archetype": "EraShadDOLL",
             "race": "Spellcaster",
@@ -153,7 +157,8 @@
             "tags": [
               "Shaddoll",
               "EraShadDOLL",
-              "E.R.A"
+              "E.R.A",
+              "PolymerizationFusion"
             ],
             "archetype": "EraShadDOLL",
             "desc": "You can only use the ① and ③ effects of \"E.R.A.ShadDOLL.Fusion\" once per turn each.\n①: During your Main Phase: You can Fusion Summon 1 \"Shaddoll\" Fusion Monster from your Extra Deck, using \"Shaddoll\" monsters from your hand or field as material. If a female Monster Card is on the field or in either GY, you can also use \"Shaddoll\" monsters in your Extra Deck as material.\n②: While you control a \"Shaddoll\" Fusion Monster, opponent's monsters that can attack must attack, cannot attack directly, and can only attack \"Shaddoll\" Fusion Monsters or face-down Defense Position monsters.\n③: If a \"Shaddoll\" card(s) you control would be destroyed by battle or card effect, you can send 1 other \"Shaddoll\" card from your hand or field (or from your Deck or Extra Deck if your opponent is a female duelist) to the GY instead (its effects do not trigger).",

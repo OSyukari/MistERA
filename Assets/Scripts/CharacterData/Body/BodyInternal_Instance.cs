@@ -285,13 +285,15 @@ public class BodyInternal_Instance : I_TraceHolder
     {
         string targetName = exp.targetName, comName = exp.comName;
         List<string> comtags = exp.comtags, targetBodyTag = exp.targetBodytags;
-        if (Owner.Memory.Last == null)
+        // Duel projections record their AP memory on the represented character.
+        var last = Owner.SocialIdentity.Memory.Last;
+        if (last == null)
         {
             Debug.LogError($"error NotifySexExperience {Owner.FirstName} Last memory null");
             return false;
         }
 
-        this.lastExperience = Owner.Memory.Last.FinalEndTime.Ticks;
+        this.lastExperience = last.FinalEndTime.Ticks;
         this.lastExpDesc = LocalizeDictionary.QueryThenParse("bodyPart_internal_lastExpFormat").Replace("$target$", targetName).Replace("$command$", comName);
 
         // aware first experience filled: both closed (unaware one stays permanently empty)
@@ -2261,6 +2263,16 @@ public class BodyInternal_Instance : I_TraceHolder
 
     //List<Item_Instance> equippedItems;
     [JsonProperty] Dictionary<string, int> contentsIndex = new Dictionary<string, int>();
+
+    // Only called on a freshly deserialized physical copy. These references belong
+    // to the campaign's inventory, contents and active interactions.
+    internal void DetachDuelItems()
+    {
+        foreach (var key in new List<string>(contentsIndex.Keys)) contentsIndex[key] = -1;
+        insertedItemRefs = null;
+        ContainedRefs_Delays.Clear();
+        lastInteactedRefs?.Clear();
+    }
     /// <summary>Item RefIDs inserted inside this cavity without occupying its Skin equip slot (e.g. multiple vibrating eggs). Omitted from saves when null/empty.</summary>
     [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     internal List<int> insertedItemRefs = null;

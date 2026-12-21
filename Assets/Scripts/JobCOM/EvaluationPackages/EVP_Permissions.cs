@@ -76,7 +76,7 @@ public partial class EvaluationPackage
     /// </summary>
     internal void GrantRequesterPermissions(MessageCollect logTarget = null)
     {
-        if (requesterPermissions.Count == 0 || Response < Memory_Response.Accept) return;
+        if (requesterPermissions.Count == 0 || Response < Memory_Response.Accept || Package.MachineControlledDoer) return;
         foreach (var granted in requesterPermissions)
         {
             if (PermissionService.TryGrant(granted.Granter, granted.Holder, granted.Definition.ID, PermissionGrantSource.Initiated, out var changed)
@@ -113,7 +113,7 @@ public partial class EvaluationPackage
             if (!ReferenceEquals(index.GetByID(definition.ID), definition)) continue;
 
             var holder = definition.holderRole == PermissionHolderRole.CheckTarget ? checkTarget : partner;
-            if (holder == null || holder == self) continue;
+            if (holder == null || holder.SocialIdentity == self.SocialIdentity) continue;
             // the permission does not concern this granter's body (charaReq, e.g. no vagina / no fertile womb)
             if (!PermissionService.IsApplicable(self, definition)) continue;
             if (PermissionService.BypassesActPermission(self, definition)) continue;
@@ -127,7 +127,7 @@ public partial class EvaluationPackage
             if (matched == null) continue;
 
             // an unusable pair counts as missing, as the legacy HasPermission_* wrappers did
-            var query = PermissionService.Query(self, holder, definition.ID);
+            var query = PermissionService.Query(self.SocialIdentity, holder.SocialIdentity, definition.ID);
             if (query.Error.Length == 0 && query.HasPermission)
             {
                 definition.EvaluateActPermission(this, result, self, holder, query, true);

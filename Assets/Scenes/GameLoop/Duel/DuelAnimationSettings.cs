@@ -11,6 +11,8 @@ public sealed class DuelAnimationSettings : MonoBehaviour
     [Min(0)] public float[] playbackSpeedOptions = { 1, 2, 4, 0 };
     [Min(0)] public float delayBetweenActions;
     [Min(0)] public float botPause = 0.5f;
+    [Tooltip("Overlap consecutive moves between the same zones. 0% waits for landing, 50% starts halfway, 100% starts together.")]
+    [Range(0, 100)] public float movementOverlap = 50;
 
     [Header("Movement (seconds)")]
     [Min(0)] public float drawDuration;

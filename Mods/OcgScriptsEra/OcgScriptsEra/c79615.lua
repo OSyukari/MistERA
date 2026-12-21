@@ -35,6 +35,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	Era.SetOrigin(tc1,code2,owner2,RESET_EVENT+RESETS_STANDARD)
 	Era.SetOrigin(tc2,code1,owner1,RESET_EVENT+RESETS_STANDARD)
 	for tc in aux.Next(g) do
+		Era.SetStatus(tc,ERA_FLAG_SOUL_SWAPPED)
 		local e1=Effect.CreateEffect(c)
 		e1:SetType(EFFECT_TYPE_SINGLE)
 		e1:SetCode(EFFECT_DISABLE)

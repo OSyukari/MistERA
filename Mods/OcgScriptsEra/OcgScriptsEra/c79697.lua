@@ -63,6 +63,7 @@ function s.op(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET)
 		e2:SetValue(TYPE_SPELL+TYPE_CONTINUOUS)
 		tc:RegisterEffect(e2)
+		Era.SetStatus(tc,ERA_FLAG_RESTRAINED,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET)
 		Era.Trigger(c,"abduct",tc,0)
 	end
 end

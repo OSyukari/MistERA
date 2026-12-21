@@ -13,6 +13,7 @@ public sealed class scr_Menu_DeckBuilder : scr_Menu_DuelCanvas
     public RectTransform libraryHeaderRow;
     public scr_HoverableText libraryHeaderTitle;
     public scr_HoverableText libraryNoticeLabel;
+    public scr_SelectableText resolveCardConflicts;
 
     [Header("Sections")]
     [Tooltip("The nested prefab_deckSelect.")]
@@ -48,6 +49,7 @@ public sealed class scr_Menu_DeckBuilder : scr_Menu_DuelCanvas
         if (goalEditorSection != null) goalEditorSection.gameObject.SetActive(false);
 
         if (libraryHeaderRow != null) libraryHeaderRow.gameObject.SetActive(true);
+        resolveCardConflicts.gameObject.SetActive(false);
         if (librarySection != null)
         {
             if (librarySection.libraryPageRoot != null) librarySection.libraryPageRoot.gameObject.SetActive(true);
@@ -74,6 +76,7 @@ public sealed class scr_Menu_DeckBuilder : scr_Menu_DuelCanvas
         }
         if (infoSection != null)
         {
+            infoSection.ShowChoices(false, false);
             if (infoSection.infoPaneRoot != null) infoSection.infoPaneRoot.gameObject.SetActive(false);
             if (infoSection.namePaneRoot != null) infoSection.namePaneRoot.gameObject.SetActive(false);
         }

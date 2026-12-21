@@ -1,0 +1,28 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "ed_79702_painting_capture_0": "画框里涌出的黏液裹住$receiver.firstname$，将她固定成苗床。",
+        "ed_99710_painting_capture_0": "画中的触手伸出画框，把$receiver.firstname$拖进画里，变成苗床。",
+        "ed_79920_suit_display_0": "触手服把$receiver.firstname$推到众人眼前。",
+        "ed_79920_suit_caress_0": "触手服紧贴着$receiver.firstname$的身体缓缓蠕动。",
+        "ed_79920_suit_seedbed_0": "触手服裹住了失去力量的$receiver.firstname$，把她变成苗床。",
+        "ed_39682_tentacle_caress_0": "寄生的触手沿着$receiver.firstname$的身体游走。",
+        "ed_39550_tail_fit_0": "触手尾缠住$receiver.firstname$，在身后固定下来。",
+        "ed_39550_tail_release_0": "触手尾从$receiver.firstname$身上脱落，带走了力量。",
+        "ed_59560_seedbed_copy_0": "苗床姬将$receiver.firstname$的身影烙入新生的苗床。"
+      },
+      "en-us": {
+        "ed_79702_painting_capture_0": "Slime spills from the frame and binds $receiver.firstname$ in place as a Seedbed.",
+        "ed_99710_painting_capture_0": "Tentacles reach through the frame and pull $receiver.firstname$ into the painting as a Seedbed.",
+        "ed_79920_suit_display_0": "The suit puts $receiver.firstname$ on display.",
+        "ed_79920_suit_caress_0": "The suit shifts against $receiver.firstname$’s body.",
+        "ed_79920_suit_seedbed_0": "The suit envelops the weakened $receiver.firstname$ and turns her into a Seedbed.",
+        "ed_39682_tentacle_caress_0": "The attached tentacle moves over $receiver.firstname$’s body.",
+        "ed_39550_tail_fit_0": "Tenta Tail coils around $receiver.firstname$ and fastens itself in place.",
+        "ed_39550_tail_release_0": "Tenta Tail detaches from $receiver.firstname$, draining its host’s strength.",
+        "ed_59560_seedbed_copy_0": "Seedbed Princess imprints $receiver.firstname$’s likeness on the new Seedbed."
+      }
+    }
+  }
+}

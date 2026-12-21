@@ -44,14 +44,17 @@ public static class OcgPlaybackStateChecks
             Draw(1, maxx);
             Assert.AreEqual(0u, Code(new OcgCardRef { Controller = 1, Location = OcgLocation.Hand }),
                 "An explicitly public draw does not turn an opponent hand permanently face up.");
-            int first = Slot(0), second = Slot(1);
-            Assert.AreNotEqual(first, second);
+            int second = Slot(1);
+            Assert.AreNotEqual(Slot(0), second);
             Move(hand, a);
             Assert.AreEqual(second, Slot(0), "Only the selected copy left the hand.");
             Assert.AreEqual(blue, Code(a));
             Apply(new OcgLogEntry { Kind = OcgMsg.ShuffleHand, Seat = 0, Cards = new[] { maxx, blue } });
             Assert.AreEqual(maxx, Code(hand));
             Assert.AreEqual(second, Slot(1));
+            Apply(new OcgLogEntry { Kind = OcgMsg.ShuffleHand, Seat = 1, Cards = new[] { blue } });
+            Assert.AreEqual(0u, Code(new OcgCardRef { Controller = 1, Location = OcgLocation.Hand }),
+                "Opponent shuffle keeps the hand concealed");
             Move(hand, b);
             Assert.AreEqual(1, Call("PlaybackHandCount", 0));
             var material = a;
@@ -76,6 +79,10 @@ public static class OcgPlaybackStateChecks
             Assert.AreEqual(0u, Code(set));
             var pending = (System.Collections.Generic.HashSet<int>)type.GetField("pendingPileArrivals", flags).GetValue(board);
             var mask = type.GetMethod("MaskDestination", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.AreEqual(true, mask.Invoke(null, new object[] { DuelCardAnimator.Kind.Shuffle, OcgLocation.Hand, true }),
+                "The new hand order stays hidden behind the moving cards");
+            Assert.AreEqual(false, mask.Invoke(null, new object[] { DuelCardAnimator.Kind.Shuffle, OcgLocation.Deck, true }),
+                "The deck remains underneath the spreading backs");
             Assert.AreEqual(false, Call("HasIndividualTile", new OcgCardRef { Location = OcgLocation.Extra }));
             Assert.AreEqual(false, Call("HasIndividualTile", material));
             Assert.AreEqual(true, Call("HasIndividualTile", a));
@@ -105,15 +112,67 @@ public static class OcgPlaybackStateChecks
             var anchor = type.GetMethod("PlaybackAnchor", BindingFlags.NonPublic | BindingFlags.Static);
             var animation = type.GetMethod("AnimationFor", BindingFlags.NonPublic | BindingFlags.Static);
             var together = type.GetMethod("Together", BindingFlags.NonPublic | BindingFlags.Static);
+            var journal = new System.Collections.Generic.List<OcgLogEntry>
+            {
+                new() { Kind = OcgMsg.Draw, Value = 5, Cards = new[] { blue, maxx, blue, blue, maxx },
+                    From = new OcgCardRef { Location = OcgLocation.Deck }, To = hand },
+                new() { Kind = OcgMsg.Move, From = hand, To = a },
+                new() { Kind = OcgMsg.SpSummoning, To = a },
+                new() { Kind = OcgMsg.Move, From = hand, To = a }
+            };
+            for (int i = 0; i < 5; i++)
+            {
+                object[] args = { journal, 0, journal.Count, journal[0], i };
+                Assert.AreEqual(i == 4 ? 1 : 0, Call("ReadMovement", args));
+                var draw = (OcgLogEntry)args[3];
+                Assert.AreEqual(journal[0].Cards[i], draw.To.Code);
+                Assert.AreEqual(i == 4 ? 0 : i + 1, args[4]);
+                Assert.AreEqual(i < 4, together.Invoke(null, new object[] { draw, journal[i == 4 ? 1 : 0] }));
+            }
+            Assert.AreEqual(3, Call("ReadMovement", journal, 1, journal.Count, journal[1], 0));
+            journal[2] = new OcgLogEntry { Kind = OcgMsg.Set, To = b };
+            Assert.AreEqual(2, Call("ReadMovement", journal, 1, journal.Count, journal[1], 0));
             object Kind(OcgLogEntry e) => animation.Invoke(null, new object[] { e });
             var loss = new OcgLogEntry { Kind = OcgMsg.Move, Reason = 1, From = a,
                 To = new OcgCardRef { Location = OcgLocation.Grave } };
             var otherLoss = loss;
             otherLoss.From = b;
             Assert.AreEqual(DuelCardAnimator.Kind.Destroy, Kind(loss));
+            Assert.AreEqual(false, together.Invoke(null, new object[] { loss, otherLoss }), "Separate players");
+            otherLoss.From.Controller = a.Controller;
+            otherLoss.From.Location = OcgLocation.SZone;
             Assert.AreEqual(true, together.Invoke(null, new object[] { loss, otherLoss }));
             otherLoss.Link = 2;
             Assert.AreEqual(false, together.Invoke(null, new object[] { loss, otherLoss }));
+            foreach (var route in new[] { (OcgLocation.Deck, OcgLocation.Hand),
+                         (OcgLocation.MZone, OcgLocation.Grave), (OcgLocation.Deck, OcgLocation.Grave),
+                         (OcgLocation.Grave, OcgLocation.Deck), (OcgLocation.Hand, OcgLocation.Removed) })
+            {
+                var first = new OcgLogEntry { Kind = OcgMsg.Move, From = new OcgCardRef { Location = route.Item1 },
+                    To = new OcgCardRef { Location = route.Item2 } };
+                var next = first;
+                next.From.Sequence = 3;
+                next.To.Sequence = 4;
+                bool Groups() => (bool)together.Invoke(null, new object[] { first, next });
+                Assert.IsTrue(Groups(), route.ToString());
+                next.Group = 1;
+                Assert.IsFalse(Groups());
+                next.Group = 0;
+                next.To.Controller = 1;
+                Assert.IsFalse(Groups());
+                next.To.Controller = 0;
+                next.To.Location = OcgLocation.Extra;
+                Assert.IsFalse(Groups());
+                if (route.Item2 != OcgLocation.Hand) continue;
+                next = first;
+                first.Kind = OcgMsg.Draw;
+                first.Value = 5;
+                Assert.IsTrue(Groups(), "Draw followed by search");
+                next = first;
+                Assert.IsTrue(Groups(), "Consecutive draws");
+                next.Kind = OcgMsg.ShuffleDeck;
+                Assert.IsFalse(Groups());
+            }
             loss.Reason = 0x4000;
             Assert.AreEqual(DuelCardAnimator.Kind.Discard, Kind(loss));
             loss.Reason = 0;

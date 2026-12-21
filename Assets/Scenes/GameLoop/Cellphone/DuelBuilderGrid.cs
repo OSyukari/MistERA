@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MistEra.Duels;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -7,10 +8,8 @@ using Card = CardsDB.CardInfo;
 public abstract partial class scr_Menu_DuelCanvas
 {
     private RectTransform gridViewport, gridContent;
-    private GridLayoutGroup gridLayout;
-    private List<Card> gridCards;
+    private readonly CatalogSection customGrid = new(), regularGrid = new();
     private bool gridEditable, gridDirty;
-    private int gridFirst, gridColumns, gridRows;
     private Vector2 gridSize;
     private float gridOffset;
 
@@ -38,11 +37,10 @@ public abstract partial class scr_Menu_DuelCanvas
             var ed = BuilderCanvas.editorSection;
             gridViewport = ed.catalogPane;
             gridContent = ed.catalogContent;
-            // The prefab supplies the geometry. Its children represent only a window
-            // of the results, so their preferred height cannot size the scroll area.
-            gridLayout = gridContent.GetComponent<GridLayoutGroup>();
-            gridLayout.enabled = false;
-            gridContent.GetComponent<ContentSizeFitter>().enabled = false;
+            gridViewport.gameObject.SetActive(true);
+            gridContent.gameObject.SetActive(true);
+            customGrid.Bind(ed.customCatalog);
+            regularGrid.Bind(ed.regularCatalog);
         }
         if (resetScroll)
         {
@@ -55,7 +53,14 @@ public abstract partial class scr_Menu_DuelCanvas
             }
             gridContent.anchoredPosition = Vector2.zero;
         }
-        gridCards = cards;
+        customGrid.cards.Clear();
+        regularGrid.cards.Clear();
+        foreach (var card in cards)
+        {
+            if (card.id == DeckCatalog.PlayerCardId) customGrid.cards.Insert(0, card);
+            else if (CustomCards.BaseId(card.id) != card.id) customGrid.cards.Add(card);
+            else regularGrid.cards.Add(card);
+        }
         gridEditable = editable;
         gridDirty = true;
         UpdateBuilderGrid();
@@ -66,9 +71,8 @@ public abstract partial class scr_Menu_DuelCanvas
     private void ReleaseBuilderGrid()
     {
         gridContent = gridViewport = null;
-        gridLayout = null;
-        gridCards = null;
-        gridFirst = gridColumns = gridRows = 0;
+        customGrid.Release();
+        regularGrid.Release();
         gridLastY = gridFreezeUntil = 0;
     }
 
@@ -79,36 +83,84 @@ public abstract partial class scr_Menu_DuelCanvas
         float offset = gridContent.anchoredPosition.y;
         if (size.x <= 0 || size.y <= 0 || (!gridDirty && size == gridSize && offset == gridOffset)) return;
         long start = BuilderClock();
-        bool fullRedraw = gridDirty;
-        int drawn = 0;
+        bool fullRedraw = gridDirty || size != gridSize;
         ResetTileSteps();
-
-        Vector2 cell = gridLayout.cellSize;
-        Vector2 step = cell + gridLayout.spacing;
-        RectOffset padding = gridLayout.padding;
-        int columns = Mathf.Max(1, Mathf.FloorToInt((size.x - padding.horizontal + gridLayout.spacing.x) / step.x));
-        int totalRows = (gridCards.Count + columns - 1) / columns;
-        if (gridDirty || size != gridSize)
+        if (fullRedraw)
         {
-            float height = padding.vertical + Mathf.Max(0, totalRows * step.y - gridLayout.spacing.y);
-            gridContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
-            offset = Mathf.Clamp(offset, 0, Mathf.Max(0, height - size.y));
+            customGrid.Measure(size.x);
+            regularGrid.Measure(size.x);
+            // Only two layout children. Each reports the height of its complete
+            // result set, independent of the number of pooled tiles in view.
+            LayoutRebuilder.ForceRebuildLayoutImmediate(gridContent);
+            offset = Mathf.Clamp(offset, 0, Mathf.Max(0, gridContent.rect.height - size.y));
             gridContent.anchoredPosition = new Vector2(0, offset);
         }
         gridSize = size;
         gridOffset = offset;
+        gridDirty = false;
+        int drawn = DrawSection(customGrid, offset, size.y, fullRedraw);
+        drawn += DrawSection(regularGrid, offset, size.y, fullRedraw);
+        if (!fullRedraw && drawn == 0) return;
+        if (!fullRedraw) TrimBuilderArtwork();
+        LogTileSteps(fullRedraw ? "grid full" : "grid scroll");
+        BuilderLog("Grid", start, fullRedraw ? "full" : "scroll", drawn);
+    }
 
-        // Include a partially visible row and one spare row on either side.
-        int rows = Mathf.Min(totalRows, Mathf.CeilToInt(size.y / step.y) + 3);
-        int firstRow = Mathf.Clamp(Mathf.FloorToInt((offset - padding.top) / step.y) - 1, 0, totalRows - rows);
+    private sealed class CatalogSection
+    {
+        internal readonly List<Card> cards = new();
+        internal RectTransform root;
+        internal GridLayoutGroup layout;
+        internal int columns, totalRows, first, rows;
+
+        internal void Bind(RectTransform rect)
+        {
+            root = rect;
+            layout = rect.GetComponent<GridLayoutGroup>();
+            layout.enabled = false;
+        }
+
+        internal void Release()
+        {
+            cards.Clear();
+            root = null;
+            layout = null;
+            first = rows = 0;
+        }
+
+        internal void Measure(float width)
+        {
+            root.gameObject.SetActive(cards.Count != 0);
+            var step = layout.cellSize + layout.spacing;
+            columns = Mathf.Max(1, Mathf.FloorToInt((width - layout.padding.horizontal + layout.spacing.x) / step.x));
+            totalRows = (cards.Count + columns - 1) / columns;
+            float height = totalRows == 0 ? 0 : layout.padding.vertical + totalRows * step.y - layout.spacing.y;
+            root.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+        }
+    }
+
+    private int DrawSection(CatalogSection grid, float offset, float height, bool redraw)
+    {
+        var parent = grid.root;
+        var cell = grid.layout.cellSize;
+        var step = cell + grid.layout.spacing;
+        var padding = grid.layout.padding;
+        int columns = grid.columns;
+        // The viewport moves over the vertical stack. Convert the visible interval
+        // to this canvas's local row indices, with one spare row at each edge.
+        float top = offset + parent.anchoredPosition.y - padding.top;
+        int firstRow = Mathf.Clamp(Mathf.FloorToInt(top / step.y) - 1, 0, grid.totalRows);
+        int lastRow = Mathf.Clamp(Mathf.CeilToInt((top + height) / step.y) + 1, firstRow, grid.totalRows);
+        int rows = lastRow - firstRow;
         int first = firstRow * columns;
-        bool sameShape = columns == gridColumns && rows == gridRows;
-        if (!gridDirty && sameShape && first == gridFirst) return;
+        bool sameShape = !redraw && rows == grid.rows;
+        if (sameShape && first == grid.first) return 0;
 
-        if (!directStrips.TryGetValue(gridContent, out var strip))
-            directStrips.Add(gridContent, strip = new TileStrip());
+        int drawn = 0;
+        if (!directStrips.TryGetValue(parent, out var strip))
+            directStrips.Add(parent, strip = new TileStrip());
         int capacity = columns * rows;
-        int shift = first - gridFirst;
+        int shift = first - grid.first;
         if (sameShape && shift != 0 && Mathf.Abs(shift) < capacity && strip.tiles.Count >= capacity)
         {
             // Rotate references only. Overlapping rows retain their bindings,
@@ -118,31 +170,27 @@ public abstract partial class scr_Menu_DuelCanvas
             strip.tiles.Reverse(split, capacity - split);
             strip.tiles.Reverse(0, capacity);
         }
-        gridFirst = first;
-        gridColumns = columns;
-        gridRows = rows;
-        int end = Mathf.Min(gridCards.Count, first + capacity);
+        grid.first = first;
+        grid.rows = rows;
+        int end = Mathf.Min(grid.cards.Count, first + capacity);
         for (int index = first; index < end; index++)
         {
             int slot = index - first;
-            Card card = gridCards[index];
-            if (!gridDirty && sameShape && slot < strip.tiles.Count &&
+            Card card = grid.cards[index];
+            if (sameShape && slot < strip.tiles.Count &&
                 strip.tiles[slot].root.activeSelf && strip.tiles[slot].card == card)
             {
                 strip.used++;
                 continue;
             }
-            DrawBuilderTile(gridContent, card, gridEditable);
+            DrawBuilderTile(parent, card, gridEditable);
             drawn++;
             var rect = (RectTransform)strip.tiles[slot].root.transform;
             rect.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Left, padding.left + index % columns * step.x, cell.x);
             rect.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Top, padding.top + index / columns * step.y, cell.y);
         }
         strip.Trim();
-        if (!gridDirty) TrimBuilderArtwork();
-        gridDirty = false;
-        LogTileSteps(fullRedraw ? "grid full" : "grid scroll");
-        BuilderLog("Grid", start, fullRedraw ? "full" : "scroll", drawn);
+        return drawn;
     }
 
     // Scrolling and filtering can both traverse the catalog without a full refresh.

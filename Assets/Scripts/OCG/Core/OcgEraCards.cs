@@ -13,9 +13,9 @@ namespace MistEra.Duels.Ocg
         public string type, race, attribute;
         public string gender;               // catalog eraGender: fallback when no character is linked
         public List<string> typeline, tags;
-        public int level, atk, def, linkRating, linkMarkers;
+        public int level, atk, def, linkRating, linkMarkers, scale;
         public bool tuner;
-        public bool hasCharacter;           // true when eraCharacter or eraLinks is set in catalog
+        public bool hasCharacter;           // assigned character, authored link or imported source link
     }
 
     // Converts catalog cards (strings) into core card rows (bit fields), and maps catalog tags to set codes
@@ -27,6 +27,8 @@ namespace MistEra.Duels.Ocg
             TypeTuner = 0x1000, TypeSynchro = 0x2000, TypeToken = 0x4000, TypeQuickPlay = 0x10000,
             TypeContinuous = 0x20000, TypeEquip = 0x40000, TypeField = 0x80000, TypeCounter = 0x100000,
             TypeFlip = 0x200000, TypeToon = 0x400000, TypeXyz = 0x800000, TypePendulum = 0x1000000, TypeLink = 0x4000000;
+        public const uint TypeHyperdimension = 0x8000000;
+        public const uint TypeEphemeral = 0x10000000;
 
         static readonly Dictionary<string, uint> Races = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase)
         {
@@ -42,6 +44,9 @@ namespace MistEra.Duels.Ocg
         {
             ["EARTH"] = 0x1, ["WATER"] = 0x2, ["FIRE"] = 0x4, ["WIND"] = 0x8, ["LIGHT"] = 0x10, ["DARK"] = 0x20, ["DIVINE"] = 0x40,
         };
+
+        public static IEnumerable<string> SupportedRaces => Races.Keys;
+        public static IEnumerable<string> SupportedAttributes => Attributes.Keys;
 
         static readonly Dictionary<string, ushort> archetypes = new Dictionary<string, ushort>();
 
@@ -154,6 +159,7 @@ namespace MistEra.Duels.Ocg
             }
             bool pendulum = (type & TypePendulum) != 0;
             if ((type & TypeLink) != 0) return "Link Monster";
+            if ((type & TypeHyperdimension) != 0) return "Hyperdimension Monster";
             if ((type & TypeXyz) != 0) return pendulum ? "XYZ Pendulum Effect Monster" : "XYZ Monster";
             if ((type & TypeSynchro) != 0) return pendulum ? "Synchro Pendulum Effect Monster" : "Synchro Monster";
             if ((type & TypeFusion) != 0) return pendulum ? "Pendulum Effect Fusion Monster" : "Fusion Monster";
@@ -199,6 +205,13 @@ namespace MistEra.Duels.Ocg
             }
         }
 
+        public static string ArchetypeName(int setCode)
+        {
+            foreach (var entry in archetypes)
+                if (entry.Value == setCode) return entry.Key;
+            return null;
+        }
+
         public static OcgLibrary.CardRow ToRow(OcgCatalogCard c)
         {
             var row = new OcgLibrary.CardRow { code = (uint)c.id, atk = c.atk, def = c.def, level = (uint)Math.Max(0, c.level) };
@@ -209,8 +222,9 @@ namespace MistEra.Duels.Ocg
             if (Has("Spell"))
             {
                 row.type = TypeSpell;
-                if (race == "Field") row.type |= TypeField;
-                else if (race == "Equip") row.type |= TypeEquip;
+                if (race == "Field") row.type |= TypeField | (Has("Quick-Play") ? TypeQuickPlay : 0u);
+                // The core sends unattached Equips to the GY. Player equipment has no monster target.
+                else if (race == "Equip") row.type |= Has("DuelistEquip") ? TypeContinuous : TypeEquip;
                 else if (race == "Continuous") row.type |= TypeContinuous;
                 else if (race == "Quick-Play") row.type |= TypeQuickPlay;
                 else if (race == "Ritual" || (c.tags != null && c.tags.Contains("儀式魔法"))) row.type |= TypeRitual;
@@ -244,6 +258,8 @@ namespace MistEra.Duels.Ocg
             {
                 row.type = TypeMonster;
                 if (Has("Fusion")) row.type |= TypeFusion;
+                if (Has("Hyperdimension")) row.type |= TypeHyperdimension;
+                if (Has("Ephemeral")) row.type |= TypeEphemeral;
                 if (Has("Synchro")) row.type |= TypeSynchro;
                 if (Has("XYZ") || Has("Xyz")) row.type |= TypeXyz;
                 if (Has("Link")) row.type |= TypeLink;
@@ -266,6 +282,11 @@ namespace MistEra.Duels.Ocg
                     // cdb convention: Link rating in level, markers in def (the card reader moves them).
                     row.level = (uint)c.linkRating;
                     row.def = c.linkMarkers;
+                }
+                else if ((row.type & TypePendulum) != 0 && c.scale > 0)
+                {
+                    uint s = (uint)(c.scale & 0xff);
+                    row.level = (row.level & 0xff) | (s << 24) | (s << 16);
                 }
             }
             row.setcode = SetCodes(c.tags);
@@ -336,8 +357,10 @@ namespace MistEra.Duels.Ocg
                         typeline = t["typeline"]?.ToObject<List<string>>(), tags = t["tags"]?.ToObject<List<string>>(),
                         level = ToInt(t["level"]), atk = ToInt(t["atk"]), def = ToInt(t["def"]),
                         linkRating = ToInt(t["linkRating"]), linkMarkers = ToInt(t["linkMarkers"]),
+                        scale = ToInt(t["scale"]),
                         tuner = t["tuner"]?.Value<bool>() ?? false,
-                        hasCharacter = !string.IsNullOrEmpty((string)t["eraCharacter"]) || t["eraLinks"] != null,
+                        hasCharacter = !string.IsNullOrEmpty((string)t["eraCharacter"]) ||
+                            t["eraLinks"] is JArray { Count: > 0 } || t["eraSourceLinks"] is JArray { Count: > 0 },
                     };
                 }
             }

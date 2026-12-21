@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 1329620,
+            "references": { "tags": ["Visas"] },
             "ocgId": 1329620,
             "eraocgId": 81952,
             "category": 2147484712,
@@ -20,6 +21,7 @@
           },
           {
             "id": 6767771,
+            "references": { "tags": ["Visas"] },
             "ocgId": 6767771,
             "eraocgId": 61950,
             "category": 8712,
@@ -60,6 +62,7 @@
           },
           {
             "id": 38436986,
+            "references": { "tags": ["Visas"] },
             "ocgId": 38436986,
             "eraocgId": 81951,
             "category": 3080,
@@ -74,6 +77,7 @@
           },
           {
             "id": 60362066,
+            "references": { "tags": ["Visas"] },
             "ocgId": 60362066,
             "eraocgId": 61952,
             "category": 1064,
@@ -88,6 +92,7 @@
           },
           {
             "id": 74920585,
+            "references": { "tags": ["Visas"] },
             "ocgId": 74920585,
             "eraocgId": 81950,
             "category": 2147484168,
@@ -102,6 +107,7 @@
           },
           {
             "id": 77103950,
+            "references": { "tags": ["Visas"] },
             "ocgId": 77103950,
             "eraocgId": 61951,
             "category": 8707,
@@ -235,6 +241,8 @@
           },
           {
             "id": 84330567,
+            "eraSourceLinks": [1950],
+            "eraCharacter": "era_duel_1950",
             "ocgId": 84330567,
             "eraocgId": 41950,
             "category": 2164523008,

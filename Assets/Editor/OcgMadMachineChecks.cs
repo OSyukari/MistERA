@@ -103,6 +103,17 @@ public static class OcgMadMachineChecks
         return false;
     }
 
+    static void AssertActionBeforeArousalAndCounter(List<TriggerHit> hits, string action, int recipient)
+    {
+        var sequence = hits.FindAll(h => h.Id == action || h.Id == "duel:0:arousal_set" ||
+            h.Id == "duel:0:aphrodisiac_counter");
+        CollectionAssert.AreEqual(new[] { action, "duel:0:arousal_set", "duel:0:aphrodisiac_counter" },
+            sequence.ConvertAll(h => h.Id));
+        Assert.AreEqual(recipient, sequence[0].FirstTarget);
+        Assert.AreEqual(recipient, sequence[1].FirstTarget);
+        Assert.AreEqual(1, sequence[2].Counters);
+    }
+
     static int FindAct(OcgPrompt p, uint code)
     {
         for (int i = 0; i < p.Activatable.Count; i++) if (p.Activatable[i].Card.Code == code) return i;
@@ -314,6 +325,132 @@ Debug.ReloadFieldEnd()";
         Assert.IsTrue(HasHit(hits, "duel:0:arousal_set", out _), "39904 laser should emit arousal_set");
         Assert.IsTrue(HasHit(hits, "duel:39904:laser", out _));
         Assert.IsTrue(HasHit(hits, "duel:0:aphrodisiac_counter", out _));
+        AssertActionBeforeArousalAndCounter(hits, "duel:39904:laser", 38033121);
+    }
+
+    [Test]
+    public static void PawnAttackResolvesCombatantBeforeCounterSelection()
+    {
+        string lua = BaseHeader + @"
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39903,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(38033121,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()";
+        bool battle = false, attacked = false;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (battle) return null;
+                battle = true;
+                return p.BattlePhase();
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (attacked || p.Attackers.Count == 0) return null;
+                attacked = true;
+                return p.Attack(0);
+            }
+            return DefaultSelect(p);
+        });
+        AssertActionBeforeArousalAndCounter(hits, "duel:39903:counter_weak", 38033121);
+        Assert.AreEqual(39903, hits.Find(h => h.Id == "duel:0:aphrodisiac_counter").FirstTarget);
+    }
+
+    [Test]
+    public static void PlantBoxSpreadResolvesBeforeStatusAndCounter()
+    {
+        // Control both seats so the opposing AI cannot activate cycle.
+        string lua = BaseHeader.Replace("+DUEL_SIMPLE_AI", "") + @"
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39903,0,0,LOCATION_HAND,0,POS_FACEDOWN)
+Debug.AddCard(39912,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()";
+        bool summoned = false;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (summoned) return null;
+                summoned = true;
+                return p.Summon(0);
+            }
+            // Isolate the mandatory spread. The optional Quick Effect puts
+            // another counter on the Plant Box itself in the next chain.
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int mandatory = p.Activatable.FindIndex(a => a.Forced);
+                return mandatory >= 0 ? p.Chain(mandatory) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        AssertActionBeforeArousalAndCounter(hits, "duel:39912:spread", 39903);
+        Assert.AreEqual(39903, hits.Find(h => h.Id == "duel:0:aphrodisiac_counter").FirstTarget);
+    }
+
+    [Test]
+    public static void SandbagProvokeAppliesArousalFirstForEachRecipient()
+    {
+        string lua = BaseHeader + @"
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(38033121,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39903,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(39905,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()";
+        bool battle = false;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (battle) return null;
+                battle = true;
+                return p.BattlePhase();
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand) return null;
+            return DefaultSelect(p);
+        });
+        var sequence = hits.FindAll(h => h.Id == "duel:0:arousal_set" || h.Id == "duel:39905:provoke");
+        CollectionAssert.AreEqual(new[] { "duel:0:arousal_set", "duel:39905:provoke",
+            "duel:0:arousal_set", "duel:39905:provoke" }, sequence.ConvertAll(h => h.Id));
+        Assert.AreEqual(sequence[0].FirstTarget, sequence[1].FirstTarget);
+        Assert.AreEqual(sequence[2].FirstTarget, sequence[3].FirstTarget);
+        Assert.AreNotEqual(sequence[0].FirstTarget, sequence[2].FirstTarget);
+    }
+
+    [Test]
+    public static void SandbagDefeatAffectsSurvivingOpponent()
+    {
+        string lua = BaseHeader + @"
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(38033121,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39905,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()";
+        bool battle = false, attacked = false;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (battle) return null;
+                battle = true;
+                return p.BattlePhase();
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (attacked || p.Attackers.Count == 0) return null;
+                attacked = true;
+                return p.Attack(0);
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(attacked);
+        var defeat = hits.FindAll(hit => hit.Id == "duel:39905:defeated");
+        Assert.AreEqual(1, defeat.Count);
+        Assert.AreEqual(38033121, defeat[0].FirstTarget);
     }
 
     [Test]
@@ -354,6 +491,10 @@ Debug.ReloadFieldEnd()";
         Assert.IsTrue(HasHit(hits, "duel:39906:awaken", out _));
         Assert.IsTrue(HasHit(hits, "duel:0:arousal_set", out _));
         Assert.IsTrue(HasHit(hits, "duel:0:aphrodisiac_counter", out _));
+        var intake = hits.FindAll(h => h.Doer == 39912 && h.Id.StartsWith("duel:", StringComparison.Ordinal));
+        CollectionAssert.AreEqual(new[] { "duel:39912:infect", "duel:0:aphrodisiac_counter",
+            "duel:0:aphrodisiac_counter", "duel:0:arousal_set", "duel:0:arousal_set" },
+            intake.ConvertAll(h => h.Id));
     }
 
     [Test]
@@ -560,7 +701,129 @@ Debug.ReloadFieldEnd()";
         Assert.AreEqual(1, board.Players[1].Hand.Count, "79840 lets opponent draw 1");
         Assert.AreEqual(1, CountSZone(board.Players[0], 79893));
         Assert.IsTrue(HasHit(hits, "duel:79893:castle", out _));
-        Assert.IsTrue(HasHit(hits, "duel:79840:control", out _));
+        Assert.IsFalse(HasHit(hits, "duel:79840:control", out _), "The player pays the penalty. Only the opponent performs control.");
+    }
+
+    [Test]
+    public static void Customize_HornetDronesKagari_RetainsRayeAndActivatingSeat()
+    {
+        Init();
+        string path = Path.Combine(UnityEngine.Application.dataPath, "..", "Mods", "OcgScripts", "Cards", "OCG", "SkyStriker.json");
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(path));
+        var characters = new Dictionary<int, string>();
+        foreach (var card in Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path))["Cards"]["modules"]["SkyStriker"]["data"])
+            characters[(int)card["id"]] = (string)card["eraCharacter"];
+
+        // Seat 0 goes second, so the notification's core player must be remapped from 1.
+        uint[] draws = { 52340444, 79892, DMG };
+        uint[] main = { 52340444, 79892, 39904, DMG };
+        uint[] extra = { 63288573 };
+        var genders = OcgDuelHost.GenderTable(new uint[] { 52340445, 63288573, 39904 }, null);
+        using var host = new OcgDuelHost(79892, new[] { main, new[] { DMG, DMG, DMG } },
+            new[] { extra, Array.Empty<uint>() }, 1, false, false, startHand: 2, genders: genders,
+            topCards: new[] { draws, null });
+        var snapshot = typeof(OcgDuelHost).GetMethod("CopyEventCards",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        Assert.IsNotNull(snapshot);
+        int count = 0, seat = -1, action = 0;
+        int originalAttack = -1;
+        int[] payload = null, records = null;
+        host.StageNotified += (id, owner, values) =>
+        {
+            if (id != "duel:79892:customize") return;
+            count++;
+            seat = owner;
+            payload = values;
+            records = (int[])snapshot.Invoke(host, null);
+        };
+        host.Step();
+        int core = host.SeatToCore(0);
+        for (int step = 0; step < 60 && host.AwaitingHuman; step++)
+        {
+            var p = host.Prompt;
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (host.PromptSeat == 1) { host.Reply(p.EndPhase()); continue; }
+                if (action == 4) break;
+                if (action == 3) originalAttack = FindMZone(host.Board.Players[core], 63288573).Attack;
+                if (action == 1)
+                {
+                    Assert.IsNotNull(FindMZone(host.Board.Players[core], 52340445));
+                    int link = p.SpSummonable.FindIndex(c => c.Code == 63288573);
+                    Assert.GreaterOrEqual(link, 0);
+                    host.Reply(p.SpSummon(link));
+                }
+                else
+                {
+                    int index = FindAct(p, action == 0 ? 52340444u : 79892u);
+                    Assert.GreaterOrEqual(index, 0, "activation at step " + action);
+                    host.Reply(p.Activate(index));
+                }
+                action++;
+            }
+            else if (p.Kind == OcgPromptKind.SelectUnselect) host.Reply(p.Finishable ? p.Finish() : p.Pick(0));
+            else if (p.Kind == OcgPromptKind.SelectChain) host.Reply(p.Pass());
+            else if (p.Kind == OcgPromptKind.EffectYesNo) host.Reply(p.No());
+            else host.Reply(DefaultSelect(p));
+        }
+        Assert.IsEmpty(scriptErrors, string.Join("\n", scriptErrors));
+        Assert.IsTrue(string.IsNullOrEmpty(host.Error), host.Error);
+        Assert.AreEqual(4, action);
+        Assert.AreEqual(1, CountList(host.Board.Players[core].Grave, 39904));
+        Assert.IsNotNull(FindMZone(host.Board.Players[core], 63288573));
+        Assert.AreEqual(1, count);
+        Assert.AreEqual(0, seat);
+        CollectionAssert.AreEqual(new[] { 39904, 0, 1, core, 63288573 }, payload);
+        Assert.GreaterOrEqual(records.Length, 15);
+        Assert.AreEqual(0, records[0]);
+        Assert.AreEqual(39904, records[1]);
+        Assert.AreEqual(1, records[5]);
+        Assert.AreEqual(payload[4], records[6]);
+        Assert.AreEqual("era_duel_2000", characters[26077387]);
+        Assert.AreEqual(characters[26077387], characters[records[6]], "Kagari uses Raye's catalog identity");
+        Assert.Greater(records[7], 0);
+        Assert.AreNotEqual(records[2], records[7]);
+        Assert.AreEqual(OcgEraCards.GenderFemale, records[8] & 255);
+        Assert.AreNotEqual(0, (records[8] >> 8) & 16, "Arousal precedes customize");
+        Assert.AreEqual(63288573, records[9]);
+        Assert.AreEqual(-1 - core, records[10]);
+        Assert.AreEqual(records[7], records[12], "Target and field snapshot identify one physical Kagari");
+
+        var kagari = FindMZone(host.Board.Players[core], 63288573);
+        Assert.Greater(originalAttack, 0);
+        Assert.AreEqual(originalAttack + 1000, kagari.Attack);
+        var effects = new List<OcgEffectInfo>();
+        Assert.IsTrue(OcgInspection.Card(host, 0, kagari.Location, kagari.Sequence, effects, 0));
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
+        var panel = typeof(scr_Menu_DuelCanvas);
+        var archetype = panel.GetMethod("AddedArchetype", flags);
+        var inactive = panel.GetMethod("InactiveArousalLimit", flags);
+        bool Hidden(OcgEffectInfo effect) => (bool)inactive.Invoke(null, new object[] { effect, effects });
+        Assert.IsTrue(effects.Exists(e => e.Aroused));
+        Assert.IsTrue(effects.Exists(e => e.Source == 79892 &&
+            (string)archetype.Invoke(null, new object[] { e }) == "MadMachine"));
+        var members = new List<string> { "Striker", "Ace" };
+        var seen = new HashSet<string>(members);
+        var addMembers = panel.GetMethod("AddLiveMembers", flags);
+        var added = (HashSet<string>)addMembers.Invoke(null, new object[] { effects, seen, members });
+        CollectionAssert.AreEquivalent(new[] { "MadMachine" }, added, "Only the newly granted keyword gets the ATK boost color");
+        Assert.IsNull(addMembers.Invoke(null, new object[] { effects, seen, members }),
+            "An already present keyword gets no additional highlight");
+        CollectionAssert.AreEqual(new[] { "Striker", "Ace", "MadMachine" }, members);
+        Assert.IsNull(archetype.Invoke(null, new object[] { new OcgEffectInfo { Code = 334, Value = 0xe10 } }),
+            "Printed membership is not a granted effect");
+        var limit = effects.Find(e => e.Code == 85);
+        Assert.AreEqual(85, limit.Code);
+        Assert.IsTrue(Hidden(limit), "The arousal attack restriction is inactive");
+        Assert.IsFalse(Hidden(new OcgEffectInfo { Code = 85, Type = 1 }), "Other restrictions still apply");
+        effects.RemoveAll(e => e.Code == 0x2000e0e6);
+        Assert.IsFalse(Hidden(limit), "Ordinary arousal still restricts attacks");
+
+        host.Reply(host.Prompt.BattlePhase());
+        for (int i = 0; i < 10 && host.Prompt.Kind == OcgPromptKind.SelectChain; i++)
+            host.Reply(host.Prompt.Pass());
+        Assert.AreEqual(OcgPromptKind.BattleCommand, host.Prompt.Kind);
+        Assert.IsTrue(host.Prompt.Attackers.Exists(a => a.Card.Code == 63288573));
     }
 
     [Test]

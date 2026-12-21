@@ -31,9 +31,10 @@ public abstract partial class scr_Menu_DuelCanvas
             else if (section.Key == CardFilter.Series)
             {
                 var fields = catalog.Fields;
-                if (!section.Value.Overlaps(fields.Members(card.id)) &&
-                    !section.Value.Overlaps(fields.References(card.id)) &&
-                    !section.Value.Overlaps(fields.Exclusions(card.id))) return false;
+                int id = CustomCards.BaseId(card.id);
+                if (!section.Value.Overlaps(fields.Members(id)) &&
+                    !section.Value.Overlaps(fields.References(id)) &&
+                    !section.Value.Overlaps(fields.Exclusions(id))) return false;
             }
             else if (!section.Value.Overlaps(FilterValues(card, section.Key))) return false;
         }
@@ -188,9 +189,8 @@ public abstract partial class scr_Menu_DuelCanvas
                 continue;
             }
             BindButton(f.overlayRoot, sec.allButton, BuilderText("filter_all"),
-                () => SetCardFilter(section, new HashSet<string>(filterChoices[section])), BuilderText("filter_all_hint"));
-            BindButton(f.overlayRoot, sec.noneButton, BuilderText("filter_none"),
-                () => SetCardFilter(section, new HashSet<string>()), BuilderText("filter_none_hint"));
+                () => SetCardFilter(section, filterChoices[section].Length == 0 ? null :
+                    new HashSet<string>(filterChoices[section])), BuilderText("filter_all_hint"));
             DrawFilterOptions(section);
         }
         BuilderLog("Filters open total", start);
@@ -261,7 +261,7 @@ public abstract partial class scr_Menu_DuelCanvas
             return selected?.Contains(key) == true ? null : new HashSet<string> { key };
         selected ??= new HashSet<string>();
         if (!selected.Add(key)) selected.Remove(key);
-        return selected;
+        return selected.Count == 0 ? null : selected;
     }
 
     private void ToggleCardFilter(CardFilter section, string key)

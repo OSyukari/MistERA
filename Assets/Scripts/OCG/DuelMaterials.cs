@@ -5,7 +5,7 @@ using Card = CardsDB.CardInfo;
 
 namespace MistEra.Duels
 {
-    public enum MaterialKind { None, Fusion, Synchro, Xyz, Link }
+    public enum MaterialKind { None, Fusion, Synchro, Xyz, Link, Hyperdimension }
 
     [Serializable]
     public sealed class MaterialRole

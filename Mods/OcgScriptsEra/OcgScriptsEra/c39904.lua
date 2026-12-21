@@ -1,5 +1,6 @@
 --ィークギア・アクメレーザーポーン (MadMachine Acme Laser Pawn)
 function c39904.initial_effect(c)
+	Era.MachineDefeated(c)
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	--① Hand/GY (HOPT): if you control a MadMachine card, SS this (cannot be used as material)
 	local e1=Effect.CreateEffect(c)
@@ -97,8 +98,8 @@ function c39904.lasop(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetCode(EFFECT_UPDATE_DEFENSE)
 		tc:RegisterEffect(e2)
 	end
-	Era.SetAroused(tc,c,nil,false,c)
 	Era.Trigger(c,"laser",tc,0,c)
+	Era.SetAroused(tc,c,nil,false,c)
 	local mg=Duel.GetMatchingGroup(c39904.mmfilter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,nil)
 	if #mg>0 then
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_COUNTER)

@@ -12,7 +12,6 @@ public sealed class initScript_DeckBuilderFilters : MonoBehaviour
         public scr_HoverableText titleLabel;
         public scr_SelectableText resetButton;
         public scr_SelectableText allButton;
-        public scr_SelectableText noneButton;
         public RectTransform optionsContainer;
     }
 

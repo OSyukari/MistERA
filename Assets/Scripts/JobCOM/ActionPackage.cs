@@ -71,6 +71,29 @@ public abstract partial class ActionPackage
     // request phase (EvaluationPackage.RequestMissingPermissions) that event-run packages otherwise skip - granters are
     // asked, grants and [id]_Granted / _Refused kojo as for a player command. Never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool RequestPermissions = false;
+    // One duel AP only. A possessed body still owns the action, costs, experience and portrait.
+    // The controller supplies a voice, never an extra participant or relationship grant.
+    [JsonIgnore] internal bool MachineControlledDoer { get; private set; }
+    [JsonIgnore] internal bool MachinePossession { get; private set; }
+    [JsonIgnore] internal Character_Personality MachineVoice { get; private set; }
+
+    internal void ConfigureMachineControl(bool possession, Character_Trainable possessor = null)
+    {
+        MachineControlledDoer = true;
+        MachinePossession = possession;
+        MachineVoice = possession && possessor != null && !DoerRefs.Contains(possessor.RefID)
+            && !ReceiverRefs.Contains(possessor.RefID) ? possessor.Relationships?.Personality : null;
+        RequestPermissions = false;
+        // Hypnosis acts are solo. In the paired possession act, keep the duelist's own checks.
+        SkipPermissions = !possession;
+    }
+
+    internal void ClearMachineControl()
+    {
+        if (MachineControlledDoer) SkipPermissions = false;
+        MachineControlledDoer = MachinePossession = false;
+        MachineVoice = null;
+    }
     // Duel sex and device fitting events bypass minRevealingScore without changing outfits.
     // Never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool IgnoreCoverage = false;
@@ -192,6 +215,34 @@ public abstract partial class ActionPackage
     }
     [JsonIgnore] public virtual bool isTemporaryAP { get { return false; } }
     protected Character_Trainable master_cached = null;
+    // Attribution must not change either participant's original willingness or attitude roll.
+    [JsonIgnore] Character_Trainable duelRequester;
+    [JsonIgnore] bool hasDuelMaster;
+    [JsonIgnore] internal Character_Trainable WillingnessMaster => hasDuelMaster ? duelRequester : Master;
+
+    internal void SetDuelMaster(Character_Trainable activator)
+    {
+        if (!hasDuelMaster) duelRequester = Master;
+        hasDuelMaster = true;
+        master_cached = activator;
+        masterRef = activator.RefID;
+    }
+
+    internal void ClearDuelMaster()
+    {
+        hasDuelMaster = false;
+        duelRequester = null;
+    }
+
+    internal Character_Trainable DuelReactionTarget(Character_Trainable acting, Character_Trainable receiving)
+    {
+        if (!hasDuelMaster || !DuelProjection || acting == null || acting == receiving || Master == null) return null;
+        // A missing receiver only represents a solo act when the whole AP has one doer and no receivers.
+        if (receiving == null && (DoerRefs.Count != 1 || DoerRefs[0] != acting.RefID || ReceiverRefs.Count != 0)) return null;
+        var identity = Master.SocialIdentity;
+        return identity == acting.SocialIdentity || identity == receiving?.SocialIdentity ? null : Master;
+    }
+
     [JsonIgnore] public Character_Trainable Master { get
         {
             if (master_cached == null && masterRef >= 0) master_cached = scr_System_CampaignManager.current.FindInstanceByID(masterRef);
@@ -3160,6 +3211,7 @@ public abstract partial class ActionPackage
                         CheckRelationshipChange(ep, participant, ep.Doer, ep.DoerAttitude, ep.Response, ep.DoerTargetTag, m, ep.hasPermission);
                     }
                 }
+                if (hasDuelMaster) CheckDuelActivatorReaction(ep, m);
                 if (isForced)
                 {   // force AP success
                     if (forcedByDoerRefusal)
@@ -3672,7 +3724,18 @@ public abstract partial class ActionPackage
         }
     }
 
-    protected void CheckRelationshipChange(EvaluationPackage ep, Character_Trainable A, Character_Trainable B, Memory_Attitude b_attitude, Memory_Response response, List<string> tags, MessageCollect m, bool hasPermission)
+    void CheckDuelActivatorReaction(EvaluationPackage ep, MessageCollect m)
+    {
+        var activator = DuelReactionTarget(ep.Doer, ep.Receiver);
+        if (activator == null) return;
+        // Solo effects such as Laser Pawn put the affected character in the doer slot.
+        bool solo = ep.Receiver == null;
+        CheckRelationshipChange(ep, activator, solo ? ep.Doer : ep.Receiver,
+            solo ? ep.DoerAttitude : ep.ReceiverAttitude, ep.Response,
+            solo ? ep.DoerTargetTag : ep.ReceiverTargetTag, m, ep.hasPermission, towardActivator: true);
+    }
+
+    protected void CheckRelationshipChange(EvaluationPackage ep, Character_Trainable A, Character_Trainable B, Memory_Attitude b_attitude, Memory_Response response, List<string> tags, MessageCollect m, bool hasPermission, bool towardActivator = false)
     {
         if (B != null && A != B && !B.Stats.isConsciousnessUnconscious && b_attitude != Memory_Attitude.None)
         {
@@ -3682,6 +3745,7 @@ public abstract partial class ActionPackage
             float desire = 0;
             var fear = 0;
             var relBA = B.Relationships.FindRelationshipWith(A);
+            if (towardActivator && relBA == null) return;
             bool canBeAttracted = relBA != null && relBA.CanBeAttractedTo;
 
             if (!tags.Contains("NonInteraction"))
@@ -3708,11 +3772,14 @@ public abstract partial class ActionPackage
                 // conscious enjoyment - only registers as desire if the actor can be attracted to the target at all
                 if (b_attitude >= Memory_Attitude.Like && canBeAttracted) desire += (int)(b_attitude - Memory_Attitude.Neutral);
 
-                // the body can still respond to successful technique despite disliking it/no attraction
-                if (response >= Memory_Response.CriticalSuccess) desire += 1f;
-                else if (response >= Memory_Response.Success) desire += 0.5f;
-                // touching without permission AND if failed is resented regardless
-                else if (!hasPermission && b_attitude < Memory_Attitude.Neutral) desire -= 1f;
+                if (!towardActivator)
+                {
+                    // the body can still respond to successful technique despite disliking it/no attraction
+                    if (response >= Memory_Response.CriticalSuccess) desire += 1f;
+                    else if (response >= Memory_Response.Success) desire += 0.5f;
+                    // touching without permission AND if failed is resented regardless
+                    else if (!hasPermission && b_attitude < Memory_Attitude.Neutral) desire -= 1f;
+                }
             }
             if (!tags.Contains("NonInteraction") && b_attitude == Memory_Attitude.Love && canBeAttracted)
             {
@@ -3727,7 +3794,7 @@ public abstract partial class ActionPackage
             {
                 fear += 1;
             }
-            if (bTags.Contains("raped") || bTags.Contains("forced"))
+            if (!towardActivator && (bTags.Contains("raped") || bTags.Contains("forced")))
             {
                 // baseline -0.1 pride per non-consensual interaction (amount=1 nets -0.1 at the
                 // tier-distance=-1/mult=1 baseline CheckPrideChange already assumes elsewhere)
@@ -3759,11 +3826,11 @@ public abstract partial class ActionPackage
             }
 
             bool scoreChanged = false;
-            if (trust != 0) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Trust, trust, m.exp, !job.CanBeInterrupted); scoreChanged = true; }
-            if (goodwill != 0) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Goodwill, goodwill, m.exp, !job.CanBeInterrupted); scoreChanged = true; }
-            if (badwill > 0 || (badwill < 0 && (B.Stats.Mood == null || B.Stats.Mood.Severity >= 2))) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Badwill, badwill, m.exp, false); scoreChanged = true; }
-            if (desire != 0 || interactionDesire != 0) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Desire, desire, m.exp, additiveUnscaledAmount: interactionDesire); scoreChanged = true; }
-            if (fear != 0) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Fear, fear, m.exp); scoreChanged = true; }
+            if (trust != 0) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Trust, trust, m.exp, !job.CanBeInterrupted, towardActivator: towardActivator); scoreChanged = true; }
+            if (goodwill != 0) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Goodwill, goodwill, m.exp, !job.CanBeInterrupted, towardActivator: towardActivator); scoreChanged = true; }
+            if (badwill > 0 || (badwill < 0 && (B.Stats.Mood == null || B.Stats.Mood.Severity >= 2))) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Badwill, badwill, m.exp, false, towardActivator: towardActivator); scoreChanged = true; }
+            if (desire != 0 || interactionDesire != 0) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Desire, desire, m.exp, additiveUnscaledAmount: interactionDesire, towardActivator: towardActivator); scoreChanged = true; }
+            if (fear != 0) { B.Relationships.IncreaseRelationshipWith(A.RefID, RelationshipScoreType.Fear, fear, m.exp, towardActivator: towardActivator); scoreChanged = true; }
             // the natural relationship check follows the finished interaction (also covers the silent changes above)
             if (scoreChanged) B.Relationships.MarkRelationshipCheckPending(relBA);
         }
@@ -5090,6 +5157,7 @@ public abstract partial class ActionPackage
             copy.ForceAccept = false;
             copy.SkipPermissions = false;
             copy.RequestPermissions = false;
+            copy.ClearMachineControl();
             copy.IgnoreCoverage = false;
             copy.presetToyItemRef = -1;
             copy.roomRefOverride = roomRefOverride;

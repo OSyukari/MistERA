@@ -85,7 +85,8 @@
             "name": "Maliss <P> White Rabbit",
             "type": "Effect Monster",
             "tags": [
-              "Maliss"
+              "Maliss",
+              "Rabbit"
             ],
             "race": "Cyberse",
             "attribute": "DARK",

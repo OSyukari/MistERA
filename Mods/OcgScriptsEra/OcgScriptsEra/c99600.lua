@@ -36,6 +36,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 		local e2=e1:Clone()
 		e2:SetCode(EFFECT_DISABLE_EFFECT)
 		tc:RegisterEffect(e2)
+		Era.SetStatus(tc,ERA_FLAG_NAKED)
 		Era.Trigger(c,"strip",tc,0,c)
 	end
 end

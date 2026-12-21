@@ -5,10 +5,198 @@
         "order": 152,
         "data": [
           {
+            "id": 39870,
+            "eraocgId": 39870,
+            "name": "Summon Mind Controller",
+            "type": "Pendulum Effect Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A",
+              "Pendulum"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 1000,
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "level": 3,
+            "scale": 2,
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① Once per turn per name, when your opponent activates a non-MC monster effect: Tribute 1 MC monster. Change that effect to “Add 1 random standard Mind Control Spell to your hand.” Monster: Each effect once per turn per name. ① If Normal or Special Summoned, add 1 MC monster from your Deck to your hand. ② If sent from your Monster Zone to your face-up Extra Deck, you can place this card in your Pendulum Zone."
+          },
+          {
+            "id": 39871,
+            "eraocgId": 39871,
+            "name": "Magic Mind Controller",
+            "type": "Pendulum Effect Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A",
+              "Pendulum"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 1000,
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "level": 3,
+            "scale": 4,
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① Once per turn per name, when your opponent activates a non-MC Spell effect: Tribute 1 MC monster. Change that effect to “Add 1 random standard Mind Control Spell to your hand.” Monster: Each effect once per turn per name. ① If Normal or Special Summoned, add 1 MC Spell from your Deck to your hand. ② If sent from your Monster Zone to your face-up Extra Deck, you can place this card in your Pendulum Zone."
+          },
+          {
+            "id": 39872,
+            "eraocgId": 39872,
+            "name": "Trap Mind Controller",
+            "type": "Pendulum Effect Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A",
+              "Pendulum"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 1000,
+            "typeline": [
+              "Pendulum",
+              "Effect"
+            ],
+            "level": 3,
+            "scale": 2,
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① Once per turn per name, when your opponent activates a non-MC Trap effect: Tribute 1 MC monster. Change that effect to “Add 1 random standard Mind Control Spell to your hand.” Monster: Each effect once per turn per name. ① If Normal or Special Summoned, add 1 MC Trap from your Deck to your hand. ② If sent from your Monster Zone to your face-up Extra Deck, you can place this card in your Pendulum Zone."
+          },
+          {
+            "id": 59840,
+            "eraocgId": 59840,
+            "name": "Re-Mind Controller",
+            "type": "Link Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 2000,
+            "def": 0,
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3
+            },
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "desc": "2+ monsters including an MC monster. Each effect once per turn per name. ① If Link Summoned: Copy each MC Normal Spell in your opponent’s GY into their Deck. They shuffle their hand into their Deck and draw that many. ② Target 1 MC card in your GY and return it to your hand. ③ If a card is added to your opponent’s hand: Destroy 1 card they control."
+          },
+          {
+            "id": 59841,
+            "eraocgId": 59841,
+            "name": "Mindbreak Controller",
+            "type": "Link Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 5000,
+            "def": 0,
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 6
+            },
+            "linkRating": 6,
+            "linkMarkers": 455,
+            "desc": "2+ monsters including an MC monster. ① and ② each once per turn per name. ① If Link Summoned: Banish all non-MC cards from your opponent’s GY, then if they have 10+ MC cards there, banish all non-MC cards from their hand. ② Quick Effect: Target 1 MC card in your GY. Shuffle it into the Deck, then banish 1 card your opponent controls. ③ Your face-up MC cards cannot be targeted or destroyed by card effects."
+          },
+          {
+            "id": 59842,
+            "eraocgId": 59842,
+            "name": "MC Power Source",
+            "type": "Link Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 1000,
+            "def": 0,
+            "typeline": [
+              "Link",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "desc": "1 MC monster. Each effect once per turn per name. ① If Link Summoned: Add 1 Mind Controller Adapter from your Deck to your hand. ② Tribute this card to Special Summon 1 MC monster from your Deck with its effects negated."
+          },
+          {
             "id": 79840,
             "eraocgId": 79840,
-            "references": {"tags": ["MC"]},
-            "name": "マインド・コントロール－たくし上げ",
+            "name": "Mind Control - Skirt Lift",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "MC",
@@ -16,7 +204,6 @@
               "MC",
               "E.R.A"
             ],
-            "desc": "①：相手プレイヤーにパンツを見せる。\nエンドフェイズに主人公が握っていると【100×手札のMCカードの枚数】の自傷ダメージを受けます。\nついでにMCカードを自分で使用した場合、自分に５００ダメージと相手に１ドローを与えます。",
             "abilities": [
               {
                 "id": "MC",
@@ -47,13 +234,18 @@
                   }
                 ]
               }
-            ]
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Lift your skirt and show your underwear. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
           },
           {
             "id": 79841,
             "eraocgId": 79841,
-            "references": {"tags": ["MC"]},
-            "name": "マインド・コントロール－ハメ乞い演舞",
+            "name": "Mind Control - Begging Dance",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "MC",
@@ -61,7 +253,6 @@
               "MC",
               "E.R.A"
             ],
-            "desc": "①：相手プレイヤーに下品な踊りを見せる。",
             "abilities": [
               {
                 "id": "MC",
@@ -92,13 +283,18 @@
                   }
                 ]
               }
-            ]
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Perform a lewd dance. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
           },
           {
             "id": 79842,
             "eraocgId": 79842,
-            "references": {"tags": ["MC"]},
-            "name": "マインド・コントロール－自慰の宣誓",
+            "name": "Mind Control - Masturbation Oath",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "MC",
@@ -106,7 +302,6 @@
               "MC",
               "E.R.A"
             ],
-            "desc": "①：相手プレイヤーにオナニーを見せる。",
             "abilities": [
               {
                 "id": "MC",
@@ -137,13 +332,18 @@
                   }
                 ]
               }
-            ]
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Masturbate in front of your opponent. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
           },
           {
             "id": 79843,
             "eraocgId": 79843,
-            "references": {"tags": ["MC"]},
-            "name": "マインド・コントロール－乳弄り",
+            "name": "Mind Control - Breast Play",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "MC",
@@ -151,7 +351,6 @@
               "MC",
               "E.R.A"
             ],
-            "desc": "①：相手プレイヤーに乳弄りを見せる。",
             "abilities": [
               {
                 "id": "MC",
@@ -182,13 +381,18 @@
                   }
                 ]
               }
-            ]
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Fondle your breasts. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
           },
           {
             "id": 79844,
             "eraocgId": 79844,
-            "references": {"tags": ["MC"]},
-            "name": "マインド・コントロール－豆弄り",
+            "name": "Mind Control - Clitoral Play",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "MC",
@@ -196,7 +400,6 @@
               "MC",
               "E.R.A"
             ],
-            "desc": "①：相手プレイヤーにクリ弄りを見せる。",
             "abilities": [
               {
                 "id": "MC",
@@ -227,13 +430,18 @@
                   }
                 ]
               }
-            ]
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Stimulate your clitoris. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
           },
           {
             "id": 79845,
             "eraocgId": 79845,
-            "references": {"tags": ["MC"]},
-            "name": "マインド・コントロール－膣弄り",
+            "name": "Mind Control - Vaginal Play",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "MC",
@@ -241,7 +449,6 @@
               "MC",
               "E.R.A"
             ],
-            "desc": "①：相手プレイヤーに膣弄りを見せる。",
             "abilities": [
               {
                 "id": "MC",
@@ -272,13 +479,18 @@
                   }
                 ]
               }
-            ]
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Finger your pussy. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
           },
           {
             "id": 79846,
             "eraocgId": 79846,
-            "references": {"tags": ["MC"]},
-            "name": "マインド・コントロール－菊弄り",
+            "name": "Mind Control - Anal Play",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "MC",
@@ -286,7 +498,6 @@
               "MC",
               "E.R.A"
             ],
-            "desc": "①：相手プレイヤーにアナル弄りを見せる。",
             "abilities": [
               {
                 "id": "MC",
@@ -317,13 +528,18 @@
                   }
                 ]
               }
-            ]
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Finger your ass. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
           },
           {
             "id": 79847,
             "eraocgId": 79847,
-            "references": {"tags": ["MC"]},
-            "name": "マインド・コントロール－精飲補給",
+            "name": "Mind Control - Semen Break",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "MC",
@@ -331,7 +547,6 @@
               "MC",
               "E.R.A"
             ],
-            "desc": "①：精液で水分補給をする。",
             "abilities": [
               {
                 "id": "MC",
@@ -362,13 +577,18 @@
                   }
                 ]
               }
-            ]
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Drink your opponent’s semen. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
           },
           {
             "id": 79848,
             "eraocgId": 79848,
-            "references": {"tags": ["MC"]},
-            "name": "マインド・コントロール－チン嗅ぎ堪能",
+            "name": "Mind Control - Deep Sniff",
             "type": "Spell Card",
             "race": "Normal",
             "archetype": "MC",
@@ -376,7 +596,6 @@
               "MC",
               "E.R.A"
             ],
-            "desc": "①：相手プレイヤーの性器の臭いを嗅ぐ。",
             "abilities": [
               {
                 "id": "MC",
@@ -407,7 +626,469 @@
                   }
                 ]
               }
-            ]
+            ],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Sniff your opponent’s cock. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+          },
+          {
+            "id": 79849,
+            "eraocgId": 79849,
+            "name": "Mind Controller",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848,
+              79853,
+              79854,
+              79855,
+              79857
+            ],
+            "desc": "① Shuffle 10 random standard Mind Control Spells into your opponent’s Deck. They draw 3. Forbidden Knowledge is active for the protagonist: Instead of random cards, you may choose one of the 13 commands to generate 10 copies. After the draw, if their Deck exceeds 40 cards, they draw down to 40."
+          },
+          {
+            "id": 79850,
+            "eraocgId": 79850,
+            "name": "Mind Controller Adapter",
+            "type": "Spell Card",
+            "race": "Field",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "desc": "Activate only 1 per turn. ① When activated, you can add 1 MC monster from your Deck to your hand. ② Your MC monsters gain 200 ATK/DEF per card in your opponent’s hand. ③ Once per turn per name, during your Main Phase, if your opponent has 10+ MC cards in their GY: You win the Duel."
+          },
+          {
+            "id": 79851,
+            "eraocgId": 79851,
+            "name": "Mind Controller Multitap",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "generatedCards": [
+              179851
+            ],
+            "desc": "Use only 1 effect per turn per name, and only once. ① Special Summon 1 Mind Controller Token (Machine/LIGHT/Level 1/ATK 0/DEF 100) in Defense Position. It cannot be used as material. Then you may copy 1 MC Normal Spell in your opponent’s GY twice into their Deck and have them draw 1. ② Banish this card from your GY and target 1 face-up MC Monster Card in your Spell & Trap Zone. Special Summon it."
+          },
+          {
+            "id": 79852,
+            "eraocgId": 79852,
+            "name": "Mind Control - Stream Announcement",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A",
+              "Live",
+              "Alive"
+            ],
+            "abilities": [],
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "① Count your AliVe♡Twin and MC cards on the field and in your GY separately. Add 3 if you control AliVe♡Twin Channel, otherwise you may add it from your Deck or GY to your hand. If you have 2+ AliVe♡Twin Ki-sikil or Lil-la cards in your Spell & Trap Zone, multiply by their total. Add that many random standard Mind Control Spells to your opponent’s hand. ② If you control Channel, banish this card from your GY to Special Summon 1 Live☆Twin monster from your Deck or GY with its effects negated."
+          },
+          {
+            "id": 79853,
+            "eraocgId": 79853,
+            "name": "Mind Control - Thigh Job",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Rub your opponent’s cock between your thighs. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+          },
+          {
+            "id": 79854,
+            "eraocgId": 79854,
+            "name": "Mind Control - Hand Job",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Stroke your opponent’s cock. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+          },
+          {
+            "id": 79855,
+            "eraocgId": 79855,
+            "name": "Mind Control - Blow Job",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Suck your opponent’s cock. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+          },
+          {
+            "id": 79856,
+            "eraocgId": 79856,
+            "name": "Mind Control - Service Training",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A",
+              "Dragonmaid"
+            ],
+            "abilities": [],
+            "generatedCards": [
+              79853,
+              79854,
+              79855,
+              79857
+            ],
+            "desc": "Each of ① and ② once per turn per name while you control Dragonmaid’s Nightly Service. ① Generate a random service command per Dragonmaid card you control in your opponent’s Deck, or in their hand if their Deck has more than 40 cards. ② During either End Phase, you can use this effect from the GY to repeat ①. ③ While this card is in your GY, your E.R.A monsters gain 100 ATK/DEF per MC card in your opponent’s GY."
+          },
+          {
+            "id": 79857,
+            "eraocgId": 79857,
+            "name": "Mind Control - Breast Job",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "references": {
+              "tags": [
+                "MC"
+              ]
+            },
+            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Rub your opponent’s cock between your breasts. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+          },
+          {
+            "id": 79858,
+            "eraocgId": 79858,
+            "name": "MC Library",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A",
+              "SpellCounter"
+            ],
+            "abilities": [],
+            "desc": "① Each time a Normal Spell resolves, place 1 Spell Counter on this card. ② Remove 5 Spell Counters from this card. Each player draws 1. ③ Your E.R.A monsters gain 100 ATK/DEF per Spell Counter on this card."
+          },
+          {
+            "id": 79859,
+            "eraocgId": 79859,
+            "name": "MC Aroma Candle",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A",
+              "TripAroma"
+            ],
+            "abilities": [],
+            "generatedCards": [
+              79885,
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "① When activated, you may add 1 MC card from your Deck to your hand. ② When LP are recovered, place 1 Aphrodisiac Counter on your opponent. If they now have 10 or more, add 1 Mind Controller - Aroma Massage to your hand from outside the Deck. ③ Each End Phase, generate 1 random standard Mind Control Spell in your opponent’s GY, plus 1 per Plant Monster Card in their Spell & Trap Zone."
+          },
+          {
+            "id": 79885,
+            "eraocgId": 79885,
+            "name": "Mind Controller - Aroma Massage",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A",
+              "TripAroma"
+            ],
+            "abilities": [],
+            "desc": "① If your opponent has 10 or more Aphrodisiac Counters, give them an erotic massage. ② Once per turn per name, during either Main Phase, if your opponent has 10 or more Aphrodisiac Counters: Banish this card from your GY to Special Summon 1 Level 3 or lower Plant from your GY or face-up banishment, then recover 50 LP per Aphrodisiac Counter on your opponent."
+          },
+          {
+            "id": 99730,
+            "eraocgId": 99730,
+            "name": "Enemy Mind Controller",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "desc": "If Mind Controller Adapter is on the field, you can activate this card from your hand. Each effect once per turn per name. ① Tribute 1 monster and target 1 opposing face-up monster to take control of it, or target 1 opposing face-up monster and change it to face-down Defense Position. ② Banish this card from your GY and target 1 face-up MC Monster Card in your Spell & Trap Zone. Special Summon it."
+          },
+          {
+            "id": 99731,
+            "eraocgId": 99731,
+            "name": "Mind Capture Application",
+            "type": "XYZ Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 2200,
+            "typeline": [
+              "Xyz",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "level": 3,
+            "generatedCards": [
+              100050,
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "2+ Level 3 MC monsters. ① Once per turn, detach 1 material. Each player adds 1 MC Spell from their Deck to their hand. ② When an opponent’s monster attacks, detach 1 material. Negate the attack and add 1 random standard Mind Control Spell to their hand. ③ When your opponent activates an MC Spell, you can attach 1 material to this card. ④ Once per turn per name, if sent to the GY: Target 3 Level 3 MC monsters in your GY. Shuffle them into the Deck, then draw 1."
+          },
+          {
+            "id": 99734,
+            "eraocgId": 99734,
+            "name": "Mind Control Receiver",
+            "type": "Tuner Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 1800,
+            "typeline": [
+              "Tuner",
+              "Effect"
+            ],
+            "level": 3,
+            "tuner": true,
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "Each effect once per turn per name. ① Special Summon this card from your hand, shuffle 2 random standard Mind Control Spells into your opponent’s Deck, then each player draws 1. ② If Normal or Special Summoned: Special Summon 1 non-Extra Deck MC monster from your hand, GY or face-up Extra Deck. ③ Banish this card from your GY to put 3 MC cards from your opponent’s GY on top of their Deck."
+          },
+          {
+            "id": 99735,
+            "eraocgId": 99735,
+            "name": "Mind Control Transmitter",
+            "type": "Tuner Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 2200,
+            "typeline": [
+              "Tuner",
+              "Effect"
+            ],
+            "level": 3,
+            "tuner": true,
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "Each effect once per turn per name. ① Return 1 card in your Spell & Trap Zone to your hand to Special Summon this card from your hand. ② If sent to the GY as material for an Extra Deck monster, shuffle 3 random standard Mind Control Spells into your opponent’s Deck. ③ Banish this card from your GY. Your opponent shuffles their hand into the Deck and draws that many cards."
+          },
+          {
+            "id": 99736,
+            "eraocgId": 99736,
+            "name": "Mind Change Spark Plug",
+            "type": "Synchro Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 2000,
+            "typeline": [
+              "Synchro",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "level": 6,
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "1 Tuner + 1+ non-Tuners. ① Opposing monsters lose 300 ATK/DEF per different MC Spell in your opponent’s GY. ② Once per turn per name, when your opponent activates a non-MC monster effect: Change that effect to “Add 1 random standard Mind Control Spell to your hand.” ③ During your End Phase, add 1 random standard Mind Control Spell to your opponent’s hand per card in their Spell & Trap Zone."
+          },
+          {
+            "id": 99737,
+            "eraocgId": 99737,
+            "name": "Mind Cube Fanatic Pack",
+            "type": "Pendulum Effect Fusion Monster",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A",
+              "Pendulum"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "typeline": [
+              "Fusion",
+              "Pendulum",
+              "Effect"
+            ],
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "level": 7,
+            "scale": 4,
+            "generatedCards": [
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79853,
+              79854,
+              79855,
+              79857
+            ],
+            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① When your opponent activates a non-MC effect, erase 2 MC Spells from their GY from the duel to change it to “Add 1 random cube command to your hand.” ② Once per turn per name, erase any number of MC Spells from their GY from the duel. Generate 1 random cube command in their Deck for each pair. Monster: Summon, Magic and Trap Mind Controllers. Once per turn, you can also shuffle these from hand or field into the Deck to Special Summon this card from your Extra Deck in Attack Position. Each effect once per turn per name. ① If Special Summoned from the Extra Deck: Shuffle 5 random cube commands into your opponent’s Deck. ② If sent from the Monster Zone to the face-up Extra Deck, place this card in a Pendulum Zone. Forbidden Knowledge: When the protagonist generates cards in the opponent’s Deck this way, they draw down to 40 cards if above 40."
+          },
+          {
+            "id": 179851,
+            "eraocgId": 179851,
+            "name": "Mind Controller Token",
+            "type": "Token",
+            "race": "Machine",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 100,
+            "typeline": [
+              "Normal"
+            ],
+            "level": 1,
+            "desc": "Cannot be used as material."
           }
         ]
       }

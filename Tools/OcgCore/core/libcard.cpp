@@ -12,9 +12,56 @@
 #include "card.h"
 #include "effect.h"
 #include "group.h"
+#include "ocgapi.h"
 #include <lauxlib.h>
 #include <lua.h>
 
+// Registration changes the printed characteristics of this instance only.
+// Keep its userdata, equip relations, zone, and externally granted effects.
+int32_t scriptlib::card_register_holstein(lua_State *L) {
+	check_action_permission(L);
+	check_param(L, PARAM_TYPE_CARD, 1);
+	auto* c = *(card**)lua_touserdata(L, 1);
+	const auto code = luaL_checkinteger(L, 2);
+	const auto player = luaL_checkinteger(L, 3);
+	check_param(L, PARAM_TYPE_CARD, 4);
+	auto* source = *(card**)lua_touserdata(L, 4);
+	if(code < 179556 || code > 179559 || player < 0 || player > 1 || !(source->data.type & TYPE_MONSTER))
+		return luaL_error(L, "Invalid Holstein registration");
+	card_data form;
+	::read_card(static_cast<uint32_t>(code), &form);
+	if(form.code != code)
+		return luaL_error(L, "Missing Holstein form");
+	const auto original = source->data;
+	auto stat = [code](int32_t x) {
+		if(x < 0 || code == 179559) return 0;
+		if(code == 179556) return x;
+		if(x > 3000) return 0;
+		if(code == 179557) return 3000 - x;
+		return x <= 1500 ? x * 2 : (3000 - x) * 2;
+	};
+	form.attack = stat(original.attack);
+	form.defense = stat(original.defense);
+	form.attribute = original.attribute;
+	if(code != 179559)
+		form.level = original.level;
+	for(auto& set : original.setcode) {
+		if(!set || form.is_setcode(set)) continue;
+		for(auto& slot : form.setcode)
+			if(!slot) { slot = set; break; }
+	}
+	for(auto it = c->indexer.begin(); it != c->indexer.end();) {
+		auto* eff = it->first;
+		if(eff->is_flag(EFFECT_FLAG_INITIAL))
+			it = c->remove_effect(eff);
+		else
+			++it;
+	}
+	c->data = form;
+	c->owner = static_cast<uint8_t>(player);
+	c->set_status(STATUS_PROC_COMPLETE, FALSE);
+	return 0;
+}
 int32_t scriptlib::card_get_code(lua_State *L) {
 	check_param_count(L, 1);
 	check_param(L, PARAM_TYPE_CARD, 1);
@@ -795,6 +842,118 @@ int32_t scriptlib::card_transfer_ownership_to_controller(lua_State *L) {
 	if (valid)
 		pcard->owner = pcard->current.controler;
 	lua_pushboolean(L, valid);
+	return 1;
+}
+int32_t scriptlib::card_transfer_ownership(lua_State *L) {
+	check_action_permission(L);
+	check_param_count(L, 2);
+	check_param(L, PARAM_TYPE_CARD, 1);
+	card* pcard = *(card**) lua_touserdata(L, 1);
+	int32_t playerid = (int32_t)lua_tointeger(L, 2);
+	bool valid = (playerid == 0 || playerid == 1);
+	if (valid)
+		pcard->owner = (uint8_t)playerid;
+	lua_pushboolean(L, valid);
+	return 1;
+}
+// MIA replaces the card itself. Changing only its displayed code would leave
+// its old stats, summon procedures and Extra Deck destination in force.
+int32_t scriptlib::card_reconstruct_mia(lua_State *L) {
+	check_action_permission(L);
+	check_param_count(L, 2);
+	check_param(L, PARAM_TYPE_CARD, 1);
+	card* c = *(card**)lua_touserdata(L, 1);
+	const auto code = luaL_checkinteger(L, 2);
+	const auto zone = c->current.location;
+	if (!((code == 39760 && zone == LOCATION_REMOVED) ||
+	      (code == 39761 && (zone & (LOCATION_MZONE | LOCATION_GRAVE)))) ||
+	    !c->is_position(POS_FACEUP) || (c->data.type & TYPE_TOKEN)) {
+		lua_pushboolean(L, false);
+		return 1;
+	}
+	card_data replacement;
+	::read_card(static_cast<uint32_t>(code), &replacement);
+	if (replacement.code != code || replacement.type != (TYPE_MONSTER | TYPE_EFFECT)) {
+		lua_pushboolean(L, false);
+		return 1;
+	}
+	auto lua = c->pduel->lua;
+	// Validate before changing any effects. load_card_script leaves its table on the stack.
+	if (!lua->load_card_script(replacement.code))
+		return luaL_error(L, "Cannot load MIA card script");
+	lua_getfield(L, -1, "initial_effect");
+	if (!lua_isfunction(L, -1))
+		return luaL_error(L, "Missing MIA initial_effect");
+	lua_pop(L, 1);
+	// Keep userdata, physical card ID, owner and location. The caller snapshots
+	// and reinstates the represented character separately from the new card.
+	c->set_status(STATUS_EFFECT_REPLACED | STATUS_PROC_COMPLETE | STATUS_NO_LEVEL, FALSE);
+	while (!c->indexer.empty())
+		c->remove_effect(c->indexer.begin()->first);
+	c->data = replacement;
+	c->q_cache = {};
+	lua_setmetatable(L, 1);
+	c->set_status(STATUS_INITIALIZING, TRUE);
+	lua->add_param(c, PARAM_TYPE_CARD);
+	auto ok = lua->call_card_function(c, "initial_effect", 1, 0);
+	c->set_status(STATUS_INITIALIZING, FALSE);
+	if (!ok)
+		return luaL_error(L, "Cannot initialize reconstructed MIA card");
+	lua_pushboolean(L, true);
+	return 1;
+}
+int32_t scriptlib::card_grant_pendulum(lua_State *L) {
+	check_action_permission(L);
+	check_param_count(L, 1);
+	check_param(L, PARAM_TYPE_CARD, 1);
+	card* pcard = *(card**) lua_touserdata(L, 1);
+	if (!(pcard->data.type & TYPE_MONSTER)) {
+		lua_pushboolean(L, 0);
+		return 1;
+	}
+	if (pcard->data.type & TYPE_PENDULUM) {
+		lua_pushboolean(L, 1);
+		return 1;
+	}
+	if (pcard->current.location == LOCATION_EXTRA && (pcard->current.position & POS_FACEUP)) {
+		lua_pushboolean(L, 0);
+		return 1;
+	}
+	int32_t lscale = lua_gettop(L) >= 2 ? (int32_t)lua_tointeger(L, 2) : 1;
+	int32_t rscale = lua_gettop(L) >= 3 ? (int32_t)lua_tointeger(L, 3) : lscale;
+	if (lscale < 0) lscale = 0;
+	if (rscale < 0) rscale = 0;
+	pcard->data.type |= TYPE_PENDULUM;
+	pcard->data.lscale = (uint32_t)lscale;
+	pcard->data.rscale = (uint32_t)rscale;
+	lua_pushboolean(L, 1);
+	return 1;
+}
+int32_t scriptlib::card_shares_set_card(lua_State *L) {
+	check_param_count(L, 2);
+	check_param(L, PARAM_TYPE_CARD, 1);
+	check_param(L, PARAM_TYPE_CARD, 2);
+	card* c1 = *(card**) lua_touserdata(L, 1);
+	card* c2 = *(card**) lua_touserdata(L, 2);
+	uint16_t ignore = lua_gettop(L) >= 3 ? (uint16_t)(lua_tointeger(L, 3) & 0xffff) : 0;
+	auto check_dir = [ignore](card* a, card* b) -> bool {
+		for (int i = 0; i < SIZE_SETCODE; ++i) {
+			uint16_t sc = a->data.setcode[i];
+			if (!sc) break;
+			if (ignore && (sc & 0xfff) == (ignore & 0xfff)) continue;
+			if (b->is_set_card(sc)) return true;
+		}
+		effect_set eset;
+		a->filter_effect(EFFECT_ADD_SETCODE, &eset);
+		for (effect_set::size_type i = 0; i < eset.size(); ++i) {
+			uint16_t sc = (uint16_t)(eset[i]->get_value(a) & 0xffff);
+			if (!sc) continue;
+			if (ignore && (sc & 0xfff) == (ignore & 0xfff)) continue;
+			if (b->is_set_card(sc)) return true;
+		}
+		return false;
+	};
+	lua_pushboolean(L, check_dir(c1, c2) || check_dir(c2, c1));
 	return 1;
 }
 int32_t scriptlib::card_get_controler(lua_State *L) {
@@ -3457,6 +3616,7 @@ int32_t scriptlib::card_set_spsummon_once(lua_State *L) {
 
 static const struct luaL_Reg cardlib[] = {
 	{ "GetCode", scriptlib::card_get_code },
+	{ "RegisterHolstein", scriptlib::card_register_holstein },
 	{ "GetOriginalCode", scriptlib::card_get_origin_code },
 	{ "GetOriginalCodeRule", scriptlib::card_get_origin_code_rule },
 	{ "GetFusionCode", scriptlib::card_get_fusion_code },
@@ -3530,6 +3690,10 @@ static const struct luaL_Reg cardlib[] = {
 	{ "GetPreviousOverlayCountOnField", scriptlib::card_get_previous_overlay_count_onfield },
 	{ "GetOwner", scriptlib::card_get_owner },
 	{ "TransferOwnershipToController", scriptlib::card_transfer_ownership_to_controller },
+	{ "TransferOwnership", scriptlib::card_transfer_ownership },
+	{ "ReconstructMIA", scriptlib::card_reconstruct_mia },
+	{ "GrantPendulum", scriptlib::card_grant_pendulum },
+	{ "SharesSetCard", scriptlib::card_shares_set_card },
 	{ "GetControler", scriptlib::card_get_controler },
 	{ "GetPreviousControler", scriptlib::card_get_previous_controler },
 	{ "SetReason", scriptlib::card_set_reason },

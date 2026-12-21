@@ -47,7 +47,7 @@
             "category": 288,
             "name": "Mulcharmy Purulia",
             "type": "Effect Monster",
-            "tags": [],
+            "tags": ["Mulcharmy"],
             "abilities": [
               {
                 "id": "draw",
@@ -118,7 +118,7 @@
             "category": 288,
             "name": "Mulcharmy Fuwalos",
             "type": "Effect Monster",
-            "tags": [],
+            "tags": ["Mulcharmy"],
             "abilities": [
               {
                 "id": "draw",
@@ -151,6 +151,8 @@
           },
           {
             "id": 29301450,
+            "eraSourceLinks": [1320],
+            "eraCharacter": "era_duel_1320",
             "ocgId": 29301450,
             "eraocgId": 41320,
             "category": 4,
@@ -486,7 +488,7 @@
             ],
             "name": "Dark Magician",
             "type": "Normal Monster",
-            "tags": [],
+            "tags": ["DarkMagician"],
             "race": "Spellcaster",
             "attribute": "DARK",
             "atk": 2500,
@@ -523,12 +525,13 @@
           },
           {
             "id": 59400890,
+            "references": { "tags": ["DarkMagician"] },
             "ocgId": 59400890,
             "eraocgId": 50106,
             "category": 516,
             "name": "Dark Magician of Destruction",
             "type": "Fusion Monster",
-            "tags": [],
+            "tags": ["Magician"],
             "race": "Spellcaster",
             "attribute": "DARK",
             "atk": 2800,
@@ -629,6 +632,7 @@
             "eraocgId": 61006,
             "category": 268697636,
             "references": {
+              "tags": ["DarkMagician", "DarkMagicianGirl"],
               "cards": [
                 46986414
               ]
@@ -636,7 +640,7 @@
             "name": "The Gaze of Timaeus",
             "type": "Spell Card",
             "race": "Quick-Play",
-            "tags": [],
+            "tags": ["LegendaryDragon"],
             "abilities": [
               {
                 "id": "fuse",
@@ -694,6 +698,7 @@
           },
           {
             "id": 37818794,
+            "references": { "tags": ["DarkMagician"] },
             "ocgId": 37818794,
             "eraocgId": 50102,
             "category": 2202017795,
@@ -703,7 +708,8 @@
             "name": "Red-Eyes Dark Dragoon",
             "type": "Fusion Monster",
             "tags": [
-              "Red-Eyes"
+              "Red-Eyes",
+              "Prophecy"
             ],
             "race": "Spellcaster",
             "attribute": "DARK",
@@ -803,6 +809,7 @@
           },
           {
             "id": 52947044,
+            "references": { "tags": ["Destiny HERO"] },
             "ocgId": 52947044,
             "eraocgId": 78100,
             "category": 268697602,
@@ -810,7 +817,8 @@
             "type": "Spell Card",
             "race": "Normal",
             "tags": [
-              "FusionSpell"
+              "FusionSpell",
+              "PolymerizationFusion"
             ],
             "abilities": [
               {
@@ -1185,6 +1193,8 @@
           },
           {
             "id": 71818935,
+            "eraSourceLinks": [1645],
+            "eraCharacter": "era_duel_1645",
             "ocgId": 71818935,
             "eraocgId": 11645,
             "name": "Moon of the Closed Heaven",

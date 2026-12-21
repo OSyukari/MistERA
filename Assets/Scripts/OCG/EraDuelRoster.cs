@@ -4,6 +4,43 @@ using Newtonsoft.Json;
 
 namespace MistEra.Duels
 {
+    public static class DuelistCardStats
+    {
+        public static (int attack, int level) ForSize(string size) => size switch
+        {
+            "trait_Size_P_tiny" => (500, 1),
+            "trait_Size_P_small" => (1000, 2),
+            "trait_Size_P_average" => (1500, 3),
+            "trait_Size_P_big" => (2000, 4),
+            "trait_Size_P_huge" => (2500, 6),
+            _ => (0, 1)
+        };
+
+        // Read the live body at each reply. ATK and Level can independently remain automatic.
+        public static (int attack, int level) Effective(string size, CardOverrides edits)
+        {
+            var stats = ForSize(size);
+            return (edits?.atk ?? stats.attack, edits?.level ?? stats.level);
+        }
+
+        // Apply to the per-character view only. The catalog template must remain immutable.
+        public static void Apply(CardsDB.CardInfo card, Character_Trainable actor)
+        {
+            if (actor == null) return;
+            var edits = actor.SavedCardOverrides;
+            card.name = actor.FullName;
+            card.type = "Normal Monster";
+            card.race = string.IsNullOrEmpty(edits?.race) ? "Warrior" : edits.race;
+            card.attribute = Enum.TryParse<CardAttribute>(edits?.attribute, true, out var attr) &&
+                attr >= CardAttribute.DARK && attr <= CardAttribute.DIVINE ? attr : CardAttribute.DARK;
+            card.eraGender = EraDuelRoster.ExactGender(actor);
+            (card.atk, card.level) = ForSize(actor.Body?.Size_P?.ID);
+            card.def = 0;
+            card.tuner = false;
+            edits?.ApplyStats(card);
+        }
+    }
+
     /// <summary>
     /// Campaign bindings use trainable RefIDs, including zero for the player.
     /// Configure with the full catalog after loading. Always pass the original
@@ -28,14 +65,17 @@ namespace MistEra.Duels
             var primary = new Dictionary<string,int>(StringComparer.Ordinal);
             foreach (var card in cards)
             {
-                index[card.id] = card.eraLinks;
-                if (string.IsNullOrEmpty(card.name)) continue;
-                if (card.eraLinks?.Length > 0) primary[card.name] = card.eraLinks[0];
+                var identities = card.LinkedIdentities();
+                index[card.id] = identities;
+                if (card.id == DeckCatalog.PlayerCardId || card.id != CustomCards.BaseId(card.id) ||
+                    string.IsNullOrEmpty(card.name)) continue;
+                if (identities?.Length > 0) primary[card.name] = identities[0];
                 else if (!primary.ContainsKey(card.name)) primary.Add(card.name, card.id);
             }
             foreach (var card in cards)
             {
-                if (string.IsNullOrEmpty(card.name) || card.eraLinks?.Length > 0) continue;
+                if (card.id == DeckCatalog.PlayerCardId || card.id != CustomCards.BaseId(card.id) ||
+                    string.IsNullOrEmpty(card.name) || index[card.id]?.Length > 0) continue;
                 int key = primary[card.name];
                 if (key == card.id) continue;
                 index[card.id] = new[] {key};
@@ -43,11 +83,21 @@ namespace MistEra.Duels
                     bindings[key] = manual;
                 bindings.Remove(card.id);
             }
+            // Older saves used the card ID until its first source link was imported.
+            if (bindings.Count > 0 || automatic.Count > 0)
+            {
+                var slots = new HashSet<int>();
+                foreach (var group in index.Values)
+                    if (group != null) slots.UnionWith(group);
+                MigrateSourceBindings(cards, slots, bindings);
+                MigrateSourceBindings(cards, slots, automatic);
+            }
             links = index;
         }
 
         private int[] Links(int originalCardId)
         {
+            originalCardId = CustomCards.BaseId(originalCardId);
             if (links == null) throw new InvalidOperationException("Configure the duel roster with the card catalog first.");
             if (originalCardId <= 0) throw new ArgumentOutOfRangeException(nameof(originalCardId));
             links.TryGetValue(originalCardId, out var ids);
@@ -57,11 +107,39 @@ namespace MistEra.Duels
         // Slot count is stable even when one or more linked characters are absent.
         public int Count(int originalCardId) => Links(originalCardId)?.Length ?? 1;
 
+        private static void MigrateSourceBindings(IEnumerable<CardsDB.CardInfo> cards,
+            HashSet<int> slots, Dictionary<int, int> table)
+        {
+            if (table.Count == 0) return;
+            Dictionary<int, int> candidates = null;
+            foreach (var card in cards)
+            {
+                if (!table.TryGetValue(card.id, out int actor) || slots.Contains(card.id) ||
+                    card.eraLinks?.Length > 0 || card.CompatibleSourceLinks() == null) continue;
+                int key = card.eraSourceLinks[0];
+                if (table.ContainsKey(key)) continue;
+                candidates ??= new Dictionary<int, int>();
+                // Different old assignments for the same identity cannot be merged safely.
+                if (candidates.TryGetValue(key, out int prior) && prior != actor) actor = -1;
+                candidates[key] = actor;
+            }
+            if (candidates == null) return;
+            foreach (var card in cards)
+            {
+                if (card.eraLinks?.Length > 0 || card.CompatibleSourceLinks() == null ||
+                    slots.Contains(card.id)) continue;
+                int key = card.eraSourceLinks[0];
+                if (!candidates.TryGetValue(key, out int actor) || actor == -1) continue;
+                table[key] = actor;
+                table.Remove(card.id);
+            }
+        }
+
         private int Identity(int originalCardId, int slot)
         {
             var ids = Links(originalCardId);
             if ((uint)slot >= (uint)(ids?.Length ?? 1)) throw new ArgumentOutOfRangeException(nameof(slot));
-            return ids == null ? originalCardId : ids[slot];
+            return ids == null ? CustomCards.BaseId(originalCardId) : ids[slot];
         }
 
         public void Bind(int originalCardId, int refId, int slot = 0)
@@ -99,15 +177,41 @@ namespace MistEra.Duels
                     if (Participant(id) is Character_Trainable actor) yield return actor;
         }
 
-        public Character_Trainable ResolveDuelist(int player)
+        private int DuelistId(int player)
         {
-            if (player == 0) return Participant(firstDuelist);
-            if (player == 1) return Participant(secondDuelist);
+            if (player == 0) return firstDuelist;
+            if (player == 1) return secondDuelist;
             throw new ArgumentOutOfRangeException(nameof(player));
         }
 
+        public Character_Trainable ResolveDuelist(int player) => Participant(DuelistId(player));
+
+        // Card snapshots have positive IDs. Reserve -1 and -2 for the two seats,
+        // even when the same identity also appears on a physical card.
+        internal Character_Trainable DuelistBody(int seat)
+        {
+            var identity = ResolveDuelist(seat);
+            return Isolated ? identity : PhysicalActor(-1 - seat, identity);
+        }
+
+        // Older notifications supply a definition but no physical card ID.
+        internal Character_Trainable UnnumberedActor(int code, Character_Trainable identity)
+        {
+            if (identity == null || Isolated) return identity;
+            if (code == -1 || code == DeckCatalog.PlayerCardId || code == Ocg.OcgDuelHost.DuelistAvatarSeat0)
+                return DuelistBody(0);
+            if (code == -2 || code == Ocg.OcgDuelHost.DuelistAvatarSeat1) return DuelistBody(1);
+            return identity.isTemporaryActor ? identity : PhysicalActor(-3 - identity.RefID, identity);
+        }
+
+        // Art always belongs to the original seat occupant.
+        public PortraitManager ResolveDuelistPortrait(int player) => Find(DuelistId(player))?.PortraitManager;
+
         public Character_Trainable Resolve(int originalCardId, int slot = 0)
         {
+            if (originalCardId == DeckCatalog.PlayerCardId && slot == 0) return ResolveDuelist(0);
+            if (originalCardId == Ocg.OcgDuelHost.DuelistAvatarSeat0 && slot == 0) return ResolveDuelist(0);
+            if (originalCardId == Ocg.OcgDuelHost.DuelistAvatarSeat1 && slot == 0) return ResolveDuelist(1);
             int key = Identity(originalCardId, slot);
             if (bindings.TryGetValue(key, out int manual) && Participant(manual) is Character_Trainable actor)
                 return actor;
@@ -116,16 +220,88 @@ namespace MistEra.Duels
 
         internal bool HasBindingTables => owned != null && automatic != null && bindings != null;
         public bool Owns(int refId) => owned?.Contains(refId) == true;
+        internal bool Isolated => practiceCopies != null;
+
+        // Both physical cards and practice stand-ins are temporary, even when their
+        // original character is a resident. Resolve both layers before testing it.
+        internal bool HasDefinedActor(Character_Trainable actor)
+        {
+            var identity = actor?.SocialIdentity;
+            if (identity == null) return false;
+            if (!identity.isTemporaryActor) return true;
+            if (practiceCopies != null)
+                foreach (var pair in practiceCopies)
+                    if (pair.Value == identity.RefID)
+                        return Find(pair.Key) is Character_Trainable original && !original.isTemporaryActor;
+            return false;
+        }
 
         internal Character_Trainable EventActor(int id, bool reflectExperience)
         {
             if (id == DuelState.MaterialTokenId) return null;
             var actor = id < 0 ? ResolveDuelist(-id-1) : Resolve(id);
-            if (!reflectExperience && (actor == null || !actor.isTemporaryActor || !Owns(actor.RefID))) return null;
+            if (!reflectExperience && Isolated && (actor == null || !actor.isTemporaryActor || !Owns(actor.RefID))) return null;
             return actor;
         }
 
-        // Copies share an actor, but their rule states belong to their individual board slots.
+        // Physical IDs are stable within a replayed duel. The campaign already serializes
+        // owned temporary actors, so the roster only needs their references.
+        [JsonProperty] private Dictionary<int, int> bodies;
+        [NonSerialized, JsonIgnore] Character_Trainable firstTaggedSeat, secondTaggedSeat;
+        internal void SetSeatTags(Character_Trainable owner = null, string[] ownerTags = null,
+            Character_Trainable opponent = null, string[] opponentTags = null)
+        {
+            if (firstTaggedSeat != null) firstTaggedSeat.DuelSeatTags = null;
+            if (secondTaggedSeat != null) secondTaggedSeat.DuelSeatTags = null;
+            firstTaggedSeat = ownerTags == null ? null : owner;
+            secondTaggedSeat = opponentTags == null ? null : opponent;
+            if (firstTaggedSeat != null) firstTaggedSeat.DuelSeatTags = ownerTags;
+            if (secondTaggedSeat != null) secondTaggedSeat.DuelSeatTags = opponentTags;
+        }
+
+        internal Character_Trainable BodyActor(int physicalId, Character_Trainable identity,
+            string gender, int status, CardsDB.CardInfo card, List<string> providers = null)
+        {
+            if (identity == null || physicalId <= 0) return identity;
+            var actor = PhysicalActor(physicalId, identity);
+            if (actor == null) return null;
+            actor.Body.ApplyDuelGender(gender);
+            actor.SetDuelPresentation(status, EraCardTags.Resolve(card, status, providers));
+            SetOcgArousal(actor, (status & 16) != 0);
+            return actor;
+        }
+
+        Character_Trainable PhysicalActor(int physicalId, Character_Trainable identity)
+        {
+            if (identity == null) return null;
+            var campaign = scr_System_CampaignManager.current;
+            if (campaign == null) return null;
+            bodies ??= new Dictionary<int, int>();
+            var actor = bodies.TryGetValue(physicalId, out int id) && Owns(id) ? Find(id) : null;
+            // A storage card may replace its represented character without changing zones.
+            if (actor != null && actor.DuelSourceRef.HasValue && actor.DuelSourceRef != identity.RefID)
+            {
+                Forget(actor.RefID);
+                campaign.RemoveDuelActor(actor);
+                actor = null;
+            }
+            if (actor == null)
+            {
+                var seed = identity;
+                if (practiceCopies != null)
+                    foreach (var pair in practiceCopies)
+                        if (pair.Value == identity.RefID) { seed = Find(pair.Key) ?? identity; break; }
+                if (seed.Body == null) return null;
+                actor = campaign.CreateDuelCopy(seed, true);
+                if (actor == null) return null;
+                owned.Add(actor.RefID);
+                bodies[physicalId] = actor.RefID;
+            }
+            actor.DuelSourceRef = identity.RefID;
+            actor.DuelIdentity = identity;
+            return actor;
+        }
+
         [NonSerialized, JsonIgnore] HashSet<Character_Trainable> arousedActors, nextArousedActors;
         internal void SyncArousal(DuelState state, bool reflectExperience)
         {
@@ -137,7 +313,7 @@ namespace MistEra.Duels
             for (int i = 0; i < state.Count; i++)
             {
                 if (state.Zone(i) != CardZone.Monster || !state.IsAroused(i)) continue;
-                var actor = EventActor(state.EraActorId(i), reflectExperience);
+                var actor = PhysicalActor(i + 1, EventActor(state.EraActorId(i), reflectExperience));
                 if (actor != null) (nextArousedActors ??= new HashSet<Character_Trainable>()).Add(actor);
             }
             if (arousedActors != null)
@@ -180,6 +356,7 @@ namespace MistEra.Duels
             return practiceCopies.TryGetValue(id, out int copy) ? Find(copy) : null;
         }
 
+        // Compatibility for pre-projection practice saves and their serialization fixtures.
         public void IsolatePractice(Func<Character_Trainable,Character_Trainable> duplicate)
         {
             practiceCopies = new Dictionary<int,int>();
@@ -218,6 +395,7 @@ namespace MistEra.Duels
             if (firstDuelist == refId) firstDuelist = -1;
             if (secondDuelist == refId) secondDuelist = -1;
             owned?.Remove(refId);
+            RemoveMatches(bodies, refId);
             RemoveMatches(bindings, refId);
             RemoveMatches(automatic, refId);
             duelistCards?.Remove(refId);
@@ -239,12 +417,20 @@ namespace MistEra.Duels
             var seen = new HashSet<int>();
             foreach (var card in cards)
             {
+                if (card.id == DeckCatalog.PlayerCardId) continue;
                 if (card.type != "Token" && card.type?.Contains("Monster") != true) continue;
                 if (string.IsNullOrEmpty(card.eraGender) && Links(card.id) == null) continue;
                 for (int slot = 0; slot < Count(card.id); slot++)
                 {
                     int key = Identity(card.id, slot);
-                    if (seen.Add(key)) yield return (card, key, Resolve(card.id, slot));
+                    if (seen.Contains(key)) continue;
+                    var bound = Resolve(card.id, slot);
+                    // A source link can identify artwork without providing a character template.
+                    // Leave the slot available for manual binding or a later, gendered card.
+                    if (bound == null && card.CompatibleSourceLinks() != null &&
+                        EraDuelActors.TemplateId(key, card) == null) continue;
+                    seen.Add(key);
+                    yield return (card, key, bound);
                 }
             }
         }
@@ -279,10 +465,24 @@ namespace MistEra.Duels
             }
         }
 
+        internal void ResetBodies(Action<Character_Trainable> unregister)
+        {
+            ClearArousal();
+            var retiring = bodies;
+            bodies = null;
+            SetSeatTags();
+            if (retiring == null) return;
+            foreach (int id in retiring.Values)
+                if (owned.Remove(id) && Find(id) is Character_Trainable actor && actor.isTemporaryActor)
+                    unregister(actor);
+        }
+
         public void Release(Action<Character_Trainable> unregister)
         {
             ClearArousal();
             var retiring = owned;
+            bodies = null;
+            SetSeatTags();
             owned = new HashSet<int>();
             automatic?.Clear();
             practiceCopies = null;

@@ -42,6 +42,7 @@ public class ImageSpriteEquipSelector
     public static bool AssumeNeutralClothing(Character_Trainable c)
     {
         if (c == null) return true;
+        if (c.HasDuelPresentation) return !c.IsDuelNaked;
         return c.RefID < 0 && (c.Body == null || c.Body.EquippedItemRefs == null || c.Body.EquippedItemRefs.Count == 0);
     }
 
@@ -277,10 +278,11 @@ public class ImageSpriteGate
         if (Conditions != null)
         {
             for (int i = 0; i < Conditions.Count; i++)
-                if (c == null || !Conditions[i].Validate(c)) return false;
+                if (c == null || !Conditions[i].Validate(c, tags)) return false;
         }
-        var body = c?.Body;
-        bool neutral = ImageSpriteEquipSelector.AssumeNeutralClothing(c);
+        bool bareCard = tags?.Contains("portrait_card_naked") == true;
+        var body = bareCard ? null : c?.Body;
+        bool neutral = !bareCard && (tags?.Contains("portrait_card_clothed") == true || ImageSpriteEquipSelector.AssumeNeutralClothing(c));
         if (equip != null)
         {
             for (int i = 0; i < equip.Count; i++)
@@ -313,7 +315,7 @@ public class ImageSpriteGate
             for (int i = 0; i < exposed.Count; i++)
             {
                 if (neutral) { if (!ImageSpriteEquipSelector.IsNeutralSlotExposed(exposed[i])) return false; }
-                else if (body == null || !ImageSpriteEquipSelector.IsSlotExposed(body, exposed[i])) return false;
+                else if (!bareCard && (body == null || !ImageSpriteEquipSelector.IsSlotExposed(body, exposed[i]))) return false;
             }
         }
         if (clothed != null)

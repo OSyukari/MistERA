@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 11950,
+            "eraOutfitTags": ["tearlaments"],
             "eraocgId": 11950,
             "alias": 73956664,
             "eraCharacter": "era_duel_1950",
@@ -30,6 +31,7 @@
           },
           {
             "id": 41951,
+            "eraOutfitTags": ["tearlaments"],
             "eraocgId": 41951,
             "alias": 28226490,
             "eraCharacter": "era_duel_1951",

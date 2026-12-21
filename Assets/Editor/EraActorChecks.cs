@@ -1,4 +1,5 @@
 using System.IO;
+using System.Reflection;
 using MistEra.Duels;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -56,8 +57,58 @@ public static class EraActorChecks
         Assert.AreEqual("era_duel_1880", EraDuelActors.Character(1880));
         CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_1880"), 60303688);
         CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_1880"), 39630);
+        // W:P Fancy Ball has both S:P Little Knight and I:P Masquerena, in source order.
+        CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_1335"), 4993187);
+        Assert.AreEqual("era_duel_1335", EraDuelActors.Character(1335));
         Assert.AreEqual("era_duel_6003", EraDuelActors.Character(6003));
         Assert.IsNull(EraDuelActors.Character(39771));
         Assert.IsEmpty(EraDuelActors.CardsOf("missing"));
+        MachineControlRemainsScoped();
+    }
+
+    [Test]
+    public static void MachineControlRemainsScoped()
+    {
+        const BindingFlags local = BindingFlags.Instance | BindingFlags.NonPublic;
+        var ap = new ActionPackage_Sex();
+        // The full constructor looks up localized dice strings and the live campaign.
+        var ep = (EvaluationPackage)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(EvaluationPackage));
+        typeof(EvaluationPackage).GetField("p", local).SetValue(ep, ap);
+        typeof(EvaluationPackage).GetField("receiverRef", local).SetValue(ep, -1);
+        typeof(EvaluationPackage).GetField("doerRef", local).SetValue(ep, 17);
+        var line = new KojoCollector { selfRef = 17 };
+        typeof(KojoCollector).GetField("sourceEP", local).SetValue(line, ep);
+        var ordinary = new Character_Personality();
+        var controller = new Character_Personality();
+        var configure = typeof(ActionPackage).GetMethod("ConfigureMachineControl", local);
+        var clear = typeof(ActionPackage).GetMethod("ClearMachineControl", local);
+        var voice = typeof(KojoCollector).GetMethod("ActionVoice", local);
+        object Speaker() => voice.Invoke(line, new object[] { ordinary });
+        bool Flag(string name) => (bool)typeof(ActionPackage).GetField(name, local).GetValue(ap);
+
+        Assert.AreSame(ordinary, Speaker());
+        configure.Invoke(ap, new object[] { false, null });
+        ep.hasPermission = false;
+        typeof(EvaluationPackage).GetMethod("CalculateRequestRate", local).Invoke(ep, new object[] { false });
+        Assert.AreEqual(100, ep.RequestRate);
+        Assert.IsTrue(ep.hasPermission);
+        Assert.IsTrue(Flag("SkipPermissions"));
+        Assert.IsFalse(Flag("RequestPermissions"));
+        Assert.AreSame(ordinary, Speaker());
+        clear.Invoke(ap, null);
+        Assert.IsFalse(Flag("SkipPermissions"));
+
+        configure.Invoke(ap, new object[] { true, null });
+        Assert.IsFalse(Flag("SkipPermissions"), "the duelist keeps their own permission checks");
+        Assert.IsNull(Speaker(), "an unnamed machine cannot speak as the host");
+        typeof(ActionPackage).GetProperty("MachineVoice", local).SetValue(ap, controller);
+        Assert.AreSame(controller, Speaker());
+        Assert.AreEqual(17, line.selfRef, "the portrait and action still belong to the host");
+        line.selfRef = 23;
+        Assert.AreSame(ordinary, Speaker(), "only the possessed doer's voice changes");
+        line.selfRef = 17;
+        clear.Invoke(ap, null);
+        Assert.AreSame(ordinary, Speaker());
+        Assert.AreSame(ordinary, voice.Invoke(new KojoCollector(), new object[] { ordinary }));
     }
 }

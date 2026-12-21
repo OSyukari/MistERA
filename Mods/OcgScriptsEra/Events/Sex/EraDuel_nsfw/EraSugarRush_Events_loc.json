@@ -2,24 +2,20 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
-        "ed_79680_sugar_drug_0": "混入浓烈致幻媚药的糖果冲刺巧克力融化在$receiver.firstname$口中！她瞳孔扩散露出陶醉痴笑，忍不住伸手揉搓湿透的私处忘我自慰！",
-        "ed_79681_sugar_drug_0": "混入浓烈致幻媚药的糖果冲刺蜂蜜蛋糕融化在$receiver.firstname$口中！她瞳孔扩散露出陶醉痴笑，忍不住伸手揉搓湿透的私处忘我自慰！",
-        "ed_79682_sugar_drug_0": "混入浓烈致幻媚药的糖果冲刺黄油曲奇融化在$receiver.firstname$口中！她瞳孔扩散露出陶醉痴笑，忍不住伸手揉搓湿透的私处忘我自慰！",
-        "ed_99680_sugar_drug_0": "混入浓烈致幻媚药的糖果冲刺工艺可乐融化在$receiver.firstname$口中！她瞳孔扩散露出陶醉痴笑，忍不住伸手揉搓湿透的私处忘我自慰！",
-        "ed_99681_sugar_drug_0": "混入浓烈致幻媚药的糖果冲刺柠檬汽水融化在$receiver.firstname$口中！她瞳孔扩散露出陶醉痴笑，忍不住伸手揉搓湿透的私处忘我自慰！",
-        "ed_99682_sugar_drug_0": "混入浓烈致幻媚药的糖果冲刺冰淇淋融化在$receiver.firstname$口中！她瞳孔扩散露出陶醉痴笑，忍不住伸手揉搓湿透的私处忘我自慰！",
-        "ed_59681_bartender_0": "王牌酒保摇出一杯粉红闪烁的致幻特调灌进$receiver.firstname$嘴里，令她意识模糊彻底失去战意！",
-        "ed_79685_paradise_0": "致幻甜品乐园的大门敞开！$receiver.firstname$彻底沉溺在无穷无尽的甜腻快感幻境中无法自拔！"
+        "ed_79680_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的巧克力，身上的快乐指示物增至$duelCounters$个。",
+        "ed_79681_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的蜂蜜蛋糕，身上的快乐指示物增至$duelCounters$个。",
+        "ed_79682_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的黄油曲奇，身上的快乐指示物增至$duelCounters$个。",
+        "ed_99680_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的精酿可乐，身上的快乐指示物增至$duelCounters$个。",
+        "ed_99681_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的柠檬汽水，身上的快乐指示物增至$duelCounters$个。",
+        "ed_99682_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的冰淇淋，身上的快乐指示物增至$duelCounters$个。"
       },
       "en-us": {
-        "ed_79680_sugar_drug_0": "Drug-laced Sugar Rush treat melts in $receiver.firstname$'s mouth! Eyes glazed in euphoria, she starts rubbing her soaked pussy in a haze!",
-        "ed_79681_sugar_drug_0": "Drug-laced Sugar Rush treat melts in $receiver.firstname$'s mouth! Eyes glazed in euphoria, she starts rubbing her soaked pussy in a haze!",
-        "ed_79682_sugar_drug_0": "Drug-laced Sugar Rush treat melts in $receiver.firstname$'s mouth! Eyes glazed in euphoria, she starts rubbing her soaked pussy in a haze!",
-        "ed_99680_sugar_drug_0": "Drug-laced Sugar Rush treat melts in $receiver.firstname$'s mouth! Eyes glazed in euphoria, she starts rubbing her soaked pussy in a haze!",
-        "ed_99681_sugar_drug_0": "Drug-laced Sugar Rush treat melts in $receiver.firstname$'s mouth! Eyes glazed in euphoria, she starts rubbing her soaked pussy in a haze!",
-        "ed_99682_sugar_drug_0": "Drug-laced Sugar Rush treat melts in $receiver.firstname$'s mouth! Eyes glazed in euphoria, she starts rubbing her soaked pussy in a haze!",
-        "ed_59681_bartender_0": "Ace Bartender pours a glowing pink cocktail down $receiver.firstname$'s throat, leaving her too dazed to fight!",
-        "ed_79685_paradise_0": "The gates of Trip Treat Paradise swing wide as $receiver.firstname$ melts completely into endless sweet euphoria!"
+        "ed_79680_sugar_drug_0": "$receiver.firstname$ tastes the drugged chocolate and now has $duelCounters$ Happy Counter(s).",
+        "ed_79681_sugar_drug_0": "$receiver.firstname$ tastes the drugged castella and now has $duelCounters$ Happy Counter(s).",
+        "ed_79682_sugar_drug_0": "$receiver.firstname$ tastes the drugged butter cookie and now has $duelCounters$ Happy Counter(s).",
+        "ed_99680_sugar_drug_0": "$receiver.firstname$ tastes the drugged craft cola and now has $duelCounters$ Happy Counter(s).",
+        "ed_99681_sugar_drug_0": "$receiver.firstname$ tastes the drugged lemon soda and now has $duelCounters$ Happy Counter(s).",
+        "ed_99682_sugar_drug_0": "$receiver.firstname$ tastes the drugged ice cream and now has $duelCounters$ Happy Counter(s)."
       }
     }
   }

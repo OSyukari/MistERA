@@ -17,7 +17,8 @@
             "atk": 2500,
             "def": 2000,
             "tags": [
-              "Stardust"
+              "Stardust",
+              "Synchro"
             ],
             "recipe": {
               "kind": "Synchro",
@@ -105,7 +106,8 @@
             "tuner": true,
             "tags": [
               "Infernoble Knight",
-              "Noble Knight"
+              "Noble Knight",
+              "Roland"
             ],
             "equipment": {
               "attack": 500
@@ -542,6 +544,7 @@
           },
           {
             "id": 53971455,
+            "eraSourceLinks": [1881],
             "ocgId": 53971455,
             "eraocgId": 41881,
             "category": 2147753984,
@@ -655,7 +658,8 @@
             "atk": 3000,
             "def": 2500,
             "tags": [
-              "Synchro Dragon"
+              "Synchro Dragon",
+              "Synchro"
             ],
             "recipe": {
               "kind": "Synchro",
@@ -834,7 +838,7 @@
             "attribute": "FIRE",
             "atk": 2400,
             "def": 1800,
-            "tags": [],
+            "tags": ["Rose", "RoseDragon"],
             "alternateArt": [
               73580472,
               73580473
@@ -994,7 +998,8 @@
             "def": 1200,
             "level": 6,
             "tags": [
-              "Archfiend"
+              "Archfiend",
+              "LightAndDarknessRitual"
             ],
             "archetype": "Archfiend",
             "eraGender": "Male",
@@ -1002,6 +1007,7 @@
           },
           {
             "id": 27439792,
+            "references": { "tags": ["SacredBeast"] },
             "ocgId": 27439792,
             "eraocgId": 28302,
             "name": "Chaos Summoning Beast",
@@ -1122,7 +1128,8 @@
             "def": 2600,
             "level": 8,
             "tags": [
-              "Chaos"
+              "Chaos",
+              "LightAndDarknessRitual"
             ],
             "archetype": "Chaos",
             "eraGender": "Male",
@@ -1141,7 +1148,8 @@
             "linkRating": 3,
             "linkMarkers": 133,
             "tags": [
-              "BlackLusterSoldier"
+              "BlackLusterSoldier",
+              "Chaos"
             ],
             "archetype": "BlackLusterSoldier",
             "eraGender": "Male",
@@ -1205,6 +1213,7 @@
           },
           {
             "id": 75983808,
+            "tags": ["LightAndDarknessRitual"],
             "ocgId": 75983808,
             "eraocgId": 72024,
             "category": 262163,
@@ -1241,6 +1250,7 @@
           },
           {
             "id": 98570539,
+            "references": { "tags": ["PolymerizationFusion"] },
             "ocgId": 98570539,
             "eraocgId": 72014,
             "category": 268697604,
@@ -1255,6 +1265,7 @@
           },
           {
             "id": 21123811,
+            "references": { "tags": ["Stardust"] },
             "ocgId": 21123811,
             "eraocgId": 50559,
             "category": 2147549187,
@@ -1273,6 +1284,7 @@
           },
           {
             "id": 99585850,
+            "references": { "tags": ["RedDragonArchfiend"] },
             "ocgId": 99585850,
             "eraocgId": 50566,
             "category": 17047556,
@@ -1294,6 +1306,7 @@
           },
           {
             "id": 63436931,
+            "tags": ["CrimsonDragon"],
             "ocgId": 63436931,
             "eraocgId": 50580,
             "category": 537133568,

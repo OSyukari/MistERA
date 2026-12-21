@@ -16,15 +16,14 @@ public sealed class DuelCanvasPrefabChecks
         "Assets/Scenes/GameLoop/Duel/Canvas_DuelSetup.prefab",
         "Assets/Scenes/GameLoop/Duel/Canvas_Duel.prefab",
         "Assets/Scenes/GameLoop/Duel/Canvas_DeckBuilder.prefab",
-        "Assets/Resources/Duel/ComboCalculator.prefab",
-        "Assets/Resources/Duel/DuelGoals.prefab",
+        "Assets/Scenes/GameLoop/Duel/Board/ComboCalculator.prefab",
+        "Assets/Scenes/GameLoop/Duel/Board/DuelGoals.prefab",
     };
 
     private static readonly HashSet<string> OptionalFields = new HashSet<string>
     {
         "relatedPanel",
         "allButton",
-        "noneButton",
         "optionsContainer",
     };
 
@@ -202,14 +201,71 @@ public sealed class DuelCanvasPrefabChecks
         }
     }
 
+    static prefab_DuelCardView CardTemplate(bool large = false)
+    {
+        string file = large ? "DuelCardView_Large.prefab" : "DuelCardView.prefab";
+        string path = "Assets/Scenes/GameLoop/Duel/Card/" + file;
+        var template = AssetDatabase.LoadAssetAtPath<prefab_DuelCardView>(path);
+        Assert.IsNotNull(template, "Missing " + path);
+        return template;
+    }
+
+    [TestCase(false), TestCase(true)]
+    public void HyperdimensionFramesRespectRitualSubtypeAndLiveTypeChanges(bool large)
+    {
+        const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+        var bind = typeof(DuelCardView).GetMethod("Bind", hidden);
+        var apply = typeof(DuelCardView).GetMethod("ApplyLiveState", hidden);
+        var canvas = new GameObject("TestCardFrames", typeof(RectTransform), typeof(Canvas));
+        try
+        {
+            var root = Object.Instantiate(CardTemplate(large), canvas.transform, false);
+            root.Palette.gameObject.SetActive(false);
+            root.gameObject.SetActive(true);
+            var view = root.View;
+            view.gameObject.SetActive(true);
+            view.SetMode(large ? DuelCardView.DisplayMode.Large : DuelCardView.DisplayMode.Small);
+            var plate = (Image)typeof(DuelCardView).GetField("plate", hidden).GetValue(view);
+            Color Sample(string key) => root.Palette.Find(key).GetComponent<Image>().color;
+            Color red = Sample("Hyperdimension"), blue = Sample("Ritual");
+            Assert.Greater(red.r, red.g * 2);
+            Assert.Greater(red.r, red.b * 2);
+            Assert.Greater(blue.b, blue.r);
+            Assert.Greater(blue.b, blue.g);
+
+            string dir = Path.Combine(Application.dataPath, "..", "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw");
+            var checkedIds = new List<int>();
+            foreach (string file in new[] { "EraRogue.json", "EraSlavelswarm.json" })
+            foreach (var c in OcgEraCards.ReadCatalogJson(Path.Combine(dir, file)))
+            {
+                if (c.type != "Hyperdimension Monster") continue;
+                checkedIds.Add(c.id);
+                bool ritual = c.id == 59567 || c.id == 59568;
+                var printed = new CardsDB.CardInfo { id = c.id, type = c.type, typeline = c.typeline, level = c.level };
+                bind.Invoke(view, new object[] { printed, null, null, null, false, false });
+                Assert.AreEqual(ritual ? blue : red, plate.color, $"Printed frame for {c.id}");
+                var info = new OcgCardInfo { Code = (uint)c.id, Type = OcgEraCards.ToRow(c).type };
+                apply.Invoke(view, new object[] { info, null, null });
+                Assert.AreEqual(ritual ? blue : red, plate.color, $"Live frame for {c.id}");
+                info.Type ^= OcgEraCards.TypeRitual;
+                apply.Invoke(view, new object[] { info, null, null });
+                Assert.AreEqual(ritual ? red : blue, plate.color, $"Changed Ritual flag for {c.id}");
+                info.Type = OcgEraCards.TypeSpell | OcgEraCards.TypeContinuous;
+                apply.Invoke(view, new object[] { info, null, null });
+                Assert.AreEqual(Sample("Spell"), plate.color, $"Spell conversion for {c.id}");
+            }
+            CollectionAssert.AreEquivalent(new[] { 59866, 59867, 59868, 59869, 59567, 59568 }, checkedIds);
+        }
+        finally { Object.DestroyImmediate(canvas); }
+    }
+
     [Test]
     public void DuelCardViewShowsPendulumScalesOnlyInLargeModeForPendulumCards()
     {
         if (OcgLibrary.CardCount == 0)
             OcgLibrary.InitializeDefault(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Data")));
 
-        var template = Resources.Load<prefab_DuelCardView>("Duel/DuelCardView");
-        Assert.IsNotNull(template, "Missing Duel/DuelCardView prefab");
+        var template = CardTemplate();
         foreach (var tr in template.GetComponentsInChildren<Transform>(true))
         {
             foreach (var comp in tr.GetComponents<Component>())
@@ -282,10 +338,8 @@ public sealed class DuelCanvasPrefabChecks
     [Test]
     public void DuelCardViewLargeVariantInsetsApertureBelowHeaderAndWiresSidebars()
     {
-        var small = Resources.Load<prefab_DuelCardView>("Duel/DuelCardView");
-        var large = Resources.Load<prefab_DuelCardView>("Duel/DuelCardView_Large");
-        Assert.IsNotNull(small, "Missing Duel/DuelCardView");
-        Assert.IsNotNull(large, "Missing Duel/DuelCardView_Large");
+        var small = CardTemplate();
+        var large = CardTemplate(true);
 
         var smallAperture = (RectTransform)small.View.transform.Find("Face/Aperture");
         Assert.AreEqual(0f, smallAperture.offsetMax.y, 0.01f, "Small aperture should stay flush with top edge");
@@ -349,7 +403,7 @@ public sealed class DuelCanvasPrefabChecks
         }
 
         // Verify direct prefab/compute references wired on consumers (no Resources.Load).
-        var calc = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Duel/ComboCalculator.prefab")
+        var calc = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/GameLoop/Duel/Board/ComboCalculator.prefab")
             .GetComponent<initScript_DuelCalculator>();
         Assert.IsNotNull(calc.comboResultPrefab, "ComboCalculator.comboResultPrefab");
         Assert.IsNotNull(calc.comboOperationPrefab, "ComboCalculator.comboOperationPrefab");
@@ -359,7 +413,7 @@ public sealed class DuelCanvasPrefabChecks
             .GetComponent<initScript_DeckBuilderLibrary>();
         Assert.IsNotNull(lib.deckEntryPrefab, "prefab_deckSelect.deckEntryPrefab");
 
-        var goals = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Duel/DuelGoals.prefab")
+        var goals = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/GameLoop/Duel/Board/DuelGoals.prefab")
             .GetComponent<initScript_DuelGoals>();
         Assert.IsNotNull(goals.matTexture, "DuelGoals.matTexture");
 
@@ -1081,8 +1135,7 @@ public sealed class DuelCanvasPrefabChecks
         if (OcgLibrary.CardCount == 0)
             OcgLibrary.InitializeDefault(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Data")));
 
-        var template = AssetDatabase.LoadAssetAtPath<prefab_DuelCardView>("Assets/Scenes/GameLoop/Duel/Board/DuelCardView.prefab");
-        Assert.IsNotNull(template, "Missing Assets/Scenes/GameLoop/Duel/Board/DuelCardView.prefab");
+        var template = CardTemplate();
         const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
         var bindMethod = typeof(DuelCardView).GetMethod("Bind", hidden);
         var applyLiveMethod = typeof(DuelCardView).GetMethod("ApplyLiveState", hidden);

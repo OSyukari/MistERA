@@ -6,6 +6,7 @@
         "data": [
           {
             "id": 12001,
+            "eraOutfitTags": ["hayate"],
             "eraocgId": 12001,
             "eraCharacter": "era_duel_2001",
             "eraLinks": [

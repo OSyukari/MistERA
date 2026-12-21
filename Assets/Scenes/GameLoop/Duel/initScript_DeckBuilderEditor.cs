@@ -33,4 +33,6 @@ public sealed class initScript_DeckBuilderEditor : MonoBehaviour
     public scr_SelectableText clearQueryButton;
     public RectTransform catalogPane;
     public RectTransform catalogContent;
+    public RectTransform customCatalog;
+    public RectTransform regularCatalog;
 }

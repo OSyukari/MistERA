@@ -7,7 +7,25 @@
     "raceTemplate": "humanRaceAddon_Magician",
     "Template": {
         "Appearance": "Male",
-        "personalityID": "personality_default"
+        "personalityID": "personality_default",
+        "initialInventory": [
+            {
+                "ID": "clothing_jp_boxer_briefs"
+            },
+            {
+                "ID": "clothing_skin_socks"
+            },
+            {
+                "ID": "clothing_inner_shirt"
+            },
+            {
+                "ID": "clothing_inner_pants"
+            },
+            {
+                "ID": "clothing_jp_casual_sneakers"
+            }
+        ],
+        "Weight": 49
     },
     "Portrait": {
         "portraitPriorityList": [
@@ -22,12 +40,12 @@
                 "Variants": [
                     {
                         "PortraitVariantData": [
-                            "Cards/(75003700)[.](webp|png|jpg)"
+                            "Cards/(33760966|75003700)[.](webp|png|jpg)"
                         ]
                     }
                 ],
                 "icon_path": "eraocg_2235/eraocg_2235_icon.webp",
-                "portrait_path": "Cards/75003700.jpg"
+                "portrait_path": "Cards/33760966.jpg"
             }
         ],
         "globalHandlerIcon": "eraocg_2235/eraocg_2235_icon.webp"

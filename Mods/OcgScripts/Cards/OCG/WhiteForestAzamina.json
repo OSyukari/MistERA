@@ -168,6 +168,7 @@
           },
           {
             "id": 38648860,
+            "eraSourceLinks": [1931],
             "ocgId": 38648860,
             "eraocgId": 11931,
             "category": 805569024,
@@ -518,6 +519,7 @@
           },
           {
             "id": 60145298,
+            "eraSourceLinks": [1921],
             "ocgId": 60145298,
             "eraCharacter": "era_duel_1921",
             "eraGender": "Female",
@@ -590,6 +592,7 @@
           },
           {
             "id": 23151193,
+            "eraSourceLinks": [1920],
             "ocgId": 23151193,
             "eraocgId": 11920,
             "category": 262147,
@@ -1471,6 +1474,7 @@
           },
           {
             "id": 77313225,
+            "eraSourceLinks": [1932],
             "ocgId": 77313225,
             "eraocgId": 41932,
             "category": 16785920,
@@ -1533,6 +1537,7 @@
           },
           {
             "id": 41924516,
+            "eraSourceLinks": [1933],
             "ocgId": 41924516,
             "eraocgId": 41933,
             "category": 26624,
@@ -1717,6 +1722,7 @@
           },
           {
             "id": 5800323,
+            "eraSourceLinks": [1925],
             "ocgId": 5800323,
             "eraocgId": 41925,
             "category": 537133056,
@@ -2065,6 +2071,7 @@
           },
           {
             "id": 85065943,
+            "eraSourceLinks": [1922],
             "ocgId": 85065943,
             "eraocgId": 41922,
             "category": 33816576,

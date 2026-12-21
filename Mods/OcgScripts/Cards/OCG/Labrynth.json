@@ -756,7 +756,8 @@
             ]
           },
           {
-            "id": 81497285, "ocgId": 81497285, "eraocgId": 12110, "category": 33817088,
+            "id": 81497285,
+            "eraSourceLinks": [2110], "ocgId": 81497285, "eraocgId": 12110, "category": 33817088,
             "eraCharacter": "era_duel_2110",
             "eraGender": "Female",
             "alternateArt": [

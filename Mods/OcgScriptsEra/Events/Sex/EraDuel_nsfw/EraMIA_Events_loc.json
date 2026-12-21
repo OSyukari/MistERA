@@ -2,24 +2,24 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
-        "ed_39760_living_part_0": "被加工成MIA能量源件的活体肉块在除外区微微抽搐，源源不断地输出着耻辱的生物电力！",
-        "ed_59760_living_part_0": "MIA捕食者张开冰冷的金属颚爪狠狠撕扯$receiver.firstname$的卡组，将猎物拖入除外区拆解加工！",
-        "ed_59761_living_part_0": "MIA外星生物伸出金属触须扫荡$receiver.firstname$的墓地，将败退的怪兽强行吸走改造为生体零件！",
-        "ed_59762_living_part_0": "MIA终结者的处决红光锁定全场，将$receiver.firstname$的反击彻底抹杀并送入解体流水线！",
-        "ed_79760_torture_process_0": "亿万纳米机械虫顺着皮肤钻入$receiver.firstname$体内疯狂改造神经，将除外区的雌性彻底加工成无意识的活体电池！",
-        "ed_79761_torture_process_0": "金属入侵强袭部队踏平防线，将$receiver.firstname$墓地中的猎物强行铐上冰冷传送带拖往拷问车间！",
-        "ed_99760_torture_process_0": "MIA统治者要塞降下冰冷机械抓手，将$receiver.firstname$一把抓进要塞熔炉改造成凄惨的MIA受害者！",
-        "ed_99761_living_part_0": "MIA自杀炸弹轰然引爆！刺眼的电磁风暴席卷$receiver.firstname$的场地，将防线炸入除外深渊！"
+        "ed_39760_living_part_0": "除外区的能量源件持续榨取$receiver.firstname$的生物电，装置内的躯体随电流不断抽搐。",
+        "ed_59760_living_part_0": "捕食者的引擎轰鸣起来。能量源件从$receiver.firstname$体内榨取电力，供给觉醒的机体。",
+        "ed_59761_living_part_0": "外星生物进入战斗，能量源件里的$receiver.firstname$在抽取能量的电流中颤抖。",
+        "ed_59762_living_part_0": "终结者截断了对方的发动。能量源件再次从$receiver.firstname$体内抽取电力。",
+        "ed_79760_torture_process_0": "纳米机械钻入$receiver.firstname$的体内，把神经接入能量源件的电路。",
+        "ed_79761_torture_process_0": "强袭部队将$receiver.firstname$锁进能量榨取装置，改造成活体电池。",
+        "ed_99760_torture_process_0": "要塞的机械臂抓住$receiver.firstname$，将她改造成新的「MIA•受害者」。",
+        "ed_99761_living_part_0": "修复装置启动，能量源件不断抽取$receiver.firstname$的生物电，为机械残骸供能。"
       },
       "en-us": {
-        "ed_39760_living_part_0": "Processed into an MIA Power Cell in the Banished zone, the living component twitches as it drains bio-power!",
-        "ed_59760_living_part_0": "MIA Predator tears into $receiver.firstname$'s Deck with cold steel jaws, dragging prey off for processing!",
-        "ed_59761_living_part_0": "MIA Alien sweeps metal tendrils through $receiver.firstname$'s GY, harvesting fallen monsters as living parts!",
-        "ed_59762_living_part_0": "MIA Terminator's crimson targeting laser locks on, annihilating $receiver.firstname$'s activation!",
-        "ed_79760_torture_process_0": "Swarms of MIA Nanocells burrow beneath $receiver.firstname$'s skin, converting banished females into living batteries!",
-        "ed_79761_torture_process_0": "Metal Invasion Assault forces storm the field, chaining $receiver.firstname$'s GY cards onto the processing belt!",
-        "ed_99760_torture_process_0": "MIA Overlord Fortress lowers its steel claw, snatching $receiver.firstname$ inside to convert her into an MIA Victim!",
-        "ed_99761_living_part_0": "MIA Suicide Bomb detonates! A blinding EMP blast rips across $receiver.firstname$'s board, banishing her defenses!"
+        "ed_39760_living_part_0": "The banished Power Cell draws electricity from $receiver.firstname$, whose body twitches with each pulse.",
+        "ed_59760_living_part_0": "Predator's engine roars. The Power Cell drains $receiver.firstname$ to fuel the awakened machine.",
+        "ed_59761_living_part_0": "As Alien enters battle, $receiver.firstname$ shudders inside the Power Cell as it draws power.",
+        "ed_59762_living_part_0": "Terminator intercepts the activation. Its Power Cell draws another surge of electricity from $receiver.firstname$.",
+        "ed_79760_torture_process_0": "Nanocells burrow beneath $receiver.firstname$'s skin and link her nerves to the Power Cell's circuits.",
+        "ed_79761_torture_process_0": "The assault unit locks $receiver.firstname$ into an extraction chamber and turns her into a living battery.",
+        "ed_99760_torture_process_0": "The fortress seizes $receiver.firstname$ in its mechanical claws, converting her into a new MIA Victim.",
+        "ed_99761_living_part_0": "The repair system draws power from $receiver.firstname$ inside the Power Cell to restore the wreckage."
       }
     }
   }

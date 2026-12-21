@@ -10,6 +10,7 @@ namespace MistEra.Duels.Ocg
         public uint Code;                        // printed code
         public byte Controller, Location, Sequence, Position;
         public uint CurrentCode;                 // name after code-changing effects (QUERY_ALIAS)
+        public uint ArtOrigin, ArtHost;          // stored identity and optional per-instance variant set
         public uint Type, Level, Rank, Attribute, Race;
         public int Attack, Defense, BaseAttack, BaseDefense;
         public uint Reason;
@@ -35,6 +36,7 @@ namespace MistEra.Duels.Ocg
             Code = 0;
             Controller = Location = Sequence = Position = 0;
             CurrentCode = 0;
+            ArtOrigin = ArtHost = 0;
             Type = Level = Rank = Attribute = Race = 0;
             Attack = Defense = BaseAttack = BaseDefense = 0;
             Reason = 0;
@@ -99,7 +101,8 @@ namespace MistEra.Duels.Ocg
             QueryOwner = 0x40000, QueryStatus = 0x80000, QueryLScale = 0x200000, QueryRScale = 0x400000, QueryLink = 0x800000;
 
         // Everything except QUERY_REASON_CARD.
-        public const uint FullQuery = 0xEFFFFF & ~QueryReasonCard;
+        public const uint QueryEraArt = 0x1000000;
+        public const uint FullQuery = (0xEFFFFF & ~QueryReasonCard) | QueryEraArt;
         // Deck reads only need identity and order.
         public const uint DeckQuery = QueryCode | QueryPosition;
 
@@ -288,7 +291,13 @@ namespace MistEra.Duels.Ocg
             if ((f & QueryStatus) != 0) { c.Status = U32(b, o); o += 4; }
             if ((f & QueryLScale) != 0) { c.LeftScale = U32(b, o); o += 4; }
             if ((f & QueryRScale) != 0) { c.RightScale = U32(b, o); o += 4; }
-            if ((f & QueryLink) != 0) { c.Link = U32(b, o); c.LinkMarker = U32(b, o + 4); }
+            if ((f & QueryLink) != 0) { c.Link = U32(b, o); c.LinkMarker = U32(b, o + 4); o += 8; }
+            // Older plugins echo unknown query bits without writing a payload.
+            if ((f & QueryEraArt) != 0 && o + 8 <= start + I32(b, start))
+            {
+                c.ArtOrigin = U32(b, o);
+                c.ArtHost = U32(b, o + 4);
+            }
             return c;
         }
 

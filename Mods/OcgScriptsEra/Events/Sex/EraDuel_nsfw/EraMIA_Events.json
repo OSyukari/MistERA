@@ -27,23 +27,11 @@
         "TargetValidators": [
           {
             "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
               "receiver"
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -70,16 +58,16 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "none",
                       "com_eraduel_living_part",
                       "1",
                       "false",
-                      "false",
+                      "true",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "39760_MIA・パワーセル.ERB | 生体パーツ"
+                    "_comment_eraocg": "39760_MIA・パワーユニット(トークン).ERB | 生体パーツ 200"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -151,23 +139,11 @@
         "TargetValidators": [
           {
             "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
               "receiver"
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -194,16 +170,16 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "none",
                       "com_eraduel_living_part",
                       "1",
                       "false",
-                      "false",
+                      "true",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "59760_MIA・プレデター.ERB | 生体パーツ"
+                    "_comment_eraocg": "59760_MIA・プレデター.ERB | 生体パーツ 200"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -275,23 +251,11 @@
         "TargetValidators": [
           {
             "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
               "receiver"
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -318,16 +282,16 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "none",
                       "com_eraduel_living_part",
                       "1",
                       "false",
-                      "false",
+                      "true",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "59761_MIA・エイリアン.ERB | 生体パーツ"
+                    "_comment_eraocg": "59761_MIA・エイリアン.ERB | 生体パーツ 200"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -399,23 +363,11 @@
         "TargetValidators": [
           {
             "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
               "receiver"
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -442,16 +394,16 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "none",
                       "com_eraduel_living_part",
                       "1",
                       "false",
-                      "false",
+                      "true",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "59762_MIA・ターミネーター.ERB | 生体パーツ"
+                    "_comment_eraocg": "59762_MIA・ターミネーター.ERB | 生体パーツ 200"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -523,23 +475,11 @@
         "TargetValidators": [
           {
             "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
               "receiver"
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -566,16 +506,16 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "none",
                       "com_eraduel_living_part",
                       "1",
                       "false",
-                      "false",
+                      "true",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "79760_MIA・ナノセル.ERB | 拷問処理"
+                    "_comment_eraocg": "79760_MIA・ナノセル.ERB | 拷問処理 400"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -647,23 +587,11 @@
         "TargetValidators": [
           {
             "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
               "receiver"
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -690,16 +618,16 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "none",
                       "com_eraduel_living_part",
                       "1",
                       "false",
-                      "false",
+                      "true",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "79761_メタル・インベージョン・アサルト.ERB | 拷問処理"
+                    "_comment_eraocg": "79761_メタル・インベード・アーマー強襲.ERB | 拷問処理 400"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -771,18 +699,6 @@
         "TargetValidators": [
           {
             "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
               "receiver"
             ],
             "baseScope": "ScopeWithinRef",
@@ -814,16 +730,16 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "none",
                       "com_eraduel_living_part",
                       "1",
                       "false",
-                      "false",
+                      "true",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "99760_MIA・オーバーロード・フォートレス.ERB | 拷問処理"
+                    "_comment_eraocg": "99760_MIAフォートレス・ドミネーター.ERB | 拷問処理 500"
                   },
                   {
                     "Type": "JumpToLabel",
@@ -895,23 +811,11 @@
         "TargetValidators": [
           {
             "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
               "receiver"
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelOpponent"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -938,16 +842,16 @@
                   {
                     "Type": "ExecuteAPOnSingleChara",
                     "arguments": [
-                      "doer",
                       "receiver",
+                      "none",
                       "com_eraduel_living_part",
                       "1",
                       "false",
-                      "false",
+                      "true",
                       "skip",
                       "full"
                     ],
-                    "_comment_eraocg": "99761_MIA・スーサイドボム.ERB | 生体パーツ"
+                    "_comment_eraocg": "99761_MIA・スーサイド・ボム.ERB | 生体パーツ 200"
                   },
                   {
                     "Type": "JumpToLabel",

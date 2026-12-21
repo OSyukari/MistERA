@@ -564,6 +564,7 @@ namespace MistEra.Duels
                     Modify(target, source, new ModifyAction { change = Change.ProtectDestruction, duration = Duration.UntilLeaves });
                     var cp = cards[target];
                     cp.battleProof = true;
+                    cp.eraTimeStopped = true;
                     cp.eraNoMaterial = true;
                     cards[target] = cp;
                     var btn = catalog.GetDefinition(199602);
@@ -577,6 +578,7 @@ namespace MistEra.Duels
                     if (!Has(target)) return false;
                     var cp = cards[target];
                     cp.battleProof = false;
+                    cp.eraTimeStopped = false;
                     cp.eraNoMaterial = false;
                     cards[target] = cp;
                     Move(source, Z.None, MoveReason.Move);

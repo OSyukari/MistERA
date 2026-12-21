@@ -55,6 +55,13 @@ function c39903.atkop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local bc=Duel.GetAttackTarget()
 	if bc and bc:IsRelateToBattle() and bc:IsFaceup() then
+		-- The combatant's event precedes arousal and the separate counter selection.
+		local code=Era.OriginCode(bc)
+		local action="counter"
+		if c:GetAttack()<bc:GetAttack() then action="counter_weak"
+		elseif code==59791 then action="pulse_v"
+		elseif code==59792 or code==52320 then action="pulse" end
+		Era.Trigger(c,action,bc,0,c)
 		Era.SetAroused(bc,c,nil,false,c)
 	end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_COUNTER)
@@ -62,6 +69,5 @@ function c39903.atkop(e,tp,eg,ep,ev,re,r,rp)
 	local tc=g:GetFirst()
 	if tc then
 		Era.AddAphrodisiacCounter(tc,c,1,c)
-		Era.Trigger(c,"counter",bc or tc,tc:GetCounter(COUNTER_APHRODISIAC),c)
 	end
 end

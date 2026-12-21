@@ -357,8 +357,10 @@ public class RelationshipManager
 
     public void MarkRelationshipCheckPending(Character_Relationship rel)
     {
-        if (rel == null) return;
-        if (!pendingRelationshipChecks.Contains(rel)) pendingRelationshipChecks.Add(rel);
+        // A projected body can be released before the next campaign update.
+        if (rel == null || rel.Manager.ownerRef == rel.TargetID) return;
+        var pending = rel.Manager.pendingRelationshipChecks;
+        if (!pending.Contains(rel)) pending.Add(rel);
     }
 
     /// <summary>
@@ -815,7 +817,10 @@ public class RelationshipManager
         }
     }
 
-    public void IncreaseRelationshipWith(int targetRef, RelationshipScoreType relID, float amount, ExperienceLog exp = null, bool silent= true, bool ignoreOwnerStatus = false, float additiveUnscaledAmount = 0f)
+    internal static float ReactionAmount(float modified, float partnerBonus, bool towardActivator) =>
+        towardActivator ? modified * 0.5f : modified + partnerBonus;
+
+    public void IncreaseRelationshipWith(int targetRef, RelationshipScoreType relID, float amount, ExperienceLog exp = null, bool silent= true, bool ignoreOwnerStatus = false, float additiveUnscaledAmount = 0f, bool towardActivator = false)
     {
         if (targetRef == ownerRef) return;
         if (!ignoreOwnerStatus)
@@ -828,10 +833,11 @@ public class RelationshipManager
             Debug.LogError("IncreaseRelationshipWith NULL TARGET REL from " + ownerRef + " to " + targetRef);
             return;
         }
-        else
-        {
-            if (scr_System_CentralControl.current.LogPrefs.DLog_Relationships) Debug.Log($"{Owner.FirstName} relationship increase {relID}{amount} with {targetRel.Target.FirstName}");
-        }
+        // The relationship already resolves both social identities. Different physical bodies
+        // can represent the same character. Keep the acting body's status modifiers below.
+        int sourceIdentityRef = targetRel.Manager.ownerRef;
+        if (sourceIdentityRef == targetRel.TargetID) return;
+        if (scr_System_CentralControl.current.LogPrefs.DLog_Relationships) Debug.Log($"{Owner.FirstName} relationship increase {relID}{amount} with {targetRel.Target.FirstName}");
 
         var mood = Owner.Stats.Mood == null ? 0 : Owner.Stats.Mood.Severity;
         var stress = Owner.Stats.Stress == null ? 0 : Owner.Stats.Stress.Severity;
@@ -866,7 +872,7 @@ public class RelationshipManager
             if (currentAttitude != null) amount = currentAttitude.ApplyAmplification(relID, amount);
         }
         // Resolve the legacy delta against the old state first; the small interaction bonus is never scaled.
-        amount += additiveUnscaledAmount;
+        amount = ReactionAmount(amount, additiveUnscaledAmount, towardActivator);
         if (amount == 0) return;
 
         float StoredValue() => relID switch
@@ -882,7 +888,7 @@ public class RelationshipManager
         targetRel.ModRelationValue(relID, amount, silent);
 
         float applied = StoredValue() - before;
-        if (exp != null && applied != 0) exp.AddRelations(ownerRef, targetRef, relID, applied);
+        if (exp != null && applied != 0) exp.AddRelations(sourceIdentityRef, targetRel.TargetID, relID, applied);
 
         RegisterAttitudeDelta(relID, targetRel, amount);
     }
@@ -1136,6 +1142,8 @@ public class RelationshipManager
     public Character_Relationship PeekRelationshipWith(Character_Trainable c)
     {
         if (c == null || c.RefID < 0) return null;
+        if (owner?.DuelIdentity is Character_Trainable identity) return identity.Relationships.PeekRelationshipWith(c.SocialIdentity);
+        c = c.SocialIdentity;
         return relationships.TryGetValue(c.RefID, out var rel) ? rel : null;
     }
 
@@ -1161,12 +1169,15 @@ public class RelationshipManager
     public Character_Relationship FindRelationshipWith(int charaRef)
     {
         if (charaRef < 0) return null;
+        if (owner?.DuelIdentity is Character_Trainable identity) return identity.Relationships.FindRelationshipWith(charaRef);
         if (relationships.TryGetValue(charaRef, out var rel)) return rel;
-        else return MakeRelationshipWith(scr_System_CampaignManager.current.FindInstanceByID(charaRef));
+        return FindRelationshipWith(scr_System_CampaignManager.current.FindInstanceByID(charaRef));
     }
     public Character_Relationship FindRelationshipWith(Character_Trainable c)
     {
         if (c == null || c.RefID < 0) return null;
+        if (owner?.DuelIdentity is Character_Trainable identity) return identity.Relationships.FindRelationshipWith(c.SocialIdentity);
+        c = c.SocialIdentity;
         if (relationships.TryGetValue(c.RefID, out var rel)) return rel;
         else return MakeRelationshipWith(c);
     }

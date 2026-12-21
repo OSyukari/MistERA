@@ -217,6 +217,7 @@ public partial class EvaluationPackage : I_ResultStorage
     {
         get
         {
+            if (p?.MachineControlledDoer == true) return 100;
             if (forcedResponse_doer >= Memory_Response.Accept) return 100;
             if (forcedResponse_doer != Memory_Response.None) return 0;
             return requestRate;
@@ -500,8 +501,12 @@ public partial class EvaluationPackage : I_ResultStorage
         UtilityEX.GetInteractionTagsFrom(Doer, Receiver, targetCOM, VariantID, ref extraDoerTags, ref extraCOMTags, ref extraReceiverTags);
         UtilityEX.GetJobInteractionTagsFrom(Doer, Receiver, targetCOM, this.job, ref extraDoerTags, ref extraCOMTags, ref extraReceiverTags);
         InvalidateTagCache();
+        doerHasPermission = true;
+        receiverHasPermission = true;
+        hasPermission = true;
         CalculateRequestRate();
         CalculateResponseRate();
+        ApplyForcedPermissionRapeTags();
 
         return true;
     }
@@ -509,7 +514,42 @@ public partial class EvaluationPackage : I_ResultStorage
 
 
     public bool hasPermission = true;
+    bool doerHasPermission = true;
+    bool receiverHasPermission = true;
     public int RecentRefusalPenalty = 0;
+
+    static bool IsAlteredMindstate(Character_Trainable actor, COM com)
+    {
+        if (actor?.Stats == null) return false;
+        return actor.Stats.isConsciousnessUnconscious || actor.isTimeStopped
+            || (com != null && com.comTags.Contains("hypnotised"));
+    }
+
+    // Event-forced sex (ForceAccept without SkipPermissions): if a conscious, un-hypnotized
+    // participant lacks required permission, tag the act as rape so fear, pride, memory and
+    // nonconsent first-experience hooks fire without changing the forced acceptance itself.
+    void ApplyForcedPermissionRapeTags()
+    {
+        if (p == null || !p.ForceAccept || p.SkipPermissions || hasPermission) return;
+        if (targetCOM == null || !(p is ActionPackage_Sex || targetCOM.comTags.Contains("sex")) || Doer == null || Receiver == null || Doer == Receiver) return;
+
+        bool changed = false;
+        if (!receiverHasPermission && !IsAlteredMindstate(Receiver, targetCOM))
+        {
+            if (!extraReceiverTags.Contains("raped")) extraReceiverTags.Add("raped");
+            if (!extraDoerTags.Contains("rapist")) extraDoerTags.Add("rapist");
+            if (!extraCOMTags.Contains("rape")) extraCOMTags.Add("rape");
+            changed = true;
+        }
+        if (!doerHasPermission && !IsAlteredMindstate(Doer, targetCOM))
+        {
+            if (!extraDoerTags.Contains("raped")) extraDoerTags.Add("raped");
+            if (!extraReceiverTags.Contains("rapist")) extraReceiverTags.Add("rapist");
+            if (!extraCOMTags.Contains("rape")) extraCOMTags.Add("rape");
+            changed = true;
+        }
+        if (changed) InvalidateTagCache();
+    }
 
     // Orifice body tag -> derived acceptance stat set by the penetrated side's current stimulation level.
     static readonly (string bodyTag, string statID)[] PenetrationAcceptanceStats =
@@ -647,7 +687,7 @@ public partial class EvaluationPackage : I_ResultStorage
     {
         bool forcedSelf = Package != null && Package.isForced
             && (Package.forcedByDoerRefusal
-                ? (isDoer && Doer == self && target == p.Master)
+                ? (isDoer && Doer == self && target == p.WillingnessMaster)
                 : (!isDoer && Receiver == self));
         isThreat = isThreat || forcedSelf;
 
@@ -714,7 +754,7 @@ public partial class EvaluationPackage : I_ResultStorage
         // Receiver always, or the Doer only when this check is Doer's willingness toward the Master (i.e. Doer
         // is being ordered, not acting on their own initiative toward the Receiver) - addiction skills represent
         // the skill owner's own craving to receive/experience something, not a reason to act on someone else.
-        if (!isDoer || (p.Master != null && target == p.Master))
+        if (!isDoer || (p.WillingnessMaster != null && target == p.WillingnessMaster))
         {
             copy.bonus += self.Skills.GetRelevantSkills(isDoer ? DoerSelfTag : ReceiverSelfTag, isDoer ? ReceiverTargetTag : DoerTargetTag, copy, true);
         }
@@ -749,12 +789,12 @@ public partial class EvaluationPackage : I_ResultStorage
     {
         if (Receiver != null)
         {
-            Modifiers m1 = CalculateWillingness(false, Receiver, p.Master, isThreat);
+            Modifiers m1 = CalculateWillingness(false, Receiver, p.WillingnessMaster, isThreat);
             Modifiers m2 = CalculateWillingness(false, Receiver, Doer, isThreat);
             //CalculateAcceptance(ref receiver, ref p.Master, out r1, isThreat);
             //CalculateAcceptance(ref receiver, ref doer, out r2, isThreat);
 
-            if (p.Master != null && m1.RateValue > m2.RateValue)
+            if (p.WillingnessMaster != null && m1.RateValue > m2.RateValue)
             {
                 this.modifiers.MergeModifiers(m1);
                 responseRate = m1.RateValue;
@@ -769,18 +809,21 @@ public partial class EvaluationPackage : I_ResultStorage
                 RecentRefusalPenalty = m2.RecentRefusalPenalty;
             }
 
-            hasPermission = m2.hasPermission;
+            receiverHasPermission = m2.hasPermission;
+            hasPermission = doerHasPermission && receiverHasPermission;
 
             attitudeRate_neg_receiver = Math.Min(m1.attitudeRate_neg, m2.attitudeRate_neg);
             attitudeRate_pos_receiver = Math.Min(m1.attitudeRate_pos, m2.attitudeRate_pos);
 
-            if (scr_System_CampaignManager.current.DebugMode) tooltip.Add("EVP Response rate: master[" + (p.Master == null ? "null" : p.Master.RefID) + "] doer[" + (Doer == null ? "null" : Doer.RefID) + "] receiver[" + (Receiver == null ? "null" : Receiver.RefID) + $"] Receiver->Master[{m1.RateValue}] Receiver->Doer[{m2.RateValue}] final[{responseRate}]");
+            if (scr_System_CampaignManager.current.DebugMode) tooltip.Add("EVP Response rate: master[" + (p.WillingnessMaster == null ? "null" : p.WillingnessMaster.RefID) + "] doer[" + (Doer == null ? "null" : Doer.RefID) + "] receiver[" + (Receiver == null ? "null" : Receiver.RefID) + $"] Receiver->Master[{m1.RateValue}] Receiver->Doer[{m2.RateValue}] final[{responseRate}]");
 
         }
         else
         {
             responseRate = 100;
             responseRateFloor = 0;
+            receiverHasPermission = true;
+            hasPermission = doerHasPermission;
         }
     }
 
@@ -802,8 +845,28 @@ public partial class EvaluationPackage : I_ResultStorage
     /// <param name="requestRate"></param>
     protected void CalculateRequestRate(bool isThreat = false)
     {
+        // Simulate the doer's willingness only for this AP. Do not enqueue permission
+        // requests or initiated grants. The receiver still goes through CalculateResponseRate.
+        if (p.MachineControlledDoer)
+        {
+            requestRate = 100;
+            requestRateFloor = RecentRefusalPenalty = 0;
+            attitudeRate_neg_doer = attitudeRate_pos_doer = 0;
+            if (Receiver == null)
+            {
+                doerHasPermission = true;
+                hasPermission = true;
+            }
+            else if (!p.SkipPermissions)
+            {
+                var perm = new Modifiers();
+                ApplyPermissionRules(perm, true, Doer, Receiver);
+                doerHasPermission = perm.hasPermission;
+            }
+            return;
+        }
 
-        Modifiers m1 = CalculateWillingness(true, Doer, p.Master, isThreat);
+        Modifiers m1 = CalculateWillingness(true, Doer, p.WillingnessMaster, isThreat);
         // CalculateWillingness(target: null) short-circuits to an automatic RateValue=100 (no relationship to
         // check against) - correct when there's truly nobody to ask (no Receiver, no Master), but when a real
         // Master is ordering the Doer, that automatic 100 must not be allowed to compete against m1: it always
@@ -811,10 +874,11 @@ public partial class EvaluationPackage : I_ResultStorage
         // silently bypassing the Master-ordered obedience/addiction-skill check for any Receiver-less command
         // (e.g. masturbation) every time, whether or not a Master was involved.
         Modifiers m2 = Receiver != null ? CalculateWillingness(true, Doer, Receiver, isThreat) : null;
+        doerHasPermission = m2 == null ? true : m2.hasPermission;
 
         if (m2 == null)
         {
-            bool masterOrdered = p.Master != null && p.Master != Doer;
+            bool masterOrdered = p.WillingnessMaster != null && p.WillingnessMaster != Doer;
             if (masterOrdered)
             {
                 this.modifiers.MergeModifiers(m1);
@@ -844,7 +908,7 @@ public partial class EvaluationPackage : I_ResultStorage
             RecentRefusalPenalty = m2.RecentRefusalPenalty;
         }
 
-        if (scr_System_CampaignManager.current.DebugMode) tooltip.Add("EVP Request rate: master[" + (p.Master == null ? "null" : p.Master.RefID) + "] doer[" + (Doer == null ? "null" : Doer.RefID) + "] receiver[" + (Receiver == null ? "null" : Receiver.RefID) + $"] Doer->Master[{m1.RateValue}] Doer->Receiver[{(m2 == null ? "N/A" : m2.RateValue.ToString())}] final[{requestRate}]");
+        if (scr_System_CampaignManager.current.DebugMode) tooltip.Add("EVP Request rate: master[" + (p.WillingnessMaster == null ? "null" : p.WillingnessMaster.RefID) + "] doer[" + (Doer == null ? "null" : Doer.RefID) + "] receiver[" + (Receiver == null ? "null" : Receiver.RefID) + $"] Doer->Master[{m1.RateValue}] Doer->Receiver[{(m2 == null ? "N/A" : m2.RateValue.ToString())}] final[{requestRate}]");
         //if (requestRate == 95 && (p.Master == null || p.Master == doer)) requestRate = 100;  // if no master involved, skip)
 
         attitudeRate_neg_doer = m2 == null ? m1.attitudeRate_neg : Math.Min(m1.attitudeRate_neg, m2.attitudeRate_neg);
@@ -972,7 +1036,10 @@ public partial class EvaluationPackage : I_ResultStorage
             if (Package is ActionPackage_Sex)
             {
                 //Debug.Log($"sexcom! {targetCOM.ID} is psex ? {(pSex == null ? "null" : "exist")} variantID {(pSex == null ? "null" : pSex.COMVariantID)}");
-                Fuck_2(m,null, Doer, targetCOM, Receiver == null ? Doer : Receiver, pSex.isStrongPenetration || pSex.targetCOM.variants[pSex.COMVariantID].setForce, response);
+                if (targetCOM is COM_MadMachine machine)
+                    ExecuteMadMachine(m, machine);
+                else
+                    Fuck_2(m,null, Doer, targetCOM, Receiver == null ? Doer : Receiver, pSex.isStrongPenetration || pSex.targetCOM.variants[pSex.COMVariantID].setForce, response);
                 if (pairDCFailed) ApplyFailedPenetrationRelationship(m);
             }
             else
@@ -1025,9 +1092,12 @@ public partial class EvaluationPackage : I_ResultStorage
                 if (hasPermission) att = (Memory_Attitude)Math.Min((int)(att+1), (int)Memory_Attitude.Love);
                 else att = (Memory_Attitude)Math.Max((int)(att - 1), (int)Memory_Attitude.Hate);
 
-                var memInst2 = new MemInstance(new List<int>() { entry.targetRef }, new List<string>() { "important" }, "", -1, -1, false, Memory_Response.Accept, att,
+                int partner = entry.targetRef;
+                if (partner >= 0 && Package?.DuelProjection == true)
+                    partner = scr_System_CampaignManager.current.FindInstanceByID(partner)?.SocialIdentity.RefID ?? partner;
+                var memInst2 = new MemInstance(new List<int>() { partner }, new List<string>() { "important" }, "", -1, -1, false, Memory_Response.Accept, att,
                     unawareReason != BodyInternal_Instance.UnawareReason.None ? entry.body.UnawareExperienceDesc : entry.body.FirstExperienceDesc);
-                var mem = entry.body.Owner.Memory.AddEntry(memInst2, new List<string>() { "important" }, -2, true);
+                var mem = entry.body.Owner.SocialIdentity.Memory.AddEntry(memInst2, new List<string>() { "important" }, -2, true);
             }
             else
             {
@@ -1143,7 +1213,7 @@ public partial class EvaluationPackage : I_ResultStorage
         // A Doer acting on their own (no Master, or Master == Doer) at rate 100 ignores an injected Refuse. A
         // Master-ordered Doer at rate 100 (restrained/cannotRefuse/...) must still honor it, so it falls
         // through to the epjson branch below - except in the LLMOutcomeMode hard-gate modes, where 100 wins.
-        bool masterOrdered = p.Master != null && p.Master != Doer;
+        bool masterOrdered = p.WillingnessMaster != null && p.WillingnessMaster != Doer;
         bool injectedRefuse = epjson != null && epjson.command_result != Memory_Response.None && epjson.command_result < Memory_Response.Accept;
         bool hardGates = LLMOutcomeRules.RespectsHardGates(epjson);
         bool injectOverridesMax = masterOrdered && injectedRefuse && !hardGates;
@@ -1537,7 +1607,8 @@ public partial class EvaluationPackage : I_ResultStorage
 
     public void ApplyPersonalityMods()
     {
-        if (_doerAcceptanceMods == null)
+        bool controlled = p?.MachineControlledDoer == true;
+        if (!controlled && _doerAcceptanceMods == null)
         {
             _doerAcceptanceMods = new List<PersonalityAcceptanceMod>();
             if (Doer != null)
@@ -1552,7 +1623,8 @@ public partial class EvaluationPackage : I_ResultStorage
                 Doer.Relationships.Personality.CollectApplicableAcceptanceMods(Doer, true, Receiver, this, ref tooltip, _doerAcceptanceMods, Doer.FactionManager.CurrentActiveMemberType?.AcceptanceMods, doerLocaleMemberType?.AcceptanceMods, Doer.FactionManager.CurrentActiveActivity?.AcceptanceMods, doerQuestMods);
             }
         }
-        foreach (var mod in _doerAcceptanceMods) mod.Apply(this, Doer, Receiver);
+        if (!controlled)
+            foreach (var mod in _doerAcceptanceMods) mod.Apply(this, Doer, Receiver);
 
         if (Receiver != null)
         {
@@ -1607,7 +1679,7 @@ public partial class EvaluationPackage : I_ResultStorage
 
         // Master asks the doer, including commands with a receiver; the doer asks the receiver.
         // Resolve each side independently, but never accumulate bonuses from multiple participants or executions.
-        int doerBonus = BonusFor(Master, Doer);
+        int doerBonus = BonusFor(p.WillingnessMaster, Doer);
         if (doerBonus != 0) AddAcceptanceModifier(true, "Activity companion", doerBonus);
         int receiverBonus = BonusFor(Doer, Receiver);
         if (receiverBonus != 0) AddAcceptanceModifier(false, "Activity companion", receiverBonus);
@@ -1658,7 +1730,7 @@ public partial class EvaluationPackage : I_ResultStorage
                 if (message != null) responses.Add(message);
             }
 
-            if (Doer.isSleeping && injectRel != null && injectRel.Owner == Doer)
+            if (!p.MachinePossession && Doer.isSleeping && injectRel != null && injectRel.Owner == Doer)
             {
                 s3 = Doer.Relationships.GetKOJOMessage("DisruptSleep", injectRel);
                 //s3 = Doer.Relationships.GetKOJOMessage Doer.Relationships.Personality.GetKOJOMessage("DisruptSleep", injectRel);
@@ -2029,7 +2101,8 @@ public partial class EvaluationPackage : I_ResultStorage
         var responses = new List<KojoCollector>();
         if (targetCOM == null || Response < Memory_Response.Accept) return responses;
 
-        if (Doer != null && Doer.RefID != 0 && Doer.Relationships.Personality.HasCommandKojo(targetCOM, VariantID, "_After"))
+        if (Doer != null && Doer.RefID != 0 &&
+            (p.MachinePossession ? p.MachineVoice : Doer.Relationships.Personality)?.HasCommandKojo(targetCOM, VariantID, "_After") == true)
         {
             var kol = new KojoCollector(Doer, targetCOM.ID, "_After");
             kol.LoadEP(this, Receiver != null ? Receiver : Doer);
@@ -2371,7 +2444,7 @@ public partial class EvaluationPackage : I_ResultStorage
         return true;
     }
 
-    private void Penetrate(MessageCollect m,float baseStrength,  bool isReceiverFucked, ref List<BodyInternal_Instance> history, ref int fuckerPleasure, ref int fuckedPleasure, BodyInternal_Instance fucker, BodyInternal_Instance fucked, bool isForce = false, float fuckerDepthReduction = 0)
+    private void Penetrate(MessageCollect m,float baseStrength,  bool isReceiverFucked, ref List<BodyInternal_Instance> history, ref int fuckerPleasure, ref int fuckedPleasure, BodyInternal_Instance fucker, BodyInternal_Instance fucked, bool isForce = false, float fuckerDepthReduction = 0, float extraPain = 0)
     {
         List<string> s = new List<string>();
 
@@ -2478,7 +2551,7 @@ public partial class EvaluationPackage : I_ResultStorage
             Stimulate(m,isReceiverFucked ? true : false, ref fuckerTags, targetCOM, VariantID, ref fuckerPleasure, fucker, fucked.Owner, fuckerPl, fucked, fuckerPn, expansion);
             fuckerStimulated = true;
         }
-        if (fucked.canBeStimulated) Stimulate(m,isReceiverFucked ? false : true, ref fuckedTags, targetCOM, VariantID, ref fuckedPleasure, fucked, fucker.Owner, fuckedPl, fucker, fuckedPn + failedDCPain, expansion);
+        if (fucked.canBeStimulated) Stimulate(m,isReceiverFucked ? false : true, ref fuckedTags, targetCOM, VariantID, ref fuckedPleasure, fucked, fucker.Owner, fuckedPl, fucker, fuckedPn + failedDCPain + extraPain, expansion);
         else if (history.Count <= 1 && fucked.Owner != null && fucked.Owner != fucker.Owner)
             UtilityEX.CheckExperienceGainNoStimulate(fucked.Owner, 1, !isReceiverFucked, fuckedTags, isReceiverFucked ? DoerTargetTag : ReceiverTargetTag, m.exp);
         if (history.Count <= 1 && fucker.HasTraces && fucked.canContain && (!fucked.IsLiquidSealed || (p is ActionPackage_ItemSex itemSexLube && itemSexLube.ExemptsOccupiedOrgan(fucked))))
@@ -2564,7 +2637,7 @@ public partial class EvaluationPackage : I_ResultStorage
             s.Add(fucked.DisplayName + " cannot be penetrated or not force fucking, skipping depth check");
         }
 
-        s.Add("Final Resolution :" + (fucker == null ? "" : "Fucker " + fucker.Owner.FirstName + " pleasure [" + fucker.Owner.Stats.SexStimulation.Severity + "]") + " Fucked " + fucked.Owner.FirstName + " pleasure [" + fucked.Owner.Stats.SexStimulation.Severity + "]");
+        s.Add("Final Resolution :" + (fucker?.Owner == null ? "" : "Fucker " + fucker.Owner.FirstName + " pleasure [" + fucker.Owner.Stats.SexStimulation.Severity + "]") + " Fucked " + fucked.Owner.FirstName + " pleasure [" + fucked.Owner.Stats.SexStimulation.Severity + "]");
         if (scr_System_CentralControl.current.LogPrefs.DLog_Training) Debug.Log(String.Join("\n",s));
 
         //message.AddMessage(s);
@@ -2723,15 +2796,37 @@ public partial class EvaluationPackage : I_ResultStorage
         // the package's own keys ($name$ = the item used, $furniture$...) - the bare command name would leave them in the text
         string loggedComName = com.Replace(com.DisplayName(variantID));
         if (Package != null) loggedComName = Package.keyReplace(loggedComName);
-        logExps.Add(new DelayedExpLogging( body, source.RefID,  sourceBody == null ? source.FirstName : sourceBody.DisplayNameFull, com.ID, loggedComName,
-                                targetCOM.comTags, sourceBody == null ? null : sourceBody.Base.tags )
-        { targetActorName = source.FirstName, targetPartID = sourceBody == null ? "" : sourceBody.baseID, comVariant = variantID });
+        // The machine's tool has no character owner. A non-contact pulse has
+        // neither an actor nor a contact surface to record as a first partner.
+        if (source != null || sourceBody != null)
+        {
+            string name = source?.FirstName ?? sourceBody.DisplayName;
+            logExps.Add(new DelayedExpLogging(body, source?.RefID ?? -1,
+                sourceBody == null || source == null ? name : sourceBody.DisplayNameFull,
+                com.ID, loggedComName, targetCOM.comTags, sourceBody?.Base.tags)
+            { targetActorName = name, targetPartID = sourceBody?.baseID ?? "", comVariant = variantID });
+        }
+
+        bool saturated = false;
+        if (com is COM_MadMachine { action: 10 })
+        {
+            // The laser tops up the final value after local modifiers and the
+            // organ's pain deduction. Only the actual gain earns experience.
+            float gap = COM_MadMachine.LaserGain(body.Owner.Stats, body.Sensitivity);
+            saturated = gap <= 0;
+            pleasure = saturated ? 0 : gap + 2 * pain;
+        }
 
         var summaryStimulation = string.IsNullOrEmpty(body.Sensitivity) ? null : body.Owner.Stats.GetStatusByStringMatch(body.Sensitivity);
         float summaryPleasureBefore = summaryStimulation?.StoredSeverity ?? 0;
         float summaryPainBefore = body.Owner.Stats.GetStatusByStringMatch("chara_status_pain_sex")?.StoredSeverity ?? 0;
         double summaryGrossPleasure = pleasure; // the organ then subtracts pain from it (non-maso: pleasure -= pain * 2)
-        body.Stimulate(ref ownerTags, ref pleasureTotal,ref pleasure, ref pain);
+        if (!saturated) body.Stimulate(ref ownerTags, ref pleasureTotal,ref pleasure, ref pain);
+        else
+        {
+            ownerTags.AddRange(body.Base.tags);
+            ownerTags.Add(body.Sensitivity);
+        }
         double summaryPainDeduction = Math.Max(0, summaryGrossPleasure - pleasure);
 
         if (sourceBody != null && (!sourceBody.IsArtificial || sourceBody.canContain)) body.LogLastInteractedRef(sourceBody);
@@ -2800,6 +2895,7 @@ public partial class EvaluationPackage : I_ResultStorage
 
     public void ModRelationshipResult(MessageCollect m,Character_Relationship rel, RelationshipScoreType type, int value)
     {
+        if (Package?.DuelProjection == true && rel.Owner.RefID == rel.TargetID) return;
         m.exp.AddRelations(rel.Owner.RefID, rel.TargetID, type, value);
         rel.ModRelationValue(type, value, true);
     }
@@ -2878,6 +2974,7 @@ public partial class EvaluationPackage : I_ResultStorage
         Utility.DistinctInPlace(kol.TargetTags);
         kol.expLog = expLog;
 
+        if (partner == null && !string.IsNullOrEmpty(exp.targetName)) kol.targetNameOverride = exp.targetName;
         kol = owner.Relationships.GetKOJOMessage_Suffix(kol);
         if (kol != null) kol.SetVisibleToAll();
         return kol;

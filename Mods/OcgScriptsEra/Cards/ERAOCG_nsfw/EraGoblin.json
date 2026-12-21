@@ -201,6 +201,7 @@
           },
           {
             "id": 39652,
+            "eraEquipTargetTags": ["naked", "restrained", "goblin_captive"],
             "eraocgId": 39652,
             "name": "ゴブリン調教部隊",
             "type": "Effect Monster",
@@ -353,6 +354,7 @@
           },
           {
             "id": 59650,
+            "eraEquippedCardTags": ["restrained", "goblin_captive"],
             "eraocgId": 59650,
             "name": "ゴブリン・アルファ",
             "type": "Fusion Monster",
@@ -432,6 +434,7 @@
           },
           {
             "id": 59651,
+            "eraEquippedCardTags": ["restrained", "goblin_captive"],
             "eraocgId": 59651,
             "name": "ゴブリンズ・クラウド",
             "type": "Link Monster",
@@ -552,6 +555,7 @@
           },
           {
             "id": 59652,
+            "eraOutfitTags": ["goblin_princess"],
             "eraocgId": 59652,
             "name": "プリンセス・ゴブリン",
             "type": "XYZ Monster",
@@ -676,6 +680,7 @@
           },
           {
             "id": 59655,
+            "eraOutfitTags": ["goblin_rider"],
             "eraocgId": 59655,
             "references": {
               "tags": [
@@ -757,6 +762,8 @@
           },
           {
             "id": 66676,
+            "eraCharacter": "era_duel_1930",
+            "eraOutfitTags": ["goblin"],
             "eraocgId": 66676,
             "name": "ゴブリン・アステーリャ",
             "type": "Effect Monster",
@@ -951,6 +958,7 @@
           },
           {
             "id": 79653,
+            "eraEquipTargetTags": ["restrained"],
             "eraocgId": 79653,
             "name": "ゴブリンライダーズ・レインズ",
             "type": "Spell Card",

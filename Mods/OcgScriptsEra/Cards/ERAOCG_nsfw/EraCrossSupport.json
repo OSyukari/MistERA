@@ -1,0 +1,200 @@
+{
+  "Cards": {
+    "modules": {
+      "EraCrossSupport": {
+        "order": 350,
+        "data": [
+          {
+            "id": 59540,
+            "eraocgId": 59540,
+            "name": "Parasite Queen",
+            "type": "Fusion Monster",
+            "tags": [
+              "Parasite",
+              "Seedbed",
+              "E.R.A"
+            ],
+            "archetype": "Parasite",
+            "race": "Insect",
+            "attribute": "DARK",
+            "level": 8,
+            "atk": 1800,
+            "def": 2500,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion"
+            },
+            "desc": "1 female monster + 1 Level 2 “Parasite” monster\nMust be Special Summoned from the Extra Deck by Fusion Summon or by Tributing “Dark Parasite Fusioner” you control and 1 female monster other than “Parasite Queen” from either field as material. ① On the field, also has its female material’s name. ② If Special Summoned, you can equip up to 3 “Parasite” monsters from your Deck or GY to this card. ③ Gains 300 ATK for each “Parasite” Monster Card on your field and in your GY except “Parasite Queen”. ④ Once per turn (Quick Effect), if equipped with a “Parasite” Monster Card, you can target 1 face-up opposing monster. Take control of it and equip 1 “Parasite” Monster Card from your Spell & Trap Zone to it.",
+            "abilities": []
+          },
+          {
+            "id": 31056,
+            "eraocgId": 31056,
+            "name": "Gray Love Doll Slime Egg",
+            "type": "Effect Monster",
+            "tags": [
+              "GrayLoveDoll",
+              "Graydle",
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "GrayLoveDoll",
+            "race": "Elemental",
+            "attribute": "WATER",
+            "level": 2,
+            "atk": 0,
+            "def": 200,
+            "tuner": true,
+            "desc": "Can be treated as a non-Tuner for a Synchro Summon. Each effect once per turn per name. ① Reveal this card in your hand. Shuffle 1 “Gray Love Doll” card from your hand into the Deck, then you can Special Summon 1 “Graydle” monster except “Gray Love Doll Slime Egg” from your hand, Deck or GY. ② If destroyed and sent to the GY, you can return 1 card from either field or GY to the hand.",
+            "abilities": []
+          },
+          {
+            "id": 39682,
+            "eraocgId": 39682,
+            "name": "Bacterian Tentacle",
+            "type": "Effect Monster",
+            "tags": [
+              "Bacterian",
+              "Tentacle",
+              "DiceRoll",
+              "E.R.A"
+            ],
+            "archetype": "Bacterian",
+            "race": "Scaled Beast",
+            "attribute": "DARK",
+            "level": 3,
+            "atk": 1000,
+            "def": 2000,
+            "eraEquipTargetTags": [
+              "tentacle"
+            ],
+            "desc": "① When an opponent’s monster declares an attack while this card is face-up in your Spell & Trap Zone, you can roll a die. On a 1 or 2, negate the attack. ② When this monster declares an attack on a female monster or is targeted for an attack by one, you can equip this card to 1 monster your opponent controls with that female monster’s name. ③ While you control at least 2 face-up “Bacterian Tentacle” cards, all monsters on the field lose 300 ATK/DEF.",
+            "abilities": []
+          },
+          {
+            "id": 39550,
+            "eraocgId": 39550,
+            "name": "Anusphere – Tenta Tail",
+            "type": "Effect Monster",
+            "tags": [
+              "Anusphere",
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "Anusphere",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "level": 1,
+            "atk": 400,
+            "def": 200,
+            "tuner": true,
+            "typeline": [
+              "Union",
+              "Effect"
+            ],
+            "eraEquipTargetTags": [
+              "tentacle",
+              "a_toy"
+            ],
+            "desc": "① Only 1 “Anusphere – Tenta Tail” can be face-up on the field. ② During your Main Phase, equip this card from your hand or GY to a face-up gendered monster you control. If you control none, Special Summon 1 female monster from your GY in Attack Position and equip this card to it instead. ③ The equipped monster cannot be used as Fusion, Synchro, Xyz or Link Material unless it is a “Gusto” monster or has Anal Sensitivity rank 3 or higher. ④ Once per turn per name, during your Main Phase, you can Special Summon this equipped card in Attack Position. The former equipped monster’s ATK becomes 0 and this card takes its Level, if any.",
+            "abilities": []
+          },
+          {
+            "id": 59560,
+            "eraocgId": 59560,
+            "name": "Seedbed Princess",
+            "type": "Synchro Monster",
+            "tags": [
+              "Anusphere",
+              "Tentacle",
+              "Seedbed",
+              "E.R.A"
+            ],
+            "archetype": "Anusphere",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 8,
+            "atk": 1800,
+            "def": 1600,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "generatedCards": [
+              159560
+            ],
+            "desc": "1 Level 7 or lower “Anusphere” Tuner + 1+ female non-Tuners\nOnly 1 “Seedbed Princess” can be face-up on the field. Each of ①② once per turn per name. ① During your Main Phase, you can Tribute this card to add 1 random genderless monster from your Deck to your hand, then shuffle 1 card from your hand into the Deck. ② If Special Summoned from the GY, you can banish 1 female monster from your opponent’s Deck or Extra Deck, then Special Summon 1 “Seedbed Token” (Fiend/DARK/Level 1/ATK 50/DEF 0) to their field in Defense Position. It copies the banished monster’s name and identity and cannot be used as Fusion, Synchro, Xyz or Link Material. ③ Your opponent’s female monsters can attack directly. When they declare a direct attack, halve their ATK until the end of the Damage Step.",
+            "abilities": []
+          },
+          {
+            "id": 159560,
+            "eraocgId": 159560,
+            "name": "Seedbed Token",
+            "type": "Token",
+            "tags": [
+              "Seedbed",
+              "E.R.A"
+            ],
+            "archetype": "Seedbed",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "level": 1,
+            "atk": 50,
+            "def": 0,
+            "eraGender": "Female",
+            "desc": "Copies the banished monster’s name and identity. Cannot be used as Fusion, Synchro, Xyz or Link Material. Disappears when it leaves the field.",
+            "abilities": []
+          },
+          {
+            "id": 79702,
+            "eraocgId": 79702,
+            "name": "Painting of the Slime Demon",
+            "type": "Spell Card",
+            "tags": [
+              "EraPainting",
+              "Slime",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Continuous",
+            "desc": "Each effect once per turn per name. ① Special Summon this card as an Effect Monster (Fiend/WATER/Level 5/ATK 1900/DEF 1900), then you can place 1 female card from either GY face-up as a Seedbed in its owner’s Spell & Trap Zone. This monster also takes that card’s name. ② During your Main Phase, send 1 Seedbed you control to the GY and if you do, destroy 1 card in your opponent’s Spell & Trap Zone.",
+            "abilities": []
+          },
+          {
+            "id": 99710,
+            "eraocgId": 99710,
+            "name": "Painting of the Tentacle Princess",
+            "type": "Trap Card",
+            "tags": [
+              "EraPainting",
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "EraPainting",
+            "race": "Continuous",
+            "desc": "Each effect once per turn per name. ① During either Main Phase, Special Summon this card as an Effect Monster (Fiend/DARK/Level 2/ATK 700/DEF 700), then you can place 1 female card from your Deck or 1 face-up female monster your opponent controls as a face-up Seedbed in your Spell & Trap Zone. This monster also takes that card’s name and gains ATK equal to its original Level × 200. ② During your Main Phase, send 1 Seedbed from your Spell & Trap Zone to the GY to place this monster face-up in your Spell & Trap Zone, then add 1 “Painting” Spell/Trap that cannot Special Summon itself as a monster from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79920,
+            "eraocgId": 79920,
+            "name": "Tentacle Suit.alc",
+            "type": "Spell Card",
+            "tags": [
+              "DotAlc",
+              "Tentacle",
+              "E.R.A"
+            ],
+            "archetype": "DotAlc",
+            "race": "Equip",
+            "eraEquipTargetTags": [
+              "tentacle"
+            ],
+            "desc": "Equip only to a female monster. ① Each time an opponent’s activated effect resolves, the equipped monster loses 500 ATK (gains 500 instead if it is a “.alc” or “Tentacle” monster). Then, if its ATK is 0, place it face-up as a Seedbed in its owner’s Spell & Trap Zone. ② Once per turn per name, if your opponent Special Summons while you control a “.alc” or “Tentacle” monster, you can target 1 face-up female monster on the field and equip this card from your GY to it.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

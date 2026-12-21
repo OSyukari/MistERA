@@ -1,5 +1,6 @@
 --ィークギア・ドリルバイブゴーレム (MadMachine Drill Vibe Golem)
 function c39901.initial_effect(c)
+	Era.MachineEnd(c)
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	--Keep MadMachine setcode even when storing a captured character's name
 	local e0=Effect.CreateEffect(c)

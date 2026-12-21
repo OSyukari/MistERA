@@ -99,7 +99,6 @@ function s.negop(e,tp,eg,ep,ev,re,r,rp)
 end
 function s.efop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
-	Era.Trigger(c,"summon",nil,0,c)
 	if Duel.GetFlagEffect(tp,id)==0 then
 		Duel.RegisterFlagEffect(tp,id,0,0,1)
 		--All monsters on field become Futanari
@@ -123,6 +122,7 @@ function s.efop(e,tp,eg,ep,ev,re,r,rp)
 		e3:SetOperation(s.negop)
 		Duel.RegisterEffect(e3,tp)
 	end
+	Era.Trigger(c,"summon",nil,0,c)
 	--Both players SS as many ERA or gendered monsters as possible (effects negated)
 	for _,p in ipairs({tp,1-tp}) do
 		for i=1,5 do

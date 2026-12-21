@@ -95,18 +95,658 @@ SET_DIACTORUS=0x1e7          --獄徒 (official OCG Diactorus setcode)
 SET_MEDIUS=0x1e8             --メディウス (official OCG Medius setcode)
 SET_SEX_PATRON=0xe1a         --性獄神 (ERA Sex-Patron archetype)
 SET_SEX_PATRON_DUELIST=0xe1b --性獄神の決闘者 (ERA Sex-Patron Duelist archetype: 666, 42504)
+SET_KAIJU=0xd3 --坏兽 (official OCG setcode)
+SET_STEELSWARM=0x100a --侵入魔鬼 (official OCG setcode)
+SET_EYESRESTRICT=0x1110 --眼纳祭神 (official OCG setcode)
 SET_TEARLAMENTS=0x181        --ティアラメンツ (official OCG Tearlaments setcode)
 SET_WATERKIN=0xe2d           --水眷 (ERA Waterkin umbrella archetype)
 SET_JOY_SONG_WATERKIN=0x1e2d --歡歌水眷 (ERA Joy-Song Waterkin, counts as SET_WATERKIN)
 SET_LEWD_SONG_WATERKIN=0x2e2d --淫歌水眷 (ERA Lewd-Song Waterkin, counts as SET_WATERKIN)
 SET_WATERKIN_LEWDGEAR=0x3e2d --水眷淫装 (ERA Waterkin Lewdgear, counts as SET_WATERKIN)
 SET_PINZHEN=0xe2e            --嬪鎮 / 嫔镇 (ERA Pinzhen archetype)
+SET_ECM=0xe37                --エンコーメイト / 援交伴侣 (ERA EcM archetype)
+SET_DUELIST=0xe38            --決闘者 / 决斗者 (ERA Duelist tag)
+SET_DARK_MAGICIAN_GIRL=0x30a2
+SET_MAGICIAN_GIRL=0x20a2
+SET_GAGAGA=0x54
+SET_ONOMAT=0x13a
+TYPE_HYPERDIMENSION=0x8000000
+SET_ROGUE=0xe40
+SET_GRENDIOS=0x1e40
+SET_SLAVELSWARM=0xe41
+SET_CAPTIVELSWARM=0xe42
+SET_ILLUSION_EYES=0xe43
+SET_TRIP_AROMA=0xe44
+SET_ILLUSIONIST=0xe45
+SET_INFESTATION=0x65
+SET_MILLENNIUM_OCG=0x1ae
+SET_CONSTELLAR=0x53
+SET_HOLSTEIN=0xe46
+SET_KAIKANJU=0xe47
+SET_KAIKAN_MAIDEN=0xe48
+SET_WINDA=0xe49
+SET_ARIEL=0xe4a
+SET_EMILIA=0xe4b
+SET_RABBIT=0xe4c
+SET_KAIKAN_WINGS=0xe4d
+SET_BEWITCHMENT=0xe4e
+SET_MAPPO_U=0xe4f
+SET_SPELL_COUNTER=0xe50
+SET_CROWLEY=0xe51
+SET_SLACKER_MAGICIAN=0xe52
+SET_AKASHIC=0xe53
+SET_POSEIDRA=0xe54
+SET_ANCIENT_FAIRY=0xe55
+SET_CRIMSON_DRAGON=0xe56
+SET_PSY_FRAME_DRIVER=0xe57
+SET_POT=0xe58
+SET_FOUR_HEAVENLY_DRAGONS=0xe59
+SET_ANTI_KAIJU=0xe5a
+SET_DUEL_DRAGON=0xe5b
+SET_GIZMEK=0xe5c
+SET_EYES_OF_BLUE=0xe5d
+SET_ATLANTIS=0xe5e
+SET_LIGHT_AND_DARKNESS_RITUAL=0xe5f
+SET_LEGENDARY_DRAGON=0xe60
+SET_EVOL=0xe61
+SET_HORUS=0x19d
+SET_ROLAND=0x148
+SET_DARK_MAGICIAN=0x10a2
+SET_FABLED=0x35
+SET_SYNCHRO=0x17
+SET_XYZ=0x73
+SET_CYBER_DRAGON=0x1093
+SET_DDD=0x10af
+SET_FORBIDDEN=0x11d
+SET_ROSE_DRAGON=0x1123
+SET_RITUAL_BEAST=0xb5
+SET_MULCHARMY=0x1b2
+SET_SABER=0xd
+SET_BLACKWING=0x33
+SET_SHARK=0x1b8
+SET_FROG=0x12
+SET_RED_DRAGON_ARCHFIEND=0x1045
+SET_VISAS=0x198
+SET_GAIA_THE_FIERCE_KNIGHT=0xbd
+SET_MECHA_PHANTOM_BEAST=0x101b
+SET_BLUE_EYES_WHITE_DRAGON=0xe62
 SET_LUST_CARVING=0xe2f       --刻淫 (ERA Lust-Carving archetype)
 SET_PARASITE=0xe30           --パラサイト (ERA Parasite archetype)
 SET_NINJA=0x2b               --忍者 (official OCG Ninja setcode)
 SET_MACHINA=0x36             --マシンナーズ (official OCG Machina setcode)
 SET_VAMPIRE=0x8e             --ヴァンパイア (official OCG Vampire setcode)
 SET_MALISS=0x1bf             --M∀LICE (official OCG Maliss setcode)
+SET_TENTACLE=0xe31           --触手 (ERA Tentacle archetype)
+SET_SLIME=0xe32              --スライム (ERA Slime archetype)
+SET_ORC=0xe33                --オーク (ERA Orc archetype)
+-- MIA main-deck Machines share the same summon triggers and two-card recovery.
+Era.MIA={}
+local mia=Era.MIA
+function mia.darkMachine(c)
+	return c:IsType(TYPE_MONSTER) and c:IsRace(RACE_MACHINE) and c:IsAttribute(ATTRIBUTE_DARK)
+end
+function mia.lockMachines(c,tp)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD)
+	e:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+	e:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+	e:SetTargetRange(1,0)
+	e:SetTarget(function(_,tc) return not tc:IsRace(RACE_MACHINE) end)
+	e:SetReset(RESET_PHASE+PHASE_END)
+	Duel.RegisterEffect(e,tp)
+end
+function mia.deploy(c,id,condition,limit)
+	local e=Effect.CreateEffect(c)
+	e:SetCategory(CATEGORY_SPECIAL_SUMMON)
+	e:SetType(EFFECT_TYPE_IGNITION)
+	e:SetRange(LOCATION_HAND)
+	if limit then e:SetCountLimit(1,id) end
+	e:SetCondition(condition)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
+			and e:GetHandler():IsCanBeSpecialSummoned(e,0,tp,false,false) end
+		Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,e:GetHandler(),1,tp,LOCATION_HAND)
+	end)
+	e:SetOperation(function(e,tp)
+		local tc=e:GetHandler()
+		if tc:IsRelateToEffect(e) and Duel.GetLocationCount(tp,LOCATION_MZONE)>0 then
+			Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)
+		end
+	end)
+	c:RegisterEffect(e)
+end
+function mia.onSummon(c,key,filter,mill)
+	local category=mill and CATEGORY_TOGRAVE or CATEGORY_TOHAND+CATEGORY_SEARCH
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+	e:SetProperty(EFFECT_FLAG_DELAY)
+	e:SetCategory(category)
+	e:SetCode(EVENT_SUMMON_SUCCESS)
+	e:SetCountLimit(1,key)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.IsExistingMatchingCard(filter,tp,LOCATION_DECK,0,1,nil) end
+		Duel.SetOperationInfo(0,mill and CATEGORY_TOGRAVE or CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK)
+	end)
+	e:SetOperation(function(e,tp)
+		Duel.Hint(HINT_SELECTMSG,tp,mill and HINTMSG_TOGRAVE or HINTMSG_ATOHAND)
+		local g=Duel.SelectMatchingCard(tp,filter,tp,LOCATION_DECK,0,1,1,nil)
+		if #g==0 then return end
+		if mill then Duel.SendtoGrave(g,REASON_EFFECT)
+		elseif Duel.SendtoHand(g,nil,REASON_EFFECT)>0 then Duel.ConfirmCards(1-tp,g) end
+	end)
+	c:RegisterEffect(e)
+	local sp=e:Clone()
+	sp:SetCode(EVENT_SPSUMMON_SUCCESS)
+	c:RegisterEffect(sp)
+end
+function mia.recycle(c,id)
+	local function filter(tc) return mia.darkMachine(tc) and tc:IsAbleToDeck() end
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
+	e:SetCategory(CATEGORY_TODECK+CATEGORY_DAMAGE+CATEGORY_DRAW)
+	e:SetCode(EVENT_PHASE+PHASE_END)
+	e:SetRange(LOCATION_GRAVE)
+	e:SetCountLimit(1,id+200000)
+	e:SetCondition(function(e,tp) return Duel.GetFieldGroupCount(tp,0,LOCATION_REMOVED)>0 end)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		local tc=e:GetHandler()
+		if chk==0 then return tc:IsAbleToDeck() and Duel.IsPlayerCanDraw(tp,1)
+			and Duel.IsExistingMatchingCard(filter,tp,LOCATION_GRAVE,0,1,tc) end
+		Duel.SetOperationInfo(0,CATEGORY_TODECK,tc,2,tp,LOCATION_GRAVE)
+		Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,tp,300)
+		Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,1)
+	end)
+	e:SetOperation(function(e,tp)
+		local tc=e:GetHandler()
+		if not tc:IsRelateToEffect(e) or not tc:IsAbleToDeck() then return end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
+		local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(filter),tp,LOCATION_GRAVE,0,1,1,tc)
+		if #g==0 then return end
+		g:AddCard(tc)
+		if Duel.SendtoDeck(g,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)==2
+			and g:FilterCount(Card.IsLocation,nil,LOCATION_DECK+LOCATION_EXTRA)==2 then
+			Duel.Damage(tp,300,REASON_EFFECT)
+			Duel.Draw(tp,1,REASON_EFFECT)
+		end
+	end)
+	c:RegisterEffect(e)
+end
+-- Only prevent a moved card's own trigger for this move. Its other effects
+-- (including ignition effects in the GY or continuous banished effects) survive.
+function mia.suppressMove(e,tp,event)
+	local block=Effect.CreateEffect(e:GetHandler())
+	block:SetType(EFFECT_TYPE_FIELD)
+	block:SetCode(EFFECT_CANNOT_ACTIVATE)
+	block:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+	block:SetTargetRange(1,1)
+	block:SetValue(function(_,re)
+		return re:GetCode()==event and re:GetHandler():GetReasonEffect()==e
+	end)
+	block:SetReset(RESET_PHASE+PHASE_END)
+	Duel.RegisterEffect(block,tp)
+end
+function mia.detach(e,tp,eg,ep,ev,re,r,rp,chk)
+	if chk==0 then return e:GetHandler():CheckRemoveOverlayCard(tp,1,REASON_COST) end
+	e:GetHandler():RemoveOverlayCard(tp,1,1,REASON_COST)
+end
+function mia.recoverXyz(c,id,summon)
+	local function filter(tc,e,tp)
+		if not mia.darkMachine(tc) then return false end
+		if summon then return tc:IsCanBeSpecialSummoned(e,0,tp,false,false) end
+		return tc:IsAbleToHand()
+	end
+	local category=summon and CATEGORY_SPECIAL_SUMMON or CATEGORY_TOHAND
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
+	e:SetCategory(CATEGORY_TOEXTRA+CATEGORY_DAMAGE+category)
+	e:SetCode(EVENT_PHASE+PHASE_END)
+	e:SetRange(LOCATION_GRAVE)
+	e:SetCountLimit(1,id+100000)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return e:GetHandler():IsAbleToExtra()
+			and (not summon or Duel.GetLocationCount(tp,LOCATION_MZONE)>0)
+			and Duel.IsExistingMatchingCard(filter,tp,LOCATION_DECK,0,1,nil,e,tp) end
+		Duel.SetOperationInfo(0,CATEGORY_TOEXTRA,e:GetHandler(),1,tp,LOCATION_GRAVE)
+		Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,tp,300)
+		Duel.SetOperationInfo(0,category,nil,1,tp,LOCATION_DECK)
+	end)
+	e:SetOperation(function(e,tp)
+		local tc=e:GetHandler()
+		if not tc:IsRelateToEffect(e) or Duel.SendtoDeck(tc,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)==0
+			or not tc:IsLocation(LOCATION_EXTRA) then return end
+		Duel.Damage(tp,300,REASON_EFFECT)
+		if summon and Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return end
+		Duel.Hint(HINT_SELECTMSG,tp,summon and HINTMSG_SPSUMMON or HINTMSG_ATOHAND)
+		local g=Duel.SelectMatchingCard(tp,filter,tp,LOCATION_DECK,0,1,1,nil,e,tp)
+		if #g==0 then return end
+		if summon then Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)
+		elseif Duel.SendtoHand(g,nil,REASON_EFFECT)>0 then Duel.ConfirmCards(1-tp,g) end
+	end)
+	c:RegisterEffect(e)
+end
+function mia.powerCell(tc)
+	return tc:IsFaceup() and tc:IsCode(39760)
+end
+function mia.drain(c,tp)
+	local cells=Duel.GetMatchingGroup(mia.powerCell,tp,0,LOCATION_REMOVED,nil)
+	for cell in aux.Next(cells) do
+		if Era.OriginCode(cell)~=39760 then Era.Trigger(c,"living_part",cell,200,cell) end
+	end
+end
+function mia.awake(e)
+	return e:GetHandler():GetFlagEffect(39761)>0
+end
+function mia.xyz(c,id,rank)
+	aux.AddXyzProcedure(c,mia.darkMachine,rank,2)
+	c:EnableReviveLimit()
+	-- The source writes the same persistent state for the three-monster
+	-- threshold and Victim's rank-up, even if the count later falls.
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e:SetRange(LOCATION_MZONE)
+	e:SetCode(EVENT_ADJUST)
+	e:SetCondition(function(e,tp)
+		return not mia.awake(e) and Duel.IsExistingMatchingCard(function(tc)
+			return tc:IsFaceup() and tc:IsType(TYPE_MONSTER)
+		end,tp,0,LOCATION_REMOVED,3,nil)
+	end)
+	e:SetOperation(function(e)
+		e:GetHandler():RegisterFlagEffect(39761,RESET_EVENT+RESETS_STANDARD,0,1)
+	end)
+	c:RegisterEffect(e)
+	mia.recoverXyz(c,id,rank==5)
+	if rank==4 then
+		local battle=Effect.CreateEffect(c)
+		battle:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+		battle:SetCode(EVENT_BATTLE_START)
+		battle:SetCondition(mia.awake)
+		battle:SetOperation(function(e,tp) mia.drain(e:GetHandler(),tp) end)
+		c:RegisterEffect(battle)
+	end
+end
+function mia.banishGrave(e,tp,onlyMonsters)
+	local g=Duel.GetMatchingGroup(aux.NecroValleyFilter(function(tc)
+		return (not onlyMonsters or tc:IsType(TYPE_MONSTER)) and tc:IsAbleToRemove()
+	end),tp,0,LOCATION_GRAVE,nil)
+	if #g==0 then return end
+	mia.suppressMove(e,tp,EVENT_REMOVE)
+	if #g>3 then
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
+		g=g:Select(tp,3,3,nil)
+	end
+	Duel.Remove(g,POS_FACEUP,REASON_EFFECT)
+end
+-- Reconstruction changes printed identity, unlike effects borrowing a name.
+-- Restore the represented actor after the old card effects have been cleared.
+function mia.convert(tc,code)
+	local original,owner=Era.OriginCode(tc),Era.OriginOwner(tc)
+	if not tc:ReconstructMIA(code) then return false end
+	Era.SetOrigin(tc,original,owner)
+	return true
+end
+function mia.convertible(tc)
+	return tc:IsFaceup() and not tc:IsType(TYPE_TOKEN) and not tc:IsCode(39760)
+		and Era.IsFemale(tc)
+end
+function mia.process(c,id)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_IGNITION)
+	e:SetRange(LOCATION_GRAVE)
+	e:SetCountLimit(1,id+100000)
+	e:SetCondition(function(e,tp)
+		return Duel.IsExistingMatchingCard(mia.convertible,tp,0,LOCATION_REMOVED,1,nil)
+	end)
+	e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return e:GetHandler():IsAbleToDeckAsCost() end
+		Duel.SendtoDeck(e:GetHandler(),nil,SEQ_DECKBOTTOM,REASON_COST)
+	end)
+	e:SetOperation(function(e,tp)
+		local g=Duel.GetMatchingGroup(mia.convertible,tp,0,LOCATION_REMOVED,nil)
+		for tc in aux.Next(g) do
+			if not tc:IsImmuneToEffect(e) and mia.convert(tc,39760) then
+				Era.Trigger(e:GetHandler(),"torture_process",tc,400,tc)
+			end
+		end
+	end)
+	c:RegisterEffect(e)
+end
+SET_MIA=0xe34                --MIA (ERA MIA archetype)
+SET_SEALED_TOYS=0xe35        --封淫具 (ERA Sealed Lewd Toys archetype)
+SET_SUGAR_RUSH=0xe36         --シュガーラッシュ (ERA Sugar Rush archetype)
+SET_TRAP_HOLE=0x4c
+SET_SEEDBED=0xe39
+SET_ERA_PAINTING=0xe3a
+SET_DOT_ALC=0xe3b
+SET_ANUSPHERE=0xe3c
+SET_GRAY_LOVE_DOLL=0xe3d
+SET_BACTERIAN=0xe3e
+SET_GUSTO=0x10
+Era.Toys={}
+do
+	local T=Era.Toys
+	function T.isToy(c)
+		local code=c:GetOriginalCode()
+		return code>=79640 and code<=79644
+	end
+	function T.count(tp,distinct)
+		local g=Duel.GetMatchingGroup(function(c) return c:IsFaceup() and T.isToy(c) end,tp,LOCATION_ONFIELD,0,nil)
+		if distinct then return g:GetClassCount(Card.GetOriginalCode) end
+		return g:GetCount()
+	end
+	function T.active(e)
+		return Duel.IsExistingMatchingCard(function(c)
+			return c:IsFaceup() and c:IsSetCard(SET_SEALED_TOYS) and c:IsType(TYPE_EFFECT) and not T.isToy(c)
+		end,e:GetHandlerPlayer(),LOCATION_MZONE,0,1,nil)
+	end
+	local events={"gag","milker","clit_sucker","vibrator","anal_plug"}
+	function T.react(c,phase)
+		if not c:IsFaceup() or not c:IsLocation(LOCATION_ONFIELD) or c:IsDisabled() then return end
+		local tp=c:GetControler()
+		local n=T.count(tp,true)
+		local copies=1
+		if phase then
+			copies=copies+Duel.GetMatchingGroupCount(function(tc)
+				return tc:IsCode(39607) and tc:IsFaceup() and not tc:IsDisabled()
+			end,tp,LOCATION_MZONE,0,nil)
+		end
+		for i=1,copies do Era.Trigger(c,events[c:GetOriginalCode()-79639],nil,n) end
+	end
+	function T.init(c)
+		local a=Effect.CreateEffect(c)
+		a:SetType(EFFECT_TYPE_ACTIVATE)
+		a:SetCode(EVENT_FREE_CHAIN)
+		a:SetOperation(function(e) if e:GetHandler():IsRelateToEffect(e) then T.react(e:GetHandler()) end end)
+		c:RegisterEffect(a)
+		for _,phase in ipairs({PHASE_BATTLE_START,PHASE_MAIN2,PHASE_END}) do
+			local e=Effect.CreateEffect(c)
+			e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+			e:SetRange(LOCATION_ONFIELD)
+			e:SetCode(EVENT_PHASE_START+phase)
+			e:SetOperation(function(e) T.react(e:GetHandler(),true) end)
+			c:RegisterEffect(e)
+		end
+	end
+	function T.once(c,kind,event,condition,operation)
+		T.init(c)
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_FIELD+kind)
+		e:SetCode(event)
+		e:SetRange(LOCATION_ONFIELD)
+		e:SetCondition(function(e,...)
+			return e:GetHandler():GetFlagEffect(c:GetOriginalCode())==0 and T.active(e) and condition(e,...)
+		end)
+		e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+			if chk==0 then return true end
+			c:RegisterFlagEffect(c:GetOriginalCode(),RESET_EVENT+RESETS_STANDARD+RESET_MSCHANGE,0,1)
+		end)
+		e:SetOperation(operation)
+		c:RegisterEffect(e)
+	end
+	function T.searchable(c,except)
+		return c:IsSetCard(SET_SEALED_TOYS) and not c:IsCode(except) and c:IsAbleToHand()
+	end
+	function T.search(tp,except,loc)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+		local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(T.searchable),tp,loc,0,1,1,nil,except)
+		if Duel.SendtoHand(g,nil,REASON_EFFECT)>0 then Duel.ConfirmCards(1-tp,g) end
+	end
+end
+
+Era.Sugar={}
+do
+	local S=Era.Sugar
+	function S.treat(c)
+		return c:IsSetCard(SET_SUGAR_RUSH) and (c:IsType(TYPE_QUICKPLAY) or c:IsType(TYPE_TRAP))
+	end
+	function S.trip(c) return c:IsCode(79684,79685,79686) end
+	function S.search(tp,loc,filter)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+		local function valid(c) return filter(c) and c:IsAbleToHand() end
+		local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(valid),tp,loc,0,1,1,nil)
+		if Duel.SendtoHand(g,nil,REASON_EFFECT)==0 then return false end
+		Duel.ConfirmCards(1-tp,g)
+		return true
+	end
+	local HAPPY=0x1e08
+	local PLAYER=179680
+	function S.player(p) return Duel.GetFlagEffectLabel(p,PLAYER) or 0 end
+	function S.change(p,n)
+		if Duel.GetFlagEffect(p,PLAYER)==0 then Duel.RegisterFlagEffect(p,PLAYER,0,0,1,0) end
+		Duel.SetFlagEffectLabel(p,PLAYER,math.max(0,S.player(p)+n))
+	end
+	function S.total(p) return S.player(p)+Duel.GetCounter(p,LOCATION_ONFIELD,LOCATION_ONFIELD,HAPPY) end
+	function S.marked(c) return c:IsFaceup() and c:GetCounter(HAPPY)>0 end
+	function S.apply(e,tc,code,reset)
+		local m=Effect.CreateEffect(e:GetHandler())
+		m:SetType(EFFECT_TYPE_SINGLE)
+		m:SetCode(code)
+		m:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+		m:SetReset(reset)
+		tc:RegisterEffect(m)
+	end
+	function S.disable(e,tc,reset)
+		Duel.NegateRelatedChain(tc,RESET_TURN_SET)
+		S.apply(e,tc,EFFECT_DISABLE,reset)
+		S.apply(e,tc,EFFECT_DISABLE_EFFECT,reset)
+	end
+	function S.spawn(e,tp,n)
+		for i=1,n do
+			if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0
+				or not Duel.IsPlayerCanSpecialSummonMonster(tp,179680,0,TYPE_MONSTER+TYPE_NORMAL+TYPE_TOKEN,0,0,1,RACE_FAIRY,ATTRIBUTE_DARK)
+				or not Duel.SelectYesNo(tp,aux.Stringid(179680,0)) then return end
+			local token=Duel.CreateToken(tp,179680)
+			if Duel.SpecialSummon(token,0,tp,tp,false,false,POS_FACEUP)==0 then return end
+			local def=Effect.CreateEffect(e:GetHandler())
+			def:SetType(EFFECT_TYPE_SINGLE)
+			def:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+			def:SetRange(LOCATION_MZONE)
+			def:SetCode(EFFECT_UPDATE_DEFENSE)
+			def:SetValue(function(e) return 300*S.player(1-e:GetHandlerPlayer()) end)
+			def:SetReset(RESET_EVENT+RESETS_STANDARD)
+			token:RegisterEffect(def)
+			local rep=Effect.CreateEffect(e:GetHandler())
+			rep:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+			rep:SetCode(EFFECT_DESTROY_REPLACE)
+			rep:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+				if chk==0 then return S.player(1-tp)>0 and token:IsReason(REASON_BATTLE+REASON_EFFECT) and not token:IsReason(REASON_REPLACE) end
+				return Duel.SelectYesNo(tp,aux.Stringid(179680,1))
+			end)
+			rep:SetOperation(function(_,tp) S.change(1-tp,-1) end)
+			rep:SetReset(RESET_EVENT+RESETS_STANDARD)
+			token:RegisterEffect(rep)
+		end
+	end
+	function S.extraSummon(e,tp)
+		local function filter(c)
+			return c:IsSetCard(SET_SUGAR_RUSH) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+				and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0
+		end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+		local tc=Duel.SelectMatchingCard(tp,filter,tp,LOCATION_EXTRA,0,1,1,nil):GetFirst()
+		return tc and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0
+	end
+	function S.redraw(p)
+		local g=Duel.GetFieldGroup(p,LOCATION_HAND,0)
+		if g:GetCount()==0 then return end
+		Duel.SendtoDeck(g,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
+		local n=g:FilterCount(Card.IsLocation,nil,LOCATION_DECK)
+		if n>0 then Duel.Draw(p,n,REASON_EFFECT) end
+	end
+	function S.lock(e,p,code,filter)
+		local m=Effect.CreateEffect(e:GetHandler())
+		m:SetType(EFFECT_TYPE_FIELD)
+		m:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+		m:SetCode(code)
+		m:SetTargetRange(0,1)
+		if code==EFFECT_CANNOT_ACTIVATE then m:SetValue(filter)
+		elseif filter then m:SetTarget(filter) end
+		m:SetReset(RESET_PHASE+PHASE_END)
+		Duel.RegisterEffect(m,p)
+	end
+	function S.init(c,player,monster)
+		local a=Effect.CreateEffect(c)
+		a:SetType(EFFECT_TYPE_ACTIVATE)
+		a:SetCode(EVENT_FREE_CHAIN)
+		a:SetCountLimit(1,c:GetOriginalCode()+EFFECT_COUNT_CODE_OATH)
+		a:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+			if chk==0 then return true end
+			local useMonster=Duel.IsExistingMatchingCard(Card.IsFaceup,tp,0,LOCATION_MZONE,1,nil)
+				and Duel.SelectOption(tp,aux.Stringid(c:GetOriginalCode(),0),aux.Stringid(c:GetOriginalCode(),1))==1
+			e:SetLabel(useMonster and 1 or 0)
+			if useMonster then
+				Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FACEUP)
+				local tc=Duel.SelectMatchingCard(tp,Card.IsFaceup,tp,0,LOCATION_MZONE,1,1,nil):GetFirst()
+				tc:CreateEffectRelation(e)
+				e:SetLabelObject(tc)
+			end
+		end)
+		a:SetOperation(function(e,tp)
+			local tc
+			if e:GetLabel()==1 then
+				tc=e:GetLabelObject()
+				if not tc:IsRelateToEffect(e) or not tc:IsControler(1-tp) or not tc:IsFaceup()
+					or not tc:IsLocation(LOCATION_MZONE) or tc:IsImmuneToEffect(e) then return end
+				tc:ReleaseEffectRelation(e)
+				tc:EnableCounterPermit(HAPPY,LOCATION_MZONE)
+				if not tc:IsCanAddCounter(HAPPY,1) then return end
+				Era.Trigger(c,"sugar_drug",tc,tc:GetCounter(HAPPY)+1)
+				if not tc:AddCounter(HAPPY,1) then return end
+			else S.change(1-tp,1) end
+			Duel.Recover(1-tp,100*S.total(1-tp),REASON_EFFECT)
+			if Duel.SelectYesNo(tp,aux.Stringid(c:GetOriginalCode(),2)) then
+				if tc then monster(e,tp,tc) else player(e,tp,S.player(1-tp)) end
+			end
+		end)
+		c:RegisterEffect(a)
+	end
+	function S.friend(c) return c:IsFaceup() and c:IsCode(179680) end
+	function S.noMaterial(c,reset,condition)
+		for _,code in ipairs({EFFECT_CANNOT_BE_FUSION_MATERIAL,EFFECT_CANNOT_BE_SYNCHRO_MATERIAL,
+				EFFECT_CANNOT_BE_XYZ_MATERIAL,EFFECT_CANNOT_BE_LINK_MATERIAL}) do
+			local e=Effect.CreateEffect(c)
+			e:SetType(EFFECT_TYPE_SINGLE)
+			e:SetCode(code)
+			e:SetValue(1)
+			if condition then
+				e:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+				e:SetRange(LOCATION_MZONE)
+				e:SetCondition(condition)
+			else
+				e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+				e:SetReset(reset)
+			end
+			c:RegisterEffect(e)
+		end
+	end
+	function S.extra(c,operation,count)
+		c:EnableReviveLimit()
+		for _,code in ipairs({EFFECT_CANNOT_BE_BATTLE_TARGET,EFFECT_CANNOT_BE_EFFECT_TARGET}) do
+			local e=Effect.CreateEffect(c)
+			e:SetType(EFFECT_TYPE_SINGLE)
+			e:SetRange(LOCATION_MZONE)
+			e:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+			e:SetCode(code)
+			e:SetCondition(function(e) return Duel.IsExistingMatchingCard(S.friend,e:GetHandlerPlayer(),LOCATION_MZONE,0,1,nil) end)
+			e:SetValue(1)
+			c:RegisterEffect(e)
+		end
+		S.noMaterial(c,nil,function(e)
+			return not Duel.IsExistingMatchingCard(function(tc) return tc:IsFaceup() and tc:IsCode(79684) end,
+				e:GetHandlerPlayer(),LOCATION_FZONE,0,1,nil)
+		end)
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_QUICK_O)
+		e:SetRange(LOCATION_MZONE)
+		e:SetCode(EVENT_CHAINING)
+		e:SetCondition(function(e,tp,eg,ep,ev,re) return re:IsHasType(EFFECT_TYPE_ACTIVATE) and S.treat(re:GetHandler()) end)
+		if count then e:SetCountLimit(1,count) end
+		e:SetOperation(operation)
+		c:RegisterEffect(e)
+	end
+end
+
+function Era.IsSeedbed(c)
+	return (not c:IsLocation(LOCATION_ONFIELD) or c:IsFaceup()) and c:IsSetCard(SET_SEEDBED)
+end
+function Era.MarkSeedbed(c)
+	if not c:IsLocation(LOCATION_ONFIELD) or not c:IsFaceup() then return false end
+	if not c:IsSetCard(SET_SEEDBED) then
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_SINGLE)
+		e:SetCode(EFFECT_ADD_SETCODE)
+		e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+		e:SetValue(SET_SEEDBED)
+		e:SetReset(RESET_EVENT+RESETS_STANDARD)
+		c:RegisterEffect(e)
+	end
+	return true
+end
+function Era.PlaceSeedbed(c,tp,p)
+	p=p or tp
+	if Duel.GetLocationCount(p,LOCATION_SZONE)<=0 or not c:IsCanBePlacedOnField(p)
+		or not Duel.MoveToField(c,tp,p,LOCATION_SZONE,POS_FACEUP,true) then return false end
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetCode(EFFECT_CHANGE_TYPE)
+	e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+	e:SetValue(TYPE_SPELL+TYPE_CONTINUOUS)
+	e:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_MSCHANGE-RESET_TURN_SET)
+	c:RegisterEffect(e)
+	return Era.MarkSeedbed(c)
+end
+-- Painting Spells and Traps that become monsters and take a Seedbed's identity.
+function Era.PaintingActivation(c,code,attribute,lv,stat,princess)
+	local e=Effect.CreateEffect(c)
+	e:SetDescription(aux.Stringid(code,0))
+	e:SetType(EFFECT_TYPE_ACTIVATE)
+	e:SetCode(EVENT_FREE_CHAIN)
+	e:SetCategory(CATEGORY_SPECIAL_SUMMON)
+	e:SetCountLimit(1,code)
+	if princess then e:SetCondition(function() return Duel.IsMainPhase() end) end
+	local function canSummon(tp)
+		return Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and Duel.IsPlayerCanSpecialSummonMonster(tp,code,
+			SET_ERA_PAINTING,TYPE_MONSTER+TYPE_EFFECT,stat,stat,lv,RACE_FIEND,attribute)
+	end
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return canSummon(tp) end
+		Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
+	end)
+	local own,opp=princess and LOCATION_DECK or LOCATION_GRAVE,princess and LOCATION_MZONE or LOCATION_GRAVE
+	local function eligible(tc,tp,e)
+		local p=princess and tp or tc:GetOwner()
+		return Era.IsFemale(tc) and (not tc:IsLocation(LOCATION_MZONE) or tc:IsFaceup())
+			and not tc:IsImmuneToEffect(e) and tc:IsCanBePlacedOnField(p) and Duel.GetLocationCount(p,LOCATION_SZONE)>0
+	end
+	local filter=princess and eligible or aux.NecroValleyFilter(eligible)
+	e:SetOperation(function(e,tp)
+		if not c:IsRelateToEffect(e) or not canSummon(tp) then return end
+		c:AddMonsterAttribute(TYPE_EFFECT,attribute,RACE_FIEND,lv,stat,stat)
+		if Duel.SpecialSummon(c,0,tp,tp,true,false,POS_FACEUP)==0
+			or not Duel.IsExistingMatchingCard(filter,tp,own,opp,1,nil,tp,e)
+			or not Duel.SelectYesNo(tp,aux.Stringid(code,0)) then return end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOFIELD)
+		local tc=Duel.SelectMatchingCard(tp,filter,tp,own,opp,1,1,nil,tp,e):GetFirst()
+		if not tc then return end
+		local name,level,origin,owner=tc:GetCode(),tc:GetOriginalLevel(),Era.OriginCode(tc),Era.OriginOwner(tc)
+		if not Era.PlaceSeedbed(tc,tp,princess and tp or tc:GetOwner()) then return end
+		Era.Trigger(c,"painting_capture",tc,300)
+		local reset=RESET_EVENT+RESETS_STANDARD+RESET_MSCHANGE
+		Era.SetOrigin(c,origin,owner,reset)
+		local extra=Effect.CreateEffect(c)
+		extra:SetType(EFFECT_TYPE_SINGLE)
+		extra:SetCode(EFFECT_ADD_CODE)
+		extra:SetValue(name)
+		extra:SetReset(reset)
+		c:RegisterEffect(extra)
+		if princess and level>0 then
+			local atk=extra:Clone()
+			atk:SetCode(EFFECT_UPDATE_ATTACK)
+			atk:SetValue(level*200)
+			c:RegisterEffect(atk)
+		end
+	end)
+	c:RegisterEffect(e)
+end
 -- Blue Archive: Gehenna. Only install a destruction listener for duels that use it.
 Era.Gehenna={}
 do
@@ -264,6 +904,270 @@ end
 
 SET_ARGOSTARS=0x1c1 --阿尔戈☆群星 (official OCG setcode)
 SET_DRAGONMAID=0x133 --半龙女仆 (official OCG setcode)
+
+-- Slime effects share the same field category with Tentacle. A placed card
+-- remains a Monster Card for material checks even while treated as a Spell.
+Era.Slime={}
+do
+local S=Era.Slime
+function S.effect(c,index,kind,range,code,category,operation,limit)
+	local e=Effect.CreateEffect(c)
+	local id=c:GetOriginalCode()
+	e:SetDescription(aux.Stringid(id,index))
+	e:SetType(kind)
+	if range then e:SetRange(range) end
+	if code then e:SetCode(code) end
+	if category then e:SetCategory(category) end
+	-- The core records rechargeable effects when they are registered.
+	if limit=="copy" then e:SetCountLimit(1)
+	elseif limit~="unlimited" then e:SetCountLimit(1,limit or id+index*100000) end
+	e:SetOperation(operation)
+	c:RegisterEffect(e)
+	return e
+end
+function S.onSummon(c,index,category,op,tg)
+	local e=S.effect(c,index,EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O,nil,EVENT_SUMMON_SUCCESS,category,op)
+	e:SetProperty(EFFECT_FLAG_DELAY)
+	if tg then e:SetTarget(tg) end
+	local e2=e:Clone()
+	e2:SetCode(EVENT_SPSUMMON_SUCCESS)
+	c:RegisterEffect(e2)
+end
+function S.choose(tp,f,own,opp,msg,...)
+	Duel.Hint(HINT_SELECTMSG,tp,msg or HINTMSG_FACEUP)
+	return Duel.SelectMatchingCard(tp,f,tp,own,opp,1,1,nil,...):GetFirst()
+end
+function S.add(tp,c)
+	if c and Duel.SendtoHand(c,nil,REASON_EFFECT)>0 then Duel.ConfirmCards(1-tp,c) end
+end
+function S.small(c,e,tp)
+	return c:IsSetCard(SET_SLIME) and c:IsLevelBelow(4) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+end
+function S.count(tp)
+	return Duel.GetMatchingGroupCount(Era.IsSeedbed,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,nil)
+end
+function S.returnCost(e,tp,eg,ep,ev,re,r,rp,chk)
+	local c=e:GetHandler()
+	if chk==0 then return c:IsAbleToDeckAsCost() end
+	Duel.SendtoDeck(c,nil,SEQ_DECKSHUFFLE,REASON_COST)
+end
+function S.canPlace(c)
+	return c:IsType(TYPE_MONSTER) and Era.IsFemale(c) and Duel.GetLocationCount(c:GetOwner(),LOCATION_SZONE)>0
+		and c:IsCanBePlacedOnField(c:GetOwner())
+end
+function S.place(e,tp,c,intensity,side)
+	if not c or c:IsImmuneToEffect(e) or not Era.PlaceSeedbed(c,tp,side or c:GetOwner()) then return false end
+	Era.Trigger(e:GetHandler(),"slime_seedbed",c,intensity)
+	return true
+end
+function S.hasGY(tp)
+	return Duel.IsExistingMatchingCard(S.canPlace,tp,LOCATION_GRAVE,LOCATION_GRAVE,1,nil)
+end
+function S.fromGY(e,tp,intensity)
+	return S.place(e,tp,S.choose(tp,aux.NecroValleyFilter(S.canPlace),LOCATION_GRAVE,LOCATION_GRAVE),intensity)
+end
+end
+
+do
+local S=Era.Slime
+local function nonbed(c)
+	return not Era.IsSeedbed(c) and c:IsAbleToGrave()
+end
+function S.sendTarget(e,tp,eg,ep,ev,re,r,rp,chk)
+	if chk==0 then return Duel.IsExistingMatchingCard(nonbed,tp,0,LOCATION_ONFIELD,1,nil) end
+	Duel.SetOperationInfo(0,CATEGORY_TOGRAVE,nil,1,1-tp,LOCATION_ONFIELD)
+end
+function S.sendOpponent(tp)
+	local tc=S.choose(tp,nonbed,0,LOCATION_ONFIELD,HINTMSG_TOGRAVE)
+	return tc and Duel.SendtoGrave(tc,REASON_EFFECT)>0 and tc:IsLocation(LOCATION_GRAVE)
+end
+function S.icePlace(e,tp)
+	local c=e:GetHandler()
+	if not c:IsRelateToEffect(e) then return false end
+	if Duel.GetLocationCount(c:GetOwner(),LOCATION_SZONE)<=0 then
+		return Duel.SendtoGrave(c,REASON_EFFECT)>0
+	end
+	return S.place(e,tp,c,100)
+end
+local function destroyedWater(c,tp)
+	return c:IsPreviousLocation(LOCATION_MZONE) and c:GetPreviousControler()==tp
+		and c:IsReason(REASON_BATTLE+REASON_EFFECT) and c:GetPreviousAttributeOnField()&ATTRIBUTE_WATER~=0
+end
+function S.other(c,e,tp)
+	return not c:IsCode(e:GetHandler():GetOriginalCode()) and c:IsSetCard(SET_SLIME)
+		and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+end
+function S.icejade(c,alias)
+	local name=Effect.CreateEffect(c)
+	name:SetType(EFFECT_TYPE_SINGLE)
+	name:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+	name:SetCode(EFFECT_ADD_CODE)
+	name:SetValue(alias)
+	c:RegisterEffect(name)
+	if c:GetOriginalCode()<39757 then return end
+	local loc=LOCATION_HAND+LOCATION_DECK
+	local e=S.effect(c,1,EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O,LOCATION_SZONE,EVENT_DESTROYED,CATEGORY_SPECIAL_SUMMON,function(e,tp)
+		if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return end
+		local tc=S.choose(tp,S.other,loc,0,HINTMSG_SPSUMMON,e,tp)
+		if tc and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then Era.Trigger(c,"slime_birth",c,100) end
+	end)
+	e:SetProperty(EFFECT_FLAG_DELAY)
+	e:SetCondition(function(e,tp,eg) return eg:IsExists(destroyedWater,1,nil,tp) end)
+	e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return c:IsAbleToGraveAsCost() end
+		Duel.SendtoGrave(c,REASON_COST)
+	end)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and Duel.IsExistingMatchingCard(S.other,tp,loc,0,1,nil,e,tp) end
+		Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,loc)
+	end)
+end
+end
+
+do
+local S=Era.Slime
+function S.recruit(c,e,tp)
+	return c:IsSetCard(SET_SLIME) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+end
+function S.material(c)
+	return c:IsFusionType(TYPE_MONSTER) or (c:IsLocation(LOCATION_SZONE) and c:GetOriginalType()&TYPE_MONSTER~=0)
+end
+function S.level(c)
+	if c:IsLocation(LOCATION_SZONE) then return c:GetOriginalLevel() end
+	return c:GetLevel()
+end
+local function options(e,tp,opt)
+	local c=e:GetHandler()
+	local first=opt.first and c or nil
+	local function material(tc)
+		return (not tc:IsLocation(LOCATION_SZONE) or tc:IsFaceup())
+			and (tc:IsControler(tp) or not tc:IsLocation(LOCATION_ONFIELD) or tc:IsFaceup())
+			and S.material(tc) and not tc:IsImmuneToEffect(e)
+			and (not opt.shuffle or tc:IsAbleToDeck())
+	end
+	local mg=Duel.GetMatchingGroup(aux.NecroValleyFilter(material),tp,opt.own,opt.opp or 0,opt.exclude)
+	local function legal(tc)
+		local code=tc:GetOriginalCode()
+		if first and code>=59750 and code<=59753 then
+			if not S.first(first,code) then return false end
+			if code==59751 then
+				local valid=mg:Filter(function(mc) return mc==first or S.level(mc)>=5 end,nil)
+				return tc:IsCanBeSpecialSummoned(e,SUMMON_TYPE_FUSION,tp,false,false)
+					and (not opt.code or tc:IsCode(opt.code)) and tc:CheckFusionMaterial(valid,first,tp)
+			end
+		end
+		return tc:IsType(TYPE_FUSION) and (not opt.code or tc:IsCode(opt.code))
+			and (not opt.water or (tc:IsRace(RACE_ELEMENTAL) and tc:IsAttribute(ATTRIBUTE_WATER)))
+			and tc:IsCanBeSpecialSummoned(e,SUMMON_TYPE_FUSION,tp,false,false)
+			and tc:CheckFusionMaterial(mg,first,tp)
+	end
+	return Duel.GetMatchingGroup(legal,tp,LOCATION_EXTRA,0,nil),mg,first
+end
+function S.fusionTarget(opt)
+	return function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then
+			local choices=options(e,tp,opt)
+			return #choices>0
+		end
+		Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_EXTRA)
+	end
+end
+function S.fuse(e,tp,opt)
+	if opt.first and not e:GetHandler():IsRelateToEffect(e) then return end
+	local choices,mg,first=options(e,tp,opt)
+	if #choices==0 then return end
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+	local fc=choices:Select(tp,1,1,nil):GetFirst()
+	if first and fc:IsCode(59751) then mg=mg:Filter(function(mc) return mc==first or S.level(mc)>=5 end,nil) end
+	local g=Duel.SelectFusionMaterial(tp,fc,mg,first,tp)
+	if not g or #g==0 then return end
+	S.firstMaterial,S.iceName=first,opt.inherit
+	fc:SetMaterial(g)
+	S.firstMaterial,S.iceName=nil,nil
+	local reason=REASON_EFFECT+REASON_MATERIAL+REASON_FUSION
+	if opt.shuffle then Duel.SendtoDeck(g,nil,SEQ_DECKSHUFFLE,reason)
+	else Duel.SendtoGrave(g,reason) end
+	Duel.BreakEffect()
+	if Duel.SpecialSummon(fc,SUMMON_TYPE_FUSION,tp,tp,false,false,POS_FACEUP)>0 then fc:CompleteProcedure() end
+end
+function S.iceFusion(c,opt)
+	local e=S.effect(c,2,EFFECT_TYPE_IGNITION,LOCATION_SZONE,nil,CATEGORY_SPECIAL_SUMMON+CATEGORY_FUSION_SUMMON,function(e,tp)
+		S.fuse(e,tp,opt)
+	end)
+	e:SetTarget(S.fusionTarget(opt))
+end
+end
+
+-- A Fusion group is unordered. Keep the required first material separate,
+-- then choose a legal second slot. The Icejade procedures override that slot.
+do
+local S=Era.Slime
+function S.first(c,id)
+	return c:IsFusionSetCard(SET_SLIME) and (id~=59752 or S.level(c)>=5) and (id~=59753 or S.level(c)>=7)
+end
+local function second(tc,id)
+	return S.material(tc) and (id~=59751 or S.level(tc)>=5)
+end
+function S.fusion(c)
+	local id=c:GetOriginalCode()
+	c:EnableReviveLimit()
+	local f=function(tc) return S.first(tc,id) end
+	local g=function(tc) return second(tc,id) end
+	if id==59752 then aux.AddFusionProcMix(c,false,true,f,g,g)
+	else aux.AddFusionProcMix(c,false,true,f,g) end
+	local candidates={}
+	local check=Effect.CreateEffect(c)
+	check:SetType(EFFECT_TYPE_SINGLE)
+	check:SetCode(EFFECT_MATERIAL_CHECK)
+	check:SetValue(function()
+		candidates={}
+		local mats=c:GetMaterial()
+		local forced=S.firstMaterial
+		for tc in aux.Next(mats) do
+			if (S.iceName and tc==forced) or (not S.iceName and tc~=forced and second(tc,id)
+				and (forced or mats:IsExists(f,1,tc))) then
+				candidates[tc]={Era.OriginCode(tc),Era.OriginOwner(tc),Era.IsFemale(tc)}
+			end
+		end
+	end)
+	c:RegisterEffect(check)
+	local copy=Effect.CreateEffect(c)
+	copy:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+	copy:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+	copy:SetCode(EVENT_SPSUMMON_SUCCESS)
+	copy:SetCondition(function() return c:IsSummonType(SUMMON_TYPE_FUSION) end)
+	copy:SetOperation(function(e,tp)
+		local choices=c:GetMaterial():Filter(function(tc) return candidates[tc]~=nil end,nil)
+		if #choices==0 then return end
+		local tc=choices:GetFirst()
+		if #choices>1 then
+			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FMATERIAL)
+			tc=choices:Select(tp,1,1,nil):GetFirst()
+		end
+		local data=candidates[tc]
+		candidates={}
+		if not data[3] then return end
+		local reset=RESET_EVENT+RESETS_STANDARD
+		Era.SetOrigin(c,data[1],data[2],reset)
+		local name=Effect.CreateEffect(c)
+		name:SetType(EFFECT_TYPE_SINGLE)
+		name:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+		name:SetCode(EFFECT_ADD_CODE)
+		name:SetValue(data[1])
+		name:SetReset(reset)
+		c:RegisterEffect(name)
+	end)
+	c:RegisterEffect(copy)
+	if id~=59752 then
+		local protect=Effect.CreateEffect(c)
+		protect:SetType(EFFECT_TYPE_SINGLE)
+		protect:SetCode(EFFECT_INDESTRUCTABLE_BATTLE)
+		protect:SetCondition(function() return c:IsAttackPos() end)
+		protect:SetValue(1)
+		c:RegisterEffect(protect)
+	end
+end
+end
 
 -- Millennium Science School. A Monster Card placed as a Continuous Spell keeps its printed type
 -- for "Monster Card" filters, but is not a monster in the Monster Zone.
@@ -522,6 +1426,7 @@ ERA_GENDER_FUTANARI=3
 EFFECT_ERA_GENDER=0xe0e0
 --The card a token or transformed monster stands for (its linked character): flag labels.
 ERA_FLAG_ORIGIN_CODE=0xe0e1
+ERA_FLAG_ART_HOST=0xe0f3 -- optional per-instance illustration group (QUERY_ERA_ART)
 ERA_FLAG_ORIGIN_OWNER=0xe0e2
 --Flag set on a monster when a specific material summon event fired (eraOCG2 MZ_言発).
 ERA_FLAG_MAT_EVENT=0xe0e4
@@ -547,6 +1452,8 @@ function Era.OriginOwner(c)
 end
 function Era.SetOrigin(c,code,owner,reset)
 	local r=reset or 0
+	-- Replacing the stored identity also ends a prior Soul Exchange.
+	c:ResetFlagEffect(ERA_FLAG_SOUL_SWAPPED)
 	c:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE)
 	c:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER)
 	c:RegisterFlagEffect(ERA_FLAG_ORIGIN_CODE,r,EFFECT_FLAG_CANNOT_DISABLE,1,code)
@@ -571,6 +1478,226 @@ function Era.SetStoredCharacter(c,source,code,owner)
 	c:RegisterEffect(e,true)
 end
 
+-- Ɽꓤ. Bindings are physical cards, not tokens. They must survive both
+-- changes of position but never carry over to a new stay on the field.
+Era.Rogue={}
+do
+local R=Era.Rogue
+local binding=59865
+local serial=0
+local fieldReset=RESET_EVENT+(RESETS_STANDARD-RESET_TURN_SET)+RESET_OVERLAY+RESET_MSCHANGE
+local protection=EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE+EFFECT_FLAG_SET_AVAILABLE
+function R.effect(c,kind,code,range,index,count)
+	local e=Effect.CreateEffect(c)
+	e:SetType(kind)
+	if code then e:SetCode(code) end
+	if range then e:SetRange(range) end
+	if index then e:SetDescription(aux.Stringid(c:GetOriginalCode(),index)) end
+	if count then e:SetCountLimit(1,count) end
+	return e
+end
+function R.single(c,source,code,value,reset)
+	local e=Effect.CreateEffect(source)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetCode(code)
+	e:SetProperty(protection)
+	e:SetValue(value)
+	e:SetReset(reset or fieldReset)
+	c:RegisterEffect(e,true)
+end
+function R.rogue(c) return c:IsSetCard(SET_ROGUE) end
+function R.master(c) return c:IsFaceup() and c:IsSetCard(SET_GRENDIOS) end
+function R.unit(c)
+	return c:IsFaceup() and c:IsType(TYPE_HYPERDIMENSION) and R.rogue(c) and not R.master(c)
+end
+function R.bound(c) return c:GetFlagEffect(binding)>0 and c:IsLocation(LOCATION_SZONE) end
+function R.ready(c) return R.bound(c) and c:IsFaceup() and c:IsCanTurnSet() end
+function R.locked(c) return R.bound(c) and c:IsFacedown() end
+function R.count(tp,f) return Duel.GetMatchingGroupCount(f,tp,LOCATION_SZONE,0,nil) end
+function R.lock(c,tp,min,max,silent)
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SET)
+	local g=Duel.SelectMatchingCard(tp,R.ready,tp,LOCATION_SZONE,0,min,max,nil)
+	if #g==0 then return 0 end
+	local n=Duel.ChangePosition(g,POS_FACEDOWN_DEFENSE)
+	if not silent then
+		for tc in aux.Next(g) do
+			if tc:IsFacedown() then Era.Trigger(c,"lock",tc) end
+		end
+	end
+	return n
+end
+function R.lockCost(e,tp,eg,ep,ev,re,r,rp,chk)
+	if chk==0 then return R.count(tp,R.ready)>0 end
+	R.lock(e:GetHandler(),tp,1,1)
+end
+function R.handTrap(c)
+	local h=R.effect(c,EFFECT_TYPE_SINGLE,EFFECT_TRAP_ACT_IN_HAND)
+	h:SetCondition(function(_,tp) return R.count(tp,R.ready)>0 end)
+	c:RegisterEffect(h)
+end
+function R.handCost(e,tp,eg,ep,ev,re,r,rp,chk)
+	local c=e:GetHandler()
+	if chk==0 then return not c:IsLocation(LOCATION_HAND) or R.count(tp,R.ready)>0 end
+	if c:IsStatus(STATUS_ACT_FROM_HAND) then R.lock(c,tp,1,1) end
+end
+function R.take(tp,g)
+	if #g==0 then return end
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+	local tc=g:Select(tp,1,1,nil):GetFirst()
+	if tc and Duel.SendtoHand(tc,nil,REASON_EFFECT)>0 and tc:IsLocation(LOCATION_HAND) then
+		Duel.ConfirmCards(1-tp,tc)
+	end
+end
+function R.flip(c) return c:IsFaceup() and c:IsCanTurnSet() end
+function R.restrict(c,tp)
+	local e=R.effect(c,EFFECT_TYPE_FIELD,EFFECT_CANNOT_SPECIAL_SUMMON)
+	e:SetProperty(EFFECT_FLAG_PLAYER_TARGET+EFFECT_FLAG_OATH)
+	e:SetTargetRange(1,0)
+	e:SetTarget(function(_,tc) return not R.rogue(tc) end)
+	e:SetReset(RESET_PHASE+PHASE_END)
+	Duel.RegisterEffect(e,tp)
+end
+function R.canRestrict(tp)
+	return Duel.GetCustomActivityCount(39895,tp,ACTIVITY_SPSUMMON)==0
+end
+function R.millable(c,cost)
+	return c:IsType(TYPE_MONSTER) and Era.IsFemale(c)
+		and ((cost and c:IsAbleToGraveAsCost()) or (not cost and c:IsAbleToGrave()))
+end
+function R.mill(e,tp,cost)
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
+	local tc=Duel.SelectMatchingCard(tp,R.millable,tp,LOCATION_DECK+LOCATION_EXTRA,0,1,1,nil,cost):GetFirst()
+	if not tc or Duel.SendtoGrave(tc,cost and REASON_COST or REASON_EFFECT)==0 or not tc:IsLocation(LOCATION_GRAVE) then return false end
+	-- RESET_CHAIN expires before the GY trigger window. Block this card's
+	-- own arrival trigger for this GY stay, leaving ignition effects legal.
+	local block=R.effect(e:GetHandler(),EFFECT_TYPE_FIELD,EFFECT_CANNOT_ACTIVATE,LOCATION_GRAVE)
+	block:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_PLAYER_TARGET)
+	block:SetTargetRange(1,1)
+	block:SetValue(function(_,re)
+		return re:GetHandler()==tc and re:GetCode()==EVENT_TO_GRAVE and re:IsHasType(EFFECT_TYPE_SINGLE)
+	end)
+	block:SetReset(RESET_EVENT+RESETS_STANDARD)
+	tc:RegisterEffect(block,true)
+	return true
+end
+function R.starter(c,mill,operation)
+	Duel.AddCustomActivityCounter(39895,ACTIVITY_SPSUMMON,R.rogue)
+	local id=c:GetOriginalCode()
+	local e=R.effect(c,EFFECT_TYPE_IGNITION,nil,mill and LOCATION_HAND or LOCATION_HAND+LOCATION_GRAVE,0,id)
+	e:SetCategory(CATEGORY_SPECIAL_SUMMON)
+	e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return R.canRestrict(tp) and (not mill or Duel.IsExistingMatchingCard(R.millable,tp,LOCATION_DECK+LOCATION_EXTRA,0,1,nil,true)) end
+		if mill then R.mill(e,tp,true) end
+		R.restrict(c,tp)
+	end)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and c:IsCanBeSpecialSummoned(e,0,tp,false,false) end
+		Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,tp,c:GetLocation())
+	end)
+	e:SetOperation(function(e,tp)
+		if c:IsRelateToEffect(e) and Duel.SpecialSummon(c,0,tp,tp,false,false,POS_FACEUP)>0 and operation then operation(e,tp) end
+	end)
+	c:RegisterEffect(e)
+end
+function R.materialTrigger(c,target,operation,cost)
+	local e=R.effect(c,EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O,EVENT_TO_GRAVE,nil,1,c:GetOriginalCode()+100000)
+	e:SetProperty(EFFECT_FLAG_DELAY)
+	e:SetCategory(CATEGORY_TOHAND)
+	if cost then e:SetCost(cost) end
+	e:SetTarget(target)
+	e:SetOperation(operation)
+	c:RegisterEffect(e)
+	-- Cards already attached cannot start chains. Grant the same once-per-name
+	-- trigger to the Xyz monster for this summon only (as in Ragged Gloves).
+	local f=R.effect(c,EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS,EVENT_BE_MATERIAL)
+	f:SetProperty(EFFECT_FLAG_EVENT_PLAYER)
+	f:SetCondition(function(_,tp,eg,ep,ev,re,r) return r&REASON_XYZ~=0 end)
+	f:SetOperation(function()
+		local xyz=c:GetReasonCard()
+		if not xyz then return end
+		local granted=e:Clone()
+		granted:SetCode(EVENT_SPSUMMON_SUCCESS)
+		granted:SetCondition(function() return xyz:IsSummonType(SUMMON_TYPE_XYZ) end)
+		granted:SetReset(RESET_EVENT+RESETS_STANDARD)
+		xyz:RegisterEffect(granted,true)
+	end)
+	c:RegisterEffect(f)
+end
+local function host(c)
+	return c:IsType(TYPE_MONSTER) and not R.rogue(c) and Era.IsFemale(c) and not c:IsForbidden()
+end
+local function summonable(c,e,tp)
+	return R.rogue(c) and c:IsType(TYPE_HYPERDIMENSION) and not c:IsSetCard(SET_GRENDIOS)
+		and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+		and (c:IsLocation(LOCATION_EXTRA) and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0
+			or c:IsLocation(LOCATION_GRAVE) and Duel.GetLocationCount(tp,LOCATION_MZONE)>0)
+end
+local sources=LOCATION_DECK+LOCATION_HAND+LOCATION_GRAVE
+function R.canBind(e,tp,opp,except)
+	return Duel.GetLocationCount(tp,LOCATION_SZONE)>0
+		and Duel.IsExistingMatchingCard(host,tp,sources,opp and LOCATION_GRAVE or 0,1,except)
+		and Duel.IsExistingMatchingCard(summonable,tp,LOCATION_EXTRA+LOCATION_GRAVE,0,1,nil,e,tp)
+end
+function R.bind(e,tp,opp)
+	if not R.canBind(e,tp,opp) then return end
+	local c=e:GetHandler()
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOFIELD)
+	local tc=Duel.SelectMatchingCard(tp,host,tp,sources,opp and LOCATION_GRAVE or 0,1,1,nil):GetFirst()
+	if not tc or not Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true) then return end
+	serial=serial+1
+	local key=serial
+	tc:RegisterFlagEffect(binding,fieldReset,protection,1,key)
+	R.single(tc,c,EFFECT_CHANGE_TYPE,TYPE_SPELL+TYPE_CONTINUOUS)
+	if Duel.GetFlagEffect(tp,binding)>0 then
+		for _,code in ipairs({EFFECT_DISABLE,EFFECT_DISABLE_EFFECT,EFFECT_INDESTRUCTABLE,EFFECT_CANNOT_BE_EFFECT_TARGET}) do
+			R.single(tc,c,code,1)
+		end
+	end
+	local id=c:GetOriginalCode()
+	if id==59865 or id==99720 then Era.Trigger(c,"capture",tc)
+	elseif id==79875 then
+		local partner=Duel.GetFirstMatchingCard(R.unit,tp,LOCATION_MZONE,0,nil)
+		if partner then Era.Trigger(c,"chain",tc,0,partner) end
+	end
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+	local sc=Duel.SelectMatchingCard(tp,summonable,tp,LOCATION_EXTRA+LOCATION_GRAVE,0,1,1,nil,e,tp):GetFirst()
+	if not sc or not Duel.SpecialSummonStep(sc,0,tp,tp,false,false,POS_FACEUP) then return end
+	-- The host is an additional name, never a replacement for Ɽꓤ.
+	Era.SetOrigin(sc,Era.OriginCode(tc),Era.OriginOwner(tc),fieldReset)
+	R.single(sc,c,EFFECT_ADD_CODE,tc:GetOriginalCode())
+	if Duel.GetFlagEffect(tp,binding)>0 then
+		-- A direct link survives flipping. A detached or re-bound card is a new binding.
+		sc:RegisterFlagEffect(binding,fieldReset,protection,1,key)
+		local link=R.effect(c,EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS,EVENT_ADJUST)
+		link:SetOperation(function(effect)
+			if tc:GetFlagEffectLabel(binding)~=key then effect:Reset()
+			elseif sc:GetFlagEffectLabel(binding)~=key then
+				effect:Reset()
+				Duel.SendtoGrave(tc,REASON_EFFECT)
+			end
+		end)
+		Duel.RegisterEffect(link,tp)
+	end
+	Duel.SpecialSummonComplete()
+	Era.Trigger(c,"converted",tc)
+end
+function R.avatar(c,filter)
+	local extra=R.effect(c,EFFECT_TYPE_SINGLE,EFFECT_ADD_CODE,LOCATION_MZONE)
+	extra:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_SINGLE_RANGE)
+	extra:SetCondition(function() return Era.DuelistCode(c:GetControler())>0 end)
+	extra:SetValue(function() return Era.DuelistCode(c:GetControler()) end)
+	c:RegisterEffect(extra)
+	local e=R.effect(c,EFFECT_TYPE_SINGLE,EFFECT_CANNOT_BE_EFFECT_TARGET,LOCATION_MZONE)
+	e:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+	e:SetCondition(function() return Duel.IsExistingMatchingCard(filter,c:GetControler(),LOCATION_MZONE,0,1,c) end)
+	-- The controller's Edict may select its own protected GⱤꓤendios.
+	e:SetValue(function(_,re,rp)
+		return rp~=c:GetControler() or re:GetHandler():GetOriginalCode()~=99721
+	end)
+	c:RegisterEffect(e)
+end
+end
+
 ---Gender: linked character's gender at duel start (EraGenderTable, generated by the host), then card effects.
 function Era.BaseGender(c)
 	local g=EraGenderTable and EraGenderTable[Era.OriginCode(c)]
@@ -590,6 +1717,117 @@ end
 function Era.IsFemale(c)
 	local g=Era.Gender(c)
 	return g==ERA_GENDER_FEMALE or g==ERA_GENDER_FUTANARI
+end
+
+-- Card userdata is registered once per physical card. Field IDs, codes and owners
+-- can all change. Assign IDs only while emitting events, in replay order.
+local instanceIds,nextInstanceId={},0
+local function instanceId(c)
+	if not instanceIds[c] then
+		nextInstanceId=nextInstanceId+1
+		instanceIds[c]=nextInstanceId
+	end
+	return instanceIds[c]
+end
+
+-- Use existing card flags and control effects so their own resets govern duration.
+-- Other scripts may use Era.SetStatus(c, ERA_FLAG_NAKED, reset) etc.
+ERA_FLAG_RESTRAINED=0xe0ee
+ERA_FLAG_MIND_CONTROLLED=0xe0ef
+ERA_FLAG_NAKED=0xe0f0
+ERA_FLAG_NO_PANTIES=0xe0f1
+ERA_FLAG_SOUL_SWAPPED=0xe0f2
+function Era.SetStatus(c,flag,reset)
+	c:RegisterFlagEffect(flag,reset or RESET_EVENT+RESETS_STANDARD,EFFECT_FLAG_CANNOT_DISABLE,1)
+end
+local mindControlSources={[39610]=true,[39651]=true,[79610]=true,[79655]=true,[99601]=true,
+	[4031928]=true,[87910978]=true,[37520316]=true,[99730]=true}
+local charmSources={[39611]=true,[39660]=true,[79620]=true}
+local awakeningByCode={[6033]=true,[42104]=true,[59784]=true,
+	[42741437]=true,[78135071]=true,[41524885]=true,[5530780]=true}
+local function controllingSource(c)
+	-- Match the core's refresh_control_status: only the last applicable effect wins.
+	local effect=select(-1,c:IsHasEffect(EFFECT_SET_CONTROL))
+	if not effect then return nil end
+	local owner=effect:GetOwner()
+	if not owner then return nil end
+	local code=owner:GetOriginalCode()
+	if (mindControlSources[code] or charmSources[code]) and effect:GetValue()==c:GetControler() then
+		return code
+	end
+end
+-- Continuous auras must also affect later summons, and clear when their source stops applying.
+local function affectedBy(c,effectCode,source)
+	for _,effect in ipairs({c:IsHasEffect(effectCode)}) do
+		local owner=effect:GetOwner()
+		if owner and owner:GetOriginalCode()==source then return true end
+	end
+	return false
+end
+local function cardState(c)
+	local printed=c:GetOriginalCode()
+	local controller=controllingSource(c)
+	-- Status mask shared with Unity. The low byte of the wire value is gender.
+	local status=0
+	if c:GetFlagEffect(99602)>0 then status=status|1 end
+	if c:GetFlagEffect(ERA_FLAG_RESTRAINED)>0 or c:GetFlagEffect(99608)>0 then status=status|2 end
+	if c:GetFlagEffect(ERA_FLAG_MIND_CONTROLLED)>0 or mindControlSources[controller] then status=status|4 end
+	if c:GetFlagEffect(ERA_FLAG_NAKED)>0 then status=status|8
+	elseif c:GetFlagEffect(ERA_FLAG_NO_PANTIES)>0 or affectedBy(c,EFFECT_CANNOT_ATTACK,79630) then status=status|1024 end
+	if Era.IsAroused(c) then status=status|16 end
+	if c:GetFlagEffect(ERA_FLAG_ORIGIN_CODE)>0 and Era.OriginCode(c)~=printed then status=status|32 end
+	if c:GetFlagEffect(ERA_FLAG_ARGOSTARS_AWAKENED)>0 or Era.IsDragonmaidAwakened(c)
+		or (printed>=39891 and printed<=39894 and c:GetFlagEffect(39891)>0)
+		or (awakeningByCode[printed] and c:GetFlagEffect(printed)>0) then status=status|64 end
+	if c:GetFlagEffect(ERA_FLAG_SOUL_SWAPPED)>0 then status=status|128 end
+	if c:GetFlagEffect(99650)>0 then status=status|256 end
+	if c:IsCode(179530) then status=status|512|2 end
+	if c:GetFlagEffect(ERA_FLAG_PUNISHMENT_CROSS)>0 then status=status|2048|2 end
+	if Era.IsSeedbag(c) then status=status|4096 end
+	if affectedBy(c,EFFECT_CANNOT_TRIGGER,79631) then status=status|8192 end
+	if charmSources[controller] then status=status|32768 end
+	return Era.Gender(c)|(status<<8)
+end
+
+-- Stage.Notify carries at most 32 integers. Send six whole records at a time
+-- immediately before the unchanged duel event. Roles are 0 source, 1..n targets,
+-- -1/-2 field monsters by core seat. Synthetic characters have no physical record.
+function Era.NotifyCards(tp,source,targets,sourceCode)
+	local key,params="era:cards",{}
+	local function flush()
+		Stage.Notify(key,tp,table.unpack(params))
+		key,params="era:cards+",{}
+	end
+	local function record(role,code,serial,state,printed)
+		if #params==30 then flush() end
+		local i=#params
+		params[i+1],params[i+2],params[i+3]=role,code,serial
+		params[i+4],params[i+5]=state,printed
+	end
+	local function add(role,c)
+		if not c then return end
+		local serial,printed=instanceId(c),c:GetOriginalCode()
+		record(role,(c==source and sourceCode) or Era.OriginCode(c),serial,cardState(c),printed)
+		-- Snapshot both directions while the relationship still exists. Provider
+		-- records immediately follow their recipient, even across message chunks.
+		if c:GetEquipCount()>0 then
+			for ec in aux.Next(c:GetEquipGroup()) do
+				if ec:IsFaceup() then record(-3,ec:GetOriginalCode(),serial,0,printed) end
+			end
+		end
+		local host=c:GetEquipTarget()
+		if host and c:IsFaceup() and (c:GetOriginalType()&TYPE_MONSTER)~=0 then
+			record(-4,host:GetOriginalCode(),serial,0,printed)
+		end
+	end
+	add(0,source)
+	if targets then
+		for i,tc in ipairs(targets) do add(i,tc) end
+	end
+	for p=0,1 do
+		for seq=0,6 do add(-1-p,Duel.GetFieldCard(p,LOCATION_MZONE,seq)) end
+	end
+	flush()
 end
 function Era.IsMale(c)
 	return Era.Gender(c)==ERA_GENDER_MALE
@@ -655,6 +1893,7 @@ function Era.NotifyObtainCard(tp,tc)
 	if not tc then return end
 	local code=Era.OriginCode(tc)
 	local owner=Era.OriginOwner(tc)
+	Era.NotifyCards(tp,tc,{tc})
 	Stage.Notify("duel:0:obtain_card",tp,code,0,1,owner,code)
 end
 
@@ -716,6 +1955,36 @@ function Era.DuelistCode(tp)
 	return (EraDuelistCode and EraDuelistCode[tp]) or 0
 end
 
+-- Character changes between replies update the base stats, leaving ordinary duel modifiers intact.
+function Era.UpdateDuelist(tp,attack,level,gender,eligible)
+	local code=Era.DuelistCode(tp)
+	if code<=0 then return end
+	EraGenderTable[code]=gender
+	EraDuelistAttack[tp]=eligible and attack or nil
+	Era._duelistStats=Era._duelistStats or {}
+	local state=Era._duelistStats[code]
+	if state then
+		state.attack=attack
+		state.level=level
+		return
+	end
+	state={attack=attack,level=level}
+	Era._duelistStats[code]=state
+	local e=Effect.GlobalEffect()
+	e:SetType(EFFECT_TYPE_FIELD)
+	e:SetCode(EFFECT_SET_BASE_ATTACK)
+	e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_IGNORE_IMMUNE)
+	local zones=LOCATION_MZONE+LOCATION_SZONE+LOCATION_HAND+LOCATION_GRAVE+LOCATION_REMOVED+LOCATION_EXTRA+LOCATION_DECK
+	e:SetTargetRange(zones,zones)
+	e:SetTarget(function(_,c) return c:GetOriginalCode()==code end)
+	e:SetValue(function() return state.attack end)
+	Duel.RegisterEffect(e,tp)
+	local lv=e:Clone()
+	lv:SetCode(EFFECT_UPDATE_LEVEL)
+	lv:SetValue(function(_,c) return state.level-c:GetOriginalLevel() end)
+	Duel.RegisterEffect(lv,tp)
+end
+
 ---True when core player tp's opponent is a valid (non-dummy) female or futanari duelist.
 function Era.IsFemaleOpponentDuelist(tp)
 	local code=Era.DuelistCode(1-tp)
@@ -765,27 +2034,23 @@ function Era.SetAroused(c,source,reset,canAttack,doer)
 		e:SetReset(RESET_EVENT+RESETS_STANDARD)
 		c:RegisterEffect(e,true)
 	end
-	Era._arousedCodes=Era._arousedCodes or {}
+	Era._arousedCards=Era._arousedCards or {}
 	local code=Era.OriginCode(c)
-	Era._arousedCodes[code]=Era.OriginOwner(c)
+	Era._arousedCards[instanceId(c)]={card=c,code=code,owner=Era.OriginOwner(c)}
 	local src=doer or source or c
+	Era.NotifyCards(c:GetControler(),src,{c})
 	Stage.Notify("duel:0:arousal_set",c:GetControler(),Era.OriginCode(src),0,1,Era.OriginOwner(c),code)
 	return true
 end
 
 function Era.SyncArousalClear()
-	if not Era._arousedCodes then return end
-	local active={}
-	for p=0,1 do
-		local g=Duel.GetMatchingGroup(Era.IsAroused,p,LOCATION_MZONE,0,nil)
-		for tc in aux.Next(g) do
-			active[Era.OriginCode(tc)]=true
-		end
-	end
-	for code,owner in pairs(Era._arousedCodes) do
-		if not active[code] then
-			Era._arousedCodes[code]=nil
-			Stage.Notify("duel:0:arousal_clear",owner,code,0,1,owner,code)
+	if not Era._arousedCards then return end
+	for i=1,nextInstanceId do
+		local entry=Era._arousedCards[i]
+		if entry and not Era.IsAroused(entry.card) then
+			Era._arousedCards[i]=nil
+			Era.NotifyCards(entry.owner,entry.card,{entry.card})
+			Stage.Notify("duel:0:arousal_clear",entry.owner,entry.code,0,1,entry.owner,entry.code)
 		end
 	end
 end
@@ -798,6 +2063,7 @@ function Era.AddAphrodisiacCounter(c,source,count,doer)
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	if not c:AddCounter(COUNTER_APHRODISIAC,n) then return false end
 	local src=doer or source or c
+	Era.NotifyCards(c:GetControler(),src,{c})
 	Stage.Notify("duel:0:aphrodisiac_counter",c:GetControler(),Era.OriginCode(src),c:GetCounter(COUNTER_APHRODISIAC),1,Era.OriginOwner(c),Era.OriginCode(c))
 	return true
 end
@@ -831,47 +2097,227 @@ function Era.RestrictExtraToMadMachine(c,tp)
 	Duel.RegisterEffect(e,tp)
 end
 
----Generates a random EraMindControl Spell (79840-79848) into opponent's hand.
-function Era.GenerateMC(tp,source)
-	local seed=Duel.GetTurnCount()+Duel.GetFieldGroupCount(tp,0xff,0xff)+(source and source:GetFieldID() or 0)
-	local code=79840+(seed%9)
-	local mc=Duel.CreateToken(1-tp,code)
-	if mc then
-		Duel.SendtoHand(mc,1-tp,REASON_EFFECT)
+-- Mind Control. The controller, not the physical owner of a copy, uses it.
+Era.MC={}
+do
+	local M=Era.MC
+	M.standard={79840,79841,79842,79843,79844,79845,79846,79847,79848}
+	M.service={79853,79854,79855,79857}
+	M.cube={79843,79844,79845,79846,79847,79853,79854,79855,79857}
+	function M.create(p,loc,n,pool)
+		local g=Group.CreateGroup()
+		for i=1,n do
+			local code=type(pool)=="number" and pool or pool[Duel.GetRandomNumber(1,#pool)]
+			g:AddCard(Duel.CreateToken(p,code))
+		end
+		if #g==0 then return g end
+		if loc==LOCATION_HAND then Duel.SendtoHand(g,p,REASON_EFFECT)
+		elseif loc==LOCATION_GRAVE then Duel.SendtoGrave(g,REASON_EFFECT)
+		else Duel.SendtoDeck(g,p,SEQ_DECKSHUFFLE,REASON_EFFECT) end
+		return g
 	end
-	return mc
+	function M.is(c) return c:IsSetCard(SET_MC) end
+	function M.mon(c) return M.is(c) and c:IsType(TYPE_MONSTER) end
+	function M.spell(c) return M.is(c) and c:IsType(TYPE_SPELL) end
+	function M.normal(c) return M.is(c) and c:GetOriginalType()==TYPE_SPELL end
+	function M.face(c) return c:IsFaceup() and M.is(c) end
+	function M.main(_,tp) return Duel.GetTurnPlayer()==tp and Duel.IsMainPhase() end
+	function M.banish(e,tp,eg,ep,ev,re,r,rp,chk)
+		local c=e:GetHandler()
+		if chk==0 then return c:IsAbleToRemoveAsCost() end
+		Duel.Remove(c,POS_FACEUP,REASON_COST)
+	end
+	function M.has(p,code)
+		return Duel.IsExistingMatchingCard(function(c) return c:IsFaceup() and c:IsCode(code) end,p,LOCATION_SZONE,0,1,nil)
+	end
+	function M.search(tp,loc,f,optional)
+		local function valid(c) return f(c) and c:IsAbleToHand() end
+		if not Duel.IsExistingMatchingCard(valid,tp,loc,0,1,nil) then return end
+		if optional and not Duel.SelectYesNo(tp,210) then return end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+		local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(valid),tp,loc,0,1,1,nil)
+		if Duel.SendtoHand(g,nil,REASON_EFFECT)>0 then
+			Duel.ConfirmCards(1-tp,g)
+			return true
+		end
+	end
+	function M.stat(c,loc,own,filter,value)
+		for _,code in ipairs({EFFECT_UPDATE_ATTACK,EFFECT_UPDATE_DEFENSE}) do
+			local e=Effect.CreateEffect(c)
+			e:SetType(EFFECT_TYPE_FIELD)
+			e:SetCode(code)
+			e:SetRange(loc)
+			e:SetTargetRange(own and LOCATION_MZONE or 0,own and 0 or LOCATION_MZONE)
+			if filter then e:SetTarget(function(_,tc) return filter(tc) end) end
+			e:SetValue(value)
+			c:RegisterEffect(e)
+		end
+	end
+	function M.effect(c,t,code,range,limit,op)
+		local e=Effect.CreateEffect(c)
+		e:SetType(t)
+		if code then e:SetCode(code) end
+		if range then e:SetRange(range) end
+		if limit then e:SetCountLimit(1,limit) end
+		e:SetOperation(op)
+		return e
+	end
+	function M.summon(c,e)
+		e:SetProperty(EFFECT_FLAG_DELAY)
+		e:SetCode(EVENT_SUMMON_SUCCESS)
+		c:RegisterEffect(e)
+		local esp=e:Clone()
+		esp:SetCode(EVENT_SPSUMMON_SUCCESS)
+		c:RegisterEffect(esp)
+	end
+	function M.spfilter(c,e,tp)
+		if c:IsLocation(LOCATION_EXTRA) then
+			if c:IsFacedown() or Duel.GetLocationCountFromEx(tp,tp,nil,c)<=0 then return false end
+		elseif Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return false end
+		return c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+	end
+	function M.summonOne(e,tp,loc,f,disable)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+		local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(f),tp,loc,0,1,1,nil,e,tp)
+		local tc=g:GetFirst()
+		if not tc or not Duel.SpecialSummonStep(tc,0,tp,tp,false,false,POS_FACEUP) then return false end
+		if disable then
+			for _,code in ipairs({EFFECT_DISABLE,EFFECT_DISABLE_EFFECT}) do
+				local d=Effect.CreateEffect(e:GetHandler())
+				d:SetType(EFFECT_TYPE_SINGLE)
+				d:SetCode(code)
+				d:SetReset(RESET_EVENT+RESETS_STANDARD)
+				tc:RegisterEffect(d)
+			end
+		end
+		Duel.SpecialSummonComplete()
+		return true
+	end
+	function M.redraw(p)
+		local g=Duel.GetFieldGroup(p,LOCATION_HAND,0)
+		local n=Duel.SendtoDeck(g,p,SEQ_DECKSHUFFLE,REASON_EFFECT)
+		if n>0 then Duel.Draw(p,n,REASON_EFFECT) end
+	end
+	function M.recoverScale(c,id)
+		local function valid(tc,e,tp)
+			return M.face(tc) and tc:GetOriginalType()&TYPE_MONSTER~=0 and M.spfilter(tc,e,tp)
+		end
+		local e=M.effect(c,EFFECT_TYPE_IGNITION,nil,LOCATION_GRAVE,id,function(e,tp)
+			local tc=Duel.GetFirstTarget()
+			if tc and tc:IsRelateToEffect(e) and valid(tc,e,tp) then Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP) end
+		end)
+		e:SetCategory(CATEGORY_SPECIAL_SUMMON)
+		e:SetProperty(EFFECT_FLAG_CARD_TARGET)
+		e:SetCost(M.banish)
+		e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+			if chkc then return chkc:IsControler(tp) and chkc:IsLocation(LOCATION_SZONE) and valid(chkc,e,tp) end
+			if chk==0 then return Duel.IsExistingTarget(valid,tp,LOCATION_SZONE,0,1,nil,e,tp) end
+			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+			local g=Duel.SelectTarget(tp,valid,tp,LOCATION_SZONE,0,1,1,nil,e,tp)
+			Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,g,1,0,0)
+		end)
+		c:RegisterEffect(e)
+	end
+	function M.drug(p) return Duel.GetFlagEffectLabel(p,79859) or 0 end
+	function M.overflow(tp)
+		if tp~=(EraMasterPlayer or 0) then return end
+		local n=Duel.GetFieldGroupCount(tp,0,LOCATION_DECK)-40
+		if n>0 then Duel.Draw(1-tp,n,REASON_EFFECT) end
+	end
+	function M.erase(tc) return M.spell(tc) and not tc:IsHasEffect(EFFECT_CANNOT_USE_AS_COST) end
+	function M.rewrite(c,id,kind,range)
+		local cube=id==99737
+		local function replace(_,p)
+			M.create(p,LOCATION_HAND,1,cube and M.cube or M.standard)
+		end
+		local e=M.effect(c,range==LOCATION_PZONE and EFFECT_TYPE_FIELD+EFFECT_TYPE_QUICK_O or EFFECT_TYPE_QUICK_O,
+			EVENT_CHAINING,range,not cube and id+300000 or nil,function(e,tp,eg,ep,ev)
+				if Duel.GetChainInfo(ev,CHAININFO_TRIGGERING_EFFECT) then Duel.ChangeChainOperation(ev,replace) end
+			end)
+		e:SetCondition(function(e,tp,eg,ep,ev,re,r,rp)
+			return rp~=tp and (not kind or re:IsActiveType(kind)) and not M.is(re:GetHandler()) and Duel.IsChainDisablable(ev)
+		end)
+		if cube then
+			e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+				if chk==0 then return Duel.IsExistingMatchingCard(M.erase,tp,0,LOCATION_GRAVE,2,nil) end
+				Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
+				local g=Duel.SelectMatchingCard(tp,M.erase,tp,0,LOCATION_GRAVE,2,2,nil)
+				Duel.Vanish(g,REASON_COST)
+			end)
+		elseif range==LOCATION_PZONE then
+			e:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+				if chk==0 then return Duel.CheckReleaseGroup(tp,M.face,1,nil) end
+				Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE)
+				Duel.Release(Duel.SelectReleaseGroup(tp,M.face,1,1,nil),REASON_COST)
+			end)
+		end
+		c:RegisterEffect(e)
+	end
+	function M.pendulum(c,id,kind)
+		aux.EnablePendulumAttribute(c)
+		local lock=Effect.CreateEffect(c)
+		lock:SetType(EFFECT_TYPE_FIELD)
+		lock:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+		lock:SetRange(LOCATION_PZONE)
+		lock:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+		lock:SetTargetRange(1,0)
+		lock:SetTarget(function(e,tc,p,st)
+			return st&SUMMON_TYPE_PENDULUM==SUMMON_TYPE_PENDULUM and not (tc:IsLevel(3) and M.is(tc))
+		end)
+		c:RegisterEffect(lock)
+		M.rewrite(c,id,kind,LOCATION_PZONE)
+		local function room(p) return Duel.CheckLocation(p,LOCATION_PZONE,0) or Duel.CheckLocation(p,LOCATION_PZONE,1) end
+		local back=M.effect(c,EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O,EVENT_TO_DECK,LOCATION_EXTRA,id+200000,function(e,tp)
+			if c:IsRelateToEffect(e) and room(tp) then Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true) end
+		end)
+		back:SetProperty(EFFECT_FLAG_DELAY)
+		back:SetCondition(function(e,tp)
+			return c:IsFaceup() and c:IsLocation(LOCATION_EXTRA) and c:IsPreviousLocation(LOCATION_MZONE) and room(tp)
+		end)
+		c:RegisterEffect(back)
+		if not kind then return end
+		local function valid(tc) return M.is(tc) and tc:IsType(kind) and tc:IsAbleToHand() end
+		local search=M.effect(c,EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O,nil,nil,id,function(e,tp)
+			M.search(tp,LOCATION_DECK,valid)
+		end)
+		search:SetCategory(CATEGORY_TOHAND+CATEGORY_SEARCH)
+		search:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+			if chk==0 then return Duel.IsExistingMatchingCard(valid,tp,LOCATION_DECK,0,1,nil) end
+			Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK)
+		end)
+		M.summon(c,search)
+	end
 end
 
----Shared helper for EraMindControl Spells (79840-79848).
+function Era.GenerateMC(tp,source)
+	return Era.MC.create(1-tp,LOCATION_HAND,1,Era.MC.standard):GetFirst()
+end
+
 function Era.InitMCSpell(c,id)
-	--① Activate: 500 burn to activator, opponent draws 1, fire MC event
-	local e1=Effect.CreateEffect(c)
-	e1:SetCategory(CATEGORY_DAMAGE+CATEGORY_DRAW)
-	e1:SetType(EFFECT_TYPE_ACTIVATE)
-	e1:SetCode(EVENT_FREE_CHAIN)
-	e1:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+	local e=Era.MC.effect(c,EFFECT_TYPE_ACTIVATE,EVENT_FREE_CHAIN,nil,nil,function(e,tp)
+		if tp==(EraMasterPlayer or 0) then
+			Duel.Draw(1-tp,1,REASON_EFFECT)
+			Duel.Damage(tp,500,REASON_EFFECT)
+		else
+			Era.Trigger(e:GetHandler(),"control",nil,0,e:GetHandler())
+		end
+	end)
+	e:SetCategory(CATEGORY_DAMAGE+CATEGORY_DRAW)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
 		if chk==0 then return true end
-		Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,tp,500)
-		Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,1-tp,1)
+		if tp==(EraMasterPlayer or 0) then
+			Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,1-tp,1)
+			Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,tp,500)
+		end
 	end)
-	e1:SetOperation(function(e,tp,eg,ep,ev,re,r,rp)
-		Duel.Damage(tp,500,REASON_EFFECT)
-		Duel.Draw(1-tp,1,REASON_EFFECT)
-		Era.Trigger(e:GetHandler(),"control",nil,0,e:GetHandler())
+	c:RegisterEffect(e)
+	-- All thirteen ERBs key the hand penalty to 79840, once in total.
+	local penalty=Era.MC.effect(c,EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS,EVENT_PHASE+PHASE_END,LOCATION_HAND,79840,function(e,tp)
+		local n=Duel.GetMatchingGroupCount(Era.MC.is,tp,LOCATION_HAND,0,nil)
+		if n>0 then Duel.Damage(tp,n*100,REASON_EFFECT) end
 	end)
-	c:RegisterEffect(e1)
-	--② End Phase while in hand (mandatory): take 100 damage x number of MC cards in hand
-	local e2=Effect.CreateEffect(c)
-	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
-	e2:SetCode(EVENT_PHASE+PHASE_END)
-	e2:SetRange(LOCATION_HAND)
-	e2:SetCountLimit(1,id)
-	e2:SetCondition(function(e,tp,eg,ep,ev,re,r,rp) return Duel.GetTurnPlayer()==tp end)
-	e2:SetOperation(function(e,tp,eg,ep,ev,re,r,rp)
-		local ct=Duel.GetMatchingGroupCount(Card.IsSetCard,tp,LOCATION_HAND,0,nil,SET_MC)
-		if ct>0 then Duel.Damage(tp,ct*100,REASON_EFFECT) end
-	end)
-	c:RegisterEffect(e2)
+	penalty:SetCondition(function(e,tp) return Duel.GetTurnPlayer()==tp and tp==(EraMasterPlayer or 0) end)
+	c:RegisterEffect(penalty)
 end
 
 ---Duel event for the existing EraDuel events (Data/Events/.../EraDuel_*_Events.json, trigger OnDuelEffect, keyed by
@@ -889,7 +2335,69 @@ function Era.Trigger(c,trigger,targets,counters,doer)
 		params[#params+1]=Era.OriginOwner(list[i])
 		params[#params+1]=Era.OriginCode(list[i])
 	end
+	Era.NotifyCards(c:GetControler(),src,list)
 	Stage.Notify("duel:"..c:GetOriginalCode()..":"..trigger,c:GetControler(),table.unpack(params))
+end
+
+-- Event-only links. Do not change a fusion's name, materials or legal targets.
+-- A new field instance must never inherit a previous intake by accident.
+local machineHosts={}
+function Era.MachineHost(c)
+	if c:GetOriginalCode()==39910 then return c:GetEquipTarget() end
+	if c:GetFlagEffect(ERA_FLAG_ORIGIN_CODE)>0 then return c end
+	local held=machineHosts[c]
+	if held and held.field==c:GetFieldID() and Era.OriginCode(held.card)==held.code then return held.card end
+end
+function Era.MachineIntake(c,tc)
+	if not tc or not c:IsFaceup() or not c:IsLocation(LOCATION_MZONE) then return end
+	tc=Era.MachineHost(tc) or tc
+	local held=machineHosts[c]
+	if held and held.field==c:GetFieldID() and held.card==tc then return end
+	machineHosts[c]={field=c:GetFieldID(),card=tc,code=Era.OriginCode(tc)}
+	local id=c:GetOriginalCode()
+	if id==39907 or id==39908 or id==39909 or id==39911 then
+		Era.Trigger(c,"conversion",tc,0,c)
+	end
+end
+function Era.MachineFusionIntake(sc)
+	local id=sc:GetOriginalCode()
+	if id~=39907 and id~=39908 and id~=39909 and id~=39911 and id~=39913 then return end
+	if not sc:IsSummonType(SUMMON_TYPE_FUSION) then return end
+	local mat=sc:GetMaterial()
+	if not mat then return end
+	for tc in aux.Next(mat) do
+		if tc:GetFlagEffect(ERA_FLAG_ORIGIN_CODE)>0 then
+			Era.MachineIntake(sc,tc)
+			return
+		end
+	end
+end
+function Era.MachineEnd(c)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e:SetCode(EVENT_PHASE+PHASE_END)
+	e:SetRange(c:GetOriginalCode()==39910 and LOCATION_SZONE or LOCATION_MZONE)
+	e:SetCountLimit(1)
+	e:SetOperation(function(e)
+		local machine=e:GetHandler()
+		local host=Era.MachineHost(machine)
+		if host then Era.Trigger(machine,"host_end",host,0,machine) end
+	end)
+	c:RegisterEffect(e)
+end
+function Era.MachineDefeated(c)
+	local e=Effect.CreateEffect(c)
+	local sandbag=c:GetOriginalCode()==39905
+	e:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+	e:SetCode(sandbag and EVENT_BATTLE_DESTROYED or EVENT_BATTLE_DESTROYING)
+	e:SetOperation(function(e)
+		local machine=e:GetHandler()
+		local tc=sandbag and machine:GetReasonCard() or machine:GetBattleTarget()
+		if not tc or not Era.IsFemale(tc) then return end
+		if sandbag and (not machine:IsLocation(LOCATION_GRAVE) or not tc:IsLocation(LOCATION_MZONE)) then return end
+		Era.Trigger(machine,"defeated",tc,0,machine)
+	end)
+	c:RegisterEffect(e)
 end
 
 ---eraOCG2 TOKEN_TRANSFORM: monster tc (on the field) becomes its race's slave token in the same zone, controlled
@@ -950,7 +2458,9 @@ function Era.IsEraCard(c)
 		or c:IsSetCard(SET_CRYSISTER) or c:IsSetCard(SET_CATHARSISTER) or c:IsSetCard(SET_EVIL_SPIRIT)
 		or c:IsSetCard(SET_MAD_MACHINE) or c:IsSetCard(SET_MC) or c:IsSetCard(SET_A_SKY_STRIKER) or c:IsSetCard(SET_DOT_ZIN)
 		or c:IsSetCard(SET_INDECENTURION) or c:IsSetCard(SET_SHADDOLL_ERA) or c:IsSetCard(SET_SEX_PATRON)
-		or c:IsSetCard(SET_PINZHEN)
+		or c:IsSetCard(SET_PINZHEN) or c:IsSetCard(SET_ROGUE)
+		or c:IsSetCard(SET_HOLSTEIN) or c:IsSetCard(SET_KAIKANJU) or c:IsSetCard(SET_KAIKAN_MAIDEN)
+		or c:IsSetCard(SET_SLAVELSWARM) or c:IsSetCard(SET_CAPTIVELSWARM) or c:IsSetCard(SET_ILLUSION_EYES)
 end
 
 --Specific material summon events (eraOCG2 指定素材イベント.ERB) + generic ERA NSFW fallback.
@@ -989,6 +2499,7 @@ local function matEmit(tp,trigger,doer,targets,summonKind)
 		params[#params+1]=Era.OriginOwner(list[i])
 		params[#params+1]=Era.OriginCode(list[i])
 	end
+	Era.NotifyCards(tp,src,list)
 	Stage.Notify("duel:0:"..trigger,tp,table.unpack(params))
 end
 
@@ -1256,6 +2767,7 @@ function Era.InstallMaterialEvents()
 	e:SetOperation(function(e,tp,eg,ep,ev,re,r,rp)
 		for sc in aux.Next(eg) do
 			applyPilotInheritance(sc)
+			Era.MachineFusionIntake(sc)
 			checkMaterialEventForCard(sc)
 		end
 	end)
@@ -1872,4 +3384,1563 @@ function Era.PinzhenReviveVessel(source,tc,tp)
 	tc:RegisterEffect(e6,true)
 	Duel.SpecialSummonComplete()
 	return true
+end
+
+--========================================================================
+-- EraEcM (Enko Mate / エンコーメイト) shared helpers
+--========================================================================
+Era.EcM={}
+do
+	local E=Era.EcM
+	local ALL_ZONES=LOCATION_MZONE+LOCATION_SZONE+LOCATION_HAND+LOCATION_GRAVE+LOCATION_REMOVED+LOCATION_EXTRA+LOCATION_DECK
+
+	function E.IsMonsterCard(c)
+		return c and c:IsSetCard(SET_ECM) and (c:GetOriginalType()&TYPE_MONSTER)~=0
+	end
+
+	function E.IsPendulum(c)
+		return c and c:IsSetCard(SET_ECM) and c:IsType(TYPE_PENDULUM) and (c:GetOriginalType()&TYPE_MONSTER)~=0
+	end
+
+	function E.IsOriginalEcM(c)
+		return c and c:IsOriginalSetCard(SET_ECM)
+	end
+
+	function E.RecordHistory(tp,c)
+		if not c then return end
+		E._history=E._history or {[0]={},[1]={}}
+		local h=E._history[tp]
+		local code=Era.OriginCode(c)
+		local owner=Era.OriginOwner(c)
+		table.insert(h,1,{owner=owner,code=code,card=c})
+		while #h>3 do table.remove(h) end
+	end
+
+	function E.TriggerExSex(tp,targetCard,malePartner)
+		if not targetCard then return end
+		Era.NotifyCards(tp,malePartner,{targetCard})
+		if malePartner then
+			Stage.Notify("duel:79725:male_sex",tp,Era.OriginCode(malePartner),0,1,
+				Era.OriginOwner(targetCard),Era.OriginCode(targetCard))
+		else
+			E.RecordHistory(tp,targetCard)
+			Stage.Notify("duel:79720:ex_sex",tp,0,0,1,
+				Era.OriginOwner(targetCard),Era.OriginCode(targetCard))
+		end
+	end
+
+	function E.EnsureFieldBuffs(tp,source)
+		E._buffInstalled=E._buffInstalled or {}
+		if E._buffInstalled[tp] then return end
+		E._buffInstalled[tp]=true
+		E._atkBuff=E._atkBuff or {[0]={},[1]={}}
+		E._immBuff=E._immBuff or {[0]={},[1]={}}
+		E._extraAtk=E._extraAtk or {[0]={},[1]={}}
+
+		local eAtk=Effect.CreateEffect(source)
+		eAtk:SetType(EFFECT_TYPE_FIELD)
+		eAtk:SetCode(EFFECT_UPDATE_ATTACK)
+		eAtk:SetTargetRange(LOCATION_MZONE,0)
+		eAtk:SetTarget(function(e,c)
+			local t=E._atkBuff[tp]
+			return t and (t[c:GetOriginalCode()] or t[c:GetCode()] or 0)>0
+		end)
+		eAtk:SetValue(function(e,c)
+			local t=E._atkBuff[tp]
+			local n=(t and (t[c:GetOriginalCode()] or t[c:GetCode()])) or 0
+			return n*1000
+		end)
+		Duel.RegisterEffect(eAtk,tp)
+
+		local eImm=Effect.CreateEffect(source)
+		eImm:SetType(EFFECT_TYPE_FIELD)
+		eImm:SetCode(EFFECT_IMMUNE_EFFECT)
+		eImm:SetTargetRange(LOCATION_MZONE,0)
+		eImm:SetTarget(function(e,c)
+			local t=E._immBuff[tp]
+			return t and ((t[c:GetOriginalCode()] or t[c:GetCode()] or 0)~=0)
+		end)
+		eImm:SetValue(function(e,te)
+			if not te or te:GetOwnerPlayer()==tp then return false end
+			local c=e:GetHandler()
+			local t=E._immBuff[tp]
+			local mask=(t and (t[c:GetOriginalCode()] or t[c:GetCode()])) or 0
+			if (mask&1)~=0 and te:IsActiveType(TYPE_MONSTER) then return true end
+			if (mask&2)~=0 and te:IsActiveType(TYPE_SPELL) then return true end
+			if (mask&4)~=0 and te:IsActiveType(TYPE_TRAP) then return true end
+			return false
+		end)
+		Duel.RegisterEffect(eImm,tp)
+
+		local eExtra=Effect.CreateEffect(source)
+		eExtra:SetType(EFFECT_TYPE_FIELD)
+		eExtra:SetCode(EFFECT_EXTRA_ATTACK)
+		eExtra:SetTargetRange(LOCATION_MZONE,0)
+		eExtra:SetTarget(function(e,c)
+			local t=E._extraAtk[tp]
+			return t and (t[c:GetOriginalCode()] or t[c:GetCode()] or 0)>0
+		end)
+		eExtra:SetValue(function(e,c)
+			local t=E._extraAtk[tp]
+			return (t and (t[c:GetOriginalCode()] or t[c:GetCode()])) or 0
+		end)
+		Duel.RegisterEffect(eExtra,tp)
+	end
+
+	function E.AddExtraAttack(tp,code,source)
+		if not code or code<=0 then return end
+		E.EnsureFieldBuffs(tp,source)
+		E._extraAtk[tp][code]=(E._extraAtk[tp][code] or 0)+1
+	end
+
+	function E.HasSweetHotel(tp)
+		return Duel.IsExistingMatchingCard(function(tc)
+			return tc:IsFaceup() and tc:IsCode(79722) and not tc:IsDisabled()
+		end,tp,LOCATION_FZONE,0,1,nil)
+	end
+
+	function E.Powerup(tp,code,source)
+		if not code or code<=0 or not E.HasSweetHotel(tp) then return end
+		E.EnsureFieldBuffs(tp,source)
+		local mask=E._immBuff[tp][code] or 0
+		local cands={0}
+		if (mask&7)~=7 then cands[#cands+1]=1 end
+		if Duel.GetFieldGroupCount(1-tp,LOCATION_DECK,0)>0 then cands[#cands+1]=2 end
+		E._rng=(E._rng or 0)+1
+		local seed=Duel.GetTurnCount()+Duel.GetFieldGroupCount(tp,0xff,0xff)+code+E._rng
+		local pick=cands[(seed%#cands)+1]
+		if pick==0 then
+			E._atkBuff[tp][code]=(E._atkBuff[tp][code] or 0)+1
+		elseif pick==1 then
+			local bits={}
+			if (mask&1)==0 then bits[#bits+1]=1 end
+			if (mask&2)==0 then bits[#bits+1]=2 end
+			if (mask&4)==0 then bits[#bits+1]=4 end
+			local bit=bits[((seed+7)%#bits)+1]
+			E._immBuff[tp][code]=mask|bit
+		elseif pick==2 then
+			local ct=math.min(5,Duel.GetFieldGroupCount(1-tp,LOCATION_DECK,0))
+			if ct>0 then
+				Duel.ConfirmDecktop(1-tp,ct)
+				local g=Duel.GetDecktopGroup(1-tp,ct):Filter(function(tc)
+					return tc:IsType(TYPE_MONSTER) and Era.IsFemale(tc)
+				end,nil)
+				if #g>0 and Duel.SelectYesNo(tp,aux.Stringid(79722,1)) then
+					Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
+					local sg=g:Select(tp,1,1,nil)
+					if #sg>0 then
+						E.SendToMyExtra(sg:GetFirst(),tp,REASON_EFFECT,false,source)
+					end
+				end
+				Duel.ShuffleDeck(1-tp)
+			end
+		end
+	end
+
+	function E.RegisterPendulumSummon(c,id)
+		local e=Effect.CreateEffect(c)
+		e:SetDescription(aux.Stringid(59690,0))
+		e:SetCategory(CATEGORY_SPECIAL_SUMMON)
+		e:SetType(EFFECT_TYPE_IGNITION)
+		e:SetRange(LOCATION_PZONE)
+		e:SetCountLimit(1,id+100000)
+		e:SetTarget(function(eff,tp,eg,ep,ev,re,r,rp,chk)
+			local function spf(tc)
+				if not (tc:IsType(TYPE_MONSTER) and Era.IsFemale(tc)) then return false end
+				if tc:IsLocation(LOCATION_EXTRA) then
+					return tc:IsFaceup() and Duel.GetLocationCountFromEx(tp,tp,nil,tc)>0
+						and tc:IsCanBeSpecialSummoned(eff,0,tp,false,false)
+				end
+				return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
+					and tc:IsCanBeSpecialSummoned(eff,0,tp,false,false)
+			end
+			if chk==0 then return Duel.IsExistingMatchingCard(spf,tp,LOCATION_HAND+LOCATION_EXTRA,0,1,nil) end
+			Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_HAND+LOCATION_EXTRA)
+		end)
+		e:SetOperation(function(eff,tp)
+			local function spf(tc)
+				if not (tc:IsType(TYPE_MONSTER) and Era.IsFemale(tc)) then return false end
+				if tc:IsLocation(LOCATION_EXTRA) then
+					return tc:IsFaceup() and Duel.GetLocationCountFromEx(tp,tp,nil,tc)>0
+						and tc:IsCanBeSpecialSummoned(eff,0,tp,false,false)
+				end
+				return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
+					and tc:IsCanBeSpecialSummoned(eff,0,tp,false,false)
+			end
+			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+			local g=Duel.SelectMatchingCard(tp,spf,tp,LOCATION_HAND+LOCATION_EXTRA,0,1,1,nil)
+			local tc=g:GetFirst()
+			if not tc then return end
+			if not E.IsPendulum(tc) then
+				E.Rewrite(tc,tp,eff:GetHandler())
+			end
+			Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)
+		end)
+		c:RegisterEffect(e,true)
+		return e
+	end
+
+	function E.RegisterExtraTrigger(c,id,customTarget,customOp)
+		local function stf(tc)
+			return tc:IsSetCard(SET_ECM) and tc:IsType(TYPE_SPELL+TYPE_TRAP) and tc:IsAbleToHand()
+		end
+		local e=Effect.CreateEffect(c)
+		e:SetDescription(aux.Stringid(59690,2))
+		e:SetCategory(CATEGORY_TOHAND+CATEGORY_SEARCH)
+		e:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+		e:SetProperty(EFFECT_FLAG_DELAY)
+		e:SetCode(EVENT_TO_DECK)
+		e:SetRange(LOCATION_EXTRA)
+		e:SetCountLimit(1,id+200000)
+		e:SetCondition(function(eff,tp)
+			local h=eff:GetHandler()
+			return h:IsFaceup() and h:IsLocation(LOCATION_EXTRA) and h:IsControler(tp)
+		end)
+		e:SetCost(function(eff,tp,eg,ep,ev,re,r,rp,chk)
+			if chk==0 then return Duel.CheckLPCost(tp,1000) end
+			Duel.PayLPCost(tp,1000)
+		end)
+		e:SetTarget(customTarget or function(eff,tp,eg,ep,ev,re,r,rp,chk)
+			if chk==0 then return Duel.IsExistingMatchingCard(stf,tp,LOCATION_DECK,0,1,nil) end
+			Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK)
+		end)
+		e:SetOperation(customOp or function(eff,tp)
+			local h=eff:GetHandler()
+			E.TriggerExSex(tp,h)
+			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+			local g=Duel.SelectMatchingCard(tp,stf,tp,LOCATION_DECK,0,1,1,nil)
+			if #g>0 then
+				Duel.SendtoHand(g,nil,REASON_EFFECT)
+				Duel.ConfirmCards(1-tp,g)
+			end
+			E.Powerup(tp,h:GetOriginalCode(),h)
+		end)
+		c:RegisterEffect(e,true)
+		return e
+	end
+
+	function E.Rewrite(c,tp,source)
+		if not c or (c:GetOriginalType()&TYPE_MONSTER)==0 then return false end
+		c:TransferOwnership(tp)
+		if E.IsOriginalEcM(c) then return true end
+		E._rewritten=E._rewritten or {}
+		if E._rewritten[c] then return true end
+		local wasPendulum=c:IsType(TYPE_PENDULUM)
+		c:GrantPendulum(1,1)
+		local src=source or c
+		c:RegisterFlagEffect(ERA_FLAG_ART_HOST,0,EFFECT_FLAG_CANNOT_DISABLE,1,79720)
+		local eSet=Effect.CreateEffect(src)
+		eSet:SetType(EFFECT_TYPE_SINGLE)
+		eSet:SetProperty(EFFECT_FLAG_SINGLE_RANGE+EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+		eSet:SetCode(EFFECT_ADD_SETCODE)
+		eSet:SetRange(ALL_ZONES)
+		eSet:SetValue(SET_ECM)
+		eSet:SetReset(0)
+		c:RegisterEffect(eSet,true)
+		if not wasPendulum then
+			aux.EnablePendulumAttribute(c)
+		end
+		local cid=c:GetOriginalCode()
+		E.RegisterPendulumSummon(c,cid)
+		local eNeg=Effect.CreateEffect(src)
+		eNeg:SetDescription(aux.Stringid(79720,1))
+		eNeg:SetCategory(CATEGORY_NEGATE+CATEGORY_DESTROY)
+		eNeg:SetType(EFFECT_TYPE_QUICK_O)
+		eNeg:SetCode(EVENT_CHAINING)
+		eNeg:SetProperty(EFFECT_FLAG_DAMAGE_STEP+EFFECT_FLAG_DAMAGE_CAL)
+		eNeg:SetRange(LOCATION_PZONE)
+		eNeg:SetCountLimit(1)
+		eNeg:SetCondition(function(eff,p,eg,ep,ev,re,r,rp)
+			if ep==p or not Duel.IsChainNegatable(ev) then return false end
+			local rc=re:GetHandler()
+			local h=eff:GetHandler()
+			return rc and (h:SharesSetCard(rc,SET_ECM) or h:SharesSetCard(rc))
+		end)
+		eNeg:SetTarget(function(eff,p,eg,ep,ev,re,r,rp,chk)
+			if chk==0 then return true end
+			Duel.SetOperationInfo(0,CATEGORY_NEGATE,eg,1,0,0)
+			Duel.SetOperationInfo(0,CATEGORY_DESTROY,eff:GetHandler(),1,0,0)
+		end)
+		eNeg:SetOperation(function(eff,p,eg,ep,ev)
+			local h=eff:GetHandler()
+			if Duel.NegateActivation(ev) and h:IsRelateToEffect(eff) then
+				Duel.Destroy(h,REASON_EFFECT)
+			end
+		end)
+		c:RegisterEffect(eNeg,true)
+		E.RegisterExtraTrigger(c,cid)
+		E._rewritten[c]=true
+		return true
+	end
+
+	function E.SendToMyExtra(c,tp,reason,rewrite,source)
+		if not c or (c:GetOriginalType()&TYPE_MONSTER)==0 then return false end
+		if rewrite then
+			E.Rewrite(c,tp,source)
+		else
+			c:TransferOwnership(tp)
+			if not c:IsType(TYPE_PENDULUM) then
+				c:GrantPendulum(1,1)
+			end
+		end
+		return Duel.SendtoExtraP(c,tp,reason or REASON_EFFECT)>0
+	end
+end
+
+-- Tentacle Palace and Bedroom
+Era.Tentacle={}
+do
+	local T=Era.Tentacle
+	T.trigger=EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O
+	T.watch=EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O
+	T.forced=EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F
+	T.reset=RESET_EVENT+RESETS_STANDARD
+	T.turn=T.reset+RESET_PHASE+PHASE_END
+	T.pool=LOCATION_DECK+LOCATION_GRAVE+LOCATION_REMOVED
+	function T.effect(c,n,kind,event,zone,operation,check,condition,cost,flags,limit)
+		local e=Effect.CreateEffect(c)
+		local id=c:GetOriginalCode()
+		e:SetDescription(aux.Stringid(id,n-1))
+		e:SetType(kind)
+		if event then e:SetCode(event) end
+		if zone then e:SetRange(zone) end
+		if limit~=false then e:SetCountLimit(1,limit or id+(n-1)*100000) end
+		if not flags and (kind==T.trigger or kind==T.watch) then flags=EFFECT_FLAG_DELAY end
+		if flags then e:SetProperty(flags) end
+		if condition then e:SetCondition(condition) end
+		if cost then e:SetCost(cost) end
+		if check then
+			e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+				if chk==0 then return check(e,tp,eg,ep,ev,re,r,rp) end
+			end)
+		end
+		if operation then e:SetOperation(operation) end
+		c:RegisterEffect(e)
+		return e
+	end
+	function T.summon(c,n,operation,check)
+		local e=T.effect(c,n,T.trigger,EVENT_SUMMON_SUCCESS,nil,operation,check)
+		local e2=e:Clone()
+		e2:SetCode(EVENT_SPSUMMON_SUCCESS)
+		c:RegisterEffect(e2)
+	end
+	function T.single(c,code,value,condition,kind)
+		local e=Effect.CreateEffect(c)
+		e:SetType(kind or EFFECT_TYPE_SINGLE)
+		e:SetCode(code)
+		if condition then e:SetCondition(condition) end
+		if value then e:SetValue(value) end
+		c:RegisterEffect(e)
+		return e
+	end
+	function T.apply(c,tc,code,value,reset)
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_SINGLE)
+		e:SetCode(code)
+		if value then e:SetValue(value) end
+		e:SetReset(reset or T.reset)
+		tc:RegisterEffect(e)
+		return e
+	end
+	function T.aura(c,code,range,own,opp,filter,value,condition)
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_FIELD)
+		e:SetCode(code)
+		e:SetRange(range)
+		e:SetTargetRange(own,opp)
+		if filter then e:SetTarget(filter) end
+		if value then e:SetValue(value) end
+		if condition then e:SetCondition(condition) end
+		c:RegisterEffect(e)
+	end
+	function T.card(c)
+		return c:IsSetCard(SET_TENTACLE) and (not c:IsLocation(LOCATION_ONFIELD+LOCATION_REMOVED) or c:IsFaceup())
+	end
+	function T.monster(c) return T.card(c) and c:IsType(TYPE_MONSTER) end
+	function T.palace(tp)
+		return Duel.IsExistingMatchingCard(function(c)
+			return c:IsFaceup() and (c:IsCode(99700,59702) or
+				(c:IsCode(79940) and Era.Get("tentacle_births",tp,0)>50))
+		end,tp,LOCATION_FZONE+LOCATION_MZONE,0,1,nil)
+	end
+	function T.either(tp) return T.palace(tp) or T.palace(1-tp) end
+	function T.select(tp,hint,f,own,opp,min,max,except,...)
+		Duel.Hint(HINT_SELECTMSG,tp,hint)
+		return Duel.SelectMatchingCard(tp,f,tp,own,opp,min,max,except,...)
+	end
+	function T.add(tp,f,zone,except)
+		local g=T.select(tp,HINTMSG_ATOHAND,f,zone,0,1,1,except)
+		if #g>0 and Duel.SendtoHand(g,nil,REASON_EFFECT)>0 then Duel.ConfirmCards(1-tp,g) end
+	end
+	function T.canSelf(e,tp)
+		return Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and e:GetHandler():IsCanBeSpecialSummoned(e,0,tp,false,false)
+	end
+	function T.self(e,tp)
+		local c=e:GetHandler()
+		return c:IsRelateToEffect(e) and T.canSelf(e,tp) and Duel.SpecialSummon(c,0,tp,tp,false,false,POS_FACEUP)>0
+	end
+	function T.deploy(c,test,cost)
+		T.effect(c,1,EFFECT_TYPE_QUICK_O,EVENT_FREE_CHAIN,LOCATION_HAND+LOCATION_GRAVE,T.self,T.canSelf,
+			function(e,tp) return Duel.IsMainPhase() and test(tp) end,cost)
+	end
+	function T.trap(c)
+		T.single(c,EFFECT_TRAP_ACT_IN_HAND,nil,function(e) return T.either(e:GetHandlerPlayer()) end)
+	end
+	function T.equip(c,tp,tc,host)
+		if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or not host:IsFaceup() or not host:IsLocation(LOCATION_MZONE)
+			or not Duel.Equip(tp,tc,host) then return false end
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_SINGLE)
+		e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+		e:SetCode(EFFECT_EQUIP_LIMIT)
+		e:SetValue(function(_,other) return other==host end)
+		e:SetReset(T.reset)
+		tc:RegisterEffect(e)
+		return true
+	end
+	function T.young(c)
+		return c:IsCode(79941) and (not c:IsLocation(LOCATION_ONFIELD+LOCATION_REMOVED) or c:IsFaceup())
+	end
+	function T.canPlace(tp,zone)
+		return Duel.GetLocationCount(tp,LOCATION_SZONE)>0 and Duel.IsExistingMatchingCard(T.young,tp,zone,0,1,nil)
+	end
+	function T.place(tp,zone,count)
+		if not T.canPlace(tp,zone) then return 0 end
+		local n=math.min(count or 1,Duel.GetLocationCount(tp,LOCATION_SZONE))
+		local g=T.select(tp,HINTMSG_TOFIELD,T.young,zone,0,n,n,nil)
+		local done=0
+		for tc in aux.Next(g) do
+			if Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true) then done=done+1 end
+		end
+		return done
+	end
+	function T.sent(e,tp,eg)
+		return eg:IsExists(function(c,p) return c:IsCode(79941) and c:IsPreviousControler(p) and c:IsPreviousLocation(LOCATION_ONFIELD) end,1,nil,tp)
+	end
+	function T.contact(c,n)
+		local id=c:GetOriginalCode()
+		c:EnableReviveLimit()
+		local tentacle=aux.FilterBoolFunction(Card.IsFusionSetCard,SET_TENTACLE)
+		if n==1 then
+			aux.AddFusionProcFunRep(c,tentacle,2,true)
+		else
+			aux.AddFusionProcFunFunRep(c,function(tc) return tentacle(tc) and tc:IsType(TYPE_FUSION) end,tentacle,n,n,true)
+			local restriction=Effect.CreateEffect(c)
+			restriction:SetType(EFFECT_TYPE_SINGLE)
+			restriction:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+			restriction:SetCode(EFFECT_SPSUMMON_CONDITION)
+			restriction:SetValue(aux.fuslimit)
+			c:RegisterEffect(restriction)
+		end
+		Duel.AddCustomActivityCounter(id,ACTIVITY_SPSUMMON,function(tc)
+			return not tc:IsSummonLocation(LOCATION_EXTRA) or tc:IsSetCard(SET_TENTACLE)
+		end)
+		local function material(tc) return T.young(tc) and tc:IsAbleToGraveAsCost() end
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_FIELD)
+		e:SetCode(EFFECT_SPSUMMON_PROC)
+		e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+		e:SetRange(LOCATION_EXTRA)
+		e:SetValue(SUMMON_TYPE_FUSION)
+		e:SetCountLimit(1,id+200000)
+		e:SetCondition(function(e,sc)
+			if sc==nil then return true end
+			local tp=sc:GetControler()
+			return Duel.GetLocationCountFromEx(tp,tp,nil,sc)>0 and Duel.GetCustomActivityCount(id,tp,ACTIVITY_SPSUMMON)==0
+				and Duel.IsExistingMatchingCard(material,tp,LOCATION_SZONE,0,n,nil)
+		end)
+		e:SetOperation(function(e,tp)
+			local g=T.select(tp,HINTMSG_TOGRAVE,material,LOCATION_SZONE,0,n,n,nil)
+			Duel.SendtoGrave(g,REASON_COST)
+			local lock=Effect.CreateEffect(c)
+			lock:SetType(EFFECT_TYPE_FIELD)
+			lock:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+			lock:SetProperty(EFFECT_FLAG_PLAYER_TARGET+EFFECT_FLAG_OATH)
+			lock:SetTargetRange(1,0)
+			lock:SetTarget(function(_,tc) return tc:IsLocation(LOCATION_EXTRA) and not tc:IsSetCard(SET_TENTACLE) end)
+			lock:SetReset(RESET_PHASE+PHASE_END)
+			Duel.RegisterEffect(lock,tp)
+			Era.Trigger(c,"contact",nil,400+n*200)
+		end)
+		c:RegisterEffect(e)
+		if n>1 then
+			T.effect(c,1,T.watch,EVENT_PHASE+PHASE_END,LOCATION_MZONE,function(e,tp)
+				if T.place(tp,T.pool)>0 then Era.Trigger(c,"nest",nil,n==2 and 600 or 800) end
+			end,function(e,tp) return T.canPlace(tp,T.pool) end)
+		end
+	end
+	function T.tribute(c) return T.monster(c) and c:IsReleasable() end
+	function T.pay(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.IsExistingMatchingCard(T.tribute,tp,LOCATION_MZONE,0,1,nil) end
+		Duel.Release(T.select(tp,HINTMSG_RELEASE,T.tribute,LOCATION_MZONE,0,1,1,nil),REASON_COST)
+	end
+	function T.negatable(e,tp,eg,ep,ev,re,r,rp)
+		return rp==1-tp and Duel.IsChainDisablable(ev)
+	end
+	function T.deployed(e,tp,eg,ep,ev,re,r,rp)
+		return Duel.GetTurnPlayer()==1-tp and Duel.GetAttacker() and Duel.GetAttacker():IsControler(1-tp)
+	end
+end
+
+-- Slavelswarm and Captivelswarm
+Era.Swarm={}
+do
+local S=Era.Swarm
+function S.lswarm(c) return c:IsType(TYPE_MONSTER) and c:IsSetCard(SET_LSWARM) end
+function S.add(g,tp)
+	if #g>0 and Duel.SendtoHand(g,nil,REASON_EFFECT)>0 then Duel.ConfirmCards(1-tp,g) end
+end
+function S.change(c,source,code,value,turn)
+	local e=Effect.CreateEffect(source)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetCode(code)
+	e:SetValue(value)
+	e:SetReset(RESET_EVENT+RESETS_STANDARD+(turn and RESET_PHASE+PHASE_END or 0))
+	c:RegisterEffect(e)
+end
+function S.trigger(c,code,index,tg,op)
+	local e=Effect.CreateEffect(c)
+	e:SetDescription(aux.Stringid(c:GetOriginalCode(),index))
+	e:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+	e:SetProperty(EFFECT_FLAG_DELAY)
+	e:SetCountLimit(1,c:GetOriginalCode()+index*10000000)
+	e:SetCode(code)
+	if tg then e:SetTarget(tg) end
+	e:SetOperation(op)
+	c:RegisterEffect(e)
+	if code==EVENT_SUMMON_SUCCESS then
+		local ex=e:Clone()
+		ex:SetCode(EVENT_SPSUMMON_SUCCESS)
+		c:RegisterEffect(ex)
+	end
+end
+function S.lock(c,tp)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD)
+	e:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+	e:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+	e:SetTargetRange(1,0)
+	e:SetTarget(function(_,tc) return tc:IsLocation(LOCATION_EXTRA) and not tc:IsSetCard(SET_LSWARM) end)
+	e:SetReset(RESET_PHASE+PHASE_END)
+	Duel.RegisterEffect(e,tp)
+end
+local function anchor(tc) return tc:IsFaceup() and S.lswarm(tc) end
+local function synchro(tc,e,tp,lv,mat)
+	return tc:IsType(TYPE_SYNCHRO) and tc:IsLevel(lv)
+		and Duel.GetLocationCountFromEx(tp,tp,mat,tc)>0
+		and tc:IsCanBeSpecialSummoned(e,SUMMON_TYPE_SYNCHRO,tp,false,false)
+end
+local function lower(tc,e,tp,c)
+	return tc:IsFaceup() and not tc:IsType(TYPE_TUNER) and tc:IsAttribute(ATTRIBUTE_DARK)
+		and tc:GetLevel()>0 and tc:GetLevel()<c:GetLevel() and tc:IsReleasable()
+		and Duel.IsExistingMatchingCard(synchro,tp,LOCATION_EXTRA,0,1,nil,e,tp,c:GetLevel()-tc:GetLevel(),Group.FromCards(c,tc))
+end
+function S.tuner(c)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_IGNITION)
+	e:SetDescription(aux.Stringid(c:GetOriginalCode(),0))
+	e:SetRange(LOCATION_HAND+LOCATION_GRAVE)
+	e:SetProperty(EFFECT_FLAG_CARD_TARGET)
+	e:SetCategory(CATEGORY_SPECIAL_SUMMON)
+	e:SetCountLimit(1,c:GetOriginalCode())
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+		if chkc then return chkc:IsControler(tp) and chkc:IsLocation(LOCATION_MZONE) and anchor(chkc) end
+		if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+			and Duel.IsExistingTarget(anchor,tp,LOCATION_MZONE,0,1,nil) end
+		Duel.SelectTarget(tp,anchor,tp,LOCATION_MZONE,0,1,1,nil)
+		Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,tp,c:GetLocation())
+	end)
+	e:SetOperation(function(e,tp)
+		local tc=Duel.GetFirstTarget()
+		local grave=c:IsLocation(LOCATION_GRAVE)
+		if not c:IsRelateToEffect(e) or Duel.SpecialSummon(c,0,tp,tp,false,false,POS_FACEUP)==0 then return end
+		if grave then S.change(c,c,EFFECT_LEAVE_FIELD_REDIRECT,LOCATION_REMOVED) end
+		if tc and tc:IsRelateToEffect(e) and tc:IsFaceup() then S.change(c,c,EFFECT_UPDATE_LEVEL,tc:GetLevel()) end
+	end)
+	c:RegisterEffect(e)
+	local d=Effect.CreateEffect(c)
+	d:SetDescription(aux.Stringid(c:GetOriginalCode(),2))
+	d:SetType(EFFECT_TYPE_IGNITION)
+	d:SetCategory(CATEGORY_SPECIAL_SUMMON)
+	d:SetRange(LOCATION_MZONE)
+	d:SetCountLimit(1,c:GetOriginalCode()+20000000)
+	d:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return c:IsReleasable() and Duel.IsExistingMatchingCard(lower,tp,LOCATION_MZONE,0,1,c,e,tp,c) end
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE)
+		local g=Duel.SelectMatchingCard(tp,lower,tp,LOCATION_MZONE,0,1,1,c,e,tp,c)
+		e:SetLabel(c:GetLevel()-g:GetFirst():GetLevel())
+		Era.Trigger(c,tp==(EraMasterPlayer or 0) and "transform" or "transform_other",c)
+		g:AddCard(c)
+		Duel.Release(g,REASON_COST)
+	end)
+	d:SetOperation(function(e,tp)
+		S.lock(c,tp)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+		local sc=Duel.SelectMatchingCard(tp,synchro,tp,LOCATION_EXTRA,0,1,1,nil,e,tp,e:GetLabel(),nil):GetFirst()
+		if sc and Duel.SpecialSummon(sc,SUMMON_TYPE_SYNCHRO,tp,tp,false,false,POS_FACEUP)>0 then sc:CompleteProcedure() end
+	end)
+	c:RegisterEffect(d)
+end
+local function tribute(tc,rc)
+	return tc:IsLocation(LOCATION_MZONE+LOCATION_HAND) and S.lswarm(tc) and tc:IsCanBeRitualMaterial(rc)
+end
+local function ritual(tc,e,tp,race)
+	if not (tc:IsType(TYPE_RITUAL) and tc:IsRace(race) and tc:IsLevel(4) and S.lswarm(tc)
+		and tc:IsCanBeSpecialSummoned(e,SUMMON_TYPE_RITUAL,tp,false,false)) then return false end
+	local g=Duel.GetRitualMaterial(tp):Filter(tribute,e:GetHandler(),tc)
+	return g:CheckSubGroup(aux.RitualCheck,1,#g,tp,tc,4,"Greater")
+end
+function S.ritual(c,race)
+	local d=Effect.CreateEffect(c)
+	d:SetDescription(aux.Stringid(c:GetOriginalCode(),2))
+	d:SetType(EFFECT_TYPE_IGNITION)
+	d:SetCategory(CATEGORY_SPECIAL_SUMMON)
+	d:SetRange(LOCATION_MZONE)
+	d:SetCountLimit(1,c:GetOriginalCode()+20000000)
+	d:SetCost(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return c:IsReleasable() and Duel.IsExistingMatchingCard(ritual,tp,LOCATION_EXTRA,0,1,nil,e,tp,race) end
+		Era.Trigger(c,tp==(EraMasterPlayer or 0) and "transform" or "transform_other",c)
+		Duel.Release(c,REASON_COST)
+	end)
+	d:SetOperation(function(e,tp)
+		S.lock(c,tp)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+		local rc=Duel.SelectMatchingCard(tp,ritual,tp,LOCATION_EXTRA,0,1,1,nil,e,tp,race):GetFirst()
+		if not rc then return end
+		local g=Duel.GetRitualMaterial(tp):Filter(tribute,c,rc)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE)
+		local mat=g:SelectSubGroup(tp,aux.RitualCheck,false,1,#g,tp,rc,4,"Greater")
+		if not mat then return end
+		rc:SetMaterial(mat)
+		Duel.ReleaseRitualMaterial(mat)
+		Duel.BreakEffect()
+		if Duel.SpecialSummon(rc,SUMMON_TYPE_RITUAL,tp,tp,false,false,POS_FACEUP)>0 then rc:CompleteProcedure() end
+	end)
+	c:RegisterEffect(d)
+end
+function S.pair(e)
+	return Duel.IsExistingMatchingCard(function(tc) return tc:IsFaceup() and tc:IsSetCard(SET_CAPTIVELSWARM) end,
+		e:GetHandlerPlayer(),LOCATION_MZONE,0,1,e:GetHandler())
+end
+function S.boss(c)
+	c:EnableReviveLimit()
+	c:SetUniqueOnField(1,0,c:GetOriginalCode())
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetCode(EFFECT_SPSUMMON_CONDITION)
+	e:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+	e:SetValue(function(_,re,sp,st)
+		return not c:IsLocation(LOCATION_EXTRA) or (c:IsType(TYPE_RITUAL) and st&SUMMON_TYPE_RITUAL==SUMMON_TYPE_RITUAL)
+			or (c:IsType(TYPE_SYNCHRO) and re and re:IsActivated())
+	end)
+	c:RegisterEffect(e)
+end
+local function victim(tc,e,tp,equip)
+	if not tc:IsType(TYPE_MONSTER) or not Era.IsFemale(tc) then return false end
+	if equip then return Duel.GetLocationCount(tp,LOCATION_SZONE)>0 and not tc:IsForbidden() end
+	return Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and tc:IsCanBeSpecialSummoned(e,0,tp,false,false,POS_FACEUP_DEFENSE)
+end
+function S.ritualBoss(c,equip)
+	S.boss(c)
+	local zone=equip and LOCATION_EXTRA or LOCATION_DECK
+	local function mill(tc) return tc:IsType(TYPE_MONSTER) and Era.IsFemale(tc) and tc:IsAbleToGrave() end
+	S.trigger(c,EVENT_SPSUMMON_SUCCESS,0,function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return Duel.IsExistingMatchingCard(mill,tp,0,zone,1,nil) end
+	end,function(e,tp)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
+		Duel.SendtoGrave(Duel.SelectMatchingCard(tp,mill,tp,0,zone,1,1,nil),REASON_EFFECT)
+	end)
+	local e=Effect.CreateEffect(c)
+	e:SetDescription(aux.Stringid(c:GetOriginalCode(),1))
+	e:SetType(EFFECT_TYPE_IGNITION)
+	e:SetRange(LOCATION_MZONE)
+	e:SetProperty(EFFECT_FLAG_CARD_TARGET)
+	e:SetCountLimit(1,c:GetOriginalCode()+10000000)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+		if chkc then return chkc:IsLocation(LOCATION_GRAVE) and victim(chkc,e,tp,equip) end
+		if chk==0 then return Duel.IsExistingTarget(victim,tp,LOCATION_GRAVE,LOCATION_GRAVE,1,nil,e,tp,equip) end
+		Duel.SelectTarget(tp,victim,tp,LOCATION_GRAVE,LOCATION_GRAVE,1,1,nil,e,tp,equip)
+	end)
+	e:SetOperation(function(e,tp)
+		local tc=Duel.GetFirstTarget()
+		if not tc or not tc:IsRelateToEffect(e) or not victim(tc,e,tp,equip) then return end
+		if equip then
+			if not c:IsFaceup() or not c:IsRelateToEffect(e) or not Duel.Equip(tp,tc,c) then return end
+			S.change(tc,c,EFFECT_EQUIP_LIMIT,function(_,target) return target==c end)
+			local boost=Effect.CreateEffect(c)
+			boost:SetType(EFFECT_TYPE_EQUIP)
+			boost:SetCode(EFFECT_UPDATE_ATTACK)
+			boost:SetValue(600)
+			boost:SetReset(RESET_EVENT+RESETS_STANDARD)
+			tc:RegisterEffect(boost)
+		else
+			if Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP_DEFENSE)==0 then return end
+			if c:IsFaceup() and c:IsRelateToEffect(e) then S.change(c,c,EFFECT_UPDATE_ATTACK,math.max(0,tc:GetBaseAttack()//2),true) end
+		end
+		Era.Trigger(c,"capture",tc)
+		Era.Trigger(c,"poison",tc)
+	end)
+	c:RegisterEffect(e)
+	local protect=Effect.CreateEffect(c)
+	protect:SetType(EFFECT_TYPE_FIELD)
+	protect:SetCode(EFFECT_INDESTRUCTABLE_COUNT)
+	protect:SetRange(LOCATION_MZONE)
+	protect:SetTargetRange(equip and LOCATION_SZONE or LOCATION_MZONE,0)
+	protect:SetCondition(S.pair)
+	if not equip then protect:SetTarget(function(_,tc) return S.lswarm(tc) end) end
+	protect:SetCountLimit(1)
+	protect:SetValue(function(_,re,r) return r&(equip and REASON_EFFECT or REASON_EFFECT+REASON_BATTLE)~=0 end)
+	c:RegisterEffect(protect)
+end
+end
+
+-- Illusion Eyes. A marked Equip Card counts only for the monster that absorbed it.
+Era.Eyes={}
+do
+local X=Era.Eyes
+X.counter=0x1e43
+X.magic=RACE_SPELLCASTER+RACE_UNCONFIRMED
+X.reset=RESET_EVENT+RESETS_STANDARD
+X.change=Era.Swarm.change
+X.add=Era.Swarm.add
+X.trigger=Era.Swarm.trigger
+-- Player-facing scenes in the source run only for MASTER's activations.
+function X.scene(c,trigger,target,count,doer)
+	if c:GetControler()==(EraMasterPlayer or 0) then Era.Trigger(c,trigger,target,count,doer) end
+end
+function X.effect(c,kind,range,code,index,op,tg,con,cost)
+	local e=Effect.CreateEffect(c)
+	e:SetType(kind)
+	if range then e:SetRange(range) end
+	if code then e:SetCode(code) end
+	if index then
+		e:SetDescription(aux.Stringid(c:GetOriginalCode(),index))
+		e:SetCountLimit(1,c:GetOriginalCode()+index*10000000)
+	end
+	if con then e:SetCondition(con) end
+	if cost then e:SetCost(cost) end
+	if tg then e:SetTarget(tg) end
+	if op then e:SetOperation(op) end
+	c:RegisterEffect(e)
+	return e
+end
+function X.field(c,code,own,other,tg,value)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_FIELD)
+	e:SetCode(code)
+	e:SetRange(LOCATION_MZONE)
+	e:SetTargetRange(own,other)
+	e:SetTarget(tg)
+	if value then e:SetValue(value) end
+	c:RegisterEffect(e)
+end
+function X.single(c,code,value)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetCode(code)
+	e:SetRange(LOCATION_MZONE)
+	e:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+	e:SetValue(value)
+	c:RegisterEffect(e)
+end
+function X.trap(c)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetCode(EFFECT_TRAP_ACT_IN_HAND)
+	e:SetCondition(function(e) return Duel.GetTurnPlayer()~=e:GetHandlerPlayer() end)
+	c:RegisterEffect(e)
+end
+function X.face(tc,code) return tc:IsFaceup() and tc:IsCode(code) end
+function X.has(tp,code,loc) return Duel.IsExistingMatchingCard(X.face,tp,loc or LOCATION_MZONE,0,1,nil,code) end
+function X.female(tc) return tc:IsType(TYPE_MONSTER) and Era.IsFemale(tc) end
+function X.femaleEquip(tc) return X.female(tc) and not tc:IsForbidden() end
+function X.active(e)
+	local c=e:GetHandler()
+	return c:IsRelateToEffect(e) and c:IsFaceup()
+end
+function X.pick(tp,filter,own,other,hint,...)
+	Duel.Hint(HINT_SELECTMSG,tp,hint)
+	return Duel.SelectMatchingCard(tp,filter,tp,own,other,1,1,nil,...):GetFirst()
+end
+function X.search(tp,filter,own,...)
+	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+	X.add(Duel.SelectMatchingCard(tp,filter,tp,own,0,1,1,nil,...),tp)
+end
+function X.attach(tp,tc,host,marked)
+	if not tc or not host or not host:IsFaceup() or not host:IsLocation(LOCATION_MZONE)
+		or Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or not Duel.Equip(tp,tc,host) then return false end
+	local e=Effect.CreateEffect(host)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	-- A binding Doll or Rotor disables its host. Its own equip limit must survive that disable.
+	e:SetProperty(marked and EFFECT_FLAG_OWNER_RELATE or EFFECT_FLAG_CANNOT_DISABLE)
+	e:SetCode(EFFECT_EQUIP_LIMIT)
+	e:SetValue(function(_,target) return target==host end)
+	e:SetReset(X.reset)
+	tc:RegisterEffect(e)
+	if marked then tc:RegisterFlagEffect(88005,X.reset,0,1,host:GetFieldID()) end
+	return true
+end
+function X.absorbed(tc,host)
+	return tc:GetFlagEffect(88005)>0 and tc:GetFlagEffectLabel(88005)==host:GetFieldID()
+end
+function X.equips(host) return host:GetEquipGroup():Filter(X.absorbed,nil,host) end
+function X.bind(tp,c,tc)
+	if not X.attach(tp,c,tc,false) then return false end
+	for _,code in ipairs({EFFECT_DISABLE,EFFECT_DISABLE_EFFECT,EFFECT_CANNOT_ATTACK}) do
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_EQUIP)
+		e:SetCode(code)
+		e:SetReset(X.reset)
+		c:RegisterEffect(e)
+	end
+	X.scene(c,"bind",tc)
+	return true
+end
+function X.boundEnd(c)
+	X.effect(c,EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS,LOCATION_SZONE,EVENT_PHASE+PHASE_END,nil,function()
+		local tc=c:GetEquipTarget()
+		if tc then X.scene(c,"end",tc) end
+	end,nil,function() return c:GetEquipTarget()~=nil end):SetCountLimit(1)
+end
+function X.battle(c,bind)
+	X.effect(c,EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F,LOCATION_MZONE,EVENT_ATTACK_ANNOUNCE,nil,function(e,tp)
+		local tc=c:GetBattleTarget()
+		if not tc or not Duel.NegateAttack() or not X.active(e) then return end
+		if bind then X.bind(tp,c,tc) else X.scene(c,"battle",tc) end
+	end,nil,function()
+		local tc=c:GetBattleTarget()
+		return tc and tc:IsFaceup() and Era.IsFemale(tc)
+	end)
+end
+function X.returnCost(e,tp,eg,ep,ev,re,r,rp,chk)
+	if chk==0 then return e:GetHandler():IsAbleToDeckAsCost() end
+	Duel.SendtoDeck(e:GetHandler(),nil,SEQ_DECKSHUFFLE,REASON_COST)
+end
+function X.replace(c,filter,op)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+	e:SetCode(EFFECT_DESTROY_REPLACE)
+	e:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+	e:SetRange(LOCATION_MZONE)
+	e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+		if chk==0 then return not c:IsReason(REASON_REPLACE) and c:IsReason(REASON_BATTLE+REASON_EFFECT)
+			and Duel.IsExistingMatchingCard(filter,tp,LOCATION_ONFIELD,0,1,nil,c,eg) end
+		if not Duel.SelectYesNo(tp,aux.Stringid(c:GetOriginalCode(),3)) then return false end
+		local tc=X.pick(tp,filter,LOCATION_ONFIELD,0,HINTMSG_REMOVE,c,eg)
+		e:SetLabelObject(tc)
+		return tc~=nil
+	end)
+	e:SetOperation(function(e,tp)
+		local tc=e:GetLabelObject()
+		if Duel.Remove(tc,POS_FACEUP,REASON_EFFECT+REASON_REPLACE)>0 then op(c,tp,tc) end
+	end)
+	c:RegisterEffect(e)
+end
+function X.suppress(c,filter)
+	for _,code in ipairs({EFFECT_DISABLE,EFFECT_DISABLE_EFFECT,EFFECT_CANNOT_ATTACK}) do
+		X.field(c,code,LOCATION_MZONE,LOCATION_MZONE,filter)
+	end
+end
+end
+
+-- Shared effect construction for Holstein and Kaikanju. Keep all state duel-local.
+do
+local M,H,S,G,D,X,F=LOCATION_MZONE,LOCATION_HAND,LOCATION_SZONE,LOCATION_GRAVE,LOCATION_DECK,LOCATION_EXTRA,LOCATION_FZONE
+local A=LOCATION_ONFIELD
+local std=RESET_EVENT+RESETS_STANDARD
+local turn=std+RESET_PHASE+PHASE_END
+local function main() return Duel.IsMainPhase() end
+local function battle() return Duel.GetCurrentPhase()>=PHASE_BATTLE_START and Duel.GetCurrentPhase()<=PHASE_BATTLE end
+local function has(p,l,r,f,ex) return Duel.IsExistingMatchingCard(f,p,l,r,1,ex) end
+local function pick(p,l,r,f,ex,hint)
+	Duel.Hint(HINT_SELECTMSG,p,hint or HINTMSG_CONFIRM)
+	return Duel.SelectMatchingCard(p,f,p,l,r,1,1,ex):GetFirst()
+end
+local function add(p,f,l)
+	local t=pick(p,l or D,0,function(c) return f(c) and c:IsAbleToHand() end,nil,HINTMSG_ATOHAND)
+	if t and Duel.SendtoHand(t,nil,REASON_EFFECT)>0 then Duel.ConfirmCards(1-p,t) return true end
+end
+local function eff(c,typ,loc,ev,n,check,op,cost)
+	local e=Effect.CreateEffect(c)
+	e:SetType(typ)
+	if loc then e:SetRange(loc) end
+	if ev then e:SetCode(ev) end
+	if n then e:SetCountLimit(1,c:GetOriginalCode()+n*1000000) end
+	if cost then e:SetCost(cost) end
+	if check then e:SetTarget(function(e,p,g,ep,v,re,r,rp,chk)
+		if chk==0 then return check(e,p,g,ep,v,re,r,rp) end
+	end) end
+	if op then e:SetOperation(op) end
+	c:RegisterEffect(e)
+	return e
+end
+local function single(c,k,v,reset,cond)
+	local e=Effect.CreateEffect(c)
+	e:SetType(EFFECT_TYPE_SINGLE)
+	e:SetCode(k)
+	e:SetValue(v or 1)
+	if cond then e:SetCondition(cond) end
+	if reset then e:SetReset(reset) end
+	c:RegisterEffect(e,true)
+	return e
+end
+local function negate(t,reset)
+	single(t,EFFECT_DISABLE,1,reset or turn)
+	single(t,EFFECT_DISABLE_EFFECT,1,reset or turn)
+end
+local function room(p) return Duel.GetLocationCount(p,M)>0 end
+local function summon(e,p,f,l,pos,ignore)
+	if not room(p) then return end
+	local t=pick(p,l,0,function(c) return f(c) and c:IsCanBeSpecialSummoned(e,0,p,ignore or false,ignore or false,pos or POS_FACEUP) end,nil,HINTMSG_SPSUMMON)
+	if t and Duel.SpecialSummon(t,0,p,p,ignore or false,ignore or false,pos or POS_FACEUP)>0 then return t end
+end
+local function remove(e,p,g,ep,v,re,r,rp,chk)
+	if chk==0 then return e:GetHandler():IsAbleToRemoveAsCost() end
+	Duel.Remove(e:GetHandler(),POS_FACEUP,REASON_COST)
+end
+local function female(c) return c:IsType(TYPE_MONSTER) and Era.IsFemale(c) and (not c:IsOnField() or c:IsFaceup()) end
+local function target(e,l,r,f)
+	e:SetProperty(EFFECT_FLAG_CARD_TARGET)
+	local prev=e:GetTarget()
+	e:SetTarget(function(e,p,g,ep,v,re,reason,rp,chk,chkc)
+		local function valid(t) return f(t,e,p) end
+		if chkc then return chkc:IsLocation(chkc:IsControler(p) and l or r) and valid(chkc) end
+		if chk==0 then return (not prev or prev(e,p,g,ep,v,re,reason,rp,0)) and Duel.IsExistingTarget(valid,p,l,r,1,nil) end
+		Duel.Hint(HINT_SELECTMSG,p,HINTMSG_TARGET)
+		Duel.SelectTarget(p,valid,p,l,r,1,1,nil)
+	end)
+end
+local function related(e)
+	local t=Duel.GetFirstTarget()
+	if t and t:IsRelateToEffect(e) then return t end
+end
+local I,Q,T,U,C=EFFECT_TYPE_IGNITION,EFFECT_TYPE_QUICK_O,EFFECT_TYPE_ACTIVATE,EFFECT_TYPE_TRIGGER_O,EFFECT_TYPE_CONTINUOUS
+local field,one=EFFECT_TYPE_FIELD,EFFECT_TYPE_SINGLE
+local free=EVENT_FREE_CHAIN
+local function cow(c) return c:IsType(TYPE_MONSTER) and c:IsOriginalSetCard(SET_HOLSTEIN) end
+local function farm(p) return Duel.IsExistingMatchingCard(function(t) return t:IsFaceup() and t:IsCode(79555) and not t:IsDisabled() end,p,F,0,1,nil) end
+local function normal(c) return c:IsSetCard(SET_HOLSTEIN) and c:IsType(TYPE_SPELL) and not c:IsType(TYPE_FIELD+TYPE_CONTINUOUS+TYPE_QUICKPLAY+TYPE_EQUIP+TYPE_RITUAL) end
+local function trap(c) return c:IsSetCard(SET_HOLSTEIN) and c:IsType(TYPE_TRAP) end
+local function milk(c) Era.Trigger(c,"milk",c) end
+local sizes,drip={},{}
+local function size(c) return sizes[c] or 0 end
+local function setSize(c,value)
+	sizes[c]=value
+	-- Only the small form uses 79557 art. Growth restores the common artwork.
+	c:ResetFlagEffect(ERA_FLAG_ART_HOST)
+	if c:GetOriginalCode()==179557 and value>=0 then
+		c:RegisterFlagEffect(ERA_FLAG_ART_HOST,0,EFFECT_FLAG_CANNOT_DISABLE,1,79556)
+	end
+end
+local function heat(c,source,freeAttack)
+	Era.SetAroused(c,source,nil,freeAttack or cow(c))
+	if freeAttack then c:RegisterFlagEffect(99554,std,0,1) end
+end
+local function maximum(c)
+	c:EnableReviveLimit()
+	aux.AddLinkProcedure(c,cow,3,3)
+	local function pair(t,p,e)
+		return cow(t) and t:IsCanBeSpecialSummoned(e,0,p,false,false,POS_FACEUP_DEFENSE)
+	end
+	local e=eff(c,one+EFFECT_TYPE_TRIGGER_F,nil,EVENT_SPSUMMON_SUCCESS,1,nil,function(e,p)
+		if not c:IsRelateToEffect(e) then return end
+		local g=Duel.GetMatchingGroup(pair,p,G,0,nil,p,e)
+		if g:GetClassCount(Card.GetCode)<2 then return end
+		local t=g:Select(p,1,1,nil):GetFirst()
+		local u=g:Filter(function(x) return not x:IsCode(t:GetCode()) end,nil):Select(p,1,1,nil):GetFirst()
+		local rest=Duel.GetMatchingGroup(aux.TRUE,p,M,0,c)
+		if #rest>0 then Duel.SendtoGrave(rest,REASON_EFFECT) end
+		if Duel.GetLocationCount(p,M)<2 then return end
+		if Duel.SpecialSummon(Group.FromCards(t,u),0,p,p,false,false,POS_FACEUP_DEFENSE)==2 then
+			c:RegisterFlagEffect(179559,std,0,1)
+		end
+	end)
+	e:SetCondition(function() return c:IsSummonType(SUMMON_TYPE_LINK) end)
+	e:SetTarget(function(_,_,_,_,_,_,_,_,chk) if chk==0 then return true end Duel.SetChainLimit(function(_,rp,tp) return rp==tp end) end)
+	local function active() return c:GetFlagEffect(179559)>0 end
+	single(c,EFFECT_EXTRA_ATTACK,function() return Duel.GetMatchingGroupCount(Card.IsDefensePos,c:GetControler(),M,M,nil) end,nil,function() return active() and Era.IsAroused(c) end)
+	for _,code in ipairs({EFFECT_CANNOT_CHANGE_POSITION,EFFECT_CANNOT_ATTACK}) do
+		local lock=Effect.CreateEffect(c)
+		lock:SetType(field)
+		lock:SetCode(code)
+		lock:SetRange(M)
+		lock:SetTargetRange(M,M)
+		lock:SetCondition(active)
+		lock:SetTarget(function(_,t) return t:IsDefensePos() end)
+		c:RegisterEffect(lock)
+	end
+end
+local function form(c,id)
+	local function live() return farm(c:GetControler()) end
+	local function onfield() return c:IsFaceup() and c:IsLocation(M) and live() end
+	single(c,EFFECT_CHANGE_ATTRIBUTE,({ATTRIBUTE_DARK,ATTRIBUTE_EARTH,ATTRIBUTE_WIND,ATTRIBUTE_WATER})[id-179555],nil,onfield)
+	if id==179559 then maximum(c)
+	else
+		eff(c,I,G,nil,1,function(e,p) return live() and room(p) and c:IsCanBeSpecialSummoned(e,0,p,false,false) end,
+			function(e,p) if c:IsRelateToEffect(e) then Duel.SpecialSummon(c,0,p,p,false,false,POS_FACEUP) end end)
+		if id==179557 then
+			single(c,EFFECT_DEFENSE_ATTACK,1,nil,onfield)
+			single(c,EFFECT_PIERCE,1,nil,onfield)
+		elseif id==179558 then
+			eff(c,one+U,nil,EVENT_DESTROYED,nil,function(e,p) return live() and room(p) and has(p,G,0,cow) end,
+				function(e,p) summon(e,p,cow,G) end):SetCountLimit(1)
+		end
+		eff(c,Q,M,free,nil,function() return live() and battle() end,function()
+			if onfield() then milk(c) heat(c,c) end
+		end):SetCountLimit(1)
+	end
+	local e=eff(c,one+U,nil,EVENT_ATTACK_ANNOUNCE,nil,nil,function(e,p)
+		local t=Duel.GetAttackTarget()
+		if not t or not c:IsRelateToEffect(e) or not Duel.NegateAttack() then return end
+		Era.Trigger(c,"interrupt",c)
+		if id==179556 then
+			single(t,EFFECT_SET_ATTACK_FINAL,t:GetAttack()//2,std)
+			single(t,EFFECT_SET_DEFENSE_FINAL,t:GetDefense()//2,std)
+		elseif id==179557 then
+			Duel.ChangePosition(t,POS_FACEUP_DEFENSE)
+			if size(c)<0 then negate(t,std) end
+		elseif id==179558 then
+			Duel.GetControl(t,p,PHASE_END,1)
+			Duel.ChangePosition(c,POS_FACEUP_DEFENSE)
+		else
+			Duel.ChangePosition(t,POS_FACEUP_DEFENSE)
+			single(t,EFFECT_IGNORE_BATTLE_TARGET,1,std)
+			return
+		end
+		c:ResetFlagEffect(ERA_FLAG_AROUSED)
+		if id~=179558 then single(c,EFFECT_EXTRA_ATTACK,1,turn) end
+	end)
+	e:SetCondition(function() return (id==179559 or live()) and Era.IsAroused(c) and c:GetFlagEffect(99554)==0 and Duel.GetAttackTarget()~=nil end)
+end
+local function rewrite(p,src,id,all)
+	local code,owner=Era.OriginCode(src),Era.OriginOwner(src)
+	local list={}
+	if all then
+		for t in aux.Next(Duel.GetMatchingGroup(Card.IsCode,p,D+H+M+S+G+(id==179559 and X or 0),0,nil,src:GetCode())) do
+			if t~=src then list[#list+1]=t end
+		end
+		list[#list+1]=Duel.CreateToken(p,id)
+	end
+	list[#list+1]=src
+	for _,t in ipairs(list) do
+		t:RegisterHolstein(id,p,src)
+		Era.SetStoredCharacter(t,t,code,owner)
+		single(t,EFFECT_ADD_SETCODE,SET_HOLSTEIN,0)
+		setSize(t,({1,-1,2,2})[id-179555])
+		form(t,id)
+		if id==179559 and not t:IsLocation(X) then Duel.SendtoDeck(t,p,SEQ_DECKTOP,REASON_EFFECT)
+		elseif not t:IsLocation(A+D+H+G+X) then Duel.SendtoHand(t,p,REASON_EFFECT) end
+	end
+end
+local function grant(c)
+	if drip[c] then return end
+	drip[c]=true
+	eff(c,field+EFFECT_TYPE_TRIGGER_F,M,EVENT_PHASE+PHASE_STANDBY,nil,nil,function()
+		milk(c)
+		single(c,EFFECT_UPDATE_ATTACK,250,std)
+		single(c,EFFECT_UPDATE_DEFENSE,250,std)
+	end):SetCountLimit(1)
+	eff(c,field+C,M,EVENT_CHAINING,nil,nil,function(e,p,g,ep,v,re)
+		if c:IsDefensePos() and not re:GetHandler():IsSetCard(SET_HOLSTEIN) then milk(c) Duel.Recover(p,100,REASON_EFFECT) end
+	end)
+end
+function Era.Holstein(c,id)
+	if id>=179556 then return end -- initialized per converted instance by rewrite
+	if id==79555 then
+		eff(c,T,nil,free,nil,nil,nil)
+		eff(c,I,F,nil,nil,nil,function(e,p)
+			if not c:IsRelateToEffect(e) then return end
+			if e:GetLabel()==1 then
+				local t=pick(p,D,0,cow)
+				if t and Duel.SendtoGrave(t,REASON_EFFECT)>0 then Duel.Recover(p,1000,REASON_EFFECT) end
+			else add(p,e:GetLabel()==2 and normal or trap) end
+		end,function(e,p,g,ep,v,re,r,rp,chk)
+			local function ok(t)
+				return t:IsDiscardable() and has(p,D,0,t:IsType(TYPE_MONSTER) and cow or t:IsType(TYPE_SPELL) and normal or trap)
+			end
+			if chk==0 then return has(p,H,0,ok) end
+			local t=pick(p,H,0,ok)
+			e:SetLabel(t:IsType(TYPE_MONSTER) and 1 or t:IsType(TYPE_SPELL) and 2 or 3)
+			Duel.SendtoGrave(t,REASON_COST+REASON_DISCARD)
+		end)
+	elseif id<80000 then
+		local zones=D+H+M+(id==79559 and X or 0)
+		local function ok(t) return female(t) and not cow(t) and not t:IsType(TYPE_TOKEN) end
+		eff(c,T,nil,free,1,function(e,p) return has(p,zones,0,ok) end,function(e,p)
+			local src=pick(p,zones,0,ok)
+			if not src then return end
+			rewrite(p,src,id+100000,true)
+			local function search(t) return (id==79556 and t:IsCode(79555)) or (id==79557 and normal(t)) or (id==79558 and trap(t)) or (id==79559 and t:IsSetCard(SET_HOLSTEIN)) end
+			local function ss(t) return cow(t) and (id==79559 or t:GetOriginalCode()==id+100000) and t:IsCanBeSpecialSummoned(e,0,p,false,false) end
+			local loc=id==79559 and D+G or H
+			if room(p) and has(p,loc,0,ss) and (not has(p,D,0,search) or Duel.SelectYesNo(p,aux.Stringid(id,0))) then summon(e,p,ss,loc)
+			else add(p,search) end
+		end)
+	else
+		single(c,EFFECT_TRAP_ACT_IN_HAND,1,nil,function() return not has(c:GetControler(),S,0,Card.IsFacedown) end)
+		local function allowed(e,p) return battle() or (main() and (id~=99556 or Duel.GetTurnPlayer()==p)) end
+		local function noncow(t) return t:IsFaceup() and not t:IsSetCard(SET_HOLSTEIN) and t:IsAbleToGrave() end
+		local function usable(e,p)
+			if not allowed(e,p) then return false end
+			if id==99553 then return has(p,A,0,Card.IsAbleToHand,c) and has(p,D,0,function(t) return t:IsSetCard(SET_HOLSTEIN) end) end
+			if id==99554 then return room(p) and has(p,H+G,0,function(t) return cow(t) and t:IsCanBeSpecialSummoned(e,0,p,false,false) end) end
+			if id==99555 then return has(p,M,M,female) end
+			return has(p,A,A,noncow,c)
+		end
+		local function pressure(e,p,g,ep,v,re,r,rp,chk)
+			local function spell(t) return normal(t) and t:IsAbleToGraveAsCost() end
+			local function animal(t) return cow(t) and t:IsFaceup() and t:IsAbleToGraveAsCost() end
+			if chk==0 then return has(p,D+H,0,spell) and has(p,M,0,animal) end
+			local t=pick(p,D+H,0,spell)
+			e:SetLabel(t:GetOriginalCode()+100000)
+			Duel.SendtoGrave(Group.FromCards(t,pick(p,M,0,animal)),REASON_COST)
+		end
+		eff(c,T,nil,free,id<99555 and 1 or nil,usable,function(e,p)
+			if id==99553 then
+				local t=pick(p,A,0,Card.IsAbleToHand,c)
+				if t and Duel.SendtoHand(t,nil,REASON_EFFECT)>0 then add(p,function(x) return x:IsSetCard(SET_HOLSTEIN) end) end
+			elseif id==99554 then
+				local t=summon(e,p,cow,H+G)
+				if t then heat(t,c,true) grant(t) end
+			elseif id==99555 then
+				local t=pick(p,M,M,female)
+				if not t then return end
+				local big
+				for u in aux.Next(Duel.GetMatchingGroup(cow,p,M,0,nil)) do if u:IsFaceup() and (not big or size(u)>size(big)) then big=u end end
+				if big then
+					heat(big,c)
+					if Duel.SelectYesNo(p,aux.Stringid(id,0)) then setSize(big,size(big)+1) end
+				end
+				setSize(t,big and size(big) or size(t)+1)
+				heat(t,c)
+				Era.Trigger(c,"size",t,size(t))
+			else
+				local t=pick(p,A,A,noncow,c)
+				if not t then return end
+				if female(t) then
+					if t:IsControler(p) or Duel.GetControl(t,p)>0 then rewrite(p,t,e:GetLabel(),false) end
+				else Duel.SendtoGrave(t,REASON_EFFECT) end
+			end
+		end,id==99556 and pressure or nil)
+		local function gy(e,p)
+			if id==99553 then return battle() and has(p,D+H,0,function(t) return t:IsCode(79555) end) end
+			if id==99554 then return battle() and has(p,M,0,female) end
+			if id==99555 then return c:IsAbleToHand() and has(p,M+G,0,function(t) return t:IsRace(RACE_BEAST) and t:IsType(TYPE_NORMAL) end) end
+			return has(p,G,0,function(t) return t:IsSetCard(SET_HOLSTEIN) and t:IsAbleToHand() end,c)
+		end
+		eff(c,id<=99554 and Q or I,G,id<=99554 and free or nil,2,gy,function(e,p)
+			if id==99553 then
+				local t=pick(p,D+H,0,function(t) return t:IsCode(79555) end)
+				if not t then return end
+				local old=Duel.GetFieldCard(p,F,0)
+				if old then Duel.SendtoGrave(old,REASON_RULE) end
+				Duel.MoveToField(t,p,p,F,POS_FACEUP,true)
+			elseif id==99554 then local t=pick(p,M,0,female) if t then heat(t,c,true) end
+			elseif id==99555 then if c:IsRelateToEffect(e) then Duel.SendtoHand(c,nil,REASON_EFFECT) end
+			else add(p,function(t) return t:IsSetCard(SET_HOLSTEIN) end,G) end
+		end,id~=99555 and remove or nil)
+	end
+end
+-- Kaikanju
+local mark=0x1e47
+local function beast(t) return t:IsSetCard(SET_KAIKANJU) end
+local function maiden(t) return t:IsOriginalSetCard(SET_KAIKAN_MAIDEN) end
+local function male(t) return beast(t) and Era.IsMale(t) and t:GetLevel()>=7 and (not t:IsOnField() or t:IsFaceup()) end
+local function plant(t) return t:IsFaceup() and t:GetFlagEffect(199615)>0 end
+local function seed(src,t,p,doer)
+	if not t or not t:IsLocation(G+M) or Duel.GetLocationCount(1-p,S)<1 then return end
+	if not Duel.MoveToField(t,p,1-p,S,POS_FACEUP,true) then return end
+	single(t,EFFECT_CHANGE_TYPE,TYPE_SPELL+TYPE_CONTINUOUS,std)
+	t:RegisterFlagEffect(199615,std,0,1)
+	t:EnableCounterPermit(mark,S)
+	if doer and src:GetOriginalCode()~=59771 then Era.Trigger(src,"capture",t,doer:GetOriginalCode(),doer) end
+	return true
+end
+local function train(src,t,actor,continued)
+	if not plant(t) then return end
+	local n=(maiden(t) or t:IsOriginalSetCard(SET_KAIKANJU)) and 2 or 1
+	if not continued and t:IsOriginalSetCard(SET_KAIKANJU) then Era.Trigger(src,"reward",t,0,actor) end
+	Era.Trigger(src,"train",t,actor:GetOriginalCode(),actor)
+	t:AddCounter(mark,n)
+end
+local function pay(n)
+	return function(e,p,g,ep,v,re,r,rp,chk)
+		if chk==0 then return Duel.IsCanRemoveCounter(p,1,1,mark,n,REASON_COST) end
+		Duel.RemoveCounter(p,1,1,mark,n,REASON_COST)
+	end
+end
+local function model(c,t)
+	local code,owner=Era.OriginCode(t),Era.OriginOwner(t)
+	Era.SetStoredCharacter(c,c,code,owner)
+	single(c,EFFECT_ADD_SETCODE,SET_KAIKAN_MAIDEN,std)
+	Era.SetGender(c,c,ERA_GENDER_FEMALE,std)
+	if c:GetOriginalCode()==59770 then
+		single(c,EFFECT_SET_BASE_ATTACK,math.max(2000,t:GetTextAttack()+500),std)
+		single(c,EFFECT_SET_BASE_DEFENSE,math.max(2000,t:GetTextDefense()+500),std)
+	else single(c,EFFECT_ADD_SETCODE,SET_KAIKANJU,std) end
+end
+local function boss(c,id)
+	local synch=id==59770
+	c:EnableReviveLimit()
+	local kind=synch and SUMMON_TYPE_SYNCHRO or SUMMON_TYPE_XYZ
+	local proc=Effect.CreateEffect(c)
+	proc:SetType(field)
+	proc:SetCode(EFFECT_SPSUMMON_PROC)
+	proc:SetRange(X)
+	proc:SetValue(kind)
+	proc:SetProperty(EFFECT_FLAG_UNCOPYABLE+EFFECT_FLAG_SPSUM_PARAM)
+	proc:SetTargetRange(synch and POS_FACEUP_ATTACK or POS_FACEUP,synch and 1 or 0)
+	if not synch then proc:SetCountLimit(1,id) end
+	local function mat(t) return t:IsCode(39890) and t:IsReleasable(REASON_SPSUMMON) end
+	local function use(t)
+		if synch then return female(t) and t:IsReleasable(REASON_SPSUMMON) and Duel.GetMZoneCount(t:GetControler(),t)>0 end
+		return plant(t) and maiden(t) and t:GetCounter(mark)>=3 and t:IsAbleToGraveAsCost()
+	end
+	proc:SetCondition(function(e,t)
+		if not t then return true end
+		local p=t:GetControler()
+		return (synch and has(p,H+M,0,mat) or not synch and Duel.GetLocationCountFromEx(p,p,nil,t)>0) and has(p,0,synch and M or S,use)
+	end)
+	proc:SetOperation(function(e,p)
+		local t=pick(p,0,synch and M or S,use)
+		if not t then return end
+		model(c,t)
+		if synch then
+			local g=Group.FromCards(t,pick(p,H+M,0,mat))
+			c:SetMaterial(g)
+			Duel.Release(g,REASON_SPSUMMON+REASON_MATERIAL+REASON_SYNCHRO)
+		else Duel.SendtoGrave(t,REASON_COST) end
+	end)
+	c:RegisterEffect(proc)
+	single(c,EFFECT_SPSUMMON_CONDITION,function(e,re,sp,st) return re==proc end):SetProperty(EFFECT_FLAG_UNCOPYABLE+EFFECT_FLAG_CANNOT_DISABLE)
+	eff(c,one+C,nil,EVENT_SPSUMMON_SUCCESS,nil,nil,function()
+		Era.Trigger(c,c:GetFlagEffect(79745)>0 and "rebirth" or "transform",c)
+	end)
+	if synch then
+		local b=eff(c,one+C,nil,EVENT_BATTLE_START,nil,nil,function()
+			if Era.IsEraCard(c:GetBattleTarget()) then single(c,EFFECT_UPDATE_ATTACK,1000,std+RESET_PHASE+PHASE_DAMAGE) end
+		end)
+		eff(c,I,M,nil,nil,function(e,p) return has(p,0,A,Era.IsEraCard) end,function(e,p)
+			local t=pick(p,0,A,Era.IsEraCard)
+			if t then Duel.SendtoGrave(t,REASON_RULE) end
+		end,pay(5))
+	else
+		c:EnableCounterPermit(mark)
+		for _,k in ipairs({EFFECT_UPDATE_ATTACK,EFFECT_UPDATE_DEFENSE}) do
+			local b=single(c,k,function() return c:GetCounter(mark)*250 end)
+			b:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+			b:SetRange(M)
+		end
+		local function protected() return has(c:GetControler(),M,0,male) end
+		for _,k in ipairs({EFFECT_INDESTRUCTABLE,EFFECT_CANNOT_BE_EFFECT_TARGET}) do
+			local b=single(c,k,1,nil,protected)
+			b:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+			b:SetRange(M)
+		end
+		eff(c,I,M,nil,2,function(e,p) return c:GetAttackAnnouncedCount()==0 and room(p) and has(p,G,0,male) end,function(e,p)
+			local t=summon(e,p,male,G)
+			if t then
+				negate(t)
+				if c:IsRelateToEffect(e) then
+					Era.Trigger(c,"welcome",c,0,t)
+					Era.Trigger(c,"train",c,t:GetOriginalCode(),t)
+					c:AddCounter(mark,2)
+				end
+			end
+		end,function(e,p,...)
+			local chk=select(7,...)
+			local ok=pay(2)(e,p,...)
+			if chk==0 then return ok end
+			single(c,EFFECT_CANNOT_ATTACK,1,turn)
+		end)
+	end
+	local interrupt=eff(c,Q,M,EVENT_CHAINING,3,nil,function(e,p,g,ep,v,re)
+		if not Duel.NegateEffect(v) then return end
+		if synch then
+			if re:GetHandler():IsRelateToEffect(re) then Duel.Destroy(re:GetHandler(),REASON_EFFECT) end
+			if c:IsRelateToEffect(e) then single(c,EFFECT_UPDATE_ATTACK,1000,std) end
+		else
+			Era.Trigger(c,"intercept",c)
+			local t=pick(p,0,M,aux.TRUE)
+			local gender=t and Era.Gender(t)
+			if t and Duel.Destroy(t,REASON_EFFECT)>0 then
+				if gender==ERA_GENDER_MALE then Era.Trigger(c,"mount",t,0,c)
+				elseif gender~=ERA_GENDER_NONE then Era.Trigger(c,"conquer",t,0,c) end
+				if Era.Gender(t)~=ERA_GENDER_NONE and c:IsRelateToEffect(e) then c:AddCounter(mark,2) end
+				if maiden(t) then seed(c,t,p,c) end
+			end
+		end
+	end,pay(5))
+	interrupt:SetCondition(function(e,p,g,ep,v,re,r,rp)
+		return rp~=p and Duel.IsChainDisablable(v) and ((synch and Era.IsEraCard(re:GetHandler()) and not re:GetHandler():IsCode(39890)) or (not synch and re:IsActiveType(TYPE_MONSTER)))
+	end)
+end
+local function helper(t) return t:IsCode(39890) end
+local function resource(t) return beast(t) and t:IsType(TYPE_SPELL+TYPE_TRAP) and t:IsAbleToHand() end
+local function discard(t) return beast(t) and t:IsDiscardable() end
+local function except(t) return not (t:IsFaceup() and maiden(t)) end
+local function attacker(c,id)
+	eff(c,Q,H,free,1,function(e,p)
+		return room(p) and has(p,0,M,female) and c:IsCanBeSpecialSummoned(e,0,p,false,false)
+	end,function(e,p)
+		if c:IsRelateToEffect(e) then Duel.SpecialSummon(c,0,p,p,false,false,POS_FACEUP) end
+		local lock=Effect.CreateEffect(c)
+		lock:SetType(field)
+		lock:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+		lock:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+		lock:SetTargetRange(1,0)
+		lock:SetTarget(function(_,t) return t:IsLocation(H) end)
+		lock:SetReset(RESET_PHASE+PHASE_END)
+		Duel.RegisterEffect(lock,p)
+	end,function(e,p,g,ep,v,re,r,rp,chk)
+		local waived=has(p,0,M,function(t) return t:IsFaceup() and maiden(t) end)
+		if chk==0 then return waived or has(p,H,0,discard,c) end
+		if not waived then Duel.DiscardHand(p,discard,1,1,REASON_COST+REASON_DISCARD,c) end
+	end)
+	local function awaken() c:RegisterFlagEffect(39891,turn,0,1) end
+	if id==39891 or id==39894 then
+		eff(c,one+C,nil,EVENT_BATTLE_START,nil,nil,function(e,p)
+			local t=c:GetBattleTarget()
+			if not t or not female(t) then return end
+			if id==39894 then
+				if c:GetFlagEffect(39891)>0 and Duel.Destroy(t,REASON_EFFECT)>0 then seed(c,t,p,c) end
+			elseif c:GetFlagEffect(39891)==0 then
+				awaken()
+				single(c,EFFECT_UPDATE_ATTACK,1500,turn)
+				single(c,EFFECT_NO_BATTLE_DAMAGE,1,turn)
+			end
+		end)
+	end
+	if id~=39891 then
+		local awake=eff(c,I,M,nil,2,nil,function(e,p)
+			if not c:IsRelateToEffect(e) then return end
+			if id==39894 then single(c,EFFECT_SET_ATTACK_FINAL,0,std)
+			else
+				local t=related(e)
+				if not t then return end
+				if id==39892 then negate(t)
+				else Duel.ChangePosition(t,POS_FACEUP_DEFENSE) single(t,EFFECT_SET_DEFENSE_FINAL,0,std) end
+				Era.Trigger(c,"awaken",t,0,c)
+			end
+			awaken()
+		end)
+		if id~=39894 then target(awake,0,M,female) end
+	end
+	if id~=39894 then
+		eff(c,one+C,nil,EVENT_BATTLE_DESTROYING,nil,nil,function(e,p)
+			local t=c:GetBattleTarget()
+			if c:GetFlagEffect(39891)>0 and t and female(t) then seed(c,t,p,c) end
+		end)
+	end
+	local react=eff(c,id==39891 and Q or field+U,M,id==39891 and free or EVENT_SPSUMMON_SUCCESS,3,id==39891 and main or nil,function(e,p)
+		local t=related(e)
+		if not t then return end
+		if id==39891 then
+			if Duel.Destroy(t,REASON_EFFECT)>0 and c:IsRelateToEffect(e) then single(c,EFFECT_UPDATE_ATTACK,500,std) end
+		elseif id==39892 then negate(t) single(t,EFFECT_SET_ATTACK_FINAL,t:GetAttack()//2,std)
+		elseif id==39893 then Duel.SendtoHand(t,nil,REASON_EFFECT)
+		elseif c:IsRelateToEffect(e) and Duel.Remove(c,POS_FACEUP,REASON_EFFECT+REASON_TEMPORARY)>0 then
+			local back=Effect.CreateEffect(c)
+			back:SetType(field+C)
+			back:SetCode(EVENT_PHASE+PHASE_END)
+			back:SetCountLimit(1)
+			back:SetReset(RESET_PHASE+PHASE_END)
+			back:SetOperation(function() Duel.ReturnToField(c) end)
+			Duel.RegisterEffect(back,p)
+			Duel.GetControl(t,p,PHASE_END,1)
+		end
+	end,pay(2))
+	target(react,0,(id==39891 or id==39893) and A or M,function(t)
+		return except(t) and (id~=39893 or t:IsAbleToHand()) and (id~=39892 or t:IsFaceup())
+	end)
+end
+local function dual(e,left,right,l,r)
+	e:SetProperty(EFFECT_FLAG_CARD_TARGET)
+	local prev=e:GetTarget()
+	e:SetTarget(function(e,p,g,ep,v,re,rs,rp,chk,chkc)
+		if chkc then return false end
+		local function eligible(t) return left(t) and Duel.IsExistingTarget(function(u) return right(u,t) end,p,r[1],r[2],1,t) end
+		if chk==0 then return (not prev or prev(e,p,g,ep,v,re,rs,rp,0)) and Duel.IsExistingTarget(eligible,p,l,0,1,nil) end
+		local a=Duel.SelectTarget(p,eligible,p,l,0,1,1,nil):GetFirst()
+		e:SetLabelObject(a)
+		Duel.SelectTarget(p,function(t) return right(t,a) end,p,r[1],r[2],1,1,a)
+	end)
+end
+local function pair(e)
+	local a=e:GetLabelObject()
+	local g=Duel.GetChainInfo(0,CHAININFO_TARGET_CARDS)
+	if not a or not g or not a:IsRelateToEffect(e) then return end
+	local b=g:Filter(aux.TRUE,a):GetFirst()
+	if b and b:IsRelateToEffect(e) then return a,b end
+end
+local function discardOne(e,p,g,ep,v,re,r,rp,chk)
+	if chk==0 then return Duel.IsExistingMatchingCard(Card.IsDiscardable,p,H,0,1,e:GetHandler()) end
+	Duel.DiscardHand(p,Card.IsDiscardable,1,1,REASON_COST+REASON_DISCARD,e:GetHandler())
+end
+local function place(e,p,t,queen)
+	local q=queen and p or 1-p
+	local b=pick(p,queen and G or X,0,function(x) return x:IsCode(queen and 59771 or 59770) and x:IsCanBeSpecialSummoned(e,0,p,true,true,POS_FACEUP_ATTACK,q) end)
+	if b and room(q) and Duel.SpecialSummonStep(b,0,p,q,true,true,POS_FACEUP_ATTACK) then
+		model(b,t)
+		if queen then b:RegisterFlagEffect(79745,std,0,1) end
+		Duel.SpecialSummonComplete()
+		return b
+	end
+end
+local function facility(c,id)
+	local continuous=id==79741
+	c:EnableCounterPermit(mark,S+F)
+	if continuous then c:SetCounterLimit(mark,5) end
+	eff(c,T,nil,free,1,nil,function(e,p)
+		if c:IsRelateToEffect(e) and Duel.SelectYesNo(p,aux.Stringid(id,0)) then
+			add(p,function(t) return continuous and t:IsCode(79742) or not continuous and beast(t) and not t:IsCode(id) end)
+		end
+	end)
+	if continuous then
+		eff(c,field+C,S,EVENT_SPSUMMON_SUCCESS,nil,nil,function(e,p,g)
+			local n=g:FilterCount(female,nil)
+			if n>0 then c:AddCounter(mark,math.min(n,5-c:GetCounter(mark))) end
+		end)
+		local e=eff(c,Q,S,EVENT_CHAINING,3,nil,function(e,p,g,ep,v,re)
+			if Duel.NegateEffect(v) and re:GetHandler():IsRelateToEffect(re) then Duel.Destroy(re:GetHandler(),REASON_EFFECT) end
+		end,function(e,p,g,ep,v,re,r,rp,chk)
+			if chk==0 then return c:IsCanRemoveCounter(p,mark,3,REASON_COST) end
+			c:RemoveCounter(p,mark,3,REASON_COST)
+		end)
+		e:SetCondition(function(e,p,g,ep,v,re,r,rp)
+			return rp~=p and re:IsActiveType(TYPE_SPELL+TYPE_TRAP) and Duel.IsChainDisablable(v)
+				and has(p,A,A,function(t) return t:IsFaceup() and (female(t) or plant(t)) end) and has(p,M,0,function(t) return beast(t) and t:IsFaceup() end)
+		end)
+	else
+		local e=eff(c,I,F,nil,2,function(e,p) return has(p,M,0,male) end,function(e,p)
+			local t=related(e)
+			if not t or not plant(t) or not c:IsRelateToEffect(e) then return end
+			local continued=false
+			for u in aux.Next(Duel.GetMatchingGroup(male,p,M,0,nil)) do
+				train(c,t,u,continued)
+				continued=true
+			end
+			if Duel.SelectYesNo(p,aux.Stringid(id,1)) and add(p,function(u) return beast(u) and u:IsType(TYPE_MONSTER) end,D+G) then c:AddCounter(mark,1) end
+		end)
+		target(e,S,S,plant)
+		local function replace(t,p) return t:IsControler(p) and t:IsLocation(S) and beast(t) and t:IsReason(REASON_EFFECT) end
+		local b=Effect.CreateEffect(c)
+		b:SetType(field+C)
+		b:SetCode(EFFECT_DESTROY_REPLACE)
+		b:SetRange(F)
+		b:SetTarget(function(e,p,g,ep,v,re,r,rp,chk)
+			if chk==0 then return c:GetCounter(mark)>0 and g:IsExists(replace,1,nil,p) end
+			return Duel.SelectYesNo(p,aux.Stringid(id,2))
+		end)
+		b:SetValue(function(_,t) return replace(t,c:GetControler()) end)
+		b:SetOperation(function(e,p) c:RemoveCounter(p,mark,1,REASON_EFFECT) end)
+		c:RegisterEffect(b)
+	end
+end
+function Era.Kaikanju(c,id)
+	if id==39890 then
+		eff(c,I,H,nil,1,function(e,p) return has(p,D,0,resource) end,function(e,p) add(p,resource) end,
+			function(e,p,g,ep,v,re,r,rp,chk)
+				if chk==0 then return c:IsAbleToGraveAsCost() end
+				Duel.SendtoGrave(c,REASON_COST)
+			end)
+		eff(c,I,G,nil,2,function(e,p) return c:IsAbleToHand() and has(p,0,M,function(t) return female(t) and not maiden(t) end) end,function(e,p)
+			if c:IsRelateToEffect(e) and Duel.SendtoHand(c,nil,REASON_EFFECT)>0 and has(p,G,0,maiden) and Duel.SelectYesNo(p,aux.Stringid(id,0)) then
+				Duel.SendtoDeck(pick(p,G,0,maiden),nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
+			end
+		end)
+	elseif id<40000 then attacker(c,id)
+	elseif id<60000 then boss(c,id)
+	elseif id==79740 then
+		local function find(t) return not t:IsCode(id) and (resource(t) or helper(t)) and t:IsAbleToHand() end
+		eff(c,T,nil,free,1,function(e,p) return has(p,D,0,find) end,function(e,p) add(p,find) end)
+		eff(c,I,G,nil,2,function(e,p) return room(1-p) and has(p,0,D,female) and Duel.IsPlayerCanDraw(p,1) end,function(e,p)
+			if summon(e,1-p,female,D) then Duel.Draw(p,1,REASON_EFFECT) end
+		end,function(e,p,g,ep,v,re,r,rp,chk)
+			if chk==0 then return c:IsAbleToRemoveAsCost() and has(p,H,0,discard) end
+			Duel.DiscardHand(p,discard,1,1,REASON_COST+REASON_DISCARD)
+			Duel.Remove(c,POS_FACEUP,REASON_COST)
+		end)
+	elseif id==79741 or id==79742 then facility(c,id)
+	elseif id==79743 then
+		local e=eff(c,T,nil,free,1,function(e,p) return room(1-p) and has(p,0,G,female) end,function(e,p)
+			local a,b=pair(e)
+			if not a or Duel.SendtoHand(b,nil,REASON_EFFECT)==0 then return end
+			local t=summon(e,1-p,female,G,POS_FACEUP_DEFENSE)
+			if t then negate(t,std) Duel.SendtoHand(a,nil,REASON_EFFECT) end
+		end,discardOne)
+		dual(e,helper,function(t) return except(t) and t:IsAbleToHand() end,G,{0,A})
+	elseif id==79744 or id==79745 then
+		local wings=id==79745
+		local zone=wings and H+D+G+X or 0
+		local function choose(t)
+			if wings then return female(t) and not maiden(t) and t:IsAbleToRemove() end
+			return t:IsFaceup() and not Era.IsFemale(t) and t:IsAbleToGrave()
+		end
+		local function cost(e,p,g,ep,v,re,r,rp,chk)
+			local function ok(t) return helper(t) and t:IsAbleToRemoveAsCost() end
+			if chk==0 then return has(p,H,0,ok) end
+			Duel.Remove(pick(p,H,0,ok),POS_FACEUP,REASON_COST)
+		end
+		eff(c,T,nil,free,1,function(e,p)
+			return has(p,X,0,function(t) return t:IsCode(59770) end) and has(p,zone,wings and 0 or M,choose)
+				and (not wings or room(1-p) and not has(p,0,A,maiden))
+		end,function(e,p)
+			local t=pick(p,zone,wings and 0 or M,choose)
+			if not t then return end
+			if wings then
+				local code=t:GetCode()
+				if Duel.Remove(t,POS_FACEDOWN,REASON_EFFECT)==0 then return end
+				local lock=Effect.CreateEffect(c)
+				lock:SetType(field)
+				lock:SetCode(EFFECT_DISABLE)
+				lock:SetTargetRange(A+G+H+LOCATION_REMOVED,A+G+H+LOCATION_REMOVED)
+				lock:SetTarget(function(_,u) return u:GetOriginalCode()==code end)
+				lock:SetReset(RESET_PHASE+PHASE_END)
+				Duel.RegisterEffect(lock,p)
+			elseif Duel.SendtoGrave(t,REASON_EFFECT)==0 then return end
+			if place(e,p,t) and wings and has(p,D,0,male) and Duel.SelectYesNo(p,aux.Stringid(id,0)) then summon(e,p,male,D) end
+		end,wings and discardOne or cost)
+		if wings then
+			local l=G+LOCATION_REMOVED
+			local function host(t) return (not t:IsLocation(LOCATION_REMOVED) or t:IsFaceup()) and female(t) and not maiden(t) end
+			eff(c,Q,G,free,2,function(e,p)
+				return room(p) and has(p,G,0,male) and has(p,l,l,host) and has(p,G,0,function(t) return t:IsCode(59771) end)
+			end,function(e,p)
+				local t=pick(p,l,l,host)
+				local q=t and place(e,p,t,true)
+				if q then q:AddCounter(mark,2*Duel.GetMatchingGroupCount(male,p,G,0,nil)) end
+			end,remove)
+		end
+	elseif id==99615 then
+		single(c,EFFECT_TRAP_ACT_IN_HAND,1,nil,function() local p=c:GetControler() return Duel.GetTurnPlayer()==p and Duel.GetFieldGroupCount(p,M,0)==0 end)
+		eff(c,T,nil,free,1,function(e,p) return room(1-p) and Duel.GetLocationCount(1-p,S)>0 end,function(e,p)
+			local t=Duel.CreateToken(1-p,199615)
+			if Duel.SpecialSummon(t,0,p,1-p,false,false,POS_FACEUP_DEFENSE)>0 and seed(c,t,p) then t:AddCounter(mark,3) end
+		end)
+		eff(c,I,G,nil,2,function(e,p) return room(p) and has(p,H,0,function(t) return beast(t) and t:IsType(TYPE_MONSTER) end) end,function(e,p)
+			local t=summon(e,p,beast,H)
+			if t then negate(t) end
+		end,remove)
+	elseif id==199615 then
+		local e=eff(c,field+EFFECT_TYPE_TRIGGER_F,S,EVENT_PHASE+PHASE_END,nil,nil,function(e,p)
+			if c:GetCounter(mark)>0 then c:RemoveCounter(p,mark,1,REASON_EFFECT) else Duel.SendtoGrave(c,REASON_EFFECT) end
+		end)
+		e:SetCountLimit(1)
+		e:SetCondition(function(_,p) return Duel.GetTurnPlayer()~=p end)
+	elseif id==99616 then
+		single(c,EFFECT_TRAP_ACT_IN_HAND,1,nil,function() local p=c:GetControler() return main() and Duel.GetTurnPlayer()==p and not has(p,S,S,plant) end)
+		local e=eff(c,T,nil,free,1,nil,function(e,p)
+			local a,b=pair(e)
+			if not a then return end
+			if Duel.Destroy(b,REASON_EFFECT)>0 and Era.IsMale(a) and Duel.SelectYesNo(p,aux.Stringid(id,0)) then seed(c,b,p,a) end
+			single(a,EFFECT_CANNOT_ATTACK,1,turn)
+		end)
+		dual(e,function(t) return beast(t) and t:IsFaceup() end,function(t,u) return female(t) and (maiden(t) or t:GetAttack()<=u:GetAttack()) end,M,{0,M})
+	end
+	if id==79743 or id==79744 or id==99616 then
+		local e=eff(c,I,G,nil,2,nil,function(e,p) local a,b=pair(e) if a then train(c,b,a) end end,remove)
+		dual(e,male,plant,M,{S,S})
+	end
+end
 end

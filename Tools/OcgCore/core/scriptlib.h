@@ -33,6 +33,7 @@ public:
 	//card lib
 	static int32_t card_get_code(lua_State *L);
 	static int32_t card_get_origin_code(lua_State *L);
+	static int32_t card_register_holstein(lua_State *L);
 	static int32_t card_get_origin_code_rule(lua_State *L);
 	static int32_t card_get_fusion_code(lua_State *L);
 	static int32_t card_get_link_code(lua_State *L);
@@ -105,6 +106,10 @@ public:
 	static int32_t card_get_previous_overlay_count_onfield(lua_State *L);
 	static int32_t card_get_owner(lua_State *L);
 	static int32_t card_transfer_ownership_to_controller(lua_State *L);
+	static int32_t card_transfer_ownership(lua_State *L);
+	static int32_t card_reconstruct_mia(lua_State *L);
+	static int32_t card_grant_pendulum(lua_State *L);
+	static int32_t card_shares_set_card(lua_State *L);
 	static int32_t card_get_controler(lua_State *L);
 	static int32_t card_get_previous_controler(lua_State *L);
 	static int32_t card_set_reason(lua_State *L);
@@ -420,6 +425,7 @@ public:
 	static int32_t duel_is_turn_player(lua_State *L);
 	static int32_t duel_get_turn_player(lua_State *L);
 	static int32_t duel_get_turn_count(lua_State *L);
+	static int32_t duel_get_random_number(lua_State *L);
 	static int32_t duel_get_draw_count(lua_State *L);
 	static int32_t duel_register_effect(lua_State *L);
 	static int32_t duel_register_flag_effect(lua_State *L);
@@ -430,6 +436,7 @@ public:
 	static int32_t duel_destroy(lua_State *L);
 	static int32_t duel_remove(lua_State *L);
 	static int32_t duel_sendto_grave(lua_State *L);
+	static int32_t duel_vanish(lua_State *L);
 	static int32_t duel_summon(lua_State *L);
 	static int32_t duel_special_summon_rule(lua_State *L);
 	static int32_t duel_synchro_summon(lua_State *L);

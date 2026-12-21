@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+#Requires -Version 7.2
 <#
 .SYNOPSIS
 Editor tool: generate the duel characters for the character art installed by Import-EraOCGArt.ps1.
@@ -7,8 +7,8 @@ Reads Mods/Assetpacks/_EraOCGArt/eraocg_<n> (or legacy Mods/EraOCGArt/Assetpacks
 character definitions in Data/FactionDefs/Others_nsfw/EraDuel, "eraCharacter" in card JSON and
 names in era_duel_generated_loc.json. Not for players: the art import is the player-facing part.
 
-Characters the duel needs: each ERAOCG monster with a gender or character links (EraDuelRoster.Assignments)
-stands for its eraLinks numbers, else its own ID. The first card per number decides the fallback template
+For ERA monsters and official counterparts, use authored eraLinks, compatible JP 連動ID slots,
+then the ERA number. Prefer primary appearances when selecting the fallback template
 (era_duel_<race>_<gender>). A character is made when eraocg_<n> has UFUFU art (BODY/NUDE portrait or
 sex/outfit folder) or FACE icon art (eraocg_<n>_icon.<ext>); card-art-only (_DUEL) characters do not get a character.
 When BODY art is absent, the template falls back to EraCards/<n>, then _DuelArt Cards/<cardId>, then FACE icon.
@@ -23,13 +23,13 @@ the game does (exact address, else folder, else regex over image addresses), so 
 art gets no empty handler.
 
 Cards name their character with "eraCharacter" (the character's baseID); characters never claim cards.
-An existing definition in EraDuel keeps its content. Without a portraitPriorityList it receives the template's
-(inserted as text); without a Portrait block it receives the template's Portrait block. Otherwise a definition is
-generated, the card is attached to it ("eraCharacter": "era_duel_<n>" is written into the card's JSON) and its
-names go to era_duel_generated_loc.json (only missing keys). Existing files are never overwritten.
+Normal generation refreshes existing Portrait blocks and applies character rules to new definitions.
+Use -RefreshTemplatesOnly to regenerate owned Template fields independently of portraits, cards and names.
+Use -RefreshTemplates for the Editor's combined refresh and normal generation in one plan.
+See Docs/EraDuelGeneration.md for authoring, override and refresh behavior.
 Every change is built and validated before anything is written. Run with -WhatIf to preview.
 .PARAMETER Source
-Optional eraOCG2 installation root. Its CSV character sheets give the ja-jp names; without it ja-jp names are skipped.
+Optional eraOCG2 installation root for Japanese names and conditional rules. Required for template refresh.
 Defaults to $env:ERAOCG_HOME or D:\Era Repository\[本体]eraOCG2.
 .PARAMETER GameRoot
 MistERA folder containing Data and Mods. Defaults to the parent of Tools.
@@ -42,10 +42,24 @@ param(
     [string]$GameRoot = (Split-Path -Parent $PSScriptRoot),
     [string]$Template = (Join-Path $PSScriptRoot 'Templates/EraDuelCharacter.json'),
     [string]$RulesPath = (Join-Path $PSScriptRoot 'Templates/EraOCGArtRules.json'),
-    [switch]$RefreshPortraitsOnly
+    [string]$CharacterRules = (Join-Path $PSScriptRoot 'Templates/EraDuelCharacterRules.json'),
+    [switch]$RefreshPortraitsOnly,
+    [switch]$RefreshTemplatesOnly,
+    [switch]$RefreshTemplates,
+    [switch]$EditorOutput
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+if ($EditorOutput) {
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+    $PSStyle.OutputRendering = 'PlainText'
+}
+if (([int]$RefreshPortraitsOnly.IsPresent + [int]$RefreshTemplatesOnly.IsPresent + [int]$RefreshTemplates.IsPresent) -gt 1) {
+    throw 'Choose one refresh mode.'
+}
+$refreshExisting = $RefreshTemplatesOnly -or $RefreshTemplates
+. "$PSScriptRoot/EraDuelRules.ps1"
+. "$PSScriptRoot/EraDuelCsv.ps1"
 
 $root = (Resolve-Path -LiteralPath $GameRoot).ProviderPath
 $packs = Join-Path $root 'Mods/Assetpacks/_EraOCGArt'
@@ -53,11 +67,12 @@ if (![IO.Directory]::Exists($packs)) {
     $legacyPacks = Join-Path $root 'Mods/EraOCGArt/Assetpacks'
     if ([IO.Directory]::Exists($legacyPacks)) { $packs = $legacyPacks }
 }
-if (![IO.Directory]::Exists($packs)) { throw "No character art at $packs. Import EraOCG art first." }
+if (!$RefreshTemplatesOnly -and ![IO.Directory]::Exists($packs)) { throw "No character art at $packs. Import EraOCG art first." }
 if (![IO.File]::Exists($Template)) { throw "Missing character template $Template" }
 $characterTemplate = [IO.File]::ReadAllText($Template) | ConvertFrom-Json -AsHashtable
 $csvRoot = if (![string]::IsNullOrWhiteSpace($Source) -and [IO.Directory]::Exists((Join-Path $Source 'CSV'))) { Join-Path $Source 'CSV' } else { $null }
-if ($null -eq $csvRoot) { Write-Output "No eraOCG2 CSV folder under '$Source': ja-jp names are skipped." }
+if (!$csvRoot -and $refreshExisting) { throw "Template refresh requires the ERA CSV directory under '$Source'." }
+if (!$csvRoot) { Write-Output "No eraOCG2 CSV folder under '$Source': skipping Japanese names and source-dependent rules." }
 
 $cardRoots = @(
     (Join-Path $root 'Data/Cards'),
@@ -86,40 +101,85 @@ function Add-CharacterCardId([int]$key, [int]$cardId) {
     if (!$characterCardIds.ContainsKey($key)) { $characterCardIds[$key] = [Collections.Generic.SortedSet[int]]::new() }
     [void]$characterCardIds[$key].Add($cardId)
 }
-foreach ($definitions in $definitionDirs) {
-    foreach ($file in Get-ChildItem -LiteralPath $definitions -File -Filter '*.json') {
-        $catalog = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable
-        if (!$catalog.ContainsKey('Cards') -or !$catalog.Cards.ContainsKey('modules')) { continue }
-        foreach ($module in $catalog.Cards.modules.Values) {
-            foreach ($card in $module.data) {
-                $type = if ($card.ContainsKey('type')) { [string]$card.type } else { '' }
-                if ($type -ne 'Token' -and !$type.Contains('Monster')) { continue }
-                $links = @(if ($card.ContainsKey('eraLinks') -and $null -ne $card.eraLinks) { $card.eraLinks | ForEach-Object { [int]$_ } })
-                $gender = if ($card.ContainsKey('eraGender')) { [string]$card.eraGender } else { '' }
-                if ([string]::IsNullOrEmpty($gender) -and $links.Count -eq 0) { continue }
-                if ($links.Count -eq 0) { $links = @([int]$card.id) }
-                foreach ($key in $links) {
-                    $key = Get-Character $key
-                    if (!$characterCards.ContainsKey($key)) { $characterCards[$key] = @{ Card = $card; File = $file.FullName } }
-                    Add-CharacterCardId $key ([int]$card.id)
-                }
-            }
-        }
-    }
+# Character links are source metadata. Keep hand-authored links and character assignments authoritative.
+$sourceLinks = @{}
+if (!$RefreshPortraitsOnly -and !$RefreshTemplatesOnly) {
+    . "$PSScriptRoot/EraDuelLinks.ps1"
+    $sourceLinks = Get-EraDuelLinkIndex -Source $Source
+    if (!$sourceLinks.Count) { Write-Warning 'No static JP character links available. Keeping catalog mappings.' }
 }
-# Every monster with an eraocgId (OCG cards included) stands for that eraOCG character, gender or not.
-foreach ($definitions in $allCardDirs) {
-    foreach ($file in Get-ChildItem -LiteralPath $definitions -File -Filter '*.json') {
+$allCards = [Collections.Generic.List[hashtable]]::new()
+$named = @{}
+$attached = @{}
+$sourceUpdates = 0
+$diagnostics = [Collections.Generic.List[string]]::new()
+# ERA cards have priority for shared portrait templates. Within a group prefer the primary card.
+foreach ($definitions in @($definitionDirs) + @($allCardDirs | Where-Object { $_ -notin $definitionDirs })) {
+    $isEra = $definitionDirs -contains $definitions
+    foreach ($file in Get-ChildItem -LiteralPath $definitions -File -Filter '*.json' | Sort-Object Name) {
         $catalog = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable
         if (!$catalog.ContainsKey('Cards') -or !$catalog.Cards.ContainsKey('modules')) { continue }
         foreach ($module in $catalog.Cards.modules.Values) {
             foreach ($card in $module.data) {
-                $type = if ($card.ContainsKey('type')) { [string]$card.type } else { '' }
-                if ($type -ne 'Token' -and !$type.Contains('Monster')) { continue }
-                if (!$card.ContainsKey('eraocgId') -or [int]$card.eraocgId -le 0) { continue }
-                $key = Get-Character ([int]$card.eraocgId)
-                if (!$characterCards.ContainsKey($key)) { $characterCards[$key] = @{ Card = $card; File = $file.FullName } }
-                Add-CharacterCardId $key ([int]$card.id)
+                $id = [int]$card.id
+                $number = [int]$card['eraocgId']
+                if ($number -le 0 -and $isEra) { $number = $id }
+                $monster = [string]$card['type'] -match 'Monster|^Token$'
+                $owner = [string]$card['eraCharacter']
+                $manual = @($card['eraLinks'] | Where-Object { $_ -gt 0 })
+                $saved = @($card['eraSourceLinks'] | Where-Object { $_ -gt 0 })
+                $inferred = $saved
+                $entry = @{ Card = $card; File = $file.FullName; Fields = [ordered]@{} }
+                if ($monster -and $sourceLinks.ContainsKey($number)) {
+                    $jp = @($sourceLinks[$number])
+                    $primary = Get-Character $jp[0]
+                    if ($manual.Count -and (Get-Character $manual[0]) -ne $primary) {
+                        $diagnostics.Add("card $id keeps eraLinks [$($manual -join ',')] over JP [$($jp -join ',')]")
+                    } elseif ($owner -match '^era_duel_(\d+)$' -and (Get-Character ([int]$Matches[1])) -ne $primary) {
+                        $diagnostics.Add("card $id keeps $owner over JP [$($jp -join ',')]")
+                    } elseif ($jp.Count -gt 1 -or $jp[0] -ne $number -or $saved.Count) {
+                        if (($jp -join ',') -ne ($manual -join ',') -and ($jp -join ',') -ne ($saved -join ',')) {
+                            $inferred = $jp
+                            $entry.Fields['eraSourceLinks'] = [int[]]$jp
+                            $sourceUpdates++
+                        }
+                    }
+                } elseif ($saved.Count -and $sourceLinks.Count) {
+                    $diagnostics.Add("card $id has no static JP link for $number, keeping its saved source links")
+                }
+                # Re-import may retain source metadata even when a numeric assignment overrides it.
+                if ($inferred.Count -and $owner -match '^era_duel_(\d+)$' -and [int]$Matches[1] -ne $inferred[0]) {
+                    $inferred = @()
+                }
+                $entry.SourceSlots = $inferred
+                $links = if ($manual.Count) { $manual } else { $inferred }
+                if ($manual.Count -and $inferred.Count -and $manual[0] -eq $inferred[0]) {
+                    $links = @($manual) + @($inferred | Where-Object { $_ -notin $manual })
+                }
+                $links = @($links | Where-Object { $_ -gt 0 })
+                $entry.Identity = if ($links.Count) { [int]$links[0] } else { $id }
+                $entry.Primary = Get-Character $(if ($links.Count) { $links[0] } else { $number })
+                $allCards.Add($entry)
+                if ($owner) {
+                    if ($attached.ContainsKey($entry.Identity) -and $attached[$entry.Identity] -ne $owner) {
+                        $diagnostics.Add("identity $($entry.Identity) names both $($attached[$entry.Identity]) and $owner on card $id")
+                    } else { $attached[$entry.Identity] = $owner }
+                    if ($entry.Primary -gt 0) {
+                        if ($named.ContainsKey($entry.Primary) -and $named[$entry.Primary] -ne $owner) {
+                            $diagnostics.Add("character $($entry.Primary) has conflicting assignment $owner on card $id")
+                        } else { $named[$entry.Primary] = $owner }
+                    }
+                }
+                if (!$monster -or $entry.Primary -le 0) { continue }
+                if (!$links.Count) { $links = @($number) }
+                foreach ($link in $links) {
+                    $key = Get-Character $link
+                    if (!$characterCards.ContainsKey($key) -or
+                        ($characterCards[$key].Primary -ne $key -and $entry.Primary -eq $key)) {
+                        $characterCards[$key] = $entry
+                    }
+                    Add-CharacterCardId $key $id
+                }
             }
         }
     }
@@ -129,36 +189,85 @@ $eraDuel = Join-Path $root 'Data/FactionDefs/Others_nsfw/EraDuel'
 $generatedLoc = Join-Path $eraDuel 'era_duel_generated_loc.json'
 $imageExts = @('.webp', '.png', '.jpg', '.jpeg')
 
-# Same rule as EraDuelActors.Configure: a card's identity is its first eraLinks number, else its own ID.
-function Get-Identity($card) {
-    if ($card.ContainsKey('eraLinks') -and $null -ne $card.eraLinks -and @($card.eraLinks).Count -gt 0) { return [int]$card.eraLinks[0] }
-    return [int]$card.id
+if (!$RefreshPortraitsOnly) {
+    $config = [IO.File]::ReadAllText($CharacterRules) | ConvertFrom-Json -AsHashtable
+    if (!$config.rules.Count) { throw 'Expected at least one character rule.' }
+    if (!$config.Contains('overrides')) { $config['overrides'] = @{} }
+    $ruleIds = @{}
+    foreach ($rule in $config.rules) {
+        if (!$rule.id -or $rule.id -eq 'override' -or $ruleIds.ContainsKey($rule.id)) {
+            throw "Missing, reserved or duplicate character rule ID '$($rule.id)'"
+        }
+        $ruleIds[$rule.id] = $true
+        if ($rule.when -isnot [Collections.IDictionary] -or $rule.apply -isnot [Collections.IDictionary]) {
+            throw "Rule $($rule.id) requires when and apply objects."
+        }
+    }
+    $traitCatalog = Get-EraTraitCatalog $root
+    $report = [Collections.Generic.List[string]]::new()
+    $baselinePath = Join-Path $root 'Tools/Templates/EraDuelGenerated.json'
+    $baselineText = if ([IO.File]::Exists($baselinePath)) { [IO.File]::ReadAllText($baselinePath) } else { '{}' }
+    $baseline = $baselineText | ConvertFrom-Json -AsHashtable
+    $sheets = @{}
+    if ($refreshExisting) {
+        $files = @(Get-ChildItem -LiteralPath $eraDuel -File | Where-Object Name -Match '^era_duel_(\d+|(human|dragon|android|magician)_(Male|Female))\.json$' | Sort-Object Name)
+        $numbers = @(foreach ($file in $files) { if ($file.BaseName -match '^era_duel_(\d+)$') { [int]$Matches[1] } })
+        if ($RefreshTemplates) { $numbers += @($characterCards.Keys) }
+    } else { $numbers = @($characterCards.Keys) }
+    if ($csvRoot) { $sheets = Read-EraDuelSheets -CsvRoot $csvRoot -Numbers $numbers }
 }
 
-# Characters the cards already name, by identity. Every definition folder counts, OCG included.
-$attached = @{}
-$named = @{}
-$allCards = [Collections.Generic.List[hashtable]]::new()
-foreach ($definitions in $allCardDirs) {
-    foreach ($file in Get-ChildItem -LiteralPath $definitions -File -Filter '*.json') {
-        $catalog = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json -AsHashtable
-        if (!$catalog.ContainsKey('Cards') -or !$catalog.Cards.ContainsKey('modules')) { continue }
-        foreach ($module in $catalog.Cards.modules.Values) {
-            foreach ($card in $module.data) {
-                $allCards.Add(@{ Card = $card; File = $file.FullName })
-                if ($card.ContainsKey('eraCharacter') -and ![string]::IsNullOrWhiteSpace([string]$card.eraCharacter)) {
-                    $attached[(Get-Identity $card)] = [string]$card.eraCharacter
-                    # By eraOCG character number: an ERAOCG card's identity is one, any card's eraocgId is one.
-                    if ($definitionDirs -contains $definitions) { $named[(Get-Character (Get-Identity $card))] = [string]$card.eraCharacter }
-                    elseif ($card.ContainsKey('eraocgId') -and [int]$card.eraocgId -gt 0) {
-                        $key = Get-Character ([int]$card.eraocgId)
-                        if (!$named.ContainsKey($key)) { $named[$key] = [string]$card.eraCharacter }
-                    }
-                }
-            }
+# A definition as file text, 4-space indented.
+function Format-Definition($definition) {
+    return ((($definition | ConvertTo-Json -Depth 20) -split '\r?\n') | ForEach-Object {
+        ('    ' * (($_.Length - $_.TrimStart(' ').Length) / 2)) + $_.TrimStart(' ')
+    }) -join "`n"
+}
+
+function Update-EraCharacterTemplate($Definition, $Number, $Card, $Sheet) {
+    $context = New-EraContext $Definition $Number $Card $Sheet
+    $desired = Invoke-EraRules $context $config $traitCatalog $report
+    Merge-EraTemplate $Definition $desired $baseline $report
+}
+
+$changes = [ordered]@{}
+if ($refreshExisting) {
+    $observed = @{}
+    foreach ($file in $files) {
+        $raw = [IO.File]::ReadAllText($file.FullName)
+        $def = $raw | ConvertFrom-Json -AsHashtable
+        if ($def.baseID -cne $file.BaseName) { throw "Unexpected baseID in $file" }
+        $number = $card = $sheet = $null
+        if ($def.baseID -match '^era_duel_(\d+)$') {
+            $number = [int]$Matches[1]
+            $sheet = $sheets[$number]
+            if (!$sheet) { throw "Missing ERA sheet $number. No templates written." }
+            if ($characterCards.ContainsKey($number)) { $card = $characterCards[$number].Card }
+            foreach ($key in $sheet.talent.Keys) { $observed[$key]++ }
+        }
+        $before = ConvertTo-Json -InputObject $def.Template -Depth 20 -Compress
+        Update-EraCharacterTemplate $def $number $card $sheet
+        if ($before -cne (ConvertTo-Json -InputObject $def.Template -Depth 20 -Compress)) {
+            $text = Format-Definition $def
+            $null = $text | ConvertFrom-Json -AsHashtable
+            $changes[$file.FullName] = $text
         }
     }
 }
+if ($RefreshTemplatesOnly) {
+    $updated = Format-EraBaseline $baseline
+    if ($updated -cne $baselineText.Replace("`r`n","`n")) { $changes[$baselinePath] = $updated }
+    $report
+    $used = @(Get-EraTalentKeys $config.rules.when)
+    Write-Output "Unmapped talent IDs (sheets): $(($observed.Keys | Sort-Object { [int]$_ } | Where-Object { $_ -notin $used } | ForEach-Object { 'T' + $_ + '(' + $observed[$_] + ')' }) -join ', ')"
+    Write-Output "Checked $($files.Count) templates. Files to update including baseline: $($changes.Count)"
+    if ($changes.Count -and $PSCmdlet.ShouldProcess($eraDuel, "Refresh $($changes.Count) files including ownership baseline")) {
+        foreach ($path in $changes.Keys) { [IO.File]::WriteAllText($path,$changes[$path]) }
+        if ($EditorOutput) { Write-Output 'MISTERA_CHANGED=1' }
+    } elseif ($EditorOutput) { Write-Output 'MISTERA_CHANGED=0' }
+    return
+}
+
 
 $cardNames = @{ 'zh-cn' = @{}; 'en-us' = @{} }
 foreach ($definitions in $allCardDirs) {
@@ -173,21 +282,6 @@ foreach ($definitions in $allCardDirs) {
     }
 }
 
-# eraOCG character sheets: "番号,<n>", "名前,<full name>", "呼び名,<short name>".
-function Get-EraName([int]$number) {
-    if ($null -eq $csvRoot) { return $null }
-    $sheet = Get-ChildItem -LiteralPath $csvRoot -Recurse -File -Filter "Chara$number*.csv" |
-        Where-Object { $_.Name -match "^Chara$number(\D|$)" } | Select-Object -First 1
-    if ($null -eq $sheet) { return $null }
-    $full = $null; $short = $null
-    foreach ($line in [IO.File]::ReadAllLines($sheet.FullName)) {
-        $fields = $line.TrimStart([char]0xFEFF).Split(',')
-        if ($fields.Count -lt 2) { continue }
-        if ($fields[0] -eq '名前' -and !$full) { $full = $fields[1].Trim() }
-        if ($fields[0] -eq '呼び名' -and !$short) { $short = $fields[1].Trim() }
-    }
-    if ($short) { return $short } else { return $full }
-}
 
 # Same choice as EraDuelActors.TemplateId for a character without its own definition.
 function Get-TemplateId($card) {
@@ -222,32 +316,8 @@ foreach ($imgRoot in $imageRoots) {
     }
 }
 
-# Same order as PortraitVariant.RebuildImagePaths: exact address, else folder, else anchored regex.
-function Test-ImageRef([string]$entry) {
-    if ([string]::IsNullOrEmpty($entry)) { return $false }
-    if ($imageKeys.Contains($entry)) { return $true }
-    $folder = $entry.TrimEnd('/') + '/'
-    foreach ($key in $imageKeys) { if ($key.Contains($folder)) { return $true } }
-    try { $regex = [regex]::new("^(?:$entry)$", 'IgnoreCase, CultureInvariant') } catch { return $false }
-    foreach ($key in $imageKeys) { if ($regex.IsMatch($key)) { return $true } }
-    return $false
-}
-
-# First matching image address for an entry (exact address, else folder, else anchored regex), sorted deterministically.
-function Resolve-FirstImageRef([string]$entry) {
-    if ([string]::IsNullOrEmpty($entry)) { return $null }
-    if ($imageKeys.Contains($entry)) { return $entry }
-    $folder = $entry.TrimEnd('/') + '/'
-    $matches = [Collections.Generic.List[string]]::new()
-    foreach ($key in $imageKeys) { if ($key.Contains($folder)) { $matches.Add($key) } }
-    if ($matches.Count -eq 0) {
-        try { $regex = [regex]::new("^(?:$entry)$", 'IgnoreCase, CultureInvariant') } catch { return $null }
-        foreach ($key in $imageKeys) { if ($regex.IsMatch($key)) { $matches.Add($key) } }
-    }
-    if ($matches.Count -eq 0) { return $null }
-    $matches.Sort([StringComparer]::OrdinalIgnoreCase)
-    return $matches[0]
-}
+. "$PSScriptRoot/EraDuelImages.ps1"
+$imageIndex = New-EraImageIndex $imageKeys
 
 function Test-HandlerHasImages($handler) {
     $type = if ($handler.Contains('$type')) { [string]$handler['$type'] } else { '' }
@@ -426,37 +496,45 @@ function Format-Indented([string]$json, [string]$indent, [string]$nl) {
     }) -join $nl
 }
 
-# A definition as file text, 4-space indented.
-function Format-Definition($definition) {
-    return ((($definition | ConvertTo-Json -Depth 20) -split '\r?\n') | ForEach-Object {
-        ('    ' * (($_.Length - $_.TrimStart(' ').Length) / 2)) + $_.TrimStart(' ')
-    }) -join "`n"
-}
 
 # An existing definition's text with its Portrait block replaced by the template's (the Portrait block belongs to the
 # template; the rest of the definition is kept), or $null when it is already the same. Validated before any write.
 function Get-RefreshedDefinition([string]$path, $portrait) {
-    $raw = [IO.File]::ReadAllText($path)
+    # Build on any pending template changes so a portrait refresh cannot undo them.
+    $raw = $changes[$path] ?? [IO.File]::ReadAllText($path)
     $definition = $raw | ConvertFrom-Json -AsHashtable
+    $before = ConvertTo-Json -InputObject $definition['Portrait'] -Depth 20 -Compress
     if ($null -eq $portrait -or $portrait.Count -eq 0) { $definition.Remove('Portrait') } else { $definition['Portrait'] = $portrait }
+    if ($before -ceq (ConvertTo-Json -InputObject $definition['Portrait'] -Depth 20 -Compress)) { return $null }
     $text = Format-Definition $definition
-    if ((ConvertTo-Json -InputObject ($raw | ConvertFrom-Json -AsHashtable) -Depth 20 -Compress) -ceq (ConvertTo-Json -InputObject $definition -Depth 20 -Compress)) { return $null }
     try { $null = $text | ConvertFrom-Json } catch { throw "Refreshing $path would produce invalid JSON: $_" }
     return $text
 }
 
-# Writes "eraCharacter" below the card's "id" line, keeping the file's formatting.
-function Add-CardCharacter([string]$path, [int]$cardId, [string]$baseId) {
-    $raw = [IO.File]::ReadAllText($path)
-    $anchor = '"id": ' + $cardId + ','
-    $idx = $raw.IndexOf($anchor, [StringComparison]::Ordinal)
-    if ($idx -lt 0 -or $raw.IndexOf($anchor, $idx + 1, [StringComparison]::Ordinal) -ge 0) { throw "Card ID $cardId is not unique in $path" }
-    $lineStart = $raw.LastIndexOf("`n", $idx) + 1
-    $indent = $raw.Substring($lineStart, $idx - $lineStart)
-    $lineEnd = $raw.IndexOf("`n", $idx)
-    if ($lineEnd -lt 0) { $lineEnd = $raw.Length - 1 }
-    $insert = $indent + '"eraCharacter": "' + $baseId + '",' + "`n"
-    [IO.File]::WriteAllText($path, $raw.Substring(0, $lineEnd + 1) + $insert + $raw.Substring($lineEnd + 1), [Text.UTF8Encoding]::new($false))
+# Apply only the planned fields and preserve other content, including hand-formatted effects.
+function Set-EraCardMetadata([string]$raw, $entry) {
+    $cardId = [int]$entry.Card.id
+    $anchors = [regex]::Matches($raw, '"id"\s*:\s*' + $cardId + '\s*,')
+    if ($anchors.Count -ne 1) { throw "Expected one card ID $cardId in $($entry.File)" }
+    $start = $anchors[0].Index + $anchors[0].Length
+    $line = $raw.LastIndexOf("`n", $anchors[0].Index) + 1
+    $indent = [regex]::Match($raw.Substring($line), '^[ \t]*').Value
+    $nl = if ($raw.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $insert = ''
+    foreach ($pair in $entry.Fields.GetEnumerator()) {
+        $value = ConvertTo-Json -InputObject $pair.Value -Compress
+        if ($entry.Card.Contains($pair.Key)) {
+            $pattern = [regex]::new('"' + $pair.Key + '"\s*:\s*(?:\[[\s\d,]*\]|"[^"]*"|null)')
+            $m = $pattern.Match($raw, $start)
+            if (!$m.Success -or $raw.Substring($start, $m.Index - $start) -match '"id"\s*:\s*\d+') {
+                throw "Cannot safely update $($pair.Key) on card $cardId in $($entry.File)"
+            }
+            $raw = $raw.Remove($m.Index, $m.Length).Insert($m.Index, ('"' + $pair.Key + '": ' + $value))
+        } else {
+            $insert += $nl + $indent + '"' + $pair.Key + '": ' + $value + ','
+        }
+    }
+    return $raw.Insert($start, $insert)
 }
 
 $charDefs = [Collections.Generic.List[hashtable]]::new()
@@ -465,14 +543,14 @@ $cardLinks = [Collections.Generic.List[hashtable]]::new()
 $newNames = @{ 'zh-cn' = [ordered]@{}; 'en-us' = [ordered]@{}; 'ja-jp' = [ordered]@{} }
 $charactersSkipped = [Collections.Generic.List[string]]::new()
 $unaccounted = [Collections.Generic.List[string]]::new()
+
 $characterOf = @{}
-$counterpartLinks = 0
 $charactersWithArt = 0
 
 foreach ($pair in $characterCards.GetEnumerator()) {
     $n = $pair.Key
     $card = $pair.Value.Card
-    $cardFile = $pair.Value.File
+
     $folder = Join-Path $packs "eraocg_$n"
     if (![IO.Directory]::Exists($folder)) { continue }
     $icon = $null
@@ -504,11 +582,11 @@ foreach ($pair in $characterCards.GetEnumerator()) {
     foreach ($language in @('zh-cn', 'en-us')) {
         if ($cardNames[$language].ContainsKey($cardId)) { $newNames[$language][$nameKey] = $cardNames[$language][$cardId] }
     }
-    $jaName = Get-EraName $n
+    $jaName = if ($sheets.ContainsKey($n)) { $sheets[$n].name }
     if ($jaName) { $newNames['ja-jp'][$nameKey] = $jaName }
     if ([IO.File]::Exists($definitionPath)) {
         # Generated before cards named their characters: attach the card to the existing definition.
-        if (!$card.ContainsKey('eraCharacter')) { $cardLinks.Add(@{ Path = $cardFile; Id = [int]$card.id; BaseId = $baseId }) }
+
         $characterOf[$n] = $baseId
         continue
     }
@@ -517,47 +595,51 @@ foreach ($pair in $characterCards.GetEnumerator()) {
         $charactersSkipped.Add("$n (card $($card.id) has no gender, so the duel creates no character)")
         continue
     }
-    $fallback = [IO.File]::ReadAllText((Join-Path $eraDuel "$templateId.json")) | ConvertFrom-Json -AsHashtable
+    $fallbackPath = Join-Path $eraDuel "$templateId.json"
+    $fallback = ($changes[$fallbackPath] ?? [IO.File]::ReadAllText($fallbackPath)) | ConvertFrom-Json -AsHashtable
     $definition = New-Definition $n $icon $fallback
+    # Strip inherited generated defaults before applying the numbered character's rules.
+    $inherited = $baseline[$templateId] ?? @{}
+    $baseline[$baseId] = $inherited
+    Update-EraCharacterTemplate $definition $n $card $sheets[$n]
     foreach ($file in $script:lastUnaccounted) { $unaccounted.Add($file) }
     $json = Format-Definition $definition
     $null = $json | ConvertFrom-Json
     $hasPortrait = $definition.Contains('Portrait') -and ($definition.Portrait.Contains('portraitPriorityList') -or $definition.Portrait.Contains('useGlobalHandler'))
     $charDefs.Add(@{ Path = $definitionPath; Json = $json; Portrait = $hasPortrait })
-    if (!$card.ContainsKey('eraCharacter')) { $cardLinks.Add(@{ Path = $cardFile; Id = [int]$card.id; BaseId = $baseId }) }
+
     $characterOf[$n] = $baseId
 }
 
-# Counterparts: every card whose "eraocgId" is a character's number (an OCG card implemented from that eraOCG card, eg.
-# OCG 60303688 -> 1880) names that character too. A card whose own identity (eraLinks) already names another character
-# is reported instead: one identity names one character (EraDuelActors.Configure).
-$counterpartConflicts = [Collections.Generic.List[string]]::new()
-$queued = [Collections.Generic.HashSet[string]]::new()
-foreach ($link in $cardLinks) { $queued.Add("$($link.Path)|$($link.Id)") | Out-Null }
+$templatePaths = @($changes.Keys)
+# Attach only the primary character. Secondary numbers get their own definition, never
+# a second eraCharacter property on the same card. Plan each file before any writes.
 if (!$RefreshPortraitsOnly) {
-foreach ($entry in $allCards) {
-    $card = $entry.Card
-    if (!$card.ContainsKey('eraocgId') -or $null -eq $card.eraocgId) { continue }
-    $n = Get-Character ([int]$card.eraocgId)
-    if (!$characterOf.ContainsKey($n) -or [int]$card.id -le 0) { continue }
-    if ($card.ContainsKey('eraCharacter') -and ![string]::IsNullOrWhiteSpace([string]$card.eraCharacter)) { continue }
-    if ($queued.Contains("$($entry.File)|$($card.id)")) { continue }
-    $identity = Get-Identity $card
-    if ($attached.ContainsKey($identity) -and $attached[$identity] -ne $characterOf[$n]) {
-        $counterpartConflicts.Add("card $($card.id) (eraocgId $n -> $($characterOf[$n])): its identity $identity already names $($attached[$identity])")
-        continue
+    $missing = [Collections.Generic.SortedSet[int]]::new()
+    foreach ($entry in $allCards) {
+        $card = $entry.Card
+        $n = $entry.Primary
+        if ($n -le 0 -or $card.id -le 0) { continue }
+        foreach ($slot in $entry.SourceSlots) {
+            $key = Get-Character $slot
+            if (!$characterOf.ContainsKey($key)) { [void]$missing.Add($key) }
+        }
+        if (!$characterOf.ContainsKey($n)) { continue }
+        if ($card['eraCharacter']) { continue }
+        if ($attached.ContainsKey($entry.Identity) -and $attached[$entry.Identity] -ne $characterOf[$n]) {
+            $diagnostics.Add("card $($card.id) already shares identity with $($attached[$entry.Identity]), skipping $($characterOf[$n])")
+            continue
+        }
+        $entry.Fields['eraCharacter'] = $characterOf[$n]
+        $cardLinks.Add(@{ Path = $entry.File; Id = [int]$card.id; BaseId = $characterOf[$n] })
     }
-    $raw = [IO.File]::ReadAllText($entry.File)
-    $anchor = '"id": ' + [int]$card.id + ','
-    $idx = $raw.IndexOf($anchor, [StringComparison]::Ordinal)
-    if ($idx -lt 0 -or $raw.IndexOf($anchor, $idx + 1, [StringComparison]::Ordinal) -ge 0) {
-        $counterpartConflicts.Add("card $($card.id): no unique '$anchor' line in $([IO.Path]::GetFileName($entry.File))")
-        continue
+    if ($missing.Count) { $diagnostics.Add("No generated character for source links: $($missing -join ', ')") }
+    foreach ($group in $allCards | Where-Object { $_.Fields.Count } | Group-Object File) {
+        $raw = [IO.File]::ReadAllText($group.Name)
+        foreach ($entry in $group.Group) { $raw = Set-EraCardMetadata $raw $entry }
+        $null = ConvertFrom-Json -InputObject $raw -AsHashtable
+        $changes[$group.Name] = $raw
     }
-    $cardLinks.Add(@{ Path = $entry.File; Id = [int]$card.id; BaseId = $characterOf[$n] })
-    $queued.Add("$($entry.File)|$($card.id)") | Out-Null
-    $counterpartLinks++
-}
 }
 
 # Generated names keep any edits: only missing keys are added.
@@ -574,14 +656,22 @@ foreach ($language in @('zh-cn', 'en-us', 'ja-jp')) {
     }
 }
 
+if ($RefreshTemplates) {
+    Write-Output "Checked $($files.Count) existing templates. Templates to update: $($templatePaths.Count)"
+    foreach ($path in $templatePaths) { Write-Output "  $([IO.Path]::GetFileName($path))" }
+}
+if (!$RefreshPortraitsOnly) {
+    if ($EditorOutput) { $report | Where-Object { $_ -match 'preserved custom| replaces ' } }
+    else { $report }
+}
 Write-Output "Characters needed by ERAOCG cards: $($characterCards.Count) (with UFUFU or FACE art: $charactersWithArt)"
 Write-Output "Character definitions to generate: $($charDefs.Count) ($(@($charDefs | Where-Object { $_.Portrait }).Count) with portraits) | cards to attach: $($cardLinks.Count) | names to add: $addedNames"
 Write-Output "Existing definitions whose Portrait block is refreshed from the template: $($defPatches.Count)"
 foreach ($item in $defPatches) { Write-Output "  $([IO.Path]::GetFileName($item.Path))" }
 foreach ($line in $charactersSkipped) { Write-Output "  Not generated: $line" }
-Write-Output "Counterpart cards (eraocgId = character number) to attach: $counterpartLinks"
-foreach ($link in $cardLinks | Select-Object -Last $counterpartLinks) { Write-Output "  card $($link.Id) -> $($link.BaseId) ($([IO.Path]::GetFileName($link.Path)))" }
-foreach ($line in $counterpartConflicts) { Write-Output "  Not attached: $line" }
+Write-Output "Source link updates: $sourceUpdates"
+foreach ($link in $cardLinks) { Write-Output "  card $($link.Id) -> $($link.BaseId) ($([IO.Path]::GetFileName($link.Path)))" }
+foreach ($line in $diagnostics) { Write-Warning $line }
 if ($unaccounted.Count) {
     Write-Output "UNHANDLED assets (installed, read by no handler of the character): $($unaccounted.Count)"
     foreach ($group in $unaccounted | Group-Object { $m = [regex]::Match([IO.Path]::GetFileName($_), '^\d+_(?<c>.+?)(?:[ _]?\(?\d+\)?)?\.\w+$'); if ($m.Success) { $m.Groups['c'].Value.ToUpperInvariant() } else { [IO.Path]::GetFileName($_) } } | Sort-Object Count -Descending) {
@@ -589,26 +679,29 @@ if ($unaccounted.Count) {
     }
 }
 
-if ($charDefs.Count -eq 0 -and $cardLinks.Count -eq 0 -and $defPatches.Count -eq 0 -and $addedNames -eq 0) {
+foreach ($item in $defPatches) { $changes[$item.Path] = $item.Text }
+if ($RefreshTemplates -or $charDefs.Count) {
+    $updated = Format-EraBaseline $baseline
+    if ($updated -cne $baselineText.Replace("`r`n","`n")) { $changes[$baselinePath] = $updated }
+}
+if ($charDefs.Count -eq 0 -and $cardLinks.Count -eq 0 -and $changes.Count -eq 0 -and $addedNames -eq 0) {
     Write-Output "Duel characters are already up to date."
+    if ($EditorOutput) { Write-Output 'MISTERA_CHANGED=0' }
     return
 }
 
-if ($PSCmdlet.ShouldProcess($eraDuel, "Generate $($charDefs.Count) characters, add the template portrait to $($defPatches.Count) definitions, attach $($cardLinks.Count) cards to their characters, add $addedNames names")) {
+if ($PSCmdlet.ShouldProcess($eraDuel, "Generate $($charDefs.Count) characters, refresh $($changes.Count) files, attach $($cardLinks.Count) cards to their characters, add $addedNames names")) {
     foreach ($item in $charDefs) {
         [IO.File]::WriteAllText($item.Path, $item.Json, [Text.UTF8Encoding]::new($false))
         Write-Output "Generated $($item.Path)"
     }
-    foreach ($item in $defPatches) {
-        [IO.File]::WriteAllText($item.Path, $item.Text, [Text.UTF8Encoding]::new($false))
-    }
+    foreach ($path in $changes.Keys) { [IO.File]::WriteAllText($path,$changes[$path]) }
     if ($defPatches.Count) { Write-Output "Refreshed the Portrait block of $($defPatches.Count) definitions" }
-    foreach ($item in $cardLinks) {
-        Add-CardCharacter $item.Path $item.Id $item.BaseId
-    }
+
     if ($cardLinks.Count) { Write-Output "Attached $($cardLinks.Count) cards to their characters" }
     if ($addedNames -gt 0) {
         [IO.File]::WriteAllText($generatedLoc, ($locObject | ConvertTo-Json -Depth 6), [Text.UTF8Encoding]::new($false))
         Write-Output "Added $addedNames names to $generatedLoc"
     }
-}
+    if ($EditorOutput) { Write-Output 'MISTERA_CHANGED=1' }
+} elseif ($EditorOutput) { Write-Output 'MISTERA_CHANGED=0' }

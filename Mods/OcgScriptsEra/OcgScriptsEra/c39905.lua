@@ -1,5 +1,6 @@
 --ィークギア・リムズカットサンドバッグ (MadMachine Limbs Cut Sandbag)
 function c39905.initial_effect(c)
+	Era.MachineDefeated(c)
 	c:EnableCounterPermit(COUNTER_APHRODISIAC,LOCATION_ONFIELD)
 	--① Hand/GY (HOPT): if you control a MadMachine card, SS this (cannot be used as material)
 	local e1=Effect.CreateEffect(c)
@@ -74,7 +75,9 @@ function c39905.bpop(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetCode(EFFECT_MUST_ATTACK)
 		e2:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
 		tc:RegisterEffect(e2)
+		Era.SetStatus(tc,ERA_FLAG_NAKED)
+		Era.SetStatus(tc,ERA_FLAG_MIND_CONTROLLED,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
 		Era.SetAroused(tc,c,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,true,c)
+		Era.Trigger(c,"provoke",tc,0,c)
 	end
-	Era.Trigger(c,"provoke",g,0,c)
 end
