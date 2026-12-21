@@ -1,6 +1,6 @@
 {
   "ModID": "mist.ocg.scripts.era",
-  "version": "261220",
+  "version": "261221",
   "name": "mod_ocg_scripts_era_name",
   "description": "mod_ocg_scripts_era_desc",
   "author": "MistEra",
@@ -12,11 +12,13 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
+        "mist.ocg.scripts.era.261221": "新增肛球与负薰风预组、14张可组卡及1张生成装备魔法，沿用薰风卡组和既有支援卡。",
         "mist.ocg.scripts.era.261220": "新增碧蓝档案千年、圣三一和格赫娜的45张卡与3种衍生物的决斗脚本。重制封淫具、MIA、史莱姆、触手和糖果冲刺，追加13张卡与5套预组。另追加8张关联卡和苗床衍生物。需要支持连接数值变更、持有者转移和MIA卡片重构的决斗核心。",
         "mod_ocg_scripts_era_name": "ERA OCG 决斗脚本",
         "mod_ocg_scripts_era_desc": "提供 E.R.A 卡牌所需的 Lua 脚本与规则扩展。启用后可从本地 eraOCG2 导入卡图与角色素材。"
       },
       "en-us": {
+        "mist.ocg.scripts.era.261221": "Added the Anusphere & Negustar preset, 14 deck cards and one generated Equip Spell. Uses existing Gusto and ERA support cards.",
         "mist.ocg.scripts.era.261220": "Added duel scripts for 45 Blue Archive cards and three tokens across Millennium, Trinity and Gehenna. Reworked Sealed Toys, MIA, Slime, Tentacle and Sugar Rush, adding 13 cards and five presets. Added eight related cards and a Seedbed Token. Requires the updated duel core for Link Rating changes, ownership transfers and MIA reconstruction.",
         "mod_ocg_scripts_era_name": "ERA OCG Duel Scripts",
         "mod_ocg_scripts_era_desc": "Provides E.R.A card Lua scripts and rule extensions. When enabled, lets you import card art and character assets from a local eraOCG2 installation."

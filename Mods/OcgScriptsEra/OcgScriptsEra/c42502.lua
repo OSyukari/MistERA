@@ -110,6 +110,7 @@ function s.synop(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetValue(RESET_TURN_SET)
 		tc:RegisterEffect(e2)
 		Duel.SpecialSummonComplete()
+		Era.Trigger(c,"serve",c,0,c)
 		Duel.AdjustAll()
 		local sg=Duel.GetMatchingGroup(Card.IsSynchroSummonable,tp,LOCATION_EXTRA,0,nil,nil)
 		if #sg>0 and Duel.SelectYesNo(tp,aux.Stringid(id,0)) then

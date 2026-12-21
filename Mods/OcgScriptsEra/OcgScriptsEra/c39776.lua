@@ -74,6 +74,7 @@ function c39776.fusop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.SpecialSummon(tc,SUMMON_TYPE_FUSION,tp,tp,false,false,POS_FACEUP)>0 then
 		tc:CompleteProcedure()
 		if not tc:IsAttribute(ATTRIBUTE_LIGHT) then
+			Era.GrantTouch(tc)
 			Era.SetGender(tc,c,ERA_GENDER_FEMALE)
 			local e1=Effect.CreateEffect(c)
 			e1:SetType(EFFECT_TYPE_SINGLE)
@@ -86,7 +87,7 @@ function c39776.fusop(e,tp,eg,ep,ev,re,r,rp)
 			e2:SetValue(RESET_TURN_SET)
 			e2:SetReset(RESET_EVENT+RESETS_STANDARD)
 			tc:RegisterEffect(e2)
-			Era.Trigger(c,"convert",tc,0,c)
+			Era.Trigger(c,"convert",c,0,c)
 		end
 	end
 end

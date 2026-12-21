@@ -29,6 +29,6 @@ end
 function s.op(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.GetMatchingGroup(Card.IsAbleToRemove,tp,0,LOCATION_ONFIELD,nil)
 	if #g>0 and Duel.Remove(g,POS_FACEUP,REASON_EFFECT)>0 then
-		Era.Trigger(e:GetHandler(),"rite",g:GetFirst(),0,Era.SexPatronDuelistDoer(tp,e:GetHandler()))
+		-- JP ERB 97003 has no EROTIC_MOVE
 	end
 end

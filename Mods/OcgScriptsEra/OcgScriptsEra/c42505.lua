@@ -116,4 +116,8 @@ function s.ssop(e,tp,eg,ep,ev,re,r,rp)
 		tc:RegisterEffect(e2)
 	end
 	Duel.SpecialSummonComplete()
+	if tc then
+		local c=e:GetHandler()
+		Era.Trigger(c,"serve",c,0,c)
+	end
 end

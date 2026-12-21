@@ -247,6 +247,8 @@ namespace MistEra.Duels
         // Physical IDs are stable within a replayed duel. The campaign already serializes
         // owned temporary actors, so the roster only needs their references.
         [JsonProperty] private Dictionary<int, int> bodies;
+        // Unlike a monster's status, Wind affects a duelist body outside the board snapshot.
+        [JsonProperty] private HashSet<int> windBodies;
         [NonSerialized, JsonIgnore] Character_Trainable firstTaggedSeat, secondTaggedSeat;
         internal void SetSeatTags(Character_Trainable owner = null, string[] ownerTags = null,
             Character_Trainable opponent = null, string[] opponentTags = null)
@@ -327,6 +329,22 @@ namespace MistEra.Duels
             (arousedActors, nextArousedActors) = (nextArousedActors, arousedActors);
         }
 
+        internal bool IsOcgAroused(Character_Trainable actor) => actor != null &&
+            (arousedActors?.Contains(actor) == true || windBodies?.Contains(actor.RefID) == true);
+
+        internal void ApplyWind(Character_Trainable actor)
+        {
+            if (actor == null) return;
+            (windBodies ??= new HashSet<int>()).Add(actor.RefID);
+            SetOcgArousal(actor, true);
+        }
+
+        internal void RestoreWind()
+        {
+            if (windBodies == null) return;
+            foreach (int id in windBodies) SetOcgArousal(Find(id), true);
+        }
+
         internal void SetOcgArousal(Character_Trainable actor, bool aroused)
         {
             if (actor == null) return;
@@ -344,6 +362,7 @@ namespace MistEra.Duels
 
         void ClearArousal()
         {
+            windBodies = null;
             if (arousedActors == null) return;
             foreach (var actor in arousedActors)
                 if (actor != null) actor.Stats.SetDuelArousal(false);
@@ -382,6 +401,7 @@ namespace MistEra.Duels
         // Campaign reference numbers can be recycled immediately after removal.
         public void Forget(int refId)
         {
+            windBodies?.Remove(refId);
             if (arousedActors != null)
             {
                 foreach (var actor in arousedActors)

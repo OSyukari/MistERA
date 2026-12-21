@@ -69,11 +69,9 @@ public abstract partial class scr_Menu_DuelCanvas
             historyHost = host;
             latestCount = historyEnd = visibleCount;
         }
-        historyCount = -1;
         ClearRows(col.historyContent);
         col.olderButton.gameObject.SetActive(false);
         col.newerButton.gameObject.SetActive(false);
-        foreach (var block in historyBlocks) block.root.gameObject.SetActive(false);
         int start = HistoryStart(host.Log, historyEnd);
         if (start > 0)
         {

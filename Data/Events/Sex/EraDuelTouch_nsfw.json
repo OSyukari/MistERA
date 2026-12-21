@@ -1,0 +1,44 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuelTouch_Summon",
+        "allowDuplicate": true,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "era_duel_touch_summon",
+            "UISpec": { "portraitRefKey": "guest" },
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuelTouch_Dismiss",
+        "allowDuplicate": true,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "era_duel_touch_dismiss",
+            "UISpec": { "portraitRefKey": "guest" },
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "era_duel_touch_summon": "决斗暂时中止。卡面泛起一圈光晕，$guest.firstname$从卡中走出，来到你身边。",
+        "era_duel_touch_dismiss": "$guest.firstname$化作一道光，回到了决斗场上的卡片中。决斗继续。"
+      },
+      "en-us": {
+        "era_duel_touch_summon": "The duel pauses. A ring of light spreads across the card, and $guest.firstname$ steps out to join you.",
+        "era_duel_touch_dismiss": "$guest.firstname$ dissolves into light and returns to the card on the field. The duel resumes."
+      }
+    }
+  }
+}

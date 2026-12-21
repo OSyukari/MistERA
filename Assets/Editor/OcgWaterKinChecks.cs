@@ -49,7 +49,7 @@ public static class OcgWaterKinChecks
     static (OcgBoard board, List<TriggerHit> hits, List<string> trace) RunScenario(
         string setupLua,
         Func<OcgPrompt, int, OcgReply?> decide,
-        int maxSteps = 120)
+        int maxSteps = 120, Action<uint, uint> onSpellToGrave = null)
     {
         Init();
         string name = "ocgwaterkinchecks_" + System.Threading.Interlocked.Increment(ref serial) + ".lua";
@@ -74,6 +74,8 @@ public static class OcgWaterKinChecks
                 {
                     int len = OcgMsg.Length(b, o);
                     if (len <= 0) break;
+                    if (b[o] == OcgMsg.Move && b[o + 6] == OcgLocation.SZone && b[o + 10] == OcgLocation.Grave)
+                        onSpellToGrave?.Invoke(BitConverter.ToUInt32(b, o + 1), BitConverter.ToUInt32(b, o + 13));
                     if (b[o] == OcgMsg.StageNotify)
                     {
                         string text = OcgStage.ReadNotify(b, o, out int player, vals);
@@ -157,6 +159,52 @@ public static class OcgWaterKinChecks
         if (p.Kind == OcgPromptKind.Option) return p.Choose(0);
         if (p.Kind == OcgPromptKind.SelectChain) return p.Activatable.Count > 0 ? p.Chain(0) : p.Pass();
         return p.Pass();
+    }
+
+    [Test]
+    public static void EquippedMaskNegates() => CheckEquippedActivation(51961);
+
+    [Test]
+    public static void EquippedBootsShuffle() => CheckEquippedActivation(51964);
+
+    [Test]
+    public static void EquippedCharmSummons() => CheckEquippedActivation(51965);
+
+    static void CheckEquippedActivation(uint gear)
+    {
+        string lua = GenderHeader + $@"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI, 5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(45951,0,0,LOCATION_MZONE,5,POS_FACEUP_ATTACK)
+Debug.AddCard({gear},0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(15952,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(15953,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()
+";
+        uint sendReason = 0;
+        int step = 0;
+        var (board, hits, trace) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            if (p.Kind != OcgPromptKind.IdleCommand) return DefaultSelect(p);
+            if (step == 2) return null;
+            int act = FindAct(p, step == 0 ? 45951u : gear);
+            if (act < 0) return null;
+            step++;
+            return p.Activate(act);
+        }, onSpellToGrave: (code, reason) => { if (code == gear) sendReason = reason; });
+        string log = string.Join(" -> ", trace);
+        Assert.IsTrue(hits.Any(h => h.Id == $"duel:{gear}:equip" && h.FirstTarget == 45951), log);
+        Assert.AreEqual(2, step, $"Equipped {gear} should offer effect ② | " + log);
+        const uint reasonEffect = 0x40, reasonCost = 0x80;
+        Assert.AreEqual(gear == 51961 ? reasonEffect : reasonCost, sendReason & (reasonEffect | reasonCost), log);
+        Assert.AreEqual(OcgEraCards.TypeSpell | OcgEraCards.TypeQuickPlay,
+            board.Players[0].Grave.Single(c => c.Code == gear).Type, log);
+        Assert.IsNotNull(FindMZone(board.Players[0], 45951), log);
+        if (gear == 51961) Assert.IsTrue(FindMZone(board.Players[1], 15953)?.Disabled == true, log);
+        if (gear == 51964) Assert.AreEqual(1, board.Players[1].DeckCount, log);
+        if (gear == 51965) Assert.IsNotNull(FindMZone(board.Players[0], 15952), log);
     }
 
     [Test]
@@ -294,7 +342,12 @@ Debug.ReloadFieldEnd()
         Assert.IsNotNull(FindMZone(board.Players[0], 44951), "Kitkallos summoned via 5-name procedure | " + string.Join(" -> ", trace));
         Assert.AreEqual(5, board.Players[0].SZone.Count(c => c != null && c.Code != 0), "All 5 Lewdgear Spells equipped to Kitkallos | " + string.Join(" -> ", trace));
         foreach (int id in new[] { 51961, 51962, 51963, 51964, 51965 })
+        {
+            var equipped = board.Players[0].SZone.Single(c => c != null && c.Code == id);
+            Assert.IsTrue(equipped.HasEquipTarget, $"Equip target for {id}");
+            Assert.AreEqual(OcgEraCards.TypeSpell | OcgEraCards.TypeEquip, equipped.Type, $"Equipped type for {id}");
             Assert.IsTrue(hits.Any(h => h.Id == $"duel:{id}:equip" && h.FirstTarget == 44951), $"Equip event for {id} fired");
+        }
     }
 
     [Test]
@@ -388,7 +441,7 @@ Debug.ReloadFieldEnd()
             var target = c.recipe != null ? extra : main;
             for (int i = 0; i < c.copies; i++) target.Add((uint)c.id);
         }
-        Assert.AreEqual(40, main.Count, "EraWaterKin main == 40");
+        EraCatalogChecks.CheckMainDeck(main.Count, "EraWaterKin");
         Assert.AreEqual(15, extra.Count, "EraWaterKin extra == 15");
 
         DuelNameChecks.Run();

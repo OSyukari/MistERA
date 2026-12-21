@@ -7,6 +7,10 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
 {
     [Header("Board surface and zones")]
     public RawImage matImage;
+    public RectTransform centerColumn;
+    public RectTransform boardRows;
+    public RectTransform opponentRow;
+    public RectTransform playerRow;
     public RectTransform oppHand;
     public RectTransform hand;
     public RectTransform oppBack;
@@ -17,33 +21,26 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
 
     [Header("Header and actions")]
     public RectTransform headerRow;
-    public scr_SelectableText headerConfirm;
-    public scr_SelectableText headerOptions;
     public scr_SelectableText headerBack;
-    public scr_SelectableText undoPlacement;
     public scr_SelectableText resolve;
     public scr_SelectableText chain;
-    public scr_SelectableText response;
 
     public RectTransform phaseRow;
+    public scr_HoverableText turnStatus;
     public scr_SelectableText openPhase;
 
     public RectTransform timingColumn;
-    public scr_SelectableText timing;
+    public scr_SelectableText playbackSpeed;
+    public scr_SelectableText pauseBot;
 
     public RectTransform matchActionsRow;
-    public scr_SelectableText playbackSpeed;
+    public scr_SelectableText debugToggle;
     public scr_SelectableText matchBack;
     public scr_SelectableText leave;
-
-    public RectTransform debugRow;
-    public scr_SelectableText debugToggle;
 
     [Header("Overlays")]
     public DuelAnimationSettings animationSettings;
     public RectTransform animationLayer;
-    public RectTransform menuPane;
-    public RectTransform menuContent;
 
     [Header("Sections")]
     public initScript_DuelPlate topPlate;
@@ -82,13 +79,37 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
             cardInfo.ToggleStatus, EraDuelHost.BoardText(key + "_hint"));
     }
 
+    internal void ResetHeader()
+    {
+        ClearRows(headerRow);
+        headerRow.gameObject.SetActive(true);
+        headerBack.gameObject.SetActive(false);
+        resolve.gameObject.SetActive(false);
+        chain.gameObject.SetActive(false);
+    }
+
     // Explicitly sets initial panel visibility on first open regardless of prefab preview state.
     public void PrepareInitialVisibility()
     {
         if (animationLayer != null) animationLayer.gameObject.SetActive(true);
         if (playbackSpeed != null) playbackSpeed.gameObject.SetActive(false);
-        if (menuPane != null) menuPane.gameObject.SetActive(false);
-        if (debugRow != null) debugRow.gameObject.SetActive(false);
+        if (timingColumn != null) timingColumn.gameObject.SetActive(false);
+        if (phaseRow != null) phaseRow.gameObject.SetActive(false);
+        centerColumn.gameObject.SetActive(true);
+        boardRows.gameObject.SetActive(true);
+        opponentRow.gameObject.SetActive(true);
+        playerRow.gameObject.SetActive(true);
+        topPlate.gameObject.SetActive(true);
+        bottomPlate.gameObject.SetActive(true);
+        oppHand.gameObject.SetActive(true);
+        oppBack.gameObject.SetActive(true);
+        oppFront.gameObject.SetActive(true);
+        sharedZones.gameObject.SetActive(true);
+        frontZones.gameObject.SetActive(true);
+        backZones.gameObject.SetActive(true);
+        hand.gameObject.SetActive(true);
+        ResetHeader();
+        matchActionsRow.gameObject.SetActive(false);
         if (picker != null) picker.ShowFolder(false);
         if (decision != null)
         {
@@ -104,6 +125,7 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
         if (cardInfo != null)
         {
             cardInfo.ResetFold(immediate: true);
+            cardInfo.SetTouchVisible(false);
             cardInfo.ResetStatus(EraDuelHost.BoardText("Board status_more"), BindStatusToggle);
             if (cardInfo.cardInfoRoot != null) cardInfo.cardInfoRoot.gameObject.SetActive(false);
             if (cardInfo.switchRow != null) cardInfo.switchRow.gameObject.SetActive(false);

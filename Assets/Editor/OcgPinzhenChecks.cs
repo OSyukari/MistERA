@@ -536,7 +536,7 @@ Duel.RegisterEffect(setup,0)
                 else main.Add((uint)c.id);
             }
         }
-        Assert.AreEqual(40, main.Count, "EraPinzhen main deck should be 40 cards");
+        EraCatalogChecks.CheckMainDeck(main.Count, "EraPinzhen");
         Assert.GreaterOrEqual(extra.Count, 9, "EraPinzhen extra deck should include Pinzhen Xyz");
 
         DuelNameChecks.Run();

@@ -100,5 +100,6 @@ function c59775.epop(e,tp,eg,ep,ev,re,r,rp)
 	if not m then
 		m=Duel.GetMatchingGroup(function(tc) return Era.IsMale(tc) end,tp,LOCATION_MZONE+LOCATION_GRAVE,0,c):GetFirst()
 	end
-	if m then Era.Trigger(c,"endPhase",m,0,c) end
+	if m then Era.Trigger(c,"endPhase_pet",m,0,c) end
+	Era.Trigger(c,"endPhase_master",c,0,c)
 end

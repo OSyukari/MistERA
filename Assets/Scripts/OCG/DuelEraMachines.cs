@@ -248,7 +248,7 @@ namespace MistEra.Duels
                         if (target.player != player && Field(target.zone) && --count == 0) return true;
                     return false;
                 case "Generate MC": return EraDuelistGender(1-player) == "Female";
-                case "MC penalty": return player == 0;
+                case "MC penalty": return true;
                 default: return true;
             }
         }
@@ -673,11 +673,7 @@ namespace MistEra.Duels
                     var mc = catalog.GetDefinition(79840 + RandomIndex(9));
                     return Move(EraGenerate(mc, other), Z.Hand, MoveReason.Move);
                 case MachineEffect.Control:
-                    if (player == 0)
-                    {
-                        Draw(other, 1);
-                        Adjust(player, -500);
-                    }
+                    // Character events run only on committed OCG host actions.
                     return true;
                 case MachineEffect.Penalty:
                     int count = 0;

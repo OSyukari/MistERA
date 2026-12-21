@@ -66,24 +66,28 @@
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  "ed_51961_equip_1",
+                  "ed_51961_equip_2"
+                ],
                 "apPreviews": [
                   {
                     "doer": "mermaid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 1,
+                    "repeat": 9,
                     "forceAccept": true,
+                    "permissions": "skip",
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "allowUpgrade": true
                   }
                 ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "51961_水眷淫装-精液マスク.ERB | @CARD_EQUIP_TEXT_51961 -> EXP:口淫経験 += 10"
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -97,28 +101,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "after",
-            "line": "ed_51961_equip_1",
-            "UISpec": {
-              "portraitRefKey": "mermaid"
-            },
-            "nextEntryLabel": "completed"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "1"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -187,24 +182,28 @@
             "options": [
               {
                 "option": "execute com_sex_finger_P",
+                "apSegmentLines": [
+                  "",
+                  "ed_51962_equip_1",
+                  "ed_51962_equip_2"
+                ],
                 "apPreviews": [
                   {
                     "doer": "mermaid",
                     "receiver": "owner",
                     "com": "com_sex_finger_P",
-                    "repeat": 1,
+                    "repeat": 9,
                     "forceAccept": true,
+                    "permissions": "skip",
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "allowUpgrade": true
                   }
                 ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "51962_水眷淫装-精液パンツ.ERB | @CARD_EQUIP_TEXT_51962 -> EXP:手淫経験 += 10"
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -218,28 +217,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "after",
-            "line": "ed_51962_equip_1",
-            "UISpec": {
-              "portraitRefKey": "mermaid"
-            },
-            "nextEntryLabel": "completed"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "1"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -308,24 +298,28 @@
             "options": [
               {
                 "option": "execute com_sex_finger_P",
+                "apSegmentLines": [
+                  "",
+                  "ed_51963_equip_1",
+                  "ed_51963_equip_2"
+                ],
                 "apPreviews": [
                   {
                     "doer": "mermaid",
                     "receiver": "owner",
                     "com": "com_sex_finger_P",
-                    "repeat": 1,
+                    "repeat": 9,
                     "forceAccept": true,
+                    "permissions": "skip",
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "allowUpgrade": true
                   }
                 ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "51963_水眷淫装-精液グローブ.ERB | @CARD_EQUIP_TEXT_51963 -> EXP:手淫経験 += 10"
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -339,28 +333,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "after",
-            "line": "ed_51963_equip_1",
-            "UISpec": {
-              "portraitRefKey": "mermaid"
-            },
-            "nextEntryLabel": "completed"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "1"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -429,24 +414,28 @@
             "options": [
               {
                 "option": "execute com_sex_legs_P",
+                "apSegmentLines": [
+                  "",
+                  "ed_51964_equip_1",
+                  "ed_51964_equip_2"
+                ],
                 "apPreviews": [
                   {
                     "doer": "mermaid",
                     "receiver": "owner",
                     "com": "com_sex_legs_P",
-                    "repeat": 1,
+                    "repeat": 9,
                     "forceAccept": true,
+                    "permissions": "skip",
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "allowUpgrade": true
                   }
                 ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "51964_水眷淫装-精液ブーツ.ERB | @CARD_EQUIP_TEXT_51964 -> EXP:嗜虐快楽経験 += 10 (footjob)"
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -460,28 +449,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "after",
-            "line": "ed_51964_equip_1",
-            "UISpec": {
-              "portraitRefKey": "mermaid"
-            },
-            "nextEntryLabel": "completed"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "1"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -550,24 +530,28 @@
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
+                "apSegmentLines": [
+                  "",
+                  "ed_51965_equip_1",
+                  "ed_51965_equip_2"
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "mermaid",
                     "com": "com_sex_P_missionary",
-                    "repeat": 1,
+                    "repeat": 9,
                     "forceAccept": true,
+                    "permissions": "skip",
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "allowUpgrade": true
                   }
                 ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "51965_水眷淫装-コンドームチャーム.ERB | @CARD_EQUIP_TEXT_51965 -> EXP:Ｖ経験 += 10"
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -581,28 +565,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "after",
-            "line": "ed_51965_equip_1",
-            "UISpec": {
-              "portraitRefKey": "mermaid"
-            },
-            "nextEntryLabel": "completed"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "1"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       }

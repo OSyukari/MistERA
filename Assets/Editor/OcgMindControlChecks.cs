@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using MistEra.Duels.Ocg;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -9,7 +10,7 @@ using NUnit.Framework;
 public sealed class OcgMindControlChecks
 {
     readonly List<string> errors = new List<string>();
-    readonly List<(string id, int actor, int recipient)> events = new List<(string, int, int)>();
+    readonly List<(string id, int actor, int recipient, int seat, int count)> events = new List<(string, int, int, int, int)>();
     static string Root => Directory.GetParent(UnityEngine.Application.dataPath).FullName;
     static string Mod => Path.Combine(Root, "Mods", "OcgScriptsEra");
 
@@ -41,7 +42,8 @@ public sealed class OcgMindControlChecks
         return $"Debug.AddCard({id},{player},{player},LOCATION_{zone},{slot},{pos})\n";
     }
 
-    OcgBoard Run(string setup, uint activate = 0, bool endPhase = false, int choice = 0)
+    OcgBoard Run(string setup, uint activate = 0, bool endPhase = false, int choice = 0, int startSeat = 0,
+        bool directAttack = false)
     {
         const string name = "ocg_mc_setup.lua";
         string lua = @"EraMasterPlayer=0
@@ -69,15 +71,39 @@ Debug.SetPlayerInfo(1,8000,0,0)
                         Assert.Greater(len, 0, "Unexpected message " + b[off]);
                         if (b[off] == OcgMsg.StageNotify)
                         {
-                            string id = OcgStage.ReadNotify(b, off, out _, values);
+                            string id = OcgStage.ReadNotify(b, off, out int seat, values);
                             if (id.StartsWith("duel:", StringComparison.Ordinal))
-                                events.Add((id, values[0], values.Count > 4 ? values[4] : 0));
+                                events.Add((id, values[0], values.Count > 4 ? values[4] : 0, seat, values[1]));
                         }
                         else if (OcgPrompt.IsPrompt(b[off]))
                         {
                             prompt.Parse(b, off);
-                            if (prompt.Kind == OcgPromptKind.IdleCommand)
+                            if (prompt.Kind == OcgPromptKind.BattleCommand)
                             {
+                                if (directAttack)
+                                {
+                                    Assert.AreEqual(1, prompt.Attackers.Count);
+                                    duel.Respond(prompt.Attack(0));
+                                    directAttack = false;
+                                }
+                                else duel.Respond(prompt.Main2());
+                            }
+                            else if (prompt.Kind == OcgPromptKind.IdleCommand)
+                            {
+                                if (startSeat == 1 && prompt.Player == 0)
+                                {
+                                    startSeat = 0;
+                                    duel.Respond(prompt.EndPhase());
+                                    off += len;
+                                    continue;
+                                }
+                                if (directAttack)
+                                {
+                                    Assert.IsTrue(prompt.CanBattlePhase);
+                                    duel.Respond(prompt.BattlePhase());
+                                    off += len;
+                                    continue;
+                                }
                                 if (activate == 0 && endPhase)
                                 {
                                     endPhase = false;
@@ -138,25 +164,30 @@ Debug.SetPlayerInfo(1,8000,0,0)
     [TestCase(79840), TestCase(79841), TestCase(79842), TestCase(79843), TestCase(79844)]
     [TestCase(79845), TestCase(79846), TestCase(79847), TestCase(79848)]
     [TestCase(79853), TestCase(79854), TestCase(79855), TestCase(79857)]
-    public void CommandsUseTheDuelistRoleAndShareOnePenalty(int code)
+    public void CommandsUseTheActivatingSeatAndShareOnePenalty(int code)
     {
         uint id = (uint)code;
-        var player = Run(Add(id, "HAND") + Deck(1, 2), id);
-        Assert.AreEqual(7500, player.Players[0].LP);
-        Assert.AreEqual(1, player.Players[1].Hand.Count);
-        Assert.IsFalse(events.Any(h => h.id == $"duel:{id}:control"));
-        var npc = Run("EraMasterPlayer=1\n" + Add(id, "HAND") + Deck(1, 2), id);
-        Assert.AreEqual(8000, npc.Players[0].LP);
-        Assert.AreEqual(0, npc.Players[1].Hand.Count);
-        Assert.AreEqual(1, events.Count(h => h.id == $"duel:{id}:control"));
-        var held = Run(Add(id, "HAND") + Add(79840, "HAND") + Add(79850, "HAND") + Deck(1, 3), endPhase: true);
-        Assert.AreEqual(7700, held.Players[0].LP);
+        foreach (int seat in new[] { 0, 1 })
+        {
+            var decks = Deck(0, 3) + Deck(1, 3);
+            var board = Run(Add(id, "HAND", seat) + Add(id, "GRAVE", seat) + Add(id, "GRAVE", seat)
+                + Add(id, "GRAVE", 1 - seat) + decks, id, startSeat: seat);
+            Assert.AreEqual(8000, board.Players[seat].LP);
+            Assert.IsEmpty(board.Players[1 - seat].Hand);
+            Assert.AreEqual(1, events.Count(h => h.id == $"duel:{id}:control" && h.seat == seat && h.actor == code && h.count == 2));
+            var held = Run(Add(id, "HAND", seat) + Add(79840, "HAND", seat) + Add(79850, "HAND", seat)
+                + decks, endPhase: true, startSeat: seat);
+            Assert.AreEqual(7700, held.Players[seat].LP);
+            Assert.AreEqual(8000, held.Players[1 - seat].LP);
+        }
+        Assert.AreEqual(2, events.Count(h => h.id == $"duel:{id}:control"));
     }
 
-    [TestCase(0), TestCase(1), TestCase(13)]
-    public void ControllerGeneratesExactlyTenThenDrawsToForty(int choice)
+    [TestCase(0, 0), TestCase(1, 0), TestCase(13, 0), TestCase(1, 1), TestCase(13, 1)]
+    public void ControllerGeneratesExactlyTenThenDrawsToForty(int choice, int seat)
     {
-        var p = Run(Add(79849, "HAND") + Deck(1, 38), 79849, choice: choice).Players[1];
+        var p = Run(Add(79849, "HAND", seat) + Deck(1 - seat, 38) + Deck(seat, 2),
+            79849, choice: choice, startSeat: seat).Players[1 - seat];
         Assert.AreEqual(40, p.Deck.Count);
         Assert.AreEqual(8, p.Hand.Count);
         var generated = p.Hand.Concat(p.Deck).Where(c => c.Code != 14558127).ToArray();
@@ -238,15 +269,144 @@ Debug.SetPlayerInfo(1,8000,0,0)
     {
         var state = "Duel.RegisterFlagEffect(1,79859,0,0,1,10)\n";
         Run(state + Add(79885, "HAND"), 79885);
-        Assert.IsTrue(events.Any(h => h.id == "duel:79885:massage"));
+        Assert.AreEqual(1, events.Count(h => h.id == "duel:79885:massage" && h.seat == 0 && h.count == 10));
+        Assert.IsFalse(events.Any(h => h.id == "duel:79885:contaminate"));
     }
 
     [Test]
-    public void EnemyControllerCanFlipFromTheHandWithAdapter()
+    public void GraveyardMassageAffectsTheActivatorAfterSummoning()
     {
-        var p = Run(Add(79850, "SZONE", 0, 5) + Add(99730, "HAND") + Add(99734, "MZONE", 1), 99730).Players[1];
+        var state = "Duel.RegisterFlagEffect(1,79859,0,0,1,12)\n";
+        var p = Run(state + Add(79885, "GRAVE") + Add(14708569, "GRAVE"), 79885).Players[0];
+        Assert.AreEqual(8600, p.LP);
+        Assert.IsTrue(p.MZone.Any(c => c != null && c.Code == 14708569));
+        Assert.IsTrue(p.Removed.Any(c => c.Code == 79885));
+        Assert.AreEqual(1, events.Count(h => h.id == "duel:79885:contaminate" && h.seat == 0));
+        Assert.IsFalse(events.Any(h => h.id == "duel:79885:massage"));
+    }
+
+    [TestCase(1, true), TestCase(2, false), TestCase(3, true)]
+    public void EnemyControllerFlipsEvenWhenTheTargetCannotPerformTheAction(int gender, bool eligible)
+    {
+        var p = Run("EraGenderTable={[99734]=" + gender + "}\n" + Add(79850, "SZONE", 0, 5)
+            + Add(99730, "HAND") + Add(99734, "MZONE", 1), 99730).Players[1];
         Assert.IsFalse(p.MZone[0].FaceUp);
-        Assert.IsTrue(events.Any(h => h.id == "duel:99730:flip" && h.recipient == 99734));
+        Assert.AreEqual(eligible ? 1 : 0, events.Count(h => h.id == "duel:99730:flip" && h.recipient == 99734));
+    }
+
+    [TestCase(1, true), TestCase(2, false), TestCase(3, true)]
+    public void EnemyControllerTakesControlIndependentlyOfEventEligibility(int gender, bool eligible)
+    {
+        var p = Run("EraGenderTable={[99734]=" + gender + "}\n" + Add(79850, "SZONE", 0, 5)
+            + Add(99730, "HAND") + Add(14558127, "MZONE") + Add(99734, "MZONE", 1), 99730).Players[0];
+        Assert.IsTrue(p.MZone.Any(c => c != null && c.Code == 99734));
+        Assert.AreEqual(eligible ? 1 : 0, events.Count(h => h.id.StartsWith("duel:99730:take_", StringComparison.Ordinal)
+            && h.recipient == 99734 && h.seat == 0));
+    }
+
+    [Test]
+    public void ExerciseSearchesOnlyEraNormalSpells()
+    {
+        var p = Run("EraCardTable={[79840]=true,[79858]=true}\n" + Add(79884, "HAND")
+            + Add(79858, "DECK") + Add(79840, "DECK"), 79884).Players[0];
+        Assert.AreEqual(79840, p.Hand.Single().Code);
+        Assert.AreEqual(79858, p.Deck.Single().Code);
+        Assert.IsFalse(events.Any(h => h.id == "duel:79884:squat"));
+    }
+
+    [TestCase(0), TestCase(1)]
+    public void ExerciseUsesItsControllerForEitherPlayersNormalSpell(int controller)
+    {
+        var board = Run("EraDuelistCode={[0]=100068,[1]=100069}\nEraDuelistMaxStamina={[0]=20000,[1]=20000}\n"
+            + Add(79884, "SZONE", controller) + Add(79840, "HAND"), 79840);
+        Assert.AreEqual(1, events.Count(h => h.id == "duel:79884:squat" && h.seat == controller && h.count == 1000));
+        Assert.AreEqual(7500, board.Players[1 - controller].LP);
+        Assert.AreEqual(8000, board.Players[controller].LP);
+    }
+
+    [TestCase(1), TestCase(2), TestCase(3), TestCase(4), TestCase(5), TestCase(10), TestCase(11)]
+    public void HypnosisDeviceAppliesCumulativeThresholds(int spells)
+    {
+        var grave = string.Concat(Enumerable.Repeat(Add(79840, "GRAVE", 1), spells));
+        var setup = "EraDuelistCode={[0]=100068,[1]=100069}\nEraGenderTable={[100068]=2,[100069]=1,[99734]=1}\n"
+            + Add(99631, "HAND") + Add(79850, "SZONE", 0, 5) + Add(99734, "MZONE", 1)
+            + grave + Deck(0, 2) + Deck(1, 2);
+        var board = Run(setup, 99631);
+        var p = board.Players[1];
+        int draws = spells >= 3 ? 1 : 0;
+        Assert.AreEqual(draws, board.Players[0].Hand.Count);
+        Assert.AreEqual(draws, p.Hand.Count);
+        Assert.AreEqual(Math.Min(10, spells), p.Deck.Concat(p.Hand).Count(c => c.Code >= 79840 && c.Code <= 79848));
+        Assert.AreEqual(spells >= 5 ? 1 : 0, p.Grave.Count(c => c.Code == 199631));
+        Assert.AreEqual(spells >= 10, p.SZone.Any(c => c != null && c.Code == 99734 && c.CurrentCode == 179813));
+        Assert.AreEqual(spells >= 10 ? 1 : 0, events.Count(h => h.id == "duel:99631:convert" && h.recipient == 99734));
+    }
+
+    [Test]
+    public void HypnosisDeviceCountsOpposingMonstersAndTrapsAlongsideSpells()
+    {
+        var setup = Add(99631, "HAND") + Add(79850, "SZONE", 0, 5)
+            + Add(99734, "GRAVE", 1) + Add(99730, "GRAVE", 1) + Add(79840, "GRAVE", 1)
+            + Add(79841, "GRAVE") + Add(14558127, "GRAVE", 1) + Deck(0, 2) + Deck(1, 2);
+        var board = Run(setup, 99631);
+        Assert.AreEqual(1, board.Players[0].Hand.Count);
+        var p = board.Players[1];
+        Assert.AreEqual(1, p.Hand.Count);
+        Assert.AreEqual(3, p.Deck.Concat(p.Hand).Count(c => c.Code >= 79840 && c.Code <= 79848));
+    }
+
+    [Test]
+    public void HypnosisDeviceCombinesCountersWithOpposingGraveyardSpells()
+    {
+        var setup = "local library=Debug.AddCard(79858,0,0,LOCATION_SZONE,0,POS_FACEUP)\n"
+            + "Debug.PreAddCounter(library,0x1,2)\n" + Add(99631, "HAND") + Add(79850, "SZONE", 0, 5)
+            + Add(79840, "GRAVE", 1) + Deck(0, 2) + Deck(1, 2);
+        var board = Run(setup, 99631);
+        Assert.IsEmpty(board.Players[0].SZone[0].Counters);
+        Assert.AreEqual(1, board.Players[0].Hand.Count);
+        var p = board.Players[1];
+        Assert.AreEqual(1, p.Hand.Count);
+        Assert.AreEqual(3, p.Deck.Concat(p.Hand).Count(c => c.Code >= 79840 && c.Code <= 79848));
+    }
+
+    [Test]
+    public void MagicSourceGainsTwoCountersFromAnEraSpellActivatedFromHand()
+    {
+        var p = Run("EraCardTable={[79840]=true}\n" + Add(179813, "SZONE", 1) + Add(79840, "HAND"), 79840).Players[1];
+        Assert.AreEqual(2, p.SZone[0].Counters.Single() >> 16);
+        Assert.AreEqual(1, events.Count(h => h.id == "duel:179813:pulse" && h.seat == 1 && h.count == 2));
+    }
+
+    [TestCase(0), TestCase(1)]
+    public void CommonSenseHypnosisBelongsToTheAffectedGraveyard(int seat)
+    {
+        var setup = $"Duel.RegisterFlagEffect({seat},99631,0,0,1,1)\n" + Add(199631, "GRAVE", seat)
+            + Deck(0, 2) + Deck(1, 2);
+        var board = Run(setup, endPhase: true);
+        Assert.AreEqual(seat == 0 ? 1 : 0, events.Count(h => h.id == "duel:199631:endPhase"));
+        Assert.AreEqual(seat == 0 ? 8500 : 8000, board.Players[0].LP);
+        Assert.AreEqual(seat == 0 ? 8500 : 8000, board.Players[1].LP);
+    }
+
+    [TestCase(1), TestCase(2), TestCase(3)]
+    public void CommonSenseHypnosisAddsBattleAndDirectAttackEffectsAtTheirOwnStages(int stage)
+    {
+        var setup = $"Duel.RegisterFlagEffect(1,99631,0,0,1,{stage})\n"
+            + "EraDuelistTechnique={[1]=2}\nEraDuelistShapeDamage={[0]=700}\n"
+            + Add(199631, "GRAVE", 1) + Add(89631139, "MZONE");
+        var board = Run(setup, directAttack: true);
+        Assert.AreEqual(stage >= 2 ? 1 : 0, events.Count(h => h.id == "duel:199631:battle" && h.seat == 1 && h.count == stage));
+        var direct = events.Where(h => h.id.StartsWith("duel:199631:direct", StringComparison.Ordinal)).ToArray();
+        Assert.AreEqual(stage >= 3 ? 2 : 0, direct.Length);
+        if (stage == 3)
+        {
+            Assert.AreEqual("duel:199631:direct", direct[0].id);
+            Assert.AreEqual(700, direct[0].count);
+            CollectionAssert.Contains(new[] { "duel:199631:directRide", "duel:199631:directSolo" }, direct[1].id);
+            Assert.IsTrue(direct.All(h => h.seat == 1));
+        }
+        Assert.AreEqual(stage >= 3 ? 7300 : 8000, board.Players[0].LP);
+        Assert.AreEqual(stage >= 3 ? 7000 : 5000, board.Players[1].LP);
     }
 
     [Test]
@@ -254,6 +414,49 @@ Debug.SetPlayerInfo(1,8000,0,0)
     {
         var p = Run(Add(99731, "MZONE", 1) + Add(79840, "HAND") + Deck(1, 2), 79840).Players[1];
         Assert.AreEqual(1, p.MZone[0].Overlay.Count);
+    }
+
+    [TestCase(99734), TestCase(99735)]
+    public void MainDeckTunersUseTheLocalizedEffectFrame(int code)
+    {
+        var card = OcgEraCards.ReadCatalogJson(Path.Combine(Mod, "Cards", "ERAOCG_nsfw", "EraMindControl.json"))
+            .Single(c => c.id == code);
+        Assert.AreEqual("Effect Monster", card.type);
+        Assert.IsTrue(card.tuner);
+        CollectionAssert.Contains(card.typeline, "Tuner");
+        var row = OcgEraCards.ToRow(card);
+        Assert.AreEqual(OcgEraCards.TypeMonster | OcgEraCards.TypeEffect | OcgEraCards.TypeTuner, row.type);
+        Assert.AreEqual(card.type, OcgEraCards.CardTypeName(row.type));
+
+        var assembly = typeof(DuelCardView).Assembly;
+        var frame = assembly.GetType("MistEra.Duels.DuelArtwork", true).GetMethod("FrameName",
+            BindingFlags.Static | BindingFlags.NonPublic, null, new[] { typeof(string), typeof(bool) }, null);
+        Assert.AreEqual("Effect", frame.Invoke(null, new object[] { card.type, false }));
+        var label = assembly.GetType("MistEra.Duels.DuelFaceLabels", true).GetMethod("TypeName", new[] { typeof(string) });
+        var instance = typeof(LocalizeDictionary).GetProperty("Instance");
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.NonPublic | BindingFlags.Static);
+        var previous = instance.GetValue(null);
+        var previousCache = cache.GetValue(null);
+        var go = new UnityEngine.GameObject("MC face labels");
+        go.SetActive(false);
+        try
+        {
+            var language = go.AddComponent<LocalizeDictionary>();
+            var path = Path.Combine(Root, "Data", "Dictionary_UI", "dictionary_DuelFace.json");
+            language.Index = JObject.Parse(File.ReadAllText(path))["Dictionary"].ToObject<Dictionary_Index>();
+            instance.SetValue(null, language);
+            cache.SetValue(null, new Dictionary<string, string>());
+            Assert.AreEqual("效果", label.Invoke(null, new object[] { card.type }));
+            language.Index.cachedLang = "en-us";
+            LocalizeDictionary.ClearCache();
+            Assert.AreEqual("Effect Monster", label.Invoke(null, new object[] { card.type }));
+        }
+        finally
+        {
+            instance.SetValue(null, previous);
+            cache.SetValue(null, previousCache);
+            UnityEngine.Object.DestroyImmediate(go);
+        }
     }
 
     [Test]
@@ -281,11 +484,12 @@ Debug.SetPlayerInfo(1,8000,0,0)
         Assert.AreEqual(1200, p.MZone[0].Defense);
     }
 
-    [Test]
-    public void FanaticPackRecyclesPairsAndAppliesOverflow()
+    [TestCase(0), TestCase(1)]
+    public void FanaticPackRecyclesPairsAndAppliesOverflow(int seat)
     {
-        var p = Run(Add(99737, "PZONE") + Add(79840, "GRAVE", 1) + Add(79841, "GRAVE", 1)
-            + Deck(1, 40), 99737).Players[1];
+        var p = Run(Add(99737, "PZONE", seat) + Add(79840, "GRAVE", 1 - seat) + Add(79841, "GRAVE", 1 - seat)
+            + Deck(1 - seat, 40) + Deck(seat, 2), 99737, startSeat: seat).Players[1 - seat];
+        Assert.AreEqual(1, events.Count(h => h.id == "duel:99737:expose" && h.seat == seat && h.count == 2));
         Assert.IsEmpty(p.Removed, "Erased costs must not be banished.");
         Assert.IsEmpty(p.Grave);
         Assert.AreEqual(1, p.Hand.Count);
@@ -299,7 +503,7 @@ Debug.SetPlayerInfo(1,8000,0,0)
         uint[] Expand(string zone) => deck[zone].SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        Assert.AreEqual(40, main.Length);
+        EraCatalogChecks.CheckMainDeck(main.Length, "EraMindControl");
         Assert.AreEqual(15, extra.Length);
         CollectionAssert.DoesNotContain(main, 179851u);
         var all = main.Concat(extra).Append(179851u).Distinct().ToArray();
@@ -310,7 +514,7 @@ Debug.SetPlayerInfo(1,8000,0,0)
             host.StageNotified += (id, seat, values) =>
             {
                 if (id.StartsWith("duel:", StringComparison.Ordinal))
-                    events.Add((id, values[0], values.Length > 4 ? values[4] : 0));
+                    events.Add((id, values[0], values.Length > 4 ? values[4] : 0, seat, values[1]));
             };
             host.Level[0] = host.Level[1] = OcgBotLevel.Simple;
             for (int i = 0; i < 4000 && !host.Finished; i++) host.Step();

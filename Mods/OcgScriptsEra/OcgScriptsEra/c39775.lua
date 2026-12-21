@@ -72,7 +72,7 @@ function c39775.spop(e,tp,eg,ep,ev,re,r,rp)
 			e2:SetValue(RESET_TURN_SET)
 			e2:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
 			tc:RegisterEffect(e2)
-			Era.Trigger(c,"knight",tc,0,c)
+			Era.Trigger(c,"knight",c,0,c)
 		end
 	end
 	--● Female on opponent's field: add or SS 1 Level 4 "Virtuous Maiden" monster from your GY

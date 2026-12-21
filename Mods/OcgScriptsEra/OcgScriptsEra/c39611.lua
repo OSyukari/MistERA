@@ -48,6 +48,7 @@ function s.atkop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.NegateAttack() and a and a:IsRelateToBattle() and a:IsControler(1-tp) then
 		local tct=(Duel.GetTurnPlayer()==tp) and 2 or 1
 		if Duel.GetControl(a,tp,PHASE_END+RESET_SELF_TURN,tct) then
+			if a:IsControler(tp) then Era.GrantTouch(a) end
 			Era.Trigger(c,"charm",a,0,c)
 		end
 	end

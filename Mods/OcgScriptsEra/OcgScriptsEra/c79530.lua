@@ -24,6 +24,11 @@ function c79530.initial_effect(c)
 	e1f1:SetTarget(c79530.nonshad_female)
 	e1f1:SetValue(179530)
 	c:RegisterEffect(e1f1)
+	local touch=e1f1:Clone()
+	touch:SetTarget(function(e,tc)
+		return c79530.nonshad_female(e,tc) and Era.OriginCode(tc)~=9990
+	end)
+	Era.ContinuousTouch(c,touch)
 	local e1f2=e1f1:Clone()
 	e1f2:SetCode(EFFECT_ADD_SETCODE)
 	e1f2:SetValue(SET_SHADDOLL_ERA)
@@ -205,7 +210,7 @@ function c79530.spop(e,tp,eg,ep,ev,re,r,rp)
 		local spg=Duel.SelectMatchingCard(tp,c79530.opp_female_sp,tp,0,LOCATION_GRAVE+LOCATION_REMOVED,1,1,nil,e,tp)
 		local tc=spg:GetFirst()
 		if tc and Duel.SpecialSummon(tc,0,tp,tp,true,false,POS_FACEUP_ATTACK)>0 then
-			Era.Trigger(c,"pulsate",tc,c:GetCounter(COUNTER_MAGIC_STONE),Era.ShadDOLLDoer(tp,c,tc))
+			Era.Trigger(c,"pulsate",tc,c:GetCounter(COUNTER_MAGIC_STONE),c)
 		end
 	end
 end
@@ -250,6 +255,6 @@ function c79530.reactop(e,tp,eg,ep,ev,re,r,rp)
 		if tc:IsCode(32467459) and c:GetCounter(COUNTER_MAGIC_STONE)<30 then
 			c:AddCounter(COUNTER_MAGIC_STONE,1)
 		end
-		Era.Trigger(c,"reaction",tc,c:GetCounter(COUNTER_MAGIC_STONE),Era.ShadDOLLDoer(tp,c,tc))
+		Era.Trigger(c,"reaction",tc,c:GetCounter(COUNTER_MAGIC_STONE),c)
 	end
 end

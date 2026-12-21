@@ -885,6 +885,9 @@ public static class EraSaveChecks
             var boardMenu = copy.GetComponent<scr_Menu_DuelBoard>();
             Assert.IsNotNull(boardMenu);
             Assert.IsNull(copy.transform.Find("Footer"));
+            Assert.IsNull(copy.transform.Find("MenuPane"));
+            Assert.IsNull(copy.transform.Find("Trim"));
+            Assert.AreSame(boardMenu.matchActionsRow, boardMenu.debugToggle.transform.parent);
             Assert.AreSame(boardMenu.matchActionsRow, boardMenu.matchBack.transform.parent);
             Assert.AreSame(boardMenu.matchActionsRow, boardMenu.leave.transform.parent);
             Assert.AreSame(boardMenu.historyColumn.historyHeaderRow, boardMenu.historyColumn.debugHistoryButton.transform.parent);
@@ -901,14 +904,21 @@ public static class EraSaveChecks
                 Assert.IsTrue(new UnityEditor.SerializedObject(box).FindProperty("preserveIconPlacement").boolValue);
             }
             var sidebar = boardMenu.cardInfo.cardInfoRoot;
-            var board = boardMenu.frontZones;
+            var board = boardMenu.centerColumn;
+            Assert.AreSame(boardMenu.boardRows, boardMenu.frontZones.parent);
+            Assert.AreSame(board, boardMenu.boardRows.parent);
             var right = boardMenu.historyColumn.rightColumnRoot;
             var picker = boardMenu.picker.pickerRoot;
             var decision = boardMenu.decision;
             var title = decision.titleRow;
-            Assert.LessOrEqual(sidebar.anchorMax.x, board.anchorMin.x);
+            // The center column uses a fixed size at the reference resolution.
+            var scale = copy.GetComponent<UnityEngine.UI.CanvasScaler>();
+            var width = scale.referenceResolution.x;
+            Assert.LessOrEqual(sidebar.anchorMax.x * width + sidebar.offsetMax.x,
+                board.anchorMin.x * width + board.offsetMin.x);
             Assert.LessOrEqual(sidebar.anchorMax.x, picker.anchorMin.x);
-            Assert.LessOrEqual(board.anchorMax.x, right.anchorMin.x);
+            Assert.LessOrEqual(board.anchorMax.x * width + board.offsetMax.x,
+                right.anchorMin.x * width + right.offsetMin.x);
             Assert.AreSame(boardMenu.cardInfo.displayArea, boardMenu.cardInfo.sidebarCard.transform.parent);
             Assert.IsNotNull(boardMenu.cardInfo.SidebarPortrait);
             Assert.AreSame(boardMenu.cardInfo.cardDetails.transform, boardMenu.cardInfo.duelEffectLabel.transform.parent);
@@ -976,10 +986,12 @@ public static class EraSaveChecks
             // The picker's blocker sits behind its popup and stays outside it, so hiding the popup cannot hide it.
             AssertBehind(boardMenu.picker.blocker.transform, picker);
             Assert.IsFalse(boardMenu.picker.blocker.transform.IsChildOf(picker));
-            Assert.AreSame(timing, boardMenu.timing.transform.parent);
+            Assert.AreSame(timing, boardMenu.pauseBot.transform.parent);
+            Assert.AreSame(timing, boardMenu.playbackSpeed.transform.parent);
             var dismiss = boardMenu.commandMenu.dismissOverlay;
             Assert.AreSame(boardMenu.commandMenu.menuBounds, dismiss.parent);
-            AssertBehind(timing, boardMenu.commandMenu.menuBounds);
+            Assert.IsTrue(timing.IsChildOf(board));
+            AssertBehind(board, boardMenu.commandMenu.menuBounds);
             // A card's command menu opens over a showing decision list; outside clicks close the menu first.
             AssertBehind(decision.transform, boardMenu.commandMenu.menuBounds);
             AssertBehind(dismiss, boardMenu.commandMenu.commandPanel);
@@ -2625,9 +2637,11 @@ public static class EraSaveChecks
         Assert.IsNotNull(section);
         Assert.IsNotNull(section.location);
         Assert.IsNotNull(section.cards.GetComponent<UnityEngine.UI.GridLayoutGroup>());
-        foreach (string path in new[] { "Mat", "RightColumn/HistoryColumn/HistoryPane/History", "MenuBounds/Dismiss",
-            "Phase", "TopPlate/TopLP", "BottomPlate/BottomCount",
-            "MenuBounds/Command/CommandsPane/Commands" })
+        Assert.AreSame(duelBoard.centerColumn, duelBoard.phaseRow.parent);
+        Assert.IsTrue(duelBoard.topPlate.lpRow.transform.IsChildOf(duelBoard.opponentRow));
+        Assert.IsTrue(duelBoard.bottomPlate.countRow.transform.IsChildOf(duelBoard.playerRow));
+        Assert.IsTrue(duelBoard.commandMenu.commandsContent.IsChildOf(duelBoard.commandMenu.commandPanel));
+        foreach (string path in new[] { "Mat", "RightColumn/HistoryColumn/HistoryPane/History", "MenuBounds/Dismiss" })
             Assert.IsNotNull(board.transform.Find(path), path);
         var operation = LoadDuelCanvas("Board/ComboOperation");
         Assert.IsNotNull(operation);
@@ -2669,11 +2683,16 @@ public static class EraSaveChecks
             CheckFixedControls(prefab);
             Assert.IsNotNull(prefab.GetComponent<UnityEngine.Canvas>(), page);
             Assert.IsNotNull(prefab.GetComponent<scr_Canvas_tooltipHandler>().TextPopup_Prefab_01, page);
-            foreach (string zone in new[] { page == "Canvas_DeckBuilder" ? "LibraryHeader" : "Header",
+            if (page == "Canvas_Duel")
+            {
+                Assert.AreSame(duelBoard.opponentRow, duelBoard.headerRow.parent);
+                Assert.AreSame(duelBoard.playerRow, duelBoard.timingColumn.parent);
+                Assert.AreSame(prefab.transform, duelBoard.matchActionsRow.parent);
+            }
+            else foreach (string zone in new[] { page == "Canvas_DeckBuilder" ? "LibraryHeader" : "Header",
                 page == "Canvas_DeckBuilder" ? "NamePane/NameDialog/NameMenu" :
-                page == "Canvas_Duel" ? "MatchActions" : "Footer",
-                page == "Canvas_DeckBuilder" ? "FilterOverlay/FilterPane/FilterContent" :
-                page == "Canvas_DuelSetup" ? "Setup/Settings" : "MenuPane/Menu" })
+                "Footer",
+                page == "Canvas_DeckBuilder" ? "FilterOverlay/FilterPane/FilterContent" : "Setup/Settings" })
                 Assert.IsNotNull(prefab.transform.Find(zone), page + "/" + zone);
             if (page == "Canvas_DuelSetup")
             {

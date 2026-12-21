@@ -9,11 +9,7 @@ using DuelPage = DuelSession.Page;
 
 public abstract partial class scr_Menu_DuelCanvas
 {
-    private bool debugHistory;
     private const int HistoryPageSize = 30;
-    private readonly List<DuelLogEntry> historyLines = new List<DuelLogEntry>(HistoryPageSize);
-    private readonly List<HistoryBlock> historyBlocks = new List<HistoryBlock>();
-    private int logPage, refreshNumber;
     private bool DuelScreen => !liveBuilder;
     private int duelSeat;
 
@@ -26,7 +22,6 @@ public abstract partial class scr_Menu_DuelCanvas
     private static DuelPage duelPage { get => Session.duelPage; set => Session.duelPage = value; }
     private static Character_Trainable duelPlayer { get => Session.duelPlayer; set => Session.duelPlayer = value; }
     private static EraDuelRoster duelRoster { get => Session.duelRoster; set => Session.duelRoster = value; }
-    private static EraDuelHost duelHost { get => Session.duelHost; set => Session.duelHost = value; }
     private static DuelDecks.Ruleset duelRule { get => Session.duelRule; set => Session.duelRule = value; }
     private static string duelBan { get => Session.duelBan; set => Session.duelBan = value; }
 
@@ -64,77 +59,6 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     private static void DetachDuel() => Session.DetachDuel();
-
-    // Each open duel canvas listens to the live host while it exists.
-    private EraDuelHost listenedHost;
-
-    private void ListenToHost()
-    {
-        if (listenedHost == duelHost) return;
-        if (listenedHost != null) listenedHost.Changed -= RefreshDuel;
-        listenedHost = duelHost;
-        if (listenedHost != null) listenedHost.Changed += RefreshDuel;
-    }
-
-    private void RefreshDuel()
-    {
-        if (duelHost != null && duelHost.Finished && !duelHost.Busy) ReleaseDuelActors();
-        if (DuelScreen && cardPage != null && cardPage.activeSelf)
-        {
-            if (liveBoard && duelPage == DuelPage.Match) RebuildDuel();
-            else Refresh();
-        }
-    }
-
-    private static void ReleaseDuelActors() => Session.ReleaseDuelActors();
-
-    private int comboSession;
-
-    private void BeginComboExecution(EraDuelHost.ComboHint hint)
-    {
-        var host = duelHost;
-        if (!liveBoard || host == null || runner == null || boardWindow == BoardWindow.Exit ||
-            !host.StartCombo(hint)) return;
-        ClearBoardFocus();
-        runner.StartCoroutine(RunComboExecution(host, hint, ++comboSession));
-    }
-
-    private System.Collections.IEnumerator RunComboExecution(EraDuelHost host,
-        EraDuelHost.ComboHint hint, int session)
-    {
-        // Allow the current step to render and the player to stop between commands.
-        var delay = new WaitForSecondsRealtime(0.35f);
-        while (session == comboSession && host.RunningCombo == hint)
-        {
-            yield return delay;
-            if (session != comboSession || host.RunningCombo != hint) yield break;
-            if (this == null || host != duelHost || duelPage != DuelPage.Match || !DuelScreen ||
-                host.Save.practice != practice || !liveBoard ||
-                cardPage == null || !cardPage.activeSelf || duelPlayer != scr_System_CampaignManager.current.Player)
-            {
-                host.StopCombo();
-                yield break;
-            }
-            if (boardWindow != BoardWindow.Exit && !scr_UpdateHandler.current.Lock)
-                host.StepCombo();
-        }
-    }
-
-    private System.Collections.IEnumerator RunOpponent(int refresh, EraDuelHost host)
-    {
-        yield return null;
-        while (refresh == refreshNumber && host == duelHost && DuelScreen && host.BotSeat &&
-            host.Save.practice == practice &&
-            duelPage == DuelPage.Match && cardPage != null && cardPage.activeSelf && duelPlayer == scr_System_CampaignManager.current.Player)
-        {
-            if (boardWindow != BoardWindow.Exit && !scr_UpdateHandler.current.Lock)
-            {
-                if (host.PollPracticeMove(Time.realtimeSinceStartupAsDouble)) { yield return null; continue; }
-                yield break;
-            }
-            yield return null;
-        }
-    }
 
     private void PracticeWith(string deckKey) => OpenPractice(deckKey);
 
@@ -508,8 +432,8 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             var unsupported = new List<int>();
             bool useOcg = randomDeck ? CanStartOcgDuelDeck(first, unsupported) : CanStartOcgDuel(first, second, unsupported);
-            canStart = !randomDeck || (useOcg && tournamentPoolCount > 0);
-            string hostLabel = DuelText(useOcg ? "host_ocg" : "host_legacy");
+            canStart = DuelSession.CanStartMatch(useOcg, randomDeck, tournamentPoolCount);
+            string hostLabel = DuelText(useOcg || unsupported.Count > 0 ? "host_ocg" : "host_unavailable");
             AddRow(setup.headerPanel, hostLabel);
             hints.Add(hostLabel);
             if (!useOcg && unsupported.Count > 0)
@@ -518,7 +442,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 for (int i = 0; i < Mathf.Min(unsupported.Count, 3); i++)
                     names.Add(DuelNames.Card(unsupported[i], unsupported[i].ToString(System.Globalization.CultureInfo.InvariantCulture)));
                 if (unsupported.Count > 3) names.Add("+" + (unsupported.Count - 3));
-                hints.Add(string.Format(DuelText("host_legacy_reason"), string.Join(", ", names)));
+                hints.Add(string.Format(DuelText("host_unsupported"), string.Join(", ", names)));
             }
         }
         hints.Add(string.Format(DuelText("auto_player"), duelPlayer.FullName));
@@ -555,11 +479,8 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void RebuildDuel()
     {
-        refreshNumber++;
-        var active = duelHost?.Save ?? scr_System_CampaignManager.current.ActiveDuel;
-        var activeCore = active == null ? ocgHost ?? scr_System_CampaignManager.current.ActiveOcgDuelHost : null;
-        bool activePractice = active != null ? active.practice : activeCore != null && activeCore.Practice;
-        bool blocked = (active != null || activeCore != null) && activePractice != practice;
+        var activeCore = ocgHost ?? scr_System_CampaignManager.current.ActiveOcgDuelHost;
+        bool blocked = activeCore != null && activeCore.Practice != practice;
         if (!liveBoard)
         {
             var setup = SetupCanvas;
@@ -579,31 +500,10 @@ public abstract partial class scr_Menu_DuelCanvas
             if (duelPage == DuelPage.PickDeck) DrawDeckSelect();
             return;
         }
-        switch (duelPage)
+        if (duelPage == DuelPage.Match && OcgMatch)
         {
-            case DuelPage.Match:
-                if (OcgMatch)
-                {
-                    DrawOcgMatch();
-                    RefreshDuelistPortraits();
-                    break;
-                }
-                RefreshDuelistPortraits();
-                DrawBoard();
-                DrawMatchSidebar();
-                var board = BoardCanvas;
-                board.matchActionsRow.gameObject.SetActive(true);
-                BindButton(board.matchActionsRow, board.matchBack, DuelText("step_away"), StepAwayFromDuel,
-                    DuelText("step_away_hint"));
-                if (duelHost.Busy)
-                    BindButton(board.matchActionsRow, board.leave, DuelText("leave"), null, DuelText("waiting"));
-                else if (duelHost.Finished)
-                    BindButton(board.matchActionsRow, board.leave, DuelText("done"), EndDuel);
-                else
-                    BindButton(board.matchActionsRow, board.leave, DuelText("leave"), AskToSurrender, DuelText("leave_hint"));
-                if (duelHost.BotSeat && !duelHost.Busy && !duelHost.Finished)
-                    runner.StartCoroutine(RunOpponent(refreshNumber, duelHost));
-                break;
+            DrawOcgMatch();
+            RefreshDuelistPortraits();
         }
     }
 
@@ -620,35 +520,6 @@ public abstract partial class scr_Menu_DuelCanvas
         if (boardWindow != BoardWindow.Exit) beforeExit = boardWindow;
         boardWindow = BoardWindow.Exit;
         DrawBoard();
-    }
-
-    private void DrawMatchSidebar()
-    {
-        var col = BoardCanvas.historyColumn;
-        col.rightColumnRoot.gameObject.SetActive(true);
-        col.rightTabsRow.gameObject.SetActive(true);
-        BindButton(col.rightTabsRow, col.historyTab, DuelText("log"), () => SelectTab(false),
-            DuelText("log_hint"), toggled: !showingCombo);
-        BindButton(col.rightTabsRow, col.calculatorTab, DuelText("calculator_tab"), () => SelectTab(true),
-            DuelText("calculator_hint"), toggled: showingCombo);
-        col.historyColumnRoot.gameObject.SetActive(!showingCombo);
-        col.calculator.gameObject.SetActive(showingCombo);
-        if (showingCombo || calculatorBound) RefreshCalculator();
-        if (!showingCombo) DrawHistory();
-
-        void SelectTab(bool calculator)
-        {
-            if (showingCombo == calculator) return;
-            showingCombo = calculator;
-            DrawMatchSidebar();
-        }
-    }
-
-    private void ToggleDebugHistory()
-    {
-        debugHistory = !debugHistory;
-        logPage = 0;
-        DrawHistory();
     }
 
     // History is newest-first. Keep page zero at the live end and reverse only its visible rows.
@@ -671,93 +542,9 @@ public abstract partial class scr_Menu_DuelCanvas
         return older;
     }
 
-    private sealed class HistoryBlock
-    {
-        internal readonly Transform root;
-        private readonly Transform actions;
-        private readonly scr_HoverableText player;
-        private readonly List<scr_HoverableText> lines = new List<scr_HoverableText>();
-        private int used;
-
-        internal HistoryBlock(Transform block)
-        {
-            root = block;
-            player = block.Find("Player").GetComponent<scr_HoverableText>();
-            actions = block.Find("Actions");
-            lines.Add(actions.Find("Action").GetComponent<scr_HoverableText>());
-        }
-
-        internal void Begin(int seat)
-        {
-            root.gameObject.SetActive(true);
-            player.gameObject.SetActive(seat != 0);
-            if (seat != 0) player.SetText(DuelText(seat == 1 ? "p1" : "p2"));
-            actions.gameObject.SetActive(true);
-            for (int i = 0; i < used; i++) lines[i].gameObject.SetActive(false);
-            used = 0;
-        }
-
-        internal void Append(DuelLogEntry entry, EraDuelHost host, GameObject linePrefab)
-        {
-            if (used == lines.Count)
-                lines.Add(UnityEngine.Object.Instantiate(linePrefab, actions, false).GetComponent<scr_HoverableText>());
-            var label = lines[used++];
-            label.gameObject.SetActive(true);
-            string prefix = entry.player == 1 ? "P1 · " : "P2 · ";
-            label.SetText(ColorDuelSeats(entry.player != 0 && entry.text.StartsWith(prefix, System.StringComparison.Ordinal)
-                ? entry.text.Substring(prefix.Length) : entry.text));
-            label.SetExternalTooltip(entry.effectNumber > 0
-                ? host.BoardEffectTooltip(entry.effectSlot, entry.effectNumber - 1) : null);
-        }
-    }
-
-    private void DrawHistory()
-    {
-        ReleaseOcgHistory();
-        var col = BoardCanvas.historyColumn;
-        if (historyCount != duelHost.Save.log.Count) logPage = 0;
-        if (historyCount == duelHost.Save.log.Count && historyPage == logPage && historyDebug == debugHistory)
-            return;
-        historyCount = duelHost.Save.log.Count;
-        historyPage = logPage;
-        historyDebug = debugHistory;
-        col.historyHeaderRow.gameObject.SetActive(true);
-        ClearRows(col.historyHeaderRow);
-        BindButton(col.historyHeaderRow, col.debugHistoryButton, DuelText("debug"), ToggleDebugHistory,
-            DuelText(debugHistory ? "hide_debug" : "debug"), toggled: debugHistory);
-        ClearRows(col.historyContent);
-        bool older = FillDuelHistoryPage(duelHost.HistoryEntries(debugHistory), logPage, historyLines);
-        if (older) BindButton(col.historyContent, col.olderButton, DuelText("older"), () => { logPage++; DrawHistory(); });
-        else col.olderButton.gameObject.SetActive(false);
-        int used = 0;
-        HistoryBlock block = null;
-        foreach (var line in historyLines)
-        {
-            // A page may start in the middle of an action. Repeat the seat there.
-            if (block == null || !line.continuation)
-            {
-                if (used == historyBlocks.Count)
-                    historyBlocks.Add(new HistoryBlock(Instantiate(BoardCanvas.duelLogBlockPrefab, col.historyContent, false).transform));
-                block = historyBlocks[used++];
-                PlaceDirectRow(block.root, col.newerButton.transform);
-                block.Begin(line.player);
-            }
-            block.Append(line, duelHost, cardTextPrefab);
-        }
-        for (int i = used; i < historyBlocks.Count; i++) historyBlocks[i].root.gameObject.SetActive(false);
-        if (logPage > 0)
-        {
-            BindButton(col.historyContent, col.newerButton, DuelText("newer"), () => { logPage--; DrawHistory(); });
-            col.newerButton.transform.SetAsLastSibling();
-        }
-        else col.newerButton.gameObject.SetActive(false);
-        // History grows upward from a bottom pivot, even when the last row wraps.
-        ResetDuelScroll(col.historyContent);
-    }
-
     private void EndDuel()
     {
-        if (duelHost?.Busy == true) return;
+        exitAction = ocgHost?.Finished == true ? "done" : "leave";
         // A test hand duel returns to the deck builder where it started.
         if (Session.DiscardTestDuel() && Session.builderResume != null && prefab_Builder != null)
         {
@@ -765,7 +552,7 @@ public abstract partial class scr_Menu_DuelCanvas
             SwitchToBuilder();
             return;
         }
-        ReleaseDuelActors();
+        Session.ReleaseDuelActors();
         ClearBoardFocus();
         Session.EndOcgDuel();
         DetachDuel();
@@ -780,7 +567,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void PrepareRandomDuel(DuelDecks.Entry first, bool dark)
     {
         var campaign = scr_System_CampaignManager.current;
-        if (campaign.ActiveDuel != null || campaign.ActiveOcgDuelHost != null) return;
+        if (campaign.ActiveOcgDuelHost != null) return;
         duelLibrary = DuelDecks.List(deckChoice[0], deckChoice[1]);
         if (first == null || !first.Playable(duelRule, duelBan) || SelectedDeck(0)?.json != first.json || !CanStartOcgDuelDeck(first))
         {
@@ -810,8 +597,6 @@ public abstract partial class scr_Menu_DuelCanvas
             if (TryStartOcgDuelWithOpponentDeck(first, tDeck.main, tDeck.extra,
                 !practice && Session.onlineRandomOpponent ? tDeck.DisplayName : null, practice, dark, opponent))
             {
-                logPage = 0;
-                debugHistory = false;
                 ShowDuelPage(DuelPage.Match);
                 return;
             }
@@ -830,7 +615,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void PrepareDuel(DuelDecks.Entry first, DuelDecks.Entry second, bool practice, bool dark)
     {
         var campaign = scr_System_CampaignManager.current;
-        if (campaign.ActiveDuel != null || campaign.ActiveOcgDuelHost != null) return;
+        if (campaign.ActiveOcgDuelHost != null) return;
         duelLibrary = DuelDecks.List(deckChoice[0], deckChoice[1]);
         if (!first.Playable(duelRule, duelBan) || !second.Playable(duelRule, duelBan) ||
             SelectedDeck(0)?.json != first.json || SelectedDeck(1)?.json != second.json)
@@ -856,8 +641,6 @@ public abstract partial class scr_Menu_DuelCanvas
                 Session.SetParticipantsAwake(campaign, true);
                 if (TryStartOcgDuel(first, second, practice, dark, opponent))
                 {
-                    logPage = 0;
-                    debugHistory = false;
                     ShowDuelPage(DuelPage.Match);
                     return;
                 }
@@ -871,28 +654,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 throw;
             }
         }
-        duelRoster.BindDuelist(0, duelPlayer.RefID);
-        duelRoster.BindDuelist(1, opponent?.RefID ?? -1);
-        try
-        {
-            duelRoster.Prepare(duelCards, EraDuelActors.Resident, EraDuelActors.CreateTemporary);
-            // Reserved characters play in place: awake for the duel, dormant again in ReleaseDuelActors.
-            Session.SetParticipantsAwake(campaign, true);
-            duelHost = new EraDuelHost(decks[0], decks[1], duelRoster,
-                deckChoice[0], deckChoice[1], practice, dark,
-                firstChoice == 2 ? Random.Range(0, 2) : firstChoice,
-                firstJson, secondJson, duelRule, duelBan);
-            logPage = 0;
-            campaign.SetDuelHost(duelHost);
-            debugHistory = false;
-        }
-        catch
-        {
-            Session.SetParticipantsAwake(campaign, false);
-            duelRoster.Release(campaign.RemoveDuelActor);
-            throw;
-        }
-        ShowDuelPage(DuelPage.Match);
+        ShowDuelPage(DuelPage.Setup);
     }
 
     private class DuelButton : ButtonValidator, I_ButtonClickable

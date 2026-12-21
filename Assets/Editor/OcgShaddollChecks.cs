@@ -449,7 +449,7 @@ Debug.AddCard(41833,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
             var target = c.recipe != null ? extra : main;
             for (int i = 0; i < c.copies; i++) target.Add((uint)c.id);
         }
-        Assert.AreEqual(40, main.Count, "EraShadDOLL main deck");
+        EraCatalogChecks.CheckMainDeck(main.Count, "EraShadDOLL");
         Assert.AreEqual(15, extra.Count, "EraShadDOLL extra deck");
         Assert.IsTrue(OcgDuelHost.Supports(main.Concat(extra)), "Every card in EraShadDOLL preset must be supported");
 

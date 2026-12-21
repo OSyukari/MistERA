@@ -56,7 +56,6 @@ function s.negop(e,tp,eg,ep,ev,re,r,rp)
 	local rc=re:GetHandler()
 	if Duel.NegateActivation(ev) and rc:IsRelateToEffect(re) and Duel.Destroy(rc,REASON_EFFECT)>0 then
 		local atk=math.max(0,rc:GetTextAttack())
-		Era.Trigger(e:GetHandler(),"tempt",rc,atk,e:GetHandler())
 		if atk>0 then
 			Duel.Recover(tp,atk,REASON_EFFECT)
 		end

@@ -1,0 +1,242 @@
+{
+  "Cards": {
+    "modules": {
+      "Mitsurugi": {
+        "order": 821,
+        "data": [
+          {
+            "id": 12210097,
+            "ocgId": 12210097,
+            "category": 32,
+            "name": "Mitsurugi Sacred Boundary",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "abilities": []
+          },
+          {
+            "id": 13332685,
+            "ocgId": 13332685,
+            "eraocgId": 53577,
+            "category": 262656,
+            "name": "Ame no Habakiri no Mitsurugi",
+            "type": "Ritual Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 2400,
+            "def": 1800,
+            "level": 8,
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 17954937,
+            "ocgId": 17954937,
+            "eraocgId": 92715,
+            "category": 2147745795,
+            "name": "Mitsurugi Great Purification",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "abilities": []
+          },
+          {
+            "id": 18176525,
+            "ocgId": 18176525,
+            "eraocgId": 27122,
+            "category": 512,
+            "name": "Mitsurugi no Mikoto, Saji",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 1700,
+            "level": 4,
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 19899073,
+            "ocgId": 19899073,
+            "eraocgId": 53578,
+            "category": 2147746306,
+            "alternateArt": [
+              19899074
+            ],
+            "name": "Ame no Murakumo no Mitsurugi",
+            "type": "Ritual Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 3200,
+            "def": 800,
+            "level": 8,
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 40543231,
+            "ocgId": 40543231,
+            "eraocgId": 27120,
+            "category": 512,
+            "name": "Mitsurugi no Mikoto, Aramasa",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 900,
+            "level": 4,
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 45171524,
+            "ocgId": 45171524,
+            "eraocgId": 72747,
+            "category": 4456960,
+            "name": "Mitsurugi Prayers",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "abilities": []
+          },
+          {
+            "id": 49604192,
+            "ocgId": 49604192,
+            "eraocgId": 92716,
+            "category": 4,
+            "name": "Mitsurugi Tempest",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "abilities": []
+          },
+          {
+            "id": 49721684,
+            "ocgId": 49721684,
+            "eraocgId": 72746,
+            "category": 262176,
+            "name": "Mitsurugi Mirror",
+            "type": "Spell Card",
+            "race": "Ritual",
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "abilities": []
+          },
+          {
+            "id": 55397172,
+            "ocgId": 55397172,
+            "eraocgId": 53579,
+            "category": 262656,
+            "name": "Futsu no Mitama no Mitsurugi",
+            "type": "Ritual Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 3400,
+            "level": 8,
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "eraGender": "Male",
+            "abilities": []
+          },
+          {
+            "id": 76725398,
+            "ocgId": 76725398,
+            "eraocgId": 72748,
+            "category": 262147,
+            "name": "Mitsurugi Magatama",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "abilities": []
+          },
+          {
+            "id": 76948970,
+            "ocgId": 76948970,
+            "category": 1104,
+            "name": "Mitsurugi no Miko, Wousu",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 2000,
+            "level": 8,
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "abilities": []
+          },
+          {
+            "id": 81560239,
+            "ocgId": 81560239,
+            "eraocgId": 72745,
+            "category": 262144,
+            "name": "Mitsurugi Ritual",
+            "type": "Spell Card",
+            "race": "Ritual",
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "abilities": []
+          },
+          {
+            "id": 82782870,
+            "ocgId": 82782870,
+            "eraocgId": 27121,
+            "category": 1024,
+            "name": "Mitsurugi no Mikoto, Kusanagi",
+            "type": "Effect Monster",
+            "race": "Reptile",
+            "attribute": "DARK",
+            "atk": 1600,
+            "def": 400,
+            "level": 4,
+            "tags": [
+              "Mitsurugi"
+            ],
+            "archetype": "Mitsurugi",
+            "eraGender": "Male",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

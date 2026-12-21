@@ -4608,7 +4608,7 @@
               63250534
             ],
             "name": "Relinquished the Wicked Eye of Illusion",
-            "type": "Effect Monster",
+            "type": "Ritual Monster",
             "race": "Illusion",
             "attribute": "DARK",
             "atk": 0,
@@ -4648,7 +4648,7 @@
             "eraocgId": 50200,
             "category": 20983808,
             "name": "Relinquished",
-            "type": "Effect Monster",
+            "type": "Ritual Monster",
             "race": "Spellcaster",
             "attribute": "DARK",
             "atk": 0,

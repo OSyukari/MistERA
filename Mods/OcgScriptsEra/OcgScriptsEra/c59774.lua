@@ -81,8 +81,5 @@ function c59774.spop(e,tp,eg,ep,ev,re,r,rp)
 end
 function c59774.epop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
-	local g=Duel.GetMatchingGroup(Era.MaleFilter,tp,0,LOCATION_MZONE,nil)
-	if #g>0 then
-		Era.Trigger(c,"endPhase",g:GetFirst(),0,c)
-	end
+	Era.Trigger(c,"endPhase",c,0,c)
 end

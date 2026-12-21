@@ -93,7 +93,8 @@ public static class CardConflictChecks
             var variants = catalog.FromJson(deck.ToString()).data.Where(c => c.copies > 0).ToArray();
             int water = variants.Single(c => c.attribute == CardAttribute.WATER).id;
             int earth = variants.Single(c => c.attribute == CardAttribute.EARTH).id;
-            deck["signatures"] = new JArray(earth);
+            deck["signatures"] = new JArray(earth, water);
+            deck["signatureCopies"] = new JArray(1, 1);
             deck["probability"] = new JObject
             {
                 ["categories"] = new JArray(new JObject { ["name"] = "Earth", ["ids"] = new JArray(earth) })
@@ -113,7 +114,9 @@ public static class CardConflictChecks
             Assert.IsFalse(CardConflicts.IsBlocked(both));
             var merged = catalog.Preview(File.ReadAllText(both));
             Assert.AreEqual(2, merged.Main);
-            Assert.AreEqual(water, merged.Signatures.Single());
+            CollectionAssert.AreEqual(new[] { water, water }, merged.Signatures);
+            Assert.AreEqual("second", merged.SignatureArt(0));
+            Assert.AreEqual("first", merged.SignatureArt(1));
             Assert.AreEqual(water, merged.Categories.Single().CardIds.Single());
             Assert.AreEqual("first", merged.Art(water, 0, false));
             Assert.AreEqual("second", merged.Art(water, 1, false));
@@ -264,6 +267,8 @@ public static class CardConflictChecks
             inSide["name"] = "Same name";
             inSide["side"][0]["copies"] = 2;
             ((JArray)inSide["side"]).Insert(0, new JObject { ["id"] = first, ["copies"] = 1 });
+            inSide["signatures"] = new JArray(first, reset.id, reset.id);
+            inSide["signatureCopies"] = new JArray(-1, -2, -1);
             inSide["art"] = new JObject
             {
                 ["side"] = new JObject { [first.ToString()] = new JArray("base"), [reset.id.ToString()] = new JArray("skin") }
@@ -307,6 +312,10 @@ public static class CardConflictChecks
             Assert.AreEqual(3, combinedSide.SideCount(first));
             Assert.AreEqual("base", combinedSide.Art(first, 0, true));
             Assert.AreEqual("skin", combinedSide.Art(first, 1, true));
+            CollectionAssert.AreEqual(new[] { first, first, first }, combinedSide.Signatures);
+            Assert.AreEqual("base", combinedSide.SignatureArt(0));
+            Assert.IsTrue(combinedSide.MatchesSignature(1, first, 2, true));
+            Assert.AreEqual("skin", combinedSide.SignatureArt(2));
             Assert.AreEqual(first, catalog.Preview(File.ReadAllText(goalOnly)).Goals.Single().Requirements.Single().CardId);
             Assert.AreEqual(stockRaw, File.ReadAllText(stock));
             Assert.IsNull(Read(stock)["uuid"]);

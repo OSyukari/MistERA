@@ -246,6 +246,8 @@ public class EventChain
     public List<string> events = new List<string>();
 }
 
+public enum APKojoMode { SuccessOnly, None, Always }
+
 public enum EventTrigger
 {
     /// <summary>
@@ -828,6 +830,12 @@ public class Event : I_SerializationCallbackReceiver
             // A successful segment re-enters this branch until its lines run out.
             // An empty first key uses the preceding line.
             public string[] apSegmentLines;
+            // Null inherits the trigger's defaults. Each selected option is one reporting block.
+            public bool? apLogOncePerBlock;
+            public APKojoMode? apKojoMode;
+            internal bool LogOnce(EventTrigger trigger) => apLogOncePerBlock ?? (trigger == EventTrigger.OnDuelEffect);
+            internal APKojoMode KojoMode(EventTrigger trigger) => apKojoMode ??
+                (trigger == EventTrigger.OnDuelEffect ? APKojoMode.SuccessOnly : APKojoMode.Always);
             public string apSegmentCountKey;
             internal (int start, int count) SegmentRange(EventInstance owner)
             {

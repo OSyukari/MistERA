@@ -41,7 +41,6 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 		Era.SetGender(c,c,ERA_GENDER_MALE)
 		Duel.SpecialSummonComplete()
 		Duel.Recover(1-tp,800,REASON_EFFECT)
-		Era.Trigger(c,"manifest",nil,0,c)
 		local g=Duel.GetMatchingGroup(s.synfilter,tp,LOCATION_EXTRA,0,nil)
 		if #g>0 and Duel.SelectYesNo(tp,aux.Stringid(id,1)) then
 			Duel.BreakEffect()

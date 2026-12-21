@@ -253,7 +253,7 @@ static class EndboardChecks
         Set("cardPage", builder.gameObject);
         try
         {
-            Call("DrawGoalSelector", calc.goalsRow, false);
+            Call("DrawGoalSelector", calc.goalsRow);
             foreach (bool initial in new[] { true, false })
             {
                 editor.SetActive(initial);
@@ -309,10 +309,10 @@ static class EndboardChecks
             PressBtn(goals.backToDeckButton);
             PressBtn(goals.closeButton);
             CheckMode(false);
-            CollectionAssert.AreEqual(new[] { saved.Name }, ((List<Goal>)Call("SelectedGoals", false)).Select(g => g.Name));
+            CollectionAssert.AreEqual(new[] { saved.Name }, ((List<Goal>)Call("SelectedGoals")).Select(g => g.Name));
             Assert.AreEqual(ButtonValidator_States.Invalid, RowButton("ResultToggle").Validator.State);
             PressRow("EndboardToggle");
-            Assert.IsEmpty((List<Goal>)Call("SelectedGoals", false));
+            Assert.IsEmpty((List<Goal>)Call("SelectedGoals"));
             PressRow("EndboardToggle");
             Assert.IsTrue(saved.Active);
 
@@ -352,7 +352,7 @@ static class EndboardChecks
             Assert.AreEqual(0, reloaded[0].Alternatives.Single().Requirements.Single().Column);
             Assert.AreEqual(4, reloaded[2].Requirements.Single().Column);
             Assert.AreEqual("search", reloaded[2].Hints.Single().EffectId);
-            Assert.AreEqual(3, ((List<Goal>)Call("SelectedGoals", false)).Count);
+            Assert.AreEqual(3, ((List<Goal>)Call("SelectedGoals")).Count);
             PressRow("EndboardEdit");
             PressBtn(goals.deleteButton);
             Assert.AreEqual(3, draft.Goals.Count);
@@ -380,7 +380,7 @@ static class EndboardChecks
             var search = typeof(EraDuelHost).GetMethod("CalculatePhasedEndboardsOpeningAsync",
                 BindingFlags.Static | BindingFlags.NonPublic);
             var task = (Task)search.Invoke(null, new object[] { DuelCatalog.Current, draft, new[] { Monster, Spell },
-                Call("SelectedGoals", false), CancellationToken.None, null, null, null, true, "standard", 1 });
+                Call("SelectedGoals"), CancellationToken.None, null, null, null, true, "standard", 1 });
             task.GetAwaiter().GetResult();
             var results = task.GetType().GetProperty("Result").GetValue(task);
             Call("DrawCalculation", results, "assumptions");

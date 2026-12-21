@@ -16,7 +16,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private GameObject goalEditor;
     private TMP_InputField goalName;
     private Goal originalGoal;
-    // A viewer can experiment with a match snapshot or bundled deck without mutating it.
+    // Players can experiment with a bundled deck without mutating it.
     private readonly HashSet<Goal> goalOverrides = new HashSet<Goal>();
     private readonly List<Goal> goalBoards = new List<Goal>();
     private int goalBoardIndex;
@@ -26,7 +26,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private List<Goal> goalLibrary;
     private Condition goalCondition;
     private Card placeCard;
-    private bool goalLive, pickMaterialHost;
+    private bool pickMaterialHost;
     private readonly Dictionary<int, Card> goalCards = new Dictionary<int, Card>();
     // Keep the editor independent of the live board, which trims its own pool on each refresh.
     private readonly Dictionary<Transform, TileStrip> goalStrips = new Dictionary<Transform, TileStrip>();
@@ -39,10 +39,10 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private bool GoalActive(Goal goal) => goal.Active != goalOverrides.Contains(goal);
 
-    private List<Goal> SelectedGoals(bool live)
+    private List<Goal> SelectedGoals()
     {
         var selected = new List<Goal>();
-        foreach (var goal in live ? duelHost.ViewerGoals : draft.Goals)
+        foreach (var goal in draft.Goals)
         {
             if (!GoalActive(goal)) continue;
             var copy = goal.Copy();
@@ -52,28 +52,28 @@ public abstract partial class scr_Menu_DuelCanvas
         return selected;
     }
 
-    private void DrawGoalSelector(RectTransform zone, bool live)
+    private void DrawGoalSelector(RectTransform zone)
     {
         ClearRows(zone);
-        zone.gameObject.SetActive(!live && !ReadOnlyDeck);
+        zone.gameObject.SetActive(!ReadOnlyDeck);
         if (zone.gameObject.activeSelf)
         {
             var btn = BindButton(zone, CalculatorView.selectGoalButton, GoalText("new"),
-                () => OpenGoalEditor(false, null), GoalText("hint"));
+                () => OpenGoalEditor(null), GoalText("hint"));
             btn.transform.SetAsLastSibling();
         }
     }
 
     private void ToggleEndboard(Goal goal)
     {
-        if (!liveBoard && !ReadOnlyDeck) goal.Active = !goal.Active;
+        if (!ReadOnlyDeck) goal.Active = !goal.Active;
         else if (!goalOverrides.Remove(goal)) goalOverrides.Add(goal);
         InvalidateComboRoutes();
     }
 
-    private bool GoalWritable => !goalLive && !ReadOnlyDeck;
+    private bool GoalWritable => !ReadOnlyDeck;
 
-    private void OpenGoalEditor(bool live, Goal selected)
+    private void OpenGoalEditor(Goal selected)
     {
         var g = GoalsView;
         if (goalEditor == null || goalEditor.transform.parent != cardPage.transform)
@@ -83,8 +83,7 @@ public abstract partial class scr_Menu_DuelCanvas
             g.finalBoardImage.texture = g.matTexture;
             goalName = g.nameInput;
         }
-        goalLive = live;
-        goalLibrary = live ? duelHost.ViewerGoals : draft.Goals;
+        goalLibrary = draft.Goals;
         goalEditor.SetActive(true);
         goalEditor.transform.SetAsLastSibling();
         goalCards.Clear();
@@ -470,7 +469,7 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     private string GoalTip(int id) => goalCards.TryGetValue(id, out var card)
-        ? string.Join("\n", CardData(card, goalLive ? null : CardActor(card), null)) : GoalCardName(id);
+        ? string.Join("\n", CardData(card, CardActor(card), null)) : GoalCardName(id);
 
     private string HintSummary(ActionHint hint)
     {
@@ -690,7 +689,7 @@ public abstract partial class scr_Menu_DuelCanvas
         foreach (var card in SortBuilderCards(goalCards.Values.Where(c => ids.Contains(c.id))))
         {
             if (pickMaterialHost && !card.type.Contains("XYZ")) continue;
-            int count = goalLive ? duelHost.ViewerDeckCopies(card.id) : draft.Count(card.id);
+            int count = draft.Count(card.id);
             if (inFolder && count > 0) continue;
             void Select()
             {

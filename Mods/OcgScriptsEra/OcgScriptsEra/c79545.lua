@@ -2,6 +2,13 @@
 local s,id=c79545,79545
 function s.initial_effect(c)
 	c:EnableCounterPermit(COUNTER_VOLTAGE)
+	local touch=Effect.CreateEffect(c)
+	touch:SetType(EFFECT_TYPE_FIELD)
+	touch:SetRange(LOCATION_FZONE)
+	touch:SetTargetRange(LOCATION_SZONE,0)
+	touch:SetCondition(function() return c:GetCounter(COUNTER_VOLTAGE)>=5 end)
+	touch:SetTarget(function(_,tc) return Era.FemaleFilter(tc) and tc:IsSetCard(SET_ARGOSTARS) end)
+	Era.ContinuousTouch(c,touch)
 	--Activate
 	local e0=Effect.CreateEffect(c)
 	e0:SetType(EFFECT_TYPE_ACTIVATE)

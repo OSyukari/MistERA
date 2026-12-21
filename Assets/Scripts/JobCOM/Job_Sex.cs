@@ -898,6 +898,9 @@ public class Job_Sex_Group : Job
         //else this.NotifyDescriptionsOutOfUpdate
         scr_System_CampaignManager.current.NotifyEndJob(this);
 
+        // The duel owns this body. Its end event must settle before the board is reopened,
+        // including when the player ends the scene outside the minute callback drain.
+        if (EraDuelTouch.SceneEnded(this)) return;
         if (!string.IsNullOrEmpty(endEventID) && endInitiator != null)
         {
             scr_UpdateHandler.current.AddEventCallback(() =>
@@ -1105,6 +1108,13 @@ public class Job_Sex_Group : Job
 
     public override void AddPackage(List<ActionPackage> packages, bool isPlayerCOM = false)
     {
+        // Touch pauses after the guest joins. This minute belongs to the player,
+        // without replacing any ongoing acts or scheduling a new proposal.
+        if (packages.Count == 1 && packages[0] is ActionPackage_DuelTransition transition)
+        {
+            AddPackage_Current(transition.Copy());
+            return;
+        }
         //Debug.Log("JobSex adding packages.");
 
 

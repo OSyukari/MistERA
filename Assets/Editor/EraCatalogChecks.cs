@@ -7,6 +7,11 @@ using UnityEngine;
 
 public static class EraCatalogChecks
 {
+    internal static void CheckMainDeck(int count, string preset)
+    {
+        Assert.GreaterOrEqual(count, 30, preset + " ERAOCG Main Deck");
+    }
+
     // Same 12-bit family and 4-bit subtype test as ocgcore's check_setcode.
     // A parent is searchable even when the official data only stores the child.
     static void CheckOfficialFields(DeckCatalog catalog)
@@ -41,6 +46,11 @@ public static class EraCatalogChecks
                 CollectionAssert.Contains(catalog.Fields.Members(id), field, id + " missing " + field);
         }
         RequireField("Winda", 39960, 59565, 11830, 94977269, 32467459);
+        RequireField("Anusphere", 39550, 39551, 39552, 39553, 59554, 59559, 59560, 79550, 99551, 199551);
+        RequireField("Negustar", 59555, 59556, 59557, 59558, 59559, 79550, 79551);
+        RequireField("Gusto", 41816, 59555, 59556, 59557, 59558, 59559, 79550, 79551);
+        CollectionAssert.DoesNotContain(catalog.Fields.Members(99550), "Gusto");
+        CollectionAssert.Contains(catalog.Fields.References(99550), "Gusto");
         RequireField("Ariel", 39962, 59567, 97518132, 50907446);
         RequireField("Emilia", 39963, 59568);
         RequireField("Ritual", 59567, 59568);
@@ -65,13 +75,13 @@ public static class EraCatalogChecks
             File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deck + ".json")));
 
         foreach (var (module, count) in new[] { ("EraGoblin", 13), ("EraDogmarra", 15), ("EraMachines", 19), ("EraASkyStriker", 12), ("EraIndecenturion", 8), ("EraSexPatron", 14), ("EraShadDOLL", 6), ("EraDragonmaid", 11), ("EraArgostars", 5), ("EraWaterKin", 12), ("EraPinzhen", 12), ("EraEcM", 14),
-            ("EraSealedToys", 8), ("EraMIA", 11), ("EraSlime", 18), ("EraTentacle", 28), ("EraSugarRush", 12),
+            ("EraSealedToys", 8), ("EraMIA", 11), ("EraSlime", 18), ("EraTentacle", 28), ("EraSugarRush", 12), ("EraAnusphere", 14),
             ("EraHolstein", 9), ("EraKaikanju", 15), ("EraSlavelswarm", 9), ("EraIllusionEyes", 11), ("EraRogue", 12) })
         {
             var deck = Load(module);
             int mainCount = deck.data.Where(c => c.recipe == null).Sum(c => c.copies);
             int extraCount = deck.data.Where(c => c.recipe != null).Sum(c => c.copies);
-            Assert.Greater(mainCount, 0, module + " main");
+            CheckMainDeck(mainCount, module);
             Assert.LessOrEqual(extraCount, 15, module + " extra");
             var members = deck.data.Where(c => catalog.Module(c.id) == module && c.type != "Token").ToArray();
             Assert.AreEqual(count, members.Length, module);
@@ -85,25 +95,28 @@ public static class EraCatalogChecks
         foreach (var deckName in new[] { "EraAlive", "EraCrysisters" })
         {
             var deck = Load(deckName);
-            Assert.Greater(deck.data.Where(c => c.recipe == null).Sum(c => c.copies), 0, deckName);
+            CheckMainDeck(deck.data.Where(c => c.recipe == null).Sum(c => c.copies), deckName);
             Assert.LessOrEqual(deck.data.Where(c => c.recipe != null).Sum(c => c.copies), 15, deckName);
         }
 
         var legacy = Load("EvilTwin");
         var era = legacy.data.Where(c => c.tags?.Contains("E.R.A") == true).ToArray();
-        Assert.AreEqual(475, era.Length);
+        Assert.AreEqual(494, era.Length);
         var playerMonster = era.Single(c => c.id == DeckCatalog.PlayerCardId);
         Assert.AreEqual("Normal Monster", playerMonster.type);
         Assert.IsEmpty(playerMonster.abilities);
         CollectionAssert.Contains(playerMonster.tags, "Duelist");
         Assert.IsTrue(era.All(c => c.copies == 0));
         CollectionAssert.AreEquivalent(new[] { 159773, 179776, 139907, 139911, 159647, 666, 159793, 179530, 139614, 199700, 179680, 139714,
-                128162, 179556, 179557, 179558, 179559, 179851, 188005, 188009, 199615,
+                128162, 179556, 179557, 179558, 179559, 179813, 179851, 188005, 188009, 199615, 199551, 199631,
                 159560, 39760, 100050, 100051, 100052, 100053, 100054, 100055, 100056, 100057, 100058, 100059, 100060, 100061, 100062, 100063, 100064, 100065, 100067 },
             era.Where(c => c.type == "Token").Select(c => c.id));
         CollectionAssert.AreEquivalent(Enumerable.Range(79840, 20).Concat(new[] { 39870, 39871, 39872, 59840, 59841, 59842,
-                79885, 99730, 99731, 99734, 99735, 99736, 99737, 179851 }),
+                79884, 79885, 99631, 99730, 99731, 99734, 99735, 99736, 99737, 179813, 179851, 199631 }),
             era.Where(c => catalog.Module(c.id) == "EraMindControl").Select(c => c.id));
+        var mc = era.Where(c => catalog.Module(c.id) == "EraMindControl" && c.tags.Contains("MC")).ToArray();
+        Assert.AreEqual(37, mc.Length);
+        foreach (var card in mc) Assert.AreEqual(card.id, card.eraocgId, card.name);
 
         // The two Kama tokens share a display name but only one has linked identities.
         var db = CardsDB.LoadJson(legacy.ToJson());

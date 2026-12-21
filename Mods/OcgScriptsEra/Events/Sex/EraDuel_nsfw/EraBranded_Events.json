@@ -66,32 +66,26 @@
             "options": [
               {
                 "option": "execute com_sex_oral_P",
-                "Results": [
+                "apSegmentLines": [
+                  "eb_39630_equip_1"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_oral_P",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39630_赫の聖徒隷エクレシア.ERB | CALL EROTIC_MOVE(\"フェラチオ\",1880,1885,100)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "paizuri"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_P",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
                   }
-                ]
+                ],
+                "apSuccessLabel": "paizuri",
+                "apFailureLabel": "paizuri"
               },
               {
-                "option": "fallback",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -110,32 +104,26 @@
             "options": [
               {
                 "option": "execute com_sex_breast_P",
-                "Results": [
+                "apSegmentLines": [
+                  "eb_39630_equip_2"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_breast_P",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39630_赫の聖徒隷エクレシア.ERB | CALL EROTIC_MOVE(\"パイズリ\",1880,1885,100)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_breast_P",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "fallback",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -149,23 +137,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -226,40 +210,72 @@
             "UISpec": {
               "portraitRefKey": "receiver"
             },
-            "nextEntryLabel": "resolve"
+            "nextEntryLabel": "caress_b"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "caress_b",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B",
-                "Results": [
+                "apSegmentLines": [
+                  "eb_59740_revive_1"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_B",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59740_緋劇竜ルベリオン.ERB | CALL EROTIC_MOVE(\"全身愛撫\",saintess,1885,100)"
-                  },
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_B",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "caress_c",
+                "apFailureLabel": "caress_c"
+              },
+              {
+                "option": "continue",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "caress_c"
                     ]
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "caress_c",
+            "options": [
+              {
+                "option": "execute com_sex_finger_caress_C",
+                "apSegmentLines": [
+                  "eb_59740_revive_2"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_caress_C",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "fallback",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -273,23 +289,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -335,7 +347,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelFieldMales"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -358,25 +370,27 @@
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
+                "apSegmentLines": [
+                  "",
+                  "eb_39633_place_1"
+                ],
                 "apPreviews": [
                   {
                     "doer": "doer",
                     "receiver": "receiver",
                     "com": "com_sex_P_missionary",
-                    "repeat": 60,
+                    "repeat": 6,
                     "forceAccept": true,
+                    "permissions": "skip",
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "requiredClimax": "doer",
-                    "permissions": "skip"
+                    "allowUpgrade": true
                   }
                 ],
                 "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39633_烙印の隷獣フェリジット.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",1890,,100)"
+                "apFailureLabel": "completed"
               },
               {
-                "option": "fallback",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -390,23 +404,165 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39633_birth",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39633"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "birth"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
             ],
-            "isLast": true
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "eb_39633_birth_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pseudo_birth",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_pseudo_birth",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "39633_烙印の隷獣フェリジット.ERB | CALL EROTIC_MOVE(\"疑似出産\",NO_TO_CHARANUM(1890),,100)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "fallback com_sex_eraduel_full_caress",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resolve_fallback"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_fallback",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [
+                  "",
+                  "eb_39633_birth_1"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -452,7 +608,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelFieldMales"
+              "duelTargets"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -475,25 +631,27 @@
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
+                "apSegmentLines": [
+                  "",
+                  "eb_39634_seed_1"
+                ],
                 "apPreviews": [
                   {
                     "doer": "doer",
                     "receiver": "receiver",
                     "com": "com_sex_P_missionary",
-                    "repeat": 60,
+                    "repeat": 6,
                     "forceAccept": true,
+                    "permissions": "skip",
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "requiredClimax": "doer",
-                    "permissions": "skip"
+                    "allowUpgrade": true
                   }
                 ],
                 "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39634_烙印の隷獣キット.ERB | CALL EROTIC_MOVE(\"前穴凌辱\",1891,,100)"
+                "apFailureLabel": "completed"
               },
               {
-                "option": "fallback",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -507,23 +665,267 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_39634_birth",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39634"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "birth"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
             ],
-            "isLast": true
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "eb_39634_birth_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_eraduel_pseudo_birth",
+                "Results": [
+                  {
+                    "Type": "ExecuteAPOnSingleChara",
+                    "arguments": [
+                      "receiver",
+                      "none",
+                      "com_eraduel_pseudo_birth",
+                      "1",
+                      "false",
+                      "false",
+                      "skip",
+                      "full"
+                    ],
+                    "_comment_eraocg": "39634_烙印の隷獣キット.ERB | CALL EROTIC_MOVE(\"疑似出産\",NO_TO_CHARANUM(1891),,100)"
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "fallback com_sex_eraduel_full_caress",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resolve_fallback"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_fallback",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [
+                  "",
+                  "eb_39634_birth_1"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79779_feed",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79779"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "feed"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "eb_79779_feed_0",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_vaginal_assault",
+                "apSegmentLines": [
+                  "",
+                  "eb_79779_feed_1"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_vaginal_assault",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       }

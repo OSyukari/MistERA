@@ -35,16 +35,30 @@ public abstract partial class scr_Menu_DuelCanvas
         internal float aspect;
     }
 
-    private void BindPlaybackSpeed()
+    private OcgDuelHost pausedBot;
+
+    private void BindPlaybackControls(OcgDuelHost host)
     {
         var board = BoardCanvas;
+        if (pausedBot != host || host.Finished) pausedBot = null;
+        board.timingColumn.gameObject.SetActive(true);
+        board.pauseBot.gameObject.SetActive(!host.Finished);
+        if (!host.Finished)
+        {
+            string key = pausedBot == host ? "resume_bot" : "pause_bot";
+            BindButton(board.timingColumn, board.pauseBot, DuelText(key), () =>
+            {
+                pausedBot = pausedBot == host ? null : host;
+                BindPlaybackControls(host);
+            }, DuelText(key + "_hint"));
+        }
         var settings = board.animationSettings;
         var label = settings.Speed == 0 ? DuelText("playback_instant") :
             string.Format(DuelText("playback_speed"), settings.Speed);
-        BindButton(board.matchActionsRow, board.playbackSpeed, label, () =>
+        BindButton(board.timingColumn, board.playbackSpeed, label, () =>
         {
             settings.CycleSpeed();
-            BindPlaybackSpeed();
+            BindPlaybackControls(host);
         }, DuelText("playback_speed_hint"));
     }
 
@@ -86,17 +100,24 @@ public abstract partial class scr_Menu_DuelCanvas
             board.picker.ShowFolder(false);
             board.commandMenu.dismissOverlay.gameObject.SetActive(false);
             board.commandMenu.commandPanel.gameObject.SetActive(false);
-            board.debugRow.gameObject.SetActive(false);
-            board.openPhase.gameObject.SetActive(false);
-            ClearRows(board.headerRow);
-            foreach (var button in new[] { board.headerConfirm, board.headerOptions, board.headerBack,
-                         board.undoPlacement, board.resolve, board.chain, board.response })
-                if (button != null) button.gameObject.SetActive(false);
-            board.timingColumn.gameObject.SetActive(false);
-            board.matchActionsRow.gameObject.SetActive(true);
-            board.leave.gameObject.SetActive(false);
-            board.matchBack.gameObject.SetActive(false);
-            BindPlaybackSpeed();
+            // The host is already ahead of playback. Only read events visible at this point.
+            int turn = 0, seat = -1, stage = -1;
+            for (int j = first - 1; j >= 0; --j)
+            {
+                var prior = host.Log[j];
+                if (stage < 0 && prior.Kind == OcgMsg.NewPhase) stage = OcgPhaseStage(prior.Value);
+                if (prior.Kind != OcgMsg.NewTurn) continue;
+                turn = prior.Turn;
+                seat = prior.Seat;
+                break;
+            }
+            if (stage < 0) stage = 0;
+            board.phaseRow.gameObject.SetActive(seat >= 0);
+            if (seat >= 0) BindTurnStatus(turn, seat, stage, null, null);
+            board.ResetHeader();
+            ClearRows(board.matchActionsRow);
+            board.matchActionsRow.gameObject.SetActive(false);
+            BindPlaybackControls(host);
             DrawOcgSidebar(host);
             RenderPlaybackBoard();
             yield return null; // leave the initiating input callback and finish first layout
@@ -105,6 +126,20 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 if (!PlaybackLive(host)) yield break;
                 var entry = host.Log[i];
+                if (entry.Kind == OcgMsg.NewTurn)
+                {
+                    seat = entry.Seat;
+                    turn = entry.Turn;
+                    stage = 0;
+                }
+                if (entry.Kind == OcgMsg.NewPhase) stage = OcgPhaseStage(entry.Value);
+                if (seat >= 0)
+                {
+                    bool boundary = entry.Kind is OcgMsg.NewTurn or OcgMsg.NewPhase;
+                    string line = entry.Kind is OcgMsg.Move or OcgMsg.Swap ? MovementHeading(entry) :
+                        boundary ? null : OcgHistoryText(entry);
+                    if (boundary || line != null) BindTurnStatus(turn, seat, stage, line, null);
+                }
                 var kind = AnimationFor(entry);
                 if (kind == null)
                 {

@@ -3,6 +3,13 @@ using System.Collections.Generic;
 
 namespace MistEra.Duels.Ocg
 {
+    // Snapshotted by seat so rebuilding a duel does not depend on later training.
+    [Serializable]
+    public struct McDuelistStats
+    {
+        public int maxStamina, technique, sizeAttack;
+    }
+
     public enum OcgDebugOpKind
     {
         MoveCard,
@@ -48,6 +55,7 @@ namespace MistEra.Duels.Ocg
         public int[] duelistCodes;              // duelist card/avatar code per seat (0 = dummy)
         public OcgLibrary.CardRow[] duelistRows;
         public bool[] duelistHasPenis;
+        public McDuelistStats[] mcStats;
 #if UNITY_5_3_OR_NEWER
         public Dictionary<int, CardInstance> variants;
 #endif

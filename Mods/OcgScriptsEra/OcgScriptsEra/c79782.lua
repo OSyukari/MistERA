@@ -82,7 +82,6 @@ function s.op1(e,tp,eg,ep,ev,re,r,rp)
 				e1:SetValue(SET_CATHARSISTER)
 				e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 				sc:RegisterEffect(e1)
-				Era.Trigger(e:GetHandler(),"pollute",sc,0,Era.EvilSpiritDoer(tp,e:GetHandler()))
 			end
 		end
 	end

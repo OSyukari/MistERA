@@ -49,6 +49,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,s.retfilter,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,nil,tp)
 	if #g>0 and Duel.SendtoHand(g,nil,REASON_EFFECT)>0 and c:IsRelateToEffect(e) then
 		if Duel.SpecialSummon(c,0,tp,1-tp,false,false,POS_FACEUP_ATTACK)>0 then
+			Era.GrantTouch(c)
 			Era.Trigger(c,"zin_expose",c,0,c)
 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
 			local sg=Duel.SelectMatchingCard(tp,s.thfilter,tp,LOCATION_DECK,0,1,1,nil)

@@ -32,6 +32,7 @@ function s.initial_effect(c)
 	e3:SetCode(EFFECT_ERA_AROUSED)
 	e3:SetRange(LOCATION_MZONE)
 	c:RegisterEffect(e3)
+	Era.ContinuousTouch(c,e3)
 end
 function s.spcon1(e,tp,eg,ep,ev,re,r,rp)
 	return e:GetHandler():IsSummonType(SUMMON_TYPE_LINK)
@@ -51,6 +52,7 @@ function s.spop1(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(s.auxfilter),tp,LOCATION_GRAVE+LOCATION_REMOVED,LOCATION_GRAVE+LOCATION_REMOVED,1,1,nil,e,tp)
 	local tc=g:GetFirst()
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
+		Era.GrantTouch(tc)
 		Era.SetAroused(tc,e:GetHandler(),RESET_EVENT+RESETS_STANDARD,false,e:GetHandler())
 	end
 end

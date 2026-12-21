@@ -16,6 +16,9 @@ public sealed class DuelSession
 
     public static DuelSession Current { get; } = new DuelSession();
 
+    public static bool CanStartMatch(bool ocgSupported, bool randomOpponentDeck, int tournamentPoolCount) =>
+        ocgSupported && (!randomOpponentDeck || tournamentPoolCount > 0);
+
     public readonly string[] deckChoice = new string[2];
     public List<DuelDecks.Entry> duelLibrary;
     public int firstChoice;
@@ -24,9 +27,6 @@ public sealed class DuelSession
     public Page duelPage;
     public Character_Trainable duelPlayer;
     public EraDuelRoster duelRoster;
-    public EraDuelHost duelHost;
-    // Core (ocgcore) duel, when both decks run on the core (v1: practice only). Owned by the campaign
-    // (scr_System_CampaignManager.ActiveOcgDuelHost); practice flag, deck keys and art live on the host.
     public OcgDuelHost ocgHost
     {
         get => ocgEventHost;
@@ -114,12 +114,12 @@ public sealed class DuelSession
         if (duelPlayer != player) LoadDuelSession(player);
         // The entry point determines the next setup, never the participants of a live duel.
         // A destroyed dialogue target must not be mistaken for a phone request.
-        if (!config.practice || (campaign.ActiveDuel == null && campaign.ActiveOcgDuelHost == null))
+        if (!config.practice || campaign.ActiveOcgDuelHost == null)
         {
             duelOpponent = config.practice ? null : config.opponent;
             onlineRandomOpponent = !config.practice && ReferenceEquals(config.opponent, null);
         }
-        if (campaign.ActiveDuel == null && duelHost == null && campaign.ActiveOcgDuelHost == null && ocgHost == null)
+        if (campaign.ActiveOcgDuelHost == null && ocgHost == null)
         {
             duelPage = Page.Setup;
             if (config.playerDeck != null) SelectDeck(0, config.playerDeck, config.practice);
@@ -137,9 +137,6 @@ public sealed class DuelSession
 
     public void DetachDuel()
     {
-        duelHost?.StopCombo();
-        duelHost?.StopPracticePlanning();
-        duelHost = null;
         // The campaign owns a core duel (it is saved and restored there); detaching only forgets it here.
         ocgHost = null;
     }
@@ -202,11 +199,9 @@ public sealed class DuelSession
     {
         var campaign = scr_System_CampaignManager.current;
         if (campaign == null || campaign.Player != duelPlayer || duelRoster == null) return;
-        bool legacy = campaign.ActiveDuel?.roster == duelRoster;
-        if (!legacy && (ocgHost == null || campaign.ActiveOcgDuelHost != ocgHost)) return;
+        if (ocgHost == null || campaign.ActiveOcgDuelHost != ocgHost) return;
         SetParticipantsAwake(campaign, false);
         duelRoster.Release(campaign.RemoveDuelActor);
-        if (legacy) campaign.SetDuelHost(null);
     }
 
     public void LoadDuelSession(Character_Trainable player)
@@ -217,8 +212,7 @@ public sealed class DuelSession
         {
             DetachDuel();
             duelPlayer = player;
-            duelHost = scr_System_CampaignManager.current.ActiveDuelHost;
-            duelRoster = duelHost?.Save.roster ?? scr_System_CampaignManager.current.ActiveOcgRoster ?? new EraDuelRoster();
+            duelRoster = scr_System_CampaignManager.current.ActiveOcgRoster ?? new EraDuelRoster();
             duelRoster.Configure(DuelCatalog.Current.AllCards);
             firstChoice = matchFirstChoice = 0;
             randomDeck = matchRandomDeck = false;
@@ -229,18 +223,7 @@ public sealed class DuelSession
             deckChoice[0] = deckChoice[1] = null;
             duelLibrary = null;
             decks[0] = decks[1] = null;
-            if (duelHost != null)
-            {
-                var saved = duelHost.Save;
-                string Key(string name) => name.Contains("/") ? name : "Default/" + name;
-                if (!string.IsNullOrEmpty(saved.firstModule)) deckChoice[0] = Key(saved.firstModule);
-                if (!string.IsNullOrEmpty(saved.secondModule)) deckChoice[1] = Key(saved.secondModule);
-                firstChoice = saved.firstSeat;
-                duelRule = saved.ruleset;
-                duelBan = DuelDecks.NormalizeBanlist(saved.banlist);
-                duelPage = Page.Match;
-            }
-            ocgHost = duelHost == null ? scr_System_CampaignManager.current.ActiveOcgDuelHost : null;
+            ocgHost = scr_System_CampaignManager.current.ActiveOcgDuelHost;
             if (ocgHost != null)
             {
                 if (!string.IsNullOrEmpty(ocgHost.FirstModule)) deckChoice[0] = ocgHost.FirstModule;
@@ -278,6 +261,7 @@ public sealed class DuelSession
         runningOcgEvent = false;
         ocgEventHost = host;
         if (host == null) return;
+        duelRoster?.RestoreWind();
         host.StageNotified += OnOcgStageNotified;
         if (duelRoster != null && duelRoster.ResolveDuelist(0) == null && duelPlayer != null)
         {
@@ -291,13 +275,25 @@ public sealed class DuelSession
                 int ownerSeat = host.CoreToSeat(corePlayer);
                 var owner = duelRoster?.ResolveDuelist(ownerSeat) ?? (ownerSeat == 0 ? duelPlayer : null);
                 if (key == "tentacle_births") return owner?.tentacleBirths ?? 0;
-                if (key == "sensitivity_a")
+                if (key == "duelist_aroused") return duelRoster?.IsOcgAroused(duelRoster.DuelistBody(ownerSeat)) == true ? 1 : 0;
+                if (key == "wind_rank")
+                {
+                    var body = duelRoster?.DuelistBody(ownerSeat);
+                    return duelRoster?.HasDefinedActor(body) == true && EraDuelRoster.ExactGender(body) != "Male"
+                        && body.Body?.HasBodyTag("anus") == true ? body.GetSkillLevel("skill_sensitivity_A") : -1;
+                }
+                if (key == "pilica_stage8")
+                    return EraDuelEvents.CanApplyPilicaStageEight(duelRoster?.Resolve(59554),
+                        duelRoster?.Resolve((int)code), duelRoster) ? 1 : 0;
+                if (key == "defined_actor" || key == "sensitivity_a")
                 {
                     var actor = code == OcgDuelHost.DuelistAvatarSeat0 || code == DeckCatalog.PlayerCardId
                         ? duelRoster?.ResolveDuelist(0) ?? duelPlayer
                         : code == OcgDuelHost.DuelistAvatarSeat1 ? duelRoster?.ResolveDuelist(1) : duelRoster?.Resolve((int)code);
-                    return actor?.GetSkillLevel("skill_sensitivity_A") ?? 0;
+                    if (key == "sensitivity_a") return actor?.GetSkillLevel("skill_sensitivity_A") ?? 0;
+                    return duelRoster?.HasDefinedActor(actor) == true ? 1 : 0;
                 }
+                if (key == "duelist_attribute") return (int)host.DuelistAttribute(ownerSeat);
                 if ((key == "duelist_stats" || key == "duelist_attack") && owner != null)
                 {
                     // Practice actors carry their own body, but the original player owns the saved card.
@@ -427,6 +423,65 @@ public sealed class DuelSession
         finally { pumpingOcgEvents = false; }
     }
 
+    public bool TouchSuspended => EraDuelTouch.Active;
+
+    public bool HasTouchStatus(int seat, byte location, int sequence) =>
+        ocgHost?.TouchSnapshot(seat, location, sequence) != null;
+
+    private bool TouchReady => ocgHost != null && !ocgHost.Transient && ocgHost.AwaitingHuman &&
+        scr_System_CampaignManager.current?.ActiveOcgDuelHost == ocgHost && duelRoster != null &&
+        !TouchSuspended && !runningOcgEvent && !pumpingOcgEvents && waitingOcgEvents.Count == 0 &&
+        scr_System_CentralControl.current?.isSafeMode == false;
+
+    public bool CanTouch(int seat, byte location, int sequence)
+    {
+        if (!TouchReady) return false;
+        var records = ocgHost.TouchSnapshot(seat, location, sequence);
+        return records != null && records[2] > 0 && EraDuelTouch.CanStart(ResolveCardIdentity(records[1]));
+    }
+
+    public bool TryBeginTouch(int seat, byte location, int sequence, System.Action resume)
+    {
+        if (resume == null || !CanTouch(seat, location, sequence)) return false;
+        var shown = ocgHost.TouchSnapshot(seat, location, sequence);
+        var current = ocgHost.TouchSnapshot(seat, location, sequence, refresh: true);
+        if (current == null || current[2] != shown[2] || current[1] != shown[1]) return false;
+        var body = CardBody(current, 0);
+        return body != null && EraDuelTouch.TryStart(body, resume);
+    }
+
+    Character_Trainable ResolveCardIdentity(int code)
+    {
+        if (code == 0) return null;
+        if (code == OcgDuelHost.DuelistAvatarSeat0 || code == DeckCatalog.PlayerCardId) return duelRoster?.ResolveDuelist(0) ?? scr_System_CampaignManager.current?.Player;
+        if (code == OcgDuelHost.DuelistAvatarSeat1) return duelRoster?.ResolveDuelist(1);
+        if (duelRoster != null)
+        {
+            var actor = duelRoster.Resolve(code);
+            if (actor != null || duelRoster.Isolated) return actor;
+        }
+        var card = scr_Menu_DuelCanvas.OcgCard((uint)code);
+        return card != null ? EraDuelActors.FindProjection(EraDuelActors.Identity(card)) : null;
+    }
+
+    Character_Trainable CardBody(IReadOnlyList<int> records, int offset)
+    {
+        int code = records[offset + 1];
+        if (records[offset + 2] <= 0) return duelRoster?.UnnumberedActor(code, ResolveCardIdentity(code));
+        var identity = ResolveCardIdentity(code);
+        int packed = records[offset + 3];
+        string gender = OcgEraCards.GenderName(packed & 255);
+        List<string> providers = null;
+        for (int j = offset + 5; j < records.Count && records[j] is -3 or -4; j += 5)
+        {
+            if (records[j + 2] != records[offset + 2]) break;
+            var provider = scr_Menu_DuelCanvas.OcgCard((uint)records[j + 1]);
+            EraCardTags.Add(ref providers, records[j] == -3 ? provider?.eraEquipTargetTags : provider?.eraEquippedCardTags);
+        }
+        return duelRoster.BodyActor(records[offset + 2], identity, gender, packed >> 8,
+            scr_Menu_DuelCanvas.OcgCard((uint)records[offset + 4]), providers);
+    }
+
     private void DispatchOcgEvent(string text, int seat, int[] values, IReadOnlyList<int> records)
     {
         int sep = text.IndexOf(':', 5);
@@ -440,43 +495,13 @@ public sealed class DuelSession
         int counters = values != null && values.Length > 1 ? values[1] : 0;
         int targetCount = values != null && values.Length > 2 ? values[2] : 0;
 
-        Character_Trainable ResolveCardIdentity(int code)
-        {
-            if (code == 0) return null;
-            if (code == OcgDuelHost.DuelistAvatarSeat0 || code == DeckCatalog.PlayerCardId) return duelRoster?.ResolveDuelist(0) ?? cm.Player;
-            if (code == OcgDuelHost.DuelistAvatarSeat1) return duelRoster?.ResolveDuelist(1);
-            if (duelRoster != null)
-            {
-                var actor = duelRoster.Resolve(code);
-                if (actor != null || duelRoster.Isolated) return actor;
-            }
-            var card = scr_Menu_DuelCanvas.OcgCard((uint)code);
-            return card != null ? EraDuelActors.FindProjection(EraDuelActors.Identity(card)) : null;
-        }
-
         Character_Trainable ResolveCardActor(int code) =>
             duelRoster?.UnnumberedActor(code, ResolveCardIdentity(code));
 
         // Read the event-time snapshot. The board can already have moved, reset or
         // concealed these cards by the time the core yields its messages.
         bool snapshot = records != null && records.Count > 0 && duelRoster != null;
-        Character_Trainable Participant(int offset)
-        {
-            int code = records[offset + 1];
-            if (records[offset + 2] <= 0) return ResolveCardActor(code);
-            var identity = ResolveCardIdentity(code);
-            int packed = records[offset + 3];
-            string gender = OcgEraCards.GenderName(packed & 255);
-            List<string> providers = null;
-            for (int j = offset + 5; j < records.Count && records[j] is -3 or -4; j += 5)
-            {
-                if (records[j + 2] != records[offset + 2]) break;
-                var provider = scr_Menu_DuelCanvas.OcgCard((uint)records[j + 1]);
-                EraCardTags.Add(ref providers, records[j] == -3 ? provider?.eraEquipTargetTags : provider?.eraEquippedCardTags);
-            }
-            return duelRoster.BodyActor(records[offset + 2], identity, gender, packed >> 8,
-                scr_Menu_DuelCanvas.OcgCard((uint)records[offset + 4]), providers);
-        }
+        Character_Trainable Participant(int offset) => CardBody(records, offset);
 
         Character_Trainable source = null;
         bool suppliedSource = false;

@@ -1,6 +1,7 @@
 --A閃刀機－イーグルトーチャ－ / A-Sky Striker Mecha - Eagle Torture
 local s,id=GetID()
 function s.initial_effect(c)
+	Era.ContinuousTouch(c)
 	--Can be activated from hand if you control an "A-Sky Striker Ace" monster
 	local e0=Effect.CreateEffect(c)
 	e0:SetType(EFFECT_TYPE_SINGLE)

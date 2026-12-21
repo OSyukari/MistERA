@@ -31,6 +31,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local tc=Duel.GetFirstTarget()
 	if not (tc and tc:IsRelateToEffect(e) and tc:IsFaceup()) then return end
+	Era.GrantTouch(tc,false,s.tspcon)
 	tc:RegisterFlagEffect(99602,RESET_EVENT+RESETS_STANDARD,EFFECT_FLAG_CLIENT_HINT,1,0,aux.Stringid(id,1))
 	local codes={
 		EFFECT_IMMUNE_EFFECT,EFFECT_INDESTRUCTABLE_BATTLE,EFFECT_CANNOT_ATTACK,

@@ -287,7 +287,7 @@ Debug.SetPlayerInfo(1,8000,0,0)
         uint[] Expand(string zone) => deck[zone].SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        Assert.AreEqual(40, main.Length);
+        EraCatalogChecks.CheckMainDeck(main.Length, "EraMIA");
         Assert.AreEqual(15, extra.Length);
         CollectionAssert.DoesNotContain(main, 39760u);
         var all = main.Concat(extra).Append(39760u).Distinct().ToArray();

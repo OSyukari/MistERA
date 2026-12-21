@@ -780,7 +780,7 @@ public class Map_Instance
                     if (i.RoomKey != ri.RefID) continue;
                     if (!(i.job is Job_Sex_Group scene) || scene.IsEnded || scene.actorRefID.Contains(xx.RefID)) continue;
                     if (Utility.ListContainsStrict(ignoreList, i.actorRefs)) continue;
-                    if (i.timestopTick && !xx.CanActInTimeStop) continue;
+                    if (xx.IsTimeStoppedDuring(i.timestopTick)) continue;
                     bool invitedAcrossDivider = xx.RefID == 0 && scene.invitedActorRef == xx.RefID;
                     if (!MapUtility.CanSee(xx, i) && !invitedAcrossDivider) continue;
                     if (SleepSexUtility.TryHandleSexInterrupt(xx, i))
@@ -816,7 +816,7 @@ public class Map_Instance
                                                                       // if (xx.CurrentJob != null && i.job != null && i.job.RefID == xx.CurrentJobRefID) continue;//{ Debug.LogError("dirtychararef currentjob identical [" + i.job.DisplayName + "]"); continue; }
                                                                       // if (xx.InteractionJob != null && i.job != null && i.job.RefID == xx.InteractionJob.RefID) continue;//{ Debug.LogError("dirtychararef interactionjob identical [" + i.job.DisplayName + "]"); continue; }
                     if (Utility.ListContainsStrict(ignoreList, i.actorRefs)) continue;//{ Debug.LogError("dirtychararef ignorelist contains [" + String.Join("|", ignoreList) + "] [" + String.Join("|", i.actorRefs) + "]"); continue; }
-                    if (i.timestopTick && !xx.CanActInTimeStop) continue;
+                    if (xx.IsTimeStoppedDuring(i.timestopTick)) continue;
                     // a sleeper someone joins in bed is not woken by that sleep package (ActionPackage.IsUndisturbedSleeper)
                     if (i.IsUndisturbedSleeper(xx) && i.actorRefs.Contains(xx.RefID)) continue;
                     // what happens behind a stall's door (or outside it, seen from inside) is not seen
@@ -939,7 +939,7 @@ public class Map_Instance
                // if (xx.CurrentJob != null && i.job != null && i.job.RefID == xx.CurrentJobRefID) continue;//{ Debug.LogError("dirtychararef currentjob identical [" + i.job.DisplayName + "]"); continue; }
                // if (xx.InteractionJob != null && i.job != null && i.job.RefID == xx.InteractionJob.RefID) continue;//{ Debug.LogError("dirtychararef interactionjob identical [" + i.job.DisplayName + "]"); continue; }
                 if (Utility.ListContainsStrict(ignoreList, i.actorRefs)) continue;//{ Debug.LogError("dirtychararef ignorelist contains [" + String.Join("|", ignoreList) + "] [" + String.Join("|", i.actorRefs) + "]"); continue; }
-                if (i.timestopTick && !xx.CanActInTimeStop) continue;
+                if (xx.IsTimeStoppedDuring(i.timestopTick)) continue;
                 if (xx.InteractionJob != null && xx.InteractionJob.isActive) continue;
                 if (xx.CurrentJob != null && !xx.CurrentJob.CanBeInterrupted) continue;
                 if (log) Debug.Log($"Checking interrupt on {xx.FirstName} for AP {i.DisplayName} [{(i.targetCOM == null ? "" : String.Join("|",i.targetCOM.comTags))}] selftags [{String.Join("|", selfTags)}]");

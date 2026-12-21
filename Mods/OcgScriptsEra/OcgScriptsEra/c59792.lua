@@ -32,6 +32,19 @@ function s.initial_effect(c)
 	e3:SetCode(EFFECT_ERA_AROUSED)
 	e3:SetRange(LOCATION_MZONE)
 	c:RegisterEffect(e3)
+	Era.ContinuousTouch(c,e3)
+	--ERB End Phase reaction: Trudea (2131) serves MASTER or masturbates solo
+	local e4=Effect.CreateEffect(c)
+	e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e4:SetCode(EVENT_PHASE+PHASE_END)
+	e4:SetRange(LOCATION_MZONE)
+	e4:SetCountLimit(1)
+	e4:SetOperation(s.epop)
+	c:RegisterEffect(e4)
+end
+function s.epop(e,tp,eg,ep,ev,re,r,rp)
+	local c=e:GetHandler()
+	Era.Trigger(c,"endPhase",c,0,c)
 end
 function s.thcon(e,tp,eg,ep,ev,re,r,rp)
 	return e:GetHandler():IsSummonType(SUMMON_TYPE_LINK)
@@ -50,6 +63,8 @@ function s.thop(e,tp,eg,ep,ev,re,r,rp)
 	if #g>0 then
 		Duel.SendtoHand(g,nil,REASON_EFFECT)
 		Duel.ConfirmCards(1-tp,g)
+		local c=e:GetHandler()
+		Era.Trigger(c,"summon",c,0,c)
 	end
 end
 function s.spcost(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -70,5 +85,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 	local tc=g:GetFirst()
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,true,false,POS_FACEUP)>0 then
 		tc:CompleteProcedure()
+		local c=e:GetHandler()
+		Era.Trigger(c,"ignite",c,0,c)
 	end
 end

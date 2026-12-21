@@ -73,12 +73,23 @@ public static class DuelDeckChecks
         CollectionAssert.AreEquivalent(new[] { 35552986 }, fields.ChildCards(35552985));
         CollectionAssert.AreEquivalent(new[] { 35552985 }, Results(c => c.id == 35552986));
 
-        // Multiple matching children and a direct match must never duplicate a parent.
-        var generators = new[] { 59539, 99665, 99666, 188009, 39870, 39871, 39872, 79849, 79852, 79859, 99731, 99734, 99735, 99736 };
+        // Collectible commands keep their generator links but appear directly in search.
+        var generators = new[] { 59539, 99665, 99666, 188009, 39870, 39871, 39872, 79849, 79852, 79859, 99731, 99734, 99735, 99736, 99550, 99631 };
+        foreach (int generated in new[] { 199631, 179813 })
+        {
+            CollectionAssert.AreEquivalent(new[] { 99631 }, fields.ParentCards(generated));
+            CollectionAssert.AreEquivalent(new[] { 99631 }, Results(c => c.id == generated));
+        }
         var allGenerators = generators.Append(99737).ToArray();
         foreach (int id in Enumerable.Range(79840, 9))
-            CollectionAssert.AreEquivalent(id >= 79843 && id <= 79847 ? allGenerators : generators, fields.ParentCards(id));
-        CollectionAssert.AreEquivalent(allGenerators.Where(id => id != 188009), Results(c => c.id == 59539 || c.id >= 79840 && c.id <= 79848));
+        {
+            var parents = id >= 79843 && id <= 79847 ? allGenerators : generators;
+            CollectionAssert.AreEquivalent(id == 79846 ? parents.Append(199551) : parents, fields.ParentCards(id));
+        }
+        CollectionAssert.AreEquivalent(new[] { 99551 }, Results(c => c.id == 199551));
+        CollectionAssert.AreEquivalent(Enumerable.Range(79840, 9).Append(59539),
+            Results(c => c.id == 59539 || c.id >= 79840 && c.id <= 79848));
+        CollectionAssert.AreEquivalent(new[] { 99631 }, Results(c => c.id == 99631 || c.id == 179813 || c.id == 199631));
 
         // Being generated does not, by itself, prevent a card from appearing in a deck.
         CollectionAssert.AreEquivalent(new[] { 79760, 79761, 99760 }, fields.ParentCards(39760));
@@ -221,6 +232,46 @@ public static class DuelDeckChecks
         Assert.IsFalse(deck.Add(original));
     }
 
+    internal static void CheckAceCopies(DeckCatalog catalog)
+    {
+        var card = catalog.AllCards.First(c => DuelDecks.Deckable(c) && c.recipe == null);
+        int id = card.id;
+        var draft = new DuelDecks.Draft();
+        for (int i = 0; i < 3; i++)
+        {
+            Assert.IsTrue(draft.Add(card));
+            draft.SetArt(id, i, false, "ocg:" + (i + 1));
+            Assert.IsTrue(draft.ToggleSignature(id, 2 - i, i, false));
+        }
+        Assert.AreEqual(3, draft.SignatureCount);
+        Assert.AreEqual("ocg:3", draft.SignatureArt(0));
+        draft.SetArt(id, 1, false, "portrait");
+        Assert.AreEqual("portrait", draft.SignatureArt(1));
+        Assert.AreEqual("ocg:1", draft.SignatureArt(2));
+        string original = draft.Json();
+        Assert.IsTrue(draft.Move(card, true, 1));
+        draft = catalog.Preview(draft.Json());
+        Assert.IsTrue(draft.MatchesSignature(1, id, 0, true));
+        Assert.AreEqual("portrait", draft.SignatureArt(1));
+        Assert.IsTrue(draft.MatchesSignature(0, id, 1, false));
+        Assert.IsTrue(draft.Move(card, false, 0, 1));
+        Assert.AreEqual(original, draft.Json());
+        Assert.IsTrue(draft.Remove(id, 1));
+        CollectionAssert.AreEqual(new[] { id, 0, id }, draft.Signatures);
+        Assert.AreEqual("ocg:3", draft.SignatureArt(0));
+        Assert.IsTrue(draft.ToggleSignature(id, 1, 1, false));
+        CollectionAssert.AreEqual(new[] { 0, id, id }, draft.Signatures);
+        draft.ClearSignatureSlot(1);
+        Assert.IsTrue(draft.Move(card, true, 0));
+        Assert.IsTrue(draft.MatchesSignature(2, id, 0, true));
+        Assert.IsTrue(draft.RemoveSide(id, 0));
+        Assert.IsEmpty(draft.Signatures);
+        var legacy = JObject.Parse(original);
+        legacy.Remove("signatureCopies");
+        legacy["signatures"] = new JArray(0, id);
+        Assert.IsTrue(catalog.Preview(legacy.ToString()).MatchesSignature(1, id, 0, false));
+    }
+
     // Each copy keeps its own art through removal, moves, undo and a save round trip.
     static void CheckCopyArt(DeckCatalog catalog)
     {
@@ -355,7 +406,28 @@ public static class DuelDeckChecks
         var token = catalog.AllCards.First(c => c.type == "Token");
         Assert.IsFalse(draft.Add(token));
         Assert.IsFalse(draft.AddSide(token));
-        Assert.IsFalse(draft.Add(catalog.AllCards.Single(c => c.id == 79840)));
+        var commands = new DuelDecks.Draft();
+        foreach (int id in Enumerable.Range(79840, 9))
+        {
+            var command = catalog.AllCards.Single(c => c.id == id);
+            Assert.IsTrue(commands.Add(command), command.name);
+            Assert.IsTrue(commands.Add(command), command.name);
+            Assert.IsTrue(commands.AddSide(command), command.name);
+            Assert.IsFalse(commands.Add(command), command.name);
+            Assert.IsFalse(commands.AddSide(command), command.name);
+        }
+        var restored = catalog.Preview(commands.Json());
+        foreach (int id in Enumerable.Range(79840, 9))
+        {
+            Assert.AreEqual(2, restored.Count(id));
+            Assert.AreEqual(1, restored.SideCount(id));
+        }
+        foreach (int id in new[] { 179851, 199631, 179813 })
+        {
+            var generated = catalog.AllCards.Single(c => c.id == id);
+            Assert.IsFalse(commands.Add(generated));
+            Assert.IsFalse(commands.AddSide(generated));
+        }
         Assert.AreEqual(DuelDecks.DeckIssue.Main, draft.Issue);
         for (int i = 0; i < 3; i++) Assert.IsTrue(draft.Add(sample));
 
@@ -506,6 +578,7 @@ public static class DuelDeckChecks
         var catalog = DuelCatalog.Current;
         CheckCardSearch(catalog);
         CheckProbability(catalog);
+        CheckAceCopies(catalog);
         CheckCopyArt(catalog);
         CheckAlternatePrintResolution(catalog);
         EndboardChecks.Run(catalog);
@@ -513,10 +586,13 @@ public static class DuelDeckChecks
         CheckPickerErrors(catalog, library.Single(entry => entry.key == "Default/EraGoblin").json);
         foreach (var entry in library)
         {
+            if (!entry.custom && entry.ruleset == DuelDecks.Ruleset.NoRules)
+                EraCatalogChecks.CheckMainDeck(entry.main, entry.key);
             var counts = entry.sideDetails;
             Assert.AreEqual(entry.side, counts.Main + counts.Extra, entry.key);
             Assert.AreEqual(counts.Main, counts.Monsters + counts.Spells + counts.Traps, entry.key);
-            Assert.AreEqual(counts.Extra, counts.Fusion + counts.Synchro + counts.Xyz + counts.Link + counts.OtherExtra, entry.key);
+            Assert.AreEqual(counts.Extra, counts.Fusion + counts.Synchro + counts.Hyperdimension +
+                counts.Xyz + counts.Link + counts.OtherExtra, entry.key);
         }
         var bundled = DeckCatalog.PresetFiles(DuelCatalog.PresetRoot).ToArray();
         CollectionAssert.IsSubsetOf(new[] { "EraGoblin.json", "SkyStriker.json", "EvilTwin.json" },

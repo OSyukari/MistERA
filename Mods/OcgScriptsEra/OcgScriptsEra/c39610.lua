@@ -65,6 +65,7 @@ function s.negop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.NegateEffect(ev) and rc and rc:IsRelateToEffect(re) and rc:IsControler(1-tp) then
 		local tct=(Duel.GetTurnPlayer()==tp) and 2 or 1
 		if Duel.GetControl(rc,tp,PHASE_END+RESET_SELF_TURN,tct) then
+			if rc:IsControler(tp) then Era.GrantTouch(rc) end
 			Era.Trigger(c,"hypnotize",rc,0,c)
 		end
 	end

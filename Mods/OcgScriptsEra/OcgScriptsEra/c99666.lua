@@ -89,6 +89,7 @@ function c99666.sprop(e,tp,eg,ep,ev,re,r,rp)
 		Era.AddAphrodisiacCounter(tc,c,1,doer)
 	end
 	for tc in aux.Next(g) do
+		Era.GrantTouch(tc,true)
 		Era.SetAroused(tc,c,nil,tc:IsSetCard(SET_MAD_MACHINE),doer)
 	end
 	if #g>0 then
@@ -137,6 +138,7 @@ function c99666.donop(e,tp,eg,ep,ev,re,r,rp)
 	end
 	Duel.SpecialSummonComplete()
 	if tc and tc:IsLocation(LOCATION_MZONE) then
+		Era.GrantTouch(tc)
 		Era.Trigger(c,"donate",tc,0,Era.MadMachineDoer(tp,c))
 	end
 end

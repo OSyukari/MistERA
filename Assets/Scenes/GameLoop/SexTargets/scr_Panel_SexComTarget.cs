@@ -100,8 +100,15 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         scr_System_CampaignManager.current.Observer_UpdateNotice += OnCentralUpdate;
         scr_System_CampaignManager.current.Observer_CurrentTarget += OnCurrentTargetChange;
         scr_System_CampaignManager.current.Observer_Peek += OnPeek;
+        EraDuelTouch.BindReturn(ResumeTouchDuel);
 
         ApplyVisibility();
+    }
+
+    protected override void OnDestroy()
+    {
+        EraDuelTouch.UnbindReturn(ResumeTouchDuel);
+        base.OnDestroy();
     }
 
     protected override void Start()
@@ -125,6 +132,31 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
             }
             if (panel_Phone != null && scr_panel_Cellphone.HasDuelRequest && isActiveAndEnabled) StartCoroutine(OpenRequestedDuel());
         }
+        ApplyVisibility();
+    }
+
+    internal void ResumeTouchDuel()
+    {
+        if (this != null && isActiveAndEnabled && panel_Phone != null) StartCoroutine(ReturnToTouchBoard());
+    }
+
+    private IEnumerator ReturnToTouchBoard()
+    {
+        var campaign = scr_System_CampaignManager.current;
+        var host = campaign?.ActiveOcgDuelHost;
+        if (host == null) yield break;
+        // Dismissal can still be closing the previous view or finishing an update.
+        do
+        {
+            yield return null;
+            if (campaign == null || campaign != scr_System_CampaignManager.current ||
+                campaign.ActiveOcgDuelHost != host || host.Finished || host.RestoreFailed ||
+                campaign.CurrentViewMode == ViewMode.View_Duel || EraDuelTouch.Active) yield break;
+        }
+        while (campaign.CurrentViewMode != ViewMode.View_Room || scr_UpdateHandler.current.Lock);
+
+        SetActive(panel_Phone, true);
+        panel_Phone.ResumeTouchDuel();
         ApplyVisibility();
     }
 

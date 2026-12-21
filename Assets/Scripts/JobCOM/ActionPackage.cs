@@ -47,9 +47,12 @@ public abstract partial class ActionPackage
     // A duel's projected pair can act from different rooms. Restricted to the duel event's own requests (every repeat
     // round, not only the first): SourceEvent is set by the event executor and cleared after, so copies, ordinary
     // commands and packages kept in the job history cannot inherit it.
+    // The sniff command is an interaction, even when used by the MC card's projected pair.
     [JsonIgnore] internal bool DuelProjection => this is ActionPackage_Sex
-        && (SourceEvent?.CurrentEventID == EraDuelEvents.EventId
-            || SourceEvent?.CurrentEventTrigger == EventTrigger.OnDuelEffect);
+        ? SourceEvent?.CurrentEventID == EraDuelEvents.EventId || SourceEvent?.CurrentEventTrigger == EventTrigger.OnDuelEffect
+        : this is ActionPackage_Interaction && targetCOMID == "com_sniff_crotch"
+            && SourceEvent?.CurrentEventTrigger == EventTrigger.OnDuelEffect
+            && SourceEvent.CurrentEventID == "EraDuel_79848_control";
     /// <summary>When set on a device vibration pulse AP, overrides base COM strength and pins the exact fitted organ.</summary>
     [JsonIgnore] internal float devicePulseStrength = 0f;
     [JsonIgnore] internal BodyInternal_Instance devicePulseOrgan = null;
@@ -1145,8 +1148,10 @@ public abstract partial class ActionPackage
 
     [JsonIgnore] public bool isTimeStopped { get
         {
-            if (!scr_System_Time.current.TimeStopStrict) return false;
-            else if (this.doer.Any(x => !x.isTimeStopped)) return false;
+            var actors = doer;
+            if (actors.Count == 0) return scr_System_Time.current.TimeStopStrict;
+            foreach (var actor in actors)
+                if (actor == null || !actor.isTimeStopped) return false;
             return true;
         } }
 
@@ -1379,10 +1384,7 @@ public abstract partial class ActionPackage
         {
             //Debug.Log("before canTimeStop");
             var c = scr_System_CampaignManager.current.FindInstanceByID(chara);
-            if (!timeTimestop || c.CanActInTimeStop)
-            {
-                timeStop = false && timeStop;
-            }
+            if (!c.IsTimeStoppedDuring(timeTimestop)) timeStop = false;
             allUnconscious = allUnconscious && c.Stats.isConsciousnessUnconscious;
         }
 
@@ -4249,6 +4251,13 @@ public abstract partial class ActionPackage
         this.LoggedBegin = true;
     }
 
+    void CollectAfterKojo(MessageCollect messages, KojoCollector line)
+    {
+        // Only the first attempt runs the request phase. SourceEvent covers every repeat.
+        if (SourceEvent?.apReport is EventAPReport report) report.PendingAfter.Add(line);
+        else messages.AddKojoAfter(line);
+    }
+
     /// <summary>
     /// `&lt;COM&gt;_After` kojo: fetched once Execution returned, subclass work included (ActionPackage_Wardrobe changes the
     /// clothes after base.Execution), so the speakers' portraits show the post-execution state. Printed in the after-kojo
@@ -4264,7 +4273,7 @@ public abstract partial class ActionPackage
             var responses = ep.LogMessage_AfterKojo(m);
             foreach (var kol in responses)
             {
-                m.AddKojoAfter(kol);
+                CollectAfterKojo(m, kol);
                 if (RecordingRoom != null && RecordingRoom.HasRecording) RecordingRoom.NotifyKojoCollect(kol, MessageCollect_Type.kojo_after);
             }
         }

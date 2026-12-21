@@ -1062,7 +1062,7 @@ public static class EventUtility
             }
             case "canDuel":
                 // canDuel -- the duel system is loaded and c can sit at the duel menu (temporary actors cannot be picked as duelists)
-                return MistEra.Duels.EraDuelHost.Available && !c.isTemporaryActor;
+                return MistEra.Duels.DuelCatalog.Available && !c.isTemporaryActor;
             case "roomHasValidCOM":
             {
                 // roomHasValidCOM [comTag] -- c's room has a furniture COM tagged comTag that Job_Furniture.ValidateActor accepts for c
@@ -1768,6 +1768,7 @@ public static class EventUtility
             var isvalid = CanSelectOption(owner, p, optionalStatCost: true);
             if (!isvalid && p.RunsAP && isValid(p, owner))
             {
+                if (owner.repeatingOption == p) owner.InterruptAPReport();
                 string blockReason = PreviewBlockReason(owner, p, optionalStatCost: true);
                 LogBranchAPFailure(owner, p, blockReason);
             }
@@ -2588,6 +2589,7 @@ public static class EventUtility
 
     static bool ExecuteOption(EventInstance owner, Event.EventEntry.Options ops, bool sendNotify, bool optionalStatCost = false)
     {
+        if (owner.repeatingOption != null && owner.repeatingOption != ops) owner.InterruptAPReport();
         if (ops.RunsAP && sendNotify && !CanSelectOption(owner, ops, optionalStatCost)) return false;
         if (ops.boundTarget != null && !string.IsNullOrEmpty(ops.bindTargetKey))
             owner.Targets[ops.bindTargetKey] = new List<Character_Trainable>() { ops.boundTarget };
@@ -2629,8 +2631,22 @@ public static class EventUtility
         {
             if (segments > 0 && !owner.EntryResultsSilentActive && owner.silent && !string.IsNullOrEmpty(line))
                 owner.SilentSink?.AddLine(UtilityEX.ParseEventEntry(owner, line));
-            bool performed = ExecuteOptionAP(owner, ops, optionalStatCost, out string failureReason);
-            if (segments > 0) owner.FlushAPSegment();
+            owner.BeginAPReport(ops, segments);
+            bool performed;
+            string failureReason;
+            try
+            {
+                performed = ExecuteOptionAP(owner, ops, optionalStatCost, out failureReason);
+            }
+            catch
+            {
+                owner.InterruptAPReport();
+                throw;
+            }
+            if (owner.apReport?.Batch == true && performed && segment + 1 < segments)
+                owner.FlushAPSegment(); // Milestones stay at the segment that earned them.
+            else
+                owner.FinishAPReport(segments > 0);
             if (!performed && optionalStatCost) LogBranchAPFailure(owner, ops, failureReason);
             var label = performed ? ops.apSuccessLabel : ops.apFailureLabel;
             if (performed && segment + 1 < segments)
@@ -3125,6 +3141,7 @@ public static class EventUtility
 
         // the result kojo of the last package run (repeats / until-climax iterations replace it): added to the collector
         // before the single selective flush in finally, which prints checks -> before -> kojo -> exp -> kojo_after -> after
+        var report = resolveInEvent ? owner.apReport : null;
         List<KojoCollector> lastKojo = null;
         DescriptionCollector lastCheck = null;
         bool succeeded = false;
@@ -3281,8 +3298,9 @@ public static class EventUtility
                     }
                     if (!injectedOk) { onFailure?.Invoke("package injection failed"); return false; }
                     // the result kojo and optional DC check of the latest accepted round are attached before the single selective flush
-                    lastKojo = new List<KojoCollector>(ap.ResultKojo);
-                    if ((showCheck || resolveInEvent) && !string.IsNullOrEmpty(ap.CheckResultText))
+                    if (report != null) report.Record(ap, participantRefs);
+                    else lastKojo = new List<KojoCollector>(ap.ResultKojo);
+                    if (report == null && (showCheck || resolveInEvent) && !string.IsNullOrEmpty(ap.CheckResultText))
                     {
                         lastCheck = new DescriptionCollector(ap.CheckResultText, participantRefs);
                         lastCheck.message_excludeRelated = ap.CheckResultText;
@@ -3349,6 +3367,8 @@ public static class EventUtility
             if (!isSolo) owner.AppendStrings[exec.arguments[1] + "_climaxed"] = new List<string>() { receivers.Any(completed.Contains) ? "true" : "false" };
             if (resolveInEvent)
             {
+                // Select command dialogue once, without filtering earlier entries on owner.message.
+                if (report != null) collector.FilterAPKojo(report.Mode == APKojoMode.None);
                 // Option APs register all collected sections onto owner.message without auto-flushing;
                 // the following event entry decides which sections to flush (e.g. DC on success, AC on failure).
                 if (succeeded)
@@ -5787,7 +5807,7 @@ public static class EventUtility
             }
             case Event.EventEntry.ExecutionType.StartDuel:
             {
-                if (exec.arguments.Count < 2 || !MistEra.Duels.EraDuelHost.Available) return false;
+                if (exec.arguments.Count < 2 || !MistEra.Duels.DuelCatalog.Available) return false;
                 if (!TryResolveExecTargets(owner, exec.arguments[0], out var duelist1) || duelist1.Count < 1 || duelist1[0] == null) return false;
                 if (!TryResolveExecTargets(owner, exec.arguments[1], out var duelist2) || duelist2.Count < 1 || duelist2[0] == null) return false;
                 if (duelist1[0] != scr_System_CampaignManager.current.Player)

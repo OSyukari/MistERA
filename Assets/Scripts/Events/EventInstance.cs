@@ -19,6 +19,61 @@ public class PartyMemberSnapshot
     public string memberTypeID = "";
 }
 
+// A failed DC can still execute and grant experience. Keep the check and dialogue
+// from the same attempt, independently of the option's success/failure branch.
+internal sealed class EventAPReport
+{
+    internal readonly APKojoMode Mode;
+    internal readonly bool Batch;
+    bool hasSuccess;
+    DescriptionCollector check;
+    readonly List<KojoCollector> dialogue = new List<KojoCollector>();
+    // COM_After shares an output section with first experiences, but belongs to the selected roll.
+    internal readonly List<KojoCollector> PendingAfter = new List<KojoCollector>();
+    readonly List<KojoCollector> after = new List<KojoCollector>();
+
+    internal EventAPReport(APKojoMode mode, bool batch)
+    {
+        Mode = mode;
+        Batch = batch;
+    }
+
+    internal void Record(ActionPackage ap, List<int> participants)
+    {
+        bool failed = !ap.requestAccepted || !ap.executeSuccessful;
+        foreach (var ep in ap.ListEP)
+            if (ep.Response is Memory_Response.Failure or Memory_Response.CriticalFailure)
+                failed = true;
+        if (Mode == APKojoMode.SuccessOnly && failed && hasSuccess)
+        {
+            PendingAfter.Clear();
+            return;
+        }
+        hasSuccess |= !failed;
+        check = string.IsNullOrEmpty(ap.CheckResultText) ? null :
+            new DescriptionCollector(ap.CheckResultText, participants)
+            {
+                message_excludeRelated = ap.CheckResultText,
+                tooltip = ap.CheckResultTooltip
+            };
+        dialogue.Clear();
+        after.Clear();
+        if (Mode == APKojoMode.Always || (Mode == APKojoMode.SuccessOnly && !failed))
+        {
+            dialogue.AddRange(ap.ResultKojo);
+            after.AddRange(PendingAfter);
+        }
+        PendingAfter.Clear();
+    }
+
+    internal void Publish(MessageCollect output)
+    {
+        if (check != null) output.AddMessage_Results(check);
+        foreach (var line in dialogue) output.AddKojo(line);
+        foreach (var line in after) output.AddKojoAfter(line);
+    }
+}
+
 public class EventInstance
 {
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] Action completion;
@@ -494,16 +549,50 @@ public class EventInstance
         }
     }
 
+    [JsonIgnore] internal EventAPReport apReport;
+
+    internal void BeginAPReport(Event.EventEntry.Options option, int segments)
+    {
+        if (EntryResultsSilentActive || apReport != null) return;
+        var mode = option.KojoMode(CurrentEventTrigger);
+        bool batch = segments > 1 && option.LogOnce(CurrentEventTrigger);
+        if (!batch && mode == APKojoMode.Always) return;
+        apReport = new EventAPReport(mode, batch);
+        if (batch) BeginAPExperienceBatch();
+    }
+
+    internal void FinishAPReport(bool segmented)
+    {
+        var report = apReport;
+        apReport = null;
+        report?.Publish(message);
+        try
+        {
+            if (segmented) FlushAPSegment();
+        }
+        finally
+        {
+            if (report?.Batch == true) EndAPExperienceBatch();
+        }
+    }
+
+    internal void InterruptAPReport()
+    {
+        repeatingOption = null;
+        nextSegment = 0;
+        if (apReport != null) FinishAPReport(true);
+    }
+
     // Preserve the normal ordering of checks, climax text, and after-dialogue.
     // Only the numeric report is deferred, never the grants themselves.
     internal void FlushAPSegment()
     {
         if (EntryResultsSilentActive) return;
-        var numeric = new ExperienceLog();
+        var numeric = APExperienceBatch ?? new ExperienceLog();
         message.exp.TransferNumericTo(numeric);
         if (silent) SilentSink?.Capture(message);
         else FlushCollectLogsWithExperience(message, Self, CurrentUISpec.Clone());
-        FlushExperienceSummary(numeric);
+        if (APExperienceBatch == null) FlushExperienceSummary(numeric);
     }
 
     /// <summary>Shares one collector across a sequence; never changes silent/Notify semantics.</summary>
@@ -697,6 +786,7 @@ public class EventInstance
         {
             if (currentEvent != null && nextEvent != currentEvent)
             {
+                InterruptAPReport();
                 EndEntryResultsSilent(true);
                 EndAPExperienceBatch(true);
             }
@@ -785,6 +875,7 @@ public class EventInstance
 
     protected void Clear(string errorMsg = "")
     {
+        InterruptAPReport();
         EndEntryResultsSilent(true);
         EndAPExperienceBatch(true);
         CompleteExperience();

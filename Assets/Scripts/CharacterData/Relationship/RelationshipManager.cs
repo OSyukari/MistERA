@@ -972,6 +972,16 @@ public class RelationshipManager
     }
 
 
+    internal static bool CanQueryKojo(Character_Trainable speaker, bool allowPlayer = false)
+    {
+        if (!allowPlayer && speaker.RefID == 0) return false;
+        if (!speaker.isTemporaryActor) return true;
+
+        // Generated duel partners may be targets, but only defined identities speak.
+        var roster = scr_System_CampaignManager.current?.ActiveOcgRoster;
+        return roster == null || !roster.Owns(speaker.RefID) || roster.HasDefinedActor(speaker);
+    }
+
     /// <summary>
     /// This call will auto log collected message into m
     /// </summary>
@@ -982,7 +992,7 @@ public class RelationshipManager
     public KojoCollector GetKOJOMessage(bool isDoer, EvaluationPackage ep, MessageCollect m, Character_Trainable injectRel = null,
         ResponseEntry.RefusalContext refusalContext = ResponseEntry.RefusalContext.None)
     {
-        if (Owner.RefID == 0) return null;
+        if (!CanQueryKojo(Owner)) return null;
 
         if (injectRel == null)
         {
@@ -1050,7 +1060,7 @@ public class RelationshipManager
 
     public KojoCollector GetKOJOMessage(string eventID, Character_Relationship rel)
     {
-        if (Owner.RefID == 0) return null;
+        if (!CanQueryKojo(Owner)) return null;
         KojoCollector kol = new KojoCollector(Owner, eventID);
         kol.LoadRel(rel);
         MessageCollect_KojoEntry message = Personality.GetKOJOMessage(kol);
@@ -1064,7 +1074,7 @@ public class RelationshipManager
 
     public KojoCollector GetKOJOMessage_Suffix(KojoCollector kol, MessageCollect m = null)
     {
-        if (Owner.RefID == 0) return null;
+        if (!CanQueryKojo(Owner)) return null;
 
         MessageCollect_KojoEntry message = Personality.GetKOJOMessage(kol);
         /*
@@ -1090,7 +1100,7 @@ public class RelationshipManager
     }
     public KojoCollector GetKOJOMessage_Suffix(string suffix, EvaluationPackage ep, Character_Trainable injectRel)
     {
-        if (Owner.RefID == 0) return null;
+        if (!CanQueryKojo(Owner)) return null;
 
         KojoCollector kol = new KojoCollector(Owner, ep.targetCOM.ID, suffix);
         kol.LoadEP(ep, injectRel);

@@ -672,9 +672,7 @@ def build_catalog_card(cid, row, en_name, sc_by_int, primary_arch, era_info, gen
     is_synchro = (ctype & 0x2000) != 0
     is_xyz = (ctype & 0x800000) != 0
     is_link = (ctype & 0x4000000) != 0
-    is_pend = (ctype & 0x1000000) != 0
     is_tuner = (ctype & 0x1000) != 0
-    is_normal = (ctype & 0x10) != 0
 
     if is_spell:
         c["type"] = "Spell Card"
@@ -699,13 +697,7 @@ def build_catalog_card(cid, row, en_name, sc_by_int, primary_arch, era_info, gen
         if is_tuner:
             c["tuner"] = True
     else:
-        if is_fusion: c["type"] = "Fusion Monster"
-        elif is_synchro: c["type"] = "Synchro Monster"
-        elif is_xyz: c["type"] = "XYZ Monster"
-        elif is_link: c["type"] = "Link Monster"
-        elif is_pend: c["type"] = "Pendulum Effect Monster"
-        elif is_normal: c["type"] = "Normal Monster"
-        else: c["type"] = "Effect Monster"
+        c["type"] = format_type(ctype)
         c["race"] = RACES.get(race, "Warrior")
         c["attribute"] = ATTRS.get(attr, "DARK")
         c["atk"] = atk

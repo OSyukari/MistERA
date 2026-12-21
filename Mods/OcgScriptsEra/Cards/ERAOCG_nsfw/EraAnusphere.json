@@ -1,0 +1,481 @@
+{
+  "Cards": {
+    "modules": {
+      "EraAnusphere": {
+        "order": 363,
+        "data": [
+          {
+            "id": 39551,
+            "eraocgId": 39551,
+            "name": "Anusphere – Big Tail",
+            "type": "Effect Monster",
+            "archetype": "Anusphere",
+            "tags": [
+              "Anusphere",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "WIND",
+            "level": 2,
+            "atk": 800,
+            "def": 0,
+            "tuner": true,
+            "typeline": [
+              "Union",
+              "Effect"
+            ],
+            "eraEquipTargetTags": [
+              "toy",
+              "a_toy"
+            ],
+            "references": {
+              "cards": [
+                54455435
+              ],
+              "tags": [
+                "Gusto"
+              ]
+            },
+            "desc": "① Only 1 “Anusphere – Big Tail” can be face-up on the field. ② During your Main Phase, equip this card from your hand to a face-up gendered monster you control. If you control none, Special Summon 1 female monster from your hand in face-up Attack or Defense Position and equip this card to it. ③ The equipped monster cannot be destroyed by battle or card effects. Once per turn, replace the first activated effect of the equipped non-“Gusto” monster with anal stretching. ④ Once per turn per name, during your Main Phase, you can Special Summon this equipped card in Attack Position, stimulate the former wearer and optionally Special Summon 1 “Winda, Priestess of Gusto” from your Deck.",
+            "abilities": []
+          },
+          {
+            "id": 39552,
+            "eraocgId": 39552,
+            "name": "Anusphere – Evil Tail",
+            "type": "Effect Monster",
+            "archetype": "Anusphere",
+            "tags": [
+              "Anusphere",
+              "E.R.A"
+            ],
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "level": 3,
+            "atk": 1500,
+            "def": 1000,
+            "tuner": true,
+            "typeline": [
+              "Union",
+              "Effect"
+            ],
+            "eraEquipTargetTags": [
+              "toy",
+              "a_toy"
+            ],
+            "references": {
+              "tags": [
+                "Gusto",
+                "Anusphere"
+              ]
+            },
+            "desc": "① Only 1 “Anusphere – Evil Tail” can be face-up on the field. ② During your Main Phase, equip this card from your hand to a face-up gendered monster you control. If you control none, Special Summon 1 female Psychic monster from your Deck in face-up Attack or Defense Position and equip this card to it. ③ The equipped monster’s ATK becomes 0. If it is a “Gusto” monster or has Anal Sensitivity rank 3 or higher, it cannot be destroyed by card effects. ④ Once per turn per name, during your Main Phase, you can Special Summon this equipped card in Attack Position and destroy its former wearer, then you can add 1 “Anusphere” card from your GY to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 39553,
+            "eraocgId": 39553,
+            "name": "Anusphere – Bitch Tail",
+            "type": "Effect Monster",
+            "archetype": "Anusphere",
+            "tags": [
+              "Anusphere",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "WIND",
+            "level": 4,
+            "atk": 1200,
+            "def": 1500,
+            "tuner": true,
+            "typeline": [
+              "Union",
+              "Effect"
+            ],
+            "eraEquipTargetTags": [
+              "toy",
+              "a_toy"
+            ],
+            "references": {
+              "tags": [
+                "Gusto",
+                "Bitch"
+              ]
+            },
+            "desc": "① Only 1 “Anusphere – Bitch Tail” can be face-up on the field. ② During your Main Phase, equip this card from your hand to a face-up gendered monster on either field. If there is none, Special Summon 1 female monster from your opponent’s GY to their field in Defense Position and equip this card to it. ③ The wearer cannot be destroyed by card effects and becomes aroused. If it is not a “Gusto” monster, once per turn its first activated monster effect becomes “Give control of this card to your opponent, then draw 1 card.” ④ Once per turn per name, during your Main Phase, you can Special Summon this equipped card in Attack Position. If your opponent controls its former wearer, take control of it and treat it as a “Bitch” monster. You can also make it Level 4.",
+            "abilities": []
+          },
+          {
+            "id": 41816,
+            "eraocgId": 41816,
+            "name": "Gem-Knight Gusto Caam",
+            "type": "XYZ Monster",
+            "archetype": "Gusto",
+            "tags": [
+              "Gusto",
+              "GemKnight",
+              "E.R.A"
+            ],
+            "race": "Elemental",
+            "attribute": "WIND",
+            "level": 4,
+            "atk": 1800,
+            "def": 800,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1816
+            ],
+            "eraCharacter": "era_duel_1816",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "references": {
+              "tags": [
+                "Gusto"
+              ]
+            },
+            "desc": "2 Level 4 monsters\n① Once per turn per name, detach 1 material and choose 1 effect. ● Shuffle 2 monsters from your GY into the Deck as cost to draw 1 card. ● Target 1 “Gusto” monster in your GY and Special Summon it.",
+            "abilities": []
+          },
+          {
+            "id": 59554,
+            "eraocgId": 59554,
+            "name": "Anusphere NpNp Pilica",
+            "type": "Synchro Monster",
+            "archetype": "Anusphere",
+            "tags": [
+              "Anusphere",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 9,
+            "atk": 2600,
+            "def": 1900,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1818
+            ],
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "references": {
+              "tags": [
+                "Gusto",
+                "Anusphere"
+              ]
+            },
+            "desc": "1+ “Anusphere” Tuners + 1 non-Tuner “Gusto” monster\nRequires at least 10000 LP to Special Summon from the Extra Deck. ① While you have at least 20000 LP, this card is unaffected by your opponent’s card effects. ② During your Main Phase, you can shuffle 1 “Gusto” or “Anusphere” card from your GY into the Deck, inflict 800 damage to your opponent and place 1 NpNp Counter on this card. Then, if it has 10 or more NpNp Counters, you win the Duel.\nAt the fifth NpNp Counter, opposing face-up monsters with defined characters become Touchable.",
+            "abilities": []
+          },
+          {
+            "id": 59555,
+            "eraocgId": 59555,
+            "name": "Negustar Winda",
+            "type": "XYZ Monster",
+            "archetype": "Negustar",
+            "tags": [
+              "Negustar",
+              "Gusto",
+              "Winda",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 2,
+            "atk": 400,
+            "def": 1000,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1815
+            ],
+            "eraCharacter": "era_duel_1815",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "references": {
+              "cards": [
+                39551,
+                79604,
+                99550
+              ],
+              "tags": [
+                "Anusphere",
+                "Gusto"
+              ]
+            },
+            "desc": "2 Level 2 “Gusto” and/or “Anusphere” monsters\nEach of ①② once per turn per name. ① If Xyz Summoned, equip 1 “Anusphere – Big Tail” from your GY, Deck or hand to this card. ② When your opponent activates a Spell effect or Special Summons a monster by a Spell effect, you can equip 1 “Anusphere” Union monster from your field, hand or GY to a face-up gendered monster on either field. ③ During your Main Phase, send 1 “Anusphere” card equipped to this card to the GY or detach 1 material. Set 1 “Updraft” or “Venom Wind” from your Deck or GY. It can be activated this turn.",
+            "abilities": []
+          },
+          {
+            "id": 59556,
+            "eraocgId": 59556,
+            "name": "Negustar Caam",
+            "type": "XYZ Monster",
+            "archetype": "Negustar",
+            "tags": [
+              "Negustar",
+              "Gusto",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 4,
+            "atk": 1100,
+            "def": 1700,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1816
+            ],
+            "eraCharacter": "era_duel_1816",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "references": {
+              "cards": [
+                39553,
+                41816
+              ],
+              "tags": [
+                "Anusphere",
+                "Gusto"
+              ]
+            },
+            "desc": "2 Level 4 “Gusto” and/or “Anusphere” monsters\nYou can also Xyz Summon this card using 1 “Gem-Knight Gusto Caam” you control. Each of ①② once per turn per name. ① If Xyz Summoned, equip 1 “Anusphere – Bitch Tail” from your GY, Deck or hand to this card. ② When your opponent Special Summons a monster or activates a Trap effect, you can equip 1 “Anusphere” Union monster from your field, hand or GY to a face-up gendered monster on either field. ③ During your Main Phase, detach 1 material or, if this card has none, send 1 “Anusphere” card equipped to it to the GY. Banish 1 monster your opponent controls. If it is female, banish it only until the End Phase and draw 1 card.",
+            "abilities": []
+          },
+          {
+            "id": 59557,
+            "eraocgId": 59557,
+            "name": "An Sphreez, Negustar",
+            "type": "XYZ Monster",
+            "archetype": "Negustar",
+            "tags": [
+              "Negustar",
+              "Gusto",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 5,
+            "atk": 1300,
+            "def": 2000,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1817
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "references": {
+              "cards": [
+                39550
+              ],
+              "tags": [
+                "Anusphere",
+                "Gusto",
+                "Negustar"
+              ]
+            },
+            "desc": "2 Level 5 “Gusto” and/or “Anusphere” monsters\nEach of ①②③ once per turn per name. ① If Xyz Summoned, equip 1 “Anusphere – Tenta Tail” from your GY, Deck or hand to this card. ② When your opponent Normal Summons a monster, you can equip 1 “Anusphere” Union monster from your field, hand or GY to a face-up gendered monster on either field. Gain LP equal to the wearer’s ATK. ③ During your Main Phase, detach 1 material or, if this card has none, send 1 “Anusphere” card equipped to it to the GY. Special Summon 1 “Negustar” Xyz Monster from your Extra Deck as an Xyz Summon. For the rest of this turn, you cannot activate the effects of non-WIND monsters.",
+            "abilities": []
+          },
+          {
+            "id": 59558,
+            "eraocgId": 59558,
+            "name": "Negustar Pilica",
+            "type": "XYZ Monster",
+            "archetype": "Negustar",
+            "tags": [
+              "Negustar",
+              "Gusto",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "level": 3,
+            "atk": 500,
+            "def": 1000,
+            "eraGender": "Female",
+            "eraSourceLinks": [
+              1818
+            ],
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "references": {
+              "cards": [
+                39552
+              ],
+              "tags": [
+                "Anusphere",
+                "Gusto"
+              ]
+            },
+            "desc": "2 Level 3 “Gusto” and/or “Anusphere” monsters\nEach of ①②③ once per turn per name. ① If Xyz Summoned, equip 1 “Anusphere – Evil Tail” from your GY, Deck or hand to this card. ② When your opponent activates a monster effect, you can equip 1 “Anusphere” Union monster from your field, hand or GY to a face-up gendered monster on either field. If your opponent controls the wearer, destroy it. ③ During your Main Phase, detach 1 material or, if this card has none, send 1 “Anusphere” card equipped to it to the GY. Each player Special Summons 1 female monster from their Deck or GY in Attack Position if able. You can only Special Summon WIND monsters for the rest of this turn.",
+            "abilities": []
+          },
+          {
+            "id": 59559,
+            "eraocgId": 59559,
+            "name": "Negustar Anusphere",
+            "type": "Link Monster",
+            "archetype": "Negustar",
+            "tags": [
+              "Negustar",
+              "Gusto",
+              "Anusphere",
+              "E.R.A"
+            ],
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 400,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1
+            },
+            "references": {
+              "cards": [
+                72439556,
+                1187243
+              ],
+              "tags": [
+                "Gusto"
+              ]
+            },
+            "desc": "1 Level 4 or lower “Gusto” Tuner\n① In Attack Position, this card is treated as “Kamui, Hope of Gusto”, becomes aroused and cannot attack unless forced to. ② Once per turn per name, during your Main Phase, you can send 1 “Tailwind of Gusto” from your Deck to the GY and Tribute this card to Special Summon 1 female “Gusto” monster from your Deck or GY.",
+            "abilities": []
+          },
+          {
+            "id": 79550,
+            "eraocgId": 79550,
+            "name": "Negustart – Anusphere",
+            "type": "Spell Card",
+            "archetype": "Anusphere",
+            "tags": [
+              "Anusphere",
+              "Negustar",
+              "Gusto",
+              "E.R.A"
+            ],
+            "race": "Normal",
+            "references": {
+              "cards": [
+                79551
+              ],
+              "tags": [
+                "Gusto"
+              ]
+            },
+            "desc": "① Once per turn per name, Special Summon 1 “Gusto” monster from your hand or Deck, then add 1 “Negative Contact” from your Deck to your hand.",
+            "abilities": []
+          },
+          {
+            "id": 79551,
+            "eraocgId": 79551,
+            "name": "Negative Contact",
+            "type": "Spell Card",
+            "archetype": "Negustar",
+            "tags": [
+              "Negustar",
+              "Gusto",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "references": {
+              "tags": [
+                "Anusphere",
+                "Negustar"
+              ]
+            },
+            "desc": "① Up to 3 times per turn per name, during your Main Phase, destroy 1 monster you control, then add 1 “Anusphere” card from your Deck to your hand. ② If a “Negustar” monster with Xyz Material or an “Anusphere” card equipped battles, neither monster is destroyed by that battle, neither player takes battle damage, and you gain LP equal to the prevented damage. When it attacks directly, inflict 2000 effect damage to your opponent.",
+            "abilities": []
+          },
+          {
+            "id": 99550,
+            "eraocgId": 99550,
+            "name": "Venom Wind",
+            "type": "Trap Card",
+            "tags": [
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "references": {
+              "tags": [
+                "Gusto",
+                "Negustar",
+                "MC"
+              ]
+            },
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848
+            ],
+            "desc": "① On activation and during each Standby Phase, if your opponent is female, arouse her. If already aroused, add 1 random standard “MC” Spell from outside the Duel to her hand instead, always “Mind Control - Anal Play” if she is WIND. ② A female WIND opponent cannot Special Summon. ③ Replace the effect of “Mind Control - Anal Play” on activation with training for your opponent. Raise Anal Sensitivity by 1 on first experience or if their GY has at least 0/1/2/5/7/9 copies at rank 0/1/2/3/4/5 respectively. At rank 6 or higher with 10 or more copies, shuffle 1 new copy into each Deck or lose the Duel.",
+            "abilities": []
+          },
+          {
+            "id": 99551,
+            "eraocgId": 99551,
+            "name": "Multiplying AnS",
+            "type": "Trap Card",
+            "archetype": "Anusphere",
+            "tags": [
+              "Anusphere",
+              "E.R.A"
+            ],
+            "race": "Continuous",
+            "generatedCards": [
+              199551
+            ],
+            "desc": "You can activate this card from your hand if a face-up female monster is on the field. Once per turn per name. ① Each time your opponent Special Summons one or more monsters, add 1 “Expanding AnS” from outside the Duel to their hand. ② During your opponent’s End Phase, send this face-up card to the GY.",
+            "abilities": []
+          },
+          {
+            "id": 199551,
+            "eraocgId": 199551,
+            "name": "Expanding AnS",
+            "type": "Token",
+            "archetype": "Anusphere",
+            "tags": [
+              "Anusphere",
+              "E.R.A"
+            ],
+            "race": "Equip",
+            "typeline": [
+              "Spell",
+              "Equip"
+            ],
+            "eraEquipTargetTags": [
+              "toy",
+              "a_toy"
+            ],
+            "references": {
+              "cards": [
+                99550
+              ],
+              "tags": [
+                "Seedbed"
+              ]
+            },
+            "generatedCards": [
+              79846
+            ],
+            "desc": "Equip only to a female monster you control with at least 50 ATK. ① It loses 800 ATK and can attack directly. While its ATK is 0, treat it as a “Seedbed” monster and negate its effects. ② It becomes aroused and cannot be targeted for attacks. ③ During your Main Phase, if “Venom Wind” is face-up on either field, you can shuffle this card from your GY into your Deck to add 1 “Mind Control - Anal Play” from outside the Duel to your hand.",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -14,7 +14,8 @@ public sealed class COM_MadMachine : COM_Sex
     public float strength = 1;
     public float pain;
     [JsonIgnore] public bool Masturbation => action == 13 || action == 14;
-    [JsonIgnore] public bool Hypnotized => (action >= 13 && action <= 17) || action == 20;
+    [JsonIgnore] public bool Hypnotized => (comTags != null && comTags.Contains("hypnotised"))
+        || (((action >= 13 && action <= 17) || action == 20) && (comTags == null || !comTags.Contains("eraduel")));
 
     internal static void ApplyAphrodisiac(StatsManager stats)
     {
@@ -35,8 +36,10 @@ public sealed class COM_MadMachine : COM_Sex
     // Multiple organs can share one stimulation status. Pick one eligible
     // biological organ per channel, even on modified or duplicated anatomy.
     internal BodyInternal_Instance FindOrgan(Character_Trainable actor, char channel)
+        => FindOrgan(actor, channel, insertions.IndexOf(channel) >= 0);
+
+    internal static BodyInternal_Instance FindOrgan(Character_Trainable actor, char channel, bool insert)
     {
-        bool insert = insertions.IndexOf(channel) >= 0;
         var parts = actor.Body.Internals;
         for (int i = 0; i < parts.Count; i++)
         {
@@ -90,8 +93,61 @@ public sealed class COM_MadMachine : COM_Sex
     }
 }
 
+/// <summary>Whole-body contact by a distinct duel actor, without an artificial tool.</summary>
+[Serializable]
+public sealed class COM_EraDuelPair : COM_Sex
+{
+    public string channels = "CVABM";
+    public float strength = 2.5f;
+    public float pain;
+
+    public static bool CanReceive(Character_Trainable actor, string channels = "CVABM")
+    {
+        if (actor?.Body == null || actor.Stats == null) return false;
+        foreach (char channel in channels)
+            if (COM_MadMachine.FindOrgan(actor, channel, false) != null) return true;
+        return false;
+    }
+
+    protected override bool ValidateCondition(List<string> tooltip, List<Character_Trainable> doers,
+        List<Character_Trainable> receivers, COM com, out bool hardlock, COM_Variant variant = null,
+        int actorCountMult = 1, I_IsJobGiver jobFaction = null, ActionPackage p = null)
+    {
+        hardlock = true;
+        return doers?.Count == 1 && receivers?.Count == 1 && doers[0] != null
+            && CanReceive(receivers[0], channels) && doers[0].SocialIdentity != receivers[0].SocialIdentity
+            && base.ValidateCondition(tooltip, doers, receivers, com, out hardlock, variant, actorCountMult, jobFaction, p);
+    }
+}
+
 public partial class EvaluationPackage
 {
+    void ExecuteEraDuelPair(MessageCollect m, COM_EraDuelPair pair)
+    {
+        if (Receiver == null || Doer.SocialIdentity == Receiver.SocialIdentity) return;
+        if (pair.comTags.Contains("forced")) hasPermission = false;
+        stimulationBaseReceiverTags = new List<string>(ReceiverSelfTag);
+        int pleasure = 0;
+        float remainingPain = pair.pain;
+        bool contacted = false;
+        foreach (char channel in pair.channels)
+        {
+            var organ = COM_MadMachine.FindOrgan(Receiver, channel, false);
+            if (organ == null) continue;
+            var tags = OrganStimulationTags(true);
+            float strength = pair.strength * GetCOMStrength(null, organ, pair, false);
+            Stimulate(m, false, ref tags, pair, VariantID, ref pleasure, organ, Doer, strength, pain: remainingPain);
+            MergeStimulationTags(true, tags);
+            remainingPain = 0;
+            contacted = true;
+        }
+        if (!contacted) return;
+        // The recipient gains channel experience above. Credit the actor once per act.
+        UtilityEX.CheckExperienceGainNoStimulate(Doer, 1, true, DoerSelfTag, ReceiverTargetTag, m.exp);
+        if (DoerAttitude != Memory_Attitude.None) Doer.Memory.AddEntry(this);
+        if (ReceiverAttitude != Memory_Attitude.None) Receiver.Memory.AddEntry(this);
+    }
+
     void ExecuteMadMachine(MessageCollect m, COM_MadMachine machine)
     {
         if (response < Memory_Response.Accept || !machine.CanApply(Doer)) return;

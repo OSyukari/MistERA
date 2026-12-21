@@ -58,7 +58,9 @@ function c79775.activate(e,tp,eg,ep,ev,re,r,rp)
 		Duel.BreakEffect()
 		if Duel.SpecialSummon(tc,SUMMON_TYPE_RITUAL,tp,tp,true,true,POS_FACEUP)>0 then
 			tc:CompleteProcedure()
-			Era.Trigger(c,"ritual",mat,#mat,tc)
+			for mc in aux.Next(mat) do
+				Era.Trigger(c,"ritual",mc,#mat,tc)
+			end
 		end
 	end
 end

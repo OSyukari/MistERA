@@ -59,7 +59,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp,c)
 	local tg=e:GetLabelObject()
 	Duel.Release(tg,REASON_COST)
 	tg:DeleteGroup()
-	Era.Trigger(c,"light",c,0,Era.SexPatronDuelistDoer(tp,c))
+	Era.Trigger(c,"light",c,0,c)
 end
 function s.sscost(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
@@ -90,6 +90,10 @@ function s.ssop(e,tp,eg,ep,ev,re,r,rp)
 		tc:RegisterEffect(e2)
 	end
 	Duel.SpecialSummonComplete()
+	if tc then
+		local c=e:GetHandler()
+		Era.Trigger(c,"serve",c,0,c)
+	end
 end
 function s.thfilter(c)
 	return c:IsSetCard(SET_ELFNOTE) and c:IsType(TYPE_MONSTER) and Era.IsFemale(c) and c:IsAbleToHand()

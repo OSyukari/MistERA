@@ -41,7 +41,6 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 			Era.SetGender(c,c,ERA_GENDER_MALE)
 			Duel.SpecialSummonComplete()
 			Duel.Recover(1-tp,800,REASON_EFFECT)
-			Era.Trigger(c,"manifest",nil,0,c)
 			if Duel.IsExistingMatchingCard(s.tdfilter,tp,LOCATION_HAND,0,1,nil)
 				and Duel.IsPlayerCanDraw(tp,2)
 				and Duel.SelectYesNo(tp,aux.Stringid(id,1)) then

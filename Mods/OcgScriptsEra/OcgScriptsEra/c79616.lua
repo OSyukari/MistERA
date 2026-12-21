@@ -46,6 +46,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 		e3:SetReset(RESET_EVENT+RESETS_STANDARD)
 		tc:RegisterEffect(e3,true)
 		Duel.SpecialSummonComplete()
+		Era.GrantTouch(tc)
 		Era.Trigger(c,"desecrate",tc,0,c)
 	else
 		Duel.SpecialSummonComplete()

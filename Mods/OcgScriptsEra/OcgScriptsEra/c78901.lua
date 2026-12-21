@@ -39,7 +39,6 @@ end
 function s.op(e,tp,eg,ep,ev,re,r,rp)
 	local tk=Era.SpawnSexPatronDuelist(tp)
 	if tk then
-		Era.Trigger(e:GetHandler(),"encounter",tk,0,tk)
 		local g=Duel.GetMatchingGroup(s.setfilter,tp,LOCATION_DECK,0,nil)
 		if #g>0 and Duel.SelectYesNo(tp,aux.Stringid(id,0)) then
 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SET)

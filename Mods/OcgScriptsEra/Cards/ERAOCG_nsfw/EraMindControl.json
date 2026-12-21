@@ -135,7 +135,7 @@
             },
             "linkRating": 3,
             "linkMarkers": 7,
-            "desc": "2+ monsters including an MC monster. Each effect once per turn per name. ① If Link Summoned: Copy each MC Normal Spell in your opponent’s GY into their Deck. They shuffle their hand into their Deck and draw that many. ② Target 1 MC card in your GY and return it to your hand. ③ If a card is added to your opponent’s hand: Destroy 1 card they control."
+            "desc": "2+ monsters including an MC monster. Each effect once per turn per name. ① If Link Summoned: Copy each MC Normal Spell in your opponent’s GY into their Deck. If any were copied, your opponent relives the hypnosis and exposes themselves. They then shuffle their hand into their Deck and draw that many. ② Target 1 MC card in your GY and return it to your hand. ③ If a card is added to your opponent’s hand: Destroy 1 card they control."
           },
           {
             "id": 59841,
@@ -240,7 +240,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Lift your skirt and show your underwear. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Lift your skirt and show your underwear. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79841,
@@ -289,7 +289,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Perform a lewd dance. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Perform a lewd dance. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79842,
@@ -338,7 +338,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Masturbate in front of your opponent. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Masturbate in front of your opponent. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79843,
@@ -387,7 +387,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Fondle your breasts. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Fondle your breasts. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79844,
@@ -436,7 +436,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Stimulate your clitoris. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Stimulate your clitoris. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79845,
@@ -485,7 +485,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Finger your pussy. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Finger your pussy. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79846,
@@ -534,7 +534,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Finger your ass. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Finger your ass. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79847,
@@ -583,7 +583,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Drink your opponent’s semen. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Drink your opponent’s semen. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79848,
@@ -632,7 +632,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Sniff your opponent’s cock. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Sniff your opponent’s cock. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79849,
@@ -661,7 +661,7 @@
               79855,
               79857
             ],
-            "desc": "① Shuffle 10 random standard Mind Control Spells into your opponent’s Deck. They draw 3. Forbidden Knowledge is active for the protagonist: Instead of random cards, you may choose one of the 13 commands to generate 10 copies. After the draw, if their Deck exceeds 40 cards, they draw down to 40."
+            "desc": "① Shuffle 10 random basic Mind Control commands into your opponent’s Deck, or choose 1 of the 13 commands and shuffle 10 copies of it into their Deck. Your opponent draws 3 cards, then draws until 40 cards remain in their Deck if it still contains more than 40."
           },
           {
             "id": 79850,
@@ -675,7 +675,7 @@
               "E.R.A"
             ],
             "abilities": [],
-            "desc": "Activate only 1 per turn. ① When activated, you can add 1 MC monster from your Deck to your hand. ② Your MC monsters gain 200 ATK/DEF per card in your opponent’s hand. ③ Once per turn per name, during your Main Phase, if your opponent has 10+ MC cards in their GY: You win the Duel."
+            "desc": "Activate only 1 per turn. ① When activated, you can add 1 MC monster from your Deck to your hand. ② Your MC monsters gain 200 ATK/DEF per card in your opponent’s hand. ③ Once per turn per name, during your Main Phase, if your opponent has 10+ MC cards in their GY: Your opponent rides you under hypnosis. You win the Duel."
           },
           {
             "id": 79851,
@@ -738,7 +738,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Rub your opponent’s cock between your thighs. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Rub your opponent’s cock between your thighs. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79854,
@@ -757,7 +757,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Stroke your opponent’s cock. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Stroke your opponent’s cock. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79855,
@@ -776,7 +776,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Suck your opponent’s cock. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Suck your opponent’s cock. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79856,
@@ -816,7 +816,7 @@
                 "MC"
               ]
             },
-            "desc": "① If activated by the protagonist, the opponent draws 1 and the protagonist takes 500 damage. Otherwise: Rub your opponent’s cock between your breasts. ② Once per End Phase across all 13 commands, if the protagonist holds a command during their End Phase, they take 100 damage per MC card in their hand."
+            "desc": "① Rub your opponent’s cock between your breasts. ② During your End Phase, if this card is in your hand, take 100 damage for each MC card in your hand. Apply this effect only once per turn across all 13 Mind Control commands."
           },
           {
             "id": 79858,
@@ -873,7 +873,7 @@
               "TripAroma"
             ],
             "abilities": [],
-            "desc": "① If your opponent has 10 or more Aphrodisiac Counters, give them an erotic massage. ② Once per turn per name, during either Main Phase, if your opponent has 10 or more Aphrodisiac Counters: Banish this card from your GY to Special Summon 1 Level 3 or lower Plant from your GY or face-up banishment, then recover 50 LP per Aphrodisiac Counter on your opponent."
+            "desc": "① If your opponent has 10 or more Aphrodisiac Counters, give them an erotic massage. ② Once per turn per name, during either Main Phase, if your opponent has 10 or more Aphrodisiac Counters: Banish this card from your GY to Special Summon 1 Level 3 or lower Plant from your GY or face-up banishment, then, if summoned, you are affected by the aphrodisiac and masturbate. Recover 50 LP per Aphrodisiac Counter on your opponent."
           },
           {
             "id": 99730,
@@ -887,7 +887,7 @@
               "E.R.A"
             ],
             "abilities": [],
-            "desc": "If Mind Controller Adapter is on the field, you can activate this card from your hand. Each effect once per turn per name. ① Tribute 1 monster and target 1 opposing face-up monster to take control of it, or target 1 opposing face-up monster and change it to face-down Defense Position. ② Banish this card from your GY and target 1 face-up MC Monster Card in your Spell & Trap Zone. Special Summon it."
+            "desc": "If Mind Controller Adapter is on the field, you can activate this card from your hand. Each effect once per turn per name. ① Tribute 1 monster and target 1 opposing face-up monster to take control of it, or target 1 opposing face-up monster and change it to face-down Defense Position. ② Banish this card from your GY and target 1 face-up MC Monster Card in your Spell & Trap Zone. Special Summon it.\nIf you take control of an originally female or futanari monster with ①, it becomes Touchable. A female or futanari target performs a random service for you after control changes, or shows its underwear before being turned face-down."
           },
           {
             "id": 99731,
@@ -930,7 +930,7 @@
             "id": 99734,
             "eraocgId": 99734,
             "name": "Mind Control Receiver",
-            "type": "Tuner Monster",
+            "type": "Effect Monster",
             "race": "Machine",
             "archetype": "MC",
             "tags": [
@@ -964,7 +964,7 @@
             "id": 99735,
             "eraocgId": 99735,
             "name": "Mind Control Transmitter",
-            "type": "Tuner Monster",
+            "type": "Effect Monster",
             "race": "Machine",
             "archetype": "MC",
             "tags": [
@@ -1067,7 +1067,85 @@
               79855,
               79857
             ],
-            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① When your opponent activates a non-MC effect, erase 2 MC Spells from their GY from the duel to change it to “Add 1 random cube command to your hand.” ② Once per turn per name, erase any number of MC Spells from their GY from the duel. Generate 1 random cube command in their Deck for each pair. Monster: Summon, Magic and Trap Mind Controllers. Once per turn, you can also shuffle these from hand or field into the Deck to Special Summon this card from your Extra Deck in Attack Position. Each effect once per turn per name. ① If Special Summoned from the Extra Deck: Shuffle 5 random cube commands into your opponent’s Deck. ② If sent from the Monster Zone to the face-up Extra Deck, place this card in a Pendulum Zone. Forbidden Knowledge: When the protagonist generates cards in the opponent’s Deck this way, they draw down to 40 cards if above 40."
+            "desc": "Pendulum: You can only Pendulum Summon Level 3 MC monsters. ① When your opponent activates a non-MC effect, erase 2 MC Spells from their GY from the duel to change it to “Add 1 random cube command to your hand.” ② Once per turn per name, erase any number of MC Spells from their GY from the duel. Generate 1 random cube command in their Deck for each pair. Your opponent relives the hypnosis and exposes themselves. Monster: Summon, Magic and Trap Mind Controllers. Once per turn, you can also shuffle these from hand or field into the Deck to Special Summon this card from your Extra Deck in Attack Position. Each effect once per turn per name. ① If Special Summoned from the Extra Deck: Shuffle 5 random cube commands into your opponent’s Deck. ② If sent from the Monster Zone to the face-up Extra Deck, place this card in a Pendulum Zone. After adding cards to your opponent’s Deck this way, if it contains more than 40 cards, your opponent draws until 40 remain."
+          },
+          {
+            "id": 79884,
+            "eraocgId": 79884,
+            "name": "Emergency Project! Magical Exercise",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "You",
+            "tags": [
+              "You",
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "desc": "Each of ① and ③ can only be used once per turn per name. ① When activated, you can add 1 E.R.A Normal Spell from your Deck to your hand. ② Each time either player resolves a Normal Spell activation, your opponent performs naked squats and takes 200–2000 damage based on their maximum stamina. Nightmare Training Room adds a toy. If you control both the Room and AliVe♡Twin Channel, multiply intensity by 20 before calculating damage. ③ During your End Phase: Send 1 face-up E.R.A Monster Card from your Spell & Trap Zone to the GY. You can add 1 E.R.A card from your Deck to your hand."
+          },
+          {
+            "id": 99631,
+            "eraocgId": 99631,
+            "name": "Climax Magic Mind Controller",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "generatedCards": [
+              79840,
+              79841,
+              79842,
+              79843,
+              79844,
+              79845,
+              79846,
+              79847,
+              79848,
+              199631,
+              179813
+            ],
+            "desc": "Activate only 1 per turn. You can activate this card from your hand if Mind Controller Adapter is in your Field Zone. ① Requires a removable Spell Counter on the field or an MC card in your opponent’s GY. You may choose 1 card on the field and remove as many Spell Counters as possible from it, up to 10. Add the number removed to the number of MC cards in your opponent’s GY and apply each threshold in order. ● 1+: Shuffle that many random basic Mind Control commands into their Deck (max. 10). ● 3+: Each player draws 1. ● 5+: A female or futanari opponent gains 1 hypnosis stage (max. 3). Create 1 Common Sense Rewrite in their GY if absent. ● 10+: You may place up to 5 female or futanari non-Token cards from their hand, field (except the Field Zone) or GY face-up in their Spell & Trap Zone as Touchable Climax Magic Power Sources."
+          },
+          {
+            "id": 199631,
+            "eraocgId": 199631,
+            "name": "Common Sense Rewrite",
+            "type": "Token",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "typeline": [
+              "Trap"
+            ],
+            "desc": "① While this card is in your GY, apply each attained hypnosis stage. ● 1+: During your End Phase, deep kiss your opponent. Each player gains 500 LP. ● 2+: At the start of either Battle Phase, perform oral service on your opponent. ● 3: When either player declares a direct attack, negate that attack and ride your opponent. They take damage equal to their size-based ATK (or 500 × their intimacy level if unavailable), then you take 500 × your intimacy level (min. 500). Then randomly ride your opponent again or receive internal stimulation."
+          },
+          {
+            "id": 179813,
+            "eraocgId": 179813,
+            "name": "Climax Magic Power Source",
+            "type": "Token",
+            "race": "Continuous",
+            "archetype": "ClimaxMagic",
+            "tags": [
+              "ClimaxMagic",
+              "SpellCounter",
+              "E.R.A"
+            ],
+            "abilities": [],
+            "typeline": [
+              "Spell"
+            ],
+            "desc": "① Each time either player resolves an E.R.A Spell/Trap activation from the hand (except Pendulum Cards), place 2 Spell Counters on this card and stimulate the original character’s lust mark. This card reverts when it leaves the field."
           },
           {
             "id": 179851,

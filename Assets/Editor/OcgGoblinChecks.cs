@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
+using Newtonsoft.Json;
+using MistEra.Duels;
 using MistEra.Duels.Ocg;
 using NUnit.Framework;
 
@@ -26,7 +29,7 @@ public static class OcgGoblinChecks
     {
         string data = Path.Combine(Directory.GetParent(UnityEngine.Application.dataPath).FullName, "Data");
         OcgLibrary.InitializeDefault(data);
-        string eraDir = Path.Combine(data, "Cards", "ERAOCG_nsfw");
+        string eraDir = Path.Combine(Directory.GetParent(data).FullName, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw");
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraGoblin.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraSlaveTokens.json")));
         OcgLibrary.ScriptError -= OnScriptError;
@@ -309,6 +312,54 @@ Debug.ReloadFieldEnd()";
     }
 
     [Test]
+    public static void Goblin_59650_EndPhaseReactsToCaptiveThenField()
+    {
+        string lua = GenderHeader + @"
+EraGenderTable[64257161]=1
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(59650,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(39651,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(64257161,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(14558127,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(72270339,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool summoned = false, ended = false;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!summoned) return p.BattlePhase();
+                if (ended) return null;
+                ended = true;
+                return p.EndPhase();
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (summoned) return p.Main2();
+                summoned = true;
+                return p.Activate(FindAct(p, 59650));
+            }
+            if (p.Kind == OcgPromptKind.SelectCard)
+                return p.Select(new[] { Math.Max(FindCard(p, 39651), FindCard(p, 14558127)) });
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        var reactions = hits.FindAll(h => h.Id.StartsWith("duel:59650:", StringComparison.Ordinal));
+        Assert.IsTrue(ended);
+        Assert.AreEqual(4, reactions.Count, string.Join(", ", reactions.ConvertAll(h => h.Id + "/" + h.FirstTarget)));
+        Assert.IsTrue(reactions.TrueForAll(h => h.Doer == 59650 && h.TargetCount == 1));
+        Assert.AreEqual("duel:59650:equip", reactions[0].Id);
+        Assert.AreEqual(14558127, reactions[0].FirstTarget);
+        Assert.AreEqual("duel:59650:equip", reactions[1].Id);
+        Assert.AreEqual(14558127, reactions[1].FirstTarget);
+        CollectionAssert.AreEquivalent(new[] { 64257161, 72270339 },
+            reactions.FindAll(h => h.Id == "duel:59650:stench").ConvertAll(h => h.FirstTarget));
+    }
+
+    [Test]
     public static void Goblin_59650_GoblinAlpha()
     {
         // ① Battle Phase Quick SS from Extra Deck + equip opp female + equip event; ② forces female DEF + burn on DEF attack
@@ -506,6 +557,138 @@ Debug.ReloadFieldEnd()";
         Assert.IsTrue(HasHit(hits, "duel:66676:levelTwo", out _), "levelTwo event fired");
     }
 
+    [TestCase(24079759)]
+    [TestCase(27868563)]
+    [TestCase(51473858)]
+    [TestCase(55320758)]
+    [TestCase(34001672)]
+    [TestCase(44241999)]
+    [TestCase(46014517)]
+    public static void Goblin_79651_BikerDirectHit(int code)
+    {
+        Init();
+        var mods = Path.Combine(UnityEngine.Application.dataPath, "..", "Mods");
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(mods, "OcgScripts", "Cards", "OCG", "GoblinBiker.json")));
+        var genders = OcgDuelHost.GenderTable(new[] { (uint)code }, null);
+        string lua = $@"EraGenderTable={{[{code}]={genders[code]}}}
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(79651,0,0,LOCATION_SZONE,5,POS_FACEUP)
+Debug.AddCard({code},0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool attacked = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand && !attacked) return p.BattlePhase();
+            if (p.Kind == OcgPromptKind.BattleCommand && !attacked)
+            {
+                attacked = true;
+                return p.Attack(0);
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            if (p.Kind == OcgPromptKind.YesNo) return p.Yes();
+            return null;
+        });
+        int damage = 8000 - board.Players[1].LP;
+        Assert.Greater(damage, 0);
+        var den = hits.FindAll(h => h.Id == "duel:79651:den");
+        Assert.AreEqual(1, den.Count);
+        Assert.AreEqual(code, den[0].Doer);
+        Assert.AreEqual(damage, den[0].Counters);
+        Assert.AreEqual(0, den[0].Seat);
+        AssertDenOpponent(mods, den[0]);
+    }
+
+    static void AssertDenOpponent(string mods, TriggerHit hit)
+    {
+        var oldControl = scr_System_CentralControl.current;
+        var oldSerializer = scr_System_Serializer.current;
+        var oldCampaign = scr_System_CampaignManager.current;
+        var host = new UnityEngine.GameObject("Den direct hit");
+        host.SetActive(false);
+        var actors = new Dictionary<int, Character_Trainable>();
+        const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+        try
+        {
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            var campaign = scr_System_CampaignManager.current = host.AddComponent<scr_System_CampaignManager>();
+            typeof(scr_System_CampaignManager).GetField("map", fields).SetValue(campaign, new Map_Instance());
+            typeof(scr_System_CampaignManager).GetField("Index_referenceID", fields).SetValue(campaign, actors);
+            scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+            var master = scr_System_Serializer.current.MasterList = new MasterList();
+            var messages = new List<string>();
+            master.humanoid_Races = JsonConvert.DeserializeObject<Humanoid_Race_Index>(
+                @"{'list':[{'ID':'humanRace_human','RaceType':['humanRace'],'bodyPartRoot':'core'}]}");
+            master.humanoid_Races.RegisterAllID(messages);
+            master.humanoid_RaceTemplates.RegisterAllID(messages);
+            var traits = File.ReadAllText(Path.Combine(mods, "..", "Data", "PawnDefs", "Traits_nsfw.json"));
+            master.Traits_Groups.traits_BODY_SEX = JsonConvert.DeserializeObject<MasterList>(traits).Traits_Groups.traits_BODY_SEX;
+            master.Traits_Groups.RegisterAllID(messages);
+            master.Traits_Groups.LateInitialize();
+            master.BodyPartBases = JsonConvert.DeserializeObject<Index_BodyPartBase>(@"{
+                'BodyPart_Base':[{'id':'core','internalID':['vagina','penis']}],
+                'BodyInternal_Base':[{'id':'vagina','tags':['vagina']},{'id':'penis','tags':['penis']}] }");
+            master.BodyPartBases.RegisterAllID(new List<string>());
+            Character_Trainable Actor(int id, bool male)
+            {
+                var actor = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+                actors.Add(id, actor);
+                typeof(Character_Trainable).GetField("referenceID", fields).SetValue(actor, id);
+                actor.Appearance = male ? Humanoid_GenderAppearance.Male : Humanoid_GenderAppearance.Female;
+                actor.Template = new CharaTrainableTemplate { Appearance = actor.Appearance };
+                typeof(Character_Trainable).GetField("Portrait", fields).SetValue(actor, new PortraitManager());
+                actor.isTemporaryActor = male;
+                actor.Body = JsonConvert.DeserializeObject<Character_Body>(
+                    "{'body':[{'baseID':'core','internals':[{'baseID':'" + (male ? "penis" : "vagina") + "'}]}]}");
+                actor.Body.ReEstablishParent(actor);
+                return actor;
+            }
+            var biker = Actor(41, true);
+            var female = Actor(42, false);
+            var roster = new EraDuelRoster();
+            roster.BindDuelist(1, female.RefID);
+            var opponent = roster.ResolveDuelist(1 - hit.Seat);
+            Assert.AreSame(female, opponent);
+            Assert.IsTrue(opponent.Body.HasBodyTag("vagina"));
+            var scopes = new Dictionary<string, List<Character_Trainable>> {
+                ["duelSource"] = new List<Character_Trainable> { biker },
+                ["duelOpponent"] = new List<Character_Trainable> { opponent },
+                ["duelTargets"] = new List<Character_Trainable> { opponent }
+            };
+            var gate = typeof(EraDuelEvents).GetMethod("Eligible", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.IsTrue((bool)gate.Invoke(null, new object[] { 79651, "den", scopes, roster }));
+            var path = Path.Combine(mods, "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw", "EraGoblin_Events.json");
+            var events = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(path), UtilityEX.SerializerSettings).Events;
+            events.OnAfterDeserialize();
+            events.RegisterAllID(new List<string>());
+            Assert.AreEqual(20, events.GetByTrigger(EventTrigger.OnDuelEffect).Count);
+            foreach (var def in events.GetByTrigger(EventTrigger.OnDuelEffect))
+            {
+                if (def.ID != "EraDuel_79651_den") continue;
+                var ev = new EventInstance(biker, def.ID, "", immediateInit: false);
+                foreach (var pair in scopes) ev.Targets[pair.Key] = pair.Value;
+                ev.AppendStrings["duelCardId"] = new List<string> { "79651" };
+                ev.AppendStrings["duelTrigger"] = new List<string> { "den" };
+                ev.LoadNext(def, "start");
+                Assert.IsTrue(ev.isValid);
+                Assert.AreSame(biker, ev.Targets["doer"][0]);
+                Assert.AreSame(female, ev.Targets["receiver"][0]);
+                return;
+            }
+            Assert.Fail("Den event missing");
+        }
+        finally
+        {
+            scr_System_CentralControl.current = oldControl;
+            scr_System_Serializer.current = oldSerializer;
+            scr_System_CampaignManager.current = oldCampaign;
+            foreach (var actor in actors.Values) UnityEngine.Object.DestroyImmediate(actor);
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
     [Test]
     public static void Goblin_79651_GoblinsDen()
     {
@@ -667,8 +850,8 @@ Debug.ReloadFieldEnd()";
         Assert.IsNotNull(FindMZone(board.Players[1], 14558127), "99651 ① summoned opp GY female to P1's field");
         Assert.IsNotNull(FindInList(board.Players[1].Removed, 99651), "99651 ② banished itself from GY");
         Assert.IsNotNull(FindInList(board.Players[1].Hand, 39652), "99651 ② stole card from opp hand");
-        Assert.IsTrue(HasHit(hits, "duel:99651:rescue", out var rs) && rs.Doer == 39650 && rs.FirstTarget == 14558127, "rescue event");
-        Assert.IsTrue(HasHit(hits, "duel:99651:takeHand", out _), "takeHand event");
+        Assert.IsFalse(HasHit(hits, "duel:99651:rescue", out _), "99651 has no EROTIC_MOVE in JP ERB (rescue trimmed)");
+        Assert.IsFalse(HasHit(hits, "duel:99651:takeHand", out _), "99651 has no EROTIC_MOVE in JP ERB (takeHand trimmed)");
     }
 
     [Test]
@@ -723,8 +906,10 @@ Debug.ReloadFieldEnd()";
     {
         Init();
         string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
-        var gb = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "Presets", "Decks", "OCG", "GoblinBiker.json")));
-        var era = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "Presets", "Decks", "ERAOCG", "EraGoblin.json")));
+        foreach (string module in new[] { "EraGeneric", "EraMachines", "EraASkyStriker" })
+            OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(root, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw", module + ".json")));
+        var gb = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "Mods", "OcgScripts", "Presets", "Decks", "OCG", "GoblinBiker.json")));
+        var era = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "Mods", "OcgScriptsEra", "Presets", "Decks", "ERAOCG", "EraGoblin.json")));
         void ReadDeck(Newtonsoft.Json.Linq.JObject obj, out uint[] main, out uint[] extra)
         {
             var m = new List<uint>(); var e = new List<uint>();
@@ -740,7 +925,8 @@ Debug.ReloadFieldEnd()";
                 Assert.IsTrue(OcgDuelHost.Supports(id), "Unsupported extra card: " + id);
                 for (int i = 0; i < n; i++) e.Add(id);
             }
-            Assert.AreEqual(40, m.Count, "40 main");
+            if ((string)obj["ruleset"] == "NoRules") EraCatalogChecks.CheckMainDeck(m.Count, "EraGoblin");
+            else Assert.AreEqual(40, m.Count, "GoblinBiker main");
             Assert.AreEqual(15, e.Count, "15 extra");
             main = m.ToArray(); extra = e.ToArray();
         }

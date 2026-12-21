@@ -12,6 +12,7 @@ function s.initial_effect(c)
 	e1:SetRange(LOCATION_MZONE)
 	e1:SetCondition(s.arcon)
 	c:RegisterEffect(e1)
+	Era.ContinuousTouch(c,e1)
 	--② Start of your Battle Phase while aroused: double ATK and add attacks equal to Xyz Material count until End Phase
 	local e2=Effect.CreateEffect(c)
 	e2:SetCategory(CATEGORY_ATKCHANGE)

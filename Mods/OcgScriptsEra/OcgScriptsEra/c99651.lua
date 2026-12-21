@@ -52,7 +52,6 @@ function c99651.activate(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetReset(RESET_EVENT+RESETS_STANDARD)
 		tc:RegisterEffect(e2)
 		Duel.SpecialSummonComplete()
-		Era.Trigger(e:GetHandler(),"rescue",tc,0,Era.GoblinDoer(tp,e:GetHandler()))
 		Duel.SkipPhase(1-tp,PHASE_BATTLE,RESET_PHASE+PHASE_BATTLE_STEP,1)
 	else
 		Duel.SpecialSummonComplete()
@@ -70,6 +69,5 @@ function c99651.thop(e,tp,eg,ep,ev,re,r,rp)
 	if #g>0 then
 		local sg=g:RandomSelect(tp,1)
 		Duel.SendtoHand(sg,tp,REASON_EFFECT)
-		Era.Trigger(e:GetHandler(),"takeHand",nil)
 	end
 end

@@ -74,9 +74,9 @@ function s.plop(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetValue(isTrap and (TYPE_TRAP+TYPE_CONTINUOUS) or (TYPE_SPELL+TYPE_CONTINUOUS))
 		tc:RegisterEffect(e1)
 		local c=e:GetHandler()
-		local doer=Era.EvilSpiritDoer(tp,tc)
-		if Era.HasPenis(doer) then
-			Era.Trigger(c,"capture",c,0,doer)
+		Era.Trigger(c,"capture",c,0,c)
+		if tc:GetOriginalType()&TYPE_MONSTER~=0 then
+			Era.Trigger(c,"capture_target",tc,0,c)
 		end
 	end
 end
@@ -116,5 +116,9 @@ function s.tdop(e,tp,eg,ep,ev,re,r,rp)
 		Duel.SendtoDeck(sg,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
 		local c=e:GetHandler()
 		Era.Trigger(c,"service",c,0,c)
+		local costCard=e:GetLabelObject()
+		if costCard and costCard:GetOriginalType()&TYPE_MONSTER~=0 then
+			Era.Trigger(c,"service_target",costCard,0,c)
+		end
 	end
 end

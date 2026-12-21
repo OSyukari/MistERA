@@ -581,6 +581,32 @@ public sealed class EraRosterChecks
             Assert.AreSame(first, restored.Resolve(59775, 1));
             Assert.AreSame(second, restored.Resolve(39650));
             Assert.IsNull(restored.Resolve(39771));
+            var activeRoster = typeof(scr_System_CampaignManager).GetProperty("ActiveOcgRoster", fields);
+            var canQuery = typeof(RelationshipManager).GetMethod("CanQueryKojo", BindingFlags.Static | BindingFlags.NonPublic);
+            bool Speaks(Character_Trainable actor, bool allowPlayer = false) =>
+                (bool)canQuery.Invoke(null, new object[] { actor, allowPlayer });
+            activeRoster.SetValue(campaign, restored);
+            Assert.IsFalse(Speaks(temporary));
+            Assert.IsFalse(Speaks(temporary, true));
+            Assert.IsTrue(Speaks(second));
+            Assert.IsFalse(Speaks(first));
+            Assert.IsTrue(Speaks(first, true));
+
+            // No command, personality or body definition is installed. A lookup would touch missing data.
+            temporary.Relationships = new RelationshipManager();
+            temporary.Relationships.ReEstablishParent(temporary);
+            Assert.IsNull(temporary.Relationships.GetKOJOMessage(true, null, null));
+            Assert.IsNull(temporary.Relationships.GetKOJOMessage("DisruptSleep", null));
+            Assert.IsNull(temporary.Relationships.GetKOJOMessage_Suffix("_Begin", null, second));
+            Assert.IsNull(temporary.Relationships.GetKOJOMessage_Suffix(new KojoCollector()));
+            var part = new BodyInternal_Instance();
+            typeof(BodyInternal_Instance).GetField("owner", fields).SetValue(part, temporary);
+            var loss = new EvaluationPackage.DelayedExpLogging(part, second.RefID, "", "", "", null, null);
+            Assert.IsNull(EvaluationPackage.GetFirstExperienceKojo(loss, null, false, default, null));
+            activeRoster.SetValue(campaign, seats);
+            Assert.IsTrue(Speaks(opponentBody));
+            Assert.IsTrue(Speaks(temporary), "Temporary actors outside the roster keep their dialogue");
+            activeRoster.SetValue(campaign, null);
             var removed = new List<Character_Trainable>();
             loaded.Forget(43);
             loaded.Forget(42);
@@ -612,47 +638,50 @@ public sealed class EraRosterChecks
             var copy = JsonConvert.DeserializeObject<EraDuelRoster>(JsonConvert.SerializeObject(practice));
             copy.Configure(tokens);
             Assert.AreSame(temporary,copy.ResolveDuelist(0));
+            activeRoster.SetValue(campaign, copy);
+            Assert.IsTrue(Speaks(temporary), "Legacy practice copy of a defined character");
+            activeRoster.SetValue(campaign, null);
             Assert.AreSame(temporary,copy.Resolve(179776));
             Assert.AreSame(temporary,copy.Resolve(159773));
             Assert.IsFalse(copy.Owns(42));
-            campaign.ActiveDuel = new EraDuelSave { roster = copy, practice = true };
+            var load = typeof(scr_System_CampaignManager).GetMethod("LoadDuelState", fields);
+            var release = typeof(scr_System_CampaignManager).GetMethod("ReleaseLegacyDuel", fields);
+            var capture = typeof(scr_System_CampaignManager).GetMethod("SaveDuelState", fields);
+            void LoadLegacy(scr_System_CampaignManager_Serializable input)
+            {
+                UnityEngine.TestTools.LogAssert.Expect(LogType.Warning,
+                    "Discarded paused legacy duel during campaign load. OCG cannot resume legacy matches.");
+                load.Invoke(campaign, new object[] { input });
+            }
+            void ReleaseLegacy() => release.Invoke(campaign, new object[] { (Action<Character_Trainable>)removed.Add });
+            var legacy = new scr_System_CampaignManager_Serializable {
+                ActiveDuel = new EraDuelSave { roster = copy, practice = true },
+                LastPlayerDeckKey = "Custom/Keep"
+            };
+            removed.Clear();
+            LoadLegacy(legacy);
             second.BaseID = temporary.BaseID = "practice_source";
             CollectionAssert.AreEqual(new[] {42},campaign.FindRefIDByBaseID("practice_source"));
-            copy.Release(actor => Assert.AreSame(temporary,actor));
+            ReleaseLegacy();
+            ReleaseLegacy();
+            CollectionAssert.AreEqual(new[] { temporary }, removed);
             Assert.AreSame(second,copy.Resolve(159773));
+            capture.Invoke(campaign, new object[] { legacy });
+            Assert.IsNull(legacy.ActiveDuel);
+            Assert.AreEqual("Custom/Keep", legacy.LastPlayerDeckKey);
+            Assert.IsNull(JObject.FromObject(legacy)["ActiveDuel"]);
 
-            // The campaign validates the journal before any phone exists. A
-            // newly opened phone must attach to that exact host without replay.
-            var testDeck = DuelCatalog.Current.FromYdk("#main\n36326160\n36326160\n36326160\n73810864\n73810864");
-            var original = new EraDuelHost(testDeck, testDeck, practice, "Fixture", "Fixture", true, false);
-            string journal = JsonConvert.SerializeObject(original.Save);
-            var restore = typeof(scr_System_CampaignManager).GetMethod("RestoreActiveDuel", fields);
-            var cache = typeof(scr_System_CampaignManager).GetProperty("ActiveDuelHost", fields);
-            removed.Clear();
-            void Restore() => restore.Invoke(campaign, new object[] { (Action<Character_Trainable>)removed.Add });
-            campaign.ActiveDuel = JsonConvert.DeserializeObject<EraDuelSave>(journal);
-            Restore();
-            var validated = (EraDuelHost)cache.GetValue(campaign);
-            Assert.IsNotNull(validated);
-            Assert.AreSame(campaign.ActiveDuel, validated.Save);
-            Assert.IsEmpty(removed);
-            DuelSession.Current.LoadDuelSession(first);
-            Assert.AreSame(validated, DuelSession.Current.duelHost);
-            DuelSession.Current.DetachDuel();
-
-            // An illegal move discards the new session and its own temporary,
-            // leaving the projection, unrelated actor and earlier save intact.
+            // Even a damaged move journal is ignored. Only its roster owns the temporary.
             var unrelated = Create(44, Humanoid_GenderAppearance.Male);
             unrelated.isTemporaryActor = true;
-            campaign.ActiveDuel = JsonConvert.DeserializeObject<EraDuelSave>(journal);
-            campaign.ActiveDuel.moves.Add(new EraDuelSave.Move(EraDuelSave.Kind.Invalid));
-            UnityEngine.TestTools.LogAssert.Expect(LogType.Error,
-                new System.Text.RegularExpressions.Regex("^Discarded invalid duel during campaign load"));
-            Restore();
-            Assert.IsNull(campaign.ActiveDuel);
-            Assert.IsNull(cache.GetValue(campaign));
+            removed.Clear();
+            legacy.ActiveDuel = new EraDuelSave { roster = practice,
+                moves = new List<EraDuelSave.Move> { new EraDuelSave.Move(EraDuelSave.Kind.Invalid) } };
+            LoadLegacy(JsonConvert.DeserializeObject<scr_System_CampaignManager_Serializable>(
+                JsonConvert.SerializeObject(legacy)));
+            ReleaseLegacy();
             CollectionAssert.AreEqual(new[] { temporary }, removed);
-            Assert.IsTrue(validated.Save.roster.Owns(temporary.RefID));
+            Assert.IsTrue(practice.Owns(temporary.RefID));
             Assert.AreSame(second, actors[42]);
             Assert.AreSame(unrelated, actors[44]);
         }

@@ -472,7 +472,9 @@ public sealed class DuelCanvasPrefabChecks
             Assert.AreEqual(Vector2.zero, cmdMenu.dismissOverlay.anchorMin);
             Assert.AreEqual(Vector2.one, cmdMenu.dismissOverlay.anchorMax);
             Assert.Less(cmdMenu.dismissOverlay.GetSiblingIndex(), cmdMenu.commandPanel.GetSiblingIndex());
-            Assert.Less(board.timingColumn.GetSiblingIndex(), cmdMenu.menuBounds.GetSiblingIndex());
+            Assert.IsTrue(board.timingColumn.IsChildOf(board.centerColumn));
+            Assert.AreSame(board.centerColumn.parent, cmdMenu.menuBounds.parent);
+            Assert.Less(board.centerColumn.GetSiblingIndex(), cmdMenu.menuBounds.GetSiblingIndex());
             Assert.Less(board.decision.transform.GetSiblingIndex(), cmdMenu.menuBounds.GetSiblingIndex());
 
             foreach (bool initial in new[] { true, false })
@@ -480,7 +482,15 @@ public sealed class DuelCanvasPrefabChecks
                 cmdMenu.menuBounds.gameObject.SetActive(initial);
                 cmdMenu.dismissOverlay.gameObject.SetActive(initial);
                 cmdMenu.commandPanel.gameObject.SetActive(initial);
+                var visibleRows = new Transform[] { board.centerColumn, board.boardRows, board.opponentRow,
+                    board.playerRow, board.headerRow, board.topPlate.transform, board.bottomPlate.transform,
+                    board.oppHand, board.oppBack, board.oppFront, board.sharedZones, board.frontZones,
+                    board.backZones, board.hand };
+                foreach (var row in visibleRows) row.gameObject.SetActive(initial);
+                board.matchActionsRow.gameObject.SetActive(initial);
                 board.PrepareInitialVisibility();
+                foreach (var row in visibleRows) Assert.IsTrue(row.gameObject.activeInHierarchy, row.name);
+                Assert.IsFalse(board.matchActionsRow.gameObject.activeSelf);
                 Assert.IsTrue(cmdMenu.menuBounds.gameObject.activeSelf);
                 Assert.IsFalse(cmdMenu.dismissOverlay.gameObject.activeSelf);
                 Assert.IsFalse(cmdMenu.commandPanel.gameObject.activeSelf);
@@ -907,6 +917,9 @@ public sealed class DuelCanvasPrefabChecks
     [Test]
     public void DuelPrompts()
     {
+        DuelPickerChecks.Run();
+        DuelGlowChecks.Run();
+        var previousControl = scr_System_CentralControl.current;
         var copy = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPaths[1]));
         var tile = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
             "Assets/Scenes/GameLoop/Duel/Board/DuelBoardTile.prefab"));
@@ -924,11 +937,50 @@ public sealed class DuelCanvasPrefabChecks
             cache.SetValue(null, new Dictionary<string, string>());
             var type = typeof(scr_Menu_DuelCanvas);
             var choice = type.GetMethod("OcgChoiceText", flags);
+            var boardUi = copy.GetComponent<scr_Menu_DuelBoard>();
+            Assert.AreSame(boardUi.centerColumn, boardUi.boardRows.parent);
+            Assert.AreSame(boardUi.centerColumn, boardUi.phaseRow.parent);
+            Assert.AreSame(boardUi.boardRows, boardUi.opponentRow.parent);
+            Assert.AreSame(boardUi.boardRows, boardUi.playerRow.parent);
+            Assert.AreSame(boardUi.opponentRow, boardUi.headerRow.parent);
+            Assert.AreSame(boardUi.playerRow, boardUi.timingColumn.parent);
+            foreach (var control in new[] { boardUi.headerBack, boardUi.resolve, boardUi.chain })
+                Assert.AreSame(boardUi.headerRow, control.transform.parent);
+            foreach (var control in new[] { boardUi.debugToggle, boardUi.matchBack, boardUi.leave })
+                Assert.AreSame(boardUi.matchActionsRow, control.transform.parent);
+            scr_System_CentralControl.current = copy.AddComponent<scr_System_CentralControl>();
+            typeof(scr_Menu_DuelBoard).GetMethod("Awake", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(boardUi, null);
+            Assert.AreEqual(boardUi.phaseRow, boardUi.turnStatus.transform.parent);
+            Assert.AreEqual(boardUi.phaseRow, boardUi.openPhase.transform.parent);
+            Assert.AreEqual(boardUi.timingColumn, boardUi.playbackSpeed.transform.parent);
+            Assert.AreEqual(boardUi.timingColumn, boardUi.pauseBot.transform.parent);
+            var phone = Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(
+                Path.Combine(Path.GetDirectoryName(path), "dictionary_Phone.json"))).Dictionary;
+            var bind = type.GetMethod("BindTurnStatus", BindingFlags.NonPublic | BindingFlags.Instance);
             foreach (var lang in new[] { "zh-cn", "en-us" })
             {
+                foreach (var pair in phone.Entries[lang]) language.Index.Entries[lang][pair.Key] = pair.Value;
                 foreach (var pair in source.Entries[lang]) language.Index.Entries[lang][pair.Key] = pair.Value;
                 language.Index.cachedLang = lang;
                 LocalizeDictionary.ClearCache();
+                foreach (bool enabled in new[] { false, true, false })
+                {
+                    boardUi.phaseRow.gameObject.SetActive(!enabled);
+                    int clicks = 0;
+                    System.Action click = enabled ? () => clicks++ : null;
+                    bind.Invoke(boardUi, new object[] { 2, 1, 2, "Chain 2", click, null });
+                    Assert.IsTrue(boardUi.phaseRow.gameObject.activeSelf);
+                    var button = boardUi.openPhase;
+                    Assert.AreEqual(enabled, button.Text.raycastTarget);
+                    Assert.AreEqual(enabled, button.Validator.IsButtonValid());
+                    boardUi.Notify(button.optionID);
+                    Assert.AreEqual(enabled ? 1 : 0, clicks);
+                    Assert.AreEqual(enabled, button.Text.text.Contains("["));
+                    Assert.AreEqual(enabled, button.Text.text.Contains("]"));
+                    StringAssert.Contains(phone.Entries[lang]["phone_duel_p2"], button.Text.text);
+                    StringAssert.Contains(lang == "zh-cn" ? "主要阶段1" : "Main Phase 1", button.Text.text);
+                }
                 string Ask(uint n) => (string)choice.Invoke(null, new object[] { (41350417u << 4) | n });
                 StringAssert.Contains(lang == "zh-cn" ? "特殊召唤" : "Special Summon", Ask(1));
                 StringAssert.Contains(lang == "zh-cn" ? "加入手牌" : "to your hand", Ask(2));
@@ -981,6 +1033,7 @@ public sealed class DuelCanvasPrefabChecks
         }
         finally
         {
+            scr_System_CentralControl.current = previousControl;
             instance.SetValue(null, old);
             cache.SetValue(null, previousCache);
             Object.DestroyImmediate(tile);
@@ -1021,6 +1074,27 @@ public sealed class DuelCanvasPrefabChecks
         var empty = System.Array.Empty<uint>();
         using var host = new OcgDuelHost(73, new[] { main, main }, new[] { empty, empty },
             1, false, false, startHand: 1, topCards: new[] { empty, new[] { curtain } });
+        const BindingFlags controls = BindingFlags.NonPublic | BindingFlags.Instance;
+        var canvas = typeof(scr_Menu_DuelCanvas);
+        var paused = canvas.GetField("pausedBot", controls);
+        var actions = canvas.GetMethod("BindMatchActions", controls);
+        foreach (bool transient in new[] { false, true, false })
+        {
+            host.Transient = transient;
+            board.matchActionsRow.gameObject.SetActive(false);
+            actions.Invoke(board, new object[] { host });
+            Assert.IsTrue(board.matchActionsRow.gameObject.activeSelf);
+            Assert.IsTrue(board.debugToggle.gameObject.activeSelf && board.debugToggle.Validator.IsButtonValid());
+            Assert.IsTrue(board.leave.gameObject.activeSelf && board.leave.Validator.IsButtonValid());
+            Assert.AreEqual(!transient, board.matchBack.gameObject.activeSelf);
+        }
+        float speed = board.animationSettings.Speed;
+        canvas.GetMethod("BindPlaybackControls", controls).Invoke(board, new object[] { host });
+        board.Notify(board.pauseBot.optionID);
+        Assert.AreSame(host, paused.GetValue(board));
+        Assert.AreEqual(speed, board.animationSettings.Speed);
+        board.Notify(board.pauseBot.optionID);
+        Assert.IsNull(paused.GetValue(board));
         host.Step();
         for (int i = 0; i < 16 && !host.Finished; ++i)
         {

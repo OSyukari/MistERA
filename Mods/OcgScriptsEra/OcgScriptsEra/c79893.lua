@@ -112,6 +112,7 @@ function c79893.sprop(e,tp,eg,ep,ev,re,r,rp)
 	end
 	c:AddCounter(COUNTER_MADMACHINE_CASTLE,1)
 	for tc in aux.Next(g) do
+		Era.GrantTouch(tc,true)
 		Era.SetAroused(tc,c,nil,tc:IsSetCard(SET_MAD_MACHINE),doer)
 	end
 	if #g>0 then

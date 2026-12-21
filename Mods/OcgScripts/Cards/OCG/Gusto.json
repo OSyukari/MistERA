@@ -1,0 +1,504 @@
+{
+  "Cards": {
+    "modules": {
+      "Gusto": {
+        "order": 822,
+        "data": [
+          {
+            "id": 336369,
+            "ocgId": 336369,
+            "category": 262656,
+            "name": "Gusto Squirro",
+            "type": "Effect Monster",
+            "race": "Thunder",
+            "attribute": "WIND",
+            "atk": 0,
+            "def": 1800,
+            "level": 2,
+            "tuner": true,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 581014,
+            "ocgId": 581014,
+            "category": 263424,
+            "name": "Daigusto Emeral",
+            "type": "XYZ Monster",
+            "race": "Rock",
+            "attribute": "WIND",
+            "atk": 1800,
+            "def": 800,
+            "level": 4,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 1187243,
+            "ocgId": 1187243,
+            "eraocgId": 61817,
+            "category": 33817088,
+            "name": "Tailwind of Gusto",
+            "type": "Spell Card",
+            "race": "Equip",
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 2766877,
+            "ocgId": 2766877,
+            "category": 2129920,
+            "name": "Daigusto Phoenix",
+            "type": "XYZ Monster",
+            "race": "Pyro",
+            "attribute": "WIND",
+            "atk": 1500,
+            "def": 1100,
+            "level": 2,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "abilities": []
+          },
+          {
+            "id": 8414337,
+            "ocgId": 8414337,
+            "name": "Dust Storm of Gusto",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 9837195,
+            "ocgId": 9837195,
+            "category": -2147483616,
+            "name": "Musto, Oracle of Gusto",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1800,
+            "def": 900,
+            "level": 4,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 9897998,
+            "ocgId": 9897998,
+            "category": 3408384,
+            "name": "Gusto Codor",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 1000,
+            "def": 400,
+            "level": 3,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 10755984,
+            "ocgId": 10755984,
+            "category": 2097159,
+            "name": "Daigusto Eguls",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 2600,
+            "def": 1800,
+            "level": 7,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 27944249,
+            "ocgId": 27944249,
+            "category": 262144,
+            "name": "Windaar, Sage of Gusto",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 2000,
+            "def": 1000,
+            "level": 6,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 28066831,
+            "ocgId": 28066831,
+            "category": 262148,
+            "name": "Gusto Thunbolt",
+            "type": "Effect Monster",
+            "race": "Thunder",
+            "attribute": "WIND",
+            "atk": 1500,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 29552709,
+            "ocgId": 29552709,
+            "eraocgId": 41817,
+            "category": 16778240,
+            "eraSourceLinks": [
+              1817
+            ],
+            "name": "Daigusto Sphreez",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 2000,
+            "def": 1300,
+            "level": 6,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 34109611,
+            "ocgId": 34109611,
+            "category": 8192,
+            "name": "Daigusto Falcos",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1400,
+            "def": 1200,
+            "level": 4,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 36331074,
+            "ocgId": 36331074,
+            "eraocgId": 1817,
+            "category": 4128,
+            "name": "Reeze, Whirlwind of Gusto",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1900,
+            "def": 1400,
+            "level": 5,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 42082363,
+            "ocgId": 42082363,
+            "eraocgId": 26151,
+            "category": 262144,
+            "name": "Gusto Griffin",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 800,
+            "def": 300,
+            "level": 2,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 46044841,
+            "ocgId": 46044841,
+            "category": 262144,
+            "name": "Gusto Falco",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 600,
+            "def": 1400,
+            "level": 2,
+            "tuner": true,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 54455435,
+            "ocgId": 54455435,
+            "eraocgId": 1815,
+            "category": 262144,
+            "name": "Winda, Priestess of Gusto",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1000,
+            "def": 400,
+            "level": 2,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 65277087,
+            "ocgId": 65277087,
+            "eraocgId": 26150,
+            "category": 262144,
+            "name": "Gusto Gulldo",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 500,
+            "def": 500,
+            "level": 3,
+            "tuner": true,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 71175527,
+            "ocgId": 71175527,
+            "eraocgId": 1818,
+            "category": 262144,
+            "name": "Pilica, Descendant of Gusto",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1000,
+            "def": 1500,
+            "level": 3,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 72439556,
+            "ocgId": 72439556,
+            "eraocgId": 1819,
+            "category": 262144,
+            "name": "Kamui, Hope of Gusto",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 200,
+            "def": 1000,
+            "level": 2,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 76937326,
+            "ocgId": 76937326,
+            "eraocgId": 41818,
+            "category": 570687488,
+            "eraSourceLinks": [
+              1818
+            ],
+            "name": "Daigusto Laplampilica",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1900,
+            "def": 2600,
+            "level": 6,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 82422049,
+            "ocgId": 82422049,
+            "category": 263200,
+            "name": "Blessings for Gusto",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 83544697,
+            "ocgId": 83544697,
+            "category": 1026,
+            "name": "Contact with Gusto",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 84766279,
+            "ocgId": 84766279,
+            "eraocgId": 41815,
+            "category": 1026,
+            "eraSourceLinks": [
+              1815
+            ],
+            "name": "Daigusto Gulldos",
+            "type": "Synchro Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 2200,
+            "def": 800,
+            "level": 5,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 86277379,
+            "ocgId": 86277379,
+            "eraocgId": 26154,
+            "category": 262152,
+            "name": "Gusto Vedir",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 600,
+            "def": 1000,
+            "level": 3,
+            "tuner": true,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 91449144,
+            "ocgId": 91449144,
+            "eraocgId": 1816,
+            "category": 1280,
+            "name": "Caam, Serenity of Gusto",
+            "type": "Effect Monster",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 1700,
+            "def": 1100,
+            "level": 4,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 91662792,
+            "ocgId": 91662792,
+            "eraocgId": 26152,
+            "category": 262144,
+            "name": "Gusto Egul",
+            "type": "Effect Monster",
+            "race": "Winged Beast",
+            "attribute": "WIND",
+            "atk": 200,
+            "def": 400,
+            "level": 1,
+            "tuner": true,
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          },
+          {
+            "id": 91822647,
+            "ocgId": 91822647,
+            "category": 263168,
+            "name": "Whirlwind of Gusto",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Gusto"
+            ],
+            "archetype": "Gusto",
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -59,7 +59,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp,c)
 	local tg=e:GetLabelObject()
 	Duel.Release(tg,REASON_COST)
 	tg:DeleteGroup()
-	Era.Trigger(c,"light",c,0,Era.SexPatronDuelistDoer(tp,c))
+	Era.Trigger(c,"light",c,0,c)
 end
 function s.tdcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
@@ -79,6 +79,8 @@ function s.tdop(e,tp,eg,ep,ev,re,r,rp)
 		Duel.ShuffleDeck(tp)
 		Duel.BreakEffect()
 		Duel.Draw(tp,1,REASON_EFFECT)
+		local c=e:GetHandler()
+		Era.Trigger(c,"serve",c,0,c)
 	end
 end
 function s.hdtg(e,tp,eg,ep,ev,re,r,rp,chk)

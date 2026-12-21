@@ -244,6 +244,9 @@ namespace MistEra.Duels
             ? scr_System_Serializer.PresetPath
             : Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Presets"), "Decks");
 
+        public static bool Available => scr_System_CentralControl.current != null &&
+            !scr_System_CentralControl.current.isSafeMode && Current?.AllCards?.Count > 0;
+
         public static DeckCatalog Current
         {
             get

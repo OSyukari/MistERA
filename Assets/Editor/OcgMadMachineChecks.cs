@@ -697,11 +697,12 @@ Debug.ReloadFieldEnd()";
             return DefaultSelect(p);
         });
         Assert.IsTrue(act79840 && act79893);
-        Assert.AreEqual(7400, board.Players[0].LP, "79840 deals 500 on activate + 79841 deals 100 at End Phase = 600 total");
-        Assert.AreEqual(1, board.Players[1].Hand.Count, "79840 lets opponent draw 1");
+        Assert.AreEqual(7900, board.Players[0].LP, "Only the held 79841 deals 100 at End Phase.");
+        Assert.IsEmpty(board.Players[1].Hand, "A command must not grant a replacement draw.");
         Assert.AreEqual(1, CountSZone(board.Players[0], 79893));
         Assert.IsTrue(HasHit(hits, "duel:79893:castle", out _));
-        Assert.IsFalse(HasHit(hits, "duel:79840:control", out _), "The player pays the penalty. Only the opponent performs control.");
+        Assert.IsTrue(HasHit(hits, "duel:79840:control", out var command));
+        Assert.AreEqual(0, command.Seat);
     }
 
     [Test]

@@ -7,6 +7,7 @@ function s.gas(e,tp)
 	local c=e:GetHandler()
 	for tc in aux.Next(Duel.GetMatchingGroup(Card.IsFaceup,tp,LOCATION_MZONE,LOCATION_MZONE,nil)) do
 		if not tc:IsImmuneToEffect(e) then
+			Era.GrantTouch(tc,true)
 			Era.SetAroused(tc,c)
 			T.apply(c,tc,EFFECT_DISABLE)
 			T.apply(c,tc,EFFECT_DISABLE_EFFECT)

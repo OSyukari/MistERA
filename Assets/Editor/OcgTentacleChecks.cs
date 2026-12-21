@@ -194,7 +194,7 @@ aux.BeginPuzzle()";
             uint[] Read(string section) => preset[section].SelectMany(row => Enumerable.Repeat((uint)row["id"], (int)row["copies"])).ToArray();
             var main = Read("main");
             var extra = Read("extra");
-            Assert.AreEqual(40, main.Length);
+            EraCatalogChecks.CheckMainDeck(main.Length, "EraTentacle");
             Assert.AreEqual(15, extra.Length);
             var all = main.Concat(extra).Distinct().ToArray();
             Assert.AreEqual(28, all.Length);

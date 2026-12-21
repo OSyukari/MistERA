@@ -1038,6 +1038,8 @@ public partial class EvaluationPackage : I_ResultStorage
                 //Debug.Log($"sexcom! {targetCOM.ID} is psex ? {(pSex == null ? "null" : "exist")} variantID {(pSex == null ? "null" : pSex.COMVariantID)}");
                 if (targetCOM is COM_MadMachine machine)
                     ExecuteMadMachine(m, machine);
+                else if (targetCOM is COM_EraDuelPair pair)
+                    ExecuteEraDuelPair(m, pair);
                 else
                     Fuck_2(m,null, Doer, targetCOM, Receiver == null ? Doer : Receiver, pSex.isStrongPenetration || pSex.targetCOM.variants[pSex.COMVariantID].setForce, response);
                 if (pairDCFailed) ApplyFailedPenetrationRelationship(m);
@@ -1095,6 +1097,8 @@ public partial class EvaluationPackage : I_ResultStorage
                 int partner = entry.targetRef;
                 if (partner >= 0 && Package?.DuelProjection == true)
                     partner = scr_System_CampaignManager.current.FindInstanceByID(partner)?.SocialIdentity.RefID ?? partner;
+                else if (partner >= 0)
+                    partner = EraDuelTouch.MemoryPartner(partner);
                 var memInst2 = new MemInstance(new List<int>() { partner }, new List<string>() { "important" }, "", -1, -1, false, Memory_Response.Accept, att,
                     unawareReason != BodyInternal_Instance.UnawareReason.None ? entry.body.UnawareExperienceDesc : entry.body.FirstExperienceDesc);
                 var mem = entry.body.Owner.SocialIdentity.Memory.AddEntry(memInst2, new List<string>() { "important" }, -2, true);
@@ -1208,7 +1212,8 @@ public partial class EvaluationPackage : I_ResultStorage
         bool returnVal = true;
         int diceroll = Dice(1, 21, 0);
 
-        if (this.Doer.isTemporaryActor && !p.DuelProjection) forceSuccess = Memory_Response.Accept;
+        if (this.Doer.isTemporaryActor && !p.DuelProjection && !EraDuelTouch.IsGuest(this.Doer))
+            forceSuccess = Memory_Response.Accept;
 
         // A Doer acting on their own (no Master, or Master == Doer) at rate 100 ignores an injected Refuse. A
         // Master-ordered Doer at rate 100 (restrained/cannotRefuse/...) must still honor it, so it falls
@@ -2101,7 +2106,7 @@ public partial class EvaluationPackage : I_ResultStorage
         var responses = new List<KojoCollector>();
         if (targetCOM == null || Response < Memory_Response.Accept) return responses;
 
-        if (Doer != null && Doer.RefID != 0 &&
+        if (Doer != null && RelationshipManager.CanQueryKojo(Doer) &&
             (p.MachinePossession ? p.MachineVoice : Doer.Relationships.Personality)?.HasCommandKojo(targetCOM, VariantID, "_After") == true)
         {
             var kol = new KojoCollector(Doer, targetCOM.ID, "_After");
@@ -2109,7 +2114,8 @@ public partial class EvaluationPackage : I_ResultStorage
             var msg = Doer.Relationships.GetKOJOMessage_Suffix(kol, m);
             if (msg != null) responses.Add(msg);
         }
-        if (Receiver != null && Receiver != Doer && Receiver.RefID != 0 && Receiver.Relationships.Personality.HasCommandKojo(targetCOM, VariantID, "_After"))
+        if (Receiver != null && Receiver != Doer && RelationshipManager.CanQueryKojo(Receiver) &&
+            Receiver.Relationships.Personality.HasCommandKojo(targetCOM, VariantID, "_After"))
         {
             var kol = new KojoCollector(Receiver, targetCOM.ID, "_After");
             kol.LoadEP(this, Doer);
@@ -2895,7 +2901,8 @@ public partial class EvaluationPackage : I_ResultStorage
 
     public void ModRelationshipResult(MessageCollect m,Character_Relationship rel, RelationshipScoreType type, int value)
     {
-        if (Package?.DuelProjection == true && rel.Owner.RefID == rel.TargetID) return;
+        if (rel.Owner.RefID == rel.TargetID &&
+            (Package?.DuelProjection == true || EraDuelTouch.InvolvesGuest(DoerRef, ReceiverRef))) return;
         m.exp.AddRelations(rel.Owner.RefID, rel.TargetID, type, value);
         rel.ModRelationValue(type, value, true);
     }
@@ -2955,8 +2962,9 @@ public partial class EvaluationPackage : I_ResultStorage
     public static KojoCollector GetFirstExperienceKojo(DelayedExpLogging exp, EvaluationPackage ep, bool hasPermission, BodyInternal_Instance.UnawareReason unawareReason, ExperienceLog expLog)
     {
         var owner = exp.body.Owner;
+        if (owner == null || !RelationshipManager.CanQueryKojo(owner)) return null;
         var cls = exp.body.Base.sensitivityClassString;
-        if (owner == null || owner.RefID == 0 || cls == "") return null;
+        if (cls == "") return null;
         var partner = scr_System_CampaignManager.current.FindInstanceByID(exp.targetRef);
         var rel = partner == null ? null : owner.Relationships.FindRelationshipWith(partner);
 

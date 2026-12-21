@@ -324,6 +324,7 @@ public partial class EvaluationPackage
 
     bool LogPermissionKojo(Character_Trainable granter, Character_Trainable holder, string kojoID, PermissionGrantType grantType)
     {
+        if (!RelationshipManager.CanQueryKojo(granter, allowPlayer: true)) return false;
         var m = permissionKojoTarget ?? job?.m;
         var personality = granter.Relationships?.Personality;
         if (m == null || personality == null) return false;

@@ -22,7 +22,7 @@
             "def": 0,
             "level": 12,
             "specialOnly": true,
-            "desc": "Can only be Special Summoned from the Extra Deck by a card effect. You can only use each effect of \"Shadow-Fiend Almirabbit\" once per turn.\n① If this card is Special Summoned: You can Special Summon 1 \"Centur-Ion Legatia\" from either GY or banishment to your field. It becomes aroused.\n② You can banish this card from your GY; choose 1 non-aroused \"Beast Knight Primera\" you control. It becomes aroused until the end of this turn and gains 2 Xyz Materials.",
+            "desc": "Can only be Special Summoned from the Extra Deck by a card effect. You can only use each effect of \"Shadow-Fiend Almirabbit\" once per turn.\n① If this card is Special Summoned: You can Special Summon 1 \"Centur-Ion Legatia\" from either GY or banishment to your field. It becomes aroused.\n② You can banish this card from your GY; choose 1 non-aroused \"Beast Knight Primera\" you control. It becomes aroused until the end of this turn and gains 2 Xyz Materials.\nThe revived monster becomes Touchable. The target of ② becomes Touchable until the end of this turn.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
@@ -55,7 +55,7 @@
             "level": 12,
             "eraGender": "Female",
             "onceSpecial": true,
-            "desc": "2 Level 12 \"Centur-Ion\" monsters\nYou can only Special Summon \"Beast Knight Primera\" once per turn.\n① While your opponent controls a face-up male monster, this card is aroused.\n② During either Main Phase (Quick Effect): You can detach 2 materials from this card; destroy 1 monster your opponent controls. If this card was aroused when resolving this effect and you destroyed that monster, inflict damage to your opponent equal to its original ATK and give this card 2 Xyz Materials, even if that ATK was 0.",
+            "desc": "2 Level 12 \"Centur-Ion\" monsters\nYou can only Special Summon \"Beast Knight Primera\" once per turn.\n① While your opponent controls a face-up male monster, this card is aroused.\n② During either Main Phase (Quick Effect): You can detach 2 materials from this card; destroy 1 monster your opponent controls. If this card was aroused when resolving this effect and you destroyed that monster, inflict damage to your opponent equal to its original ATK and give this card 2 Xyz Materials, even if that ATK was 0.\nThis card is Touchable while ① applies.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -92,7 +92,7 @@
             "linkMarkers": 2,
             "eraGender": "Female",
             "onceSpecial": true,
-            "desc": "1 \"Centur-Ion Legatia\"\nYou can only Special Summon \"Magic Knight Trudea\" once per turn. You can only use each of its ① and ② effects once per turn.\n① If this card is Link Summoned: You can add 1 \"Emblema of Enslavement\" or 1 \"Indecenturion\" Spell/Trap from your Deck to your hand.\n② You can Tribute this card; Special Summon 1 \"Shadow-Fiend Almirabbit\" from your Extra Deck.\n③ This card is aroused while face-up in the Monster Zone.",
+            "desc": "1 \"Centur-Ion Legatia\"\nYou can only Special Summon \"Magic Knight Trudea\" once per turn. You can only use each of its ① and ② effects once per turn.\n① If this card is Link Summoned: You can add 1 \"Emblema of Enslavement\" or 1 \"Indecenturion\" Spell/Trap from your Deck to your hand.\n② You can Tribute this card; Special Summon 1 \"Shadow-Fiend Almirabbit\" from your Extra Deck.\n③ This card is aroused while face-up in the Monster Zone.\nThis card is Touchable while face-up in the Monster Zone.",
             "recipe": {
               "kind": "Link",
               "min": 1,
@@ -118,7 +118,7 @@
             "def": 0,
             "level": 12,
             "specialOnly": true,
-            "desc": "Can only be Special Summoned from the Extra Deck by a card effect. You can only use each effect of \"Shadow-Fiend Wyvern\" once per turn.\n① If this card becomes Xyz Material: You can Special Summon 1 \"Shadow-Fiend Token\" (Fiend/DARK/Level 12/ATK 0/DEF 0) to your opponent's field in Attack Position.\n② You can banish this card from your GY; choose 1 non-aroused \"Beast Knight Atriisade\" you control. It becomes aroused until the end of this turn and gains 2 Xyz Materials.",
+            "desc": "Can only be Special Summoned from the Extra Deck by a card effect. You can only use each effect of \"Shadow-Fiend Wyvern\" once per turn.\n① If this card becomes Xyz Material: You can Special Summon 1 \"Shadow-Fiend Token\" (Fiend/DARK/Level 12/ATK 0/DEF 0) to your opponent's field in Attack Position.\n② You can banish this card from your GY; choose 1 non-aroused \"Beast Knight Atriisade\" you control. It becomes aroused until the end of this turn and gains 2 Xyz Materials.\nThe target of ② becomes Touchable until the end of this turn.",
             "recipe": {
               "kind": "Synchro",
               "min": 2,
@@ -171,7 +171,7 @@
             "level": 12,
             "eraGender": "Female",
             "onceSpecial": true,
-            "desc": "2 Level 12 \"Centur-Ion\" monsters\nYou can only Special Summon \"Beast Knight Atriisade\" once per turn.\n① While your opponent controls a face-up male monster, this card is aroused.\n② At the start of your Battle Phase, if this card is aroused: You can double its ATK and give it 1 additional attack for each material it has, until the end of this turn.\n③ If this card would be destroyed, you can detach 1 material from it instead.",
+            "desc": "2 Level 12 \"Centur-Ion\" monsters\nYou can only Special Summon \"Beast Knight Atriisade\" once per turn.\n① While your opponent controls a face-up male monster, this card is aroused.\n② At the start of your Battle Phase, if this card is aroused: You can double its ATK and give it 1 additional attack for each material it has, until the end of this turn.\n③ If this card would be destroyed, you can detach 1 material from it instead.\nThis card is Touchable while ① applies.",
             "recipe": {
               "kind": "Xyz",
               "min": 2,
@@ -202,7 +202,7 @@
             "linkMarkers": 2,
             "eraGender": "Female",
             "onceSpecial": true,
-            "desc": "1 \"Centur-Ion Auxila\"\nYou can only Special Summon \"Magic Knight Chimerea\" once per turn. You can only use each of its ① and ② effects once per turn.\n① If this card is Link Summoned: You can Special Summon 1 \"Centur-Ion Auxila\" from either GY or banishment to your field. It becomes aroused.\n② You can Tribute this card; Special Summon 1 \"Shadow-Fiend Wyvern\" from your Extra Deck.\n③ This card is aroused while face-up in the Monster Zone.",
+            "desc": "1 \"Centur-Ion Auxila\"\nYou can only Special Summon \"Magic Knight Chimerea\" once per turn. You can only use each of its ① and ② effects once per turn.\n① If this card is Link Summoned: You can Special Summon 1 \"Centur-Ion Auxila\" from either GY or banishment to your field. It becomes aroused.\n② You can Tribute this card; Special Summon 1 \"Shadow-Fiend Wyvern\" from your Extra Deck.\n③ This card is aroused while face-up in the Monster Zone.\nThis card is Touchable while face-up in the Monster Zone. The revived monster becomes Touchable.",
             "recipe": {
               "kind": "Link",
               "min": 1,
@@ -222,7 +222,7 @@
               "E.R.A"
             ],
             "archetype": "Emblema",
-            "desc": "You can only use effect ② of \"Emblema of Enslavement\" once per turn.\n① Choose 1 face-up, non-aroused female monster on either field. It becomes aroused until the end of this turn. If it was your opponent's monster, draw 2 cards.\n② During your Main Phase, if this card is in your GY: You can banish 1 face-up female card from either Spell & Trap Zone, and if you do, add this card to your hand.",
+            "desc": "You can only use effect ② of \"Emblema of Enslavement\" once per turn.\n① Choose 1 face-up, non-aroused female monster on either field. It becomes aroused until the end of this turn. If it was your opponent's monster, draw 2 cards.\n② During your Main Phase, if this card is in your GY: You can banish 1 face-up female card from either Spell & Trap Zone, and if you do, add this card to your hand.\nThe branded monster becomes Touchable until the end of this turn.",
             "abilities": []
           },
           {

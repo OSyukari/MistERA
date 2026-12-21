@@ -3,6 +3,7 @@ using System.IO;
 using System.Reflection;
 using System.Collections.Generic;
 using MistEra.Duels;
+using MistEra.Duels.Ocg;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using Kind = MistEra.Duels.EraDuelSave.Kind;
@@ -940,17 +941,19 @@ public static class EraPracticeChecks
     [Test]
     public static void DuelSetupMemoryAndControls()
     {
+        Assert.IsFalse(DuelSession.CanStartMatch(false, false, 1), "A selected deck cannot fall back to legacy play.");
+        Assert.IsFalse(DuelSession.CanStartMatch(false, true, 1));
+        Assert.IsFalse(DuelSession.CanStartMatch(true, true, 0));
+        Assert.IsTrue(DuelSession.CanStartMatch(true, false, 0));
+        Assert.IsTrue(DuelSession.CanStartMatch(true, true, 1));
+        CheckCampaignDeckKeys();
         EraSaveChecks.CheckSetupControls();
-        var first = EraDuelHost.LoadDeck("EraGoblin");
-        var second = EraDuelHost.LoadDeck("EraMachines");
-        CheckCampaignDeckKeys(
-            new EraDuelHost(first, first, new EraDuelRoster(), "Default/EraGoblin", "Default/EraGoblin"),
-            new EraDuelHost(second, first, new EraDuelRoster(), "Default/EraMachines", "Default/EraGoblin", true, false));
     }
 
     static void CheckSetupMemory(System.Action reload)
     {
         var player = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+        player.FirstName = player.MiddleName = player.LastName = string.Empty;
         try
         {
             var practice = new scr_Menu_DuelCanvas.DuelSetupConfig { practice = true };
@@ -1007,6 +1010,7 @@ public static class EraPracticeChecks
     static void CheckDuelEntryPoints(scr_System_CampaignManager campaign, Dictionary<int, Character_Trainable> actors)
     {
         var player = actors[0];
+        player.FirstName = player.MiddleName = player.LastName = string.Empty;
         var session = new DuelSession();
         var phone = new scr_Menu_DuelCanvas.DuelSetupConfig();
         var dialogue = new scr_Menu_DuelCanvas.DuelSetupConfig { opponent = actors[42] };
@@ -1097,11 +1101,12 @@ public static class EraPracticeChecks
         }
     }
 
-    static void CheckCampaignDeckKeys(EraDuelHost manual, EraDuelHost practice)
+    static void CheckCampaignDeckKeys()
     {
         var root = new UnityEngine.GameObject("Duel deck key checks");
         root.SetActive(false);
         var previousCampaign = scr_System_CampaignManager.current;
+        var previousControl = scr_System_CentralControl.current;
         try
         {
             var campaign = root.AddComponent<scr_System_CampaignManager>();
@@ -1114,12 +1119,28 @@ public static class EraPracticeChecks
                 Call("SaveDuelState", state);
                 return state;
             }
-            Call("SetDuelHost", manual);
-            Assert.AreEqual(manual.Save.firstModule, Capture().LastPlayerDeckKey);
-            Call("SetDuelHost", null);
-            Call("SetDuelHost", practice);
-            Assert.AreSame(practice.Save, Capture().ActiveDuel);
-            Call("SetDuelHost", null);
+            scr_System_CampaignManager.current = campaign;
+            OcgLibrary.InitializeDefault(Path.Combine(Directory.GetParent(UnityEngine.Application.dataPath).FullName, "Data"));
+            var main = Enumerable.Repeat(46986414u, 10).ToArray();
+            OcgDuelHost Start(bool practice)
+            {
+                var host = new OcgDuelHost(42, new[] { main, main }, new[] { new uint[0], new uint[0] }, 0, false, false)
+                {
+                    Practice = practice,
+                    FirstModule = practice ? "Custom/Practice" : "Custom/Match",
+                    SecondModule = practice ? "Custom/Bot" : "Custom/Opponent"
+                };
+                typeof(scr_System_CampaignManager).GetMethod("SetOcgDuelHost", flags)
+                    .Invoke(campaign, new object[] { host, new EraDuelRoster() });
+                host.Advance();
+                Assert.IsTrue(host.AwaitingHuman, host.Error);
+                return host;
+            }
+            using var manual = Start(false);
+            Assert.AreEqual(manual.FirstModule, Capture().LastPlayerDeckKey);
+            using var practiceHost = Start(true);
+            Assert.IsTrue(Capture().ActiveOcgDuel.practice);
+            Assert.IsNull(Capture().ActiveDuel);
             var saved = JsonConvert.SerializeObject(Capture());
             Call("LoadDuelState", null);
             Assert.IsNull(Capture().LastPlayerDeckKey);
@@ -1127,12 +1148,23 @@ public static class EraPracticeChecks
             Call("LoadDuelState", JsonConvert.DeserializeObject<scr_System_CampaignManager_Serializable>(saved));
             var loaded = Capture();
             Assert.IsNull(loaded.ActiveDuel);
-            Assert.AreEqual(practice.Save.firstModule, loaded.LastPlayerDeckKey);
-            Assert.AreEqual(practice.Save.secondModule, loaded.LastOpponentDeckKey);
+            Assert.AreEqual(practiceHost.FirstModule, loaded.LastPlayerDeckKey);
+            Assert.AreEqual(practiceHost.SecondModule, loaded.LastOpponentDeckKey);
+            Assert.AreEqual(manual.SecondModule, loaded.LastMatchOpponentDeckKey);
+            typeof(scr_System_CampaignManager).GetMethod("RestoreActiveOcgDuel", flags).Invoke(campaign, null);
+            var restored = (OcgDuelHost)typeof(scr_System_CampaignManager)
+                .GetProperty("ActiveOcgDuelHost", flags).GetValue(campaign);
+            Assert.IsNotNull(restored);
+            Assert.IsFalse(restored.RestoreFailed);
+            Assert.IsTrue(restored.AwaitingHuman);
+            Assert.AreEqual(practiceHost.FirstModule, Capture().ActiveOcgDuel.firstModule);
             Call("LoadDuelState", JsonConvert.DeserializeObject<scr_System_CampaignManager_Serializable>("{}"));
             Assert.IsNull(Capture().LastPlayerDeckKey);
             Assert.IsNull(Capture().LastOpponentDeckKey);
             scr_System_CampaignManager.current = campaign;
+            // The setup fixture uses bare characters without a body or gender definitions.
+            scr_System_CentralControl.current = root.AddComponent<scr_System_CentralControl>();
+            scr_System_CentralControl.current._SafeMode = true;
             CheckPracticeBotRoster(campaign, state => Call("LoadDuelState", state));
             Call("LoadDuelState", null);
             CheckSetupMemory(() =>
@@ -1144,6 +1176,7 @@ public static class EraPracticeChecks
         }
         finally
         {
+            scr_System_CentralControl.current = previousControl;
             scr_System_CampaignManager.current = previousCampaign;
             UnityEngine.Object.DestroyImmediate(root);
         }
@@ -1174,7 +1207,7 @@ public static class EraPracticeChecks
         Assert.IsTrue(host.Save.practice);
         Assert.IsFalse(host.DarkDuel);
         Assert.IsFalse(host.Save.reflectExperience);
-        CheckCampaignDeckKeys(manual, host);
+        CheckCampaignDeckKeys();
         CheckCanvas(host, true);
         Assert.IsFalse(host.Board().Any(x => x.label.StartsWith("P2 · Hand · #") ||
             x.label.StartsWith("P2 · ExtraDeck · #")));

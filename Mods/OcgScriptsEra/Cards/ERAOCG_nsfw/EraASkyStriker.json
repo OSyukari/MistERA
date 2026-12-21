@@ -269,7 +269,7 @@
               "E.R.A"
             ],
             "archetype": "ASkyStriker",
-            "desc": "If you control an \"A-Sky Striker Ace\" monster, you can activate this card from your hand. (1) Equip this card to 1 face-up Female monster your opponent controls. It cannot be destroyed by battle, its effects are negated, it cannot change its battle position, cannot be used as Fusion, Synchro, Xyz, or Link Material, and cannot declare an attack.",
+            "desc": "If you control an \"A-Sky Striker Ace\" monster, you can activate this card from your hand. (1) Equip this card to 1 face-up Female monster your opponent controls. It cannot be destroyed by battle, its effects are negated, it cannot change its battle position, cannot be used as Fusion, Synchro, Xyz, or Link Material, and cannot declare an attack.\nThe equipped monster is Touchable while equipped.",
             "abilities": []
           },
           {

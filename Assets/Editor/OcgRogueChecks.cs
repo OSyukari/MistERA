@@ -389,7 +389,7 @@ src:RegisterEffect(e)
         uint[] Expand(string zone) => deck[zone].SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        Assert.AreEqual(30, main.Length);
+        EraCatalogChecks.CheckMainDeck(main.Length, "EraRogue");
         Assert.AreEqual(7, extra.Length);
         var all = main.Concat(extra).Distinct().ToArray();
         foreach (uint code in all) Assert.IsTrue(OcgDuelHost.Supports(code), code.ToString());

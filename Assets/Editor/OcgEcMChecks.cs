@@ -415,7 +415,7 @@ Debug.ReloadFieldEnd()
                 else main.Add((uint)c.id);
             }
         }
-        Assert.GreaterOrEqual(main.Count, 40, "EraEcM main deck should have >= 40 cards");
+        EraCatalogChecks.CheckMainDeck(main.Count, "EraEcM");
         Assert.GreaterOrEqual(extra.Count, 3, "EraEcM extra deck should include 59694");
 
         EraCatalogChecks.Run();

@@ -77,9 +77,8 @@ function s.desop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,aux.TRUE,tp,0,LOCATION_ONFIELD,1,1,nil)
 	local tc=g:GetFirst()
 	if not tc then return end
-	local fem=Era.IsFemale(tc) and tc or Duel.GetMatchingGroup(Era.FemaleFilter,tp,LOCATION_MZONE,LOCATION_MZONE,nil):GetFirst()
-	if Duel.Destroy(tc,REASON_EFFECT)>0 and fem then
-		Era.Trigger(c,"dominate",fem,0,c)
+	if Duel.Destroy(tc,REASON_EFFECT)>0 then
+		-- JP ERB 42504 has no EROTIC_MOVE
 	end
 end
 function s.tktg(e,tp,eg,ep,ev,re,r,rp,chk)

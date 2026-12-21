@@ -384,7 +384,7 @@
               "E.R.A"
             ],
             "archetype": "Tentacle",
-            "desc": "Once per turn. If either field is Tentacle Palace, you can activate this card from your hand. ① When an opposing monster declares an attack: All face-up monsters become aroused and their effects are negated.",
+            "desc": "Once per turn. If either field is Tentacle Palace, you can activate this card from your hand. ① When an opposing monster declares an attack: All face-up monsters become aroused and their effects are negated.\nAffected monsters become Touchable until the end of this turn.",
             "abilities": []
           },
           {

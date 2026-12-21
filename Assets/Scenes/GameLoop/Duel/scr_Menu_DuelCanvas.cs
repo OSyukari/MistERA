@@ -120,8 +120,15 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     private void Open(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode)
     {
         ConfigureNavigation(from, setupPrefab, practiceMode);
-        // A global close removes the canvas from the stack. It is still a normal close.
-        onSelfExit = () => closing = true;
+        // NotifyClosed runs once on an explicit close, never on save/load teardown.
+        timedBoard = liveBoard && ocgHost is { Transient: false };
+        onSelfExit = () =>
+        {
+            closing = true;
+            if (timedBoard && !handingOver)
+                scr_System_CampaignManager.current.RegisterSceneUnloadActionCallback(
+                    () => AdvanceDuelMinute("step_away", null));
+        };
         if (!initialized) Initialize();
         Refresh();
     }
@@ -130,15 +137,26 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     public static void OpenDuel(scr_Menu from, scr_Menu_DuelSetup setupPrefab, DuelSetupConfig config)
     {
         var campaign = scr_System_CampaignManager.current;
-        if (campaign == null || !MistEra.Duels.EraDuelHost.Available) return;
+        if (campaign == null || TransitionPending || Session.TouchSuspended || !MistEra.Duels.DuelCatalog.Available) return;
         PrepareSession(campaign.Player, config);
-        bool live = duelPage == DuelPage.Match && duelHost != null && duelHost.Save.practice == config.practice;
+        bool live = duelPage == DuelPage.Match && ocgHost != null && ocgHost.Practice == config.practice;
         if (live) OpenBoard(from, setupPrefab, config.practice);
         else OpenSetup(from, setupPrefab, config.practice);
     }
 
+    internal static void ResumeTouchBoard(scr_Menu from, scr_Menu_DuelSetup setupPrefab)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        var host = campaign?.ActiveOcgDuelHost;
+        if (Session.TouchSuspended || host == null || host.Transient || host.Finished || host.RestoreFailed) return;
+        // Reattach after load without preparing a new opponent or changing the pending prompt.
+        Session.LoadDuelSession(campaign.Player);
+        if (ocgHost == host && duelPage == DuelPage.Match) OpenBoard(from, setupPrefab, host.Practice);
+    }
+
     public static void OpenBuilder(scr_Menu from, scr_Menu_DeckBuilder builderPrefab)
     {
+        if (Session.TouchSuspended) return;
         var builder = scr_System_SceneManager.current.LoadCanvasIntoScene(from, builderPrefab)
             .GetComponent<scr_Menu_DeckBuilder>();
         builder.Open(from, builderPrefab.prefab_Setup, false);
@@ -151,7 +169,59 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
         setup.Open(from, setupPrefab, practiceMode);
     }
 
-    private static void OpenBoard(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode)
+    private bool timedBoard;
+    private string exitAction;
+    private static Character_Trainable transitioningPlayer;
+    private static bool TransitionPending => transitioningPlayer != null &&
+        transitioningPlayer == scr_System_CampaignManager.current?.Player;
+
+    private static void AdvanceDuelMinute(string action, System.Action after)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        if (TransitionPending) return;
+        var player = campaign.Player;
+        transitioningPlayer = player;
+        try
+        {
+            ActionPackage_DuelTransition.Advance(campaign, DuelText(action).Trim());
+            campaign.StartCoroutine(WaitForRoom());
+        }
+        catch
+        {
+            transitioningPlayer = null;
+            throw;
+        }
+
+        System.Collections.IEnumerator WaitForRoom()
+        {
+            // An event, a question or the log can keep the update open. Let the
+            // normal room observers finish before replacing the duel canvas.
+            do
+            {
+                yield return null;
+                if (campaign != scr_System_CampaignManager.current || campaign.Player != player ||
+                    transitioningPlayer != player) yield break;
+            } while (scr_UpdateHandler.current.Lock || campaign.CurrentViewMode != ViewMode.View_Room);
+            transitioningPlayer = null;
+            after?.Invoke();
+        }
+    }
+
+    private static void OpenBoard(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode, bool starting = false)
+    {
+        var host = ocgHost;
+        if (host == null) return;
+        if (host.Transient) ShowBoard();
+        else AdvanceDuelMinute(starting ? "start" : "resume", ShowBoard);
+
+        void ShowBoard()
+        {
+            if (from == null || setupPrefab == null || ocgHost != host || Session.TouchSuspended) return;
+            LoadBoard(from, setupPrefab, practiceMode);
+        }
+    }
+
+    private static void LoadBoard(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode)
     {
         // Like the other duel canvases, the board fills the opener's parent anchor.
         var board = scr_System_SceneManager.current.LoadCanvasIntoScene(from, setupPrefab.prefab_Board)
@@ -164,14 +234,21 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     {
         var from = opener;
         HandOver();
-        OpenBoard(from, prefab_Setup, practice);
+        OpenBoard(from, prefab_Setup, practice, starting: true);
     }
 
     protected void SwitchToSetup()
     {
         var from = opener;
+        var setup = prefab_Setup;
+        bool practiceMode = practice;
         HandOver();
-        OpenSetup(from, prefab_Setup, practice);
+        if (timedBoard)
+            AdvanceDuelMinute(exitAction ?? "done", () =>
+            {
+                if (from != null && setup != null && ocgHost == null) OpenSetup(from, setup, practiceMode);
+            });
+        else OpenSetup(from, setup, practiceMode);
     }
 
     // A finished test hand duel hands back to the deck builder.

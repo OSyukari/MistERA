@@ -46,7 +46,8 @@ public class ActionPackage_DialogueEvent : ActionPackage
             tooltip.Add("ActionPackage_DialogueEvent preEvaluation: job is null");
             isValid = false;
         }
-        if (doer.Count < 1 || doer.Exists(x => x == null) || receiver.Count < 1 || receiver.Exists(x => x == null))
+        if (doer.Count < 1 || doer.Exists(x => x == null) ||
+            (receiver.Count < 1 && !(this is ActionPackage_DuelTransition)) || receiver.Exists(x => x == null))
         {
             tooltip.Add("ActionPackage_DialogueEvent preEvaluation: missing doer or receiver");
             isValid = false;
@@ -89,5 +90,41 @@ public class ActionPackage_DialogueEvent : ActionPackage
         copy.LoggedBegin = this.LoggedBegin;
         copy.CollectCopy(this);
         return copy;
+    }
+}
+
+// A board transition uses the dialogue minute, with no target or social interaction.
+// The player may already belong to the scene that prompted the pause.
+public sealed class ActionPackage_DuelTransition : ActionPackage_DialogueEvent
+{
+    public ActionPackage_DuelTransition() { }
+
+    public ActionPackage_DuelTransition(Job job, COM talk, string label) : base(job, talk, -1, label) { }
+
+    protected override ActionPackage CopyPackage()
+    {
+        var copy = new ActionPackage_DuelTransition(job, targetCOM, nameOverwrite);
+        copy.SetVariantID(validVariant);
+        copy.duration = duration;
+        copy.LoggedBegin = LoggedBegin;
+        copy.CollectCopy(this);
+        return copy;
+    }
+
+    internal static void Advance(scr_System_CampaignManager campaign, string label)
+    {
+        var player = campaign.Player;
+        var job = player.CurrentJob;
+        if (job == null || job.CanBeInterrupted)
+            job = campaign.FindJobInstanceByID(campaign.jobRef_playerCOM);
+        var talk = scr_System_Serializer.current.GetByNameOrID_COM(TalkCOMID);
+        if (job != null && talk != null)
+        {
+            if (player.CurrentJob != job) player.ChangeCurrentJob(job);
+            var action = new ActionPackage_DuelTransition(job, talk, label);
+            job.AddPackage(new List<ActionPackage> { action }, true);
+        }
+        else Debug.LogError("Duel transition missing the player job or talk command. Using the standard free update.");
+        campaign.FreeUpdate(-1, label);
     }
 }

@@ -33,6 +33,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	if #g>0 and Duel.SendtoHand(g,nil,REASON_EFFECT)>0 then
 		Duel.ConfirmCards(1-tp,g)
 		if tc and tc:IsRelateToEffect(e) and tc:IsFaceup() then
+			Era.GrantTouch(tc)
 			Era.AddAphrodisiacCounter(tc,c,1,c)
 			Era.SetAroused(tc,c,nil,false,c)
 			Era.Trigger(c,"prep",tc,1,c)

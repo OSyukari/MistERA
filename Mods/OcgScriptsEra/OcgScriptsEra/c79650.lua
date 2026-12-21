@@ -77,7 +77,10 @@ function s.shop(e,tp,eg,ep,ev,re,r,rp)
 		local e2=e1:Clone()
 		e2:SetCode(EFFECT_DISABLE_EFFECT)
 		ec:RegisterEffect(e2)
-		if shattered then Era.SetStatus(ec,ERA_FLAG_NAKED) end
+		if shattered then
+			Era.GrantTouch(ec)
+			Era.SetStatus(ec,ERA_FLAG_NAKED)
+		end
 		Era.Trigger(c,"glass_dress",ec,1,c)
 	end
 end

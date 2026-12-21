@@ -378,7 +378,7 @@
             "def": 1300,
             "level": 2,
             "eraGender": "Female",
-            "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：このカードが手札・墓地に存在し、自分フィールドに「狂逝の機械」カードが存在する場合に発動できる。\nこのカードを特殊召喚する。この効果で特殊召喚したこのカードは、素材不可を持つ。\n②：このカードは攻撃誘導を持ち、このカードの戦闘で発生する自分への戦闘ダメージは０となる。\n③：自分・相手のバトルフェイズ開始時に発動できる、\n相手フィールド上の全ての牝性モンスターは攻撃回数が１回増え、攻撃表示になり、可能なら攻撃しなければならない。",
+            "desc": "You can only use ① once per turn.\n① If you control a “Freak Gear” card, you can Special Summon this card from your hand or GY. It cannot be used as material if Summoned this way.\n② This card draws attacks. You take no battle damage from battles involving it.\n③ At the start of either Battle Phase, you can arouse all opposing face-up female monsters and switch them to Attack Position. This turn they gain 1 additional attack and must attack if able.\nMonsters provoked by ③ become Touchable.",
             "abilities": [
               {
                 "id": "Deploy pawn",
@@ -1086,7 +1086,7 @@
             "def": 2400,
             "level": 6,
             "eraGender": "Female",
-            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分フィールド上に「狂逝の機械」カードが存在する時、手札から発動できる、\n自分の手札・デッキ、もしくは相手のデッキから牝モンスターを墓地に送りこのカードを手札から特殊召喚できる、\nその後フィールド上の性別を持つモンスター全てを発情させ媚薬カウンターを１つ置く。\nこの効果で発情した「狂逝の機械」モンスターは必ず攻撃できる。\n②：自分・相手メインフェイズに発動できる、このカードに媚薬カウンターを１つ置く、\nこの時媚薬カウンターが３つ以上あれば、媚薬カウンターを全て取り除きデッキから１枚カードをドローする。\n③：このカードがモンスターゾーンに存在する状態で、相手フィールド上に牝性モンスターが召喚・特殊召喚された時、\nそのモンスターを発情させ媚薬カウンターを１つ乗せる。",
+            "desc": "You can only use ① and ② once each per turn.\n① If you control a “Freak Gear” card, send 1 female monster from your hand or either Deck to the GY to Special Summon this card from your hand. Arouse all face-up monsters with a gender and place 1 Aphrodisiac Counter on each. Affected “Freak Gear” monsters can still attack.\n② During either Main Phase, place 1 Aphrodisiac Counter on this card. If it has 3 or more, remove them all and draw 1 card.\n③ When a female monster is Normal or Special Summoned to your opponent’s field, arouse it and place 1 Aphrodisiac Counter on it.\nMonsters aroused by the field-wide effect become Touchable until the end of this turn.",
             "abilities": [
               {
                 "id": "Infect",
@@ -1192,7 +1192,7 @@
                 }
               ]
             },
-            "desc": "「狂逝の機械」モンスター＋牝性モンスター2体\nこのカードは融合召喚及び以下の方法でもEXデッキから特殊召喚できる。\n自分・相手の墓地・除外された「狂逝の機械」モンスター１体と、\n自牝性モンスターを２体デッキに戻し、EXデッキから特殊召喚できる。\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが特殊召喚された時に発動できる、\n自分のデッキから「狂逝の機械」永続魔法・永続罠カード１枚を魔法・罠ゾーンに表側表示で置く。\n②：自分のターン中に相手のＬＰが１０００以下の時に発動できる。\n相手の場に相手プレイヤーを特殊召喚する。\nこの効果は、対象の相手プレイヤーに応じて失敗する場合がある。\nこの効果で特殊召喚された相手プレイヤーは、\n攻撃力・守備力は０となり、効果は無効にされ、素材にできず、全裸となり発情する。\n③：相手モンスターの攻撃宣言時、そのモンスターに媚薬カウンターを１つ乗せる。\nこの時、媚薬カウンターが３つ以上乗っていればその攻撃を無効にする。\n④：自分フィールド上に攻撃力５０００以上の「狂逝の機械」モンスターが存在する時、\n自分の表側表示の「狂逝の機械」魔法・罠カードは破壊されない。",
+            "desc": "1 “Freak Gear” monster + 2 female monsters\nYou can also Special Summon this card from the Extra Deck by shuffling those materials from either GY or face-up banishment into the Deck. You can only use ① and ② once each per turn.\n① If Special Summoned, you can place 1 “Freak Gear” Continuous Spell or Trap from your Deck face-up in your Spell & Trap Zone.\n② During your Main Phase, if your opponent has 1000 LP or less and a linked duelist, you can Special Summon their avatar to their field with 0 ATK/DEF and negated effects. It is naked, aroused and cannot be used as material.\n③ When an opposing monster declares an attack, place 1 Aphrodisiac Counter on it. If it has 3 or more, negate the attack.\n④ While you control a “Freak Gear” monster with at least 5000 ATK, face-up “Freak Gear” cards in your Spell & Trap Zone cannot be destroyed.\nThe avatar Summoned by ② becomes Touchable.",
             "abilities": [
               {
                 "id": "Place continuous card",
@@ -1417,7 +1417,7 @@
               "MadMachine",
               "E.R.A"
             ],
-            "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：このカードの発動時の効果処理として、自分フィールドか自分・相手の墓地の牝性モンスター１体まで選び除外する。\nその後除外したモンスターのレベルと同じ数の個別カウンターをこのカードに置く。\n②：自分フィールドの「狂逝の機械」モンスターが戦闘・効果で破壊される場合、\n代わりにこのカードの個別カウンターを1つ取り除くことができる。\n③：個別カウンターが８個以上乗ったこのカードが魔法＆罠ゾーンに存在する限り、\n自分の「狂逝の機械」モンスターが戦闘を行う場合、相手はダメージステップ終了時まで相手はカードの効果を発動できない。\n④：自分のレベル８以上の「狂逝の機械」モンスターが召喚、特殊召喚された時、\nフィールド上の全ての性別を持つモンスターを発情させ、媚薬カウンターを１つ置き、このカードに個別カウンターを１つ置く。\nこの効果で発情した「狂逝の機械」モンスターは必ず攻撃できる。",
+            "desc": "You can only use ① once per turn.\n① When activating this card, you can banish 1 female monster from your field or either GY and place Castle Counters on this card equal to its Level.\n② If a “Freak Gear” monster you control would be destroyed by battle or card effect, you can remove 1 Castle Counter instead.\n③ With at least 8 Castle Counters, your opponent cannot activate cards or effects when your “Freak Gear” monster battles until the end of the Damage Step.\n④ When you Normal or Special Summon a Level 8 or higher “Freak Gear” monster, arouse all face-up monsters with a gender and place 1 Aphrodisiac Counter on each. Affected “Freak Gear” monsters can still attack. Place 1 Castle Counter on this card.\nMonsters aroused by the field-wide effect become Touchable until the end of this turn.",
             "abilities": [
               {
                 "id": "Castle",
@@ -1654,7 +1654,7 @@
               "MadMachine",
               "E.R.A"
             ],
-            "desc": "このカード名の①②③の効果はそれぞれ１ターンに１度しか発動できない。\n①：自分・相手ターンにフィールド上の性別を持つモンスター１体を対象に発動できる。\nそのモンスターに媚薬カウンターを１つ乗せる。\nこの時、媚薬カウンターが３以上になればそのモンスターの効果を無効にし場の「狂逝の機械」モンスター全てに媚薬カウンターを１つ乗せる。\n②：自分・相手のバトルフェイズ開始時に発動できる、\nフィールド上の性別を持つモンスター全てに媚薬カウンターを１つ乗せ、発情させる。\n③：自分メインフェイズに手札のこのカードを墓地に送り発動できる、\n自分・相手のデッキ・ＥＸデッキから牝モンスター１体を効果を無効にして相手の場に特殊召喚する。\nこの効果で召喚されるのが牝モンスターの時、衣服は失われ、接触が可能となる。\nこの効果を発動したターン終了時まで相手は戦闘ダメージを受けない。",
+            "desc": "You can only use ①, ② and ③ once each per turn.\n① During either turn, target 1 face-up monster with a gender and place 1 Aphrodisiac Counter on it. If it has at least 3, negate its effects and place 1 Aphrodisiac Counter on each “Freak Gear” monster you control.\n② At the start of either Battle Phase, arouse all face-up monsters with a gender and place 1 Aphrodisiac Counter on each. Affected “Freak Gear” monsters can still attack.\n③ During your Main Phase, send this card from your hand to the GY to Special Summon 1 female monster from either Deck or Extra Deck to your opponent’s field, ignoring its Summoning conditions and negating its effects. Your opponent takes no battle damage this turn.\n④ Once per turn during your End Phase, generate 1 random Mind Control card in your opponent’s hand.\nMonsters aroused by the field-wide effect become Touchable until the end of this turn. The monster Summoned by ③ becomes Touchable.",
             "abilities": [
               {
                 "id": "Trap",

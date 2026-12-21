@@ -42,10 +42,17 @@ function s.operation(e,tp)
 	if not tc or not tc:IsRelateToEffect(e) or not tc:IsFaceup() then return end
 	if e:GetLabel()==1 then
 		if Duel.GetControl(tc,tp)>0 then
+			local gender=Era.BaseGender(tc)
+			if gender==ERA_GENDER_FEMALE or gender==ERA_GENDER_FUTANARI then
+				Era.GrantTouch(tc)
+			end
+			if not Era.IsFemale(tc) then return end
 			local actions={"take_oral","take_breast","take_ride"}
 			Era.Trigger(e:GetHandler(),actions[Duel.GetRandomNumber(1,3)],tc,3)
 		end
 	else
-		if Duel.ChangePosition(tc,POS_FACEDOWN_DEFENSE)>0 then Era.Trigger(e:GetHandler(),"flip",tc,3) end
+		if not tc:IsCanTurnSet() or tc:IsImmuneToEffect(e) then return end
+		if Era.IsFemale(tc) then Era.Trigger(e:GetHandler(),"flip",tc,3) end
+		Duel.ChangePosition(tc,POS_FACEDOWN_DEFENSE)
 	end
 end

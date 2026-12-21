@@ -16,6 +16,18 @@ def card(previous=None, source=None, overrides=None, era_info=(59775, None)):
                                        previous, source, overrides)
 
 
+class CatalogTypeTests(unittest.TestCase):
+    def test_monster_types_and_ritual_spell(self):
+        for flags, expected in ((0xA1, "Ritual Monster"), (0x81, "Ritual Monster"),
+                                (0x21, "Effect Monster"), (0x82, "Spell Card")):
+            with self.subTest(flags=hex(flags)):
+                row = ROW[:4] + (flags,) + ROW[5:]
+                exported = importer.build_catalog_card(1, row, "Example", {}, "", None, [], [])
+                self.assertEqual(exported["type"], expected)
+                if flags == 0x82:
+                    self.assertEqual(exported["race"], "Ritual")
+
+
 class EraSourceLinkTests(unittest.TestCase):
     def test_reimport_preserves_era_keywords_including_registered_tags(self):
         previous = {"tags": ["Shaddoll", "Ariel", "Flip"]}

@@ -59,7 +59,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp,c)
 	local tg=e:GetLabelObject()
 	Duel.Release(tg,REASON_COST)
 	tg:DeleteGroup()
-	Era.Trigger(c,"light",c,0,Era.SexPatronDuelistDoer(tp,c))
+	Era.Trigger(c,"light",c,0,c)
 end
 function s.eqtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 	local c=e:GetHandler()
@@ -133,6 +133,8 @@ function s.effop(e,tp,eg,ep,ev,re,r,rp)
 		if #g1>0 and #g2>0 then
 			g1:Merge(g2)
 			Duel.Destroy(g1,REASON_EFFECT)
+			local c=e:GetHandler()
+			Era.Trigger(c,"serve",c,0,c)
 		end
 	else
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
@@ -140,6 +142,8 @@ function s.effop(e,tp,eg,ep,ev,re,r,rp)
 		if #g>0 then
 			Duel.SendtoHand(g,nil,REASON_EFFECT)
 			Duel.ConfirmCards(1-tp,g)
+			local c=e:GetHandler()
+			Era.Trigger(c,"serve",c,0,c)
 		end
 	end
 end

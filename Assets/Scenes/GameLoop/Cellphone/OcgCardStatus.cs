@@ -180,6 +180,46 @@ public abstract partial class scr_Menu_DuelCanvas
         OcgInspection.Card(ocgHost, meta.seat, meta.location, meta.sequence, inspectedEffects, OcgViewer);
     }
 
+    private static bool TouchFieldPreview(OcgCardInfo card, byte location, bool presenting) =>
+        !presenting && card != null && card.FaceUp &&
+        (location == OcgLocation.MZone || location == OcgLocation.SZone);
+
+    private static (System.Action click, string hint) TouchBinding(bool isEditor, System.Action available)
+    {
+        if (!isEditor) return (null, "touch_wip");
+        return (available, available == null ? "touch_blocked" : "touch_hint");
+    }
+
+    private bool DrawTouchAction(OcgCardInfo card)
+    {
+        var display = BoardCanvas.cardInfo;
+        int slot = previewSlot;
+        var meta = (uint)slot < (uint)ocgSlotMeta.Count ? ocgSlotMeta[slot] : default;
+        bool visible = ReferenceEquals(meta.info, card) && TouchFieldPreview(card, meta.location, playbackHost != null)
+            && Session.HasTouchStatus(meta.seat, meta.location, meta.sequence);
+        display.SetTouchVisible(visible);
+        if (!visible) return false;
+
+        var panel = opener != null ? opener.GetComponentInParent<scr_Panel_SexComTarget>(true) : null;
+        var host = ocgHost;
+        long version = ocgBoardVersion;
+        bool Current() => panel != null && panel.isActiveAndEnabled && !closing && liveBoard &&
+            cardPage != null && cardPage.activeInHierarchy && cardCampaign.CurrentViewMode == ViewMode.View_Duel &&
+            playbackHost == null && ocgHost == host && ocgBoardVersion == version && previewSlot == slot &&
+            slot < ocgSlotMeta.Count && ReferenceEquals(ocgSlotMeta[slot].info, card);
+        void Begin()
+        {
+            // The displayed copy or human prompt may have changed since hover.
+            if (Current() && Session.TryBeginTouch(meta.seat, meta.location, meta.sequence, panel.ResumeTouchDuel))
+                StepAwayFromDuel();
+        }
+        bool editor = Application.isEditor;
+        bool ready = editor && Current() && Session.CanTouch(meta.seat, meta.location, meta.sequence);
+        var binding = TouchBinding(editor, ready ? Begin : (System.Action)null);
+        BindButton(null, display.touchButton, CoreLabel("touch"), binding.click, CoreLabel(binding.hint));
+        return true;
+    }
+
     private void DrawStatus(Transform root, OcgCardInfo card, OcgCardHints hints)
     {
         overlayLines.Clear();
@@ -198,6 +238,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (!overlayLines.Contains(compact)) overlayLines.Add(compact);
         }
 
+        if (DrawTouchAction(card)) Row("current", StatusText("touch"), "era");
         if (card != null)
         {
             if (card.Disabled) Row("current", BuilderText("live_negated"), "bad");

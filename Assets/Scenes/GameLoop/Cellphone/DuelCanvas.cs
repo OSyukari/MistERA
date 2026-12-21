@@ -37,7 +37,6 @@ public abstract partial class scr_Menu_DuelCanvas
     private void ClearCardPage()
     {
         CancelPlayback();
-        if (liveBoard) duelHost?.LeaveCombo();
         artwork.CancelPending();
         ReleaseBuilderGrid();
         ReleaseBuilderSearch();
@@ -77,13 +76,10 @@ public abstract partial class scr_Menu_DuelCanvas
     // Runs as the canvas is destroyed. A normal close also returns the room view.
     private void CloseCardPage(bool returnToRoom)
     {
-        duelHost?.StopPracticePlanning();
         // Leaving the board ends a test hand duel. It is never saved. Ending it from the board (EndDuel) has
         // already discarded it and reopened the builder.
         if (liveBoard && Session.DiscardTestDuel()) Session.builderResume = null;
         ResetLibraryFilters();
-        if (listenedHost != null) listenedHost.Changed -= RefreshDuel;
-        listenedHost = null;
         if (cardCampaign == null && cardPage == null) return;
         var campaign = cardCampaign;
         cardCampaign = null;
@@ -146,7 +142,7 @@ public abstract partial class scr_Menu_DuelCanvas
         yield return null;
         while (cardCampaign != null && cardCampaign.CurrentViewMode == ViewMode.View_Room &&
                scr_UpdateHandler.current.Lock) yield return null;
-        if (cardCampaign != null && cardCampaign.CurrentViewMode == ViewMode.View_Room)
+        if (!closing && !Session.TouchSuspended && cardCampaign != null && cardCampaign.CurrentViewMode == ViewMode.View_Room)
         {
             cardCampaign.ChangeCurrentViewMode(ViewMode.View_Duel);
             Refresh();
@@ -180,9 +176,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 cardCampaign.ChangeCurrentViewMode(ViewMode.View_Duel);
             }
             if (duelPlayer != cardCampaign.Player) LoadDuelSession(cardCampaign.Player);
-            if (!builder) ListenToHost();
-            bool match = !builder && duelPage == DuelPage.Match &&
-                (duelHost != null && duelHost.Save.practice == practice || OcgMatch);
+            bool match = !builder && duelPage == DuelPage.Match && OcgMatch;
             if (!builder && match != liveBoard)
             {
                 rendering = false;
@@ -281,14 +275,11 @@ public abstract partial class scr_Menu_DuelCanvas
         public void ShowCalculation(bool hasResults, string assumptions)
         {
             var phone = (scr_Menu_DuelCanvas)parent;
-            if (phone.calculatorRoute != null)
-                Show(CalcText("stop"), phone.calculatorHost.StopCombo);
-            else if (phone.calculating != null)
+            if (phone.calculating != null)
                 Show(CalculationLabel(0), phone.InvalidateComboRoutes, CalcText("cancel"));
             else
             {
-                bool ready = phone.calculatorReady && (phone.liveBoard ||
-                    (phone.learningDeck == null && phone.sampleHand.Count > 0));
+                bool ready = phone.calculatorReady && phone.learningDeck == null && phone.sampleHand.Count > 0;
                 Show(CalcText(hasResults ? "again" : "run"), ready ? phone.RequestCalculation : null,
                     CalcText(assumptions));
                 if (ready) phone.runOpening = control;
@@ -658,6 +649,7 @@ public abstract partial class scr_Menu_DuelCanvas
             info.detailsPane.gameObject.SetActive(hasPreview);
             if (!hasPreview)
             {
+                info.SetTouchVisible(false);
                 info.SetStatus(null, null);
                 return;
             }
@@ -1182,10 +1174,13 @@ public abstract partial class scr_Menu_DuelCanvas
         System.Action right = null, System.Action hover = null, string drag = null,
         System.Action<string> drop = null, Character_Trainable liveActor = null, string liveName = null,
         bool concealed = false, BoardTile preplaced = null, int deckCopies = 0, bool copiesMaxed = false,
-        int boardSlot = -1, System.Func<string> readArt = null, bool fixedArt = false, bool isSample = false)
+        int boardSlot = -1, System.Func<string> readArt = null, bool fixedArt = false, bool isSample = false,
+        bool showSetFace = false)
     {
         long mark = BuilderClock();
+#if DECK_PERF
         tileCalls++;
+#endif
         var entry = preplaced ?? TakeDirectTile(parent, liveBoard);
         var tile = entry.root;
         var input = entry.input;
@@ -1217,7 +1212,8 @@ public abstract partial class scr_Menu_DuelCanvas
         // The player view is updated in place, including its attribute and Tuner badge.
         bool same = entry != null && (!liveBoard || !portrait || entry.face == Face(card, actor, boardSlot)) &&
             card?.id != DeckCatalog.PlayerCardId && entry.card == card && entry.actor == actor && entry.caption == caption &&
-            entry.hidden == concealed && entry.portrait == portrait && entry.art == art &&
+            entry.hidden == concealed && (entry.view != null && entry.view.ShowingSetFace) == showSetFace &&
+            entry.portrait == portrait && entry.art == art &&
             !entry.artPending && !asyncArt;
         if (entry != null)
         {
@@ -1228,7 +1224,9 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             // A deck edit or banlist change can leave the card and artwork unchanged.
             entry.view?.SetDeckCopies(deckCopies, copiesMaxed);
+#if DECK_PERF
             tileReused++;
+#endif
             TileMark(ref mark, TileStep.Same);
             return tile;
         }
@@ -1248,7 +1246,8 @@ public abstract partial class scr_Menu_DuelCanvas
             TileMark(ref mark, TileStep.View);
             view.Rect.gameObject.SetActive(true);
             view.Artwork = artwork;
-            view.Bind(card, sprite, concealed ? artwork.Back() : null, fallbackBack, concealed, portrait);
+            view.BindTile(card, sprite, concealed || showSetFace ? artwork.Back() : null,
+                fallbackBack, concealed, portrait, showSetFace);
             TileMark(ref mark, TileStep.Bind);
             view.SetMotion(visible && !portrait && !asyncArt ? artwork.Video(artCard, art) : null);
             TileMark(ref mark, TileStep.Motion);

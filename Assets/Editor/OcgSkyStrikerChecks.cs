@@ -32,11 +32,12 @@ public static class OcgSkyStrikerChecks
     {
         string data = Path.Combine(Directory.GetParent(UnityEngine.Application.dataPath).FullName, "Data");
         OcgLibrary.InitializeDefault(data);
-        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(data, "Cards", "OCG", "SkyStriker.json")));
-        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(data, "Cards", "ERAOCG_nsfw", "EraASkyStriker.json")));
-        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(data, "Cards", "ERAOCG_nsfw", "EraGeneric.json")));
-        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(data, "Cards", "ERAOCG_nsfw", "EraGoblin.json")));
-        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(data, "Cards", "ERAOCG_original", "EraOriginalSkyStriker.json")));
+        string mods = Path.Combine(Directory.GetParent(data).FullName, "Mods");
+        string era = Path.Combine(mods, "OcgScriptsEra", "Cards");
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(mods, "OcgScripts", "Cards", "OCG", "SkyStriker.json")));
+        foreach (string module in new[] { "EraASkyStriker", "EraGeneric", "EraGoblin" })
+            OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(era, "ERAOCG_nsfw", module + ".json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(era, "ERAOCG_original", "EraOriginalSkyStriker.json")));
         OcgLibrary.ScriptError -= OnScriptError;
         OcgLibrary.ScriptError += OnScriptError;
         scriptErrors.Clear();
@@ -667,7 +668,7 @@ Debug.AddCard(39823,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
     {
         Init();
         string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
-        var era = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "Presets", "Decks", "ERAOCG", "EraASkyStriker.json")));
+        var era = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root, "Mods", "OcgScriptsEra", "Presets", "Decks", "ERAOCG", "EraASkyStriker.json")));
         var main = new List<uint>();
         var extra = new List<uint>();
         foreach (var x in (Newtonsoft.Json.Linq.JArray)era["main"])
@@ -682,7 +683,7 @@ Debug.AddCard(39823,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
             Assert.IsTrue(OcgDuelHost.Supports(id), "Unsupported extra card: " + id);
             for (int i = 0; i < n; i++) extra.Add(id);
         }
-        Assert.AreEqual(40, main.Count, "40 main");
+        EraCatalogChecks.CheckMainDeck(main.Count, "EraASkyStriker");
         Assert.AreEqual(15, extra.Count, "15 extra");
         var all = new List<uint>(main); all.AddRange(extra);
         var genders = OcgDuelHost.GenderTable(all, null);

@@ -1121,7 +1121,7 @@
               44001994
             ],
             "name": "Magician of Dark Chaos - Black Chaos",
-            "type": "Effect Monster",
+            "type": "Ritual Monster",
             "race": "Spellcaster",
             "attribute": "DARK",
             "atk": 2800,

@@ -45,8 +45,9 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	if not tc then return end
 	local isOpp=tc:IsControler(1-tp)
 	local doer=s.pickdoer(tp,e:GetHandler(),tc)
+	Era.GrantTouch(tc,true)
 	Era.SetAroused(tc,e:GetHandler(),RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,false,doer)
-	Era.Trigger(e:GetHandler(),"brand",tc,0,doer)
+	Era.Trigger(e:GetHandler(),"brand",tc,0,e:GetHandler())
 	if isOpp then
 		Duel.Draw(tp,2,REASON_EFFECT)
 	end

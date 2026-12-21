@@ -22,6 +22,8 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
     public scr_HoverableText statusUsage;
     public RectTransform statusControl;
     public scr_SelectableText statusToggle;
+    public RectTransform touchControl;
+    public scr_SelectableText touchButton;
 
     [Header("Details")]
     public RectTransform detailsPane;
@@ -53,6 +55,12 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
     private bool hasStatus;
     private string moreFormat;
     private System.Action<bool> bindToggle;
+
+    public void SetTouchVisible(bool visible)
+    {
+        touchButton.gameObject.SetActive(visible);
+        touchControl.gameObject.SetActive(visible);
+    }
 
     public void ResetStatus(string overflowFormat, System.Action<bool> bind)
     {

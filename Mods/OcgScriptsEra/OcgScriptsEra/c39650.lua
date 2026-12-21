@@ -100,6 +100,10 @@ function c39650.regop(e,tp,eg,ep,ev,re,r,rp)
 	if c:IsRelateToEffect(e) and Duel.SpecialSummon(c,0,tp,tp,false,false,POS_FACEUP_ATTACK)>0 then
 		local bg=eg:Filter(c39650.regfilter,nil,tp)
 		local gobCount=Duel.GetMatchingGroupCount(Era.IsGoblin,tp,LOCATION_MZONE,0,nil)
-		Era.Trigger(c,"regroup",bg,gobCount)
+		for tc in aux.Next(bg) do
+			if Era.IsFemale(tc) then
+				Era.Trigger(c,"regroup",tc,gobCount)
+			end
+		end
 	end
 end

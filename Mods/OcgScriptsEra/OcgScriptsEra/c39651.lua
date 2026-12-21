@@ -90,6 +90,9 @@ function c39651.recop(e,tp,eg,ep,ev,re,r,rp)
 	if #fg>0 then
 		Duel.Recover(tp,#fg*400,REASON_EFFECT)
 		local gobCount=Duel.GetMatchingGroupCount(function(c) return c:IsFaceup() and Era.IsGoblin(c) end,tp,LOCATION_MZONE,0,nil)
-		Era.Trigger(e:GetHandler(),"heal",fg,gobCount)
+		for tc in aux.Next(fg) do
+			Era.Trigger(e:GetHandler(),"heal",tc,gobCount)
+			Era.Trigger(e:GetHandler(),"heal_master",tc,300)
+		end
 	end
 end

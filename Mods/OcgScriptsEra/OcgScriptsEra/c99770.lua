@@ -41,6 +41,7 @@ function c99770.negcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.IsExistingMatchingCard(c99770.costfilter,tp,LOCATION_MZONE,0,1,nil) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE)
 	local g=Duel.SelectMatchingCard(tp,c99770.costfilter,tp,LOCATION_MZONE,0,1,1,nil)
+	e:SetLabelObject(g:GetFirst())
 	Duel.Release(g,REASON_COST)
 end
 function c99770.negtg(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -52,7 +53,9 @@ function c99770.negtg(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function c99770.negop(e,tp,eg,ep,ev,re,r,rp)
 	if not e:GetHandler():IsRelateToEffect(e) then return end
+	local tributed=e:GetLabelObject()
 	if Duel.NegateActivation(ev) and re:GetHandler():IsRelateToEffect(re) then
+		if tributed then Era.Trigger(e:GetHandler(),"negate",tributed,0,re:GetHandler()) end
 		Duel.Destroy(eg,REASON_EFFECT)
 	end
 end
@@ -87,7 +90,7 @@ function c99770.spop(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetReset(RESET_EVENT+RESETS_STANDARD)
 		tc:RegisterEffect(e2)
 		Duel.SpecialSummonComplete()
-		Era.Trigger(c,"reclaim",tc,0,c)
+		Era.GrantTouch(tc)
 	else
 		Duel.SpecialSummonComplete()
 	end

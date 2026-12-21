@@ -915,6 +915,19 @@ public class MessageCollect
         return lines;
     }
 
+    // Only use on an isolated AP collector. Climax dialogue shares After with notifications.
+    internal void FilterAPKojo(bool suppressMilestones)
+    {
+        messages_kojo.Clear();
+        messages_checks.RemoveAll(record => record is KojoCollector);
+        messages_before.RemoveAll(record => record is KojoCollector);
+        messages_results.RemoveAll(record => record is KojoCollector);
+        if (!suppressMilestones) return;
+        messages_kojo_after.Clear();
+        messages_after.RemoveAll(record => record is KojoCollector);
+        messages_exp.RemoveAll(record => record is KojoCollector);
+    }
+
     /// <summary>Drops every section not included in keep, before flushing.</summary>
     public void FilterSections(MessageCollectSections keep)
     {

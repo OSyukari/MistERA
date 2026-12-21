@@ -124,7 +124,11 @@ function c59740.revop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.SendtoGrave(g1,REASON_EFFECT)==3 then
 		if Duel.SpecialSummon(c,SUMMON_TYPE_FUSION,tp,tp,true,true,POS_FACEUP)>0 then
 			c:CompleteProcedure()
-			Era.Trigger(c,"revive",g1,#g1,c)
+			for tc in aux.Next(g1) do
+				if Era.IsFemale(tc) then
+					Era.Trigger(c,"revive",tc,0,c)
+				end
+			end
 		end
 	end
 end

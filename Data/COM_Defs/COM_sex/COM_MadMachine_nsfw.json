@@ -15,7 +15,7 @@
     "list": [
       {
         "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_madmachine_01","action":1,"channels":"V","toy":"madmachine_toy_probe","insertions":"","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_01_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_01_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_full_caress","timeScale":1,
         "comTags": ["sex","madmachine","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile"],
         "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
         "variants": [{"displayName":"com_sex_madmachine_01_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
@@ -39,7 +39,7 @@
       },
       {
         "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_madmachine_04","action":4,"channels":"CV","toy":"madmachine_toy_shaft","surfaceToy":"madmachine_toy_probe","insertions":"V","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_04_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_04_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_vaginal_assault","timeScale":1,
         "comTags": ["sex","madmachine","norepeat","no_masturbation","toy","penetration","forced","raped","experience_raped_nonpenile","naked"],
         "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
         "variants": [{"displayName":"com_sex_madmachine_04_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
@@ -47,7 +47,7 @@
       },
       {
         "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_madmachine_05","action":5,"channels":"CA","toy":"madmachine_toy_shaft","surfaceToy":"madmachine_toy_probe","insertions":"A","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_05_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_05_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_anal_assault","timeScale":1,
         "comTags": ["sex","madmachine","norepeat","no_masturbation","toy","penetration","forced","raped","experience_raped_nonpenile","naked"],
         "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
         "variants": [{"displayName":"com_sex_madmachine_05_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
@@ -87,7 +87,7 @@
       },
       {
         "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_madmachine_10","action":10,"channels":"CVABM","toy":"","insertions":"","strength":1,"pain":1,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_10_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_10_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_climax_ray","timeScale":1,
         "comTags": ["sex","madmachine","norepeat","no_masturbation","forced","raped","experience_raped_nonpenile"],
         "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
         "variants": [{"displayName":"com_sex_madmachine_10_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
@@ -127,7 +127,7 @@
       },
       {
         "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_madmachine_16","action":16,"channels":"M","toy":"","insertions":"","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_16_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_16_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_ingest","timeScale":1,
         "comTags": ["sex","madmachine","norepeat","no_masturbation","hypnotised"],
         "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
         "variants": [{"displayName":"com_sex_madmachine_16_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
@@ -143,7 +143,7 @@
       },
       {
         "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_madmachine_19","action":19,"channels":"BC","toy":"","insertions":"","strength":3,"pain":4,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_19_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_19_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_restraint_expose","timeScale":1,
         "comTags": ["sex","madmachine","norepeat","no_masturbation","forced","naked"],
         "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
         "variants": [{"displayName":"com_sex_madmachine_19_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
@@ -159,7 +159,7 @@
       },
       {
         "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_madmachine_21","action":21,"channels":"CVABM","toy":"madmachine_toy_harness","surfaceToy":"madmachine_toy_probe","insertions":"VA","strength":2.5,"pain":6,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_21_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_madmachine_21_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_living_part","timeScale":1,
         "comTags": ["sex","madmachine","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile","naked"],
         "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
         "variants": [{"displayName":"com_sex_madmachine_21_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],

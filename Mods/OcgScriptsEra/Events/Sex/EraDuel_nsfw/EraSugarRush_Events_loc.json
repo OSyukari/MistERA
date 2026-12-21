@@ -2,20 +2,42 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
-        "ed_79680_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的巧克力，身上的快乐指示物增至$duelCounters$个。",
-        "ed_79681_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的蜂蜜蛋糕，身上的快乐指示物增至$duelCounters$个。",
-        "ed_79682_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的黄油曲奇，身上的快乐指示物增至$duelCounters$个。",
-        "ed_99680_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的精酿可乐，身上的快乐指示物增至$duelCounters$个。",
-        "ed_99681_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的柠檬汽水，身上的快乐指示物增至$duelCounters$个。",
-        "ed_99682_sugar_drug_0": "$receiver.firstname$尝到了混有致幻剂的冰淇淋，身上的快乐指示物增至$duelCounters$个。"
+        "ed_79680_sugar_drug_0": "浓甜的致幻巧克力在$receiver.firstname$舌尖化开，滚烫的药效瞬间冲上脑海（快乐指示物：$duelCounters$）。$receiver.firstname$彻底无法抗拒点心带来的异常高扬感，双颊潮红地当众扯开衣襟与裙摆，颤抖着开始自慰起来。",
+        "ed_79680_sugar_drug_1": "神志飘飘欲仙的$receiver.firstname$一边狠命揉捏自己发烫挺立的乳头，一边把沾满淫水的手指塞进股间疯狂搓揉阴蒂，嘴里含糊哼喘着沉浸在迷幻快感里。",
+
+        "ed_79681_sugar_drug_0": "松软香甜的致幻蜂蜜蛋糕刚咽下喉咙，甜腻的春药毒雾便在$receiver.firstname$血管中炸开（快乐指示物：$duelCounters$）。$receiver.firstname$抗拒不了那股发疯般的高扬感，眼神迷离地张开双腿，忍不住伸手抚弄起自己的私处。",
+        "ed_79681_sugar_drug_1": "$receiver.firstname$呼吸愈发急促灼热，手指在湿滑的花唇与肿胀肉豆间来回猛刮，另一只手胡乱揉搓着丰满胸肉，在众人注视下娇喘连连地沉溺于自慰。",
+
+        "ed_79682_sugar_drug_0": "酥脆浓郁的致幻黄油曲奇刚入口，甜得发晕的快感毒流便席卷了$receiver.firstname$全身（快乐指示物：$duelCounters$）。$receiver.firstname$完全压抑不住点心引发的狂乱躁动，瘫软着身子扯下内裤，当场开始自慰。",
+        "ed_79682_sugar_drug_1": "强烈的迷药高扬感让$receiver.firstname$丢光了羞耻心，指尖沾着拉丝的爱液不断弹弄敏感阴蒂，酥胸剧烈起伏，喘息声一声比一声淫靡。",
+
+        "ed_99680_sugar_drug_0": "气泡炸裂的致幻精酿可乐顺着喉咙滑下，辛甜刺骨的兴奋感瞬间烧遍$receiver.firstname$全身神经（快乐指示物：$duelCounters$）。$receiver.firstname$根本抵挡不住饮品带来的高扬感，眼神涣散地把双手探向胸前与股间，开始忘我地自慰。",
+        "ed_99680_sugar_drug_1": "碳酸般的麻痒快感在血管里疯狂窜动，$receiver.firstname$用力拉扯着红肿乳尖，指节在湿透的私处飞快抽动摩擦，嘴角挂着晶亮唾液发出失神的浪叫。",
+
+        "ed_99681_sugar_drug_0": "酸甜冰爽的致幻柠檬汽水在$receiver.firstname$口中翻涌，尖锐而灼热的快感波涛顷刻冲垮理智（快乐指示物：$duelCounters$）。$receiver.firstname$抗拒不了这股发狂般的高扬感，颤抖着分开大腿，当众开始了自慰。",
+        "ed_99681_sugar_drug_1": "每一次气泡般的战栗都让$receiver.firstname$小腹发紧，她疯狂揉搓着发硬的乳头与湿滑充血的阴蒂，在迷醉的哼吟声中不断逼近高潮。",
+
+        "ed_99682_sugar_drug_0": "冰凉绵密的致幻冰淇淋融化在$receiver.firstname$唇齿间，冰火交织的诡异高扬感瞬间席卷全身（快乐指示物：$duelCounters$）。$receiver.firstname$再也按捺不住体内沸腾的淫欲，脸颊滚烫地掀开衣物，当场开始了自慰。",
+        "ed_99682_sugar_drug_1": "冷甜余韵反衬得体内的情欲愈发滚烫，$receiver.firstname$一边捏揉着因寒冷与兴奋而挺翘的乳尖，一边把湿淋淋的手指按在阴蒂上疯狂画圈搓弄，沉浸在迷幻绝顶中。"
       },
       "en-us": {
-        "ed_79680_sugar_drug_0": "$receiver.firstname$ tastes the drugged chocolate and now has $duelCounters$ Happy Counter(s).",
-        "ed_79681_sugar_drug_0": "$receiver.firstname$ tastes the drugged castella and now has $duelCounters$ Happy Counter(s).",
-        "ed_79682_sugar_drug_0": "$receiver.firstname$ tastes the drugged butter cookie and now has $duelCounters$ Happy Counter(s).",
-        "ed_99680_sugar_drug_0": "$receiver.firstname$ tastes the drugged craft cola and now has $duelCounters$ Happy Counter(s).",
-        "ed_99681_sugar_drug_0": "$receiver.firstname$ tastes the drugged lemon soda and now has $duelCounters$ Happy Counter(s).",
-        "ed_99682_sugar_drug_0": "$receiver.firstname$ tastes the drugged ice cream and now has $duelCounters$ Happy Counter(s)."
+        "ed_79680_sugar_drug_0": "Rich, drugged chocolate melts across $receiver.firstname$'s tongue, flooding her brain with scorching euphoria (Happy Counters: $duelCounters$). Unable to resist the unnatural high, $receiver.firstname$ flushes crimson, pulls her clothes aside in plain view, and begins masturbating.",
+        "ed_79680_sugar_drug_1": "Hazy and breathless, $receiver.firstname$ pinches her hot, stiff nipples with one hand while grinding juice-slicked fingers furiously against her clit, whining in a drugged daze.",
+
+        "ed_79681_sugar_drug_0": "Sweet, drugged castella goes down smoothly, detonating a syrupy wave of aphrodisiac haze through $receiver.firstname$'s veins (Happy Counters: $duelCounters$). Powerless against the frantic high, $receiver.firstname$ parts her legs with glazed eyes and starts touching herself.",
+        "ed_79681_sugar_drug_1": "$receiver.firstname$'s breathing turns ragged and hot as her fingers rub rapidly across her drenched folds and swollen clit while her other hand kneads her bare breasts, lost in shameless self-pleasure.",
+
+        "ed_79682_sugar_drug_0": "Buttery, drugged cookie crumbs melt in $receiver.firstname$'s mouth, sending a dizzying surge of chemical heat through every nerve (Happy Counters: $duelCounters$). Unable to fight the overwhelming high, $receiver.firstname$ tugs her panties down and begins masturbating on the spot.",
+        "ed_79682_sugar_drug_1": "Stripped of shame by the hallucinogenic rush, $receiver.firstname$ flicks her tender clit with sticky, love-juice-coated fingertips while her chest heaves with lewd, breathless moans.",
+
+        "ed_99680_sugar_drug_0": "Fizzy, drugged craft cola slides down $receiver.firstname$'s throat, igniting a sharp, electric high across her entire body (Happy Counters: $duelCounters$). Unable to resist the buzzing euphoria, $receiver.firstname$ loses focus and plunges both hands onto her breasts and crotch to masturbate.",
+        "ed_99680_sugar_drug_1": "Tingling pleasure fizzes through her blood like carbonation as $receiver.firstname$ tugs hard at her flushed nipples and strokes her soaked pussy in frantic strokes, drooling softly as she moans.",
+
+        "ed_99681_sugar_drug_0": "Tart, drugged lemon soda fizzes over $receiver.firstname$'s tongue, shattering her composure in a blinding rush of arousal (Happy Counters: $duelCounters$). Overcome by the dizzying high, $receiver.firstname$ spreads her trembling thighs and begins masturbating openly.",
+        "ed_99681_sugar_drug_1": "Every electric shiver tightens $receiver.firstname$'s lower belly as she rubs her stiff nipples and engorged clit faster and faster, panting toward a drugged climax.",
+
+        "ed_99682_sugar_drug_0": "Chilled, drugged ice cream melts between $receiver.firstname$'s lips, sending a bizarre fire-and-ice high racing through her veins (Happy Counters: $duelCounters$). Unable to hold back the boiling lust inside her, $receiver.firstname$ pushes her clothes apart with a burning face and begins masturbating.",
+        "ed_99682_sugar_drug_1": "The icy sweetness only makes her feverish body burn hotter; $receiver.firstname$ twists her erect, chilled nipples while swirling wet fingers relentlessly over her clit in a blissful, drugged haze."
       }
     }
   }

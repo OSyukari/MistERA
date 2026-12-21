@@ -55,6 +55,7 @@ function s.arop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,s.atrifilter,tp,LOCATION_MZONE,0,1,1,nil)
 	local tc=g:GetFirst()
 	if tc then
+		Era.GrantTouch(tc,true)
 		Era.SetAroused(tc,e:GetHandler(),RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,true,e:GetHandler())
 		Era.AddXyzMaterial(tc,tp,2)
 	end

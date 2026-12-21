@@ -6,12 +6,72 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79640"]},{"parameters":["appendStringEquals","duelTrigger","gag"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79640"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "gag"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOpponent"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79640_gag_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_restraint_expose","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_restraint_expose","1","false","false","skip","full"],"_comment_eraocg":"79640_封淫具・口球.ERB | Ｍ単発"},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79640_gag_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_mouth_toy",
+                "apSegmentLines": [
+                  "",
+                  "ed_79640_gag_1"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_mouth_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
+              }
+            ]
+          }
         ]
       },
       {
@@ -19,12 +79,75 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79640"]},{"parameters":["appendStringEquals","duelTrigger","break_duelist"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79640"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "break_duelist"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOpponent"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79640_break_duelist_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_forced_climax","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_forced_climax","1","false","false","skip","full"],"_comment_eraocg":"79640 M 3000"},{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_forced_climax","1","false","false","skip","full"],"_comment_eraocg":"79640 C 3000"},{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_forced_climax","1","false","false","skip","full"],"_comment_eraocg":"79640 V 3000"},{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_forced_climax","1","false","false","skip","full"],"_comment_eraocg":"79640 B 3000"},{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_forced_climax","1","false","false","skip","full"],"_comment_eraocg":"79640 A 3000"},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79640_break_duelist_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_assault",
+                "apSegmentLines": [
+                  "",
+                  "ed_79640_break_duelist_1",
+                  "ed_79640_break_duelist_2",
+                  "ed_79640_break_duelist_3",
+                  "ed_79640_break_duelist_4"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
+              }
+            ]
+          }
         ]
       },
       {
@@ -32,12 +155,72 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79641"]},{"parameters":["appendStringEquals","duelTrigger","milker"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79641"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "milker"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOpponent"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79641_milker_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_milker","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_milker","1","false","false","skip","full"],"_comment_eraocg":"79641_封淫具・搾乳器.ERB | Ｂ単発"},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79641_milker_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_breast_toy",
+                "apSegmentLines": [
+                  "",
+                  "ed_79641_milker_1"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_breast_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
+              }
+            ]
+          }
         ]
       },
       {
@@ -45,12 +228,72 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79642"]},{"parameters":["appendStringEquals","duelTrigger","clit_sucker"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79642"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "clit_sucker"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOpponent"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79642_clit_sucker_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_clit_sucker","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_clit_sucker","1","false","false","skip","full"],"_comment_eraocg":"79642_封淫具・吸豆弁.ERB | Ｃ単発"},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79642_clit_sucker_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_clit_toy",
+                "apSegmentLines": [
+                  "",
+                  "ed_79642_clit_sucker_1"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_clit_toy",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
+              }
+            ]
+          }
         ]
       },
       {
@@ -58,12 +301,72 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79643"]},{"parameters":["appendStringEquals","duelTrigger","vibrator"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79643"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "vibrator"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOpponent"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79643_vibrator_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_vibrator","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_vibrator","1","false","false","skip","full"],"_comment_eraocg":"79643_封淫具・雄怒竿.ERB | Ｖ単発"},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79643_vibrator_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_vaginal_assault",
+                "apSegmentLines": [
+                  "",
+                  "ed_79643_vibrator_1"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_vaginal_assault",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
+              }
+            ]
+          }
         ]
       },
       {
@@ -71,12 +374,72 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79644"]},{"parameters":["appendStringEquals","duelTrigger","anal_plug"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": ["appendStringEquals", "duelCardId", "79644"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "anal_plug"] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": ["receiver"],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": ["duelOpponent"],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79644_anal_plug_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_anal_plug","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_anal_plug","1","false","false","skip","full"],"_comment_eraocg":"79644_封淫具・菊八尾.ERB | Ａ単発"},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_79644_anal_plug_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_anal_assault",
+                "apSegmentLines": [
+                  "",
+                  "ed_79644_anal_plug_1"
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_anal_assault",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
+              }
+            ]
+          }
         ]
       }
     ]

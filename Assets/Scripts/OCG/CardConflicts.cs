@@ -308,16 +308,34 @@ namespace MistEra.Duels
             ScanRoot(deckRoot, catalog);
         }
 
+        // Use the original slot addresses even after IDs coalesce and copy numbers shift.
+        static void RemapCopies(JObject deck, JArray originalIds, JArray originalCopies,
+            int id, bool side, int start, int count, int destination)
+        {
+            if (originalIds == null || originalCopies == null || start == destination) return;
+            for (int i = 0; i < originalIds.Count && i < originalCopies.Count; i++)
+            {
+                if (!int.TryParse(originalIds[i].ToString(), out int source) || source != id ||
+                    !int.TryParse(originalCopies[i].ToString(), out int address)) continue;
+                long number = side ? -(long)address : address;
+                if (number <= start || number > start + count) continue;
+                int moved = destination + (int)number - start;
+                deck["signatureCopies"][i] = side ? -moved : moved;
+            }
+        }
+
         // Deleting a variant can combine it with existing printed copies, including
         // alternate print IDs. Use the draft reader's per-copy art choices and keep
         // each section's original order while coalescing those slots.
         static bool RestoreBase(JObject deck, Reference[] entries, int code, int baseId)
         {
             var before = entries.Length == 0 ? null : catalog.Preview(deck.ToString(Formatting.None));
+            var originalIds = deck["signatures"]?.DeepClone() as JArray;
+            var originalCopies = deck["signatureCopies"]?.DeepClone() as JArray;
             bool changed = RemapMetadata(deck, Array.Empty<Reference>(), code, baseId);
             if (changed)
             {
-                if (deck["signatures"] is JArray signatures) Deduplicate(signatures, true);
+                if (originalCopies == null && deck["signatures"] is JArray signatures) Deduplicate(signatures, true);
                 if ((deck["probability"] as JObject)?["categories"] is JArray categories)
                     foreach (var category in categories.OfType<JObject>())
                         if (category["ids"] is JArray ids) Deduplicate(ids, false);
@@ -346,6 +364,7 @@ namespace MistEra.Duels
                     if (!variant && (slot["uuid"] != null || catalog.ResolveBaseId(id) != baseId)) continue;
                     int count = (int)slot["copies"];
                     int start = variant ? edited : printed;
+                    RemapCopies(deck, originalIds, originalCopies, variant ? code : baseId, side, start, count, printed + edited);
                     for (int i = 0; i < count; i++)
                     {
                         var image = before.Art(variant ? code : baseId, start + i, side);
@@ -426,12 +445,11 @@ namespace MistEra.Duels
             bool changed = rows.Length > 0;
             if (oldCode != 0) codes[oldCode] = newCode;
             foreach (var row in rows) codes[row.before] = row.after;
-            foreach (var value in MetadataValues(deck).ToArray()) Remap(value);
-
-            if (!(deck["art"] is JObject choices)) return changed;
+            var originalCopies = deck["signatureCopies"]?.DeepClone() as JArray;
+            var choices = deck["art"] as JObject;
             foreach (var group in rows.GroupBy(row => (row.side, row.after)))
             {
-                if (!(choices[group.Key.side ? "side" : "main"] is JObject art)) continue;
+                var art = choices?[group.Key.side ? "side" : "main"] as JObject;
                 // Several variants can become one. Keep each copy's art in deck order,
                 // including any leading copies without an explicit art choice.
                 var combined = new JArray();
@@ -440,7 +458,8 @@ namespace MistEra.Duels
                 {
                     string key = source.Key.ToString(CultureInfo.InvariantCulture);
                     int count = source.Sum(row => row.count);
-                    if (art[key] is JArray images)
+                    RemapCopies(deck, deck["signatures"] as JArray, originalCopies, source.Key, group.Key.side, 0, count, offset);
+                    if (art?[key] is JArray images)
                     {
                         foreach (var image in images.Take(count))
                         {
@@ -453,6 +472,7 @@ namespace MistEra.Duels
                 }
                 if (combined.Count > 0) art[group.Key.after.ToString(CultureInfo.InvariantCulture)] = combined;
             }
+            foreach (var value in MetadataValues(deck).ToArray()) Remap(value);
             return changed;
 
             void Remap(JToken value)

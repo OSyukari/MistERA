@@ -135,7 +135,7 @@ Debug.SetPlayerInfo(1,8000,0,0)
         uint[] Expand(string zone) => deck[zone].SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        Assert.AreEqual(40, main.Length);
+        EraCatalogChecks.CheckMainDeck(main.Length, Module);
         Assert.AreEqual(15, extra.Length);
         var all = main.Concat(extra).Distinct().ToArray();
         foreach (uint code in all) Assert.IsTrue(OcgDuelHost.Supports(code), code.ToString());
@@ -189,7 +189,7 @@ public sealed class OcgSlavelswarmChecks : OcgSwarmEyesScenario
         side = Play(setup, tuner, tuner).Players[0];
         Assert.IsTrue(side.MZone.Any(c => c?.Code == boss));
         Assert.IsTrue(side.Removed.Any(c => c.Code == tuner));
-        Assert.IsTrue(events.Any(ev => ev.id == $"duel:{tuner}:transform" && ev.target == tuner));
+        AssertSingleTransformation(tuner);
     }
 
     [TestCase(39962, 59567)]
@@ -201,8 +201,45 @@ public sealed class OcgSlavelswarmChecks : OcgSwarmEyesScenario
         CollectionAssert.DoesNotContain(available, (uint)starter);
         var side = Play(setup + Add(39961, "HAND"), starter).Players[0];
         Assert.IsTrue(side.MZone.Any(c => c?.Code == boss));
-        Assert.IsTrue(events.Any(ev => ev.id == $"duel:{starter}:transform"));
+        AssertSingleTransformation(starter);
         if (starter == 39963) Assert.IsTrue(side.Hand.Any(c => c.Code == 128162));
+    }
+
+    void AssertSingleTransformation(int starter)
+    {
+        var notification = events.Single(ev => ev.id == $"duel:{starter}:transform");
+        Assert.AreEqual(starter, notification.actor);
+        Assert.AreEqual(starter, notification.target);
+    }
+
+    [TestCase(39960, 59565)]
+    [TestCase(39961, 59566)]
+    [TestCase(39962, 59567)]
+    [TestCase(39963, 59568)]
+    public void NegatedSummonPaysCostWithoutTransformation(int starter, int boss)
+    {
+        bool tuner = starter == 39960 || starter == 39961;
+        string setup = tuner
+            ? Add((uint)starter, "GRAVE") + Add(39962, "MZONE")
+            : Add((uint)starter, "MZONE") + Add(39961, "HAND");
+        setup += Add((uint)boss, "EXTRA") + "local blocker=" + Add(89631139, "MZONE", 1) + $@"
+local stop=Effect.CreateEffect(blocker)
+stop:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+stop:SetRange(LOCATION_MZONE)
+stop:SetCode(EVENT_CHAIN_SOLVING)
+stop:SetOperation(function(e,tp,eg,ep,ev,re)
+    if re:GetHandler():IsCode({starter}) and Duel.GetChainInfo(ev,CHAININFO_TRIGGERING_LOCATION)==LOCATION_MZONE then
+        Duel.NegateEffect(ev)
+    end
+end)
+blocker:RegisterEffect(stop)
+";
+        var side = Play(setup, tuner ? new[] { starter, starter } : new[] { starter }).Players[0];
+        // Denebola's separate leave-field effect recovers itself after the negated chain.
+        var destination = tuner ? side.Removed : starter == 39962 ? side.Hand : side.Grave;
+        Assert.IsTrue(destination.Any(c => c.Code == starter));
+        Assert.IsTrue(side.Extra.Any(c => c.Code == boss));
+        Assert.IsFalse(events.Any(ev => ev.id == $"duel:{starter}:transform" || ev.id == $"duel:{starter}:transform_other"));
     }
 
     [Test]

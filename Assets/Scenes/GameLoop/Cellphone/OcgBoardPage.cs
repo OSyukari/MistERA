@@ -186,11 +186,12 @@ public abstract partial class scr_Menu_DuelCanvas
 
     // Duels (Practice or NPC, normal or Dark) whose every card runs on the core use OcgDuelHost.
     private void ConfigureDuelists(Character_Trainable opponent, Dictionary<int, int> genders,
-        out int[] codes, out OcgLibrary.CardRow[] rows, out bool[] hasPenis)
+        out int[] codes, out OcgLibrary.CardRow[] rows, out bool[] hasPenis, out McDuelistStats[] mcStats)
     {
         codes = new int[2];
         rows = new OcgLibrary.CardRow[2];
         hasPenis = new bool[2];
+        mcStats = new McDuelistStats[2];
         for (int seat = 0; seat < 2; seat++)
         {
             var original = seat == 0 ? duelPlayer : opponent;
@@ -209,6 +210,11 @@ public abstract partial class scr_Menu_DuelCanvas
             int gender = OcgEraCards.GenderCode(EraDuelRoster.ExactGender(actor));
             if (gender != OcgEraCards.GenderNone) genders[code] = gender;
             hasPenis[seat] = actor.Body?.HasBodyTag("penis") == true;
+            mcStats[seat] = new McDuelistStats {
+                maxStamina = (int)(actor.Stats?.Stamina?.MaxValue ?? 0),
+                technique = actor.GetSkillLevel("skill_intimacy"),
+                sizeAttack = hasPenis[seat] ? DuelistCardStats.ForSize(actor.Body?.Size_P?.ID).attack : 0
+            };
             if (code != DeckCatalog.PlayerCardId && code != OcgDuelHost.DuelistAvatarSeat0 &&
                 code != OcgDuelHost.DuelistAvatarSeat1) continue;
             var card = new Card { id = code };
@@ -249,23 +255,19 @@ public abstract partial class scr_Menu_DuelCanvas
         int firstSeat = openingHand != null ? 0 : firstChoice == 2 ? Random.Range(0, 2) : firstChoice;
         var linkedGenders = duelRoster != null ? duelRoster.SnapshotGenderStrings() : null;
         var genders = OcgDuelHost.GenderTable(allCodes, linkedGenders);
-        ConfigureDuelists(opponent, genders, out var duelistCodes, out var rows, out var hasPenis);
+        ConfigureDuelists(opponent, genders, out var duelistCodes, out var rows, out var hasPenis, out var mcStats);
         var host = new OcgDuelHost((uint)Random.Range(1, int.MaxValue), mains, extras, firstSeat, false, true,
             genders: genders, dark: dark, duelistCodes: duelistCodes,
             startHands: openingHand != null ? new[] { openingSize, 5 } : null,
             topCards: openingHand != null ? new[] { openingHand, null } : null,
-            duelistRows: rows, duelistHasPenis: hasPenis)
+            duelistRows: rows, duelistHasPenis: hasPenis, mcStats: mcStats)
         {
             Practice = practice, Transient = openingHand != null,
             OpponentRefId = opponent?.RefID ?? -1, FirstModule = deckChoice[0], SecondModule = deckChoice[1], Art = art
         };
         // Practice setup's CPU strength button. The test hand opponent never acts.
         host.Level[1] = openingHand != null ? OcgBotLevel.Passive : practice ? PracticeBotLevel : OcgBotLevel.Medium;
-        ocgHost = host;
-        scr_System_CampaignManager.current.SetOcgDuelHost(host, duelRoster);    // saved and restored with the campaign
-        host.OpeningPending = true;
-        host.Step();        // to the first stop; the bot's actions are then paced by the board
-        return true;
+        return StartOcgHost(host);
     }
 
     // Starts a core duel against a raw tournament deck (seat 1) operated by the BOT, displaying its player name.
@@ -302,9 +304,9 @@ public abstract partial class scr_Menu_DuelCanvas
         int firstSeat = firstChoice == 2 ? Random.Range(0, 2) : firstChoice;
         var linkedGenders = duelRoster != null ? duelRoster.SnapshotGenderStrings() : null;
         var genders = OcgDuelHost.GenderTable(allCodes, linkedGenders);
-        ConfigureDuelists(opponent, genders, out var duelistCodes, out var rows, out var hasPenis);
+        ConfigureDuelists(opponent, genders, out var duelistCodes, out var rows, out var hasPenis, out var mcStats);
         var host = new OcgDuelHost((uint)Random.Range(1, int.MaxValue), mains, extras, firstSeat, false, true,
-            genders: genders, dark: dark, duelistCodes: duelistCodes, duelistRows: rows, duelistHasPenis: hasPenis)
+            genders: genders, dark: dark, duelistCodes: duelistCodes, duelistRows: rows, duelistHasPenis: hasPenis, mcStats: mcStats)
         {
             Practice = practice,
             Transient = false,
@@ -315,11 +317,24 @@ public abstract partial class scr_Menu_DuelCanvas
             Art = art
         };
         host.Level[1] = practice ? PracticeBotLevel : OcgBotLevel.Medium;
-        ocgHost = host;
-        scr_System_CampaignManager.current.SetOcgDuelHost(host, duelRoster);
-        host.OpeningPending = true;
-        host.Step();
-        return true;
+        return StartOcgHost(host);
+    }
+
+    private static bool StartOcgHost(OcgDuelHost host)
+    {
+        try
+        {
+            ocgHost = host;
+            scr_System_CampaignManager.current.SetOcgDuelHost(host, duelRoster);
+            host.OpeningPending = true;
+            host.Step();
+            return true;
+        }
+        catch
+        {
+            Session.EndOcgDuel();
+            throw;
+        }
     }
 
     // After a failed restore (the game changed since the save): a fresh duel from the saved config.
@@ -370,7 +385,7 @@ public abstract partial class scr_Menu_DuelCanvas
         ocgPacing = true;
         try
         {
-            while (host == ocgHost && host.BotTurn)
+            while (host == ocgHost && !Session.TouchSuspended && host.BotTurn)
             {
                 yield return null;
                 while (playbackHost != null) yield return null;
@@ -382,12 +397,20 @@ public abstract partial class scr_Menu_DuelCanvas
                     if (!PlaybackLive(host)) yield break;
                     elapsed += Time.unscaledDeltaTime * settings.Speed;
                 }
-                while (scr_UpdateHandler.current.Lock) yield return null;
-                if (this == null || host != ocgHost || !liveBoard || cardPage == null || !cardPage.activeInHierarchy) yield break;
+                while (pausedBot == host || scr_UpdateHandler.current.Lock)
+                {
+                    yield return null;
+                    if (Session.TouchSuspended || !PlaybackLive(host)) yield break;
+                }
+                if (this == null || host != ocgHost || Session.TouchSuspended || !liveBoard || cardPage == null || !cardPage.activeInHierarchy) yield break;
                 // Medium bots plan the turn on a worker thread; the board keeps rendering while it thinks.
                 host.BeginPlanning();
-                while (host.PlanPending) yield return null;
-                if (!PlaybackLive(host)) yield break;
+                while (host.PlanPending || pausedBot == host)
+                {
+                    yield return null;
+                    if (Session.TouchSuspended || !PlaybackLive(host)) yield break;
+                }
+                if (Session.TouchSuspended || !PlaybackLive(host)) yield break;
                 int first = host.Log.Count;
                 host.Step();
                 PresentOcgStep(host, first);
@@ -402,7 +425,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void DrawOcgMatch()
     {
         var host = ocgHost;
-        if (playbackHost != null) return;
+        if (Session.TouchSuspended || playbackHost != null) return;
         if (host.OpeningPending)
         {
             host.OpeningPending = false;
@@ -411,9 +434,19 @@ public abstract partial class scr_Menu_DuelCanvas
         DrawBoard();
         if (playbackHost != null) return;
         DrawOcgSidebar(host);
+        BindPlaybackControls(host);
+        BindMatchActions(host);
+        if (host.BotTurn && !ocgPacing && runner != null) runner.StartCoroutine(PaceOcgBot(host));
+    }
+
+    private void BindMatchActions(OcgDuelHost host)
+    {
         var board = BoardCanvas;
-        BindPlaybackSpeed();
         board.matchActionsRow.gameObject.SetActive(true);
+        board.debugToggle.gameObject.SetActive(!host.Finished);
+        if (!host.Finished)
+            BindButton(board.matchActionsRow, board.debugToggle, DuelText("debug_toggle"), ToggleBoardDebug,
+                DuelText("debug_toggle_hint"), toggled: ocgDebugMode);
         // A test hand duel is not saved, so it cannot be left to resume later.
         if (host.Transient) board.matchBack.gameObject.SetActive(false);
         else BindButton(board.matchActionsRow, board.matchBack, DuelText("step_away"), StepAwayFromDuel, DuelText("step_away_hint"));
@@ -421,7 +454,20 @@ public abstract partial class scr_Menu_DuelCanvas
         else if (host.Transient)
             BindButton(board.matchActionsRow, board.leave, DuelText("end_test"), AskToSurrender, DuelText("end_test_hint"));
         else BindButton(board.matchActionsRow, board.leave, DuelText("leave"), AskToSurrender, DuelText("leave_hint"));
-        if (host.BotTurn && !ocgPacing && runner != null) runner.StartCoroutine(PaceOcgBot(host));
+    }
+
+    private void ToggleBoardDebug()
+    {
+        ocgDebugMode = !ocgDebugMode;
+        if (!ocgDebugMode)
+        {
+            ClearOcgDebugFocus();
+            if (boardWindow is BoardWindow.DebugMenu or BoardWindow.DebugBrowse)
+                boardWindow = BoardWindow.None;
+        }
+        BoardCanvas.debugToggle.Toggle(true, ocgDebugMode);
+        BoardCanvas.debugToggle.Validate();
+        DrawBoard();
     }
 
     private void DrawOcgSidebar(OcgDuelHost host)
@@ -430,7 +476,7 @@ public abstract partial class scr_Menu_DuelCanvas
         col.rightColumnRoot.gameObject.SetActive(true);
         col.rightTabsRow.gameObject.SetActive(true);
         BindButton(col.rightTabsRow, col.historyTab, DuelText("log"), () => { }, DuelText("log_hint"), toggled: true);
-        BindButton(col.rightTabsRow, col.calculatorTab, DuelText("calculator_tab"), null, CoreLabel("core_unavailable"));
+        col.calculatorTab.gameObject.SetActive(false);
         col.historyColumnRoot.gameObject.SetActive(true);
         col.calculator.gameObject.SetActive(false);
         col.historyHeaderRow.gameObject.SetActive(false);
@@ -674,6 +720,9 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 if (s < 0 || list[s].card != null || infos[s] == null) return;
                 var item = list[s];
+                // The core includes codes even for selectable opposing set cards.
+                // The viewer's own set cards were already revealed in Add.
+                if (item.set) return;
                 Reveal(ref item, infos[s], false);
                 list[s] = item;
             }
@@ -932,7 +981,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void SendOcgReply(OcgReply reply)
     {
         var host = ocgHost;
-        if (host == null || playbackHost != null || !host.AwaitingHuman) return;
+        if (host == null || Session.TouchSuspended || playbackHost != null || !host.AwaitingHuman) return;
         ClearBoardFocus();
         int first = host.Log.Count;
         host.Reply(reply);
@@ -940,6 +989,20 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     // ---- board ----
+
+    private void BindTurnStatus(int turn, int seat, int stage, string action, Callback changePhase, string tip = null)
+    {
+        var board = BoardCanvas;
+        board.phaseRow.gameObject.SetActive(true);
+        string status = BoardLabel("Turn") + " " + turn;
+        if (!string.IsNullOrEmpty(action)) status += "\n" + action;
+        BindLabel(board.phaseRow, board.turnStatus, status, tip ?? status);
+        string phase = HistorySeat(seat) + " " + CoreLabel("ev_phase_" + stage);
+        board.openPhase.showBrackets = changePhase != null;
+        board.openPhase.forbidNotify = changePhase == null;
+        board.openPhase.Text.raycastTarget = changePhase != null;
+        BindButton(board.phaseRow, board.openPhase, phase, changePhase, phase);
+    }
 
     private void DrawOcgBoard(bool popupOnly)
     {
@@ -962,7 +1025,7 @@ public abstract partial class scr_Menu_DuelCanvas
             artwork.BeginPage();
         }
         var cards = boardSnapshot;
-        bool human = !presenting && host.AwaitingHuman;
+        bool human = !presenting && !Session.TouchSuspended && host.AwaitingHuman;
 
         // Prompts answered for the player until their UI exists: counters, sorting, card declaration, multi-announce.
         if (human && (p.Kind == OcgPromptKind.SelectCounter || p.Kind == OcgPromptKind.SortCard ||
@@ -975,7 +1038,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
         // ---- read the prompt ----
         var commands = new Dictionary<int, List<(string label, OcgReply reply, string tip)>>();
-        var activations = new HashSet<int>();                // slots with an effect activation among their commands
+        var activations = new HashSet<int>();                // commands using the activation highlight
         var phases = new (string label, OcgReply reply)[phaseCodes.Length];
         var hasPhase = new bool[phaseCodes.Length];
         var choices = new List<(string label, OcgReply reply)>();
@@ -1018,12 +1081,8 @@ public abstract partial class scr_Menu_DuelCanvas
                 case OcgPromptKind.IdleCommand:
                     for (int i = 0; i < p.Summonable.Count; i++) Command(p.Summonable[i], BoardLabel("Normal summon"), p.Summon(i));
                     for (int i = 0; i < p.SpSummonable.Count; i++)
-                    {
-                        // Extra deck summons are highlighted like activations.
-                        int source = OcgSlot(host, p.SpSummonable[i]);
                         Command(p.SpSummonable[i], Caption("summon"), p.SpSummon(i),
-                            activates: source >= 0 && cards[source].zone == CardZone.ExtraDeck);
-                    }
+                            activates: DuelSourceHighlight.HighlightSpecialSummon(p.SpSummonable[i].Location));
                     for (int i = 0; i < p.Repositionable.Count; i++) Command(p.Repositionable[i], BoardLabel("Change position"), p.Reposition(i));
                     for (int i = 0; i < p.MSettable.Count; i++) Command(p.MSettable[i], BoardLabel("Set"), p.SetMonster(i));
                     for (int i = 0; i < p.SSettable.Count; i++) Command(p.SSettable[i], BoardLabel("Set"), p.SetSpellTrap(i));
@@ -1300,8 +1359,7 @@ public abstract partial class scr_Menu_DuelCanvas
             entry.ShowStat(stat, defending, opponent);
             if (zone != CardZone.None && (frame == "Monster" || frame == "Spell")) entry.SetZoneOwner(frame, opponent);
             foreach (string child in tileDecorations) entry.Visible(child, child == frame || child == icon);
-            if (entry.view != null)
-                entry.view.SetPlayOutline(playable && !eligible && number == 0, activates);
+            entry.highlight.SetCommandOutline(entry.view, zone, playable && !eligible && number == 0, activates);
             foreach (string marker in tileOutlines)
             {
                 bool show = !thumbnail && (marker == "Target" ? eligible && number == 0 : marker == "Chosen" && number > 0);
@@ -1512,33 +1570,15 @@ public abstract partial class scr_Menu_DuelCanvas
             TrimStrip(board.frontZones);
             TrimStrip(board.backZones);
             if (presenting) return;
-            ClearRows(board.phaseRow);
-            string phaseText = BoardLabel("Turn") + " " + host.Board.Turn + "\n" + phaseCodes[stage];
-            BindButton(board.phaseRow, board.openPhase, phaseText,
-                !picking && !placing && anyPhase ? () => Show(BoardWindow.Phases) : (Callback)null, BoardLabel(phaseNames[stage]));
-            ClearRows(board.timingColumn);
-            board.timingColumn.gameObject.SetActive(false);
-            if (board.debugRow != null && board.debugToggle != null)
-            {
-                board.debugRow.gameObject.SetActive(!host.Finished);
-                if (!host.Finished)
-                    BindButton(board.debugRow, board.debugToggle, DuelText("debug_toggle"), () =>
-                    {
-                        ocgDebugMode = !ocgDebugMode;
-                        if (!ocgDebugMode)
-                        {
-                            ClearOcgDebugFocus();
-                            if (boardWindow is BoardWindow.DebugMenu or BoardWindow.DebugBrowse)
-                                boardWindow = BoardWindow.None;
-                        }
-                        DrawBoard();
-                    }, DuelText("debug_toggle_hint"), toggled: ocgDebugMode);
-            }
-            ClearRows(board.headerRow);
-            // Fixed header buttons keep their prefab state until bound; hide them, DrawHeader binds what it needs.
-            foreach (var fixedButton in new[] { board.headerConfirm, board.headerOptions, board.headerBack,
-                         board.undoPlacement, board.resolve, board.chain, board.response })
-                if (fixedButton != null) fixedButton.gameObject.SetActive(false);
+            int links = host.Board.Chain.Count;
+            string action = links > 0 ? Caption("chain") + " " + links + " · " +
+                ColorDuelSeats(OcgChainLinkLine(host, links - 1)) : null;
+            if (picking || placing) action = HistoryJoin(action, prompt);
+            else if (host.BotTurn) action = HistoryJoin(action, CoreLabel("core_waiting"));
+            BindTurnStatus(host.Board.Turn, host.CoreToSeat(host.Board.TurnPlayer), stage, action,
+                human && !picking && !placing && anyPhase ? () => Show(BoardWindow.Phases) : (Callback)null,
+                links > 0 ? ColorDuelSeats(OcgChainTip(host, false)) : null);
+            board.ResetHeader();
             DrawHeader();
         }
 
@@ -1566,11 +1606,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 BindButton(hdr, board.headerBack, Caption("back"), Reset);
                 return;
             }
-            if (!human) { AddRow(hdr, CoreLabel("core_waiting")); return; }
-            var pb0 = host.Board.Players[host.SeatToCore(0)];
-            var pb1 = host.Board.Players[host.SeatToCore(1)];
-            AddRow(hdr, ColorDuelSeats(BoardLabel("Turn") + " " + host.Board.Turn + " · P" + (host.CoreToSeat(host.Board.TurnPlayer) + 1) +
-                " · " + phaseCodes[stage] + " · LP " + pb0.LP + " / " + pb1.LP));
+            if (!human) return;
             if (host.Board.Chain.Count != 0)
                 BindButton(hdr, board.chain, Caption("chain") + " ×" + host.Board.Chain.Count, () => Show(BoardWindow.Chain));
         }
@@ -1779,7 +1815,8 @@ public abstract partial class scr_Menu_DuelCanvas
             var tile = Tile(section, debugCard, title, Click, rightClick,
                 liveActor: debugCard != null ? (item.card != null ? OcgBoardActor(item) : CardActor(debugCard)) : null,
                 liveName: debugCard != null ? title : null,
-                concealed: !debugBrowse && (item.card == null || item.set), boardSlot: slot);
+                concealed: debugCard == null, boardSlot: slot,
+                showSetFace: !debugBrowse && item.card != null && item.set);
             Decorate(tile, null, debugCard == null ? "Concealed" : null,
                 (boardWindow == BoardWindow.Pile || overPile) && commands.ContainsKey(slot), false,
                 choice ? Number(slot) : 0, !enabled, debugCard == null ? title : null, item.seat, thumbnail: true,

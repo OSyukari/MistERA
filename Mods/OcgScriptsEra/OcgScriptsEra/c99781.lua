@@ -56,7 +56,6 @@ function s.op1(e,tp,eg,ep,ev,re,r,rp)
 			Duel.HintSelection(dg)
 			Duel.SendtoDeck(dg,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
 		end
-		Era.Trigger(e:GetHandler(),"feedback",nil,0,tc)
 	end
 end
 function s.spfilter(c,tp)

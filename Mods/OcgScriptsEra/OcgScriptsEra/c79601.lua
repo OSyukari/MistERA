@@ -1,6 +1,7 @@
 --79601 双成神の祝福 (Blessing of the Hermaphrodite God)
 local s,id=GetID()
 function s.initial_effect(c)
+	Era.ContinuousTouch(c)
 	--Equip to a female monster you control
 	local e0=Effect.CreateEffect(c)
 	e0:SetCategory(CATEGORY_EQUIP)

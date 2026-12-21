@@ -3,7 +3,7 @@ local M=Era.MC
 function s.initial_effect(c)
 	local e=M.effect(c,EFFECT_TYPE_ACTIVATE,EVENT_FREE_CHAIN,nil,nil,function(e,tp)
 		local pool,n=M.standard,10
-		if tp==(EraMasterPlayer or 0) then
+		do
 			local options={aux.Stringid(id,0)}
 			for _,group in ipairs({M.standard,M.service}) do
 				for _,code in ipairs(group) do options[#options+1]=aux.Stringid(code,0) end

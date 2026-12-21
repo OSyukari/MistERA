@@ -139,7 +139,7 @@ Debug.SetPlayerInfo(1,8000,0,0)
         uint[] Expand(string zone) => (deck[zone] ?? new JArray()).SelectMany(c => Enumerable.Repeat((uint)c["id"], (int)c["copies"])).ToArray();
         var main = Expand("main");
         var extra = Expand("extra");
-        Assert.AreEqual(40, main.Length);
+        EraCatalogChecks.CheckMainDeck(main.Length, "EraHolstein");
         Assert.LessOrEqual(extra.Length, 15);
 
         var all = main.Concat(extra).Distinct().ToArray();

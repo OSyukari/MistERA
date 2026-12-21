@@ -390,7 +390,8 @@ namespace MistEra.Duels
 
         private static readonly HashSet<string> DeckKeys = new HashSet<string>(StringComparer.Ordinal)
         {
-            "main", "extra", "side", "name", "description", "ruleset", "banlist", "signatures", "probability", "goals", "art"
+            "main", "extra", "side", "name", "description", "ruleset", "banlist", "signatures", "signatureCopies",
+            "probability", "goals", "art"
         };
 
         public CardsDB FromJson(string deckJson)

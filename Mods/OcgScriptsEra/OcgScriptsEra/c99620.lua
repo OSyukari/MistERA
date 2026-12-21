@@ -66,6 +66,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local tc=Duel.GetFirstTarget()
 	if not (tc and tc:IsRelateToEffect(e) and tc:IsFaceup()) then return end
+	Era.GrantTouch(tc)
 	Era.SetGender(tc,c,ERA_GENDER_FEMALE,RESET_EVENT+RESETS_STANDARD)
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_SINGLE)

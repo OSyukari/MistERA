@@ -181,6 +181,34 @@ public class CardDefinitionTests
     {
         Assert.IsTrue(LocalizeDictionary.HasKey("deck_builder_gender_Female"));
         EraSaveChecks.CheckArtwork();
+        DuelDeckChecks.CheckAceCopies(DuelCatalog.Current);
+        var card = DuelCatalog.Current.AllCards.First(c => DuelDecks.Deckable(c) && c.recipe == null);
+        for (int i = 0; i < 3; i++)
+        {
+            Assert.IsTrue(draft.Add(card));
+            draft.SetArt(card.id, i, false, "ocg:" + (i + 1));
+            Assert.IsTrue(draft.ToggleSignature(card.id, 2 - i, i, false));
+        }
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var type = typeof(scr_Menu_DuelCanvas);
+        var page = type.GetField("builderPage", flags);
+        page.SetValue(builder, System.Enum.Parse(page.FieldType, "Deck"));
+        type.GetField("cardPage", flags).SetValue(builder, builder.gameObject);
+        type.GetField("showingDeckInfo", flags).SetValue(builder, true);
+        type.GetMethod("SelectBuilderPage", flags).Invoke(builder, null);
+        type.GetMethod("DrawBuilderInfo", flags).Invoke(builder, null);
+        var tiles = (System.Collections.IDictionary)type.GetField("boardTiles", flags).GetValue(builder);
+        var side = builder.sidebarSection;
+        var slots = new[] { side.signatureLeft, side.signatureMiddle, side.signatureRight };
+        for (int i = 0; i < slots.Length; i++)
+        {
+            var tile = tiles[slots[i].gameObject];
+            Assert.AreEqual("ocg:" + (3 - i), tile.GetType().GetField("art", flags).GetValue(tile));
+        }
+        draft.SetArt(card.id, 1, false, "ocg:4");
+        type.GetMethod("RefreshArtTiles", flags).Invoke(builder, new object[] { card.id });
+        var middle = tiles[side.signatureMiddle.gameObject];
+        Assert.AreEqual("ocg:4", middle.GetType().GetField("art", flags).GetValue(middle));
     });
 
     [Test]

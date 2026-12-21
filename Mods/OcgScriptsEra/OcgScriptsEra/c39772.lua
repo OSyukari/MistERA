@@ -52,7 +52,9 @@ function c39772.tdop(e,tp,eg,ep,ev,re,r,rp)
 				Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
 				local sg=fem:Select(tp,0,math.min(ct,#fem),nil)
 				if #sg>0 and Duel.SendtoGrave(sg,REASON_EFFECT)>0 then
-					Era.Trigger(c,"purge",sg,#sg,c)
+					for mc in aux.Next(sg) do
+						Era.Trigger(c,"purge",mc,0,c)
+					end
 				end
 			end
 			Duel.ShuffleExtra(1-tp)
@@ -92,7 +94,6 @@ function c39772.spop(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetReset(RESET_EVENT+RESETS_STANDARD)
 		tc:RegisterEffect(e2)
 		Duel.SpecialSummonComplete()
-		Era.Trigger(c,"donate",tc,0,c)
 	else
 		Duel.SpecialSummonComplete()
 	end

@@ -71,6 +71,7 @@ function c39912.spop(e,tp,eg,ep,ev,re,r,rp)
 				Era.AddAphrodisiacCounter(tc,c,1,c)
 			end
 			for tc in aux.Next(fg) do
+				Era.GrantTouch(tc,true)
 				Era.SetAroused(tc,c,nil,tc:IsSetCard(SET_MAD_MACHINE),c)
 			end
 		end

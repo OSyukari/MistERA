@@ -104,7 +104,7 @@
             "level": 1,
             "atk": 0,
             "def": 0,
-            "desc": "You can only use each of the ① and ② effects of \"Hypnotic Pendulum\" once per turn.\n① When an opponent's face-up female monster activates its effect (Quick Effect): You can send this card from your hand to the GY; negate that effect (and your opponent cannot resolve effects of cards with that name during this chain), and if you do, take control of that monster until the end of your next turn.\n② If a Level 1 LIGHT monster is sent to the GY while this card is in your GY: You can add this card to your hand.",
+            "desc": "You can only use each of the ① and ② effects of \"Hypnotic Pendulum\" once per turn.\n① When an opponent's face-up female monster activates its effect (Quick Effect): You can send this card from your hand to the GY; negate that effect (and your opponent cannot resolve effects of cards with that name during this chain), and if you do, take control of that monster until the end of your next turn.\n② If a Level 1 LIGHT monster is sent to the GY while this card is in your GY: You can add this card to your hand.\nMonsters taken by this effect become Touchable.",
             "abilities": []
           },
           {
@@ -121,7 +121,7 @@
             "level": 1,
             "atk": 0,
             "def": 0,
-            "desc": "You can only use each of the ① and ② effects of \"Alluring Mirror\" once per turn.\n① When an opponent's female monster declares an attack: You can send this card from your hand to the GY; negate that attack, and if you do, take control of that monster until the end of your next turn.\n② If a Level 1 DARK monster is sent to the GY while this card is in your GY: You can add this card to your hand.",
+            "desc": "You can only use each of the ① and ② effects of \"Alluring Mirror\" once per turn.\n① When an opponent's female monster declares an attack: You can send this card from your hand to the GY; negate that attack, and if you do, take control of that monster until the end of your next turn.\n② If a Level 1 DARK monster is sent to the GY while this card is in your GY: You can add this card to your hand.\nMonsters taken by this effect become Touchable.",
             "abilities": []
           },
           {
@@ -577,7 +577,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Equip only to a female monster you control. The equipped monster is treated as Futanari and inflicts piercing battle damage.\n① When the equipped monster declares an attack on a female monster or a direct attack on a female opponent: You can make it gain 1000 ATK until the end of this turn.",
+            "desc": "Equip only to a female monster you control. The equipped monster is treated as Futanari and inflicts piercing battle damage.\n① When the equipped monster declares an attack on a female monster or a direct attack on a female opponent: You can make it gain 1000 ATK until the end of this turn.\nThe equipped monster is Touchable while equipped.",
             "abilities": []
           },
           {
@@ -760,7 +760,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Target 1 Female monster in either GY: Special Summon it to your field with effects negated (treated as Zombie).",
+            "desc": "Target 1 Female monster in either GY: Special Summon it to your field with effects negated (treated as Zombie).\nThe revived monster becomes Touchable.",
             "abilities": []
           },
           {
@@ -893,7 +893,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "Equip only to a female monster you control.\n① The equipped monster gains 1000 ATK.\n② If the equipped monster is targeted for an attack: Negate that attack, destroy this card, change that monster to Defense Position, and negate its effects.",
+            "desc": "Equip only to a female monster you control.\n① The equipped monster gains 1000 ATK.\n② If the equipped monster is targeted for an attack: Negate that attack, destroy this card, change that monster to Defense Position, and negate its effects.\nThe equipped monster becomes Touchable when ② resolves.",
             "abilities": []
           },
           {
@@ -906,7 +906,7 @@
               "Brainwash",
               "E.R.A"
             ],
-            "desc": "You can only activate 1 \"Brainwash Alteration\" per turn.\n① When this card is activated: You can add 1 \"Change of Heart (ERA)\", \"Change of Heart\", \"Brain Control\", or \"Mind Control\" from your GY to your hand.\n② Face-up female monsters you control cannot have their control switched, and opponent-owned female monsters you control remain permanently under your control.",
+            "desc": "You can only activate 1 \"Brainwash Alteration\" per turn.\n① When this card is activated: You can add 1 \"Change of Heart (ERA)\", \"Change of Heart\", \"Brain Control\", or \"Mind Control\" from your GY to your hand.\n② Face-up female monsters you control cannot have their control switched, and opponent-owned female monsters you control remain permanently under your control.\nFace-up female monsters you control are Touchable while this effect applies.",
             "abilities": []
           },
           {
@@ -930,7 +930,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "You can only activate 1 \"Misguided Preparation\" per turn.\n① Target 1 face-up female monster on the field; add 1 \"E.R.A\" card from your Deck to your hand, then place 1 Aphrodisiac Counter on that monster and make it Aroused.",
+            "desc": "You can only activate 1 \"Misguided Preparation\" per turn.\n① Target 1 face-up female monster on the field; add 1 \"E.R.A\" card from your Deck to your hand, then place 1 Aphrodisiac Counter on that monster and make it Aroused.\nThe targeted monster becomes Touchable.",
             "abilities": []
           },
           {
@@ -1073,7 +1073,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "① Target 1 face-up female monster on the field; change it to Defense Position and negate its effects.",
+            "desc": "① Target 1 face-up female monster on the field; change it to Defense Position and negate its effects.\nThe affected monster becomes Touchable.",
             "abilities": []
           },
           {
@@ -1085,7 +1085,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "① When an opponent's monster declares an attack: Negate that attack, and change all Attack Position monsters your opponent controls to Defense Position. If it was a direct attack by a female monster while you controlled no monsters, during the End Phase of this turn, if you control no monsters, take control of all face-up Defense Position female monsters your opponent controls.",
+            "desc": "① When an opponent's monster declares an attack: Negate that attack, and change all Attack Position monsters your opponent controls to Defense Position. If it was a direct attack by a female monster while you controlled no monsters, during the End Phase of this turn, if you control no monsters, take control of all face-up Defense Position female monsters your opponent controls.\nMonsters taken by this effect become Touchable.",
             "abilities": []
           },
           {
@@ -1097,7 +1097,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "① Discard 1 card, then target 1 face-up female monster on the field; it becomes unaffected by other card effects, cannot be destroyed by battle, cannot attack, cannot change its battle position, has its effects negated, and cannot be Tributed or used as material for a Special Summon. Also, generate 1 \"Release Button (TSP)\" into your hand.",
+            "desc": "① Discard 1 card, then target 1 face-up female monster on the field; it becomes unaffected by other card effects, cannot be destroyed by battle, cannot attack, cannot change its battle position, has its effects negated, and cannot be Tributed or used as material for a Special Summon. Also, generate 1 \"Release Button (TSP)\" into your hand.\nThe affected monster is Touchable while frozen.",
             "abilities": [],
             "generatedCards": [
               199602
@@ -1225,7 +1225,7 @@
             "tags": [
               "E.R.A"
             ],
-            "desc": "You can only use each of the ① and ② effects of \"Moth-Light Trap - Feminization Lure\" once per turn. You can activate this card from your hand by sending 1 female monster from your hand or field to the GY.\n① Target 1 face-up non-female monster on the field; its gender becomes Female (while on the field), its ATK/DEF become 0 and its effects are negated until the end of this turn, then you can Special Summon 1 female monster from your GY.\n② During either player's turn, if this card is in your GY while a non-female monster is on the field and you control a female monster (Quick Effect): You can add this card to your hand, arouse 1 non-female monster on the field, and return 1 female monster you control to the hand.",
+            "desc": "You can only use each of the ① and ② effects of \"Moth-Light Trap - Feminization Lure\" once per turn. You can activate this card from your hand by sending 1 female monster from your hand or field to the GY.\n① Target 1 face-up non-female monster on the field; its gender becomes Female (while on the field), its ATK/DEF become 0 and its effects are negated until the end of this turn, then you can Special Summon 1 female monster from your GY.\n② During either player's turn, if this card is in your GY while a non-female monster is on the field and you control a female monster (Quick Effect): You can add this card to your hand, arouse 1 non-female monster on the field, and return 1 female monster you control to the hand.\nThe monster made female by ① becomes Touchable.",
             "abilities": []
           },
           {
@@ -1296,7 +1296,7 @@
             "atk": 1500,
             "def": 1500,
             "eraGender": "Female",
-            "desc": "You can only use the (1) effect of this card's name once per turn. (1) During your Main Phase, if this card is in your hand: You can return 1 \".zin\" monster on the field to the hand; Special Summon this card to your opponent's field in Attack Position, then add 1 \".zin\" Spell/Trap from your Deck to your hand. (2) Cannot change its battle position, and cannot be destroyed by battle with an \"E.R.A\" monster.",
+            "desc": "You can only use the (1) effect of this card's name once per turn. (1) During your Main Phase, if this card is in your hand: You can return 1 \".zin\" monster on the field to the hand; Special Summon this card to your opponent's field in Attack Position, then add 1 \".zin\" Spell/Trap from your Deck to your hand. (2) Cannot change its battle position, and cannot be destroyed by battle with an \"E.R.A\" monster.\nThis card becomes Touchable when Summoned to your opponent’s field by its own effect.",
             "abilities": []
           }
         ]

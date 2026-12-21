@@ -139,6 +139,7 @@ public abstract partial class scr_Menu_DuelCanvas
         BuilderLog("EditDeck parse", start, entry?.name);
         showingDeckInfo = true;
         selectedCard = null;
+        selectedArt = default;
         selectedArea = DeckArea.Catalog;
         BuilderCanvas.infoSection.infoMenuContent.anchoredPosition = Vector2.zero;
         ShowBuilder(BuilderPage.Deck);
@@ -311,7 +312,7 @@ public abstract partial class scr_Menu_DuelCanvas
             }
             if (selectedCard != null)
             {
-                if (previewCard == selectedCard)
+                if (previewCard == selectedCard && previewArtKey == selectedArt.key)
                 {
                     if (previewActions.editing != (builderPage == BuilderPage.Deck) ||
                         previewActions.readOnly != ReadOnlyDeck ||
@@ -456,12 +457,13 @@ public abstract partial class scr_Menu_DuelCanvas
         TrimStrip(lib.previewSideCards);
         var side = lib.deckSidebar;
         side.signaturesRoot.gameObject.SetActive(true);
-        DrawSignaturePreview(side.signatureLeft, side.signatureMiddle, side.signatureRight, deck?.signatures);
+        DrawSignaturePreview(side.signatureLeft, side.signatureMiddle, side.signatureRight, deck?.signatures,
+            slot => deck.signatureArt[slot]);
         LogTileSteps("library");
     }
 
     private void DrawSignaturePreview(RectTransform left, RectTransform middle, RectTransform right,
-        IReadOnlyList<int> signatures)
+        IReadOnlyList<int> signatures, Func<int, string> artAt)
     {
         var catalog = DuelCatalog.Current.AllCards;
         for (int slot = 0; slot < 3; slot++)
@@ -478,7 +480,9 @@ public abstract partial class scr_Menu_DuelCanvas
                 };
                 boardTiles.Add(root, entry);
             }
-            Tile((Transform)null, card, card == null ? null : DuelNames.Card(card), concealed: card == null, preplaced: entry);
+            int position = slot;
+            Tile((Transform)null, card, card == null ? null : DuelNames.Card(card), concealed: card == null,
+                preplaced: entry, readArt: card == null ? null : (Func<string>)(() => artAt(position)));
         }
     }
 
@@ -1052,7 +1056,7 @@ public abstract partial class scr_Menu_DuelCanvas
         var inf = BuilderCanvas.infoSection;
         var menu = inf.infoMenuContent;
         var side = BuilderCanvas.sidebarSection;
-        DrawSignaturePreview(side.signatureLeft, side.signatureMiddle, side.signatureRight, draft.Signatures);
+        DrawSignaturePreview(side.signatureLeft, side.signatureMiddle, side.signatureRight, draft.Signatures, draft.SignatureArt);
         ClearRows(menu);
         inf.infoNameLabel.gameObject.SetActive(false);
         inf.infoDescriptionLabel.gameObject.SetActive(false);
@@ -1099,9 +1103,11 @@ public abstract partial class scr_Menu_DuelCanvas
             string hint = card == null ? BuilderText("empty_slot_hint") : null;
             SetBuilderLabel(inf.SignatureNameLabel(slot), name, hint);
             Callback remove = null;
+            int position = slot;
             if (card != null && !ReadOnlyDeck)
                 remove = () => {
-                    if (draft.ToggleSignature(id)) ShowBuilder(BuilderPage.Deck);
+                    draft.ClearSignatureSlot(position);
+                    ShowBuilder(BuilderPage.Deck);
                 };
             BindButton(namesRow, inf.ClearSignatureButton(slot), BuilderText("clear_ace"), remove,
                 remove == null ? hint : BuilderText("clear_ace_hint", name));
@@ -1292,6 +1298,7 @@ public abstract partial class scr_Menu_DuelCanvas
         if (card == null || card.id == 0) return;
         showingDeckInfo = false;
         selectedArea = DeckArea.Active;
+        selectedArt = default;
         selectedCard = card;
         Preview(card);
     }
@@ -1422,8 +1429,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private scr_SelectableText DrawHandGameButton(Transform group)
     {
         var campaign = scr_System_CampaignManager.current;
-        bool busy = campaign == null || campaign.ActiveDuel != null || campaign.ActiveOcgDuelHost != null ||
-            duelHost != null || ocgHost != null;
+        bool busy = campaign == null || campaign.ActiveOcgDuelHost != null || ocgHost != null;
         string hint = BuilderText("hand_game_hint");
         if (busy) hint += "\n" + BuilderText("hand_game_busy");
         else if (!handGameSupported) hint += "\n" + BuilderText("hand_game_unsupported");
@@ -1438,9 +1444,9 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var campaign = scr_System_CampaignManager.current;
         var deck = handGameDeck;
-        if (deck == null || campaign == null || campaign.ActiveDuel != null || campaign.ActiveOcgDuelHost != null) return;
+        if (deck == null || campaign == null || campaign.ActiveOcgDuelHost != null) return;
         PrepareSession(campaign.Player, new DuelSetupConfig { practice = true });
-        if (duelHost != null || ocgHost != null) return;
+        if (ocgHost != null) return;
         var opening = new List<uint>(sampleHand.Count);
         foreach (var card in sampleHand)
             if (card.id != 0) opening.Add((uint)card.id);
@@ -1510,6 +1516,7 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 showingDeckInfo = false;
                 selectedArea = DeckArea.Active;
+                selectedArt = default;
                 selectedCard = card;
                 break;
             }
@@ -1539,13 +1546,26 @@ public abstract partial class scr_Menu_DuelCanvas
         _ => BuilderValue(value)
     };
 
-    private (bool editing, bool readOnly, bool owned, bool sideTarget, int left, int middle, int right) previewActions;
+    private (bool editing, bool readOnly, int copy, bool sideTarget, int left, int middle, int right, int ace) previewActions;
 
     private int SignatureAt(int slot) => slot < draft.Signatures.Count ? draft.Signatures[slot] : 0;
 
-    private (bool, bool, bool, bool, int, int, int) BuilderActions(Card card) =>
-        (builderPage == BuilderPage.Deck, ReadOnlyDeck, draft.Count(card.id) > 0 || draft.SideCount(card.id) > 0,
-            selectedArea == DeckArea.Side, SignatureAt(0), SignatureAt(1), SignatureAt(2));
+    private int AceSlot(int id, int copy, bool side)
+    {
+        if (copy >= 0)
+            for (int slot = 0; slot < DuelDecks.MaxSignatures; slot++)
+                if (draft.MatchesSignature(slot, id, copy, side)) return slot;
+        return -1;
+    }
+
+    private (bool, bool, int, bool, int, int, int, int) BuilderActions(Card card)
+    {
+        bool side = selectedArea == DeckArea.Side;
+        int copy = selectedArt.card == card && selectedArt.key != null && selectedArt.key == previewArtKey
+            && selectedArea != DeckArea.Catalog ? selectedArt.copy : -1;
+        return (builderPage == BuilderPage.Deck, ReadOnlyDeck, copy, side,
+            SignatureAt(0), SignatureAt(1), SignatureAt(2), AceSlot(card.id, copy, side));
+    }
 
     private void DrawBuilderDetails()
     {
@@ -1557,6 +1577,7 @@ public abstract partial class scr_Menu_DuelCanvas
         DrawCardSlots(card, relative => {
             bool sideChanged = selectedArea == DeckArea.Side;
             selectedArea = DeckArea.Catalog;
+            selectedArt = default;
             bool samePreview = previewCard == relative && previewArtKey == null;
             selectedCard = relative;
             Preview(relative);
@@ -1611,7 +1632,9 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var side = BuilderCanvas.sidebarSection;
         previewActions = BuilderActions(card);
-        bool visible = previewActions.editing && !previewActions.readOnly && previewActions.owned;
+        int copy = previewActions.copy;
+        bool sideCopy = previewActions.sideTarget;
+        bool visible = previewActions.editing && !previewActions.readOnly && copy >= 0;
         var buttons = side.signatureCards;
         side.signatureTitleLabel.gameObject.SetActive(visible);
         for (int i = 0; i < buttons.Count; i++) buttons[i].gameObject.SetActive(visible);
@@ -1623,18 +1646,19 @@ public abstract partial class scr_Menu_DuelCanvas
             int slot = index;
             string label = slot.ToString();
             int previous = SignatureAt(slot);
-            string hint = previous == card.id ? BuilderText("signature_slot_clear", label, name)
+            bool assigned = previewActions.ace == slot;
+            string hint = assigned ? BuilderText("signature_slot_clear", label, name)
                 : previous == 0 ? BuilderText("signature_slot_set", label, name)
                 : BuilderText("signature_slot_replace", label, name,
                     DuelNames.Card(DuelCatalog.Current.AllCards.First(c => c.id == previous)));
             BindButton(side.builderSwitch, buttons[slot], label, () => {
-                if (draft.ToggleSignature(card.id, slot)) ShowBuilder(BuilderPage.Deck);
-            }, hint, toggled: previous == card.id);
+                if (draft.ToggleSignature(card.id, slot, copy, sideCopy)) ShowBuilder(BuilderPage.Deck);
+            }, hint, toggled: assigned);
         }
     }
 
     // The deck copy selected for the art buttons, kept across redraws of the builder.
-    private (Card card, string key, Func<string> read, System.Action<string> write) selectedArt;
+    private (Card card, string key, Func<string> read, System.Action<string> write, int copy) selectedArt;
 
     // A copy is the n-th tile of its card in Main/Extra or Side. A preview copy carries a fixed art choice.
     private void DrawBuilderTile(Transform parent, Card card, bool editable, int copy = -1, string previewArt = null)
@@ -1667,7 +1691,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (builderPage == BuilderPage.Hand) showingDeckInfo = false;
             bool sideChanged = (selectedArea == DeckArea.Side) != (source == DeckArea.Side);
             selectedArea = source;
-            selectedArt = (card, artKey, artKey == null ? null : readArt, writeArt);
+            selectedArt = (card, artKey, artKey == null ? null : readArt, writeArt, copy);
             if (showingDeckInfo && builderPage == BuilderPage.Deck)
             {
                 showingDeckInfo = false;
@@ -1725,30 +1749,26 @@ public abstract partial class scr_Menu_DuelCanvas
     }
 
     // A negative copy is the last one. A moved copy keeps its art.
-    private bool TransferCard(Card card, DeckArea from, DeckArea to, int copy = -1)
+    private bool TransferCard(Card card, DeckArea from, DeckArea to, int copy = -1, int insertAt = -1)
     {
         if (from == DeckArea.Catalog) return to == DeckArea.Side ? draft.AddSide(card) : draft.Add(card);
         if (to == DeckArea.Catalog) return from == DeckArea.Side ? draft.RemoveSide(card.id, copy) : draft.Remove(card.id, copy);
-        return draft.Move(card, to == DeckArea.Side, copy);
+        return draft.Move(card, to == DeckArea.Side, copy, insertAt);
     }
 
     private void ChangeDraft(Card card, DeckArea from, DeckArea to, int copy = -1)
     {
         if (builderPage != BuilderPage.Deck || ReadOnlyDeck || from == to) return;
         long start = BuilderClock();
-        // The removed copy's art returns with an undo.
+        // Undo must restore the original position so older edits still address the same copies.
+        bool sideCopy = from == DeckArea.Side;
+        if (copy < 0 && from != DeckArea.Catalog)
+            copy = (sideCopy ? draft.SideCount(card.id) : draft.Count(card.id)) - 1;
         string removedArt = to == DeckArea.Catalog && from != DeckArea.Catalog
-            ? draft.Art(card.id, copy >= 0 ? copy : (from == DeckArea.Side ? draft.SideCount(card.id) : draft.Count(card.id)) - 1,
-                from == DeckArea.Side)
+            ? draft.Art(card.id, copy, sideCopy)
             : null;
-        // Removing the last copy in the deck clears the ace slot; removing the last active copy clears hand categories.
-        int ace = -1;
+        int ace = to == DeckArea.Catalog ? AceSlot(card.id, copy, sideCopy) : -1;
         List<DeckProbability.Category> categories = null;
-        if (to == DeckArea.Catalog && from != DeckArea.Catalog && draft.Count(card.id) + draft.SideCount(card.id) == 1)
-        {
-            for (int i = 0; i < draft.Signatures.Count; i++)
-                if (draft.Signatures[i] == card.id) ace = i;
-        }
         if (from == DeckArea.Active && draft.Count(card.id) == 1)
             categories = draft.Categories.Where(c => c.CardIds.Contains(card.id)).ToList();
         if (!TransferCard(card, from, to, copy))
@@ -1772,10 +1792,8 @@ public abstract partial class scr_Menu_DuelCanvas
                     current.baseCardId == old.baseCardId) ?? DuelCatalog.Current.Definition(old.baseCardId);
                 if (card.id == old.baseCardId) inserted = -1;
             }
-            if (to == DeckArea.Catalog) draft.RestoreRemovedCopy(card, from == DeckArea.Side, removedArt);
-            else if (!TransferCard(card, to, from, inserted)) return;
-            if (ace >= 0 && SignatureAt(ace) == 0 && !draft.Signatures.Contains(card.id))
-                draft.ToggleSignature(card.id, ace);
+            if (to == DeckArea.Catalog) draft.RestoreRemovedCopy(card, sideCopy, removedArt, copy, ace);
+            else if (!TransferCard(card, to, from, inserted, copy)) return;
             if (categories != null)
                 foreach (var category in categories)
                     if (draft.Categories.Contains(category) && !category.CardIds.Contains(card.id))

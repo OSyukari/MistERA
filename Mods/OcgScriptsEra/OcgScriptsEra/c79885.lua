@@ -3,7 +3,9 @@ local M=Era.MC
 function s.initial_effect(c)
 	local function ready(_,tp) return M.drug(1-tp)>=10 end
 	local e=M.effect(c,EFFECT_TYPE_ACTIVATE,EVENT_FREE_CHAIN,nil,nil,function(e,tp)
-		Era.Trigger(c,"massage",nil,M.drug(1-tp))
+		local channel=M.has(tp,79695) and 0x10000 or 0
+		local candle=M.has(tp,79859) and 0x20000 or 0
+		Era.Trigger(c,"massage",nil,M.drug(1-tp)+channel+candle)
 	end)
 	e:SetCondition(ready)
 	c:RegisterEffect(e)

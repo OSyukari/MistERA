@@ -65,7 +65,7 @@ function c39774.petop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(c39774.petfilter),tp,LOCATION_HAND+LOCATION_DECK+LOCATION_GRAVE,0,1,1,nil,e,tp)
 	local tc=g:GetFirst()
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
-		Era.Trigger(c,"callPet",tc,0,c)
+		Era.Trigger(c,"callPet",c,0,c)
 	end
 end
 function c39774.tgcon(e,tp,eg,ep,ev,re,r,rp)
@@ -89,7 +89,7 @@ function c39774.tgop(e,tp,eg,ep,ev,re,r,rp)
 		local sg=fem:Select(tp,1,1,nil)
 		local tc=sg:GetFirst()
 		if tc and Duel.SendtoGrave(tc,REASON_EFFECT)>0 then
-			Era.Trigger(c,"mill",tc,0,c)
+			-- JP ERB 戦破壊→墓地 is flavor text only (no EROTIC_MOVE)
 		end
 	end
 	Duel.ShuffleExtra(1-tp)

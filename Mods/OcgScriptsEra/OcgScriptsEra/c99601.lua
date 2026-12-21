@@ -55,6 +55,9 @@ function s.epop(e,tp,eg,ep,ev,re,r,rp)
 		g=g:Select(tp,ft,ft,nil)
 	end
 	if #g>0 and Duel.GetControl(g,tp) then
+		for tc in aux.Next(g) do
+			if tc:IsControler(tp) then Era.GrantTouch(tc) end
+		end
 		Era.Trigger(e:GetOwner(),"hypno_force",g,0,e:GetOwner())
 	end
 end

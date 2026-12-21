@@ -326,7 +326,7 @@ assert(c and c:IsCode(39755) and Era.OriginCode(c)==39755)");
         uint[] Read(string key) => preset[key].SelectMany(x => Enumerable.Repeat((uint)x["id"],(int)x["copies"])).ToArray();
         var main = Read("main");
         var extra = Read("extra");
-        Assert.AreEqual(40,main.Length);
+        EraCatalogChecks.CheckMainDeck(main.Length, "EraSlime");
         Assert.AreEqual(12,extra.Length);
         var ids = main.Concat(extra).Distinct().ToArray();
         Assert.AreEqual(18,ids.Length);

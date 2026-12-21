@@ -63,7 +63,6 @@ function s.op1(e,tp,eg,ep,ev,re,r,rp)
 			e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 			tc:RegisterEffect(e1)
 			Duel.SpecialSummonComplete()
-			Era.Trigger(e:GetHandler(),"corrupt",tc,0,Era.EvilSpiritDoer(tp,e:GetHandler()))
 		end
 	end
 end

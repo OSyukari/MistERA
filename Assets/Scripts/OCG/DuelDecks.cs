@@ -90,6 +90,7 @@ namespace MistEra.Duels
             public Ruleset ruleset { get; }
             public string banlist { get; }
             public IReadOnlyList<int> signatures { get; }
+            public IReadOnlyList<string> signatureArt { get; }
             public Breakdown details { get; }
             public Breakdown sideDetails { get; }
             public bool custom { get; }
@@ -141,6 +142,7 @@ namespace MistEra.Duels
                 loadError = error;
                 legal = false;
                 signatures = Array.Empty<int>();
+                signatureArt = Array.Empty<string>();
             }
 
             internal Entry(string stem, bool isCustom, string text, Draft deck, string relative = null,
@@ -168,6 +170,9 @@ namespace MistEra.Duels
                 ruleset = deck.Ruleset;
                 banlist = NormalizeBanlist(deck.Banlist);
                 signatures = deck.Signatures.ToArray();
+                var choices = signatures.Count == 0 ? Array.Empty<string>() : new string[signatures.Count];
+                for (int i = 0; i < choices.Length; i++) choices[i] = deck.SignatureArt(i);
+                signatureArt = choices;
                 details = deck.GetBreakdown();
                 sideDetails = deck.GetSideBreakdown();
                 source = text;
@@ -183,7 +188,7 @@ namespace MistEra.Duels
         }
 
         public static bool Deckable(Card card) =>
-            card.type != "Token" && card.id != 199655 && (card.id < 79840 || card.id > 79848);
+            card.type != "Token" && card.id != 199655;
 
         internal static bool IsEraCard(Card card) =>
             card.tags?.Contains("E.R.A") == true;
@@ -647,6 +652,8 @@ namespace MistEra.Duels
                 }
             }
             readonly List<int> signatures = new List<int>(MaxSignatures);
+            // Parallel to signatures. One-based copy within the ID's stack, negative for Side, zero for empty.
+            readonly int[] signatureCopies = new int[MaxSignatures];
             // Per-copy art choices by card ID. Main and Extra share one map. A missing or
             // empty entry uses the card's default art. Copy order follows the deck slot order.
             readonly Dictionary<int, List<string>> art = new Dictionary<int, List<string>>();
@@ -818,12 +825,25 @@ namespace MistEra.Duels
                 }
                 if (meta["signatures"] is JArray sigs)
                 {
+                    var copies = meta["signatureCopies"] as JArray;
                     foreach (var token in sigs)
                     {
                         if (signatures.Count >= MaxSignatures) break;
                         int id = token.Type == JTokenType.Integer && int.TryParse(token.ToString(), out int rawId)
                             ? resolveBaseId(rawId) : 0;
-                        signatures.Add(id > 0 && ContainsCard(id) && !signatures.Contains(id) ? id : 0);
+                        int index = signatures.Count;
+                        // Legacy ID-only decks prefer the first active copy, then the first side copy.
+                        int position = Count(id) > 0 ? 1 : -1;
+                        if (copies != null && (index >= copies.Count || copies[index].Type != JTokenType.Integer ||
+                            !int.TryParse(copies[index].ToString(), out position))) position = 0;
+                        if (id <= 0 || position == 0 || position > Count(id) || position < -SideCount(id) ||
+                            SignatureSlot(id, position) >= 0)
+                        {
+                            signatures.Add(0);
+                            continue;
+                        }
+                        signatures.Add(id);
+                        signatureCopies[index] = position;
                     }
                     TrimSignatures();
                 }
@@ -900,12 +920,10 @@ namespace MistEra.Duels
             // A negative copy removes the last one.
             public bool RemoveSide(int id, int copy)
             {
-                if (!sideSlots.TryGetValue(id, out var slot)) return false;
-                if (slot.count == 1)
-                {
-                    sideSlots.Remove(id);
-                    if (Count(id) == 0) ClearSignature(id);
-                }
+                if (!sideSlots.TryGetValue(id, out var slot) || copy >= slot.count) return false;
+                if (copy < 0) copy = slot.count - 1;
+                ShiftSignatures(id, copy, true, removing: true);
+                if (slot.count == 1) sideSlots.Remove(id);
                 else sideSlots[id] = (slot.card, slot.count - 1);
                 Side--;
                 DropArt(sideArt, id, copy, slot.count - 1);
@@ -914,26 +932,37 @@ namespace MistEra.Duels
 
             public bool Move(Card card, bool toSide) => Move(card, toSide, -1);
 
-            // The moved copy keeps its art and becomes the last copy in its new section.
-            public bool Move(Card card, bool toSide, int copy)
+            // Moves append by default. Undo can put a copy back at its original index.
+            public bool Move(Card card, bool toSide, int copy, int insertAt = -1)
             {
                 if (!Deckable(card)) return false;
                 int count = toSide ? Count(card.id) : SideCount(card.id);
-                if (count <= 0) return false;
-                string choice = Art(card.id, copy < 0 ? count - 1 : copy, !toSide);
-                // Moving a copy preserves the total, even while repairing an over-limit draft.
-                // Insert first so Remove/RemoveSide still sees the card in the deck and preserves its signature.
-                RestoreRemovedCopy(card, toSide, choice);
+                if (count <= 0 || copy >= count) return false;
+                if (copy < 0) copy = count - 1;
+                string choice = Art(card.id, copy, !toSide);
+                int ace = SignatureSlot(card.id, Position(copy, !toSide));
                 if (!(toSide ? Remove(card.id, copy) : RemoveSide(card.id, copy))) return false;
+                RestoreRemovedCopy(card, toSide, choice, insertAt, ace);
                 return true;
             }
 
             // Only for transfers and undoing a removal, including from a legacy draft.
-            internal void RestoreRemovedCopy(Card card, bool side, string choice = null)
+            internal void RestoreRemovedCopy(Card card, bool side, string choice = null, int insertAt = -1, int ace = -1)
             {
+                int id = card.id;
+                int count = side ? SideCount(id) : Count(id);
+                if (insertAt < 0 || insertAt > count) insertAt = count;
+                if (insertAt < count)
+                {
+                    ShiftSignatures(id, insertAt, side, removing: false);
+                    if ((side ? sideArt : art).TryGetValue(id, out var list) && insertAt < list.Count)
+                        list.Insert(insertAt, null);
+                }
                 if (side) InsertSide(card);
                 else Insert(card);
-                SetArt(card.id, (side ? SideCount(card.id) : Count(card.id)) - 1, side, choice);
+                SetArt(id, insertAt, side, choice);
+                if (ace >= 0 && (ace >= signatures.Count || signatures[ace] == 0))
+                    ToggleSignature(id, ace, insertAt, side);
             }
 
             public string Art(int id, int copy, bool side) =>
@@ -983,13 +1012,14 @@ namespace MistEra.Duels
             // A negative copy removes the last one.
             public bool Remove(int id, int copy)
             {
-                if (!slots.TryGetValue(id, out var slot)) return false;
+                if (!slots.TryGetValue(id, out var slot) || copy >= slot.count) return false;
+                if (copy < 0) copy = slot.count - 1;
+                ShiftSignatures(id, copy, false, removing: true);
                 DropArt(art, id, copy, slot.count - 1);
                 if (slot.count == 1)
                 {
                     slots.Remove(id);
                     foreach (var category in Categories) category.CardIds.Remove(id);
-                    if (SideCount(id) == 0) ClearSignature(id);
                 }
                 else slots[id] = (slot.card, slot.count - 1);
                 if (slot.card.recipe == null) Main--;
@@ -997,13 +1027,45 @@ namespace MistEra.Duels
                 return true;
             }
 
-            private bool ContainsCard(int id) => Count(id) > 0 || SideCount(id) > 0;
+            static int Position(int copy, bool side) => side ? -(copy + 1) : copy + 1;
 
-            private void ClearSignature(int id)
+            int SignatureSlot(int id, int position)
             {
-                int index = signatures.IndexOf(id);
-                if (index < 0) return;
-                signatures[index] = 0;
+                for (int i = 0; i < signatures.Count; i++)
+                    if (signatures[i] == id && signatureCopies[i] == position) return i;
+                return -1;
+            }
+
+            public bool MatchesSignature(int slot, int id, int copy, bool side) =>
+                (uint)slot < (uint)signatures.Count && id > 0 && copy >= 0 &&
+                signatures[slot] == id && signatureCopies[slot] == Position(copy, side);
+
+            public string SignatureArt(int slot)
+            {
+                if ((uint)slot >= (uint)signatures.Count || signatures[slot] == 0) return null;
+                int position = signatureCopies[slot];
+                return Art(signatures[slot], Math.Abs(position) - 1, position < 0);
+            }
+
+            void ShiftSignatures(int id, int copy, bool side, bool removing)
+            {
+                // Clearing the last occupied slot also trims any preceding empty slots.
+                for (int i = 0; i < signatures.Count; i++)
+                {
+                    int position = signatureCopies[i];
+                    if (signatures[i] != id || (position < 0) != side) continue;
+                    int index = Math.Abs(position) - 1;
+                    if (index < copy) continue;
+                    if (removing && index == copy) ClearSignatureSlot(i);
+                    else signatureCopies[i] = Position(removing ? index - 1 : index + 1, side);
+                }
+            }
+
+            public void ClearSignatureSlot(int slot)
+            {
+                if ((uint)slot >= (uint)signatures.Count) return;
+                signatures[slot] = 0;
+                signatureCopies[slot] = 0;
                 TrimSignatures();
             }
 
@@ -1016,12 +1078,23 @@ namespace MistEra.Duels
 
             public bool ToggleSignature(int id, int slot)
             {
-                if (slot < 0 || slot >= MaxSignatures || id <= 0 || !ContainsCard(id)) return false;
                 int previous = signatures.IndexOf(id);
-                if (previous >= 0) signatures[previous] = 0;
+                if (previous < 0) return ToggleSignature(id, slot, 0, Count(id) == 0);
+                int position = signatureCopies[previous];
+                return ToggleSignature(id, slot, Math.Abs(position) - 1, position < 0);
+            }
+
+            public bool ToggleSignature(int id, int slot, int copy, bool side)
+            {
+                if (slot < 0 || slot >= MaxSignatures || id <= 0 || copy < 0 ||
+                    copy >= (side ? SideCount(id) : Count(id))) return false;
+                int position = Position(copy, side);
+                int previous = SignatureSlot(id, position);
+                if (previous >= 0) ClearSignatureSlot(previous);
+                if (previous == slot) return true;
                 while (signatures.Count <= slot) signatures.Add(0);
-                if (previous != slot) signatures[slot] = id;
-                TrimSignatures();
+                signatures[slot] = id;
+                signatureCopies[slot] = position;
                 return true;
             }
 
@@ -1086,7 +1159,11 @@ namespace MistEra.Duels
                 if (Ruleset != Ruleset.MasterRule) root["ruleset"] = Ruleset.ToString();
                 if (!string.Equals(normalizedBanlist, DefaultBanlist, StringComparison.OrdinalIgnoreCase))
                     root["banlist"] = normalizedBanlist;
-                if (signatures.Count > 0) root["signatures"] = new JArray(signatures);
+                if (signatures.Count > 0)
+                {
+                    root["signatures"] = new JArray(signatures);
+                    root["signatureCopies"] = new JArray(signatureCopies.Take(signatures.Count));
+                }
                 if (Goals.Count > 0) root["goals"] = WriteGoals(Goals);
                 if (HandSize != 5 || Categories.Count != 0)
                 {

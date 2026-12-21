@@ -54,34 +54,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79840_control_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79840_control_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_2",
-            "line": "ed_79840_control_2",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_3",
-            "line": "ed_79840_control_3",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "receiver"
             },
@@ -92,33 +65,100 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_exhibition_flash",
-                "Results": [
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_79840_control_0",
+                  "ed_79840_control_1",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_exhibition_flash",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79840_MCたくし上げ.ERB | CALL EROTIC_MOVE(\"催眠パンツ晒し\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
-                  },
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "ed_79840_control_2",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcSelf",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_receiver",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
+                    ]
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -133,22 +173,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79840",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -205,34 +268,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79841_control_0",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79841_control_1",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "line_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_2",
-            "line": "ed_79841_control_2",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "line_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_3",
-            "line": "ed_79841_control_3",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "doer"
             },
@@ -243,33 +279,101 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_P_cowgirl",
-                "Results": [
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_79841_control_0",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_cowgirl",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79841_MCハメ乞演舞.ERB | CALL EROTIC_MOVE(\"催眠晒しもの\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
-                  },
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [
+                  "ed_79841_control_1",
+                  "ed_79841_control_2",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcRide",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_doer",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
+                    ]
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -284,22 +388,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79841",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -356,34 +483,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79842_control_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79842_control_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_2",
-            "line": "ed_79842_control_2",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_3",
-            "line": "ed_79842_control_3",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "receiver"
             },
@@ -394,33 +494,100 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_masturbate_c",
-                "Results": [
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "ed_79842_control_0",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_masturbate_c",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79842_MC自慰の宣誓.ERB | CALL EROTIC_MOVE(\"催眠自慰\",調教対象,-1,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,MASTER,催眠強度*自慰回数) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100*(自慰回数 + 1))"
-                  },
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "ed_79842_control_1",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcSelf",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_receiver",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
+                    ]
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -435,22 +602,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79842",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -507,34 +697,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79843_control_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79843_control_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_2",
-            "line": "ed_79843_control_2",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_3",
-            "line": "ed_79843_control_3",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "receiver"
             },
@@ -545,33 +708,100 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_masturbate_b",
-                "Results": [
+                "option": "execute com_sex_eraduel_breast_self",
+                "apSegmentLines": [
+                  "ed_79843_control_0",
+                  "ed_79843_control_1",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_masturbate_b",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79843_MC乳弄り.ERB | CALL EROTIC_MOVE(\"催眠Ｂ自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
-                  },
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_breast_self",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_breast_self",
+                "apSegmentLines": [
+                  "ed_79843_control_2",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcAgain",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_breast_self",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_receiver",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
+                    ]
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -586,22 +816,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79843",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -658,34 +911,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79844_control_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79844_control_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_2",
-            "line": "ed_79844_control_2",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_3",
-            "line": "ed_79844_control_3",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "receiver"
             },
@@ -696,33 +922,100 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_exhibition_flash",
-                "Results": [
+                "option": "execute com_sex_eraduel_clit_self",
+                "apSegmentLines": [
+                  "ed_79844_control_0",
+                  "ed_79844_control_1",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_exhibition_flash",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79844_MC豆弄り.ERB | CALL EROTIC_MOVE(\"催眠Ｃ自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
-                  },
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_clit_self",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_clit_self",
+                "apSegmentLines": [
+                  "ed_79844_control_2",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcAgain",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_clit_self",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_receiver",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
+                    ]
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -737,22 +1030,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79844",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -809,34 +1125,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79845_control_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79845_control_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_2",
-            "line": "ed_79845_control_2",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_3",
-            "line": "ed_79845_control_3",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "receiver"
             },
@@ -847,33 +1136,100 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_masturbate_v",
-                "Results": [
+                "option": "execute com_sex_eraduel_vaginal_self",
+                "apSegmentLines": [
+                  "ed_79845_control_0",
+                  "ed_79845_control_1",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_masturbate_v",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79845_MC膣弄り.ERB | CALL EROTIC_MOVE(\"催眠Ｖ自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
-                  },
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_vaginal_self",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_vaginal_self",
+                "apSegmentLines": [
+                  "ed_79845_control_2",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcAgain",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_vaginal_self",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_receiver",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
+                    ]
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -888,22 +1244,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79845",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -960,34 +1339,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79846_control_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79846_control_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_2",
-            "line": "ed_79846_control_2",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_3",
-            "line": "ed_79846_control_3",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "receiver"
             },
@@ -998,33 +1350,100 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_exhibition_flash",
-                "Results": [
+                "option": "execute com_sex_eraduel_anal_self",
+                "apSegmentLines": [
+                  "ed_79846_control_0",
+                  "ed_79846_control_1",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_exhibition_flash",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79846_MC菊弄り.ERB | CALL EROTIC_MOVE(\"催眠Ａ自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
-                  },
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_anal_self",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_anal_self",
+                "apSegmentLines": [
+                  "ed_79846_control_2",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcAgain",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_anal_self",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_receiver",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
+                    ]
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -1039,22 +1458,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79846",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1111,34 +1553,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79847_control_0",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79847_control_1",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "line_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_2",
-            "line": "ed_79847_control_2",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "line_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_3",
-            "line": "ed_79847_control_3",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "doer"
             },
@@ -1149,33 +1564,122 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_oral_P",
-                "Results": [
+                "option": "execute com_sex_eraduel_ingest",
+                "apSegmentLines": [
+                  "ed_79847_control_0",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_oral_P",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79847_MC精飲休憩.ERB | CALL EROTIC_MOVE(\"催眠精飲\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発フェラ\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
-                  },
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_ingest",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "ed_79847_control_1",
+                  "ed_79847_control_2",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcOral",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_P",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_doer",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
+                    ]
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "2"
+                    ]
+                  }
+                ],
+                "option": "bonusOral",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bonusOral"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -1190,22 +1694,51 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79847",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusOral",
+            "line": "ed_mc_rank_79847_oral",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1262,34 +1795,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79848_control_0",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79848_control_1",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "line_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_2",
-            "line": "ed_79848_control_2",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "line_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_3",
-            "line": "ed_79848_control_3",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "doer"
             },
@@ -1300,33 +1806,149 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_oral_P_lick",
-                "Results": [
+                "option": "execute com_sniff_crotch",
+                "apSegmentLines": [
+                  "ed_79848_control_0",
+                  "ed_79848_control_1",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_oral_P_lick",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79848_MCチン嗅ぎ.ERB | CALL EROTIC_MOVE(\"催眠陰部嗅ぎ\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発騎乗位\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発自慰\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"催眠自発フェラ\",調教対象,MASTER,催眠強度) ; CALL EROTIC_MOVE(\"露出単発\",調教対象,MASTER,100)"
-                  },
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sniff_crotch",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "ed_mc_self",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcSelf",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [
+                  "ed_mc_ride",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcRide",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "ed_79848_control_2",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcOral",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_P",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_doer",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
+                    ]
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -1341,22 +1963,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79848",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1413,7 +2058,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79853_control_0",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "doer"
             },
@@ -1424,32 +2069,126 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_legs_P",
-                "Results": [
+                "option": "execute com_sex_P_V_outside_cowgirl",
+                "apSegmentLines": [
+                  "ed_79853_control_0",
+                  "ed_79853_control_1",
+                  "ed_79853_control_2",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_legs_P",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_V_outside_cowgirl",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "ed_mc_self",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcSelf",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [
+                  "ed_mc_ride",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcRide",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_doer",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
                     ]
-                  },
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -1464,22 +2203,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79853",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1536,7 +2298,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79854_control_0",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "doer"
             },
@@ -1548,31 +2310,126 @@
             "options": [
               {
                 "option": "execute com_sex_finger_P",
-                "Results": [
+                "apSegmentLines": [
+                  "ed_79854_control_0",
+                  "ed_79854_control_1",
+                  "ed_79854_control_2",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_P",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_P",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "ed_mc_self",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcSelf",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_oral_P_deep",
+                "apSegmentLines": [
+                  "ed_mc_deep",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcDeep",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_P_deep",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "ignoreRequireExisting": true
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_doer",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
                     ]
-                  },
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -1587,22 +2444,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79854",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1659,7 +2539,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79855_control_0",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "doer"
             },
@@ -1671,31 +2551,126 @@
             "options": [
               {
                 "option": "execute com_sex_oral_P",
-                "Results": [
+                "apSegmentLines": [
+                  "ed_79855_control_0",
+                  "ed_79855_control_1",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_oral_P",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_P",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "ed_mc_self",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcSelf",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_oral_P_deep",
+                "apSegmentLines": [
+                  "ed_79855_control_2",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcDeep",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_P_deep",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "ignoreRequireExisting": true
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_doer",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
                     ]
-                  },
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -1710,22 +2685,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79855",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1782,7 +2780,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79857_control_0",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "doer"
             },
@@ -1794,31 +2792,126 @@
             "options": [
               {
                 "option": "execute com_sex_breast_P",
-                "Results": [
+                "apSegmentLines": [
+                  "ed_79857_control_0",
+                  "ed_79857_control_1",
+                  "ed_79857_control_2",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_breast_P",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_breast_P",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false
+                  }
+                ],
+                "apSuccessLabel": "resolved",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "ed_mc_self",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcSelf",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_oral_P_deep",
+                "apSegmentLines": [
+                  "ed_mc_deep",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcDeep",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_P_deep",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "ignoreRequireExisting": true
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_doer",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBonusPreview",
+                      "1"
                     ]
-                  },
+                  }
+                ],
+                "option": "bonusPreview",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "bonusPreview"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -1833,22 +2926,45 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "resolved",
             "line": "",
             "Results": [
               {
-                "Type": "FlushMessageAll",
+                "Type": "SetAppendString",
                 "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                  "mcResolved",
+                  "1"
                 ]
               }
             ],
-            "isLast": true
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bonusPreview",
+            "line": "ed_mc_rank_79857",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "completed",
+            "options": [
+              {
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1893,7 +3009,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_59840_expose_0",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "doer"
             },
@@ -1904,32 +3020,31 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_exhibition_flash",
-                "Results": [
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_59840_expose_0",
+                  "ed_59840_expose_1",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "none",
-                      "com_eraduel_exhibition_flash",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ]
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -1943,23 +3058,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -2004,7 +3115,7 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_99737_expose_0",
+            "line": "",
             "UISpec": {
               "portraitRefKey": "doer"
             },
@@ -2015,32 +3126,31 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_exhibition_flash",
-                "Results": [
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_99737_expose_0",
+                  "ed_99737_expose_1",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "none",
-                      "com_eraduel_exhibition_flash",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ]
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -2054,23 +3164,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -2139,31 +3245,30 @@
             "options": [
               {
                 "option": "execute com_sex_P_cowgirl",
-                "Results": [
+                "apSegmentLines": [
+                  "",
+                  "ed_79850_overload_1",
+                  "ed_79850_overload_2",
+                  "ed_79850_overload_3",
+                  "ed_79850_overload_4"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_cowgirl",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ]
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -2177,23 +3282,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -2252,7 +3353,7 @@
             "label": "start",
             "line": "ed_79885_massage_0",
             "UISpec": {
-              "portraitRefKey": "doer"
+              "portraitRefKey": "receiver"
             },
             "nextEntryLabel": "resolve"
           },
@@ -2274,8 +3375,63 @@
                       "false",
                       "skip",
                       "full"
-                    ]
+                    ],
+                    "_comment_eraocg": "79885_MCアロママッサージ.ERB | CALL EROTIC_MOVE(\"催眠マッサージ\",調教対象,MASTER,催眠強度)"
                   },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "fee"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "fallback com_sex_eraduel_full_caress",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resolve_fallback"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_fallback",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [
+                  "",
+                  "ed_79885_massage_1",
+                  "ed_79885_massage_2",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "fee",
+                "apFailureLabel": "completed",
+                "apSegmentCountKey": "mcMain"
+              },
+              {
+                "option": "continue",
+                "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
@@ -2284,9 +3440,81 @@
                     ]
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "fee",
+            "options": [
+              {
+                "option": "massageFee",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcCandle",
+                      "1"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "massageFee"
+                    ]
+                  }
+                ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "broadcast",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "broadcast"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "massageFee",
+            "line": "ed_mc_fee",
+            "nextEntryLabel": "broadcast"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "broadcast",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "ed_mc_channel_receiver",
+                  ""
+                ],
+                "apSegmentCountKey": "mcChannel",
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "pending",
+                "apFailureLabel": "completed"
+              },
+              {
+                "option": "completed",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -2301,22 +3529,24 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pending",
+            "line": "ed_mc_payout",
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -2372,32 +3602,28 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_aphrodisiac",
-                "Results": [
+                "option": "execute com_sex_eraduel_drug_masturbate",
+                "apSegmentLines": [
+                  "",
+                  "ed_79885_contaminate_1",
+                  "ed_79885_contaminate_2"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "none",
-                      "com_eraduel_aphrodisiac",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ]
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_drug_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -2411,23 +3637,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -2496,31 +3718,29 @@
             "options": [
               {
                 "option": "execute com_sex_oral_P",
-                "Results": [
+                "apSegmentLines": [
+                  "",
+                  "ed_99730_take_oral_1",
+                  "ed_99730_take_oral_2",
+                  "ed_99730_take_oral_3"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_oral_P",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ]
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_oral_P",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -2534,23 +3754,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -2619,31 +3835,29 @@
             "options": [
               {
                 "option": "execute com_sex_breast_P",
-                "Results": [
+                "apSegmentLines": [
+                  "",
+                  "ed_99730_take_breast_1",
+                  "ed_99730_take_breast_2",
+                  "ed_99730_take_breast_3"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_breast_P",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ]
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_breast_P",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -2657,23 +3871,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -2742,31 +3952,29 @@
             "options": [
               {
                 "option": "execute com_sex_P_cowgirl",
-                "Results": [
+                "apSegmentLines": [
+                  "",
+                  "ed_99730_take_ride_1",
+                  "ed_99730_take_ride_2",
+                  "ed_99730_take_ride_3"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_P_cowgirl",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ]
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -2780,23 +3988,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -2852,32 +4056,29 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_exhibition_flash",
-                "Results": [
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  "ed_99730_flip_1",
+                  "ed_99730_flip_2",
+                  "ed_99730_flip_3"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "none",
-                      "com_eraduel_exhibition_flash",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ]
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "doer",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
@@ -2891,23 +4092,19 @@
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
+                "option": "end",
+                "Results": [
+                  {
+                    "Type": "EventEnd",
+                    "arguments": []
+                  }
                 ]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       }

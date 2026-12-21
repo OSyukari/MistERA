@@ -46,6 +46,26 @@ function c59650.initial_effect(c)
 	e3:SetTarget(c59650.thtg)
 	e3:SetOperation(c59650.thop)
 	c:RegisterEffect(e3)
+	--End Phase: resolve this Alpha's captives before the field reaction.
+	local e4=Effect.CreateEffect(c)
+	e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e4:SetCode(EVENT_PHASE+PHASE_END)
+	e4:SetRange(LOCATION_MZONE)
+	e4:SetCountLimit(1)
+	e4:SetOperation(c59650.stenchop)
+	c:RegisterEffect(e4)
+end
+function c59650.stenchop(e,tp,eg,ep,ev,re,r,rp)
+	local c=e:GetHandler()
+	for fc in aux.Next(c:GetEquipGroup()) do
+		if (fc:GetOriginalType()&TYPE_MONSTER)~=0 and Era.FemaleFilter(fc) then
+			Era.Trigger(c,"equip",fc)
+		end
+	end
+	local g=Duel.GetMatchingGroup(Era.FemaleFilter,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
+	for fc in aux.Next(g) do
+		Era.Trigger(c,"stench",fc)
+	end
 end
 function c59650.gobfilter(c,tp,sc)
 	return c:IsFaceup() and Era.IsGoblin(c) and c:IsAbleToGrave()

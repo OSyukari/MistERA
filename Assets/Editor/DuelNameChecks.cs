@@ -134,10 +134,15 @@ public static class DuelNameChecks
             }
             eraCount++;
             string eraDesc = Description(card.id);
+            if (catalog.Module(card.id) == "EraMindControl")
+            {
+                StringAssert.DoesNotContain("\u4e3b\u89d2", eraDesc, card.name);
+                StringAssert.DoesNotContain("protagonist", card.desc.ToLowerInvariant(), card.name);
+            }
             if (card.type != "Token" && card.type != "Normal Monster") StringAssert.Contains("①：", eraDesc, card.name);
         }
-        Assert.AreEqual(475, eraCount);
-        Assert.AreEqual(1087, officialCount);
+        Assert.AreEqual(494, eraCount);
+        Assert.AreEqual(1128, officialCount);
         Assert.AreEqual(59, originalCount);
         Assert.AreEqual("公主•哥布林", translation.QueryThenParse("duel_card_59652"));
         Assert.AreEqual("淫教导的天使", translation.QueryThenParse("duel_card_39770"));

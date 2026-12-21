@@ -138,7 +138,7 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
     // The duel apps open the duel canvases. Each canvas owns its control script and session handling.
     private void RegisterDuelApps()
     {
-        if (!MistEra.Duels.EraDuelHost.Available) return;
+        if (!MistEra.Duels.DuelCatalog.Available) return;
         registeredApps.Add(new PhoneAppDef
         {
             id = "duel", labelKey = "phone_app_duel", tooltipKey = "phone_app_duel_tooltip",
@@ -172,6 +172,12 @@ public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         requestedPlayer = player;
         requestedOpponent = opponent;
         return true;
+    }
+
+    internal void ResumeTouchDuel()
+    {
+        if (!initialized) Initialize();
+        scr_Menu_DuelCanvas.ResumeTouchBoard(this, duelSetupCanvas.GetComponent<scr_Menu_DuelSetup>());
     }
 
     /// <summary>Opens the duel setup with the requested opponent as duelist 2. A live duel is shown as is.</summary>

@@ -174,6 +174,7 @@ public abstract partial class scr_Menu_DuelCanvas
             var tile = new BoardTile { root = root, input = root.AddComponent<CardPointer>() };
             if (boardStyle)
             {
+                tile.highlight = root.GetComponent<DuelSourceHighlight>();
                 foreach (Transform child in root.transform) tile.parts.Add(child.name, child.gameObject);
                 var stat = tile.parts["ActiveStat"].transform;
                 tile.attackLabel = stat.Find("Attack").GetComponent<scr_HoverableText>();
@@ -190,13 +191,12 @@ public abstract partial class scr_Menu_DuelCanvas
         current.Fade(false);
         return current;
     }
-    private int historyCount = -1, historyPage;
-    private bool historyDebug;
 
     private sealed class BoardTile
     {
         internal GameObject root;
         internal CardPointer input;
+        internal DuelSourceHighlight highlight;
         internal DuelCardView view;
         internal Card card;
         internal Character_Trainable actor;
@@ -379,7 +379,6 @@ public abstract partial class scr_Menu_DuelCanvas
         directFixedGroups.Clear();
         directFixedLabels.Clear();
         directStrips.Clear();
-        historyBlocks.Clear();
         eventRows.Clear();
         movementRows.Clear();
         movementCount = 0;
@@ -388,11 +387,7 @@ public abstract partial class scr_Menu_DuelCanvas
         ReleaseOcgHistory();
         boardTiles.Clear();
         choiceSections.Clear();
-        historyCount = -1;
         boardSnapshot = null;
-        boardOptions = null;
-        boardMoves = null;
-        boardSession = null;
         if (liveBoard) ClearBoardFocus();
     }
 }

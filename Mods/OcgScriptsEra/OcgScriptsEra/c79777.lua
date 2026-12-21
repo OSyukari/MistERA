@@ -81,10 +81,12 @@ function c79777.ctlop(e,tp,eg,ep,ev,re,r,rp)
 	if tc:GetOwner()~=tp then
 		local copy=Era.StealOwnership(tp,tc)
 		if copy and Duel.SpecialSummon(copy,0,tp,tp,true,false,POS_FACEUP)>0 then
+			if tp==(EraMasterPlayer or 0) then Era.GrantTouch(copy) end
 			Era.Trigger(c,"transfer",copy,0,c)
 		end
 	else
 		if Duel.GetControl(tc,tp) then
+			if tp==(EraMasterPlayer or 0) and tc:IsControler(tp) then Era.GrantTouch(tc) end
 			Era.Trigger(c,"transfer",tc,0,c)
 		end
 	end

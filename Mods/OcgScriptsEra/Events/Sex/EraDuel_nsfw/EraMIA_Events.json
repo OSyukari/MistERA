@@ -8,31 +8,15 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "39760"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "living_part"
-              ]
-            }
+            { "parameters": ["appendStringEquals", "duelCardId", "39760"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "living_part"] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": ["receiver"],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": ["duelTargets"],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -43,9 +27,7 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_39760_living_part_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -53,63 +35,43 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_living_part",
-                "Results": [
+                "option": "execute com_sex_eraduel_living_part",
+                "apSegmentLines": [
+                  "",
+                  "ed_39760_living_part_1",
+                  "ed_39760_living_part_2"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_living_part",
-                      "1",
-                      "false",
-                      "true",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "39760_MIA・パワーユニット(トークン).ERB | 生体パーツ 200"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_living_part",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
                 ]
               }
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -120,31 +82,15 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59760"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "living_part"
-              ]
-            }
+            { "parameters": ["appendStringEquals", "duelCardId", "59760"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "living_part"] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": ["receiver"],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": ["duelTargets"],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -155,9 +101,7 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_59760_living_part_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -165,63 +109,43 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_living_part",
-                "Results": [
+                "option": "execute com_sex_eraduel_living_part",
+                "apSegmentLines": [
+                  "",
+                  "ed_59760_living_part_1",
+                  "ed_59760_living_part_2"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_living_part",
-                      "1",
-                      "false",
-                      "true",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59760_MIA・プレデター.ERB | 生体パーツ 200"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_living_part",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
                 ]
               }
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -232,31 +156,15 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59761"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "living_part"
-              ]
-            }
+            { "parameters": ["appendStringEquals", "duelCardId", "59761"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "living_part"] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": ["receiver"],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": ["duelTargets"],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -267,9 +175,7 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_59761_living_part_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -277,63 +183,43 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_living_part",
-                "Results": [
+                "option": "execute com_sex_eraduel_living_part",
+                "apSegmentLines": [
+                  "",
+                  "ed_59761_living_part_1",
+                  "ed_59761_living_part_2"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_living_part",
-                      "1",
-                      "false",
-                      "true",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59761_MIA・エイリアン.ERB | 生体パーツ 200"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_living_part",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
                 ]
               }
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -344,31 +230,15 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59762"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "living_part"
-              ]
-            }
+            { "parameters": ["appendStringEquals", "duelCardId", "59762"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "living_part"] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": ["receiver"],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": ["duelTargets"],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -379,9 +249,7 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_59762_living_part_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -389,63 +257,43 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_living_part",
-                "Results": [
+                "option": "execute com_sex_eraduel_living_part",
+                "apSegmentLines": [
+                  "",
+                  "ed_59762_living_part_1",
+                  "ed_59762_living_part_2"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_living_part",
-                      "1",
-                      "false",
-                      "true",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59762_MIA・ターミネーター.ERB | 生体パーツ 200"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_living_part",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
                 ]
               }
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -456,31 +304,15 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79760"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "torture_process"
-              ]
-            }
+            { "parameters": ["appendStringEquals", "duelCardId", "79760"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "torture_process"] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": ["receiver"],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": ["duelTargets"],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -491,9 +323,7 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_79760_torture_process_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -501,63 +331,44 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_living_part",
-                "Results": [
+                "option": "execute com_sex_eraduel_torture",
+                "apSegmentLines": [
+                  "",
+                  "ed_79760_torture_process_1",
+                  "ed_79760_torture_process_2",
+                  "ed_79760_torture_process_3"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_living_part",
-                      "1",
-                      "false",
-                      "true",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79760_MIA・ナノセル.ERB | 拷問処理 400"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_torture",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
                 ]
               }
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -568,31 +379,15 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79761"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "torture_process"
-              ]
-            }
+            { "parameters": ["appendStringEquals", "duelCardId", "79761"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "torture_process"] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": ["receiver"],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": ["duelTargets"],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -603,9 +398,7 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_79761_torture_process_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -613,63 +406,44 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_living_part",
-                "Results": [
+                "option": "execute com_sex_eraduel_torture",
+                "apSegmentLines": [
+                  "",
+                  "ed_79761_torture_process_1",
+                  "ed_79761_torture_process_2",
+                  "ed_79761_torture_process_3"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_living_part",
-                      "1",
-                      "false",
-                      "true",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79761_メタル・インベード・アーマー強襲.ERB | 拷問処理 400"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_torture",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
                 ]
               }
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -680,31 +454,15 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "99760"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "torture_process"
-              ]
-            }
+            { "parameters": ["appendStringEquals", "duelCardId", "99760"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "torture_process"] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": ["receiver"],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": ["duelTargets"],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -715,9 +473,7 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_99760_torture_process_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -725,63 +481,45 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_living_part",
-                "Results": [
+                "option": "execute com_sex_eraduel_torture",
+                "apSegmentLines": [
+                  "",
+                  "ed_99760_torture_process_1",
+                  "ed_99760_torture_process_2",
+                  "ed_99760_torture_process_3",
+                  "ed_99760_torture_process_4"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_living_part",
-                      "1",
-                      "false",
-                      "true",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99760_MIAフォートレス・ドミネーター.ERB | 拷問処理 500"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_torture",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
                 ]
               }
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       },
@@ -792,31 +530,15 @@
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "99761"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "living_part"
-              ]
-            }
+            { "parameters": ["appendStringEquals", "duelCardId", "99761"] },
+            { "parameters": ["appendStringEquals", "duelTrigger", "living_part"] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "receiver"
-            ],
+            "refKeys": ["receiver"],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": ["duelTargets"],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -827,9 +549,7 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_99761_living_part_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
+            "UISpec": { "portraitRefKey": "receiver" },
             "nextEntryLabel": "resolve"
           },
           {
@@ -837,63 +557,43 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_living_part",
-                "Results": [
+                "option": "execute com_sex_eraduel_living_part",
+                "apSegmentLines": [
+                  "",
+                  "ed_99761_living_part_1",
+                  "ed_99761_living_part_2"
+                ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_living_part",
-                      "1",
-                      "false",
-                      "true",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99761_MIA・スーサイド・ボム.ERB | 生体パーツ 200"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_living_part",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
                   }
-                ]
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
                 ]
               }
             ]
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "completed",
-            "line": "",
-            "Results": [
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
+                "option": "end",
+                "Results": [{ "Type": "EventEnd", "arguments": [] }]
               }
-            ],
-            "isLast": true
+            ]
           }
         ]
       }

@@ -62,7 +62,9 @@ function c39633.plop(e,tp,eg,ep,ev,re,r,rp)
 		local males=Duel.GetMatchingGroup(Era.MaleFilter,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
 		if #males>0 then
 			c:AddCounter(COUNTER_SEED,#males)
-			Era.Trigger(c,"place",males,#males,c)
+			for mc in aux.Next(males) do
+				Era.Trigger(c,"place",mc,#males,c)
+			end
 		end
 	end
 end
@@ -84,6 +86,7 @@ function c39633.spop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
 	local g=Duel.SelectMatchingCard(tp,c39633.bysfilter,tp,LOCATION_HAND+LOCATION_DECK,0,1,1,nil,e,tp)
 	if #g>0 and Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)>0 then
+		Era.Trigger(c,"birth",c,0,c)
 		if c:GetCounter(COUNTER_SEED)>0 then
 			c:RemoveCounter(tp,COUNTER_SEED,1,REASON_EFFECT)
 		else
@@ -97,8 +100,13 @@ end
 function c39633.epop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	if not c:IsRelateToEffect(e) or not Era.IsSeedbag(c) then return end
-	local ct=Duel.GetMatchingGroupCount(Era.MaleFilter,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
-	if ct>0 then c:AddCounter(COUNTER_SEED,ct) end
+	local males=Duel.GetMatchingGroup(Era.MaleFilter,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
+	if #males>0 then
+		c:AddCounter(COUNTER_SEED,#males)
+		for mc in aux.Next(males) do
+			Era.Trigger(c,"place",mc,#males,c)
+		end
+	end
 	if c:GetCounter(COUNTER_SEED)>=2 and Duel.IsExistingMatchingCard(c39633.kittfilter,tp,LOCATION_DECK,0,1,nil) then
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
 		local g=Duel.SelectMatchingCard(tp,c39633.kittfilter,tp,LOCATION_DECK,0,1,1,nil)

@@ -239,7 +239,7 @@ Debug.AddCard(97001,0,0,LOCATION_DECK,0,POS_FACEDOWN)
         Assert.IsNotNull(FindSZone(board.Players[0], 97001), "78901 Sets Sex-Patron Trap from Deck");
         Assert.IsNotNull(FindMZone(board.Players[0], 34541940), "78901 GY effect SS female from hand");
         Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == 78901), "78901 banished from GY");
-        Assert.IsTrue(hits.Any(h => h.Id == "duel:78901:encounter"), "78901 fired encounter trigger");
+        Assert.IsFalse(hits.Any(h => h.Id == "duel:78901:encounter"), "78901 has no EROTIC_MOVE in JP ERB (trimmed)");
     }
 
     [Test]
@@ -458,7 +458,7 @@ Debug.AddCard(97001,1,1,LOCATION_SZONE,0,POS_FACEDOWN)
 
         Assert.IsNotNull(FindMZone(board.Players[0], 42504), "78902 ② Fusion Summoned 42504 using field+GY");
         Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == 78901), "42504 ② banished Sex-Patron from GY");
-        Assert.IsTrue(hits.Any(h => h.Id == "duel:42504:dominate"), "42504 fired dominate trigger");
+        Assert.IsFalse(hits.Any(h => h.Id == "duel:42504:dominate"), "42504 has no EROTIC_MOVE in JP ERB (trimmed)");
     }
 
     [Test]
@@ -509,7 +509,7 @@ Debug.AddCard(97434754,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
         Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == 97002), "97002 GY effect resolved " + diag);
         Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == 97001), "97001 GY recycle + draw resolved " + diag);
         Assert.IsTrue(board.Players[0].Hand.Any(c => c.Code == 78901), "97001 drew 1 " + diag);
-        Assert.IsTrue(hits.Any(h => h.Id == "duel:97003:rite"), "97003 fired rite trigger");
+        Assert.IsFalse(hits.Any(h => h.Id == "duel:97003:rite"), "97003 has no EROTIC_MOVE in JP ERB (trimmed)");
     }
 
     [Test]
@@ -518,7 +518,7 @@ Debug.AddCard(97434754,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
         DuelNameChecks.Run();
         var catalog = DuelCatalog.Current;
         var deck = catalog.FromJson(File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EraSexPatron.json")));
-        Assert.AreEqual(40, deck.data.Where(c => c.recipe == null).Sum(c => c.copies), "EraSexPatron main");
+        EraCatalogChecks.CheckMainDeck(deck.data.Where(c => c.recipe == null).Sum(c => c.copies), "EraSexPatron");
         Assert.AreEqual(15, deck.data.Where(c => c.recipe != null).Sum(c => c.copies), "EraSexPatron extra");
         var members = deck.data.Where(c => catalog.Module(c.id) == "EraSexPatron" && c.type != "Token").ToArray();
         Assert.AreEqual(14, members.Length, "EraSexPatron 14 non-token members");
@@ -538,10 +538,13 @@ Debug.AddCard(97434754,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
         {
             string path = DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deckName + ".json");
             Assert.IsTrue(File.Exists(path), "Preset exists: " + deckName);
-            var db = DuelCatalog.Current.FromJson(File.ReadAllText(path));
+            string presetJson = File.ReadAllText(path);
+            var db = DuelCatalog.Current.FromJson(presetJson);
             var main = db.data.Where(c => c.recipe == null && c.copies > 0).SelectMany(c => Enumerable.Repeat(c.id, c.copies)).ToArray();
             var extra = db.data.Where(c => c.recipe != null && c.copies > 0).SelectMany(c => Enumerable.Repeat(c.id, c.copies)).ToArray();
-            Assert.AreEqual(40, main.Length, deckName + " main");
+            if (new DuelDecks.Draft(db, presetJson).Ruleset == DuelDecks.Ruleset.NoRules)
+                EraCatalogChecks.CheckMainDeck(main.Length, deckName);
+            else Assert.AreEqual(40, main.Length, deckName + " main");
             Assert.AreEqual(15, extra.Length, deckName + " extra");
 
             var sb = new System.Text.StringBuilder();

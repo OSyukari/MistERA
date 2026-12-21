@@ -90,6 +90,7 @@ function c39771.spop(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetReset(RESET_EVENT+RESETS_STANDARD)
 		sc:RegisterEffect(e2)
 		Duel.SpecialSummonComplete()
+		if tp==(EraMasterPlayer or 0) then Era.GrantTouch(sc) end
 		Era.Trigger(c,"reclaim",sc,0,c)
 	else
 		Duel.SpecialSummonComplete()

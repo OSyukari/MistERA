@@ -539,7 +539,7 @@ Debug.ReloadFieldEnd()";
             var target = card.recipe != null ? extra : main;
             for (int i = 0; i < card.copies; i++) target.Add((uint)card.id);
         }
-        Assert.AreEqual(40, main.Count, "EraArgostars preset Main Deck should have 40 cards");
+        EraCatalogChecks.CheckMainDeck(main.Count, "EraArgostars");
         Assert.AreEqual(9, extra.Count, "EraArgostars preset Extra Deck should have 9 cards");
 
         var ev = new EraEventChecks();

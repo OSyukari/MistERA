@@ -32,6 +32,8 @@
     "Fiendsmith": "0x1B0",
     "MadMachine": "0xE10",
     "MC": "0xE11",
+    "ClimaxMagic": "0xE65",
+    "You": "0xE66",
     "Striker": "0x115",
     "Ace": "0x1115",
     "ASkyStriker": "0xE12",
@@ -201,6 +203,9 @@
     "EraPainting": "0xE3A",
     "DotAlc": "0xE3B",
     "Anusphere": "0xE3C",
+    "Negustar": "0xE63",
+    "Bitch": "0xE64",
+    "GemKnight": "0x1047",
     "GrayLoveDoll": "0xE3D",
     "Bacterian": "0xE3E",
     "Gusto": "0x10",
@@ -269,6 +274,7 @@
     "Visas": "0x198",
     "GaiaTheFierceKnight": "0xBD",
     "MechaPhantomBeast": "0x101B",
-    "BlueEyesWhiteDragon": "0xE62"
+    "BlueEyesWhiteDragon": "0xE62",
+    "Mitsurugi": "0x1C3"
   }
 }

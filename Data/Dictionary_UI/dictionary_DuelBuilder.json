@@ -425,6 +425,8 @@
         "deck_value_ドラグマーラ": "淫教导",
         "deck_value_MadMachine": "狂逝机械",
         "deck_value_MC": "精神控制",
+        "deck_value_ClimaxMagic": "绝顶魔导",
+        "deck_value_You": "你",
         "deck_value_ゴブリンライダー": "哥布林骑手",
         "deck_value_儀式魔法": "仪式魔法",
         "deck_value_VirtuousMaiden": "烙印之圣女",
@@ -603,6 +605,10 @@
         "deck_value_EraPainting": "淫画",
         "deck_value_DotAlc": ".alc",
         "deck_value_Anusphere": "肛球",
+        "deck_value_Negustar": "负薰风",
+        "deck_value_Bitch": "母狗",
+        "deck_value_GemKnight": "宝石骑士",
+        "phone_duel_EraAnusphere": "肛球与负薰风",
         "deck_value_GrayLoveDoll": "灰爱偶",
         "deck_value_Bacterian": "Bacterian",
         "deck_value_DiceRoll": "掷骰子",
@@ -784,7 +790,8 @@
         "phone_duel_EraEcM": "援交伴侣",
         "deck_value_Kaiju": "坏兽",
         "deck_value_Steelswarm": "侵入魔鬼",
-        "deck_value_EyesRestrict": "眼纳祭神"
+        "deck_value_EyesRestrict": "眼纳祭神",
+        "deck_value_Mitsurugi": "巳剑"
       },
       "en-us": {
         "deck_value_Machina": "Machina",
@@ -1210,6 +1217,8 @@
         "deck_value_ドラグマーラ": "ドラグマーラ",
         "deck_value_MadMachine": "MadMachine",
         "deck_value_MC": "MC",
+        "deck_value_ClimaxMagic": "Climax Magic",
+        "deck_value_You": "You",
         "deck_value_ゴブリンライダー": "ゴブリンライダー",
         "deck_value_儀式魔法": "儀式魔法",
         "deck_value_VirtuousMaiden": "Virtuous Maiden",
@@ -1388,6 +1397,10 @@
         "deck_value_EraPainting": "Painting",
         "deck_value_DotAlc": ".alc",
         "deck_value_Anusphere": "Anusphere",
+        "deck_value_Negustar": "Negustar",
+        "deck_value_Bitch": "Bitch",
+        "deck_value_GemKnight": "Gem-Knight",
+        "phone_duel_EraAnusphere": "Anusphere & Negustar",
         "deck_value_GrayLoveDoll": "Gray Love Doll",
         "deck_value_Bacterian": "Bacterian",
         "deck_value_DiceRoll": "Dice Roll",
@@ -1569,7 +1582,8 @@
         "phone_duel_EraEcM": "Enkō Mate (EcM)",
         "deck_value_Kaiju": "Kaiju",
         "deck_value_Steelswarm": "Steelswarm",
-        "deck_value_EyesRestrict": "Eyes Restrict"
+        "deck_value_EyesRestrict": "Eyes Restrict",
+        "deck_value_Mitsurugi": "Mitsurugi"
       }
     }
   }

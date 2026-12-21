@@ -86,7 +86,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp,c)
 	Duel.SendtoGrave(dg,REASON_COST+REASON_DISCARD)
 	Duel.Release(tg,REASON_COST)
 	g:DeleteGroup()
-	Era.Trigger(c,"light",c,0,Era.SexPatronDuelistDoer(tp,c))
+	Era.Trigger(c,"light",c,0,c)
 end
 function s.negcon(e,tp,eg,ep,ev,re,r,rp)
 	return rp==1-tp and not e:GetHandler():IsStatus(STATUS_BATTLE_DESTROYED) and Duel.IsChainNegatable(ev)
@@ -101,6 +101,8 @@ end
 function s.negop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.NegateActivation(ev) and re:GetHandler():IsRelateToEffect(re) then
 		Duel.Destroy(eg,REASON_EFFECT)
+		local c=e:GetHandler()
+		Era.Trigger(c,"serve",c,0,c)
 	end
 end
 function s.fuscon(e,tp,eg,ep,ev,re,r,rp)

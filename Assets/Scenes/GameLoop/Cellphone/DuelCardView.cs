@@ -23,6 +23,9 @@ public sealed class DuelCardView : MonoBehaviour
     [SerializeField] Image sleeve;
     [SerializeField] RawImage defaultSleeve;
     [SerializeField] AspectRatioFitter sleeveFit;
+    [SerializeField] DuelSleeveCut sleeveCut;
+    [SerializeField] DuelSleeveCut defaultSleeveCut;
+    internal bool ShowingSetFace { get; private set; }
 
     [Header("Animated art (optional)")]
     [Tooltip("Child of Art, stretched to fill it. Shows animated illustrations over the still image.")]
@@ -366,16 +369,26 @@ public sealed class DuelCardView : MonoBehaviour
 
     internal void Bind(CardsDB.CardInfo card, Sprite sprite, Sprite back,
         Texture2D fallbackBack, bool concealed, bool portrait)
+        => BindTile(card, sprite, back, fallbackBack, concealed, portrait, false);
+
+    internal void BindTile(CardsDB.CardInfo card, Sprite sprite, Sprite back,
+        Texture2D fallbackBack, bool concealed, bool portrait, bool showSetFace)
     {
         bool visible = !concealed && card != null;
         boundCard = visible ? card : null;
         displayName = null;
         face.SetActive(visible);
         SetAttributeIcon(null);
-        sleeve.sprite = concealed ? back : null;
+        ShowingSetFace = visible && showSetFace;
+        bool showBack = concealed || ShowingSetFace;
+        sleeveCut.enabled = ShowingSetFace && back != null;
+        defaultSleeveCut.enabled = ShowingSetFace && back == null;
+        sleeve.sprite = showBack ? back : null;
         sleeve.enabled = sleeve.sprite != null;
-        defaultSleeve.texture = concealed && back == null ? fallbackBack : null;
+        defaultSleeve.texture = showBack && back == null ? fallbackBack : null;
         defaultSleeve.enabled = defaultSleeve.texture != null;
+        if (sleeve.enabled && !sleeve.gameObject.activeSelf) sleeve.gameObject.SetActive(true);
+        if (defaultSleeve.enabled && !defaultSleeve.gameObject.activeSelf) defaultSleeve.gameObject.SetActive(true);
         if (defaultSleeve.enabled)
             sleeveFit.aspectRatio = (float)fallbackBack.width / fallbackBack.height;
 

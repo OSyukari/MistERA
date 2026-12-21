@@ -12,6 +12,8 @@ param(
     [switch]$SleepSpot,
     [switch]$SleepVisitors,
     [switch]$CardDefinitions,
+    [switch]$Anusphere,
+    [switch]$DuelTouch,
     [switch]$EraArchetypes,
     [switch]$PlayerCards,
     [switch]$DuelRoster,
@@ -25,6 +27,7 @@ param(
     [switch]$Argostars,
     [switch]$WaterKin,
     [switch]$Pinzhen,
+    [switch]$Goblin,
     [switch]$EcM,
     [switch]$EraGeneric,
     [switch]$BlueArchive,
@@ -75,6 +78,14 @@ if ($BodyRegeneration) { $testName = 'BodyRegenerationTests.RegenerationIgnoresF
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
 if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
+if ($Anusphere -or $DuelTouch) {
+    $testName = 'OcgAnusphereChecks.PresetDuel'
+    $anusphereFilter = '^(?:Ocg(?:Anusphere|AnusphereTail|Negustar|NegastarSupport)Checks\..+|(?:OcgTouch|OcgTouchSnapshot|DuelTouchView|EraDuelTouch)Checks\..+|EraEventChecks\.Anusphere.+)$'
+    if ($DuelTouch) {
+        $anusphereFilter += '|^(?:Ocg(?:Argostars|CenturIon|DogmatikaBranded|EraGeneric|MadMachine|MindControl|Shaddoll|SkyStriker|Tentacle)Checks|DuelCanvasPrefabChecks|EraEventChecks|DuelStatusOverlayChecks)\..+$'
+        $anusphereFilter += '|^(?:CardDefinitionTests\.CardCatalogRoundTripAndTargetSelection|EraPracticeChecks\.DuelCopiesKeepDistinctAnatomyAcrossGenderChangesAndReload|EraRosterChecks\.SharedBindingsSurviveReload|EraActorChecks\.MachineControlRemainsScoped)$'
+    }
+}
 if ($EraArchetypes) {
     $testName = 'OcgSealedToysChecks.ToyPreset'
     $archetypeFilter = '^(?:Ocg(SealedToys|SugarRush|MIA|Slime|Tentacle|B1Support|Painting|NegastarSupport|Slavelswarm|Rogue|Holstein|IllusionEyes|Kaikanju|MindControl)Checks\..+|DuelCanvasPrefabChecks\.HyperdimensionFramesRespectRitualSubtypeAndLiveTypeChanges\(.+\))$'
@@ -90,6 +101,7 @@ if ($Dragonmaid) { $testName = 'OcgDragonmaidChecks' }
 if ($Argostars) { $testName = 'OcgArgostarsChecks' }
 if ($WaterKin) { $testName = 'OcgWaterKinChecks' }
 if ($Pinzhen) { $testName = 'OcgPinzhenChecks' }
+if ($Goblin) { $testName = 'OcgGoblinChecks' }
 if ($EcM) { $testName = 'OcgEcMChecks' }
 if ($EraGeneric) { $testName = 'OcgEraGenericChecks' }
 if ($BlueArchive) { $testName = 'OcgBlueArchiveChecks.PresetDuels' }
@@ -259,6 +271,7 @@ function Invoke-EditorStep([string]$Step) {
         if ($DuelBodies) { $exact = $bodyFilter }
         if ($MadMachine) { $exact = $machineFilter }
         if ($EraArchetypes) { $exact = $archetypeFilter }
+        if ($Anusphere -or $DuelTouch) { $exact = $anusphereFilter }
         if ($BlueArchive) { $exact = '^Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+$' }
         $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
     } else {
@@ -309,6 +322,16 @@ function Invoke-EditorStep([string]$Step) {
             [xml]$doc = Get-Content -Raw $xml
             $cases = $doc.SelectNodes('//test-case')
             $expected = @($testName)
+            if ($Anusphere -or $DuelTouch) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $anusphereFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                foreach ($suite in 'OcgAnusphereChecks','OcgAnusphereTailChecks','OcgNegustarChecks','OcgNegastarSupportChecks','EraEventChecks','OcgTouchChecks','OcgTouchSnapshotChecks','DuelTouchViewChecks','EraDuelTouchChecks') {
+                    if (!($expected -clike "$suite.*")) { throw "Missing $suite tests" }
+                }
+            }
             if ($EraArchetypes) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
                     if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $archetypeFilter) {
@@ -453,7 +476,7 @@ try {
     $status = 'Failed'
     try {
         Assert-EditorIdle
-        $summary = & $sync -RunnerLock $lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $MadMachine) -DuelPortraits:$DuelPortraits
+        $summary = & $sync -RunnerLock $lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $MadMachine -or $Anusphere -or $DuelTouch) -DuelPortraits:$DuelPortraits
         $summary | ConvertTo-Json | Set-Content "$run\Sync.json"
         $summary
         Set-ProjectIdentity

@@ -30,12 +30,13 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
     // Null is an ordinary character (including ordinary temporary actors). Zero is a clothed
     // monster with no active effects. The bits mirror the committed ERA event snapshot.
-    const int DuelTimeStop = 1, DuelRestraint = 2, DuelMindControl = 4, DuelNaked = 8;
+    const int DuelTimeStop = 1, DuelRestraint = 2, DuelMindControl = 4, DuelNaked = 8, DuelAroused = 16;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] int? duelStatus;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] string[] duelOutfitTags;
 
     [JsonIgnore] internal bool HasDuelPresentation => duelStatus.HasValue;
     [JsonIgnore] internal bool IsDuelNaked => (duelStatus.GetValueOrDefault() & DuelNaked) != 0;
+    [JsonIgnore] internal bool IsDuelAroused => (duelStatus.GetValueOrDefault() & DuelAroused) != 0;
     [JsonIgnore] bool DuelTimeStopped => (duelStatus.GetValueOrDefault() & DuelTimeStop) != 0;
 
     public void SetDuelPresentation(int status, string[] outfitTags)
@@ -406,8 +407,10 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
     [JsonIgnore] public bool CanActInTimeStop { get { return this.RefID == 0; } }
     public bool MovedInTimeStop = false;
-    [JsonIgnore] public bool isTimeStopped => DuelTimeStopped || (scr_System_Time.current.TimeStopStrict && !CanActInTimeStop);
-    [JsonIgnore] public bool isTimeStoppedLoose => DuelTimeStopped || (scr_System_Time.current.TimeStop && !CanActInTimeStop);
+    // An action may be observed after global time resumes. T.S.P. belongs to this body alone.
+    internal bool IsTimeStoppedDuring(bool worldStopped) => DuelTimeStopped || (worldStopped && !CanActInTimeStop);
+    [JsonIgnore] public bool isTimeStopped => IsTimeStoppedDuring(scr_System_Time.current?.TimeStopStrict == true);
+    [JsonIgnore] public bool isTimeStoppedLoose => IsTimeStoppedDuring(scr_System_Time.current?.TimeStop == true);
 
     /// <summary>
     /// This field is empty in chara data, if chara data is re-deserealized then this field need to be manually copied
@@ -555,7 +558,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     {
         get
         {
-            return !this.Stats.isConsciousnessUnconscious && (scr_System_Time.current.NotTimetop || CanActInTimeStop);
+            return !isTimeStopped && !this.Stats.isConsciousnessUnconscious;
         }
     }
     public bool hasStatKeyword(string statKeyword)
@@ -5209,6 +5212,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         List<string> memoryMessages = null;
         // merge deflated amount across bodyparts that share the same deflateEventID, per-ID, for a single combined kojo query
         Dictionary<string, float> kojoAmountByEventID = null;
+        bool collectKojo = collector != null && kojoStringKey != "" && RelationshipManager.CanQueryKojo(this, allowPlayer: true);
 
         for (int ci = 0; ci < candidates.Count; ci++)
         {
@@ -5257,7 +5261,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
             // 2. group this part's deflated amount under its deflateEventID (if any) for the kojo step below.
             // parts with no deflateEventID contribute their message above but are skipped for kojo collection.
-            if (part.Base.deflateEventID != "")
+            if (collectKojo && part.Base.deflateEventID != "")
             {
                 if (kojoAmountByEventID == null) kojoAmountByEventID = new Dictionary<string, float>();
                 kojoAmountByEventID.TryGetValue(part.Base.deflateEventID, out var existing);
@@ -5280,7 +5284,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
         // 2.1-2.3 kojo collect: one query per distinct deflateEventID (same-ID parts already merged above),
         // combining every group's output into a single kojoStringKey entry
-        if (collector != null && kojoStringKey != "" && kojoAmountByEventID != null)
+        if (kojoAmountByEventID != null)
         {
             var rel = this.Relationships.FindRelationshipWith(this);
             List<string> kojoTexts = null;

@@ -12,6 +12,7 @@ function s.initial_effect(c)
 	e1:SetRange(LOCATION_MZONE)
 	e1:SetCondition(s.arcon)
 	c:RegisterEffect(e1)
+	Era.ContinuousTouch(c,e1)
 	--② Quick Effect (either Main Phase): detach 2; destroy 1 opp monster. If aroused, burn original ATK & add 2 Xyz Materials
 	local e2=Effect.CreateEffect(c)
 	e2:SetCategory(CATEGORY_DESTROY+CATEGORY_DAMAGE)

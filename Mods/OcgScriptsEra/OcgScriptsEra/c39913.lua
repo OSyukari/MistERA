@@ -139,6 +139,7 @@ function c39913.avop(e,tp,eg,ep,ev,re,r,rp)
 	end
 	Duel.SpecialSummonComplete()
 	if av and av:IsLocation(LOCATION_MZONE) then
+		Era.GrantTouch(av)
 		Era.SetStatus(av,ERA_FLAG_NAKED)
 		local host=Era.MachineHost(c) or c
 		Era.SetAroused(av,c,nil,false,host)

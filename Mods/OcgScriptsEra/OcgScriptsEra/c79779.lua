@@ -61,6 +61,7 @@ function c79779.ctop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.GetMatchingGroup(Era.IsSeedbag,tp,LOCATION_SZONE,LOCATION_SZONE,nil)
 	for tc in aux.Next(g) do
 		tc:AddCounter(COUNTER_SEED,1)
+		Era.Trigger(e:GetHandler(),"feed",tc,0,e:GetHandler())
 	end
 end
 function c79779.atkval(e,c)

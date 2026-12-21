@@ -112,9 +112,6 @@ namespace MistEra.Duels
     public sealed partial class EraDuelHost
     {
 #if !DUEL_BRIDGE
-        public static bool Available => scr_System_CentralControl.current != null &&
-            !scr_System_CentralControl.current.isSafeMode && DuelCatalog.Current != null &&
-            DuelCatalog.Current.AllCards != null && DuelCatalog.Current.AllCards.Count > 0;
         public static CardsDB LoadDeck(string module)
         {
             if (module != "EraGoblin" && module != "EraDogmarra" && module != "EraMachines")
@@ -812,6 +809,9 @@ namespace MistEra.Duels
                             ["duelFieldMales"] = males,
                             ["duelAll"] = all
                         };
+                        // MASTER is seat zero even when the opposing boss captured the card.
+                        if (trigger.cardId == 59567)
+                            scopes["duelMaster"] = scopes[trigger.ownerSeat == 0 ? "duelOwner" : "duelOpponent"];
                         var cardName = DuelNames.Card(trigger.cardId, trigger.cardId.ToString(System.Globalization.CultureInfo.InvariantCulture));
                         var append = new Dictionary<string, List<string>>
                         {

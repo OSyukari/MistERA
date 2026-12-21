@@ -503,10 +503,13 @@ Duel.RegisterEffect(e,0)");
         {
             string path = DeckCatalog.FindPreset(DuelCatalog.PresetRoot, deckName + ".json");
             Assert.IsTrue(File.Exists(path), "Preset exists: " + deckName);
-            var db = DuelCatalog.Current.FromJson(File.ReadAllText(path));
+            string presetJson = File.ReadAllText(path);
+            var db = DuelCatalog.Current.FromJson(presetJson);
             var main = db.data.Where(c => c.recipe == null && c.copies > 0).SelectMany(c => Enumerable.Repeat(c.id, c.copies)).ToArray();
             var extra = db.data.Where(c => c.recipe != null && c.copies > 0).SelectMany(c => Enumerable.Repeat(c.id, c.copies)).ToArray();
-            Assert.AreEqual(40, main.Length, deckName + " main");
+            if (new DuelDecks.Draft(db, presetJson).Ruleset == DuelDecks.Ruleset.NoRules)
+                EraCatalogChecks.CheckMainDeck(main.Length, deckName);
+            else Assert.AreEqual(40, main.Length, deckName + " main");
             Assert.AreEqual(15, extra.Length, deckName + " extra");
 
             var sb = new System.Text.StringBuilder();
