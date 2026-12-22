@@ -370,5 +370,7 @@
             "apply": {"set": {"Height": {"range": [300, 399]}}}
         }
     ],
-    "overrides": {}
+    "overrides": {
+        "1881": {"set":{"personalityID":"personality_era_1881"}}
+    }
 }

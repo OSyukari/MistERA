@@ -65,6 +65,14 @@
         "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
       },
       {
+        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_lust_mark_pulse","action":11,"channels":"VW","strength":2.5,"pain":1,"hiddenLustGain":1,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_lust_mark_pulse_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
+        "comTags":["sex","eraduel","norepeat","no_masturbation","naked"],
+        "requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
+        "variants":[{"displayName":"com_sex_eraduel_lust_mark_pulse_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
+        "AcceptanceCheck":{"baseAcceptanceValue":0},"DifficultyCheck":{"baseD20Check":0}
+      },
+      {
         "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_full_caress","action":0,"channels":"CVABM","toy":"eraduel_toy_probe","insertions":"","strength":2.5,"pain":0,
         "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_full_caress_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
         "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile"],
@@ -199,6 +207,15 @@
         "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
         "variants": [{"displayName":"com_sex_eraduel_aphrodisiac_mist_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
         "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+      },
+      {
+        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_rope_bind","action":19,"channels":"BC","toy":"","insertions":"","strength":4,"pain":5,
+        "_comment":"S1-B1. Rope binding uses the ERB's B/C contact and higher pain. Scale 200/250 to 4/5 against the display's 150/150 to 3/3. Share generic restraint dialogue without the naked tag. The simulation determines outcomes.",
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_rope_bind_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_restraint_expose","timeScale":1,
+        "comTags": ["sex","eraduel","norepeat","no_masturbation","forced"],
+        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
+        "variants": [{"displayName":"com_sex_eraduel_rope_bind_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
+        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
       }
     ]
   },
@@ -209,10 +226,12 @@
         "eraduel_toy_shaft": "插入器具",
         "eraduel_toy_dual": "双穴器具",
         "com_sex_eraduel_restraint_expose_name": "拘束展示",
+        "com_sex_eraduel_rope_bind_name": "龟甲缚",
         "com_sex_eraduel_vaginal_assault_name": "阴道凌辱",
         "com_sex_eraduel_anal_assault_name": "肛门凌辱",
         "com_sex_eraduel_double_assault_name": "双穴凌辱",
         "com_sex_eraduel_full_assault_name": "全身凌辱",
+        "com_sex_eraduel_lust_mark_pulse_name": "淫纹搏动",
         "com_sex_eraduel_full_caress_name": "全身爱抚",
         "com_sex_eraduel_paired_caress_name": "双人全身爱抚",
         "com_sex_eraduel_paired_living_part_name": "触手缠缚",
@@ -238,10 +257,12 @@
         "eraduel_toy_shaft": "Penetrating shaft",
         "eraduel_toy_dual": "Dual penetrator",
         "com_sex_eraduel_restraint_expose_name": "Restrained display",
+        "com_sex_eraduel_rope_bind_name": "Rope bondage",
         "com_sex_eraduel_vaginal_assault_name": "Vaginal assault",
         "com_sex_eraduel_anal_assault_name": "Anal assault",
         "com_sex_eraduel_double_assault_name": "Double assault",
         "com_sex_eraduel_full_assault_name": "Full-body assault",
+        "com_sex_eraduel_lust_mark_pulse_name": "Lust crest pulse",
         "com_sex_eraduel_full_caress_name": "Full-body caress",
         "com_sex_eraduel_paired_caress_name": "Whole-body caress",
         "com_sex_eraduel_paired_living_part_name": "Tentacle restraint",

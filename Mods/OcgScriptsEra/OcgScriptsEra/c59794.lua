@@ -13,6 +13,7 @@ function s.initial_effect(c)
 	e1:SetCondition(s.arcon)
 	c:RegisterEffect(e1)
 	Era.ContinuousTouch(c,e1)
+	Era.BeastKnightReaction(c,s.arcon)
 	--② Start of your Battle Phase while aroused: double ATK and add attacks equal to Xyz Material count until End Phase
 	local e2=Effect.CreateEffect(c)
 	e2:SetCategory(CATEGORY_ATKCHANGE)
@@ -64,7 +65,10 @@ function s.reptg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return not c:IsReason(REASON_REPLACE) and c:IsReason(REASON_BATTLE+REASON_EFFECT)
 		and c:CheckRemoveOverlayCard(tp,1,REASON_EFFECT) end
 	if Duel.SelectEffectYesNo(tp,c,96) then
+		-- ERB L233–291. One opening, then one pulse per material before this detach.
+		local rounds=c:GetOverlayCount()
 		c:RemoveOverlayCard(tp,1,1,REASON_EFFECT)
+		Era.Trigger(c,"replace",c,rounds,c,tp)
 		return true
 	else return false end
 end

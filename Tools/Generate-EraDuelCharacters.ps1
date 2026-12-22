@@ -227,6 +227,10 @@ function Format-Definition($definition) {
 function Update-EraCharacterTemplate($Definition, $Number, $Card, $Sheet) {
     $context = New-EraContext $Definition $Number $Card $Sheet
     $desired = Invoke-EraRules $context $config $traitCatalog $report
+    if ($null -ne $Number -and $Sheet -and !$desired.Contains('personalityID')) {
+        $profile = Get-EraGenericProfile $Sheet.talent
+        if ($profile) { $desired.personalityID = "personality_era_generic_$profile" }
+    }
     Merge-EraTemplate $Definition $desired $baseline $report
 }
 
@@ -259,6 +263,7 @@ if ($RefreshTemplatesOnly) {
     if ($updated -cne $baselineText.Replace("`r`n","`n")) { $changes[$baselinePath] = $updated }
     $report
     $used = @(Get-EraTalentKeys $config.rules.when)
+    $used += '2','10','11','12','13','14','20','21','22','23','24','26','27','28','29','30','37','62','86','90','91','117','191','192'
     Write-Output "Unmapped talent IDs (sheets): $(($observed.Keys | Sort-Object { [int]$_ } | Where-Object { $_ -notin $used } | ForEach-Object { 'T' + $_ + '(' + $observed[$_] + ')' }) -join ', ')"
     Write-Output "Checked $($files.Count) templates. Files to update including baseline: $($changes.Count)"
     if ($changes.Count -and $PSCmdlet.ShouldProcess($eraDuel, "Refresh $($changes.Count) files including ownership baseline")) {

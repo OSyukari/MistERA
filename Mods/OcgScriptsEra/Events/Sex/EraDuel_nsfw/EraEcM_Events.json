@@ -131,6 +131,7 @@
       },
       {
         "ID": "EraDuel_79723_drink",
+        "_comment": "Recovery audit pending. Check the actual consumer before changing stats. A recruiter or historical reference alone does not establish a partner.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

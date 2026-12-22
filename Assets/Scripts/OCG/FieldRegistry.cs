@@ -269,7 +269,7 @@ namespace MistEra.Duels
                     }
                 }
 
-                // ERAOCG_nsfw/ADAPTATIONS.md records these catalog origins. Their
+                // Docs/OCG/ADAPTATIONS.md records these catalog origins. Their
                 // adapted effects resolve directly without spawning the original tokens.
                 Link(59647, 159647);
                 Link(78901, 666);

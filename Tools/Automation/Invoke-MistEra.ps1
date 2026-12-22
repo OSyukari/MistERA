@@ -23,6 +23,7 @@ param(
     [switch]$DuelLoading,
     [switch]$DuelPortraits,
     [switch]$Indecenturion,
+    [switch]$IndecenturionNarration,
     [switch]$PowerPatron,
     [switch]$Shaddoll,
     [switch]$Dragonmaid,
@@ -115,6 +116,13 @@ if ($DuelLoading) {
 }
 if ($DuelRoster) { $testName = 'EraRosterChecks.SharedBindingsSurviveReload' }
 if ($Indecenturion) { $testName = 'EraRosterChecks.IndecenturionEffects' }
+if ($IndecenturionNarration) {
+    if ($Action -ne 'Test' -or @($PSBoundParameters.Keys | Where-Object { $_ -notin 'Action','IndecenturionNarration','TimeoutSeconds' }).Count) {
+        throw 'Use Test -IndecenturionNarration alone'
+    }
+    $testName = 'EraEventChecks.TrudeaEndPhaseFiltersBothPoolsBeforeNarration'
+    $knightFilter = '^(OcgCenturIonChecks\.Indecenturion_|EraEventChecks\.(PrimeraMilk|Indecenturion|TrudeaEndPhase|BrandRolls)).+$'
+}
 if ($PowerPatron) { $testName = 'OcgPowerPatronChecks' }
 if ($Shaddoll) { $testName = 'OcgShaddollChecks' }
 if ($Dragonmaid) { $testName = 'OcgDragonmaidChecks' }
@@ -291,6 +299,7 @@ function Invoke-EditorStep([string]$Step) {
         if ($DuelStatus) { $exact = $statusFilter }
         if ($DuelBodies) { $exact = $bodyFilter }
         if ($MadMachine) { $exact = $machineFilter }
+        if ($IndecenturionNarration) { $exact = $knightFilter }
         if ($EraArchetypes) { $exact = $archetypeFilter }
         if ($Era05Rewrites) { $exact = $rewriteFilter }
         if ($Anusphere -or $DuelTouch) { $exact = $anusphereFilter }
@@ -345,6 +354,16 @@ function Invoke-EditorStep([string]$Step) {
             $cases = $doc.SelectNodes('//test-case')
             $expected = @($testName)
             if ($DuelLoading) { $expected = $loadingTests }
+            if ($IndecenturionNarration) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$') { $Matches[1] }
+                } | Where-Object { $_ -cmatch $knightFilter })
+                if ($expected.Count -lt 28 -or $expected -cnotcontains $testName -or
+                    @($expected -clike 'OcgCenturIonChecks.Indecenturion_BeastKnight*').Count -lt 6 -or
+                    @($expected -clike 'OcgCenturIonChecks.Indecenturion_TrudeaEndPhase*').Count -lt 5) {
+                    throw 'Incomplete Indecenturion narration discovery'
+                }
+            }
             if ($Era05Rewrites) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
                     if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $rewriteFilter) {
@@ -448,7 +467,7 @@ function Invoke-EditorStep([string]$Step) {
             $result.test = $testName
             if ($DuelLoading) { $result.test = $expected }
             if ($DuelBodies) { $result.test = $bodyTests }
-            if ($MadMachine -or $Era05Rewrites) { $result.test = $expected }
+            if ($MadMachine -or $Era05Rewrites -or $IndecenturionNarration) { $result.test = $expected }
         } else {
             if ($body -notmatch 'MISTERA_ISOLATED' -or $body -notmatch "MISTERA_OK $Step\b") { throw "Missing evidence in $log" }
             if ($Step -eq 'Discover') {

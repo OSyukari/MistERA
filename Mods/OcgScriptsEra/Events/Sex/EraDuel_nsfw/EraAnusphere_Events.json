@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39551_tail_fit",
+        "_comment": "Resolve the represented wearer when the Tail is fitted. Releasing the equipment ends continuous arousal.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -42,6 +43,7 @@
       },
       {
         "ID": "EraDuel_39552_tail_fit",
+        "_comment": "Resolve the represented wearer when the Tail is fitted. Releasing the equipment ends continuous arousal.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -68,6 +70,7 @@
       },
       {
         "ID": "EraDuel_39553_tail_fit",
+        "_comment": "Resolve the represented wearer when the Tail is fitted. Releasing the equipment ends continuous arousal.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -354,6 +357,7 @@
       },
       {
         "ID": "EraDuel_59554_stage5",
+        "_comment": "Stage 5 uses the shared temporary Touch status. Do not grant permanent permission.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -367,6 +371,7 @@
       },
       {
         "ID": "EraDuel_59554_stage5_opponent",
+        "_comment": "Stage 5 uses the shared temporary Touch status. Do not grant permanent permission.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

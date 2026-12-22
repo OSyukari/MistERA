@@ -7,7 +7,7 @@
     "raceTemplate": "humanRaceAddon_Magician",
     "Template": {
         "Appearance": "Female",
-        "personalityID": "personality_default",
+        "personalityID": "personality_era_generic_1",
         "initialInventory": [
             {
                 "ID": "clothing_skin_bra"

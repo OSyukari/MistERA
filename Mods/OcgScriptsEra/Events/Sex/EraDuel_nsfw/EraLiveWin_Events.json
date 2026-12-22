@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_99674_bonus_heads",
+        "_comment": "Audit pending. Verify MASTER versus controller and each selected twin. Confirm the duelPlayer scope exists before relying on it.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -127,6 +128,7 @@
       },
       {
         "ID": "EraDuel_99674_bonus_tails",
+        "_comment": "Audit pending. Verify MASTER versus controller and each selected twin. Confirm the duelPlayer scope exists before relying on it.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

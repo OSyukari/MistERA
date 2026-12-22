@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+public enum EraMark { Pain, Pleasure, Submission, Resistance }
+
 public enum Humanoid_GenderAppearance
 {
     Male,
@@ -3088,27 +3090,57 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         }
     }
 
-    public SkillInstance GetSkill(string skillID)
+    // ERA-05 D2. Adapt ERAOCG2 TRACHECK marks to current progression without storing
+    // a second training history. A projected body shares the represented character's
+    // training. Only pass a relationship directed from that character to the other actor.
+    public int GetEraMark(EraMark type, Character_Relationship targetRel = null)
     {
-        foreach (SkillInstance s in this.Skills.Skills)
-        {
-            if (s.BaseRef == null) continue;
-            if (s.BaseRef.ID == skillID) return s;
-        }
-        return null;
-    }
-    public int GetSkillLevel(string skillID)
-    {
-        /*
-        foreach(Skills s in this.Template.Skills)
-        {
-            if (s.ID == skillID) return s.GetSkillLevel();
-        }*/
+        static int Tier(float value, int first, int second, int third) =>
+            value >= third ? 3 : value >= second ? 2 : value >= first ? 1 : 0;
 
-        var sk = GetSkill(skillID);
-        if (sk == null) return 0;
-        return sk.GetSkillLevel;
+        int level;
+        float bonus;
+        switch (type)
+        {
+            case EraMark.Pleasure:
+                var skills = Skills;
+                int total = skills.LevelById("skill_sensitivity_V") + skills.LevelById("skill_sensitivity_A")
+                    + skills.LevelById("skill_sensitivity_C") + skills.LevelById("skill_sensitivity_B")
+                    + skills.LevelById("skill_sensitivity_W");
+                level = Tier(total, 5, 10, 20);
+                bonus = targetRel?.Desire ?? 0;
+                break;
+            case EraMark.Pain:
+                level = Tier(Skills.GetExperience("experience_pain"), 50, 300, 1000);
+                bonus = targetRel?.Fear ?? 0;
+                break;
+            case EraMark.Submission:
+                level = SocialIdentity.Relationships?.CurrentPride switch
+                {
+                    PrideLevel.None => 3,
+                    PrideLevel.Low => 2,
+                    PrideLevel.Medium => 1,
+                    _ => 0
+                };
+                bonus = targetRel == null ? 0 : targetRel.Trust + targetRel.Fear;
+                break;
+            case EraMark.Resistance:
+                // Badwill is directed. High pride alone never implies hostility.
+                level = 0;
+                bonus = targetRel?.Badwill ?? 0;
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(type));
+        }
+        return Math.Min(3, level + Tier(bonus, 50, 100, 150));
     }
+
+    public int GetEraMarkScore(Character_Relationship targetRel = null) =>
+        GetEraMark(EraMark.Pleasure, targetRel) + GetEraMark(EraMark.Pain, targetRel)
+        + GetEraMark(EraMark.Submission, targetRel) - GetEraMark(EraMark.Resistance, targetRel);
+
+    public SkillInstance GetSkill(string skillID) => Skills.GetSkill(skillID);
+    public int GetSkillLevel(string skillID) => Skills.LevelById(skillID);
 
     [JsonProperty] private int interactionJobRef = -1;
     private Job_CharaCOM interactionJobPointer = null;

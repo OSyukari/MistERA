@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_42501_light",
+        "_comment": "N1. Keep five source lines before the light action and six after. Intensity 100 sets the action budget only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -44,6 +45,7 @@
       },
       {
         "ID": "EraDuel_42502_light",
+        "_comment": "N1. Keep five source lines before the light action and six after. Intensity 100 sets the action budget only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -84,6 +86,7 @@
       },
       {
         "ID": "EraDuel_42503_light",
+        "_comment": "N1. Keep five source lines before the light action and six after. Intensity 100 sets the action budget only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -126,6 +129,7 @@
       },
       {
         "ID": "EraDuel_42505_light",
+        "_comment": "N1. Keep five source lines before the light action and six after. Intensity 100 sets the action budget only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -149,6 +153,7 @@
       },
       {
         "ID": "EraDuel_42505_serve",
+        "_comment": "P1. The current adaptation uses two components for one source action. Keep the scripted closing separate from measured results pending a decision on a paired full-body AP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -167,6 +172,7 @@
       },
       {
         "ID": "EraDuel_42506_light",
+        "_comment": "N1. Keep five source lines before the light action and six after. Intensity 100 sets the action budget only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -208,6 +214,7 @@
       },
       {
         "ID": "EraDuel_42507_light",
+        "_comment": "N1. Keep five source lines before the light action and six after. Intensity 100 sets the action budget only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

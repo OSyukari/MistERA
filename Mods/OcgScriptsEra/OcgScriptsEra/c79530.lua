@@ -245,16 +245,22 @@ function c79530.tdop(e,tp,eg,ep,ev,re,r,rp)
 	end
 end
 function c79530.reactfilter(c)
-	return c:IsFaceup() and ((c:IsCode(179530) and Era.IsFemale(c)) or c:IsCode(32467459))
+	return c:IsFaceup() and ((c:IsCode(179530) and Era.IsFemale(c) and Era.OriginCode(c)~=9990) or c:IsCode(32467459))
 end
 function c79530.reactop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local g=Duel.GetMatchingGroup(c79530.reactfilter,tp,LOCATION_MZONE,0,nil)
 	if #g==0 then return end
 	for tc in aux.Next(g) do
-		if tc:IsCode(32467459) and c:GetCounter(COUNTER_MAGIC_STONE)<30 then
+		-- S1-B1, ERB 630-633 and 695. Each ordinary captive gets its own duel RNG roll.
+		-- Meshachrer keeps the separate guaranteed counter until S1-B2. No roll on replays of the text.
+		local captive=not tc:IsCode(32467459)
+		local before=c:GetCounter(COUNTER_MAGIC_STONE)
+		if (not captive or Duel.GetRandomNumber(1,6)==1) and before<30 then
 			c:AddCounter(COUNTER_MAGIC_STONE,1)
 		end
-		Era.Trigger(c,"reaction",tc,c:GetCounter(COUNTER_MAGIC_STONE),c)
+		local after=c:GetCounter(COUNTER_MAGIC_STONE)
+		-- Optional frame: bit 0 identifies a captive, bit 1 confirms a counter actually landed.
+		Era.Trigger(c,"reaction",tc,after,c,nil,captive and (after>before and 3 or 1) or nil)
 	end
 end

@@ -4,6 +4,19 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = (Resolve-Path "$PSScriptRoot/../..").ProviderPath
 . "$root/Tools/EraDuelRules.ps1"
+# HAN_KOJO_AUTO_SELECT starts at profile 7, then replaces only on a strict win.
+$examples = @(
+    @{'24'=1;'12'=-1}, @{'13'=1;'24'=1}, @{'11'=-1;'14'=-1},
+    @{'10'=1;'13'=1;'191'=4}, @{'62'=1}, @{'117'=1;'10'=1},
+    @{'30'=1}, @{'12'=1}, @{'24'=-1}, @{'14'=1}, @{'22'=1}, @{'91'=1}
+)
+for ($i = 0; $i -lt $examples.Count; $i++) {
+    if ((Get-EraGenericProfile $examples[$i]) -ne ($i + 1)) { throw "Wrong profile for example $i" }
+}
+if ((Get-EraGenericProfile @{'2'=1}) -ne 7 -or (Get-EraGenericProfile @{'2'=2}) -or
+    (Get-EraGenericProfile @{'192'=15;'14'=1}) -ne 15 -or (Get-EraGenericProfile @{'24'=1}) -ne 1) {
+    throw 'Default, exclusion, explicit profile or tie ordering changed'
+}
 $catalog = Get-EraTraitCatalog $root
 $config = Get-Content "$root/Tools/Templates/EraDuelCharacterRules.json" -Raw | ConvertFrom-Json -AsHashtable
 $report = [Collections.Generic.List[string]]::new()
@@ -136,8 +149,16 @@ foreach ($outfit in $a,$male) {
     }
 }
 $baseline = Get-Content "$root/Tools/Templates/EraDuelGenerated.json" -Raw | ConvertFrom-Json -AsHashtable
+$profiles = (Get-Content "$root/Data/Personality/EraDuelProfiles.json" -Raw | ConvertFrom-Json -AsHashtable).Character_Personalities.list
+foreach ($number in 1..15) {
+    $entry = @($profiles | Where-Object id -eq "personality_era_generic_$number")
+    if ($entry.Count -ne 1 -or $entry[0].fallbackID -ne 'personality_default') { throw "Missing generic profile $number or default fallback" }
+}
 foreach ($id in $baseline.Keys) {
     $file = Get-Content "$root/Data/FactionDefs/Others_nsfw/EraDuel/$id.json" -Raw | ConvertFrom-Json -AsHashtable
+    if ($file.Template.personalityID -like 'personality_era_*' -and $file.Template.personalityID -notin $profiles.id) {
+        throw "$id references unknown ERA personality $($file.Template.personalityID)"
+    }
     if ($id -in 'era_duel_2110','era_duel_6012' -and
         ('trait_Size_B_I' -cnotin $baseline[$id].traits_body_sex -or 'trait_Size_B_I' -cnotin $file.Template.traits_body_sex)) {
         throw "Missing tier 3 size for $id"

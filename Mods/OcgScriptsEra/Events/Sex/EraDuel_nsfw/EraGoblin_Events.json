@@ -18,6 +18,7 @@
       },
       {
         "ID": "EraDuel_39650_regroup",
+        "_comment": "N1. The source regroups from the Graveyard only. Keep the cave pauses and theft sequence in source order.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -32,6 +33,7 @@
       },
       {
         "ID": "EraDuel_39651_capture",
+        "_comment": "N1. Keep the source capture alone. No extra oral stage.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -48,6 +50,7 @@
       },
       {
         "ID": "EraDuel_39651_heal",
+        "_comment": "G1. The two heal notifications share one story opening. Preserve the current cast pending the group review.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -63,6 +66,7 @@
       },
       {
         "ID": "EraDuel_39651_heal_master",
+        "_comment": "G1. The two heal notifications share one story opening. Preserve the current cast pending the group review.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -76,6 +80,7 @@
       },
       {
         "ID": "EraDuel_39652_train",
+        "_comment": "ERB L190/216 uses restrained display. Goblin Training Squad does not call the separate rope binding action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -107,6 +112,7 @@
       },
       {
         "ID": "EraDuel_39653_stop",
+        "_comment": "Use exposure for the source stop action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -152,6 +158,7 @@
       },
       {
         "ID": "EraDuel_59650_stench",
+        "_comment": "G1 deferred. Preview the unimplemented stench stun first, then use restrained display. The fallback is not an implementation of the stench effect.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -180,6 +187,7 @@
       },
       {
         "ID": "EraDuel_59652_birth",
+        "_comment": "G1 deferred. Preview pseudo-birth before the full-body caress fallback. The stored identity acts alone.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -221,6 +229,7 @@
       },
       {
         "ID": "EraDuel_59655_attach",
+        "_comment": "N1. Only the End Phase attach carries counter 1 and uses the 1920/1921/1934 dialogue. Keep the other attach silent at this point.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -239,6 +248,7 @@
       },
       {
         "ID": "EraDuel_66676_levelTwo",
+        "_comment": "G2. Receiver identity at Low or None pride selects L157–158 instead of L155. This approved submission proxy changes dialogue only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -256,6 +266,7 @@
       },
       {
         "ID": "EraDuel_79651_den",
+        "_comment": "Use the opposing duelist and raw damage for the action budget. The ShadDOLL damage reductions are unrelated.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -283,6 +294,7 @@
       },
       {
         "ID": "EraDuel_79653_rope",
+        "_comment": "G2. After the rider dialogue, Low or None pride on the represented receiver selects L182 over L180. The name rope denotes a bridle. L186/219 call restrained display, not rope binding. G1 still covers compressed later actions.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

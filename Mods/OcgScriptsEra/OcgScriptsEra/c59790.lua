@@ -49,6 +49,8 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp)
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
 		Era.GrantTouch(tc)
 		Era.SetAroused(tc,e:GetHandler(),RESET_EVENT+RESETS_STANDARD,false,e:GetHandler())
+		-- L137–202. Legatia represents its pilot Primera (2130), whichever side it came from.
+		Era.Trigger(e:GetHandler(),"summon",tc,0,e:GetHandler(),tp)
 	end
 end
 function s.prifilter(c)
@@ -65,5 +67,7 @@ function s.arop(e,tp,eg,ep,ev,re,r,rp)
 		Era.GrantTouch(tc,true)
 		Era.SetAroused(tc,e:GetHandler(),RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,true,e:GetHandler())
 		Era.AddXyzMaterial(tc,tp,2)
+		-- L217–262. Only the selected Beast Knight receives the pulse.
+		Era.Trigger(e:GetHandler(),"revive",tc,0,e:GetHandler(),tp)
 	end
 end

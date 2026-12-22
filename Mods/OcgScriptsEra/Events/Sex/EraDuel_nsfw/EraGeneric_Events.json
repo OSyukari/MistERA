@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39222_summon",
+        "_comment": "Recipient audit pending. The source addresses individual affected monsters. Check every eligible recipient before treating the first selection as sufficient.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -871,6 +872,7 @@
       },
       {
         "ID": "EraDuel_39613_reveal",
+        "_comment": "Recipient audit pending. The source addresses individual affected monsters. Check every eligible recipient before treating the first selection as sufficient.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1243,6 +1245,7 @@
       },
       {
         "ID": "EraDuel_39614_parasite",
+        "_comment": "Recipient audit pending. Preserve host identity and distinguish the parasite's autonomous stages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1367,6 +1370,7 @@
       },
       {
         "ID": "EraDuel_139614_parasite_draw",
+        "_comment": "Recipient audit pending. Preserve host identity and distinguish the parasite's autonomous stages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1615,6 +1619,7 @@
       },
       {
         "ID": "EraDuel_39669_hijack",
+        "_comment": "Mailfactor's source repeats on takeover and at End Phase. The wearer qualifies independently of the device, control change, ATK and destruction.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2719,6 +2724,7 @@
       },
       {
         "ID": "EraDuel_79490_contract",
+        "_comment": "Recipient audit pending. Check the affected side for this personal action. A self-pair cannot stand in for a solo action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -3091,6 +3097,7 @@
       },
       {
         "ID": "EraDuel_79549_called",
+        "_comment": "Recipient audit pending. The source effect acts on the affected character. Check whether the current partner is only a device or observer.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -3215,6 +3222,7 @@
       },
       {
         "ID": "EraDuel_79600_beads",
+        "_comment": "Recipient audit pending. The source effect acts on the affected character. Check whether the current partner is only a device or observer.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -3339,6 +3347,7 @@
       },
       {
         "ID": "EraDuel_79601_blessing_futa",
+        "_comment": "Recipient audit pending. Compare the actual source and target supplied at resolution before substituting an owner.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -3463,6 +3472,7 @@
       },
       {
         "ID": "EraDuel_79602_kiss",
+        "_comment": "Recipient audit pending. Compare the actual source and target supplied at resolution before substituting an owner.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -3587,6 +3597,7 @@
       },
       {
         "ID": "EraDuel_79603_lust_mark",
+        "_comment": "Recipient audit pending. The source effect acts on the affected character. Check whether the current partner is only a device or observer.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -3711,6 +3722,7 @@
       },
       {
         "ID": "EraDuel_79604_updraft",
+        "_comment": "Recipient audit pending. The source effect acts on the affected character. Check whether the current partner is only a device or observer.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -3835,6 +3847,7 @@
       },
       {
         "ID": "EraDuel_79605_oviposition",
+        "_comment": "Recipient audit pending. The source effect acts on the affected character. Check whether the current partner is only a device or observer.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -3959,6 +3972,7 @@
       },
       {
         "ID": "EraDuel_79606_countdown",
+        "_comment": "Recipient audit pending. The source effect acts on the affected character. Check whether the current partner is only a device or observer.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -4083,6 +4097,7 @@
       },
       {
         "ID": "EraDuel_79607_vore",
+        "_comment": "Recipient audit pending. The source effect acts on the affected character. Check whether the current partner is only a device or observer.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -4207,6 +4222,7 @@
       },
       {
         "ID": "EraDuel_79608_training_room",
+        "_comment": "Recipient audit pending. The source effect acts on the affected character. Check whether the current partner is only a device or observer.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -4827,6 +4843,7 @@
       },
       {
         "ID": "EraDuel_79613_edge",
+        "_comment": "Recipient audit pending. Check the affected side for this personal action. A self-pair cannot stand in for a solo action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -4951,6 +4968,7 @@
       },
       {
         "ID": "EraDuel_79613_climax",
+        "_comment": "Recipient audit pending. Check the affected side for this personal action. A self-pair cannot stand in for a solo action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -5199,6 +5217,7 @@
       },
       {
         "ID": "EraDuel_79615_swap",
+        "_comment": "Trace both exchanged identities separately from the physical bodies throughout the swap.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -5571,6 +5590,7 @@
       },
       {
         "ID": "EraDuel_79620_honeypot",
+        "_comment": "Recipient audit pending. Check both selected characters and their roles against the event snapshot.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -6200,6 +6220,7 @@
       },
       {
         "ID": "EraDuel_79630_no_panties",
+        "_comment": "Recipient audit pending. The source addresses individual affected monsters. Check every eligible recipient before treating the first selection as sufficient.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -6324,6 +6345,7 @@
       },
       {
         "ID": "EraDuel_79631_forced_dance",
+        "_comment": "Recipient audit pending. The source addresses individual affected monsters. Check every eligible recipient before treating the first selection as sufficient.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -7812,6 +7834,7 @@
       },
       {
         "ID": "EraDuel_79673_futa_stone",
+        "_comment": "Recipient audit pending. Distinguish the selected monster from the player in the source interaction.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -8556,6 +8579,7 @@
       },
       {
         "ID": "EraDuel_99603_surgery",
+        "_comment": "Recipient audit pending. Identify the character affected by the transformation before choosing solo or paired execution.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -8928,6 +8952,7 @@
       },
       {
         "ID": "EraDuel_99606_karma",
+        "_comment": "Recipient audit pending. Identify the character affected by the transformation before choosing solo or paired execution.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -9176,6 +9201,7 @@
       },
       {
         "ID": "EraDuel_99608_cramped",
+        "_comment": "Recipient audit pending. Check both selected characters and their roles against the event snapshot.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -9672,6 +9698,7 @@
       },
       {
         "ID": "EraDuel_99655_place_hole",
+        "_comment": "Recipient audit pending. Keep the attacker and trapped character distinct using the snapshot at trigger time.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -9796,6 +9823,7 @@
       },
       {
         "ID": "EraDuel_99655_drain",
+        "_comment": "Recipient audit pending. Keep the attacker and trapped character distinct using the snapshot at trigger time.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -9920,6 +9948,7 @@
       },
       {
         "ID": "EraDuel_0_obtain_card",
+        "_comment": "Audit pending. Verify a real participant before using character dialogue for this card-transfer notification.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -10015,6 +10044,7 @@
       },
       {
         "ID": "EraDuel_0_arousal_set",
+        "_comment": "Test the affected character independently. Preserve the board status when no eligible character can receive the event.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -10110,6 +10140,7 @@
       },
       {
         "ID": "EraDuel_0_aphrodisiac_counter",
+        "_comment": "Test the affected character independently. Preserve the board status when no eligible character can receive the event.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

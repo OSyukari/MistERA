@@ -345,6 +345,34 @@
       {
         "ID": "personality_default",
         "Entry": {
+          "ID": "com_sex_eraduel_lust_mark_pulse",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_pulse_1", "pd_era_pulse_2", "pd_era_pulse_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "com_sex_eraduel_lust_mark_pulse_Climax",
+          "template": "commandClimax",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "requirement": { "requireSelfAction": false, "requireTargetAction": false },
+              "responses": ["pd_era_pulse_climax_1", "pd_era_pulse_climax_2", "pd_era_pulse_climax_3"]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_default",
+        "Entry": {
           "ID": "com_sex_eraduel_full_caress",
           "template": "commandResult",
           "variants": [
@@ -614,6 +642,12 @@
         "pd_era_mm_21_climax_1": "「啊——♥不行……痛和快感全混在一起了……脑子炸开了一样一直高潮……！」",
         "pd_era_mm_21_climax_2": "「呜啊啊♥饶了我吧……再这样不停绝顶下去……真的要变成只懂服从的零件了……！」",
         "pd_era_mm_21_climax_3": "「去了♥停不下来……自我好像要被电流和快感彻底抹掉了……呜呜……♥」",
+        "pd_era_pulse_1": "「啊……那道纹又跳了一下……里面好烫……」",
+        "pd_era_pulse_2": "「好疼……可它每跳一下，我就越想要……」",
+        "pd_era_pulse_3": "「别看……我忍不住发抖了……」",
+        "pd_era_pulse_climax_1": "「啊……又跳了一下……要去了！」",
+        "pd_era_pulse_climax_2": "「里面一阵阵地抽紧……啊啊，去了！」",
+        "pd_era_pulse_climax_3": "「别看我……啊，已经忍不住了！」",
         "pd_era_gen_caress_1": "「唔啊……！别碰那里……全身都发烫发麻了……！」",
         "pd_era_gen_caress_2": "「不、不要一直揉敏感的地方……下面擅自湿透了……呜呜！」",
         "pd_era_gen_caress_3": "「哈啊……停下来……身体越来越软……脑子要变奇怪了……！」",
@@ -718,6 +752,12 @@
         "pd_era_mm_21_climax_1": "“Aah—♥ No… pain and ecstasy are all tangled together… my head is bursting in endless climaxes…!”",
         "pd_era_mm_21_climax_2": "“Ughhh♥ spare me… if I keep cumming like this I’ll really become an obedient living tool…!”",
         "pd_era_mm_21_climax_3": "“Cumming♥ it won’t stop… the currents and pleasure are erasing who I am… ugh…♥”",
+        "pd_era_pulse_1": "“Ah… the crest just pulsed again… I’m burning up inside…”",
+        "pd_era_pulse_2": "“It hurts… but every time it throbs, I want more…”",
+        "pd_era_pulse_3": "“Don’t look… I can’t stop shaking…”",
+        "pd_era_pulse_climax_1": "“Ah… another pulse… I’m coming!”",
+        "pd_era_pulse_climax_2": "“I can feel it clenching inside… ahh, I’m coming!”",
+        "pd_era_pulse_climax_3": "“Don’t look at me… ah, I can’t hold back anymore!”",
         "pd_era_gen_caress_1": "“Ugh—! Don’t touch there… my whole body is burning and going numb…!”",
         "pd_era_gen_caress_2": "“N-no, stop teasing my sensitive spots… I’m getting soaked against my will… ugh!”",
         "pd_era_gen_caress_3": "“Haaah… make it stop… my body is turning to jelly… my head is going fuzzy…!”",

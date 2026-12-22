@@ -250,6 +250,183 @@ Debug.AddCard(15005145,0,0,LOCATION_SZONE,0,POS_FACEUP)
     }
 
     [Test]
+    public static void Indecenturion_AlmirabbitTargetsTheReplenishedPrimera()
+    {
+        bool activated = false;
+        var (board, hits) = RunScenario(@"
+Debug.AddCard(59790,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(59791,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+", (p, n) =>
+        {
+            if (p.Kind != OcgPromptKind.IdleCommand) return DefaultSelect(p);
+            if (activated) return null;
+            int action = FindAct(p, 59790);
+            Assert.GreaterOrEqual(action, 0);
+            activated = true;
+            return p.Activate(action);
+        });
+        AssertIndecenturionNotify(hits, 59790, "revive", 59791);
+        Assert.AreEqual(2, FindMZone(board.Players[0], 59791).Overlay.Count);
+    }
+
+    [TestCase(0, 0, "POS_FACEUP_ATTACK", 59792)]
+    [TestCase(1, 1, "POS_FACEUP_ATTACK", 59792)]
+    [TestCase(1, 0, "POS_FACEDOWN_DEFENSE", 59792)]
+    [TestCase(1, 0, "POS_FACEUP_DEFENSE", 59791)]
+    [TestCase(2, 0, "POS_FACEUP_ATTACK", 59791)]
+    public static void Indecenturion_TrudeaEndPhaseSnapshotsOneFriendlyFaceUpPrimeraOrSelf(
+        int copies, int side, string position, int target)
+    {
+        // 59792 ERB L240–247, L380. Only the notification target changes, never Trudea's role as source.
+        var (_, hits) = RunScenario($@"
+Debug.AddCard(59792,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39652,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+for slot=1,{copies} do
+    Debug.AddCard(59791,{side},{side},LOCATION_MZONE,slot,{position})
+end
+", (p, n) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (p.Player == 0) return p.EndPhase();
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        var reactions = hits.Where(h => h.Id == "duel:59792:endPhase").ToList();
+        Assert.AreEqual(1, reactions.Count);
+        Assert.AreEqual(0, reactions[0].Seat);
+        Assert.AreEqual(59792, reactions[0].Doer);
+        Assert.AreEqual(1, reactions[0].TargetCount);
+        Assert.AreEqual(target, reactions[0].FirstTarget);
+    }
+
+    static List<TriggerHit> IndecenturionFirstEndPhase(string field, bool throughBattle = false)
+    {
+        var (_, hits) = RunScenario(field + @"
+Debug.AddCard(39652,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+", (p, n) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (p.Player == 0 && throughBattle && p.CanBattlePhase) return p.BattlePhase();
+                if (p.Player == 0) return p.EndPhase();
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand) return p.Main2();
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        return hits;
+    }
+
+    static void AssertIndecenturionNotify(List<TriggerHit> hits, int source, string trigger, int target)
+    {
+        string id = $"duel:{source}:{trigger}";
+        var matches = hits.Where(h => h.Id == id).ToList();
+        Assert.AreEqual(1, matches.Count, id);
+        Assert.AreEqual(0, matches[0].Seat, id);
+        Assert.AreEqual(source, matches[0].Doer, id);
+        Assert.AreEqual(1, matches[0].TargetCount, id);
+        Assert.AreEqual(target, matches[0].FirstTarget, id);
+    }
+
+    [TestCase(59791, false)]
+    [TestCase(59791, true)]
+    [TestCase(59794, false)]
+    [TestCase(59794, true)]
+    public static void Indecenturion_BeastKnightReactsOncePerVisitedPhase(int knight, bool throughBattle)
+    {
+        // Duel UI ERB L2626/2679/2712. Two opposing males still give one reaction per phase.
+        var hits = IndecenturionFirstEndPhase($@"
+Debug.AddCard({knight},0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_MZONE,1,POS_FACEUP_DEFENSE)", throughBattle);
+        var relevant = hits.Where(h => h.Id == $"duel:{knight}:reaction").ToList();
+        Assert.AreEqual(throughBattle ? 3 : 1, relevant.Count);
+        AssertIndecenturionNotify(hits, knight, "endPhase", knight);
+        Assert.Less(hits.FindLastIndex(h => h.Id == $"duel:{knight}:reaction"),
+            hits.FindIndex(h => h.Id == $"duel:{knight}:endPhase"));
+        foreach (var hit in relevant)
+        {
+            Assert.AreEqual(0, hit.Seat, hit.Id);
+            Assert.AreEqual(knight, hit.Doer, hit.Id);
+            Assert.AreEqual(1, hit.TargetCount, hit.Id);
+            Assert.AreEqual(knight, hit.FirstTarget, hit.Id);
+        }
+    }
+
+    [TestCase(59791)]
+    [TestCase(59794)]
+    public static void Indecenturion_BeastKnightIgnoresFriendlyAndHiddenMales(int knight)
+    {
+        var hits = IndecenturionFirstEndPhase($@"
+Debug.AddCard({knight},0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_MZONE,0,POS_FACEDOWN_DEFENSE)
+Debug.AddCard(15005145,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)", true);
+        Assert.IsFalse(hits.Any(h => h.Id == $"duel:{knight}:reaction"));
+        Assert.IsFalse(hits.Any(h => h.Id == $"duel:{knight}:endPhase"));
+    }
+
+    [TestCase(0, 0, "POS_FACEUP_ATTACK", 59795)]
+    [TestCase(1, 1, "POS_FACEUP_ATTACK", 59795)]
+    [TestCase(1, 0, "POS_FACEDOWN_DEFENSE", 59795)]
+    [TestCase(1, 0, "POS_FACEUP_DEFENSE", 59794)]
+    [TestCase(2, 0, "POS_FACEUP_ATTACK", 59794)]
+    public static void Indecenturion_ChimereaEndPhaseSnapshotsOneFriendlyFaceUpAtriisadeOrSelf(
+        int copies, int side, string position, int target)
+    {
+        // 59795 ERB L300–309. The partner must belong to Chimerea's side of the field.
+        var hits = IndecenturionFirstEndPhase($@"
+Debug.AddCard(59795,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+for slot=1,{copies} do
+    Debug.AddCard(59794,{side},{side},LOCATION_MZONE,slot,{position})
+end");
+        AssertIndecenturionNotify(hits, 59795, "endPhase", target);
+    }
+
+    [TestCase(0, true)]
+    [TestCase(1, false)]
+    [TestCase(1, true)]
+    [TestCase(3, true)]
+    public static void Indecenturion_AtriisadeReplacementReportsOnlyCommittedDetaches(int materials, bool accept)
+    {
+        // 59794 ERB L233–291. A single notification carries the pre-detach round count.
+        var (board, hits) = RunScenario(@"
+Debug.AddCard(59794,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+", (p, n) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand) return null;
+            if (p.Kind == OcgPromptKind.EffectYesNo || p.Kind == OcgPromptKind.YesNo)
+                return accept ? p.Yes() : p.No();
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        }, postReloadLua: $@"local x=Duel.GetFieldCard(0,LOCATION_MZONE,0)
+local e=Effect.GlobalEffect()
+e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e:SetCode(EVENT_PHASE_START+PHASE_MAIN1)
+e:SetOperation(function(ef,tp)
+    ef:Reset()
+    Era.AddXyzMaterial(x,0,{materials})
+    Duel.Destroy(x,REASON_EFFECT)
+end)
+Duel.RegisterEffect(e,0)");
+        var atrii = FindMZone(board.Players[0], 59794);
+        if (!accept || materials == 0)
+        {
+            Assert.IsNull(atrii);
+            Assert.IsFalse(hits.Any(h => h.Id == "duel:59794:replace"));
+            return;
+        }
+        Assert.IsNotNull(atrii);
+        Assert.AreEqual(materials - 1, atrii.Overlay.Count);
+        AssertIndecenturionNotify(hits, 59794, "replace", 59794);
+        Assert.AreEqual(materials, hits.Single(h => h.Id == "duel:59794:replace").Counters);
+    }
+
+    [Test]
     public static void Indecenturion_TrudeaAlmirabbitPrimeraLoop()
     {
         // Full combo: Legatia -> Link 59792 Trudea (search 79693) -> Tribute for 59790 Almirabbit ->
@@ -307,6 +484,7 @@ Debug.AddCard(39650,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
             }
             return DefaultSelect(p);
         }, postReloadLua: "local leg=Duel.GetFieldCard(0,LOCATION_MZONE,0)\nleg:CompleteProcedure()");
+        AssertIndecenturionNotify(hits, 59790, "summon", 15982593);
         Assert.IsTrue(linkedTrudea && tributedTrudea && xyzPrimera && usedPrimera,
             $"Completed Trudea({linkedTrudea}) -> Almirabbit({tributedTrudea}) -> Primera({xyzPrimera}) -> Act({usedPrimera})");
         Assert.IsTrue(board.Players[0].Hand.Any(c => c.Code == 79693), "59792 searched Emblema of Enslavement");
@@ -376,6 +554,9 @@ Debug.AddCard(59793,0,0,LOCATION_GRAVE,0,POS_FACEUP)
             }
             return DefaultSelect(p);
         }, postReloadLua: "local auxc=Duel.GetFieldCard(0,LOCATION_MZONE,0)\nauxc:CompleteProcedure()");
+        AssertIndecenturionNotify(hits, 59795, "ignite", 59795);
+        AssertIndecenturionNotify(hits, 59795, "summon", 71858682);
+        AssertIndecenturionNotify(hits, 59793, "revive", 59794);
         Assert.IsTrue(linkedChimerea && tributedChimerea && xyzAtrii && usedWyvernGy && enteredBp,
             $"Completed Chimerea({linkedChimerea}) -> Wyvern({tributedChimerea}) -> Atriisade({xyzAtrii}) -> WyvGY({usedWyvernGy}) -> BP({enteredBp})");
         Assert.IsNotNull(FindMZone(board.Players[1], 159793), "59793 ① summoned Shadow-Fiend Token to opponent's field");

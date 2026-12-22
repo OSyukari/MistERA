@@ -13,9 +13,21 @@ public sealed class COM_MadMachine : COM_Sex
     public string insertions = "";
     public float strength = 1;
     public float pain;
+    public float hiddenLustGain;
     [JsonIgnore] public bool Masturbation => action == 13 || action == 14;
     [JsonIgnore] public bool Hypnotized => (comTags != null && comTags.Contains("hypnotised"))
         || (((action >= 13 && action <= 17) || action == 20) && (comTags == null || !comTags.Contains("eraduel")));
+
+    // One gain per accepted action, independent of channel count. Card bodies
+    // can be temporary copies. Practice resolves to its own isolated identity.
+    internal void ApplyHiddenLust(Character_Trainable actor)
+    {
+        if (hiddenLustGain <= 0) return;
+        var identity = actor.SocialIdentity;
+        actor.Stats.ModStatusByExactID("chara_status_lust_hidden", hiddenLustGain);
+        if (identity != null && identity != actor && identity.Stats != actor.Stats)
+            identity.Stats.ModStatusByExactID("chara_status_lust_hidden", hiddenLustGain);
+    }
 
     internal static void ApplyAphrodisiac(StatsManager stats)
     {
@@ -203,6 +215,7 @@ public partial class EvaluationPackage
             }
             remainingPain = 0;
         }
+        machine.ApplyHiddenLust(Doer);
         // Delayed first-experience recording uses this action's end time.
         Doer.Memory.AddEntry(this);
         if (machine.action == 15 || machine.action == 16)

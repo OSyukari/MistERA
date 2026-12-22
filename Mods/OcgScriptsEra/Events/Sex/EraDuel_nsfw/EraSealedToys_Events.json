@@ -92,6 +92,7 @@
       },
       {
         "ID": "EraDuel_79640_gag_pulse",
+        "_comment": "T1. Phase reactions use separate text from placement. SetToyRange scales each pulse by distinct face-up names, including repeated notifications.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -105,6 +106,7 @@
       },
       {
         "ID": "EraDuel_79641_milker_pulse",
+        "_comment": "T1. Phase reactions use separate text from placement. SetToyRange scales each pulse by distinct face-up names, including repeated notifications.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -118,6 +120,7 @@
       },
       {
         "ID": "EraDuel_79642_clit_sucker_pulse",
+        "_comment": "T1. Phase reactions use separate text from placement. SetToyRange scales each pulse by distinct face-up names, including repeated notifications.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -131,6 +134,7 @@
       },
       {
         "ID": "EraDuel_79643_vibrator_pulse",
+        "_comment": "T1. Phase reactions use separate text from placement. SetToyRange scales each pulse by distinct face-up names, including repeated notifications.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -144,6 +148,7 @@
       },
       {
         "ID": "EraDuel_79644_anal_plug_pulse",
+        "_comment": "T1. Phase reactions use separate text from placement. SetToyRange scales each pulse by distinct face-up names, including repeated notifications.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -157,6 +162,7 @@
       },
       {
         "ID": "EraDuel_79642_discard",
+        "_comment": "N1. L157 accompanies forced hand selection only. This cue has no AP and is independent of the phase pulse.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

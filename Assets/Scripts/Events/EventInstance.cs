@@ -79,7 +79,13 @@ public class EventInstance
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] Action completion;
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] internal Action<string> duelLine;
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] internal Action<string> duelDebug;
-    [JsonIgnore, Newtonsoft.Json.JsonIgnore] internal bool playerDuel;
+    // D1. The roster determines participation once. Keep it on the event's collector so
+    // body reactions redirected by BeginEventAct see it before room filtering, too.
+    [JsonIgnore, Newtonsoft.Json.JsonIgnore] internal bool playerDuel
+    {
+        get => message.PlayerDuel;
+        set => message.PlayerDuel = value;
+    }
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] bool completionInvoked;
 
     /// <summary>Runtime-only, once per instance, including invalidation and external manager removal.</summary>
@@ -301,6 +307,7 @@ public class EventInstance
     public bool isPlayerRelated
     { get
         {
+            if (playerDuel) return true;
             var playerRef = scr_System_CampaignManager.current.Player;
             if (Self == null || Self == playerRef) return true;
             foreach (var list in this.Targets.Values) if (list.Any(x => x == playerRef)) return true;
@@ -349,6 +356,20 @@ public class EventInstance
     /// or store string key that ca
     /// </summary>
     public Dictionary<string, List<string>> AppendStrings = new Dictionary<string, List<string>>();
+
+    // Header checks, snapshots and redisplay can parse one entry several times.
+    // Keep only the authored choices stable. Actor names and other tokens still resolve normally.
+    [JsonIgnore] Dictionary<string, string> entryChoices;
+    internal string ResolveEntryChoices(string key, string text)
+    {
+        if (entryChoices != null && entryChoices.TryGetValue(key, out var saved)) return saved;
+        var resolved = LocalizeDictionary.ExpandChoices(text);
+        if (!ReferenceEquals(text, resolved))
+            (entryChoices ??= new Dictionary<string, string>())[key] = resolved;
+        return resolved;
+    }
+
+    internal void BeginEntryChoices() => entryChoices?.Clear();
     public const string HeaderLocationKey = "eventHeaderLocation";
     public const string HeaderActorNamesKey = "eventHeaderActorNames";
     bool headerQueued = false;
@@ -545,7 +566,7 @@ public class EventInstance
             var perspective = Self;
             var snapshot = CurrentUISpec.Clone();
             updateHandler.AddEventCallback(() => {
-                scr_System_CampaignManager.current.AddLog(summary, perspective, true, null, snapshot);
+                scr_System_CampaignManager.current.AddLog(summary, perspective, true, null, snapshot, playerDuel);
             });
         }
     }
@@ -601,7 +622,7 @@ public class EventInstance
     {
         if (entryResultsSilentDepth++ > 0) return;
         previousEntryResultsMessage = message;
-        message = new MessageCollect(true, false) { accumulateExperience = true };
+        message = new MessageCollect(true, false) { accumulateExperience = true, PlayerDuel = playerDuel };
         TrackExperience(message.exp);
     }
 
@@ -849,6 +870,7 @@ public class EventInstance
         {
             currentEntry = nextEntry;
             currentEvent = nextEvent;
+            BeginEntryChoices();
             nextEntry = null;
             nextEvent = null;
 
@@ -939,6 +961,7 @@ public class EventInstance
         scopedTargetEvents?.Clear();
         Targets.Clear();
         AppendStrings.Clear();
+        BeginEntryChoices();
         relevantActors = null;
     }
 

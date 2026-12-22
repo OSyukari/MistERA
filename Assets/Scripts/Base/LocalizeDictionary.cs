@@ -22,6 +22,44 @@ public class LocalizeDictionary : MonoBehaviour
 
     static Dictionary<string, string> _cacheResult = new Dictionary<string, string>();
 
+    // Expand authored {a|b|c} groups after localization, before inserting names or
+    // other runtime values. Never put a random result in the dictionary cache.
+    public static string ExpandChoices(string text, Func<int, int> roll = null)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+        int open = text.IndexOf('{');
+        if (open < 0) return text;
+        System.Text.StringBuilder output = null;
+        int offset = 0;
+        while (open >= 0)
+        {
+            int depth = 1, count = 1, end = open + 1;
+            bool nested = false;
+            for (; end < text.Length; end++)
+            {
+                char c = text[end];
+                if (c == '{') { depth++; nested = true; }
+                else if (c == '}' && --depth == 0) break;
+                else if (c == '|') count++;
+            }
+            if (end == text.Length) break;
+            // Preserve format placeholders, literal braces and unsupported nested groups.
+            if (!nested && count > 1)
+            {
+                output ??= new System.Text.StringBuilder(text.Length);
+                output.Append(text, offset, open - offset);
+                int pick = roll == null ? UnityEngine.Random.Range(0, count) : roll(count);
+                int start = open + 1;
+                while (pick-- > 0) start = text.IndexOf('|', start) + 1;
+                int stop = text.IndexOf('|', start, end - start);
+                output.Append(text, start, (stop < 0 ? end : stop) - start);
+                offset = end + 1;
+            }
+            open = text.IndexOf('{', end + 1);
+        }
+        return output == null ? text : output.Append(text, offset, text.Length - offset).ToString();
+    }
+
     public static string QueryThenParse(string ID, string fallback = "")
     {
         if (ID == "") return fallback;

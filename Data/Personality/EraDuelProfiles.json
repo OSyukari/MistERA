@@ -1,0 +1,61 @@
+{
+  "Character_Personalities": {
+    "_comment": "D3. OPTION_VARIABLE.ERB selects generic profiles 1–12. 13–15 are explicit choices. Keep profile definitions available independently of optional dialogue files.",
+    "list": [
+      {"id":"personality_era_generic_1","displayName":"personality_era_generic_1","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_2","displayName":"personality_era_generic_2","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_3","displayName":"personality_era_generic_3","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_4","displayName":"personality_era_generic_4","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_5","displayName":"personality_era_generic_5","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_6","displayName":"personality_era_generic_6","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_7","displayName":"personality_era_generic_7","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_8","displayName":"personality_era_generic_8","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_9","displayName":"personality_era_generic_9","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_10","displayName":"personality_era_generic_10","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_11","displayName":"personality_era_generic_11","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_12","displayName":"personality_era_generic_12","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_13","displayName":"personality_era_generic_13","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_14","displayName":"personality_era_generic_14","fallbackID":"personality_default"},
+      {"id":"personality_era_generic_15","displayName":"personality_era_generic_15","fallbackID":"personality_default"},
+      {"id":"personality_era_1881","displayName":"era_duel_1881_name","fallbackID":"personality_era_generic_4"}
+    ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "personality_era_generic_1": "礼貌元气少女",
+        "personality_era_generic_2": "迷糊大小姐",
+        "personality_era_generic_3": "温顺元气少女",
+        "personality_era_generic_4": "高傲骑士",
+        "personality_era_generic_5": "精英女仆",
+        "personality_era_generic_6": "帅气大姐姐",
+        "personality_era_generic_7": "正统派女主角",
+        "personality_era_generic_8": "好胜大姐",
+        "personality_era_generic_9": "低气压辣妹",
+        "personality_era_generic_10": "傲娇少女",
+        "personality_era_generic_11": "冷静派",
+        "personality_era_generic_12": "古风",
+        "personality_era_generic_13": "自称仆的少女",
+        "personality_era_generic_14": "忧郁青年",
+        "personality_era_generic_15": "元气辣妹"
+      },
+      "en-us": {
+        "personality_era_generic_1": "Cheerful and polite",
+        "personality_era_generic_2": "Scatterbrained heiress",
+        "personality_era_generic_3": "Cheerful and obedient",
+        "personality_era_generic_4": "Proud knight",
+        "personality_era_generic_5": "Elite maid",
+        "personality_era_generic_6": "Dashing older sister",
+        "personality_era_generic_7": "Classic heroine",
+        "personality_era_generic_8": "Tomboy",
+        "personality_era_generic_9": "Low-key gyaru",
+        "personality_era_generic_10": "Tsundere",
+        "personality_era_generic_11": "Cool and reserved",
+        "personality_era_generic_12": "Old-fashioned",
+        "personality_era_generic_13": "Bokukko",
+        "personality_era_generic_14": "Brooding young man",
+        "personality_era_generic_15": "Energetic gyaru"
+      }
+    }
+  }
+}

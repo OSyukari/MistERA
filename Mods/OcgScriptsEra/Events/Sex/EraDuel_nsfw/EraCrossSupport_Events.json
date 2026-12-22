@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_79702_painting_capture",
+        "_comment": "Preserve the captured identity on the host or generated Seedbed. The represented character receives the solo action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -16,6 +17,7 @@
       },
       {
         "ID": "EraDuel_99710_painting_capture",
+        "_comment": "Preserve the captured identity on the host or generated Seedbed. The represented character receives the solo action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -107,6 +109,7 @@
       },
       {
         "ID": "EraDuel_59560_seedbed_copy",
+        "_comment": "Preserve the captured identity on the host or generated Seedbed. The represented character receives the solo action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

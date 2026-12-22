@@ -864,7 +864,10 @@ public class scr_System_CampaignManager : MonoBehaviour
     public void AddLog(I_Records record, Character_Trainable visible, bool animate = false, Dictionary<string, string> replaceStrings = null, UISpec displaySnapshot = null, bool playerDuel = false)
     {
         if (record == null) return;
-        if (HiddenFromUnconsciousPlayer(record))
+        // D1. A null log perspective selects the participant text and left alignment.
+        // Apply it before checking for empty alternate text, including for climax and EXP.
+        if (playerDuel) visible = null;
+        else if (HiddenFromUnconsciousPlayer(record))
         {
             if (scr_System_CentralControl.current.LogPrefs.DLog_Visibility) Debug.LogWarning($"[Visibility] hidden from unconscious player (not directly related): {record.Dump}");
             return;
@@ -899,7 +902,7 @@ public class scr_System_CampaignManager : MonoBehaviour
             // RefID -1 no display
             // RefID -2 
             if (desc == null) return;
-            if (desc.VisibleTo(visible, null)) AddLog(desc, animate, desc.RightAlign(playerDuel ? null : visible), "", replaceStrings);
+            if (desc.VisibleTo(visible, null)) AddLog(desc, animate, desc.RightAlign(visible), "", replaceStrings);
             else
             {
                 List<string> dump = new List<string>();

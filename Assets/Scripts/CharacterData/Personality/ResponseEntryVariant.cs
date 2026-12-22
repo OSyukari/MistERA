@@ -140,7 +140,7 @@ public partial class ResponseEntry
             string result = "";
             if (responses.Count > 0)
             {
-                result = LocalizeDictionary.QueryThenParse(Utility.GetRandomElement(responses));
+                result = LocalizeDictionary.ExpandChoices(LocalizeDictionary.QueryThenParse(Utility.GetRandomElement(responses)));
                 result = result.Replace("$self$", kol.Owner.FirstName).Replace("$target$", kol.Target != null ? kol.Target.FirstName : !string.IsNullOrEmpty(kol.targetNameOverride) ? kol.targetNameOverride : "null");
             }
 
@@ -154,13 +154,14 @@ public partial class ResponseEntry
                 Debug.Log($"SelfEventCall on kol {newmessage.eventID}{newmessage.suffix}, result {(sss == null ? "null" : sss.message)}");
             }
 
-            var target = scr_System_CampaignManager.current.CurrentTarget;
-            var player = scr_System_CampaignManager.current.Player;
-            bool ownerInPlayerRoom = kol.Owner != null && scr_System_CampaignManager.current.isCharaVisibleToPlayer(kol.Owner.RefID);
-            bool targetInPlayerRoom = kol.Target != null && scr_System_CampaignManager.current.isCharaVisibleToPlayer(kol.Target.RefID);
-            if (hideWhenNotFocused && !kol.isPlayerInvolved &&
-                kol.Owner != target && kol.Target != target && kol.Owner != player && kol.Target != player && !scr_UpdateHandler.current.isLastUpdate() &&
-                !ownerInPlayerRoom && !targetInPlayerRoom)
+            // D1. This filter runs before the event collector sees the line, including
+            // generic fallback and body reactions. BeginEventAct scopes the exception.
+            var campaign = scr_System_CampaignManager.current;
+            if (hideWhenNotFocused && !kol.isPlayerInvolved && kol.Owner?.Body?.InPlayerDuelAct != true &&
+                kol.Owner != campaign.CurrentTarget && kol.Target != campaign.CurrentTarget &&
+                kol.Owner != campaign.Player && kol.Target != campaign.Player && !scr_UpdateHandler.current.isLastUpdate() &&
+                (kol.Owner == null || !campaign.isCharaVisibleToPlayer(kol.Owner.RefID)) &&
+                (kol.Target == null || !campaign.isCharaVisibleToPlayer(kol.Target.RefID)))
             {
                 if (scr_System_CentralControl.current.LogPrefs.DLog_KojoEvents) Debug.Log(kol.Owner.FirstName + " kojo text skipped, no display");
             }
@@ -226,7 +227,7 @@ public partial class ResponseEntry
             string result = "";
             if (responses.Count > 0)
             {
-                result = LocalizeDictionary.QueryThenParse(Utility.GetRandomElement(responses));
+                result = LocalizeDictionary.ExpandChoices(LocalizeDictionary.QueryThenParse(Utility.GetRandomElement(responses)));
                 result = result.Replace("$self$", rel.Owner.FirstName).Replace("$target$", rel.Target.FirstName);
             }
 

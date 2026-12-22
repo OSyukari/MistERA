@@ -30,6 +30,7 @@ public static class OcgMadMachineChecks
         OcgLibrary.InitializeDefault(data);
         string eraDir = Path.Combine(data, "Cards", "ERAOCG_nsfw");
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraMachines.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraIndecenturion.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraMindControl.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraSlaveTokens.json")));
         OcgLibrary.ScriptError -= OnScriptError;
@@ -330,13 +331,42 @@ Debug.ReloadFieldEnd()";
 
     [Test]
     public static void PawnAttackResolvesCombatantBeforeCounterSelection()
+        => CheckPawnAttack(38033121, "counter_weak");
+
+    [TestCase(1799, "counter")]
+    [TestCase(1800, "counter")]
+    [TestCase(1801, "counter_weak")]
+    public static void PawnAttackChecksCounterThresholdBeforeArousal(int attack, string trigger)
+        => CheckPawnAttack((int)DMG, trigger, attack);
+
+    [TestCase(0, "pulse")]
+    [TestCase(1800, "pulse")]
+    [TestCase(1801, "counter_weak")]
+    public static void PawnAttackChecksTrudeaThresholdBeforeArousal(int attack, string trigger)
+        => CheckPawnAttack(59792, trigger, attack);
+
+    [TestCase(0, "pulse_v")]
+    [TestCase(1800, "pulse_v")]
+    [TestCase(1801, "counter_weak")]
+    public static void PawnAttackChecksPrimeraThresholdBeforeArousal(int attack, string trigger)
+        => CheckPawnAttack(59791, trigger, attack);
+
+    static void CheckPawnAttack(int target, string trigger, int attack = 0)
     {
-        string lua = BaseHeader + @"
+        string lua = BaseHeader + $@"
+EraGenderTable[{target}]=1
 Debug.SetPlayerInfo(0,8000,0,0)
 Debug.SetPlayerInfo(1,8000,0,0)
 Debug.AddCard(39903,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
-Debug.AddCard(38033121,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
-Debug.ReloadFieldEnd()";
+local tc=Debug.AddCard({target},1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()
+if {attack}>0 then
+    local e=Effect.CreateEffect(tc)
+    e:SetType(EFFECT_TYPE_SINGLE)
+    e:SetCode(EFFECT_SET_BASE_ATTACK)
+    e:SetValue({attack})
+    tc:RegisterEffect(e)
+end";
         bool battle = false, attacked = false;
         var (_, hits) = RunScenario(lua, (p, _) =>
         {
@@ -354,7 +384,7 @@ Debug.ReloadFieldEnd()";
             }
             return DefaultSelect(p);
         });
-        AssertActionBeforeArousalAndCounter(hits, "duel:39903:counter_weak", 38033121);
+        AssertActionBeforeArousalAndCounter(hits, "duel:39903:" + trigger, target);
         Assert.AreEqual(39903, hits.Find(h => h.Id == "duel:0:aphrodisiac_counter").FirstTarget);
     }
 

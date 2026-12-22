@@ -4,7 +4,7 @@
 param()
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $PSScriptRoot '../../Mods/OcgScriptsEra/Cards'
-$document = Join-Path $root 'ERAOCG_nsfw/ADAPTATIONS.md'
+$document = Join-Path $PSScriptRoot '../../Docs/OCG/ADAPTATIONS.md'
 $lines = Get-Content -LiteralPath $document
 $fields = 'eraOutfitTags','eraStoredTags','eraEquippedCardTags','eraEquipTargetTags','eraOpponentTags'
 $tags = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)

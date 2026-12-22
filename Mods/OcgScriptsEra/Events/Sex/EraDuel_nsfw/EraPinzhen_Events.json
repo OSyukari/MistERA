@@ -219,6 +219,7 @@
       },
       {
         "ID": "EraDuel_59726_summon",
+        "_comment": "Check the primary-only interaction before expanding this scene to a group.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -254,6 +255,7 @@
       },
       {
         "ID": "EraDuel_59726_negate",
+        "_comment": "Check the primary-only interaction before expanding this scene to a group.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -301,6 +303,7 @@
       },
       {
         "ID": "EraDuel_59726_activate",
+        "_comment": "Check the primary-only interaction before expanding this scene to a group.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -451,6 +454,7 @@
       },
       {
         "ID": "EraDuel_79746_turnend",
+        "_comment": "Group audit pending. Preserve each source visit. The primary-only rule for 59726 belongs to a different effect.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

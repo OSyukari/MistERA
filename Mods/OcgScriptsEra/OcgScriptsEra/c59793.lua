@@ -58,5 +58,7 @@ function s.arop(e,tp,eg,ep,ev,re,r,rp)
 		Era.GrantTouch(tc,true)
 		Era.SetAroused(tc,e:GetHandler(),RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,true,e:GetHandler())
 		Era.AddXyzMaterial(tc,tp,2)
+		-- L144–189. Use the selected Atriisade (2132), never the token or its controller.
+		Era.Trigger(e:GetHandler(),"revive",tc,0,e:GetHandler(),tp)
 	end
 end

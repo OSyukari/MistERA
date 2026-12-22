@@ -33,6 +33,22 @@ function s.initial_effect(c)
 	e3:SetRange(LOCATION_MZONE)
 	c:RegisterEffect(e3)
 	Era.ContinuousTouch(c,e3)
+	-- 59795 ERB L134–143, L300–516. Once per End Phase while on the field only.
+	local e4=Effect.CreateEffect(c)
+	e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e4:SetCode(EVENT_PHASE+PHASE_END)
+	e4:SetRange(LOCATION_MZONE)
+	e4:SetCountLimit(1)
+	e4:SetOperation(s.epop)
+	c:RegisterEffect(e4)
+end
+function s.epop(e,tp,eg,ep,ev,re,r,rp)
+	local c=e:GetHandler()
+	-- As for Trudea, snapshot a friendly Beast Knight now. Chimerea remains the source.
+	local atrii=Duel.GetFirstMatchingCard(function(tc)
+		return tc:IsFaceup() and tc:GetOriginalCode()==59794
+	end,tp,LOCATION_MZONE,0,c)
+	Era.Trigger(c,"endPhase",atrii or c,0,c,tp)
 end
 function s.spcon1(e,tp,eg,ep,ev,re,r,rp)
 	return e:GetHandler():IsSummonType(SUMMON_TYPE_LINK)
@@ -54,6 +70,8 @@ function s.spop1(e,tp,eg,ep,ev,re,r,rp)
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
 		Era.GrantTouch(tc)
 		Era.SetAroused(tc,e:GetHandler(),RESET_EVENT+RESETS_STANDARD,false,e:GetHandler())
+		-- 59795 L170–245. Auxila represents Atrii (2132), the sole recipient of all three pulses.
+		Era.Trigger(e:GetHandler(),"summon",tc,0,e:GetHandler(),tp)
 	end
 end
 function s.spcost2(e,tp,eg,ep,ev,re,r,rp,chk)
@@ -74,5 +92,8 @@ function s.spop2(e,tp,eg,ep,ev,re,r,rp)
 	local tc=g:GetFirst()
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,true,false,POS_FACEUP)>0 then
 		tc:CompleteProcedure()
+		-- L251–295. Confirm Wyvern first. All three caresses affect the tributed Chimerea.
+		local c=e:GetHandler()
+		Era.Trigger(c,"ignite",c,0,c,tp)
 	end
 end

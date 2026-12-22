@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_79840_control",
+        "_comment": "MC2. Below exposure rank 3, glare requires Medium or High pride and High or Very High self-esteem on the represented duelist. Otherwise retain six embarrassment variants.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -38,6 +39,7 @@
       },
       {
         "ID": "EraDuel_79841_control",
+        "_comment": "MC2. Read the acting body at command start. AAA/AA, A/B, C/D, E/F/G, H, I and J map to −2, −1, 0, 1, 2, 3 and 4+. Missing size keeps generic wording.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -89,6 +91,7 @@
       },
       {
         "ID": "EraDuel_79842_control",
+        "_comment": "N1. Keep the first and second continuation endings separate. Check rank 4 against rank 5.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -117,6 +120,7 @@
       },
       {
         "ID": "EraDuel_79843_control",
+        "_comment": "MC2. Read the acting body at command start. AAA/AA, A/B, C/D, E/F/G, H, I and J map to −2, −1, 0, 1, 2, 3 and 4+. Missing size keeps generic wording. Use the actual command climax result for the closing branch.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -158,6 +162,7 @@
       },
       {
         "ID": "EraDuel_79844_control",
+        "_comment": "Use the actual command climax result for the closing branch.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -213,6 +218,7 @@
       },
       {
         "ID": "EraDuel_79845_control",
+        "_comment": "Use the actual command climax result for the closing branch.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -256,6 +262,7 @@
       },
       {
         "ID": "EraDuel_79846_control",
+        "_comment": "Use the actual command climax result for the closing branch.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -292,6 +299,7 @@
       },
       {
         "ID": "EraDuel_79847_control",
+        "_comment": "Use the actual command climax result for the closing branch.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -454,6 +462,7 @@
       },
       {
         "ID": "EraDuel_79857_control",
+        "_comment": "MC2. Read the acting body at command start. AAA/AA, A/B, C/D, E/F/G, H, I and J map to −2, −1, 0, 1, 2, 3 and 4+. Missing size keeps generic wording.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -532,6 +541,7 @@
       },
       {
         "ID": "EraDuel_79885_massage",
+        "_comment": "MC1. Preview the massage stub before the solo fallback. Show pending fees without crediting currency.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

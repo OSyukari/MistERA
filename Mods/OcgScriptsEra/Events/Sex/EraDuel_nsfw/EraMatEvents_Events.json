@@ -248,6 +248,7 @@
       },
       {
         "ID": "EraMat_aluber_ecclesia_slave_0",
+        "_comment": "指定素材イベント.ERB L225–249. Verify the Aluber and Ecclesia pair independently of generic material events.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -356,6 +357,7 @@
       },
       {
         "ID": "EraMat_catharsister_elistella",
+        "_comment": "Audit pending. 指定素材イベント.ERB L254–289 applies the spirit effect separately to each sister. Check constituent identities before pairing sisters with each other.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -391,6 +393,7 @@
       },
       {
         "ID": "EraMat_catharsister_sophirene",
+        "_comment": "Audit pending. 指定素材イベント.ERB L254–289 applies the spirit effect separately to each sister. Check constituent identities before pairing sisters with each other.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -426,6 +429,7 @@
       },
       {
         "ID": "EraMat_catharsister_marfas",
+        "_comment": "Audit pending. 指定素材イベント.ERB L295–304 involves Martha and four sisters. Verify both composite cards and the individual recipients.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

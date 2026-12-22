@@ -44,7 +44,11 @@ function s.initial_effect(c)
 end
 function s.epop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
-	Era.Trigger(c,"endPhase",c,0,c)
+	-- ERB L242–244. Snapshot Primera now, before the field can change.
+	local primera=Duel.GetFirstMatchingCard(function(tc)
+		return tc:IsFaceup() and tc:GetOriginalCode()==59791
+	end,tp,LOCATION_MZONE,0,c)
+	Era.Trigger(c,"endPhase",primera or c,0,c)
 end
 function s.thcon(e,tp,eg,ep,ev,re,r,rp)
 	return e:GetHandler():IsSummonType(SUMMON_TYPE_LINK)

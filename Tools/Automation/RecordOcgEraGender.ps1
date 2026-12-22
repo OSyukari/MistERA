@@ -1,6 +1,6 @@
 # Emits markdown sections recording the OCG eraGender assignments.
 # 1) Docs/ERAOCG_CardGender.md - appends an upstream-ID <-> MistERA-ID mapping table.
-# 2) Data/Cards/ERAOCG_nsfw/ADAPTATIONS.md - inserts a module section before the <details> manifest.
+# 2) Docs/OCG/ADAPTATIONS.md - records counterpart assignments alongside the catalog evidence.
 $ErrorActionPreference = "Stop"
 $root = Join-Path $PSScriptRoot "..\.."
 
@@ -44,8 +44,8 @@ if ($doc -notmatch 'MistERA OCG 対照表') {
     Write-Host "Docs/ERAOCG_CardGender.md: mapping section appended"
 } else { Write-Host "Docs/ERAOCG_CardGender.md: section already present" }
 
-# --- 2) ADAPTATIONS.md module section (insert before <details>) ---
-$adaPath = Join-Path $root "Data/Cards/ERAOCG_nsfw/ADAPTATIONS.md"
+# --- 2) ADAPTATIONS.md module section (insert before source records) ---
+$adaPath = Join-Path $root "Docs/OCG/ADAPTATIONS.md"
 $ada = Get-Content $adaPath -Raw -Encoding UTF8
 if ($ada -notmatch 'OCG Card `eraGender` Assignments') {
     $sb = New-Object System.Text.StringBuilder
@@ -63,7 +63,7 @@ if ($ada -notmatch 'OCG Card `eraGender` Assignments') {
         [void]$sb.AppendLine(('| {0} ({1}) | {2} ({3}) | {4} | {5} | {6} |' -f $r.Name, $r.Id, $r.UpName, $r.UpId, $r.Gender, $r.Gender, $r.Basis))
     }
     [void]$sb.AppendLine()
-    $idx = $ada.IndexOf('<details>')
+    $idx = $ada.IndexOf('## Source records')
     if ($idx -lt 0) { $ada = $ada + $sb.ToString() }
     else { $ada = $ada.Insert($idx, $sb.ToString()) }
     Set-Content -Path $adaPath -Value $ada -Encoding UTF8 -NoNewline

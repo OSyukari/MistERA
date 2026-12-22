@@ -96,6 +96,8 @@ public class MessageCollect
 
     public bool sendRecording = true;
     public bool displayOverride = false;
+    // D1. Event-owned only. Never copy to a merged job, room recorder or unrelated update.
+    [JsonIgnore] internal bool PlayerDuel;
     /// <summary>Event-loop mode: retain raw EXP and skip routine AP presentation until an explicit flush.</summary>
     [JsonIgnore] public bool accumulateExperience = false;
     /// <summary>When paired with accumulateExperience, retains all non-EXP message sections instead of dropping them on merge/CollectLogs so the caller can selectively filter and flush once.</summary>
@@ -312,7 +314,7 @@ public class MessageCollect
     {
         if (PresentationSuppressed) return;
         var player = scr_System_CampaignManager.current.Player;
-        bool visible = desc.VisibleTo(player, recording);
+        bool visible = PlayerDuel || desc.VisibleTo(player, recording);
         AddMessage_Before(desc, visible, recording, desc.RightAlign(player));
     }
     public void AddMessage_Before(I_Records desc, int recording)
@@ -320,7 +322,7 @@ public class MessageCollect
         if (PresentationSuppressed) return;
         var player = scr_System_CampaignManager.current.Player;
         var room = scr_System_CampaignManager.current.Map.GetRoomByRef(recording);
-        bool visible = desc.VisibleTo(player, room);
+        bool visible = PlayerDuel || desc.VisibleTo(player, room);
         AddMessage_Before(desc, visible, room, desc.RightAlign(player));
     }
     /// <summary>
@@ -333,7 +335,7 @@ public class MessageCollect
     public void AddMessage_Before(I_Records desc, bool visible, Room_Instance recording, bool rightAlign = false)
     {
         if (PresentationSuppressed) return;
-        if (visible) this.messages_before.Add(desc);
+        if (PlayerDuel || visible) this.messages_before.Add(desc);
         if (sendRecording && recording != null && recording.HasRecording) recording.NotifyDescCollect(desc, MessageCollect_Type.before);
     }
 
@@ -440,7 +442,7 @@ public class MessageCollect
         if (desc != null)
         {
             desc.LoadActors(relevantActorInject);
-            if (visible) this.messages_exp.Add(desc);
+            if (PlayerDuel || visible) this.messages_exp.Add(desc);
             if (sendRecording && recording != null && recording.HasRecording) recording.NotifyDescCollect(desc, MessageCollect_Type.exp);
         }
     }
@@ -456,7 +458,7 @@ public class MessageCollect
         if (PresentationSuppressed) return;
         //Debug.Log("AppendKojoMessage");
         var player = scr_System_CampaignManager.current.Player;
-        bool visible = m.VisibleTo(player, room);
+        bool visible = PlayerDuel || m.VisibleTo(player, room);
         bool record = room != null && room.HasRecording;
 
         if (sendRecording && record) room.NotifyKojoCollect(m);
@@ -598,8 +600,7 @@ public class MessageCollect
         foreach (var check in messages_checks) QueueRecord(check);
         foreach (var m in messages_before) QueueRecord(m);
 
-        // A null Kojo perspective treats every speaker as directly related. Keep the
-        // event perspective for descriptions and respect explicitly right-aligned lines.
+        // Both dedicated Kojo lists and general records use the participant perspective.
         var kojoPerspective = playerDuel ? null : visible;
         foreach (var kvp in messages_kojo)
             scr_UpdateHandler.current.AddEventCallback(() => cnManager.AddLog(kvp, false, kvp.RightAlign(kojoPerspective), kvp.tooltip));

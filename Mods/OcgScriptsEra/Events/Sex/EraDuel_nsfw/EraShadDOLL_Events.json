@@ -297,13 +297,23 @@
       },
       {
         "ID": "EraDuel_79530_reaction",
+        "_comment": "S1-B1, ERB L680-707. Ordinary captives get rope (50), then display (500) only when facing their own duelist identity. Report the independent Lua roll even if an AP is unavailable. Unframed Meshachrer reactions keep the previous two-segment resolve until S1-B2.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79530"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79530_reaction_L680","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79530_reaction_L680","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"route"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"route","options":[{"option":"branch pulsateCaptive","Results":[{"Type":"JumpToLabel","arguments":["","rope"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","pulsateCaptive","1"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"rope","options":[{"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"mirror","apFailureLabel":"mirror"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","mirror"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"mirror","options":[{"option":"branch pulsateMirror","Results":[{"Type":"JumpToLabel","arguments":["","L689"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","pulsateMirror","1"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","counter"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L689","line":"ed_79530_reaction_L689","nextEntryLabel":"L690","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L690","line":"ed_79530_reaction_L690","nextEntryLabel":"display","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"display","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"counter","apFailureLabel":"counter"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","counter"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"counter","options":[{"option":"branch pulsateGain","Results":[{"Type":"JumpToLabel","arguments":["","L703"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","pulsateGain","1"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L703","line":"ed_79530_reaction_L703","nextEntryLabel":"L704","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L704","line":"ed_79530_reaction_L704","nextEntryLabel":"completed","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]

@@ -74,6 +74,7 @@
       },
       {
         "ID": "EraDuel_39711_expose",
+        "_comment": "Group audit pending. Compare all source recipients with the Lua notification and JSON selection.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -429,6 +430,7 @@
       },
       {
         "ID": "EraDuel_39714_roze_birth",
+        "_comment": "Recipient audit pending. Identify the donor and the character who experiences the outcome separately.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -571,6 +573,7 @@
       },
       {
         "ID": "EraDuel_39716_living_parts",
+        "_comment": "Group audit pending. Compare all source recipients with the Lua notification and JSON selection.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -784,6 +787,7 @@
       },
       {
         "ID": "EraDuel_59500_zero_torture",
+        "_comment": "Group audit pending. Compare all source recipients with the Lua notification and JSON selection.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

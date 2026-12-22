@@ -1,7 +1,7 @@
 param()
 $ErrorActionPreference = 'Stop'
-$ocgFiles = Get-ChildItem 'Data/Cards/OCG' -Filter *.json
-$eraFiles = Get-ChildItem 'Data/Cards/ERAOCG_nsfw' -Filter *.json | Where-Object Name -ne 'ADAPTATIONS.md'
+$ocgFiles = Get-ChildItem 'Mods/OcgScripts/Cards/OCG' -Filter *.json
+$eraFiles = Get-ChildItem 'Mods/OcgScriptsEra/Cards/ERAOCG_nsfw' -Filter *.json
 $ocgCards = @{}
 foreach ($f in $ocgFiles) {
   $j = Get-Content $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json

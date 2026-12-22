@@ -34,6 +34,7 @@ foreach ($i in 11..18) {
     if ($issues[$i-11] -notlike "sample.csv:$i *") { throw "Missing location for line $i." }
 }
 $sheet = $sheets[2000]
+if ($sheet.fullName -cne 'Full Name' -or $sheet.callName -cne 'Short:Name') { throw 'Lost Kojo search names.' }
 if ($sheet.name -cne 'Short:Name' -or $sheet.talent.Count -ne 5 -or !$sheet.talent.ContainsKey('121') -or
     $sheet.talent['121'] -ne 0 -or $sheet.talent['11'] -ne -1 -or $sheet.talent['10'] -ne 1 -or
     $sheet.talent['82'] -ne 1 -or $sheet.talent['26'] -ne -1 -or $sheet.ability['4'] -ne 2 -or

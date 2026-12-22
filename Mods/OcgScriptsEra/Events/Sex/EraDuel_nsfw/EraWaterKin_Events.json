@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_51961_equip",
+        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -31,6 +32,7 @@
       },
       {
         "ID": "EraDuel_51962_equip",
+        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -61,6 +63,7 @@
       },
       {
         "ID": "EraDuel_51963_equip",
+        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -96,6 +99,7 @@
       },
       {
         "ID": "EraDuel_51964_equip",
+        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -131,6 +135,7 @@
       },
       {
         "ID": "EraDuel_51965_equip",
+        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

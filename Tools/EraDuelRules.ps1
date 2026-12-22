@@ -109,6 +109,43 @@ function New-EraContext($Definition, $Number, $Card, $Sheet) {
     }
 }
 
+# OPTION_VARIABLE.ERB HAN_KOJO_AUTO_SELECT. Evaluate the source sheet at import,
+# before MistERA traits are reduced. Personal dialogue can override this generic
+# voice through a per-character set.personalityID rule and fallbackID.
+function Get-EraGenericProfile($Talent) {
+    if (!$Talent.Count -or $Talent['2'] -eq 2) { return }
+    $preset = [int]$Talent['192']
+    if ($preset -in 1..15) { return $preset }
+    $bright = [int]($Talent['24'] -ge 1)
+    $polite = [int]([int]$Talent['11'] -le -1)
+    $soft = [int]([int]$Talent['12'] -le -1)
+    $proud = [int]($Talent['13'] -ge 1)
+    $brave = [int]($Talent['10'] -ge 1)
+    $chaste = [int]($Talent['30'] -ge 1)
+    $control = [int]($Talent['20'] -ge 1)
+    $older = [int]($Talent['117'] -ge 1)
+    $scores = @(
+        0
+        2 * $bright + $polite + $soft
+        2 * $proud + 2 * [int]($Talent['26'] -ge 1) + [int]($Talent['27'] -ge 1) + [int]($Talent['28'] -ge 1) + 2 * $proud * $bright
+        2 * $bright + 2 * $polite + 2 * [int]([int]$Talent['14'] -le -1) + [int]($Talent['29'] -ge 1)
+        2 * $brave + 2 * $proud + 2 * [int]($Talent['191'] -eq 4) + $chaste
+        3 * [int]($Talent['62'] -ge 1) + $control + $soft
+        2 * $brave + 2 * $older + $proud + $control
+        $polite + $brave + $chaste
+        2 * [int]($Talent['12'] -ge 1) + 2 * [int]($Talent['86'] -ge 1) + $older + $bright
+        2 * [int]([int]$Talent['24'] -le -1) + 2 * [int]([int]$Talent['30'] -le -1) + [int]($Talent['37'] -ge 1)
+        5 * [int]($Talent['14'] -ge 1)
+        3 * [int]($Talent['22'] -ge 1) + 3 * [int]($Talent['21'] -ge 1) + $control
+        2 * [int]($Talent['117'] -ge 2) + 2 * [int]([int]$Talent['23'] -le -1) + 2 * [int]($Talent['90'] -ge 1 -or $Talent['91'] -ge 1)
+    )
+    $best = 7
+    for ($i = 1; $i -le 12; $i++) {
+        if ($scores[$i] -gt $scores[$best]) { $best = $i }
+    }
+    return $best
+}
+
 function Invoke-EraRules($Context, $Config, $Catalog, $Report) {
     $result = [ordered]@{}
     $override = $Config.overrides[[string]$Context.number]

@@ -1904,6 +1904,35 @@ local function assignTouchIds()
 		end
 	end
 end
+-- 97.デュエルUI関連（盤面） L2626/2679/2712 and CARD_REACTION_EFFECT.
+-- Both fields react on phase transitions, not on every adjustment or summon.
+function Era.BeastKnightReaction(c,condition)
+	for _,phase in ipairs({PHASE_BATTLE_START,PHASE_MAIN2,PHASE_END}) do
+		local e=Effect.CreateEffect(c)
+		e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+		e:SetCode(EVENT_PHASE_START+phase)
+		e:SetRange(LOCATION_MZONE)
+		e:SetCondition(condition)
+		e:SetOperation(function(e)
+			local knight=e:GetHandler()
+			Era.Trigger(knight,"reaction",knight,0,knight)
+		end)
+		c:RegisterEffect(e)
+	end
+	-- 59791/59794 mandatory turn end, including temporary arousal from 59790/59793.
+	local finish=Effect.CreateEffect(c)
+	finish:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	finish:SetCode(EVENT_PHASE+PHASE_END)
+	finish:SetRange(LOCATION_MZONE)
+	finish:SetCountLimit(1)
+	finish:SetCondition(function(e) return Era.IsAroused(e:GetHandler()) end)
+	finish:SetOperation(function(e)
+		local knight=e:GetHandler()
+		Era.Trigger(knight,"endPhase",knight,0,knight)
+	end)
+	c:RegisterEffect(finish)
+end
+
 function Era.ContinuousTouch(c,base)
 	local e=base and base:Clone() or Effect.CreateEffect(c)
 	if not base then e:SetType(EFFECT_TYPE_EQUIP) end

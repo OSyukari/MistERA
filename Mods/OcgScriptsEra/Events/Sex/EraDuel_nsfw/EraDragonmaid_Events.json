@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39785_summon_self",
+        "_comment": "Audit pending for 39785–39791 summon_self. Verify a personal transformation without treating the same character as two participants.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2766,6 +2767,7 @@
       },
       {
         "ID": "EraDuel_99690_punish",
+        "_comment": "Group audit pending. Check each recovered maid and the stored identity before applying a single-target limit.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

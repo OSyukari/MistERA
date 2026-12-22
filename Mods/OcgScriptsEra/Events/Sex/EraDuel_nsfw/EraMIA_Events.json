@@ -16,6 +16,7 @@
       },
       {
         "ID": "EraDuel_59760_living_part",
+        "_comment": "N1. Keep each linked cell's own AP budget. Framing bits suppress duplicate opening and closing text. Unlinked cells do not consume either position. Preserve the repair closing on 99761.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -32,6 +33,7 @@
       },
       {
         "ID": "EraDuel_59761_living_part",
+        "_comment": "N1. Keep each linked cell's own AP budget. Framing bits suppress duplicate opening and closing text. Unlinked cells do not consume either position. Preserve the repair closing on 99761.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -48,6 +50,7 @@
       },
       {
         "ID": "EraDuel_59762_living_part",
+        "_comment": "N1. Keep each linked cell's own AP budget. Framing bits suppress duplicate opening and closing text. Unlinked cells do not consume either position. Preserve the repair closing on 99761.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -103,6 +106,7 @@
       },
       {
         "ID": "EraDuel_99761_living_part",
+        "_comment": "N1. Keep each linked cell's own AP budget. Framing bits suppress duplicate opening and closing text. Unlinked cells do not consume either position. Preserve the repair closing on 99761.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

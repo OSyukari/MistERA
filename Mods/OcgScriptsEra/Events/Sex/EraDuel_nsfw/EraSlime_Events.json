@@ -55,6 +55,7 @@
       },
       {
         "ID": "EraDuel_39753_slime_seedbed",
+        "_comment": "Audit pending. Compare the captured character with the recipient of later processing instead of assuming both are the opposing duelist.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -120,6 +121,7 @@
       },
       {
         "ID": "EraDuel_59753_slime_seedbed",
+        "_comment": "Audit pending. Compare the captured character with the recipient of later processing instead of assuming both are the opposing duelist.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_59781_capture",
+        "_comment": "N1. Check original card type before narration. Spell and Trap originals cannot supply a captive. Use the selected route only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -16,6 +17,7 @@
       },
       {
         "ID": "EraDuel_59781_capture_target",
+        "_comment": "N1. Check original card type before narration. Spell and Trap originals cannot supply a captive. Use the selected route only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -29,6 +31,7 @@
       },
       {
         "ID": "EraDuel_59781_service",
+        "_comment": "N1. Evil Spirit costs take priority over monster costs. Keep the weapon closing after the offering.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -44,6 +47,7 @@
       },
       {
         "ID": "EraDuel_59781_service_target",
+        "_comment": "N1. Evil Spirit costs take priority over monster costs. Keep the weapon closing after the offering.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -59,6 +63,7 @@
       },
       {
         "ID": "EraDuel_59782_capture",
+        "_comment": "N1. Check original card type before narration. Spell and Trap originals cannot supply a captive. Use the selected route only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -72,6 +77,7 @@
       },
       {
         "ID": "EraDuel_59782_capture_target",
+        "_comment": "N1. Check original card type before narration. Spell and Trap originals cannot supply a captive. Use the selected route only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -85,6 +91,7 @@
       },
       {
         "ID": "EraDuel_59782_service",
+        "_comment": "N1. Evil Spirit costs take priority over monster costs. Keep the weapon closing after the offering.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -100,6 +107,7 @@
       },
       {
         "ID": "EraDuel_59782_service_target",
+        "_comment": "N1. Evil Spirit costs take priority over monster costs. Keep the weapon closing after the offering.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -115,6 +123,7 @@
       },
       {
         "ID": "EraDuel_59784_summon",
+        "_comment": "C1. Check the represented pair and required anatomy before the source summon cue. Resolving both named sisters remains open.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

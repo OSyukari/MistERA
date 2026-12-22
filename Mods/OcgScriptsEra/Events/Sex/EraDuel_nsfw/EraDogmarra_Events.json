@@ -80,6 +80,7 @@
       },
       {
         "ID": "EraDuel_39776_convert",
+        "_comment": "N1. Preserve the original TEXTR alternatives at the corresponding source choice.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -108,6 +109,7 @@
       },
       {
         "ID": "EraDuel_59774_endPhase",
+        "_comment": "Preserve the exact kiss and separate intensity-600 budgets. The controller fills the MASTER role.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -142,6 +144,7 @@
       },
       {
         "ID": "EraDuel_59775_endPhase_pet",
+        "_comment": "N1. Preserve the original TEXTR alternatives at the corresponding source choice.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -180,6 +183,7 @@
       },
       {
         "ID": "EraDuel_59775_endPhase_master",
+        "_comment": "N1. Preserve the original TEXTR alternatives at the corresponding source choice.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -222,6 +226,7 @@
       },
       {
         "ID": "EraDuel_99770_negate",
+        "_comment": "D1 pending. Keep the existing pair or solo routing until the anonymous source partner is resolved.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -238,6 +243,7 @@
       },
       {
         "ID": "EraDuel_99771_inspect",
+        "_comment": "D2. Follow the printed L40–41 threshold over L147. Count matching copies on the controller's field and in the Graveyard after transfer, including the capture. One shows hand only (L156), two or more include the Deck (L158).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

@@ -63,6 +63,8 @@ function Add-EraDuelSheet {
         $sheet[$group][$key] = $value
     }
     $sheet.name = $names['呼び名'] ? $names['呼び名'] : $names['名前']
+    $sheet.fullName = $names['名前']
+    $sheet.callName = $names['呼び名']
     $Sheets[$number] = $sheet
 }
 

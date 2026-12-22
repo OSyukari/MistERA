@@ -21,6 +21,7 @@ public static class OcgShaddollChecks
         public int Counters;
         public int TargetCount;
         public int FirstTarget;
+        public int Frame;
     }
 
     static readonly List<string> scriptErrors = new List<string>();
@@ -122,6 +123,7 @@ public static class OcgShaddollChecks
                             Counters = vals.Count > 1 ? vals[1] : 0,
                             TargetCount = vals.Count > 2 ? vals[2] : 0,
                             FirstTarget = vals.Count > 4 ? vals[4] : 0,
+                            Frame = vals.Count == 6 ? vals[5] : 0,
                         });
                     }
                     else if (OcgPrompt.IsPrompt(b[o]))
@@ -364,6 +366,44 @@ Debug.AddCard(4939890,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
         Assert.AreEqual(2, hits.Count(h => h.Id == "duel:59535:flame"), "Vestarna should fire flame trigger on each battle damage");
         Assert.IsTrue(hits.Any(h => h.Id == "duel:59535:heal"), "Vestarna ③ should fire heal trigger");
         Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == 59535), "Vestarna should be banished by ③");
+    }
+
+    [Test]
+    public static void PulsateCaptiveRollsAreIndependentAndCapped()
+    {
+        TriggerHit[] Reactions(uint seed, int initial)
+        {
+            var (_, hits) = RunScenario(@"
+Debug.AddCard(79530,0,0,LOCATION_SZONE,5,POS_FACEUP)
+Debug.AddCard(14558127,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(14558127,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(95401059,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+", (p, step) => p.Player != 0 ? (OcgReply?)null :
+                p.Kind == OcgPromptKind.IdleCommand ? p.EndPhase() : DefaultSelect(p),
+                seed: seed, postReloadLua: initial == 0 ? null :
+                    $"Duel.GetFieldCard(0,LOCATION_FZONE,0):AddCounter(COUNTER_MAGIC_STONE,{initial})");
+            var reactions = hits.Where(h => h.Id == "duel:79530:reaction").ToArray();
+            Assert.AreEqual(2, reactions.Length);
+            int count = initial;
+            foreach (var h in reactions)
+            {
+                Assert.AreEqual(1, h.TargetCount);
+                Assert.AreEqual(14558127, h.FirstTarget);
+                Assert.IsTrue(h.Frame == 1 || h.Frame == 3);
+                if (h.Frame == 3) count++;
+                Assert.LessOrEqual(count, 30);
+                Assert.AreEqual(count, h.Counters);
+            }
+            return reactions;
+        }
+        for (uint seed = 79530; seed < 79562; seed++)
+        {
+            var hits = Reactions(seed, 0);
+            if (hits[0].Frame == hits[1].Frame) continue;
+            Assert.IsTrue(Reactions(seed, 30).All(h => h.Frame == 1 && h.Counters == 30));
+            return;
+        }
+        Assert.Fail("No deterministic duel produced one gain and one miss for the two captives.");
     }
 
     [Test]

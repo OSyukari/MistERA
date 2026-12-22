@@ -379,6 +379,7 @@
       },
       {
         "ID": "EraDuel_79546_train",
+        "_comment": "Source audit. The separate solo routine is disabled upstream. Check eligibility before offering coach and athlete choices.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

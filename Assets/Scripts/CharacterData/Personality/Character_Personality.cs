@@ -23,6 +23,9 @@ public class Character_Personality_Index : I_IndexHasID, I_IndexMergeable, I_Nee
             if (!ID_Dictionary.TryAdd(o.ID, o))  Debug.Log($"error registering personality {o.ID} failed");
         }
 
+        // Mods can register a dialogue personality before its parent.
+        foreach (var personality in list) personality.ResolveGameplayDefaults(ID_Dictionary);
+
         foreach(var i in looselist)
         {
             if (!ID_Dictionary.ContainsKey(i.ID)) Debug.LogError($"error registering personality {i.ID} loose entry failed");
@@ -256,9 +259,57 @@ public class Character_Personality
             return _sexBehavior;
         } }
 
-    public double maxPrideValue = 100;
+    // D3. Omitted settings inherit separately. An authored 100, [] or {} is an
+    // explicit replacement. Serialize only the local values, even after resolution.
+    [JsonProperty("maxPrideValue", NullValueHandling = NullValueHandling.Ignore)] double? ownMaxPride;
+    [JsonProperty("AcceptanceMods", NullValueHandling = NullValueHandling.Ignore)] List<PersonalityAcceptanceMod> ownAcceptance;
+    [JsonProperty("pride_increase", NullValueHandling = NullValueHandling.Ignore)] Dictionary<PrideLevel, PrideMod> ownIncrease;
+    [JsonProperty("pride_decrease", NullValueHandling = NullValueHandling.Ignore)] Dictionary<PrideLevel, PrideMod> ownDecrease;
 
-    public List<PersonalityAcceptanceMod> AcceptanceMods = new List<PersonalityAcceptanceMod>();
+    double inheritedMaxPride = 100;
+    List<PersonalityAcceptanceMod> inheritedAcceptance;
+    Dictionary<PrideLevel, PrideMod> inheritedIncrease, inheritedDecrease;
+
+    [JsonIgnore] public double maxPrideValue
+    {
+        get => ownMaxPride ?? inheritedMaxPride;
+        set => ownMaxPride = value;
+    }
+    [JsonIgnore] public List<PersonalityAcceptanceMod> AcceptanceMods
+    {
+        get => ownAcceptance ?? (inheritedAcceptance ??= new List<PersonalityAcceptanceMod>());
+        set => ownAcceptance = value;
+    }
+    [JsonIgnore] public Dictionary<PrideLevel, PrideMod> pride_increase
+    {
+        get => ownIncrease ?? (inheritedIncrease ??= new Dictionary<PrideLevel, PrideMod>());
+        set => ownIncrease = value;
+    }
+    [JsonIgnore] public Dictionary<PrideLevel, PrideMod> pride_decrease
+    {
+        get => ownDecrease ?? (inheritedDecrease ??= new Dictionary<PrideLevel, PrideMod>());
+        set => ownDecrease = value;
+    }
+
+    internal void ResolveGameplayDefaults(Dictionary<string, Character_Personality> index)
+    {
+        // Resolve once at load. Read only authored values so registration order
+        // never matters. Bound the walk even for cyclic mod definitions.
+        double? max = null;
+        inheritedAcceptance = null;
+        inheritedIncrease = inheritedDecrease = null;
+        var next = fallbackID;
+        for (int i = 0; i < index.Count && !string.IsNullOrEmpty(next); i++)
+        {
+            if (!index.TryGetValue(next, out var parent) || parent == this) break;
+            max ??= parent.ownMaxPride;
+            inheritedAcceptance ??= parent.ownAcceptance;
+            inheritedIncrease ??= parent.ownIncrease;
+            inheritedDecrease ??= parent.ownDecrease;
+            next = parent.fallbackID;
+        }
+        inheritedMaxPride = max ?? 100;
+    }
 
     /// <summary>
     /// Filters AcceptanceMods, plus the caller-supplied memberTypeMods / memberTypeMods2 (e.g. the character's
@@ -357,8 +408,6 @@ public class Character_Personality
         return new List<string>();
     }
 
-    public Dictionary<PrideLevel, PrideMod> pride_increase = new Dictionary<PrideLevel, PrideMod>();
-    public Dictionary<PrideLevel, PrideMod> pride_decrease = new Dictionary<PrideLevel, PrideMod>();
     /*
     public PrideMod pride_high_inc = null;
     public PrideMod pride_high_dec = null;
@@ -393,9 +442,11 @@ public class Character_Personality
                 this.entries_list.RemoveAt(j);
             }
         }
-        this.pride_decrease.Clear();
-
-        foreach(var i in this.pride_increase)
+        // Filtering is also called before registration. Each definition filters
+        // only its own tables, never a shared parent's table.
+        ownDecrease?.Clear();
+        if (ownIncrease == null) return;
+        foreach(var i in ownIncrease)
         {
             for(int j = i.Value.mods.Count - 1; j >= 0; j--)
             {

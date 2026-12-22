@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39630_equip",
+        "_comment": "N1. Each source move at 100 has its own two segments of six attempts. Keep the opening exchange before the first action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -18,6 +19,7 @@
       },
       {
         "ID": "EraDuel_59740_revive",
+        "_comment": "B1. The historical ID says revive, but the field reaction runs independently. Aluber visits Ecclesia, Fleurdelis, Cartesia, Quem and White Relic in order, once per eligible identity in the controller’s starting Main or Extra Deck including linked forms. One opening per group.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -46,6 +48,7 @@
       },
       {
         "ID": "EraDuel_39633_birth",
+        "_comment": "Preview the birth command before the caress fallback so a future implementation can take precedence.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -73,6 +76,7 @@
       },
       {
         "ID": "EraDuel_39634_birth",
+        "_comment": "Preview the birth command before the caress fallback so a future implementation can take precedence.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

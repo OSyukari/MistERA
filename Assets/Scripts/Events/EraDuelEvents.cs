@@ -536,11 +536,21 @@ public static class EraDuelEvents
                 return Pair("duelSource", "duelTargets") && HasPenis("duelSource") && Has("duelTargets", "vagina");
             return Defined("duelTargets");
         }
-        if (card is 59791 or 59792 or 59794 or 79693)
+        if (card is 59790 or 59791 or 59792 or 59793 or 59794 or 59795 or 79693)
         {
+            if (card is 59790 or 59793 or 79693 || card == 59794 && trigger == "replace"
+                || card == 59795 && trigger == "summon")
+            {
+                var actor = Single("duelTargets");
+                return Defined("duelTargets") && actor?.Body != null
+                    && (COM_MadMachine.FindOrgan(actor, 'V', false) != null
+                        || COM_MadMachine.FindOrgan(actor, 'W', false) != null);
+            }
             if (card == 59791 && trigger == "milk")
                 return Pair("duelSource", "duelTargets") && HasPenis("duelTargets") && Has("duelSource", "vagina");
-            if (card == 59792 && trigger == "endPhase")
+            if (card is 59791 or 59794 && trigger == "endPhase")
+                return Defined("duelTargets") && Has("duelTargets", "vagina") && Has("duelTargets", "arm");
+            if (card is 59792 or 59795 && trigger == "endPhase")
                 return Defined("duelSource") || Pair("duelSource", "duelOwner");
             return Defined("duelTargets");
         }
@@ -637,6 +647,18 @@ public static class EraDuelEvents
                 commandRank >= 3 ? "used" : "wince" };
         if (card == 79847 && commandRank == 3) RollText(appendStrings, "mcDrink", 2);
         if (card == 79847 && commandRank >= 5) RollText(appendStrings, "mcApproach", 2);
+    }
+
+    // S1-B1, Pulsate L683-695. Compare represented characters, not physical bodies or card owners.
+    // The extra display runs on the captive body. Counter gain is independent of this match.
+    public static void PulsateCaptive(Dictionary<string, List<string>> values, int frame,
+        Character_Trainable captive, Character_Trainable opponent)
+    {
+        if ((frame & 1) == 0) return;
+        values["pulsateCaptive"] = new List<string> { "1" };
+        if (captive != null && opponent != null && captive.SocialIdentity == opponent.SocialIdentity)
+            values["pulsateMirror"] = new List<string> { "1" };
+        if ((frame & 2) != 0) values["pulsateGain"] = new List<string> { "1" };
     }
 
     // S1-A follows the release ERBs. Keep raw damage for LP, dialogue and ShadowHistory.
@@ -880,9 +902,36 @@ public static class EraDuelEvents
         values["kaikanjuScene"] = new List<string> { beast + "_" + roll };
     }
 
-    // Sample ERB random branches for EraIndecenturion (59792 Trudea End Phase) once per committed event.
+    // 59791 L192–251. Commit both waits once. Only opening 0 draws a TEXTR phrase.
+    static void PrimeraMilk(string source, string target, string master,
+        Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        if (string.IsNullOrEmpty(master)) master = localize("ed_59791_milk_master");
+        values["primeraOpen"] = new List<string> { Line("open", 3) };
+        // RAND:9 cannot reach CASE 9.
+        values["primeraSpeech"] = new List<string> { Line("voice", 9) + "\n" + Line("end", 4) };
+
+        string Line(string group, int count) => LocalizeDictionary.ExpandChoices(
+            localize($"ed_59791_milk_{group}{roll(count)}"), roll)
+            .Replace("$doer.firstname$", source)
+            .Replace("$receiver.firstname$", target)
+            .Replace("$master.firstname$", master);
+    }
+
+    // 59791 L152–179, 59794 L163–192. Draw the two RAND:3 groups separately,
+    // then expand only the selected TEXTR phrases. One wait after the speech.
+    static string BeastKnightReaction(int card, string knight, string master, Func<int,int> roll,
+        Func<string,string> localize)
+    {
+        string Line(string part) => LocalizeDictionary.ExpandChoices(
+            localize($"ed_{card}_reaction_{part}{roll(3)}"), roll)
+            .Replace("$receiver.firstname$", knight).Replace("$knightMaster$", master);
+        return Line("open") + "\n" + Line("voice");
+    }
+
+    // Trudea and Chimerea use the same two End Phase pools, with different partners.
     static bool IndecenturionBranch(string trigger, Dictionary<string, List<Character_Trainable>> scopes,
-        Dictionary<string, List<string>> values, MistEra.Duels.EraDuelRoster roster)
+        Dictionary<string, List<string>> values, MistEra.Duels.EraDuelRoster roster, Func<int, int> roll)
     {
         if (trigger != "endPhase") return true;
         bool hasOwner = scopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1 && owners[0] != null;
@@ -890,14 +939,39 @@ public static class EraDuelEvents
         bool pair = hasOwner && hasSrc && owners[0].SocialIdentity != srcs[0].SocialIdentity;
         bool hasPenis = hasOwner && owners[0].Body?.HasBodyTag("penis") == true;
         if (!hasSrc) return false;
-        var pool = new List<string>(4);
-        if (roster?.HasDefinedActor(srcs[0]) ?? !srcs[0].SocialIdentity.isTemporaryActor) pool.Add("masturbate");
+        bool Defined(Character_Trainable actor) => roster?.HasDefinedActor(actor) ?? actor.SocialIdentity?.isTemporaryActor == false;
+        bool solo = Defined(srcs[0]) && srcs[0].Body?.HasBodyTag("vagina") == true && srcs[0].Body.HasBodyTag("arm");
         bool mouth = srcs[0].Body?.HasBodyTag("mouth") == true;
+        bool hand = pair && hasPenis && srcs[0].Body?.HasBodyTag("arm") == true;
+        bool oral = pair && hasPenis && mouth;
+        // 59792 L244–379 and 59795 L300–443. The Beast Knight acts first.
+        // A missing, aliased or unusable target keeps the Magic Knight's four-way pool.
+        string partnerCode = values.TryGetValue("duelCardId", out var cards) && cards?.Count == 1 && cards[0] == "59795"
+            ? "59794" : "59791";
+        if (values.TryGetValue("duelTargetCardId", out var ids) && ids?.Count == 1 && ids[0] == partnerCode
+            && scopes.TryGetValue("duelTargets", out var targets) && targets?.Count == 1
+            && targets[0] is { } knight && Defined(knight)
+            && knight.SocialIdentity != srcs[0].SocialIdentity
+            && (!hasOwner || knight.SocialIdentity != owners[0].SocialIdentity)
+            && knight.Body?.HasBodyTag("vagina") == true && knight.Body.HasBodyTag("arm"))
+        {
+            var paired = new List<string>(3);
+            if (hand) paired.Add("pairHand");
+            if (oral) paired.Add("pairOral");
+            if (solo) paired.Add("pairMutual");
+            if (paired.Count > 0)
+            {
+                values["indecenturionBranch"] = new List<string> { paired[roll(paired.Count)] };
+                return true;
+            }
+        }
+        var pool = new List<string>(4);
+        if (solo) pool.Add("masturbate");
         if (pair && mouth && owners[0].Body?.HasBodyTag("mouth") == true) pool.Add("kiss");
-        if (pair && hasPenis && srcs[0].Body?.HasBodyTag("arm") == true) pool.Add("handjob");
-        if (pair && hasPenis && mouth) pool.Add("oral");
+        if (hand) pool.Add("handjob");
+        if (oral) pool.Add("oral");
         if (pool.Count == 0) return false;
-        values["indecenturionBranch"] = new List<string> { pool[UnityEngine.Random.Range(0, pool.Count)] };
+        values["indecenturionBranch"] = new List<string> { pool[roll(pool.Count)] };
         return true;
     }
 
@@ -949,6 +1023,793 @@ public static class EraDuelEvents
         }
         if (card == 59775 && trigger == "endPhase_master") RollText(values, "ecclesiaWish", 3);
         if (pick != null) values["dogmarraBranch"] = new List<string> { pick };
+    }
+
+    // D2. JP 39902 L338–425 checks the captive once, before the four rounds.
+    // This is autonomous machinery. The card controller is not a relationship target.
+    static void ChainsawRevive(Character_Trainable captive, Dictionary<string, List<string>> values,
+        Func<string, string> localize)
+    {
+        bool advanced = captive.GetEraMarkScore() >= 8;
+        values["mmAdvanced"] = new List<string> { advanced ? "1" : "0" };
+        RollText(values, "mmOpen", 3);
+        for (int round = 1; round <= 4; round++)
+        {
+            // Both source helper calls precede the move even if another round used
+            // the last mechanical segment. Keep the same choice for prose and action.
+            int choice = values["mmChoice" + round][0] == "0" ? 0 : 1;
+            values["mmSaw" + round] = new List<string> { Line(choice) };
+            values["mmReply" + round] = new List<string> { Line(advanced ? 4 + choice : 2) };
+        }
+        RollText(values, "mmClose", 3);
+
+        // MADORGASM_CHAINSAW_TXT L1574. Commit each TEXTR group once per helper call.
+        string Line(int pattern) => LocalizeDictionary.ExpandChoices(localize(
+            $"ed_39902_revive_saw{pattern}_{UnityEngine.Random.Range(0, 10)}"));
+    }
+
+    // D2. 39901 L189–307 (Drill Vibe Golem call). No mark check.
+    // Opening RAND:3 has 2/3/4 PRINTFORMW entries. Three processing rounds each print
+    // drill narration + DRILLVIBERAPE_TXT(1, 2 or 3) before MM06, then brainwash narration +
+    // GIANTBRAINWASH_TXT(1, 0) before MM20 (round 3 has 0 mechanical share so total budget
+    // stays 2 segments of MM06 + 2 segments of MM20). Closing RAND:10 has CASE 0–2 (3 entries)
+    // and silent CASE 3–9, followed by 3 final PRINTFORMW entries before MM21.
+    static void DrillGolemCall(string receiverName, string masterName,
+        Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39901_call_master")
+            : masterName;
+
+        int opening = roll(3);
+        int openCount = opening + 2; // 0 -> 2, 1 -> 3, 2 -> 4
+        for (int i = 0; i < openCount; i++)
+            values["mmCallOpen" + i] = new List<string> { Line($"ed_39901_call_open{opening}_{i}") };
+        values["mmCallHasOpen2"] = new List<string> { openCount >= 3 ? "1" : "0" };
+        values["mmCallHasOpen3"] = new List<string> { openCount >= 4 ? "1" : "0" };
+
+        for (int round = 1; round <= 3; round++)
+        {
+            string drillNar = Line($"ed_39901_call_drill_{roll(10)}");
+            int dvPattern = roll(2) == 0 ? 2 : 3;
+            string drillVoice = Line($"ed_39901_call_dv{dvPattern}_{roll(10)}");
+            values["mmCallDrill" + round] = new List<string> { drillNar + "\n" + drillVoice };
+
+            string washNar = Line($"ed_39901_call_wash_{roll(10)}");
+            string washVoice = Line($"ed_39901_call_bw0_{roll(10)}");
+            values["mmCallWash" + round] = new List<string> { washNar + "\n" + washVoice };
+        }
+
+        int closing = roll(10);
+        values["mmCallHasClose"] = new List<string> { closing < 3 ? "1" : "0" };
+        if (closing < 3)
+        {
+            for (int i = 0; i < 3; i++)
+                values["mmCallClose" + i] = new List<string> { Line($"ed_39901_call_close{closing}_{i}") };
+        }
+
+        for (int i = 0; i < 3; i++)
+            values["mmCallEnd" + i] = new List<string> { Line($"ed_39901_call_end_{i}") };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. 39901 L324–420 and DRILLVIBE* helpers (L1124–1560). Global mark score (<8 vs >=8)
+    // is sampled once before four MM04/MM05 rounds. Approved user decisions:
+    // (1) Extra solo MM09 (intensity 500, 5 segments, repeat 15) runs at the 4 helper sites
+    //     for Raye (2000, <8 end) and Primera (2130, <8 end non-59791, >=8 opening and end);
+    //     MASTER in ERB is source-side attribution only.
+    // (2) Card 59791 (Beast Knight Primera) routes to its dedicated 59791 lines in both
+    //     opening and ending <8 helpers; other 2130 cards use regular Primera lines.
+    static void DrillGolemRevive(string identity, string targetCardId, int markScore,
+        string receiverName, string masterName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        bool advanced = markScore >= 8;
+        int tier = advanced ? 1 : 0;
+        bool is59791 = targetCardId == "59791";
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39901_call_master")
+            : masterName;
+
+        values["mmRevOpen"] = new List<string> { Line($"ed_39901_revive_open{tier}_{roll(3)}") };
+
+        // Optional opening character helper (+ solo MM09 for >=8 Primera).
+        bool openMm09 = advanced && identity == "era_duel_2130";
+        values["mmRevHasOpenMm09"] = new List<string> { openMm09 ? "1" : "0" };
+        int openCharaCount = 0;
+        if (!advanced)
+        {
+            string tag = is59791 ? "59791"
+                : identity == "era_duel_1000" ? "1000"
+                : identity == "era_duel_2000" ? "2000"
+                : identity == "era_duel_2130" ? "2130" : null;
+            if (tag != null)
+            {
+                values["mmRevOpenChara0"] = new List<string> { Line($"ed_39901_revive_ch_{tag}_{roll(3)}") };
+                openCharaCount = 1;
+            }
+        }
+        else if (identity == "era_duel_1000")
+        {
+            values["mmRevOpenChara0"] = new List<string> { Line($"ed_39901_revive_fc_1000_{roll(2)}") };
+            openCharaCount = 1;
+        }
+        else if (identity == "era_duel_2130")
+        {
+            if (roll(2) == 0)
+            {
+                values["mmRevOpenChara0"] = new List<string> { Line("ed_39901_revive_fc_2130_0") };
+                openCharaCount = 1;
+            }
+            else
+            {
+                for (int i = 0; i < 4; i++)
+                    values["mmRevOpenChara" + i] = new List<string> { Line($"ed_39901_revive_fc_2130_1_{i}") };
+                openCharaCount = 4;
+            }
+        }
+        values["mmRevOpenCharaCount"] = new List<string> { openCharaCount.ToString() };
+
+        // Four rounds: DRILLVIBERAPE_TXT(1, choice) + (1, (advanced ? 4 : 2) + choice) before each MM04/MM05.
+        for (int round = 1; round <= 4; round++)
+        {
+            int choice = values["mmChoice" + round][0] == "0" ? 0 : 1;
+            string actionLine = Line($"ed_39901_revive_dv{choice}_{roll(10)}");
+            string voiceKey = advanced
+                ? $"ed_39901_revive_dv{4 + choice}_{roll(10)}"
+                : $"ed_39901_call_dv{2 + choice}_{roll(10)}";
+            values["mmRevRound" + round] = new List<string> { actionLine + "\n" + Line(voiceKey) };
+        }
+
+        values["mmRevClose"] = new List<string> { Line($"ed_39901_revive_close{tier}_{roll(3)}") };
+
+        // Optional ending character helper (+ solo MM09 for <8 Raye/non-59791 Primera and >=8 Primera).
+        bool endMm09 = (!advanced && (identity == "era_duel_2000" || (identity == "era_duel_2130" && !is59791)))
+            || (advanced && identity == "era_duel_2130");
+        values["mmRevHasEndMm09"] = new List<string> { endMm09 ? "1" : "0" };
+        int endCharaCount = 0;
+        if (!advanced)
+        {
+            string tag = is59791 ? "59791"
+                : identity == "era_duel_1000" ? "1000"
+                : identity == "era_duel_2000" ? "2000"
+                : identity == "era_duel_2130" ? "2130" : null;
+            if (tag != null)
+            {
+                values["mmRevEndChara0"] = new List<string> { Line($"ed_39901_revive_ec_{tag}_{roll(3)}") };
+                endCharaCount = 1;
+            }
+        }
+        else if (identity == "era_duel_1000")
+        {
+            values["mmRevEndChara0"] = new List<string> { Line($"ed_39901_revive_ef_1000_{roll(2)}") };
+            endCharaCount = 1;
+        }
+        else if (identity == "era_duel_2130")
+        {
+            int pick = roll(2);
+            endCharaCount = pick == 0 ? 3 : 4;
+            for (int i = 0; i < endCharaCount; i++)
+                values["mmRevEndChara" + i] = new List<string> { Line($"ed_39901_revive_ef_2130_{pick}_{i}") };
+        }
+        values["mmRevEndCharaCount"] = new List<string> { endCharaCount.ToString() };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. 39901 L453–496 & 39902 L455–496 (end-phase stored biological unit). SELECTCASE RAND:6
+    // chooses one arm (0..5) shared by the PRINTFORMW opening, three PRINTFORML helpers
+    // (MACHINESEXTOY_TXT + reused DRILLVIBERAPE_TXT p4/5 or CHAINSAW_TXT p4), and the matching
+    // solo action (MM01, MM02, MM01, MM10, MM17, MM12).
+    static void DrillGolemHostEnd(string receiverName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+        => GolemHostEnd("ed_39901_host_end_open", receiverName, values, roll, localize);
+
+    static void ChainsawGolemHostEnd(string receiverName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+        => GolemHostEnd("ed_39902_host_end_open", receiverName, values, roll, localize);
+
+    static void GolemHostEnd(string openPrefix, string receiverName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        int arm = roll(6);
+        values["mmHostEndArm"] = new List<string> { arm.ToString() };
+        values["mmHostEndOpen"] = new List<string> { Line(openPrefix + (arm / 2)) };
+        string h1, h2, h3;
+        switch (arm)
+        {
+            case 0:
+                h1 = Line($"ed_39901_host_end_toy0_{roll(10)}");
+                h2 = Line($"ed_39901_host_end_toy1_{roll(10)}");
+                h3 = Line($"ed_39901_revive_dv4_{roll(10)}");
+                break;
+            case 1:
+                h1 = Line($"ed_39901_host_end_toy0_{roll(10)}");
+                h2 = Line($"ed_39901_host_end_toy2_{roll(10)}");
+                h3 = Line($"ed_39901_revive_dv5_{roll(10)}");
+                break;
+            case 2:
+                h1 = Line($"ed_39901_host_end_toy3_{roll(10)}");
+                h2 = Line($"ed_39901_host_end_toy4_{roll(10)}");
+                h3 = Line($"ed_39902_revive_saw4_{roll(10)}");
+                break;
+            case 3:
+                h1 = Line($"ed_39901_host_end_toy6_{roll(10)}");
+                h2 = Line($"ed_39901_host_end_toy7_{roll(10)}");
+                h3 = Line($"ed_39901_host_end_toy10_{roll(10)}");
+                break;
+            case 4:
+                h1 = Line($"ed_39901_host_end_toy6_{roll(10)}");
+                h2 = Line($"ed_39901_host_end_toy8_{roll(10)}");
+                h3 = Line($"ed_39901_host_end_toy10_{roll(10)}");
+                break;
+            default:
+                h1 = Line($"ed_39901_host_end_toy6_{roll(10)}");
+                h2 = Line($"ed_39901_host_end_toy9_{roll(10)}");
+                h3 = Line($"ed_39901_host_end_toy10_{roll(10)}");
+                break;
+        }
+        values["mmHostEndHelper"] = new List<string> { h1 + "\n" + h2 + "\n" + h3 };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiverName);
+    }
+
+    // D2. 39902 L197–319 (Silicone Chainsaw Golem call). No mark check.
+    // Opening RAND:3 has 2/3/4 PRINTFORMW entries. Three processing rounds each print
+    // chainsaw narration + DRILLVIBERAPE_TXT(1, 2 or 3 matching mmChoice1..3) before MM04/MM07,
+    // then brainwash narration + GIANTBRAINWASH_TXT(1, 0) before MM20 (round 3 prints full
+    // narration at zero mechanical share so the existing 2-segment MM20 budget is preserved).
+    // Closing RAND:10 has CASE 0–2 (3 entries) and silent CASE 3–9, followed by 3 final
+    // PRINTFORMW entries before MM21.
+    static void ChainsawGolemCall(string receiverName, string masterName,
+        Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39901_call_master")
+            : masterName;
+
+        int opening = roll(3);
+        int openCount = opening + 2; // 0 -> 2, 1 -> 3, 2 -> 4
+        for (int i = 0; i < openCount; i++)
+            values["mmCallOpen" + i] = new List<string> { Line($"ed_39902_call_open{opening}_{i}") };
+        values["mmCallHasOpen2"] = new List<string> { openCount >= 3 ? "1" : "0" };
+        values["mmCallHasOpen3"] = new List<string> { openCount >= 4 ? "1" : "0" };
+
+        for (int round = 1; round <= 3; round++)
+        {
+            string sawNar = Line($"ed_39902_call_saw_{roll(10)}");
+            int dvPattern = values.TryGetValue("mmChoice" + round, out var ch) && ch?.Count > 0 && ch[0] == "1" ? 3 : 2;
+            string sawVoice = Line($"ed_39901_call_dv{dvPattern}_{roll(10)}");
+            values["mmCallSaw" + round] = new List<string> { sawNar + "\n" + sawVoice };
+
+            string washNar = Line($"ed_39902_call_wash_{roll(10)}");
+            string washVoice = Line($"ed_39901_call_bw0_{roll(10)}");
+            values["mmCallWash" + round] = new List<string> { washNar + "\n" + washVoice };
+        }
+
+        int closing = roll(10);
+        values["mmCallHasClose"] = new List<string> { closing < 3 ? "1" : "0" };
+        if (closing < 3)
+        {
+            for (int i = 0; i < 3; i++)
+                values["mmCallClose" + i] = new List<string> { Line($"ed_39902_call_close{closing}_{i}") };
+        }
+
+        values["mmCallEnd0"] = new List<string> { Line("ed_39901_call_end_0") };
+        values["mmCallEnd1"] = new List<string> { Line("ed_39901_call_end_1") };
+        values["mmCallEnd2"] = new List<string> { Line("ed_39902_call_end_2") };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. 39904 L242–285 (Laser Soldier defeated target). No mark check.
+    // Opening RAND:3 (3 PRINTFORMW entries), 3 rounds of ORGASMLASER_TXT(1,0)+(1,1)+(1,3)
+    // before MM10 (1 segment each), and closing RAND:3 (3 PRINTFORMW entries).
+    static void LaserSoldierDefeated(string receiverName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        int opening = roll(3);
+        for (int i = 0; i < 3; i++)
+            values["mmLaserDefOpen" + i] = new List<string> { Line($"ed_39904_defeated_open{opening}_{i}") };
+
+        for (int round = 1; round <= 3; round++)
+        {
+            string l0 = Line($"ed_39904_laser_L{3367 + 2 * roll(10)}_v{roll(3)}");
+            string l1 = Line($"ed_39904_laser_L{3391 + 2 * roll(10)}_helperlaserB");
+            string l3 = Line($"ed_39904_defeated_p3_{roll(10)}");
+            values["mmLaserDefRound" + round] = new List<string> { l0 + "\n" + l1 + "\n" + l3 };
+        }
+
+        int closing = roll(3);
+        for (int i = 0; i < 3; i++)
+            values["mmLaserDefClose" + i] = new List<string> { Line($"ed_39904_defeated_close{closing}_{i}") };
+
+        string Line(string key) => localize(key).Replace("$receiver.firstname$", receiverName);
+    }
+
+    // D2. 39906 L282–335 (Were Dog Golem defeated target). No mark check.
+    // Opening RAND:3 (3 PRINTFORMW entries), 3 MachineRounds-driven rounds each printing
+    // FEMALEDOGRAPE_TXT(1,0) + (1,1 or 2 matching mmChoice1..3) + RAND_ROB_TXT(1,6) before
+    // MM01/MM02 (even at zero mechanical share), and closing RAND:3 (3 PRINTFORMW entries).
+    static void WereDogDefeated(string receiverName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        int opening = roll(3);
+        for (int i = 0; i < 3; i++)
+            values["mmDogDefOpen" + i] = new List<string> { Line($"ed_39906_defeated_open{opening}_{i}") };
+
+        for (int round = 1; round <= 3; round++)
+        {
+            int choice = values.TryGetValue("mmChoice" + round, out var ch) && ch?.Count > 0 && ch[0] == "1" ? 1 : 0;
+            string r0 = Line($"ed_39906_defeated_rape0_{roll(10)}");
+            string r1 = Line($"ed_39906_defeated_rape{1 + choice}_{roll(10)}");
+            string beg = Line($"ed_39906_defeated_beg_{roll(20)}");
+            values["mmDogDefRound" + round] = new List<string> { r0 + "\n" + r1 + "\n" + beg };
+        }
+
+        int closing = roll(3);
+        for (int i = 0; i < 3; i++)
+            values["mmDogDefClose" + i] = new List<string> { Line($"ed_39906_defeated_close{closing}_{i}") };
+
+        string Line(string key) => localize(key).Replace("$receiver.firstname$", receiverName);
+    }
+
+    // D2. 39906 L336–361 (Were Dog Golem end-phase stored biological unit).
+    // SELECTCASE RAND:3 chooses one arm (0..2) shared by FEMALEDOG_TXT(1,0)+(1,1+arm)+(1,4)
+    // and the matching solo action (MM01, MM02, MM10). Patterns 1–3 share cases 0–2.
+    static void WereDogHostEnd(Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        int arm = roll(3);
+        values["mmHostEndArm"] = new List<string> { arm.ToString() };
+        string d0 = Line($"ed_39906_host_end_dog0_{roll(10)}");
+        int midRoll = roll(10);
+        int midPat = midRoll < 3 ? 1 : 1 + arm;
+        string d1 = Line($"ed_39906_host_end_dog{midPat}_{midRoll}");
+        string d4 = Line($"ed_39906_host_end_dog4_{roll(10)}");
+        values["mmHostEndHelper"] = new List<string> { d0 + "\n" + d1 + "\n" + d4 };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll);
+    }
+
+    // D2. 39907 L595–700 (Tasteful Maid guard -> generate 139907).
+    // Opening RAND:3 (3 PRINTFORMW entries), 2 machine rounds (mmChoice1..2: 0=50/50 chainsaw/drill
+    // before MM04, 2=laser before MM10), brainwash start line, 2 hypnosis rounds (mmChoice3..4:
+    // BRAINWASHING_TXT(1,0) + nar + (1,1+c) before MM15/16/14/17), closing RAND:3 (3 PRINTFORMW) +
+    // salute line before MM21.
+    static void MaidGuard(string receiverName, string masterName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39901_call_master") : masterName;
+
+        int opening = roll(3);
+        for (int i = 0; i < 3; i++)
+            values["mmGuardOpen" + i] = new List<string> { Line($"ed_39907_guard_open{opening}_{i}") };
+
+        for (int r = 1; r <= 2; r++)
+        {
+            string ch = values.TryGetValue("mmChoice" + r, out var list) && list?.Count > 0 ? list[0] : "0";
+            if (ch == "2")
+            {
+                values["mmGuardMach" + r] = new List<string>
+                {
+                    Line("ed_39907_guard_m2") + "\n"
+                        + Line($"ed_39904_laser_L{3367 + 2 * roll(10)}_v{roll(3)}") + "\n"
+                        + Line($"ed_39904_laser_L{3391 + 2 * roll(10)}_helperlaserB") + "\n"
+                        + Line($"ed_39904_laser_L{3415 + 2 * roll(10)}_helperlaserC")
+                };
+            }
+            else if (roll(2) == 0)
+            {
+                values["mmGuardMach" + r] = new List<string>
+                {
+                    Line("ed_39907_guard_m0") + "\n"
+                        + Line($"ed_39902_revive_saw0_{roll(10)}") + "\n"
+                        + Line($"ed_39902_revive_saw2_{roll(10)}")
+                };
+            }
+            else
+            {
+                values["mmGuardMach" + r] = new List<string>
+                {
+                    Line("ed_39907_guard_m1") + "\n"
+                        + Line($"ed_39901_revive_dv0_{roll(10)}") + "\n"
+                        + Line($"ed_39901_call_dv2_{roll(10)}")
+                };
+            }
+        }
+
+        values["mmBwStart"] = new List<string> { Line("ed_mm_bw_start") };
+        for (int r = 1; r <= 2; r++)
+        {
+            int c = values.TryGetValue("mmChoice" + (r + 2), out var list) && list?.Count > 0 && int.TryParse(list[0], out int v)
+                ? Math.Clamp(v, 0, 3) : 0;
+            values["mmGuardHyp" + r] = new List<string>
+            {
+                Line($"ed_mm_bw0_{roll(10)}") + "\n"
+                    + Line($"ed_mm_bw_nar{c}") + "\n"
+                    + Line($"ed_mm_bw{1 + c}_{roll(10)}")
+            };
+        }
+
+        int closing = roll(3);
+        for (int i = 0; i < 3; i++)
+            values["mmGuardClose" + i] = new List<string> { Line($"ed_39907_guard_close{closing}_{i}") };
+        values["mmGuardSalute"] = new List<string> { Line("ed_39907_guard_salute") };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. Shared 4-round conversion helper for 39907 L705–783, 39909 L398–476, and 39911 L305–367.
+    // Opening RAND:3 (3 PRINTFORMW entries; cases 1–2 and case 0 lines 1–2 are shared) + ed_mm_bw_start,
+    // 4 hypnosis rounds (BRAINWASHING_TXT(1,0)+nar+(1,1+c)), closing RAND:3 (3 PRINTFORMW) + salute before MM21.
+    static void MachineConversion(int card, string receiverName, string masterName,
+        Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39901_call_master") : masterName;
+
+        int opening = roll(3);
+        for (int i = 0; i < 3; i++)
+        {
+            string key = opening == 0 && i == 0
+                ? $"ed_{card}_conv_open0_0"
+                : $"ed_mm_conv_open{opening}_{i}";
+            values["mmConvOpen" + i] = new List<string> { Line(key) };
+        }
+        values["mmBwStart"] = new List<string> { Line("ed_mm_bw_start") };
+
+        for (int r = 1; r <= 4; r++)
+        {
+            int c = values.TryGetValue("mmChoice" + r, out var list) && list?.Count > 0 && int.TryParse(list[0], out int v)
+                ? Math.Clamp(v, 0, 3) : 0;
+            values["mmConvRound" + r] = new List<string>
+            {
+                Line($"ed_mm_bw0_{roll(10)}") + "\n"
+                    + Line($"ed_mm_bw_nar{c}") + "\n"
+                    + Line($"ed_mm_bw{1 + c}_{roll(10)}")
+            };
+        }
+
+        int closing = roll(3);
+        string closePrefix = card == 39911 ? "ed_39907_conv_close" : $"ed_{card}_conv_close";
+        for (int i = 0; i < 3; i++)
+            values["mmConvClose" + i] = new List<string> { Line($"{closePrefix}{closing}_{i}") };
+        values["mmConvSalute"] = new List<string> { Line($"ed_{card}_conv_salute") };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. 39907 L801–825 (Tasteful Maid end-phase). SELECTCASE RAND:3 chooses arm 0..2:
+    // opening (arm 0 vs arm 1–2), TASTEFULMAID_TXT(1,0)+(1,1+2*arm)+(1,2+2*arm), action
+    // (MM01 / MM03 / lust_mark_pulse+fallback), and arm-0 closing (L809–810).
+    static void MaidHostEnd(string receiverName, string masterName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39901_call_master") : masterName;
+        int arm = roll(3);
+        values["mmHostEndArm"] = new List<string> { arm.ToString() };
+        values["mmHostEndOpen"] = new List<string> { Line(arm == 0 ? "ed_39907_host_end_open0" : "ed_39907_host_end_open1") };
+        values["mmHostEndHelper"] = new List<string>
+        {
+            Line($"ed_39907_host_end_maid0_{roll(10)}") + "\n"
+                + Line($"ed_39907_host_end_maid{1 + 2 * arm}_{roll(10)}") + "\n"
+                + Line($"ed_39907_host_end_maid{2 + 2 * arm}_{roll(10)}")
+        };
+        if (arm == 0)
+            values["mmHostEndClose"] = new List<string> { Line("ed_39907_host_end_close0") };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. 39908 L236–604 (Sword Maid conversion: Raye 2000, Roze 2001, generic).
+    // Raye/Roze have 4/5/4 opening PRINTFORMW entries + ed_mm_bw_start, 4 hypnosis rounds with
+    // character-specific dialogue (RAND:8 for choice 0, RAND:6 for choices 1–3), and 4 closing
+    // PRINTFORMW entries + salute before MM21 + MM23. Generic uses 3 opening + ed_mm_bw_start,
+    // shared BRAINWASHING_TXT rounds, and 3 closing + salute before MM21 + MM23.
+    static void SwordMaidConversion(string identity, string receiverName, string masterName,
+        Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39901_call_master") : masterName;
+        string branch = identity == "era_duel_2000" ? "2000" : identity == "era_duel_2001" ? "2001" : "gen";
+
+        int opening = roll(3);
+        int openCount = branch == "gen" ? 3 : (opening == 1 ? 5 : 4);
+        for (int i = 0; i < openCount; i++)
+        {
+            string key = branch == "gen"
+                ? (opening == 0 && i == 0 ? "ed_39907_conv_open0_0" : $"ed_mm_conv_open{opening}_{i}")
+                : $"ed_39908_conv_{branch}_open{opening}_{i}";
+            values["mmConvOpen" + i] = new List<string> { Line(key) };
+        }
+        values["mmConvHasOpen3"] = new List<string> { openCount >= 4 ? "1" : "0" };
+        values["mmConvHasOpen4"] = new List<string> { openCount >= 5 ? "1" : "0" };
+        values["mmBwStart"] = new List<string> { Line("ed_mm_bw_start") };
+
+        for (int r = 1; r <= 4; r++)
+        {
+            int c = values.TryGetValue("mmChoice" + r, out var list) && list?.Count > 0 && int.TryParse(list[0], out int v)
+                ? Math.Clamp(v, 0, 3) : 0;
+            string voice;
+            if (branch == "gen")
+            {
+                voice = Line($"ed_mm_bw{1 + c}_{roll(10)}");
+            }
+            else
+            {
+                // Preserve JP RAND:8 for choice 0 and RAND:6 for choices 1–3 (cases 5–7 shared across choices).
+                int pick = roll(c == 0 ? 8 : 6);
+                string voiceKey = pick >= 5
+                    ? $"ed_39908_conv_{branch}_vshared_{pick}"
+                    : $"ed_39908_conv_{branch}_v{c}_{pick}";
+                voice = Line(voiceKey);
+            }
+            values["mmConvRound" + r] = new List<string>
+            {
+                Line($"ed_mm_bw0_{roll(10)}") + "\n"
+                    + Line($"ed_mm_bw_nar{c}") + "\n"
+                    + voice
+            };
+        }
+
+        int closing = roll(3);
+        int closeCount = branch == "gen" ? 3 : 4;
+        for (int i = 0; i < closeCount; i++)
+            values["mmConvClose" + i] = new List<string> { Line($"ed_39908_conv_{branch}_close{closing}_{i}") };
+        values["mmConvHasClose3"] = new List<string> { closeCount >= 4 ? "1" : "0" };
+        values["mmConvSalute"] = new List<string> { Line($"ed_39908_conv_{branch}_salute") };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. 39908 L644–758 (Sword Maid defeated target). No mark check.
+    // Opening RAND:3 (3 PRINTFORMW), 3 rounds each printing (RAND:10 L + RAND:10 W) + (RAND:10 W)
+    // before solo MM10 (1 segment each), and closing RAND:3 (3 PRINTFORMW).
+    static void SwordMaidDefeated(string receiverName, string masterName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39901_call_master") : masterName;
+        int opening = roll(3);
+        for (int i = 0; i < 3; i++)
+            values["mmSwordDefOpen" + i] = new List<string> { Line($"ed_39908_defeated_open{opening}_{i}") };
+        for (int r = 1; r <= 3; r++)
+        {
+            values["mmSwordDefA" + r] = new List<string>
+            {
+                Line($"ed_39908_defeated_a_{roll(10)}") + "\n" + Line($"ed_39908_defeated_b_{roll(10)}")
+            };
+            values["mmSwordDefV" + r] = new List<string> { Line($"ed_39908_defeated_v_{roll(10)}") };
+        }
+        int closing = roll(3);
+        for (int i = 0; i < 3; i++)
+            values["mmSwordDefClose" + i] = new List<string> { Line($"ed_39908_defeated_close{closing}_{i}") };
+
+        string Line(string key) => localize(key)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. 39908 L758–945 (Sword Maid end-phase). Raye (2000) and Roze (2001) print the sheath
+    // opening (L765–766), shared Sky Striker action/effect rolls (RAND:10 + RAND:10) and their own
+    // voice roll (RAND:10) before MM14. Generic skips the opening and uses generic action/effect/voice.
+    static void SwordMaidHostEnd(string identity, string receiverName, string masterName,
+        Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39901_call_master") : masterName;
+        bool skyStriker = identity is "era_duel_2000" or "era_duel_2001";
+        values["mmSwordHasOpen"] = new List<string> { skyStriker ? "1" : "0" };
+        if (skyStriker)
+            values["mmHostEndOpen"] = new List<string> { Line("ed_39908_host_end_ss_open") };
+
+        int a = roll(10);
+        int b = roll(10);
+        string aKey = skyStriker && a is 0 or 5 ? $"ed_39908_host_end_ss_a_{a}" : $"ed_39908_host_end_gen_a_{a}";
+        string bKey = skyStriker && b is 0 or 1 or 6 ? $"ed_39908_host_end_ss_b_{b}" : $"ed_39908_host_end_gen_b_{b}";
+        values["mmSwordEndBody"] = new List<string> { Line(aKey) + "\n" + Line(bKey) };
+        string vPrefix = identity == "era_duel_2000" ? "2000" : identity == "era_duel_2001" ? "2001" : "gen";
+        values["mmSwordEndVoice"] = new List<string> { Line($"ed_39908_host_end_v_{vPrefix}_{roll(10)}") };
+
+        string Line(string key) => localize(key)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. 39909 L484–525 (Sex Toy Engineer end-phase). SELECTCASE RAND:5 chooses arm 0..4:
+    // opening, reused machine helper(s) + SEXTOYENGINEER_TXT(1,arm), action (MM03/02/01/10/09), then MM21.
+    static void EngineerHostEnd(string receiverName, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        int arm = roll(5);
+        values["mmHostEndArm"] = new List<string> { arm.ToString() };
+        values["mmHostEndOpen"] = new List<string> { Line($"ed_39909_host_end_open{arm}") };
+        string helper = arm switch
+        {
+            0 => Line($"ed_39902_revive_saw1_{roll(10)}") + "\n" + Line($"ed_39909_host_end_eng0_{roll(10)}"),
+            1 => Line($"ed_39901_revive_dv1_{roll(10)}") + "\n" + Line($"ed_39909_host_end_eng1_{roll(10)}"),
+            2 => Line($"ed_39903_counter_txt_p2_{roll(10)}") + "\n" + Line($"ed_39903_counter_txt_p3_{roll(10)}") + "\n" + Line($"ed_39909_host_end_eng2_{roll(10)}"),
+            3 => Line($"ed_39904_laser_L{3367 + 2 * roll(10)}_v{roll(3)}") + "\n" + Line($"ed_39904_laser_L{3391 + 2 * roll(10)}_helperlaserB") + "\n" + Line($"ed_39909_host_end_eng3_{roll(10)}"),
+            _ => Line($"ed_39906_defeated_rape0_{roll(10)}") + "\n" + Line($"ed_39906_defeated_rape1_{roll(10)}") + "\n" + Line($"ed_39909_host_end_eng4_{roll(10)}")
+        };
+        values["mmHostEndHelper"] = new List<string> { helper };
+
+        string Line(string key) => LocalizeDictionary.ExpandChoices(localize(key), roll)
+            .Replace("$receiver.firstname$", receiverName);
+    }
+
+    // D2. 39903 L380–551, 621. Attack target with attacker ATK >= defender ATK
+    // (excluding 59791/59792/52320). Autonomous machinery: global mark score without relationship.
+    // Primera (2130) uses tiers <3, <6, >=6 and _2130_TXT patterns 0–2 (tiers 0–1) or 3–6 (tier 2).
+    // Other targets use tiers <8, >=8, _TXT patterns 0–1 + RAND_ROB_TXT(1,1) (tier 0) or
+    // _TXT patterns 2–3 + RAND_FALL_TXT(1,3) (tier 1). Openings have 3 or 4 PRINTFORMW entries.
+    // All helper lines are PRINTFORML and share one entry. Resolve once at commit so redisplay
+    // keeps the draws and expands $receiver.firstname$.
+    static void PawnCounter(bool isPrimera, int markScore, string receiverName,
+        Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        int opening = roll(3);
+        string openPrefix;
+        int openCount;
+        if (isPrimera)
+        {
+            int tier = markScore < 3 ? 0 : markScore < 6 ? 1 : 2;
+            openPrefix = $"ed_39903_counter_p{tier}_{opening}_";
+            openCount = (tier == 0 && opening == 2) || (tier == 2 && opening != 0) ? 4 : 3;
+            values["mmCounterHelper"] = new List<string>
+            {
+                tier < 2
+                    ? Line($"ed_39903_counter_2130_p0_{roll(10)}") + "\n"
+                        + Line($"ed_39903_counter_2130_p1_{roll(10)}") + "\n"
+                        + Line($"ed_39903_counter_2130_p2_{roll(10)}")
+                    : Line($"ed_39903_counter_2130_p3_{roll(10)}") + "\n"
+                        + Line($"ed_39903_counter_2130_p4_{roll(10)}") + "\n"
+                        + Line($"ed_39903_counter_2130_p5_{roll(10)}") + "\n"
+                        + Line($"ed_39903_counter_2130_p6_{roll(10)}")
+            };
+        }
+        else
+        {
+            int tier = markScore < 8 ? 0 : 1;
+            openPrefix = $"ed_39903_counter_g{tier}_{opening}_";
+            openCount = 3;
+            values["mmCounterHelper"] = new List<string>
+            {
+                tier == 0
+                    ? Line($"ed_39903_counter_txt_p0_{roll(10)}") + "\n"
+                        + Line($"ed_39903_counter_txt_p1_{roll(10)}") + "\n"
+                        + Line($"ed_39904_laser_L{69 + 2 * roll(20)}_helpervoice")
+                    : Line($"ed_39903_counter_txt_p2_{roll(10)}") + "\n"
+                        + Line($"ed_39903_counter_txt_p3_{roll(10)}") + "\n"
+                        + Line($"ed_39903_counter_fall3_{roll(20)}")
+            };
+        }
+
+        for (int i = 0; i < openCount; i++)
+            values["mmCounterOpen" + i] = new List<string> { Line(openPrefix + i) };
+        values["mmCounterHasOpen3"] = new List<string> { openCount == 4 ? "1" : "0" };
+
+        string Line(string key) => localize(key).Replace("$receiver.firstname$", receiverName);
+    }
+
+    // D2. 39903 L552–652. Attack target when attacker ATK < defender ATK.
+    // Autonomous machinery: global GetEraMarkScore() without relationship (resistance is 0).
+    // Openings and helpers branch on <8 vs >=8; closing narration branches on <5 vs >=5.
+    // Opening entry counts follow PRINTFORMW boundaries: case 0 -> 2, case 1 -> 3, case 2 -> 1.
+    // Helper arms roll RAND:3 before choosing _TXT (4–5 or 6–7) + RAND_FALL_TXT (0/1/4 or 0/4/5).
+    // Resolve once at commit so redisplay keeps the draws and expands $receiver.firstname$ / $master.firstname$.
+    static void PawnCounterWeak(int markScore, string receiverName, string masterName,
+        Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        bool advanced = markScore >= 8;
+        int tier = advanced ? 1 : 0;
+        int opening = roll(3);
+        int openCount = opening == 1 ? 3 : opening == 0 ? 2 : 1;
+        string resolvedMaster = string.IsNullOrEmpty(masterName)
+            ? localize("ed_39903_counter_weak_master")
+            : masterName;
+
+        for (int i = 0; i < openCount; i++)
+            values["mmWeakOpen" + i] = new List<string> { Line($"ed_39903_counter_weak_g{tier}_{opening}_{i}") };
+        values["mmWeakHasOpen1"] = new List<string> { openCount >= 2 ? "1" : "0" };
+        values["mmWeakHasOpen2"] = new List<string> { openCount >= 3 ? "1" : "0" };
+
+        int voiceArm = roll(3);
+        int fallPattern = advanced
+            ? (voiceArm == 0 ? 0 : voiceArm == 1 ? 4 : 5)
+            : (voiceArm == 0 ? 0 : voiceArm == 1 ? 1 : 4);
+        int txtFirst = advanced ? 6 : 4;
+        values["mmWeakHelper"] = new List<string>
+        {
+            Line($"ed_39903_counter_weak_txt_p{txtFirst}_{roll(10)}") + "\n"
+                + Line($"ed_39903_counter_weak_txt_p{txtFirst + 1}_{roll(10)}") + "\n"
+                + Line($"ed_39903_counter_weak_fall{fallPattern}_{roll(20)}")
+        };
+
+        int closeTier = markScore >= 5 ? 1 : 0;
+        values["mmWeakClose0"] = new List<string> { Line($"ed_39903_counter_weak_c{closeTier}_0") };
+        values["mmWeakClose1"] = new List<string> { Line($"ed_39903_counter_weak_c{closeTier}_1") };
+
+        string Line(string key) => localize(key)
+            .Replace("$receiver.firstname$", receiverName)
+            .Replace("$master.firstname$", resolvedMaster);
+    }
+
+    // D2. 39903 L348–378 (59792 Demon Knight Trudea; 52320 L150–313 deferred).
+    // SELECTCASE RAND:4 has CASE 0–2 (three PRINTFORMW lines each) and silent CASE 3.
+    // Both RAND:2 arms call _59792_TXT patterns 0–2 before solo MM01 or MM02.
+    static void TrudeaPulse(Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        int opening = roll(4);
+        values["mmTrudeaHasOpen"] = new List<string> { opening < 3 ? "1" : "0" };
+        if (opening < 3)
+        {
+            for (int i = 0; i < 3; i++)
+                values["mmTrudeaOpen" + i] = new List<string> { localize($"ed_39903_pulse_open{opening}_{i}") };
+        }
+        for (int round = 1; round <= 2; round++)
+            values["mmTrudeaRound" + round] = new List<string> { Line(0) + "\n" + Line(1) + "\n" + Line(2) };
+
+        string Line(int pattern) => localize($"ed_39903_pulse_p{pattern}_{roll(10)}");
+    }
+
+    // D2. 39903 L315–346 shares one opening roll across three PRINTFORMW lines.
+    // Both RAND:2 arms call the same helpers and MM01. Sample the three PRINTFORML
+    // lines independently each round, once at commit so redisplay keeps the draws.
+    static void PrimeraPulse(Dictionary<string, List<string>> values, Func<int, int> roll, Func<string, string> localize)
+    {
+        int opening = roll(3);
+        for (int i = 0; i < 3; i++)
+            values["mmPulseOpen" + i] = new List<string> { localize($"ed_39903_pulse_v_open{opening}_{i}") };
+        for (int round = 1; round <= 2; round++)
+            values["mmPulseRound" + round] = new List<string> { Line(0) + "\n" + Line(1) + "\n" + Line(2) };
+
+        string Line(int pattern) => localize($"ed_39903_pulse_v_p{pattern}_{roll(10)}");
+    }
+
+    // JP 39910 L198–576. The AP budget already owns each arm. Draw both reports even
+    // on zero shares, expanding each independent TOWINGSLAVE fragment once for redisplay.
+    static void TowNarration(string receiver, string master, Dictionary<string, List<string>> values,
+        Func<int, int> roll, Func<string, string> localize)
+    {
+        string Line(string suffix) => LocalizeDictionary.ExpandChoices(localize("ed_39910_tow_" + suffix), roll)
+            .Replace("$receiver.firstname$", receiver).Replace("$master.firstname$", master);
+        void Set(string key, string value) => values["mmTow" + key] = new List<string> { value };
+        int opening = roll(3);
+        Set("HasOpen2", opening == 0 ? "0" : "1");
+        for (int i = 0; i < (opening == 0 ? 2 : 3); i++)
+            Set("Open" + i, Line($"open{opening}_{i}"));
+        for (int r = 1; r <= 3; r++)
+        {
+            int arm = int.Parse(values["mmChoice" + r][0]);
+            Set("Scene" + r, Line($"scene{arm}_{roll(arm == 0 ? 10 : arm <= 2 ? 6 : 4)}"));
+            string voice = Line(arm == 5 ? $"gulp_{roll(5)}" : $"voice_{roll(10)}");
+            int thought = roll(10);
+            Set("Reply" + r, voice + "\n" + Line(thought < 5 ? $"thought{arm}_{thought}" : $"inner_{thought}"));
+            Set("Remodel" + r, Line($"remodel_{roll(10)}"));
+            voice = Line($"voice_{roll(10)}");
+            thought = roll(10);
+            Set("After" + r, voice + "\n" + Line(thought < 5 ? $"thought0_{thought}" : $"fixed_{thought}"));
+        }
     }
 
     // Roll once per round before visiting any branches. Re-opening a preview must
@@ -1234,16 +2095,52 @@ public static class EraDuelEvents
                 if (identity is "era_duel_1920" or "era_duel_1921" or "era_duel_1934")
                     appendStrings["riderIdentity"] = new List<string> { identity };
             }
+            // Atriisade's replacement loop consumes a positive counter one round at a time.
+            if (card == 59794 && triggers[0] == "replace" &&
+                (!appendStrings.TryGetValue("duelCounters", out var materialCounts) || materialCounts?.Count != 1 ||
+                 !int.TryParse(materialCounts[0], out int materialsBeforeDetach) || materialsBeforeDetach <= 0))
+                return false;
+            if (card == 59795 && triggers[0] == "summon")
+                for (int round = 1; round <= 3; round++)
+                    RollText(appendStrings, "chimereaVoice" + round, 10);
             if (card == 79693 && triggers[0] == "brand")
             {
                 // ERB 79693 L145–165. Rolls 5–8 still perform the action in silence.
                 for (int round = 1; round <= 4; round++)
                     RollText(appendStrings, "markReaction" + round, 9);
             }
-            if (card == 59792 && !IndecenturionBranch(triggers[0], duelScopes, appendStrings, roster)) return false;
+            if (card == 59791 && triggers[0] == "milk")
+                PrimeraMilk(duelScopes["duelSource"][0].FirstName, duelScopes["duelTargets"][0].FirstName,
+                    duelScopes.TryGetValue("duelOwner", out var milkOwners) && milkOwners?.Count == 1
+                        ? milkOwners[0]?.FirstName : null, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            if (card is 59792 or 59795 && !IndecenturionBranch(triggers[0], duelScopes, appendStrings, roster,
+                static count => UnityEngine.Random.Range(0, count))) return false;
+            // The knights address the duelist even during solo actions. A title
+            // can stand in for the name, but never supply a missing AP participant.
+            if (card is 59791 or 59794 && triggers[0] == "endPhase")
+                appendStrings["knightEnding"] = new List<string> { UnityEngine.Random.Range(0, 4).ToString() };
+            if (card is 59790 or 59792 or 59793 or 59794 or 59795 || card == 59791 && triggers[0] is "reaction" or "endPhase")
+            {
+                string name = duelScopes.TryGetValue("duelOwner", out var knightOwners) && knightOwners?.Count == 1
+                    ? knightOwners[0]?.FirstName : null;
+                appendStrings["knightMaster"] = new List<string> {
+                    string.IsNullOrEmpty(name) ? LocalizeDictionary.QueryThenParse("ed_59791_milk_master") : name
+                };
+                if (triggers[0] == "reaction")
+                    appendStrings["knightReaction"] = new List<string> { BeastKnightReaction(card,
+                        duelScopes["duelTargets"][0].FirstName, appendStrings["knightMaster"][0],
+                        static count => UnityEngine.Random.Range(0, count),
+                        static key => LocalizeDictionary.QueryThenParse(key)) };
+            }
             if (card == 39904 && triggers[0] == "laser")
             {
-                if (duelScopes["duelTargets"][0].BaseID == "era_duel_2130")
+                var target = duelScopes["duelTargets"][0];
+                // JP 39904 L193. Copies must use the same identity for the voice and the event's MM10 budget.
+                bool primera = (target.baseTemplateID ?? target.BaseID) == "era_duel_2130";
+                appendStrings["mmLaserPrimera"] = new List<string> { primera ? "1" : "0" };
+                if (primera)
                     RollText(appendStrings, "voice", 20);
                 else
                 {
@@ -1255,6 +2152,151 @@ public static class EraDuelEvents
                 }
             }
             MachineRounds(card, triggers[0], appendStrings);
+            if (card == 39910 && triggers[0] is ("tow" or "host_end"))
+            {
+                // JP L202, L650. MASTER is the owner, never the stored or equipped body.
+                string owner = duelScopes.TryGetValue("duelOwner", out var towOwners) && towOwners?.Count == 1
+                    ? towOwners[0]?.FirstName : null;
+                if (string.IsNullOrEmpty(owner)) owner = LocalizeDictionary.QueryThenParse("ed_39901_call_master");
+                if (triggers[0] == "host_end") appendStrings["mmTowMaster"] = new List<string> { owner };
+                else TowNarration(duelScopes["duelTargets"][0].FirstName ?? "", owner, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39904 && triggers[0] == "defeated")
+                LaserSoldierDefeated(duelScopes["duelTargets"][0].FirstName ?? "", appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            if (card == 39906 && triggers[0] == "defeated")
+                WereDogDefeated(duelScopes["duelTargets"][0].FirstName ?? "", appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            if (card == 39906 && triggers[0] == "host_end")
+                WereDogHostEnd(appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            if (card == 39907 && triggers[0] == "guard")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                MaidGuard(target.FirstName ?? "", masterName, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if ((card == 39907 || card == 39909 || card == 39911) && triggers[0] == "conversion")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                MachineConversion(card, target.FirstName ?? "", masterName, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39908 && triggers[0] == "conversion")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                SwordMaidConversion(target.baseTemplateID ?? target.BaseID, target.FirstName ?? "", masterName,
+                    appendStrings, static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39908 && triggers[0] == "defeated")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                SwordMaidDefeated(target.FirstName ?? "", masterName, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39908 && triggers[0] == "host_end")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                SwordMaidHostEnd(target.baseTemplateID ?? target.BaseID, target.FirstName ?? "", masterName,
+                    appendStrings, static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39907 && triggers[0] == "host_end")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                MaidHostEnd(target.FirstName ?? "", masterName, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39909 && triggers[0] == "host_end")
+                EngineerHostEnd(duelScopes["duelTargets"][0].FirstName ?? "", appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            if (card == 39901 && triggers[0] == "call")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                DrillGolemCall(target.FirstName ?? "", masterName, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39901 && triggers[0] == "revive")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                string targetCardId = appendStrings.TryGetValue("duelTargetCardId", out var tIds) && tIds?.Count > 0
+                    ? tIds[0] : "";
+                DrillGolemRevive(target.baseTemplateID ?? target.BaseID, targetCardId, target.GetEraMarkScore(),
+                    target.FirstName ?? "", masterName, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39901 && triggers[0] == "host_end")
+                DrillGolemHostEnd(duelScopes["duelTargets"][0].FirstName ?? "", appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            if (card == 39902 && triggers[0] == "call")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                ChainsawGolemCall(target.FirstName ?? "", masterName, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39902 && triggers[0] == "revive")
+                ChainsawRevive(duelScopes["duelTargets"][0], appendStrings,
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            if (card == 39902 && triggers[0] == "host_end")
+                ChainsawGolemHostEnd(duelScopes["duelTargets"][0].FirstName ?? "", appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            if (card == 39903 && triggers[0] == "counter")
+            {
+                var target = duelScopes["duelTargets"][0];
+                PawnCounter((target.baseTemplateID ?? target.BaseID) == "era_duel_2130",
+                    target.GetEraMarkScore(), target.FirstName ?? "", appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39903 && triggers[0] == "counter_weak")
+            {
+                var target = duelScopes["duelTargets"][0];
+                string masterName = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1
+                    ? owners[0]?.FirstName ?? "" : "";
+                PawnCounterWeak(target.GetEraMarkScore(), target.FirstName ?? "", masterName, appendStrings,
+                    static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            }
+            if (card == 39903 && triggers[0] == "pulse")
+                TrudeaPulse(appendStrings, static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
+            if (card == 39903 && triggers[0] == "pulse_v")
+                PrimeraPulse(appendStrings, static count => UnityEngine.Random.Range(0, count),
+                    static key => LocalizeDictionary.QueryThenParse(key));
             if (card == 39907 && triggers[0] == "restore"
                 && duelScopes.TryGetValue("duelOwner", out var masters) && masters?.Count == 1
                 && masters[0]?.Body?.HasBodyTag("penis") == true

@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_79680_sugar_drug",
+        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -16,6 +17,7 @@
       },
       {
         "ID": "EraDuel_79681_sugar_drug",
+        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -29,6 +31,7 @@
       },
       {
         "ID": "EraDuel_79682_sugar_drug",
+        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -42,6 +45,7 @@
       },
       {
         "ID": "EraDuel_99680_sugar_drug",
+        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -55,6 +59,7 @@
       },
       {
         "ID": "EraDuel_99681_sugar_drug",
+        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -68,6 +73,7 @@
       },
       {
         "ID": "EraDuel_99682_sugar_drug",
+        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

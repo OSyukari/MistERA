@@ -623,6 +623,7 @@
       },
       {
         "ID": "EraDuel_79695_channel",
+        "_comment": "Audit pending. Identify the actual performers and keep fees separate from partner selection.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -871,6 +872,7 @@
       },
       {
         "ID": "EraDuel_79697_abduct",
+        "_comment": "Audit pending. Verify the affected performer. A screen or virus is not a character partner.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1280,6 +1282,7 @@
       },
       {
         "ID": "EraDuel_99697_tempt",
+        "_comment": "Audit pending. Verify the affected performer. A screen or virus is not a character partner.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

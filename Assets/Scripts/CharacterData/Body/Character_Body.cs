@@ -1848,6 +1848,7 @@ public class Character_Body
     [JsonIgnore] public int LastClimaxPartCount { get; private set; }
     [JsonIgnore] public bool ClimaxStartedThisRound { get; private set; }
     [JsonIgnore] MessageCollect eventActCollector;
+    [JsonIgnore] internal bool InPlayerDuelAct => eventActCollector?.PlayerDuel == true;
     [JsonIgnore] COM_MadMachine eventMachine;
 
     /// <summary>Event AP boundary only. Does not touch stimulation, aftermath, or normal recovery.</summary>

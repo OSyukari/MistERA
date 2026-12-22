@@ -251,6 +251,7 @@
       },
       {
         "ID": "EraDuel_39702_seedbed_fog",
+        "_comment": "Audit pending. Trace fog recipients on both fields.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -487,6 +488,7 @@
       },
       {
         "ID": "EraDuel_39705_hypno_oral",
+        "_comment": "Polarity check. The original hypnotized target acts on Hypno. Verify both event roles.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -983,6 +985,7 @@
       },
       {
         "ID": "EraDuel_39707_evil_eye",
+        "_comment": "Audit pending. Check eligibility of the affected character for the source solo action.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

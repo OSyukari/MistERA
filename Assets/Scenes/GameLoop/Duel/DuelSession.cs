@@ -627,6 +627,12 @@ public sealed class DuelSession
             ["duelCounters"] = new List<string> { counters.ToString(System.Globalization.CultureInfo.InvariantCulture) },
             ["duelCardName"] = new List<string> { DuelNames.Card(cardId == 0 ? sourceCode : cardId, (cardId == 0 ? sourceCode : cardId).ToString(System.Globalization.CultureInfo.InvariantCulture)) }
         };
+        if (targetCount >= 1 && values != null && values.Length > 4)
+            append["duelTargetCardId"] = new List<string> { values[4].ToString(System.Globalization.CultureInfo.InvariantCulture) };
+        // S1-B1. Only ordinary captives carry a frame. Use the event-time result from c79530
+        // because the next monster may already have changed the counter total on the board.
+        if (cardId == 79530 && trigger == "reaction" && targetCount == 1 && values.Length == 6)
+            EraDuelEvents.PulsateCaptive(append, values[5], targets.Count == 1 ? targets[0] : null, opponent);
         // A multi-recipient scene carries framing bits after its one owner/code pair.
         if (targetCount == 1 && values.Length == 6 && trigger == "living_part")
         {

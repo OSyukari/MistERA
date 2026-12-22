@@ -373,17 +373,21 @@ public static class UtilityEX
             return expanded;
         }
 
+        // Localized prose may already have been looked up by the caller. Only
+        // pipes outside choice groups separate alternative localization keys.
         if (s.IndexOf('|') >= 0)
         {
-            var candidates = s.Split('|');
-            string lastExpanded = s;
-            for (int i = 0; i < candidates.Length; i++)
+            int start = 0, depth = 0;
+            for (int i = 0; i < s.Length; i++)
             {
-                string candidate = ExpandAppendTokens(candidates[i].Trim());
-                lastExpanded = candidate;
+                if (s[i] == '{') depth++;
+                else if (s[i] == '}' && depth > 0) depth--;
+                if (s[i] != '|' || depth > 0) continue;
+                string candidate = ExpandAppendTokens(s.Substring(start, i - start).Trim());
                 if (LocalizeDictionary.HasKey(candidate)) return candidate;
+                start = i + 1;
             }
-            return lastExpanded;
+            if (start > 0) return ExpandAppendTokens(s.Substring(start).Trim());
         }
 
         if (s.IndexOf('$') >= 0 && !LocalizeDictionary.HasKey(s))
@@ -397,7 +401,9 @@ public static class UtilityEX
 
     public static string ParseEventEntry(EventInstance owner, string s, string separator = ",")
     {
-        var newString = LocalizeDictionary.QueryThenParse(ResolveLocalizedLookupKey(owner, s));
+        var key = ResolveLocalizedLookupKey(owner, s);
+        var newString = LocalizeDictionary.QueryThenParse(key);
+        if (newString.IndexOf('{') >= 0) newString = owner.ResolveEntryChoices(key, newString);
         newString = newString.Replace("$currentDate$", scr_System_Time.current.getCurrentTime().ToString());
         newString = newString.Replace("$currentDateShort$", scr_System_Time.current.getCurrentTime().ToString("MM/dd hh:mm tt"));
         newString = newString.Replace("$currentTime$", scr_System_Time.current.getCurrentTime().ToString("hh:mm tt"));

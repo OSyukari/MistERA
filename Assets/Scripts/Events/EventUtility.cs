@@ -2500,7 +2500,7 @@ public static class EventUtility
         var desc = new DescriptionCollector(message, owner.Self == null || owner.Self.CurrentRoom == null ? VisibilityLevel.Global : VisibilityLevel.Roomwide);
         if (owner.Self != null && owner.Self.CurrentRoom != null) owner.Self.CurrentRoom.NotifyDescCollect(desc, MessageCollect_Type.after);
         var snap = owner.CurrentUISpec.Clone();
-        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, owner.Self, false, null, snap));
+        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, owner.Self, false, null, snap, owner.playerDuel));
     }
 
     static string PreviewTrustLossLine(Character_Trainable loser, Character_Trainable toward, int dislikeRate)
@@ -2605,6 +2605,7 @@ public static class EventUtility
         var range = ops.RunsAP ? ops.SegmentRange(owner) : default;
         int segments = range.count;
         int segment = owner.repeatingOption == ops ? owner.nextSegment : 0;
+        if (segment > 0) owner.BeginEntryChoices();
         owner.repeatingOption = null;
         owner.nextSegment = 0;
         string line = segments > 0 ? ops.apSegmentLines[range.start + segment] : ops.line;
@@ -3134,7 +3135,7 @@ public static class EventUtility
 
         var campaign = scr_System_CampaignManager.current;
         var collector = owner.EntryResultsSilentActive ? owner.message
-            : new MessageCollect(true) { accumulateExperience = true };
+            : new MessageCollect(true) { accumulateExperience = true, PlayerDuel = owner.playerDuel };
         // kojoOnly: this call's EXP is granted but neither shown nor fed to a batch / the event's EXP summary
         if (!owner.EntryResultsSilentActive) collector.exp.numericSink = showExp ? owner.APExperienceBatch : null;
         if (showExp || owner.EntryResultsSilentActive) owner.TrackExperience(collector.exp);
@@ -3282,7 +3283,7 @@ public static class EventUtility
                 var occurrences = participants.ToDictionary(c => c, c => c.Body.ClimaxOccurrenceCount);
                 var actScopes = new List<IDisposable>();
                 var roundCollector = owner.EntryResultsSilentActive ? owner.message
-                    : new MessageCollect(true) { accumulateExperience = true, collectAllMessages = true };
+                    : new MessageCollect(true) { accumulateExperience = true, collectAllMessages = true, PlayerDuel = owner.playerDuel };
                 if (!owner.EntryResultsSilentActive) roundCollector.exp.numericSink = collector.exp.numericSink;
                 ap.SourceEvent = owner;
                 try
@@ -3961,7 +3962,7 @@ public static class EventUtility
                         // animate:false -- if this Result sits alongside a Line's own text, an immediate (animate:true) draw
                         // can fire in the same synchronous batch right after that line auto-completes and empties the display
                         // queue, clearing the AVG box before the line ever gets rendered. Queuing normally avoids that race.
-                        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, logOwner.Self, false, null, snap));
+                        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, logOwner.Self, false, null, snap, logOwner.playerDuel));
                     }
 
                     return true;
@@ -4585,7 +4586,7 @@ public static class EventUtility
                         // animate:false -- see RevealFaction's identical comment: an immediate draw here can race a sibling
                         // Result's own Line text in the same synchronous batch and clear it before it's ever rendered.
                         var logOwner = owner;
-                        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, logOwner.Self, false, null, snap));
+                        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, logOwner.Self, false, null, snap, logOwner.playerDuel));
                     }
 
                     return true;
@@ -4648,7 +4649,7 @@ public static class EventUtility
                         // animate:false -- see RevealFaction's identical comment: an immediate draw here can race a sibling
                         // Result's own Line text in the same synchronous batch and clear it before it's ever rendered.
                         var logOwner = owner;
-                        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, logOwner.Self, false, null, snap));
+                        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, logOwner.Self, false, null, snap, logOwner.playerDuel));
                     }
 
                     return true;
@@ -4984,12 +4985,13 @@ public static class EventUtility
                         if (!owner.isVisible) return true;
 
                         var snap = owner.CurrentUISpec.Clone();
-                        if (desc.VisibleTo(owner.Self))
-                            owner.QueueEventHeader(desc.DirectlyRelated(owner.Self) ? desc.message : desc.message_excludeRelated);
+                        var perspective = owner.playerDuel ? null : owner.Self;
+                        if (desc.VisibleTo(perspective))
+                            owner.QueueEventHeader(desc.DirectlyRelated(perspective) ? desc.message : desc.message_excludeRelated);
                         // animate:false -- see RevealFaction's identical comment: an immediate draw here can race a sibling
                         // Result's own Line text in the same synchronous batch and clear it before it's ever rendered.
                         var logOwner = owner;
-                        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, logOwner.Self, false, null, snap));
+                        scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(desc, logOwner.Self, false, null, snap, logOwner.playerDuel));
 
                         return true;
                     }
@@ -5154,7 +5156,7 @@ public static class EventUtility
                         if (owner.isVisible)
                         {
                             scr_UpdateHandler.current.AddEventCallback(() => {
-                                scr_System_CampaignManager.current.AddLog(message, logOwner.Self, true, null, snap);
+                                scr_System_CampaignManager.current.AddLog(message, logOwner.Self, true, null, snap, logOwner.playerDuel);
                             });
                         }
                     }

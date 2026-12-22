@@ -211,6 +211,15 @@ public class SkillManager
     }
 
     [JsonProperty] Dictionary<string, SkillInstance> skills = new Dictionary<string, SkillInstance>();
+
+    internal SkillInstance GetSkill(string id)
+    {
+        if (id == null || skills == null || !skills.TryGetValue(id, out var skill)) return null;
+        return skill?.BaseRef?.ID == id ? skill : null;
+    }
+
+    internal int LevelById(string id) => GetSkill(id)?.GetSkillLevel ?? 0;
+
     [JsonIgnore]
     public List<SkillInstance> Skills
     {
