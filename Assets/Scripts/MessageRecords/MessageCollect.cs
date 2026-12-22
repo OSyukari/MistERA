@@ -482,6 +482,7 @@ public class MessageCollect
 
     public void FlushCollectLogs(Character_Trainable visible = null)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Flush);
         if (DeferPresentation()) return;
         var cnManager = scr_System_CampaignManager.current;
         if (visible == null) visible = scr_System_CampaignManager.current.Player;
@@ -560,8 +561,9 @@ public class MessageCollect
     /// This does not go through recording check
     /// </summary>
     /// <param name="visible"></param>
-    public void FlushCollectLogsCallback(Character_Trainable visible = null, UISpec displaySnapshot = null)
+    public void FlushCollectLogsCallback(Character_Trainable visible = null, UISpec displaySnapshot = null, bool playerDuel = false)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Flush);
         if (DeferPresentation()) return;
         var cnManager = scr_System_CampaignManager.current;
         if (visible == null) visible = scr_System_CampaignManager.current.Player;
@@ -582,41 +584,38 @@ public class MessageCollect
         }
 
         int leaveSection = LeaveSection;
+        // Milestone dialogue can also arrive as a general record in any section.
+        void QueueRecord(I_Records record) => scr_UpdateHandler.current.AddEventCallback(
+            () => cnManager.AddLog(record, visible, true, null, displaySnapshot, playerDuel));
         void QueueLeaves(int section)
         {
             if (leaveSection != section) return;
-            foreach (var m in messages_leave)
-                scr_UpdateHandler.current.AddEventCallback(() => cnManager.AddLog(m, visible, true, null, displaySnapshot));
+            foreach (var m in messages_leave) QueueRecord(m);
         }
 
         QueueSection(AcceptSectionCount + (leaveSection == 0 ? messages_leave.Count : 0));
-        foreach (var m in messages_enter)
-            scr_UpdateHandler.current.AddEventCallback(() => cnManager.AddLog(m, visible, true, null, displaySnapshot));
-        foreach (var check in messages_checks)
-            scr_UpdateHandler.current.AddEventCallback(() => cnManager.AddLog(check, visible, true, null, displaySnapshot));
+        foreach (var m in messages_enter) QueueRecord(m);
+        foreach (var check in messages_checks) QueueRecord(check);
+        foreach (var m in messages_before) QueueRecord(m);
 
-        foreach(var m in messages_before)
-            scr_UpdateHandler.current.AddEventCallback(() => cnManager.AddLog(m, visible, true, null, displaySnapshot));
-
-        foreach (var kvp in messages_kojo)  scr_UpdateHandler.current.AddEventCallback(() => cnManager.AddLog(kvp, false, kvp.RightAlign(visible), kvp.tooltip));
+        // A null Kojo perspective treats every speaker as directly related. Keep the
+        // event perspective for descriptions and respect explicitly right-aligned lines.
+        var kojoPerspective = playerDuel ? null : visible;
+        foreach (var kvp in messages_kojo)
+            scr_UpdateHandler.current.AddEventCallback(() => cnManager.AddLog(kvp, false, kvp.RightAlign(kojoPerspective), kvp.tooltip));
         QueueLeaves(0);
 
         QueueSection(ResultSectionCount);
-        foreach (var r in messages_results)
-            scr_UpdateHandler.current.AddEventCallback(() => cnManager.AddLog(r, visible, true, null, displaySnapshot));
-
-        foreach(var kvp in messages_exp)
-            scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(kvp, visible, true, null, displaySnapshot));
+        foreach (var r in messages_results) QueueRecord(r);
+        foreach (var m in messages_exp) QueueRecord(m);
         QueueLeaves(1);
 
 
         QueueSection(AfterSectionCount);
         foreach (var kvp in messages_kojo_after)
-            scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(kvp, false, kvp.RightAlign(visible), kvp.tooltip));
+            scr_UpdateHandler.current.AddEventCallback(() => cnManager.AddLog(kvp, false, kvp.RightAlign(kojoPerspective), kvp.tooltip));
 
-        //var s = String.Join("\n", messages_after);
-        foreach (var m in messages_after)
-            scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(m, visible, true, null, displaySnapshot));
+        foreach (var m in messages_after) QueueRecord(m);
         QueueLeaves(2);
         // scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog(-1, s, true));
         scr_UpdateHandler.current.AddEventCallback(() => cnManager.EndLogSections());

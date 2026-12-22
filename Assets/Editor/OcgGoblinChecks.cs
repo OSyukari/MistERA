@@ -518,6 +518,7 @@ Debug.ReloadFieldEnd()";
         Assert.AreEqual(2, riders.Overlay.Count, "1 from alt-summon + 1 from EP Sinful Spoils send");
         Assert.IsNotNull(FindInList(board.Players[0].Grave, 79653), "79653 sent from Deck to GY");
         Assert.IsTrue(HasHit(hits, "duel:59655:attach", out var att) && att.Doer == 39650 && att.FirstTarget == 72270339, "59655 attach event: Male Goblin -> Diabellstar");
+        Assert.AreEqual(1, att.Counters, "End Phase uses the stored rider dialogue");
     }
 
     [Test]

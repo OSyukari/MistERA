@@ -14,6 +14,227 @@ public class EraEventChecks
         Path.Combine(Application.dataPath, "..", "Data", file)));
 
     [Test]
+    public void NephilimMasterChoosesBetweenActionAndFight()
+    {
+        var nodes = LoadEventsByTriggerKey()["59532:torment"].Single()["events"].ToDictionary(n => (string)n["label"]);
+        Assert.AreEqual("masterChoice", (string)nodes["L515"]["nextEntryLabel"]);
+        var options = nodes["masterChoice"]["options"];
+        Assert.AreEqual(2, options.Count());
+        Assert.IsTrue((bool)options[0]["isDefaultCancel"]);
+        Assert.AreEqual("L523", (string)options[0]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("resolve", (string)nodes["L556"]["nextEntryLabel"]);
+        Assert.AreEqual("L569", (string)options[1]["Results"][0]["arguments"][1]);
+        var outcome = nodes["L587"]["Results"].Single();
+        Assert.AreEqual("SetAppendString", (string)outcome["Type"]);
+        CollectionAssert.AreEqual(new[] { "nephilimChoice", "fight" }, outcome["arguments"].Values<string>());
+        Assert.IsTrue((bool)nodes["L587"]["isLast"]);
+    }
+
+    [Test]
+    public void LubellionUsesStartingSaintsOnceInSourceOrder()
+    {
+        var roster = new MistEra.Duels.EraDuelRoster();
+        roster.Configure(MistEra.Duels.DuelCatalog.Current.AllCards);
+        var method = roster.GetType().GetMethod("LubellionSlots", BindingFlags.NonPublic | BindingFlags.Instance);
+        int[] Pick(params int[] codes) =>
+            ((ValueTuple<int, int>[])method.Invoke(roster, new object[] { codes }))
+                .Where(slot => slot.Item1 != 0).Select(slot => slot.Item1).ToArray();
+        var saints = new[] { 60303688, 69680031, 95515789, 45883110, 48654323 };
+        CollectionAssert.AreEqual(saints, Pick(saints.Reverse().Concat(saints).ToArray()));
+        foreach (int omitted in saints)
+        {
+            var included = saints.Where(code => code != omitted).ToArray();
+            CollectionAssert.AreEqual(included, Pick(included));
+        }
+        CollectionAssert.AreEqual(new[] { 39630, 24915933 }, Pick(24915933, 39630, 60303688, 95515789));
+        Assert.IsEmpty(Pick(59740, 62962630));
+        var events = LoadEventsByTriggerKey();
+        Assert.IsFalse(events.ContainsKey("59740:revive"));
+        Assert.AreEqual(1, events["59740:reaction"].Count);
+    }
+
+    [TestCase(PrideLevel.None, true)]
+    [TestCase(PrideLevel.Low, true)]
+    [TestCase(PrideLevel.Medium, false)]
+    [TestCase(PrideLevel.High, false)]
+    public void GoblinDialogueUsesTheRepresentedCharactersPride(PrideLevel pride, bool expected)
+    {
+        var check = typeof(EraDuelEvents).GetMethod("GoblinLowPride", BindingFlags.NonPublic | BindingFlags.Static);
+        var actor = ScriptableObject.CreateInstance<Character_Trainable>();
+        var copy = ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            actor.Relationships = new RelationshipManager { CurrentPride = pride };
+            copy.Relationships = new RelationshipManager { CurrentPride = expected ? PrideLevel.High : PrideLevel.None };
+            typeof(Character_Trainable).GetField("DuelIdentity", InstanceFields).SetValue(copy, actor);
+            Assert.AreEqual(expected, check.Invoke(null, new object[] { actor }));
+            Assert.AreEqual(expected, check.Invoke(null, new object[] { copy }));
+            actor.Relationships = null;
+            Assert.AreEqual(false, check.Invoke(null, new object[] { copy }));
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(copy);
+            UnityEngine.Object.DestroyImmediate(actor);
+        }
+    }
+
+    [TestCase("66676:levelTwo", "pride", "L157,L158", "L155", "resolve")]
+    [TestCase("79653:rope", "reins", "L182", "L180", "start_185")]
+    public void GoblinPrideBranchesRejoinBeforeTheSameAction(string key, string branch,
+        string alternate, string original, string resume)
+    {
+        var nodes = LoadEventsByTriggerKey()[key].Single()["events"].ToDictionary(n => (string)n["label"]);
+        var entries = JObject.Parse(File.ReadAllText(Path.Combine(EraDuelEventsDir(), "EraGoblin_Events_loc.json")))["Dictionary"]["Entries"];
+        var options = nodes[branch]["options"];
+        CollectionAssert.AreEqual(new[] { "appendStringEquals", "goblinLowPride", "1" },
+            options[0]["self_chara_conditions"][0]["parameters"].Values<string>());
+        Assert.IsNull(options[1]["self_chara_conditions"]);
+        for (int i = 0; i < 2; i++)
+        {
+            string next = (string)options[i]["Results"][0]["arguments"][1];
+            foreach (var label in (i == 0 ? alternate : original).Split(','))
+            {
+                Assert.AreEqual(label, next);
+                string line = "ed_" + key.Replace(':', '_') + "_" + label;
+                Assert.AreEqual(line, (string)nodes[next]["line"]);
+                foreach (string language in new[] { "zh-cn", "en-us" })
+                    Assert.IsNotEmpty((string)entries[language][line]);
+                next = (string)nodes[next]["nextEntryLabel"];
+            }
+            Assert.AreEqual(resume, next);
+        }
+    }
+
+    [TestCase(51961, 217, 232)]
+    [TestCase(51962, 180, 197)]
+    [TestCase(51963, 190, 212)]
+    [TestCase(51964, 216, 238)]
+    [TestCase(51965, 194, 218)]
+    public void WaterKinKeepsEveryEquipTextLineInSourceOrder(int card, int first, int last)
+    {
+        var dir = EraDuelEventsDir();
+        var entries = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraWaterKin_Events_loc.json")))["Dictionary"]["Entries"];
+        var ev = LoadEventsByTriggerKey()[card + ":equip"].Single();
+        var nodes = ev["events"].ToDictionary(n => (string)n["label"]);
+        var next = "start";
+        int expected = first, actions = 0;
+        var seen = new HashSet<string>();
+        while (next != "finish")
+        {
+            Assert.IsTrue(seen.Add(next), next);
+            var node = nodes[next];
+            if (node["options"] != null)
+            {
+                var action = node["options"][0];
+                Assert.AreEqual("finish", (string)action["apFailureLabel"]);
+                next = (string)action["apSuccessLabel"];
+                actions++;
+                continue;
+            }
+            string key = $"ed_{card}_equip_L{expected++}";
+            Assert.AreEqual(key, (string)node["line"]);
+            foreach (string language in new[] { "zh-cn", "en-us" })
+                Assert.IsNotEmpty((string)entries[language][key], key);
+            next = (string)node["nextEntryLabel"];
+        }
+        Assert.AreEqual(last + 1, expected);
+        Assert.AreEqual(1, actions);
+    }
+
+    [Test]
+    public void SexPatronKeepsTheTransformationAndServiceBlocks()
+    {
+        var events = LoadEventsByTriggerKey();
+        foreach (int card in new[] { 42501, 42502, 42503, 42505, 42506, 42507 })
+        {
+            var light = events[card + ":light"].Single()["events"].ToArray();
+            int action = Array.FindIndex(light, n => n["options"] != null);
+            Assert.AreEqual(5, action, card.ToString());
+            Assert.AreEqual(6, light.Skip(action + 1).Count(n => !string.IsNullOrEmpty((string)n["line"])));
+            var service = events[card + ":serve"].Single()["events"];
+            int lines = card switch { 42501 or 42506 => 6, 42503 => 7, _ => 5 };
+            Assert.AreEqual(lines, service.Count(n => !string.IsNullOrEmpty((string)n["line"])), card.ToString());
+        }
+    }
+
+    [Test]
+    public void DuelTimingSeparatesNestedWorkAndCountsAttemptedRounds()
+    {
+        var timing = typeof(EraDuelEvents).Assembly.GetType("EraDuelTiming", true);
+        var runType = timing.GetNestedType("Run", BindingFlags.NonPublic);
+        var scopeType = timing.GetNestedType("Scope", BindingFlags.NonPublic);
+        var phaseType = timing.GetNestedType("Phase", BindingFlags.NonPublic);
+        var run = (IDisposable)Activator.CreateInstance(runType, InstanceFields, null, new object[] { "sample" }, null);
+        IDisposable Measure(string phase) => (IDisposable)Activator.CreateInstance(scopeType, InstanceFields,
+            null, new object[] { run, Enum.Parse(phaseType, phase) }, null);
+        // Empty scopes can measure zero on a coarse clock and have no peak round.
+        void AdvanceClock()
+        {
+            long start = System.Diagnostics.Stopwatch.GetTimestamp();
+            Assert.IsTrue(System.Threading.SpinWait.SpinUntil(() => System.Diagnostics.Stopwatch.GetTimestamp() > start, 1000));
+        }
+        using (run)
+        {
+            using (Measure("Round"))
+            using (Measure("Execute"))
+            using (Measure("ResultCheck"))
+            {
+                AdvanceClock();
+                using (Measure("Kojo")) AdvanceClock();
+            }
+            using (Measure("Round"))
+            using (Measure("CommandExperience")) AdvanceClock();
+        }
+        long Read(string field) => (long)runType.GetField(field, InstanceFields).GetValue(run);
+        var ticks = (long[])runType.GetField("ticks", InstanceFields).GetValue(run);
+        Assert.AreEqual(Read("last") - Read("start"), ticks.Sum());
+        var first = (long[])runType.GetField("firstTicks", InstanceFields).GetValue(run);
+        var peak = (long[])runType.GetField("peakTicks", InstanceFields).GetValue(run);
+        var peakRound = (int[])runType.GetField("peakRound", InstanceFields).GetValue(run);
+        int PhaseIndex(string name) => (int)Enum.Parse(phaseType, name);
+        int result = PhaseIndex("ResultCheck"), command = PhaseIndex("CommandExperience");
+        Assert.AreEqual(ticks[result], first[result]);
+        Assert.AreEqual(0, first[command]);
+        Assert.AreEqual(ticks[command], peak[command]);
+        Assert.AreEqual(1, peakRound[result]);
+        Assert.AreEqual(2, peakRound[command]);
+        var log = new System.Text.StringBuilder();
+        runType.GetMethod("Append", InstanceFields).Invoke(run, new object[] { log, 2 });
+        StringAssert.Contains("Run 2 sample", log.ToString());
+        StringAssert.Contains("AP rounds attempted=2", log.ToString());
+        StringAssert.Contains("Kojo ", log.ToString());
+        StringAssert.Contains(" peak=", log.ToString());
+        StringAssert.Contains(" round=2", log.ToString());
+    }
+
+    [Test]
+    public void DuelCandidatesKeepVariantsAndGeneralModsInOrder()
+    {
+        var index = new Index_Events();
+        void Add(string id, string card = null, string trigger = null)
+        {
+            var def = new global::Event { ID = id, trigger = EventTrigger.OnDuelEffect };
+            if (card != null) def.SelfValidator.chara_conditions.Add(new Event_CharaCondition
+                { parameters = new List<string> { "appendStringEquals", "duelCardId", card } });
+            if (trigger != null) def.SelfValidator.chara_conditions.Add(new Event_CharaCondition
+                { parameters = new List<string> { "appendStringEquals", "duelTrigger", trigger } });
+            index.list.Add(def);
+        }
+        Add("general");
+        Add("first", "1", "attack");
+        Add("otherCard", "2", "attack");
+        Add("partial", "1");
+        Add("otherTrigger", "1", "Attack");
+        Add("second", "1", "attack");
+        index.RegisterAllID(new List<string>());
+        CollectionAssert.AreEqual(new[] { "general", "first", "partial", "second" },
+            index.GetDuelCandidates("1", "attack").Select(e => e.ID));
+        CollectionAssert.AreEqual(new[] { "general", "partial" },
+            index.GetDuelCandidates("3", "attack").Select(e => e.ID));
+    }
+
+    [Test]
     public void AllDuelEventPacksLoadAndRegister()
     {
         var files = Directory.GetFiles(EraDuelEventsDir(), "*_Events.json");
@@ -34,6 +255,10 @@ public class EraEventChecks
             }, file);
             var registered = events.GetByTrigger(EventTrigger.OnDuelEffect);
             CollectionAssert.AreEquivalent(expected, registered.Select(e => e.ID), file);
+            foreach (var group in registered.GroupBy(e => (
+                card: e.SelfValidator.chara_conditions[0].parameters[2],
+                trigger: e.SelfValidator.chara_conditions[1].parameters[2])))
+                CollectionAssert.AreEqual(group, events.GetDuelCandidates(group.Key.card, group.Key.trigger), file);
             foreach (var ev in registered)
             {
                 Assert.IsTrue(ids.Add(ev.ID), "Duplicate duel event " + ev.ID + " in " + file);
@@ -214,6 +439,134 @@ public class EraEventChecks
     }
 
     [Test]
+    public void MindControlReactionsUseThePrimaryActorsResult()
+    {
+        var byKey = LoadEventsByTriggerKey();
+        foreach (int id in new[] { 79840, 79841, 79842, 79843, 79844, 79845, 79846, 79847, 79848, 79853, 79854, 79855, 79857 })
+        {
+            var entries = byKey[id + ":control"].Single()["events"].ToDictionary(t => (string)t["label"]);
+            Assert.AreEqual("reaction", (string)entries["resolved"]["nextEntryLabel"]);
+            Assert.AreEqual("mcRank", (string)entries["reaction"]["options"][0]["self_chara_conditions"][0]["parameters"][1]);
+            if (id is >= 79843 and <= 79847)
+            {
+                foreach (var rank in new[] { "low", "three", "four", "five" })
+                {
+                    var route = entries[rank + "Result"]["options"];
+                    CollectionAssert.AreEqual(new[] { "appendStringEquals", id == 79847 ? "doer_climaxed" : "receiver_climaxed", "true" },
+                        route[0]["self_chara_conditions"][0]["parameters"].Values<string>());
+                    Assert.AreEqual(rank + "Yes", (string)route[0]["Results"][0]["arguments"][1]);
+                    Assert.AreEqual(rank == "five" ? "fiveNo" : "completed", (string)route[1]["Results"][0]["arguments"][1]);
+                }
+            }
+        }
+    }
+
+    [TestCase(59530, 500, false, false, 250, 3)]
+    [TestCase(59535, 500, true, false, 125, 2)]
+    [TestCase(59530, 12000, true, false, 2500, 5)]
+    [TestCase(59535, 12000, false, false, 5000, 5)]
+    [TestCase(59532, 14999, false, false, 7499, 5)]
+    [TestCase(59532, 15000, false, false, 5000, 5)]
+    [TestCase(59532, 500, true, true, 500, 5)]
+    [TestCase(59532, 15000, false, true, 15000, 5)]
+    [TestCase(79530, 500, false, false, 250, 3)]
+    [TestCase(59530, 3, true, false, 0, 0)]
+    public void ShadowDamageBudget(int card, int damage, bool male, bool master, int expected, int segments)
+    {
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        var method = typeof(EraDuelEvents).GetMethod("ShadowIntensity", flags);
+        var intensity = (int)method.Invoke(null, new object[] { card, damage, male, master, null, null });
+        Assert.AreEqual(expected, intensity);
+        var data = new Dictionary<string, List<string>> { ["duelCounters"] = new List<string> { damage.ToString() } };
+        typeof(EraDuelEvents).GetMethod("SetActionRange", flags).Invoke(null, new object[] { data, "damageSegments", intensity });
+        Assert.AreEqual(damage.ToString(), data["duelCounters"].Single());
+        Assert.AreEqual(segments.ToString(), data["damageSegments"][0]);
+        Assert.AreEqual((segments * 3).ToString(), data["damageSegmentsRepeat"].Single());
+    }
+
+    [Test]
+    public void PulsateMinimumRequiresTheSameRepresentedDuelist()
+    {
+        var method = typeof(EraDuelEvents).GetMethod("ShadowIntensity", BindingFlags.NonPublic | BindingFlags.Static);
+        var duelist = ScriptableObject.CreateInstance<Character_Trainable>();
+        var attacker = ScriptableObject.CreateInstance<Character_Trainable>();
+        int Intensity(int damage, bool male = false) =>
+            (int)method.Invoke(null, new object[] { 79530, damage, male, false, attacker, duelist });
+        try
+        {
+            Assert.AreEqual(250, Intensity(500));
+            typeof(Character_Trainable).GetField("DuelIdentity", InstanceFields).SetValue(attacker, duelist);
+            Assert.AreEqual(0, Intensity(0));
+            Assert.AreEqual(2000, Intensity(500));
+            Assert.AreEqual(1000, Intensity(500, true));
+            Assert.AreEqual(2500, Intensity(5000));
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(attacker);
+            UnityEngine.Object.DestroyImmediate(duelist);
+        }
+    }
+
+    [Test]
+    public void ShadowDamageUsesSeparateTurnAndDuelFlags()
+    {
+        var history = new EraDuelEvents.ShadowHistory();
+        var values = new Dictionary<string, List<string>>();
+        string Scene(int card, int damage, int turn = 1, int owner = 0)
+        {
+            string key = card == 59530 ? "doll" : card == 59535 ? "flame" : "torment";
+            return history.Prepare(card, key, owner, damage, turn, values) ? values["shadowScene"][0] : null;
+        }
+        Assert.IsNull(Scene(59530, 0));
+        Assert.IsNull(Scene(59535, 8000, owner: 1));
+        Assert.AreEqual("low", Scene(59530, 499));
+        Assert.AreEqual("medium", Scene(59530, 500));
+        Assert.AreEqual("high", Scene(59530, 2000));
+        Assert.AreEqual("silent", Scene(59530, 7999));
+        Assert.AreEqual("high", Scene(59535, 7999));
+        Assert.AreEqual("extreme", Scene(59535, 8000));
+        Assert.AreEqual("extreme", Scene(59530, 8000));
+        Assert.AreEqual("master", Scene(59532, 6000, owner: 1));
+        Assert.AreEqual("low", Scene(59532, 1999));
+        Assert.AreEqual("medium", Scene(59532, 2000));
+        Assert.AreEqual("high", Scene(59532, 6000));
+        Assert.AreEqual("silent", Scene(59532, 14999));
+        Assert.AreEqual("high", Scene(59532, 15000));
+        Assert.AreEqual("high", Scene(59530, 2000, 2));
+        Assert.AreEqual("silent", Scene(59530, 8000, 2));
+    }
+
+    [Test]
+    public void BrandRollsFourTimesAndSilentRollsStillReachTheAction()
+    {
+        var path = Path.Combine(EraDuelEventsDir(), "EraIndecenturion_Events.json");
+        var brand = JObject.Parse(File.ReadAllText(path))["Events"]["list"].Single(e => (string)e["ID"] == "EraDuel_79693_brand");
+        var nodes = brand["events"].ToDictionary(e => (string)e["label"]);
+        for (int round = 1; round <= 4; round++)
+        {
+            string pulse = "pulse" + round;
+            var choices = nodes["roll" + round]["options"];
+            Assert.AreEqual(6, choices.Count());
+            for (int i = 0; i < 5; i++)
+            {
+                CollectionAssert.AreEqual(new[] { "appendStringEquals", "markReaction" + round, i.ToString() },
+                    choices[i]["self_chara_conditions"][0]["parameters"].Values<string>());
+                var line = nodes[(string)choices[i]["Results"][0]["arguments"][1]];
+                Assert.AreEqual(pulse, (string)line["nextEntryLabel"]);
+                StringAssert.EndsWith("_L" + (149 + i * 3), (string)line["line"]);
+            }
+            Assert.AreEqual(pulse, (string)choices[5]["Results"][0]["arguments"][1]);
+            foreach (string key in new[] { pulse, pulse + "_fallback" })
+            {
+                var action = nodes[key]["options"][0];
+                Assert.AreEqual(3, (int)action["apPreviews"][0]["repeat"]);
+                Assert.AreEqual(round == 4 ? "completed" : "roll" + (round + 1), (string)action["apSuccessLabel"]);
+            }
+        }
+    }
+
+    [Test]
     public void MachineSegmentsSeparateNarrationAndExperience()
     {
         var dir = EraDuelEventsDir();
@@ -236,7 +589,7 @@ public class EraEventChecks
                         continue;
                     }
                     var option = op.ToObject<global::Event.EventEntry.Options>();
-                    Assert.AreEqual(12, option.apPreviews.Single().repeat);
+                    Assert.AreEqual(option.apSegmentLines.Length * 3, option.apPreviews.Single().repeat, (string)ev["ID"]);
                     Assert.IsTrue(option.RunsAP && nodes.ContainsKey(option.apSuccessLabel));
                     Assert.IsTrue(nodes.ContainsKey(option.apFailureLabel));
                     Assert.IsNotEmpty(option.apSegmentLines, (string)ev["ID"]);
@@ -253,9 +606,21 @@ public class EraEventChecks
         CollectionAssert.AreEquivalent(((JObject)loc["zh-cn"]).Properties().Select(p => p.Name), used);
         var laser = events.Single(e => (string)e["ID"] == "EraDuel_39904_laser");
         var branches = laser.SelectTokens("$.events[*].options[*].apSegmentLines").ToArray();
-        CollectionAssert.AreEqual(new[] { "", "ed_39904_laser_1", "ed_39904_laser_2" }, branches[1].Values<string>());
+        Assert.AreEqual(2, branches.Length);
+        Assert.AreEqual(3, branches[1].Count());
         Assert.AreEqual(4, branches[0].Count());
-        Assert.AreEqual("ed_39904_laser_0", (string)laser["events"][0]["line"]);
+        Assert.IsTrue(branches.All(b => b.Values<string>().All(string.IsNullOrEmpty)));
+        var laserNodes = laser["events"].ToDictionary(t => (string)t["label"]);
+        Assert.AreEqual("era_duel_2130", (string)laserNodes["start_s1"]["options"][0]["target_chara_conditions"]["receiver"][0]["parameters"][1]);
+        Assert.AreEqual("ed_39904_laser_L195", (string)laserNodes["primera"]["line"]);
+        foreach (var (label, count, next) in new[] { ("voice", 20, "start_s1_pick0"), ("laserA", 30, "laserB"),
+            ("laserB", 10, "laserC"), ("laserC", 10, "start_s1_pick1") })
+        {
+            Assert.AreEqual(count, laserNodes[label]["options"].Count());
+            for (int i = 0; i < count; i++)
+                Assert.AreEqual(next, (string)laserNodes[label + i]["nextEntryLabel"]);
+        }
+        Assert.AreEqual(3, laserNodes["laserRoll"]["options"].Count());
 
         // Removing numeric deltas must not consume the climax announcement.
         // The block releases the deltas after the last segment.
@@ -670,8 +1035,17 @@ public class EraEventChecks
             source.Body = new Character_Body();
             target.Body = new Character_Body();
             tags.SetValue(source.Body, new Dictionary<string, bool> { ["mouth"] = true });
-            tags.SetValue(target.Body, new Dictionary<string, bool> { ["mouth"] = true });
+            tags.SetValue(target.Body, new Dictionary<string, bool> { ["mouth"] = true, ["vagina"] = false });
             Assert.IsTrue(Eligible(59565, "capture"));
+            owner.Body = new Character_Body();
+            tags.SetValue(owner.Body, new Dictionary<string, bool> { ["penis"] = true });
+            Assert.IsTrue(Eligible(51961, "equip"));
+            Assert.IsFalse(Eligible(51961, "wrong"));
+            Assert.IsFalse(Eligible(51965, "equip"));
+            Assert.IsTrue(Eligible(42501, "serve"));
+            Assert.IsFalse(Eligible(42501, "light"));
+            Assert.IsFalse(Eligible(39772, "purge"), "A defined source cannot qualify an autonomous action.");
+            owner.Body = null;
             const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
             var serializer = scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
             typeof(scr_System_Serializer).GetField("sensitivityClass_statusID_LookUp", fields)
@@ -1157,7 +1531,7 @@ public class EraEventChecks
                 }
                 // Narration-only events (99693_tempt, SFW material dialogues) and utility-effect events (59530_reset, 59535_heal) have no sex AP.
                 if (id == "EraDuel_99693_tempt" || id.StartsWith("EraMat_Sfw_")
-                    || id == "EraDuel_59530_reset" || id == "EraDuel_59535_heal"
+                    || id == "EraDuel_79642_discard" || id == "EraDuel_59530_reset" || id == "EraDuel_59535_heal"
                     || id is "EraDuel_88005_shield" or "EraDuel_88005_awaken" or "EraDuel_188009_generate"
                     or "EraDuel_59865_converted" or "EraDuel_59869_converted" or "EraDuel_79875_converted"
                     or "EraDuel_99720_converted" or "EraDuel_59866_search" or "EraDuel_59866_suppress"
@@ -1278,6 +1652,149 @@ public class EraEventChecks
     }
 
     [Test]
+    public void MindControlSizeBandsFollowBodyTraitsAndImportOrder()
+    {
+        var catalog = Read("PawnDefs/Traits_nsfw.json");
+        var group = catalog["Traits_Groups"]["traits_BODY_SEX"].Single(g => (string)g["ID"] == "trait_Size_B");
+        var traits = group["entries"].Select(t => t.ToObject<Traits>()).ToArray();
+        string[] sizes = { "none", "AAA", "AA", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J" };
+        string[] bands = { null, "-2", "-2", "-1", "-1", "0", "0", "1", "1", "1", "2", "3", "4" };
+        CollectionAssert.AreEqual(sizes.Select(s => "trait_Size_B_" + s), traits.Select(t => t.ID));
+        Assert.AreEqual("trait_Size_B_B", (string)group["neutralID"]);
+        foreach (var language in new[] { "zh-cn", "en-us" })
+        {
+            var text = Read(language == "zh-cn" ? "RaceDefs/BodyDescriptionDefs.json" : "RaceDefs/BodyDescriptionDefs_loc.json");
+            foreach (var trait in traits.Skip(10))
+            {
+                CollectionAssert.Contains(trait.tags, "bust_huge");
+                Assert.AreEqual(trait.ID.Substring("trait_Size_B_".Length), (string)catalog["Dictionary"]["Entries"][language][trait.ID]);
+                StringAssert.Contains("$sensitivity$$arousal$$equip$", (string)text["Dictionary"]["Entries"][language][trait.ID + "_bodydesc"]);
+            }
+        }
+        var body = new Character_Body();
+        var lookup = new Dictionary<string, Traits>();
+        typeof(Character_Body).GetField("_cached_bodyTraitsByGroup", InstanceFields).SetValue(body, lookup);
+        var sample = typeof(EraDuelEvents).GetMethod("MindControlBust", BindingFlags.Static | BindingFlags.NonPublic);
+        var random = UnityEngine.Random.state;
+        try
+        {
+            for (int i = 0; i < traits.Length; i++)
+            {
+                lookup["trait_Size_B"] = traits[i];
+                foreach (int card in new[] { 79841, 79843, 79857 })
+                {
+                    var values = new Dictionary<string, List<string>>();
+                    sample.Invoke(null, new object[] { card, body, values });
+                    Assert.AreEqual(bands[i], values.TryGetValue("mcBust", out var band) ? band.Single() : null, traits[i].ID);
+                    Assert.AreEqual(sizes[i] == "I" && card != 79843, values.ContainsKey("mcBustSound"));
+                }
+            }
+        }
+        finally { UnityEngine.Random.state = random; }
+    }
+
+    [TestCase(79841, "bust121,bust121,dance,bust123,bust125,bustSound,bust129", "dance")]
+    [TestCase(79843, "bust119,bust121,bust123,bust125,bust127,bust129,bust131", "resolve")]
+    [TestCase(79857, "bust119,bust119,bust129,bust121,bust123,bustSound,bust127", "resolve")]
+    public void MindControlSizeDialogueRejoinsTheCommand(int card, string expected, string resume)
+    {
+        var nodes = LoadEventsByTriggerKey()[card + ":control"].Single()["events"].ToDictionary(n => (string)n["label"]);
+        var entries = JObject.Parse(File.ReadAllText(Path.Combine(EraDuelEventsDir(), "EraMindControl_Events_loc.json")))["Dictionary"]["Entries"];
+        string Pick(string label, string key, string value)
+        {
+            var option = nodes[label]["options"].First(o => o["self_chara_conditions"] == null ||
+                o["self_chara_conditions"][0]["parameters"].Values<string>().SequenceEqual(new[] { "appendStringEquals", key, value }));
+            return (string)option["Results"][0]["arguments"][1];
+        }
+        var labels = expected.Split(',');
+        for (int band = -2; band <= 4; band++)
+        {
+            var label = Pick("bust", "mcBust", band.ToString());
+            Assert.AreEqual(labels[band + 2], label);
+            if (label == resume) continue;
+            foreach (string sound in new[] { "0", "1" })
+            {
+                var line = label == "bustSound" ? Pick(label, "mcBustSound", sound) : label;
+                if (label == "bustSound") StringAssert.EndsWith("v" + sound, line);
+                Assert.AreEqual(resume, (string)nodes[line]["nextEntryLabel"]);
+                foreach (string language in new[] { "zh-cn", "en-us" })
+                    Assert.IsNotEmpty((string)entries[language][(string)nodes[line]["line"]]);
+            }
+        }
+        Assert.AreEqual(card == 79843 ? "entry" : labels[2], Pick("bust", "mcBust", null));
+    }
+
+    [Test]
+    public void SkirtLiftChecksBothTraitsOnTheRepresentedDuelistOnlyBelowRankThree()
+    {
+        var previous = scr_System_CentralControl.current;
+        var random = UnityEngine.Random.state;
+        var host = new GameObject("Skirt Lift checks");
+        host.SetActive(false);
+        var actor = ScriptableObject.CreateInstance<Character_Trainable>();
+        var copy = ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            scr_System_CentralControl.current._SafeMode = true;
+            actor.Relationships = new RelationshipManager();
+            copy.Relationships = new RelationshipManager { CurrentPride = PrideLevel.None };
+            typeof(Character_Trainable).GetField("DuelIdentity", InstanceFields).SetValue(copy, actor);
+            var traits = (List<string>)typeof(StatsManager).GetField("traits", InstanceFields).GetValue(actor.Stats);
+            var sample = typeof(EraDuelEvents).GetMethod("CommandNarration", BindingFlags.Static | BindingFlags.NonPublic);
+            foreach (PrideLevel pride in Enum.GetValues(typeof(PrideLevel)))
+            foreach (string esteem in new[] { "verylow", "low", "default", "high", "veryhigh", null })
+            {
+                actor.Relationships.CurrentPride = pride;
+                traits.Clear();
+                if (esteem != null) traits.Add("trait_SelfEsteem_" + esteem);
+                bool angry = (pride is PrideLevel.Medium or PrideLevel.High) && (esteem is "high" or "veryhigh");
+                for (int rank = 0; rank <= 6; rank++)
+                {
+                    var values = new Dictionary<string, List<string>>();
+                    sample.Invoke(null, new object[] { 79840, copy, rank, values });
+                    Assert.AreEqual(Math.Min(5, rank).ToString(), values["mcRank"].Single());
+                    if (rank >= 3) Assert.IsFalse(values.ContainsKey("mcShame"));
+                    else if (angry) Assert.AreEqual("angry", values["mcShame"].Single());
+                    else CollectionAssert.Contains(new[] { "0", "1", "2", "3", "4", "5" }, values["mcShame"].Single());
+                }
+            }
+        }
+        finally
+        {
+            UnityEngine.Random.state = random;
+            scr_System_CentralControl.current = previous;
+            UnityEngine.Object.DestroyImmediate(copy);
+            UnityEngine.Object.DestroyImmediate(actor);
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
+    public void SkirtLiftLowRankResponsesAreLocalizedAndRejoinTheSameEnding()
+    {
+        var nodes = LoadEventsByTriggerKey()["79840:control"].Single()["events"].ToDictionary(n => (string)n["label"]);
+        var entries = JObject.Parse(File.ReadAllText(Path.Combine(EraDuelEventsDir(), "EraMindControl_Events_loc.json")))["Dictionary"]["Entries"];
+        var options = nodes["low"]["options"];
+        Assert.AreEqual(7, options.Count());
+        foreach (string value in new[] { "angry", "0", "1", "2", "3", "4", "5" })
+        {
+            var option = options.First(o => o["self_chara_conditions"] == null ||
+                o["self_chara_conditions"][0]["parameters"].Values<string>().SequenceEqual(new[] { "appendStringEquals", "mcShame", value }));
+            var node = nodes[(string)option["Results"][0]["arguments"][1]];
+            string key = "ed_79840_control_" + (value == "angry" ? "L143" : "L146_v" + value);
+            Assert.AreEqual(key, (string)node["line"]);
+            Assert.AreEqual("completed", (string)node["nextEntryLabel"]);
+            foreach (string language in new[] { "en-us", "zh-cn" })
+            {
+                string line = (string)entries[language][key];
+                StringAssert.Contains("$receiver.firstname$", line);
+                StringAssert.Contains("$doer.firstname$", line);
+            }
+        }
+    }
+
+    [Test]
     public void MindControlChecksEachDuellistsAnatomyBeforeNarration()
     {
         var prior = scr_System_CentralControl.current;
@@ -1379,16 +1896,57 @@ public class EraEventChecks
         CollectionAssert.Contains(sniff.RecvTags, "lower");
     }
 
+    [TestCase(1, 1), TestCase(2, 2), TestCase(3, 2), TestCase(4, 3), TestCase(5, 3)]
+    public void SealedToyEquipAndPulseScaleWithDistinctNames(int names, int expected)
+    {
+        var events = LoadEventsByTriggerKey();
+        var set = typeof(EraDuelEvents).GetMethod("SetToyRange", BindingFlags.NonPublic | BindingFlags.Static);
+        var read = typeof(global::Event.EventEntry.Options).GetMethod("SegmentRange", BindingFlags.NonPublic | BindingFlags.Instance);
+        string[] triggers = { "gag", "milker", "clit_sucker", "vibrator", "anal_plug" };
+        for (int i = 0; i < triggers.Length; i++)
+        foreach (string suffix in new[] { "", "_pulse" })
+        {
+            var ev = events[(79640 + i) + ":" + triggers[i] + suffix].Single();
+            var owner = new TestEvent((string)ev["ID"], EventTrigger.OnDuelEffect);
+            owner.AppendStrings["duelCounters"] = new List<string> { names.ToString() };
+            Assert.IsTrue((bool)set.Invoke(null, new object[] { owner.AppendStrings }));
+            var option = ev.SelectTokens("$.events[*].options[0]").Single().ToObject<global::Event.EventEntry.Options>();
+            Assert.AreEqual((0, expected), read.Invoke(option, new object[] { owner }));
+            Assert.AreEqual((3 * expected).ToString(), owner.AppendStrings[option.apPreviews.Single().repeatKey].Single());
+        }
+    }
+
+    [Test]
+    public void SealedToyFinaleAttemptsEachDeviceInSourceOrder()
+    {
+        var nodes = LoadEventsByTriggerKey()["79640:break_duelist"].Single()["events"].ToDictionary(n => (string)n["label"]);
+        string label = (string)nodes["L119"]["nextEntryLabel"];
+        foreach (string action in new[] { "mouth_toy", "clit_toy", "vaginal_assault", "breast_toy", "anal_assault" })
+        {
+            var options = nodes[label]["options"];
+            var ap = options[0]["apPreviews"].Single();
+            Assert.AreEqual("com_sex_eraduel_" + action, (string)ap["com"]);
+            Assert.AreEqual(15, (int)ap["repeat"]);
+            Assert.AreEqual(5, options[0]["apSegmentLines"].Count());
+            label = (string)options[0]["apSuccessLabel"];
+            Assert.AreEqual(label, (string)options[0]["apFailureLabel"]);
+            Assert.AreEqual(label, (string)options[1]["Results"][0]["arguments"][1]);
+        }
+        Assert.AreEqual("completed", label);
+    }
+
     [TestCase(50, 1), TestCase(100, 2), TestCase(200, 3), TestCase(300, 4), TestCase(500, 5), TestCase(3000, 5)]
     public void MindControlSegmentsScaleWithSourceIntensity(int intensity, int expected)
     {
-        var range = typeof(EraDuelEvents).GetMethod("MindControlRange", BindingFlags.NonPublic | BindingFlags.Static);
+        var range = typeof(EraDuelEvents).GetMethod("SetActionRange", BindingFlags.NonPublic | BindingFlags.Static);
         Assert.IsNotNull(range);
         var ev = LoadEventsByTriggerKey()["79840:control"].Single();
         var option = ev.SelectTokens("$.events[*].options[*]").Single(o => (string)o["apSegmentCountKey"] == "mcMain")
             .ToObject<global::Event.EventEntry.Options>();
         var owner = new TestEvent((string)ev["ID"], EventTrigger.OnDuelEffect);
-        owner.AppendStrings["mcMain"] = (List<string>)range.Invoke(null, new object[] { intensity });
+        range.Invoke(null, new object[] { owner.AppendStrings, "mcMain", intensity });
+        Assert.AreEqual("mcMainRepeat", option.apPreviews.Single().repeatKey);
+        Assert.AreEqual((expected * 3).ToString(), owner.AppendStrings["mcMainRepeat"].Single());
         var read = typeof(global::Event.EventEntry.Options).GetMethod("SegmentRange", BindingFlags.NonPublic | BindingFlags.Instance);
         Assert.IsNotNull(read);
         var actual = ((int start, int count))read.Invoke(option, new object[] { owner });

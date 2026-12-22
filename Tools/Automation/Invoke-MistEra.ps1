@@ -15,10 +15,12 @@ param(
     [switch]$Anusphere,
     [switch]$DuelTouch,
     [switch]$EraArchetypes,
+    [switch]$Era05Rewrites,
     [switch]$PlayerCards,
     [switch]$DuelRoster,
     [switch]$DuelSetup,
     [switch]$DuelNavigation,
+    [switch]$DuelLoading,
     [switch]$DuelPortraits,
     [switch]$Indecenturion,
     [switch]$PowerPatron,
@@ -86,6 +88,14 @@ if ($Anusphere -or $DuelTouch) {
         $anusphereFilter += '|^(?:CardDefinitionTests\.CardCatalogRoundTripAndTargetSelection|EraPracticeChecks\.DuelCopiesKeepDistinctAnatomyAcrossGenderChangesAndReload|EraRosterChecks\.SharedBindingsSurviveReload|EraActorChecks\.MachineControlRemainsScoped)$'
     }
 }
+if ($Era05Rewrites) {
+    if ($Action -ne 'Test' -or $EraArchetypes -or $MadMachine) { throw 'Use Test -Era05Rewrites alone' }
+    $testName = 'EraEventChecks.MachineActionsAndRepeatBudgets'
+    $rewriteSuites = 'EraEventChecks','OcgMadMachineChecks','OcgGoblinChecks','OcgDogmatikaBrandedChecks',
+        'OcgExosisterCrysisterChecks','OcgCenturIonChecks','OcgPowerPatronChecks','OcgShaddollChecks',
+        'OcgWaterKinChecks','OcgMIAChecks','OcgSealedToysChecks','OcgSugarRushChecks','OcgMindControlChecks','OcgSlavelswarmChecks'
+    $rewriteFilter = '^(' + ($rewriteSuites -join '|') + ')\..+$'
+}
 if ($EraArchetypes) {
     $testName = 'OcgSealedToysChecks.ToyPreset'
     $archetypeFilter = '^(?:Ocg(SealedToys|SugarRush|MIA|Slime|Tentacle|B1Support|Painting|NegastarSupport|Slavelswarm|Rogue|Holstein|IllusionEyes|Kaikanju|MindControl)Checks\..+|DuelCanvasPrefabChecks\.HyperdimensionFramesRespectRitualSubtypeAndLiveTypeChanges\(.+\))$'
@@ -93,6 +103,16 @@ if ($EraArchetypes) {
 if ($PlayerCards) { $testName = 'CardDefinitionTests.PlayerAndPortableCards' }
 if ($DuelSetup) { $testName = 'EraPracticeChecks.DuelSetupMemoryAndControls' }
 if ($DuelNavigation) { $testName = 'EraSaveChecks.DuelNavigationKeepsReturnPrefabsAfterClosingCanvas' }
+if ($DuelLoading) {
+    $loadingTests = @(
+        'DuelCanvasPrefabChecks.DuelLoadingScreenUsesDiagonalCardAndResetsForCampaignLoads'
+        'DuelCanvasPrefabChecks.DuelPortraitLoadingFinishesEmptyRosterAndUnwindsInterruptedHandlers'
+        'EraSaveChecks.DuelNavigationKeepsReturnPrefabsAfterClosingCanvas'
+        'EraPracticeChecks.DuelSetupMemoryAndControls'
+        'EraRosterChecks.SharedBindingsSurviveReload'
+    )
+    $testName = $loadingTests[0]
+}
 if ($DuelRoster) { $testName = 'EraRosterChecks.SharedBindingsSurviveReload' }
 if ($Indecenturion) { $testName = 'EraRosterChecks.IndecenturionEffects' }
 if ($PowerPatron) { $testName = 'OcgPowerPatronChecks' }
@@ -267,10 +287,12 @@ function Invoke-EditorStep([string]$Step) {
     } elseif ($Step -eq 'Test') {
         if ($ComboGpu) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
         $exact = '^'+[regex]::Escape($testName)+'$'
+        if ($DuelLoading) { $exact = '^(?:' + (($loadingTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
         if ($DuelStatus) { $exact = $statusFilter }
         if ($DuelBodies) { $exact = $bodyFilter }
         if ($MadMachine) { $exact = $machineFilter }
         if ($EraArchetypes) { $exact = $archetypeFilter }
+        if ($Era05Rewrites) { $exact = $rewriteFilter }
         if ($Anusphere -or $DuelTouch) { $exact = $anusphereFilter }
         if ($BlueArchive) { $exact = '^Ocg(BlueArchive|Millennium|Trinity|Gehenna)(Deck)?Checks\..+$' }
         $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
@@ -322,6 +344,17 @@ function Invoke-EditorStep([string]$Step) {
             [xml]$doc = Get-Content -Raw $xml
             $cases = $doc.SelectNodes('//test-case')
             $expected = @($testName)
+            if ($DuelLoading) { $expected = $loadingTests }
+            if ($Era05Rewrites) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $rewriteFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                foreach ($suite in $rewriteSuites) {
+                    if (!($expected -clike "$suite.*")) { throw "Missing $suite tests" }
+                }
+            }
             if ($Anusphere -or $DuelTouch) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
                     if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $anusphereFilter) {
@@ -413,8 +446,9 @@ function Invoke-EditorStep([string]$Step) {
                 throw "Unexpected test result. See $xml"
             }
             $result.test = $testName
+            if ($DuelLoading) { $result.test = $expected }
             if ($DuelBodies) { $result.test = $bodyTests }
-            if ($MadMachine) { $result.test = $expected }
+            if ($MadMachine -or $Era05Rewrites) { $result.test = $expected }
         } else {
             if ($body -notmatch 'MISTERA_ISOLATED' -or $body -notmatch "MISTERA_OK $Step\b") { throw "Missing evidence in $log" }
             if ($Step -eq 'Discover') {
@@ -476,7 +510,7 @@ try {
     $status = 'Failed'
     try {
         Assert-EditorIdle
-        $summary = & $sync -RunnerLock $lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $MadMachine -or $Anusphere -or $DuelTouch) -DuelPortraits:$DuelPortraits
+        $summary = & $sync -RunnerLock $lock -InspectionCore:($DuelStatus -or $EcM -or $EraArchetypes -or $Era05Rewrites -or $MadMachine -or $Anusphere -or $DuelTouch) -DuelPortraits:$DuelPortraits
         $summary | ConvertTo-Json | Set-Content "$run\Sync.json"
         $summary
         Set-ProjectIdentity

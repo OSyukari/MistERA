@@ -46,6 +46,15 @@ function c59740.initial_effect(c)
 	e3:SetTarget(c59740.revtg)
 	e3:SetOperation(c59740.revop)
 	c:RegisterEffect(e3)
+	-- CARD_REACTION_EFFECT runs on either turn, independently of how this card entered play.
+	for _,phase in ipairs({PHASE_BATTLE_START,PHASE_MAIN2,PHASE_END}) do
+		local reaction=Effect.CreateEffect(c)
+		reaction:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+		reaction:SetCode(EVENT_PHASE_START+phase)
+		reaction:SetRange(LOCATION_MZONE)
+		reaction:SetOperation(function(e) Era.LubellionReaction(e:GetHandler()) end)
+		c:RegisterEffect(reaction)
+	end
 end
 function c59740.matfilter(c)
 	return c:IsRace(RACE_SPELLCASTER) and c:IsAttribute(ATTRIBUTE_LIGHT) and Era.IsFemale(c)
@@ -124,11 +133,6 @@ function c59740.revop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.SendtoGrave(g1,REASON_EFFECT)==3 then
 		if Duel.SpecialSummon(c,SUMMON_TYPE_FUSION,tp,tp,true,true,POS_FACEUP)>0 then
 			c:CompleteProcedure()
-			for tc in aux.Next(g1) do
-				if Era.IsFemale(tc) then
-					Era.Trigger(c,"revive",tc,0,c)
-				end
-			end
 		end
 	end
 end

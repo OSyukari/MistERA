@@ -481,8 +481,8 @@ namespace MistEra.Duels
                 if (defending == -1 && Goblin(attacking) && ActiveId(ActivePlayer, 79651, CardZone.BackRow))
                     EmitEraTrigger(79651, "den", ActivePlayer, attacking, targetActorOverrides: new[] { -1 - recipient });
                 int atkId = cards[attacking].card.id;
-                if (atkId == 59530) EmitEraTrigger(59530, "doll", ActivePlayer, attacking, targetActorOverrides: new[] { -1 - recipient });
-                else if (atkId == 59535) EmitEraTrigger(59535, "flame", ActivePlayer, attacking, targetActorOverrides: new[] { -1 - recipient });
+                if (atkId == 59530) EmitEraTrigger(59530, "doll", ActivePlayer, attacking, counters: amount, targetActorOverrides: new[] { -1 - recipient });
+                else if (atkId == 59535) EmitEraTrigger(59535, "flame", ActivePlayer, attacking, counters: amount, targetActorOverrides: new[] { -1 - recipient });
             }
             events.Add(new Occurrence { slot = attacking, revision = attackRevision, player = recipient,
                 stamp = ++stamp, kind = DuelEvent.BattleDamage, amount = amount });

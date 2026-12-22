@@ -207,17 +207,117 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
         }
     }
 
-    private static void OpenBoard(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode, bool starting = false)
+    private static void OpenBoard(scr_Menu from, scr_Menu_DuelSetup setupPrefab, bool practiceMode,
+        scr_Menu_DuelCanvas setup = null, System.Action prepare = null)
     {
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null || from == null || setupPrefab == null || TransitionPending ||
+            Session.TouchSuspended || scr_System_LoadingScreen.IsLoading()) return;
         var host = ocgHost;
-        if (host == null) return;
-        if (host.Transient) ShowBoard();
-        else AdvanceDuelMinute(starting ? "start" : "resume", ShowBoard);
-
-        void ShowBoard()
+        if (prepare == null && host == null) return;
+        if (prepare == null && host.Transient)
         {
-            if (from == null || setupPrefab == null || ocgHost != host || Session.TouchSuspended) return;
             LoadBoard(from, setupPrefab, practiceMode);
+            return;
+        }
+
+        var player = campaign.Player;
+        var screen = scr_System_LoadingScreen.current;
+        transitioningPlayer = player;
+        campaign.StartCoroutine(Load());
+
+        bool Live() => campaign == scr_System_CampaignManager.current && campaign.Player == player &&
+            transitioningPlayer == player && from != null && setupPrefab != null && !Session.TouchSuspended &&
+            (screen == null || screen.DuelLoading);
+
+        System.Collections.IEnumerator Load()
+        {
+            bool prepared = false, opened = false;
+            try
+            {
+                using var art = new MistEra.Duels.DuelArtwork();
+                if (screen != null)
+                {
+                    screen.ShowDuel(DuelText("loading"), art.Back(), setupPrefab.celestialBackTexture);
+                    screen.SetProgress(0f, DuelText("loading_prepare"));
+                }
+                // Present the overlay before creating the opponent, roster and engine.
+                yield return null;
+                if (!Live() || ocgHost != host) yield break;
+                if (prepare != null)
+                {
+                    if (setup == null || setup.closing || campaign.ActiveOcgDuelHost != null) yield break;
+                    prepare();
+                    host = ocgHost;
+                    if (host == null || duelPage != DuelPage.Match) yield break;
+                    prepared = true;
+                }
+                if (!Live() || host != campaign.ActiveOcgDuelHost) yield break;
+                var roster = duelRoster;
+                bool CurrentMatch() => Live() && host == ocgHost && host == campaign.ActiveOcgDuelHost &&
+                    roster == duelRoster && (!prepared || (setup != null && !setup.closing));
+                string portraits = DuelText("loading_portraits");
+                void Progress(float value, string name)
+                {
+                    if (screen != null) screen.SetProgress(0.1f + 0.8f * value, string.Format(portraits, name).TrimEnd());
+                }
+                if (roster != null)
+                {
+                    var cache = DrivePortraitCache(roster.CacheDuelPortraits(Progress, host));
+                    try
+                    {
+                        while (CurrentMatch() && cache.MoveNext())
+                            yield return cache.Current;
+                    }
+                    finally { (cache as System.IDisposable)?.Dispose(); }
+                }
+                if (!CurrentMatch()) yield break;
+                if (screen != null) screen.SetProgress(0.9f, DuelText("loading_board"));
+                yield return null;
+                if (!CurrentMatch()) yield break;
+                if (prepared) setup.HandOver();
+                LoadBoard(from, setupPrefab, practiceMode);
+                opened = true;
+                if (screen != null && screen.DuelLoading) screen.SetProgress(1f, "");
+            }
+            finally
+            {
+                if (transitioningPlayer == player)
+                {
+                    transitioningPlayer = null;
+                    if (screen != null && screen.DuelLoading) screen.Hide();
+                    // A failed preload leaves the live host resumable from the room.
+                    if (prepared && !opened && campaign == scr_System_CampaignManager.current &&
+                        campaign.Player == player && host == campaign.ActiveOcgDuelHost &&
+                        !scr_System_LoadingScreen.IsLoading() && campaign.CurrentViewMode == ViewMode.View_Duel)
+                    {
+                        if (setup != null && !setup.closing) setup.Close();
+                        else campaign.ChangeCurrentViewMode(ViewMode.View_Room);
+                    }
+                }
+            }
+        }
+    }
+
+    // Drive nested portrait enumerators here so invalidation and exceptions unwind
+    // the enclosing loading screen even when a handler yields another coroutine.
+    private static System.Collections.IEnumerator DrivePortraitCache(System.Collections.IEnumerator cache)
+    {
+        var stack = new Stack<System.Collections.IEnumerator>();
+        stack.Push(cache);
+        try
+        {
+            while (stack.Count != 0)
+            {
+                var top = stack.Peek();
+                if (!top.MoveNext()) (stack.Pop() as System.IDisposable)?.Dispose();
+                else if (top.Current is System.Collections.IEnumerator nested) stack.Push(nested);
+                else yield return top.Current;
+            }
+        }
+        finally
+        {
+            while (stack.Count != 0) (stack.Pop() as System.IDisposable)?.Dispose();
         }
     }
 
@@ -232,9 +332,10 @@ public abstract partial class scr_Menu_DuelCanvas : scr_Menu, IPointerClickHandl
     // The setup and the board replace each other as the duel starts and ends. The duel view stays.
     protected void SwitchToBoard()
     {
+        if (TransitionPending) return;
         var from = opener;
         HandOver();
-        OpenBoard(from, prefab_Setup, practice, starting: true);
+        OpenBoard(from, prefab_Setup, practice);
     }
 
     protected void SwitchToSetup()

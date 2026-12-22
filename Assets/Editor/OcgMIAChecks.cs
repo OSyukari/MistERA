@@ -9,7 +9,7 @@ using NUnit.Framework;
 public sealed class OcgMIAChecks
 {
     readonly List<string> errors = new List<string>();
-    readonly List<(string id, int actor, int recipient)> events = new List<(string, int, int)>();
+    readonly List<(string id, int actor, int recipient, int frame)> events = new List<(string, int, int, int)>();
     static string Root => Directory.GetParent(UnityEngine.Application.dataPath).FullName;
     static string Mod => Path.Combine(Root, "Mods", "OcgScriptsEra");
 
@@ -70,7 +70,7 @@ Debug.SetPlayerInfo(1,8000,0,0)
                         {
                             string id = OcgStage.ReadNotify(b, off, out _, values);
                             if (id.StartsWith("duel:", StringComparison.Ordinal))
-                                events.Add((id, values[0], values.Count > 4 ? values[4] : 0));
+                                events.Add((id, values[0], values.Count > 4 ? values[4] : 0, values.Count == 6 ? values[5] : 0));
                         }
                         else if (OcgPrompt.IsPrompt(b[off]))
                         {
@@ -269,6 +269,23 @@ Debug.SetPlayerInfo(1,8000,0,0)
         Assert.IsEmpty(board.Players[1].Removed);
         Assert.IsEmpty(board.Players[1].Extra);
         Assert.IsTrue(events.Any(x => x.id == "duel:99760:torture_process" && x.recipient == 59761));
+    }
+
+    [Test]
+    public void RepairFramesMultipleLivingPartsOnce()
+    {
+        const string cells = @"
+local function cell(code)
+    local c=Debug.AddCard(39760,1,1,LOCATION_REMOVED,0,POS_FACEUP_ATTACK)
+    c:RegisterFlagEffect(ERA_FLAG_ORIGIN_CODE,0,EFFECT_FLAG_CANNOT_DISABLE,1,code)
+end
+cell(14558127)
+cell(26077387)
+";
+        Run(Add(99761, "GRAVE") + cells + Add(39760, "REMOVED", 1) + Add(39762, "REMOVED"), 99761);
+        var parts = events.Where(x => x.id == "duel:99761:living_part").ToArray();
+        CollectionAssert.AreEquivalent(new[] { 14558127, 26077387 }, parts.Select(x => x.recipient));
+        CollectionAssert.AreEqual(new[] { 2, 1 }, parts.Select(x => x.frame));
     }
 
     [Test]

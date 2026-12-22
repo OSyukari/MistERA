@@ -474,7 +474,8 @@ public abstract partial class scr_Menu_DuelCanvas
                 ? (System.Action)(() => PrepareRandomDuel(first, dark))
                 : () => PrepareDuel(first, second, practice, dark);
         BindButton(setup.settings.settingsRoot, setup.settings.startDuelButton, DuelText(blocked ? "ongoing" : "start"),
-            start, string.Join("\n", hints), conflict: blocked);
+            start == null ? null : () => OpenBoard(opener, prefab_Setup, practice, this, start),
+            string.Join("\n", hints), conflict: blocked);
     }
 
     private void RebuildDuel()
@@ -544,7 +545,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void EndDuel()
     {
-        exitAction = ocgHost?.Finished == true ? "done" : "leave";
+        exitAction = ocgHost?.Finished == true || ocgHost?.FirstWinner >= 0 ? "done" : "leave";
         // A test hand duel returns to the deck builder where it started.
         if (Session.DiscardTestDuel() && Session.builderResume != null && prefab_Builder != null)
         {
@@ -597,7 +598,7 @@ public abstract partial class scr_Menu_DuelCanvas
             if (TryStartOcgDuelWithOpponentDeck(first, tDeck.main, tDeck.extra,
                 !practice && Session.onlineRandomOpponent ? tDeck.DisplayName : null, practice, dark, opponent))
             {
-                ShowDuelPage(DuelPage.Match);
+                duelPage = DuelPage.Match;
                 return;
             }
             Session.SetParticipantsAwake(campaign, false);
@@ -641,7 +642,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 Session.SetParticipantsAwake(campaign, true);
                 if (TryStartOcgDuel(first, second, practice, dark, opponent))
                 {
-                    ShowDuelPage(DuelPage.Match);
+                    duelPage = DuelPage.Match;
                     return;
                 }
                 Session.SetParticipantsAwake(campaign, false);

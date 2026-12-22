@@ -6,116 +6,12 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59791"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "milk"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59791"]},{"parameters":["appendStringEquals","duelTrigger","milk"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59791_milk_0",
-            "UISpec": {
-              "portraitRefKey": "doer"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_P_cowgirl",
-                "apSegmentLines": [
-                  "",
-                  "ed_59791_milk_1",
-                  "ed_59791_milk_2",
-                  "ed_59791_milk_3"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "doer",
-                    "receiver": "receiver",
-                    "com": "com_sex_P_cowgirl",
-                    "repeat": 12,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "autoUndress": true,
-                    "allowUpgrade": true
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59791_milk_0","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_cowgirl","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -123,101 +19,12 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59792"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "summon"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59792"]},{"parameters":["appendStringEquals","duelTrigger","summon"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59792_summon_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_expose",
-                "apSegmentLines": [
-                  "",
-                  "ed_59792_summon_1"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_expose",
-                    "repeat": 6,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59792_summon_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -225,102 +32,12 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59792"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "ignite"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59792"]},{"parameters":["appendStringEquals","duelTrigger","ignite"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59792_ignite_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_full_caress",
-                "apSegmentLines": [
-                  "",
-                  "ed_59792_ignite_1",
-                  "ed_59792_ignite_2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_full_caress",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59792_ignite_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -328,351 +45,20 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59792"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "endPhase"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "trudea"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "master"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 0,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59792"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
+        "TargetValidators": [{"refKeys":["trudea"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":0,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59792_ep_0",
-            "UISpec": {
-              "portraitRefKey": "trudea"
-            },
-            "nextEntryLabel": "route"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "route",
-            "options": [
-              {
-                "option": "branch oral",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "oral"
-                    ]
-                  }
-                ],
-                "self_chara_conditions": [
-                  {
-                    "parameters": [
-                      "appendStringEquals",
-                      "indecenturionBranch",
-                      "oral"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "branch handjob",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "handjob"
-                    ]
-                  }
-                ],
-                "self_chara_conditions": [
-                  {
-                    "parameters": [
-                      "appendStringEquals",
-                      "indecenturionBranch",
-                      "handjob"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "branch kiss",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "kiss"
-                    ]
-                  }
-                ],
-                "self_chara_conditions": [
-                  {
-                    "parameters": [
-                      "appendStringEquals",
-                      "indecenturionBranch",
-                      "kiss"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "branch default",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "masturbate"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "oral",
-            "line": "ed_59792_ep_o0",
-            "UISpec": {
-              "portraitRefKey": "trudea"
-            },
-            "nextEntryLabel": "oral_ap"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "oral_ap",
-            "options": [
-              {
-                "option": "execute com_sex_oral_P",
-                "apSegmentLines": [
-                  "",
-                  "ed_59792_ep_o1",
-                  "ed_59792_ep_o2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "trudea",
-                    "receiver": "master",
-                    "com": "com_sex_oral_P",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "autoUndress": true,
-                    "allowUpgrade": true
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "handjob",
-            "line": "ed_59792_ep_h0",
-            "UISpec": {
-              "portraitRefKey": "trudea"
-            },
-            "nextEntryLabel": "handjob_ap"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "handjob_ap",
-            "options": [
-              {
-                "option": "execute com_sex_finger_P",
-                "apSegmentLines": [
-                  "",
-                  "ed_59792_ep_h1",
-                  "ed_59792_ep_h2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "trudea",
-                    "receiver": "master",
-                    "com": "com_sex_finger_P",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "autoUndress": true,
-                    "allowUpgrade": true
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "kiss",
-            "line": "ed_59792_ep_k0",
-            "UISpec": {
-              "portraitRefKey": "trudea"
-            },
-            "nextEntryLabel": "kiss_ap"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "kiss_ap",
-            "options": [
-              {
-                "option": "execute com_sex_oral_kiss",
-                "apSegmentLines": [
-                  "",
-                  "ed_59792_ep_k1",
-                  "ed_59792_ep_k2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "trudea",
-                    "receiver": "master",
-                    "com": "com_sex_oral_kiss",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "autoUndress": true,
-                    "allowUpgrade": true
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "masturbate",
-            "line": "ed_59792_ep_m0",
-            "UISpec": {
-              "portraitRefKey": "trudea"
-            },
-            "nextEntryLabel": "mast_ap"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "mast_ap",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_masturbate",
-                "apSegmentLines": [
-                  "",
-                  "ed_59792_ep_m1",
-                  "ed_59792_ep_m2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "trudea",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_masturbate",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59792_ep_0","UISpec":{"portraitRefKey":"trudea"},"nextEntryLabel":"route"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"route","options":[{"option":"branch oral","Results":[{"Type":"JumpToLabel","arguments":["","oral"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","indecenturionBranch","oral"]}]},{"option":"branch handjob","Results":[{"Type":"JumpToLabel","arguments":["","handjob"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","indecenturionBranch","handjob"]}]},{"option":"branch kiss","Results":[{"Type":"JumpToLabel","arguments":["","kiss"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","indecenturionBranch","kiss"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","masturbate"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"oral","line":"ed_59792_ep_o0","UISpec":{"portraitRefKey":"trudea"},"nextEntryLabel":"oral_ap"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"oral_ap","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["","",""],"apPreviews":[{"doer":"trudea","receiver":"master","com":"com_sex_oral_P","repeat":9,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"handjob","line":"ed_59792_ep_h0","UISpec":{"portraitRefKey":"trudea"},"nextEntryLabel":"handjob_ap"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"handjob_ap","options":[{"option":"execute com_sex_finger_P","apSegmentLines":["","",""],"apPreviews":[{"doer":"trudea","receiver":"master","com":"com_sex_finger_P","repeat":9,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"kiss","line":"ed_59792_ep_k0","UISpec":{"portraitRefKey":"trudea"},"nextEntryLabel":"kiss_ap"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"kiss_ap","options":[{"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","",""],"apPreviews":[{"doer":"trudea","receiver":"master","com":"com_sex_oral_kiss_tongue","repeat":9,"forceAccept":true,"permissions":"skip","autoUndress":true,"ignoreRequireExisting":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"masturbate","line":"ed_59792_ep_m0","UISpec":{"portraitRefKey":"trudea"},"nextEntryLabel":"mast_ap"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"mast_ap","options":[{"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["","",""],"apPreviews":[{"doer":"trudea","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -680,102 +66,12 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59794"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "frenzy"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59794"]},{"parameters":["appendStringEquals","duelTrigger","frenzy"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59794_frenzy_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_masturbate",
-                "apSegmentLines": [
-                  "",
-                  "ed_59794_frenzy_1",
-                  "ed_59794_frenzy_2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_masturbate",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59794_frenzy_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_masturbate","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -783,147 +79,45 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79693"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "brand"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79693"]},{"parameters":["appendStringEquals","duelTrigger","brand"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_79693_brand_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_lust_mark_pulse",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_lust_mark_pulse",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79693_隷属のエンブレーマ.ERB | CALL EROTIC_MOVE(\"淫紋の疼き\",調教対象,-1,300)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "fallback com_sex_eraduel_full_caress",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_fallback"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve_fallback",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_full_caress",
-                "apSegmentLines": [
-                  "",
-                  "ed_79693_brand_1",
-                  "ed_79693_brand_2",
-                  "ed_79693_brand_3"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_full_caress",
-                    "repeat": 12,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79693_brand_L140","nextEntryLabel":"L141","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L141","line":"ed_79693_brand_L141","nextEntryLabel":"L142","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L142","line":"ed_79693_brand_L142","nextEntryLabel":"roll1","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"roll1","options":[{"option":"branch 0","Results":[{"Type":"JumpToLabel","arguments":["","pulse1v0"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction1","0"]}]},{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","pulse1v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction1","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","pulse1v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction1","2"]}]},{"option":"branch 3","Results":[{"Type":"JumpToLabel","arguments":["","pulse1v3"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction1","3"]}]},{"option":"branch 4","Results":[{"Type":"JumpToLabel","arguments":["","pulse1v4"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction1","4"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","pulse1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse1v0","line":"ed_79693_brand_L149","nextEntryLabel":"pulse1","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse1v1","line":"ed_79693_brand_L152","nextEntryLabel":"pulse1","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse1v2","line":"ed_79693_brand_L155","nextEntryLabel":"pulse1","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse1v3","line":"ed_79693_brand_L158","nextEntryLabel":"pulse1","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse1v4","line":"ed_79693_brand_L161","nextEntryLabel":"pulse1","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pulse1","options":[{"option":"execute com_eraduel_lust_mark_pulse","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_lust_mark_pulse","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":[""],"apSuccessLabel":"roll2","apFailureLabel":"pulse1_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","pulse1_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pulse1_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"roll2","apFailureLabel":"roll2"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","roll2"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"roll2","options":[{"option":"branch 0","Results":[{"Type":"JumpToLabel","arguments":["","pulse2v0"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction2","0"]}]},{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","pulse2v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction2","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","pulse2v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction2","2"]}]},{"option":"branch 3","Results":[{"Type":"JumpToLabel","arguments":["","pulse2v3"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction2","3"]}]},{"option":"branch 4","Results":[{"Type":"JumpToLabel","arguments":["","pulse2v4"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction2","4"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","pulse2"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse2v0","line":"ed_79693_brand_L149","nextEntryLabel":"pulse2","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse2v1","line":"ed_79693_brand_L152","nextEntryLabel":"pulse2","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse2v2","line":"ed_79693_brand_L155","nextEntryLabel":"pulse2","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse2v3","line":"ed_79693_brand_L158","nextEntryLabel":"pulse2","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse2v4","line":"ed_79693_brand_L161","nextEntryLabel":"pulse2","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pulse2","options":[{"option":"execute com_eraduel_lust_mark_pulse","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_lust_mark_pulse","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":[""],"apSuccessLabel":"roll3","apFailureLabel":"pulse2_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","pulse2_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pulse2_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"roll3","apFailureLabel":"roll3"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","roll3"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"roll3","options":[{"option":"branch 0","Results":[{"Type":"JumpToLabel","arguments":["","pulse3v0"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction3","0"]}]},{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","pulse3v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction3","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","pulse3v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction3","2"]}]},{"option":"branch 3","Results":[{"Type":"JumpToLabel","arguments":["","pulse3v3"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction3","3"]}]},{"option":"branch 4","Results":[{"Type":"JumpToLabel","arguments":["","pulse3v4"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction3","4"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","pulse3"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse3v0","line":"ed_79693_brand_L149","nextEntryLabel":"pulse3","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse3v1","line":"ed_79693_brand_L152","nextEntryLabel":"pulse3","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse3v2","line":"ed_79693_brand_L155","nextEntryLabel":"pulse3","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse3v3","line":"ed_79693_brand_L158","nextEntryLabel":"pulse3","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse3v4","line":"ed_79693_brand_L161","nextEntryLabel":"pulse3","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pulse3","options":[{"option":"execute com_eraduel_lust_mark_pulse","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_lust_mark_pulse","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":[""],"apSuccessLabel":"roll4","apFailureLabel":"pulse3_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","pulse3_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pulse3_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"roll4","apFailureLabel":"roll4"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","roll4"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"roll4","options":[{"option":"branch 0","Results":[{"Type":"JumpToLabel","arguments":["","pulse4v0"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction4","0"]}]},{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","pulse4v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction4","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","pulse4v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction4","2"]}]},{"option":"branch 3","Results":[{"Type":"JumpToLabel","arguments":["","pulse4v3"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction4","3"]}]},{"option":"branch 4","Results":[{"Type":"JumpToLabel","arguments":["","pulse4v4"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","markReaction4","4"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","pulse4"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse4v0","line":"ed_79693_brand_L149","nextEntryLabel":"pulse4","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse4v1","line":"ed_79693_brand_L152","nextEntryLabel":"pulse4","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse4v2","line":"ed_79693_brand_L155","nextEntryLabel":"pulse4","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse4v3","line":"ed_79693_brand_L158","nextEntryLabel":"pulse4","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"pulse4v4","line":"ed_79693_brand_L161","nextEntryLabel":"pulse4","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pulse4","options":[{"option":"execute com_eraduel_lust_mark_pulse","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_lust_mark_pulse","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":[""],"apSuccessLabel":"completed","apFailureLabel":"pulse4_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","pulse4_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pulse4_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       }
     ]

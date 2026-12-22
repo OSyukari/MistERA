@@ -1,10 +1,309 @@
 using System;
 using System.Collections.Generic;
 
+// Temporary main-thread diagnostics. Buffer timestamps so Console output doesn't stall the measured frame.
+internal static class EraDuelTiming
+{
+    static readonly List<(string label, double time, int frame, int count)> marks = new(32);
+    static double Now => UnityEngine.Time.realtimeSinceStartupAsDouble;
+    static int sequence, depth;
+    static readonly WeakReference pendingBot = new(null);
+    static bool active, notified, drawn, parsed;
+    static MessageLog firstLog;
+    static EventInstance owner;
+    static readonly List<Run> runs = new();
+    [ThreadStatic] static Run current;
+
+    internal enum Phase
+    {
+        Other, Preview, APSetup, Round, MakePackage, Validate, Request, Execute, Effects,
+        Kojo, AfterKojo, Relationship, MaintainRelationship, Climax, Skills, Experience,
+        CollectLogs, Flush, Callbacks, ExecutionOther, Difficulty, Permissions, RegisterInteraction,
+        ResultCheck, ResultText, ResultActors, ResultMessages, CommandExperience, ApplyResults,
+        ResolveEvent, Attitude, PostExecution, AfterMessages, Cleanup, Count
+    }
+
+    // Charge time to the innermost instrumented phase only. Round durations include
+    // all nested work and are recorded separately, even on refusal or early return.
+    internal sealed class Run : IDisposable
+    {
+        readonly string id;
+        readonly long[] ticks = new long[(int)Phase.Count];
+        readonly int[] calls = new int[(int)Phase.Count];
+        readonly long[] roundTicks = new long[(int)Phase.Count];
+        readonly long[] firstTicks = new long[(int)Phase.Count];
+        readonly long[] peakTicks = new long[(int)Phase.Count];
+        readonly int[] peakRound = new int[(int)Phase.Count];
+        int roundDepth;
+        readonly List<long> rounds = new();
+        readonly long start;
+        long last;
+        internal Phase phase;
+
+        internal Run(string id)
+        {
+            this.id = id;
+            start = last = System.Diagnostics.Stopwatch.GetTimestamp();
+        }
+
+        internal long Switch(Phase next, bool entering)
+        {
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            long elapsed = now - last;
+            ticks[(int)phase] += elapsed;
+            if (roundDepth > 0) roundTicks[(int)phase] += elapsed;
+            if (entering && next == Phase.Round) roundDepth++;
+            last = now;
+            phase = next;
+            if (entering) calls[(int)next]++;
+            return now;
+        }
+
+        internal void FinishRound(long elapsed)
+        {
+            // Attribute any nested work to the enclosing AP attempt.
+            if (--roundDepth != 0) return;
+            rounds.Add(elapsed);
+            for (int i = 0; i < roundTicks.Length; i++)
+            {
+                if (rounds.Count == 1) firstTicks[i] = roundTicks[i];
+                if (roundTicks[i] > peakTicks[i])
+                {
+                    peakTicks[i] = roundTicks[i];
+                    peakRound[i] = rounds.Count;
+                }
+                roundTicks[i] = 0;
+            }
+        }
+
+        public void Dispose()
+        {
+            Switch(Phase.Other, false);
+            current = null;
+        }
+
+        internal void Append(System.Text.StringBuilder log, int index)
+        {
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+            double ms = 1000d / System.Diagnostics.Stopwatch.Frequency;
+            log.AppendFormat(culture, "\nRun {0} {1} {2:F2} ms | exclusive ms (calls)", index, id, (last - start) * ms);
+            for (int i = 0; i < ticks.Length; i++)
+            {
+                if (calls[i] == 0 && i != 0) continue;
+                log.AppendFormat(culture, "\n  {0} {1:F2} ({2})", (Phase)i, ticks[i] * ms, i == 0 ? 1 : calls[i]);
+                if (peakRound[i] != 0)
+                    log.AppendFormat(culture, " first={0:F2} peak={1:F2} round={2}", firstTicks[i] * ms, peakTicks[i] * ms, peakRound[i]);
+            }
+            log.AppendFormat(culture, "\n  AP rounds attempted={0}, inclusive ms in completion order", rounds.Count);
+            foreach (long elapsed in rounds) log.AppendFormat(culture, " {0:F2}", elapsed * ms);
+        }
+    }
+
+    internal readonly struct Scope : IDisposable
+    {
+        readonly Run run;
+        readonly Phase parent;
+        readonly long start;
+        readonly bool round;
+
+        internal Scope(Run run, Phase phase)
+        {
+            this.run = run;
+            parent = run.phase;
+            round = phase == Phase.Round;
+            start = run.Switch(phase, true);
+        }
+
+        public void Dispose()
+        {
+            if (run == null) return;
+            long end = run.Switch(parent, false);
+            if (round) run.FinishRound(end - start);
+        }
+    }
+
+    internal static Scope Measure(Phase phase) => current == null ? default : new Scope(current, phase);
+
+    internal static Run BeginRun(EventInstance instance)
+    {
+        if (!active || !notified || current != null) return null;
+        current = new Run(instance.CurrentEventID);
+        runs.Add(current);
+        return current;
+    }
+
+    internal static void Begin(string action, object bot = null)
+    {
+        if (++depth > 1) { Mark(action); return; }
+        if (bot != null && ContinueBot(bot, action)) return;
+        pendingBot.Target = null;
+        if (active && notified) Report("next action");
+        marks.Clear();
+        runs.Clear();
+        sequence++;
+        active = true;
+        notified = drawn = parsed = false;
+        firstLog = null;
+        owner = null;
+        Mark(action);
+    }
+
+    internal static void Mark(string label, int count = -1)
+    {
+        if (active) marks.Add((label, Now, UnityEngine.Time.frameCount, count));
+    }
+
+    internal static void Notified(string trigger)
+    {
+        if (!active) return;
+        notified = true;
+        Mark(trigger);
+    }
+
+    internal static void Started(EventInstance instance)
+    {
+        if (!active || !notified || owner != null) return;
+        owner = instance;
+        Mark("event accepted");
+    }
+
+    internal static void LineReady(EventInstance instance)
+    {
+        if (parsed || owner == null || owner != instance) return;
+        parsed = true;
+        Mark("first line parsed");
+    }
+
+    internal static void Publishing(EventInstance instance, MessageLog message)
+    {
+        if (owner == null || owner != instance || firstLog != null || message == null) return;
+        firstLog = message;
+        Mark(message is Message_Question ? "question published" : "first line published");
+    }
+
+    internal static void Queued(MessageLog message, int queueDepth)
+    {
+        if (message == firstLog) Mark("first log queued", queueDepth);
+    }
+
+    internal static void Drawing(MessageLog message)
+    {
+        if (firstLog == message && !drawn) Mark("first draw begin");
+    }
+
+    internal static void Drawn(MessageLog message)
+    {
+        if (firstLog != message || drawn) return;
+        drawn = true;
+        Mark("first draw returned");
+    }
+
+    // Keep the original click across automatic replies without retaining the duel.
+    internal static bool ContinueBot(object host, string label)
+    {
+        if (!ReferenceEquals(pendingBot.Target, host)) return false;
+        active = true;
+        Mark(label);
+        return true;
+    }
+
+    internal static void End(object nextBot)
+    {
+        if (--depth > 0) { Mark("nested handler exit"); return; }
+        Mark("board handler exit");
+        pendingBot.Target = !notified && marks.Count < 128 ? nextBot : null;
+        if (!notified) { active = false; return; }
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign != null && campaign.isActiveAndEnabled) campaign.StartCoroutine(Finish(sequence));
+        else Report("no campaign");
+    }
+
+    static System.Collections.IEnumerator Finish(int id)
+    {
+        double deadline = Now + 5;
+        yield return null;
+        if (sequence != id) yield break;
+        Mark("next frame");
+        while (sequence == id && owner != null && !drawn && Now < deadline) yield return null;
+        if (sequence == id) Report(drawn ? "drawn" : owner == null ? "no event accepted" : "draw timeout");
+    }
+
+    static void Report(string result)
+    {
+        active = false;
+        firstLog = null;
+        owner = null;
+        double start = marks[0].time, previous = start;
+        var log = new System.Text.StringBuilder("[EraDuelTiming] #").Append(sequence).Append(' ').Append(result);
+        foreach (var m in marks)
+        {
+            log.AppendFormat(System.Globalization.CultureInfo.InvariantCulture,
+                "\n{0,8:F1} ms (+{1:F1}) f{2} {3}", (m.time - start) * 1000, (m.time - previous) * 1000, m.frame, m.label);
+            if (m.count >= 0) log.Append(" count=").Append(m.count);
+            previous = m.time;
+        }
+        for (int i = 0; i < runs.Count; i++) runs[i].Append(log, i + 1);
+        UnityEngine.Debug.Log(log.ToString());
+    }
+}
+
 /// <summary>Unity-only handoff for a committed duel interaction. No planner or replay calls this.</summary>
 public static class EraDuelEvents
 {
+    static EventInstance CreateDuelEvent(Character_Trainable actor, string id, MistEra.Duels.EraDuelRoster roster)
+        => new EventInstance(actor, id, "", immediateInit: false)
+        {
+            displayOverride = true,
+            playerDuel = roster?.HasPlayerDuelist == true
+        };
+
+    // Per duel. Effect 4 resets each turn, D1 remains spent until the duel ends.
+    public struct ShadowHistory
+    {
+        int lastTurn, turnMask, duelMask;
+
+        public bool Prepare(int card, string trigger, int owner, int damage, int turn,
+            Dictionary<string, List<string>> values)
+        {
+            int bit = (card, trigger) switch
+            {
+                (59530, "doll") => 1,
+                (59535, "flame") => 2,
+                (59532, "torment") => 4,
+                _ => 0
+            };
+            if (bit == 0) return true;
+            if (damage <= 0 || (owner != 0 && card != 59532)) return false;
+            if (lastTurn != turn)
+            {
+                lastTurn = turn;
+                turnMask = 0;
+            }
+            string scene;
+            if (owner != 0) scene = "master";
+            else if (damage < (card == 59532 ? 2000 : 500)) scene = "low";
+            else if (damage < (card == 59532 ? 6000 : 2000)) scene = "medium";
+            else if (card != 59532 && damage >= 8000)
+            {
+                scene = (duelMask & bit) == 0 ? "extreme" : "silent";
+                duelMask |= bit;
+            }
+            // 59532 L325–327 jumps directly inside the normal block in release mode.
+            else
+            {
+                scene = (turnMask & bit) == 0 || (card == 59532 && damage >= 15000) ? "high" : "silent";
+                turnMask |= bit;
+            }
+            values["shadowScene"] = new List<string> { scene };
+            return true;
+        }
+    }
+
     public const string EventId = "EraDuel_Interaction";
+
+    // Goblin ERBs use submission mark 3 for the receiver's alternate dialogue.
+    static bool GoblinLowPride(Character_Trainable receiver) =>
+        receiver?.SocialIdentity?.Relationships?.CurrentPride <= PrideLevel.Low;
 
     internal static bool CanApplyPilicaStageEight(Character_Trainable source, Character_Trainable recipient,
         MistEra.Duels.EraDuelRoster roster)
@@ -185,9 +484,10 @@ public static class EraDuelEvents
         if (card is 39650 or 39651 or 39652 or 39653 or 59650 or 59651 or 59652 or 59655 or 66676 or 79651 or 79652 or 79653)
         {
             if (card == 39651 && trigger == "heal_master")
-                return Pair("duelOwner", "duelTargets") && HasPenis("duelOwner");
+                return Pair("duelOwner", "duelTargets") && HasPenis("duelOwner") && Has("duelTargets", "vagina");
             if (card == 39651 && trigger == "capture")
-                return Pair("duelTargets", "duelSource") && HasPenis("duelSource");
+                return Pair("duelTargets", "duelSource") && HasPenis("duelSource")
+                    && Has("duelTargets", "breast") && Has("duelTargets", "arm");
             if (card == 59652 && trigger == "attach")
                 return Pair("duelTargets", "duelSource") && HasPenis("duelSource");
             if (card == 79651 && trigger == "den")
@@ -197,27 +497,35 @@ public static class EraDuelEvents
                 || (card == 79653 && trigger == "rope"))
                 return Defined("duelTargets");
             if (card == 39653 && trigger == "stop")
-                return Pair("duelSource", "duelTargets");
+                return Defined("duelTargets");
             return Pair("duelSource", "duelTargets") && HasPenis("duelSource");
         }
         if (card is 39770 or 39771 or 39772 or 39774 or 39775 or 39776 or 59774 or 59775 or 79775 or 79777 or 99770 or 99771)
         {
-            if (card is 39770 or 39772) return Pair("duelSource", "duelTargets") && HasPenis("duelSource");
+            if (card is 39770 or 39772) return Defined("duelTargets") &&
+                COM_EraDuelPair.CanReceive(Single("duelTargets"), card == 39770 ? "CV" : "CVABM");
             if (card is 39771 or 39776 or 79775 or 79777 or 99771) return Defined("duelTargets");
-            if (card == 39774 || card == 59774) return Pair("duelSource", "duelOwner");
-            if (card == 39775) return Pair("duelSource", "duelOwner") && HasPenis("duelOwner");
-            if (card == 59775 && trigger == "endPhase_pet") return Pair("duelSource", "duelTargets") && HasPenis("duelTargets");
-            if (card == 59775 && trigger == "endPhase_master") return Pair("duelSource", "duelOwner") && HasPenis("duelOwner");
+            if (card == 39774) return Pair("duelSource", "duelOwner") && COM_EraDuelPair.CanReceive(Single("duelSource"));
+            if (card == 59774) return Pair("duelSource", "duelOwner") &&
+                (Has("duelSource", "mouth") && Has("duelOwner", "mouth") || HasPenis("duelOwner") &&
+                    (Has("duelSource", "mouth") || Has("duelSource", "vagina") || Has("duelSource", "breast") && Has("duelSource", "arm")));
+            if (card == 39775) return Pair("duelSource", "duelOwner") && HasPenis("duelOwner")
+                && (Has("duelSource", "mouth") || Has("duelSource", "vagina"));
+            if (card == 59775 && trigger == "endPhase_pet") return Pair("duelSource", "duelTargets") && HasPenis("duelTargets") && Has("duelSource", "arm");
+            if (card == 59775 && trigger == "endPhase_master") return Pair("duelSource", "duelOwner") && HasPenis("duelOwner") && Has("duelSource", "mouth");
             if (card == 99770 && trigger == "negate")
                 return (Pair("duelSource", "duelTargets") && HasPenis("duelSource")) || Defined("duelTargets");
             return false;
         }
         if (card is 39630 or 39633 or 39634 or 59740 or 79779)
         {
-            if (card is 39630 or 39633 or 39634 && trigger is "equip" or "place" or "seed")
-                return Pair("duelSource", "duelTargets") && HasPenis("duelTargets");
-            if (card == 59740 && trigger == "revive")
-                return Pair("duelSource", "duelTargets");
+            if (card == 39630 && trigger == "equip")
+                return Pair("duelSource", "duelTargets") && HasPenis("duelTargets")
+                    && (Has("duelSource", "mouth") || Has("duelSource", "breast") && Has("duelSource", "arm"));
+            if ((card, trigger) is (39633, "place") or (39634, "seed"))
+                return Pair("duelSource", "duelTargets") && HasPenis("duelTargets") && Has("duelSource", "vagina");
+            if (card == 59740 && trigger == "reaction")
+                return Pair("duelSource", "duelTargets") && COM_EraDuelPair.CanReceive(Single("duelTargets"));
             if ((card is 39633 or 39634 && trigger == "birth") || (card == 79779 && trigger == "feed"))
                 return Defined("duelTargets");
             return false;
@@ -225,19 +533,22 @@ public static class EraDuelEvents
         if (card is 59781 or 59782 or 59784)
         {
             if (card == 59784 && trigger == "summon")
-                return Pair("duelSource", "duelTargets") && HasPenis("duelSource");
+                return Pair("duelSource", "duelTargets") && HasPenis("duelSource") && Has("duelTargets", "vagina");
             return Defined("duelTargets");
         }
         if (card is 59791 or 59792 or 59794 or 79693)
         {
             if (card == 59791 && trigger == "milk")
-                return Pair("duelSource", "duelTargets") && HasPenis("duelTargets");
+                return Pair("duelSource", "duelTargets") && HasPenis("duelTargets") && Has("duelSource", "vagina");
             if (card == 59792 && trigger == "endPhase")
-                return Defined("duelTargets") || Pair("duelSource", "duelOwner");
+                return Defined("duelSource") || Pair("duelSource", "duelOwner");
             return Defined("duelTargets");
         }
         if (card is 42501 or 42502 or 42503 or 42505 or 42506 or 42507)
-            return Pair("duelOwner", "duelTargets") && HasPenis("duelOwner");
+            return trigger is "light" or "serve" && Pair("duelOwner", "duelTargets") && HasPenis("duelOwner")
+                && (trigger == "serve" && card is 42501 or 42502 or 42506
+                    ? Has("duelTargets", "mouth")
+                    : Has("duelTargets", "vagina") || card == 42505 && trigger == "serve" && Has("duelTargets", "anus"));
         if (card is 59530 or 59532 or 59535 or 79530)
         {
             if (card == 59535 && trigger == "heal")
@@ -247,7 +558,8 @@ public static class EraDuelEvents
             return Defined("duelOpponent");
         }
         if (card is >= 51961 and <= 51965)
-            return Pair("duelOwner", "duelTargets") && HasPenis("duelOwner");
+            return trigger == "equip" && Pair("duelOwner", "duelTargets") && HasPenis("duelOwner")
+                && Has("duelTargets", card switch { 51961 => "mouth", 51964 => "feet", 51965 => "vagina", _ => "arm" });
         if (card is >= 39901 and <= 39913 or >= 79891 and <= 79894 or 99665 or 99666)
             return Defined("duelTargets");
         return true;
@@ -273,7 +585,106 @@ public static class EraDuelEvents
         _ => "skill_sexSkill_service"
     };
 
-    static List<string> MindControlRange(int intensity) => new() { MindControlSegments(intensity).ToString(), "0" };
+    // Reverse the ERA import bands using the acting body at command start.
+    static void MindControlBust(int card, Character_Body body, Dictionary<string, List<string>> values)
+    {
+        string band = body?.Size_B?.ID switch
+        {
+            "trait_Size_B_AAA" or "trait_Size_B_AA" => "-2",
+            "trait_Size_B_A" or "trait_Size_B_B" => "-1",
+            "trait_Size_B_C" or "trait_Size_B_D" => "0",
+            "trait_Size_B_E" or "trait_Size_B_F" or "trait_Size_B_G" => "1",
+            "trait_Size_B_H" => "2",
+            "trait_Size_B_I" => "3",
+            "trait_Size_B_J" => "4",
+            _ => null
+        };
+        if (band == null) return;
+        values["mcBust"] = new List<string> { band };
+        if (band == "3" && card is 79841 or 79857)
+            RollText(values, "mcBustSound", 2);
+    }
+
+    static void CommandNarration(int card, Character_Trainable commandUser, int commandRank,
+        Dictionary<string, List<string>> appendStrings)
+    {
+        appendStrings["mcRank"] = new List<string> { Math.Min(5, commandRank).ToString() };
+        if (card is 79841 or 79843 or 79857)
+            MindControlBust(card, commandUser.Body, appendStrings);
+        if ((card is 79840 or 79841 or 79844) && MistEra.Duels.EraDuelRoster.ExactGender(commandUser) == "Futanari")
+            appendStrings["mcBody"] = new List<string> { "futa" };
+        if (card == 79840 && commandRank < 3)
+        {
+            // 79840 L141–146. Pride and self-esteem belong to the represented duelist.
+            var actor = commandUser.SocialIdentity;
+            bool angry = actor.Relationships?.CurrentPride > PrideLevel.Low &&
+                (actor.Stats.HasTrait("trait_SelfEsteem_high") || actor.Stats.HasTrait("trait_SelfEsteem_veryhigh"));
+            string reaction = angry ? "angry" :
+                (UnityEngine.Random.Range(0, 3) * 2 + UnityEngine.Random.Range(0, 2)).ToString();
+            appendStrings["mcShame"] = new List<string> { reaction };
+        }
+        if (card == 79841)
+        {
+            RollText(appendStrings, "mcDance", 2);
+            if (appendStrings["mcDance"][0] == "1") RollText(appendStrings, "mcHips", 8);
+            RollText(appendStrings, "mcAppeal", 4);
+        }
+        if (card == 79845 && EventUtility.IsVirginAt(commandUser, "vagina"))
+            appendStrings["mcVirgin"] = new List<string> { "1" };
+        if (card == 79846)
+            appendStrings["mcAnal"] = new List<string> {
+                commandUser.Skills.GetExperience("experience_sex_A") == 0 ? "first" :
+                commandRank >= 3 ? "used" : "wince" };
+        if (card == 79847 && commandRank == 3) RollText(appendStrings, "mcDrink", 2);
+        if (card == 79847 && commandRank >= 5) RollText(appendStrings, "mcApproach", 2);
+    }
+
+    // S1-A follows the release ERBs. Keep raw damage for LP, dialogue and ShadowHistory.
+    // Apply card-specific bounds before halving intensity for everyone and again for male recipients.
+    static int ShadowIntensity(int card, int damage, bool male, bool master,
+        Character_Trainable attacker, Character_Trainable recipient)
+    {
+        if (damage <= 0) return 0;
+        switch (card)
+        {
+            case 59530:
+            case 59535:
+                damage = Math.Min(damage, 10000);
+                break;
+            case 59532:
+                // Construct L243-244, 559. MASTER's Mercy bypasses both reductions. Fight Back skips the AP.
+                if (master) return damage;
+                // L322-327 resets only hits of 15000+ to 10000. Hits from 10001 through 14999 stand.
+                if (damage >= 15000) damage = 10000;
+                break;
+            case 79530:
+                // Pulsate L485-508. Only a duelist facing their own captured form gets the floor.
+                // The attacking body and duelist have different physical IDs even for the same character.
+                if (attacker != null && recipient != null && attacker.SocialIdentity == recipient.SocialIdentity)
+                    damage = Math.Max(damage, 4000);
+                break;
+            default:
+                return damage;
+        }
+        return damage / (male ? 4 : 2);
+    }
+
+    internal static bool SetToyRange(Dictionary<string, List<string>> values)
+    {
+        // T1. Both hosts count distinct face-up names. Preserve the common intensity thresholds
+        // so 1-5 names yield 1/2/2/3/3 segments. The five finale actions have separate fixed budgets.
+        if (!values.TryGetValue("duelCounters", out var counts) || counts?.Count != 1
+            || !int.TryParse(counts[0], out int distinct) || distinct is < 1 or > 5) return false;
+        SetActionRange(values, "toySegments", distinct * 50);
+        return true;
+    }
+
+    static void SetActionRange(Dictionary<string, List<string>> values, string key, int intensity)
+    {
+        int segments = MindControlSegments(intensity);
+        values[key] = new List<string> { segments.ToString(), "0" };
+        values[key + "Repeat"] = new List<string> { (segments * 3).ToString() };
+    }
 
     internal static int MindControlPayout(int card, int intensity, int rank) =>
         intensity * 10 * (card == 79842 ? Math.Min(5, rank) + 1 : 1);
@@ -470,19 +881,28 @@ public static class EraDuelEvents
     }
 
     // Sample ERB random branches for EraIndecenturion (59792 Trudea End Phase) once per committed event.
-    static void IndecenturionBranch(int card, string trigger, Dictionary<string, List<Character_Trainable>> scopes,
-        Dictionary<string, List<string>> values)
+    static bool IndecenturionBranch(string trigger, Dictionary<string, List<Character_Trainable>> scopes,
+        Dictionary<string, List<string>> values, MistEra.Duels.EraDuelRoster roster)
     {
-        if (card != 59792 || trigger != "endPhase") return;
+        if (trigger != "endPhase") return true;
         bool hasOwner = scopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1 && owners[0] != null;
         bool hasSrc = scopes.TryGetValue("duelSource", out var srcs) && srcs?.Count == 1 && srcs[0] != null;
         bool pair = hasOwner && hasSrc && owners[0].SocialIdentity != srcs[0].SocialIdentity;
         bool hasPenis = hasOwner && owners[0].Body?.HasBodyTag("penis") == true;
-        var pool = new List<string>(4) { "masturbate" };
-        if (pair) pool.Add("kiss");
-        if (pair && hasPenis) { pool.Add("handjob"); pool.Add("oral"); }
+        if (!hasSrc) return false;
+        var pool = new List<string>(4);
+        if (roster?.HasDefinedActor(srcs[0]) ?? !srcs[0].SocialIdentity.isTemporaryActor) pool.Add("masturbate");
+        bool mouth = srcs[0].Body?.HasBodyTag("mouth") == true;
+        if (pair && mouth && owners[0].Body?.HasBodyTag("mouth") == true) pool.Add("kiss");
+        if (pair && hasPenis && srcs[0].Body?.HasBodyTag("arm") == true) pool.Add("handjob");
+        if (pair && hasPenis && mouth) pool.Add("oral");
+        if (pool.Count == 0) return false;
         values["indecenturionBranch"] = new List<string> { pool[UnityEngine.Random.Range(0, pool.Count)] };
+        return true;
     }
+
+    static void RollText(Dictionary<string, List<string>> values, string key, int count) =>
+        values[key] = new List<string> { UnityEngine.Random.Range(0, count).ToString() };
 
     // Sample 50/50 ERB branches for EraDogmarra once per committed event.
     static void DogmarraBranch(int card, string trigger, Dictionary<string, List<Character_Trainable>> scopes,
@@ -491,16 +911,22 @@ public static class EraDuelEvents
         bool HasPenis(string key) => scopes.TryGetValue(key, out var list) && list?.Count == 1
             && list[0]?.Body?.HasBodyTag("penis") == true;
         string pick = null;
+        bool SourceHas(string part) => scopes.TryGetValue("duelSource", out var srcs) && srcs?.Count == 1
+            && srcs[0]?.Body?.HasBodyTag(part) == true;
+        string Choose(string a, bool first, string b, bool second) =>
+            first && (!second || UnityEngine.Random.Range(0, 2) == 0) ? a : b;
         if (card == 39774 && trigger == "callPet")
-            pick = HasPenis("duelOwner") && UnityEngine.Random.Range(0, 2) == 1 ? "paizuri" : "caress";
+            pick = Choose("caress", true, "paizuri", HasPenis("duelOwner") && SourceHas("breast") && SourceHas("arm"));
         else if (card == 39775 && trigger == "knight")
-            pick = UnityEngine.Random.Range(0, 2) == 0 ? "oral" : "ride";
+            pick = Choose("oral", SourceHas("mouth"), "ride", SourceHas("vagina"));
         else if (card == 39776 && trigger == "convert")
             pick = UnityEngine.Random.Range(0, 2) == 0 ? "masturbate" : "squat";
         else if (card == 59774 && trigger == "endPhase")
         {
             if (!HasPenis("duelOwner")) pick = "kiss_caress";
-            else pick = UnityEngine.Random.Range(0, 2) == 0 ? "kiss_sex" : "service";
+            else pick = Choose("kiss_sex", SourceHas("vagina") || SourceHas("mouth") &&
+                scopes["duelOwner"][0].Body?.HasBodyTag("mouth") == true,
+                "service", SourceHas("mouth") || SourceHas("breast") && SourceHas("arm"));
         }
         else if (card == 99770 && trigger == "negate")
         {
@@ -509,6 +935,19 @@ public static class EraDuelEvents
                 && src[0].SocialIdentity != tgt[0].SocialIdentity && HasPenis("duelSource");
             pick = !paired ? "solo" : UnityEngine.Random.Range(0, 2) == 0 ? "oral" : "vaginal";
         }
+        if (card == 99771 && trigger == "inspect" && values.TryGetValue("duelCounters", out var counts)
+            && counts.Count == 1 && int.TryParse(counts[0], out int copies))
+            pick = copies >= 2 ? "all" : "hand";
+        if (card == 39776 && trigger == "convert") RollText(values, "albazTerm", 3);
+        if (card == 59774 && pick == "service") RollText(values, "quemTerm", 4);
+        if (card == 59775 && trigger == "endPhase_pet")
+        {
+            RollText(values, "ecclesiaOrder", 3);
+            // Independent noun and adverb draws, combined for localized word order.
+            int gesture = UnityEngine.Random.Range(0, 5) * 4 + UnityEngine.Random.Range(0, 4);
+            values["ecclesiaGesture"] = new List<string> { gesture.ToString() };
+        }
+        if (card == 59775 && trigger == "endPhase_master") RollText(values, "ecclesiaWish", 3);
         if (pick != null) values["dogmarraBranch"] = new List<string> { pick };
     }
 
@@ -521,6 +960,9 @@ public static class EraDuelEvents
             case (39901 or 39902, "revive"): Roll(1, 4, 2, 6); break;
             case (39902, "call"): Roll(1, 3, 2, 6); break;
             case (39903, "pulse"): Roll(1, 2, 2, 6); break;
+            case (39905, "defeated"):
+                values["mmHypnosisText"] = new List<string> { UnityEngine.Random.Range(0, 5).ToString() };
+                break;
             case (39906, "defeated"): Roll(1, 3, 2, 9); break;
             case (39907, "guard"): Roll(1, 2, 3, 6); Roll(3, 2, 4, 9); break;
             case (39907 or 39908 or 39909 or 39911, "conversion"): Roll(1, 4, 4, 9); break;
@@ -576,7 +1018,8 @@ public static class EraDuelEvents
     /// Completion can occur inline. A rejected event never invokes the callback.
     /// </summary>
     public static bool TryStart(Character_Trainable actor, Character_Trainable target, string commandId,
-        Action onCompleted = null, Action<string> onLine = null, Action<string> onDebug = null)
+        Action onCompleted = null, Action<string> onLine = null, Action<string> onDebug = null,
+        MistEra.Duels.EraDuelRoster roster = null)
     {
         if (actor == null || target == null || actor == target || actor.RefID == target.RefID ||
             string.IsNullOrEmpty(commandId) || !commandId.StartsWith("com_sex_", StringComparison.Ordinal))
@@ -596,7 +1039,7 @@ public static class EraDuelEvents
         if (definition == null || command == null || command.ActionPackageClass != "ActionPackage_Sex" ||
             command.ExitJobOnExecution || command.comTags.Contains("initSex")) return false;
 
-        var ev = new EventInstance(actor, EventId, "", immediateInit: false) { displayOverride = true };
+        var ev = CreateDuelEvent(actor, EventId, roster);
         ev.duelLine = onLine;
         ev.duelDebug = onDebug;
         ev.Targets["doer"] = new List<Character_Trainable> { actor };
@@ -621,7 +1064,8 @@ public static class EraDuelEvents
         Dictionary<string, List<Character_Trainable>> duelScopes,
         Dictionary<string, List<string>> appendStrings,
         Action onCompleted = null, Action<string> onLine = null, Action<string> onDebug = null,
-        bool allowSafeMode = false, MistEra.Duels.EraDuelRoster roster = null)
+        bool allowSafeMode = false, MistEra.Duels.EraDuelRoster roster = null,
+        Action onNephilimFightBack = null)
     {
         if (selfActor == null || duelScopes == null || appendStrings == null) return false;
         Character_Trainable birthActor = null;
@@ -638,8 +1082,56 @@ public static class EraDuelEvents
         if (appendStrings.TryGetValue("duelCardId", out var ids) && ids.Count > 0 && int.TryParse(ids[0], out int card)
             && appendStrings.TryGetValue("duelTrigger", out var triggers) && triggers.Count > 0)
         {
+            if (card == 59740 && triggers[0] == "reaction" &&
+                duelScopes.TryGetValue("duelTargets", out var saints) && saints.Count > 1)
+            {
+                // Each pairing must pass its own gate. Only an accepted event consumes the opening.
+                int index = 0;
+                bool Next(bool opened)
+                {
+                    while (index < saints.Count)
+                    {
+                        var scopes = new Dictionary<string, List<Character_Trainable>>(duelScopes)
+                        {
+                            ["duelTargets"] = new List<Character_Trainable> { saints[index++] }
+                        };
+                        var values = new Dictionary<string, List<string>>(appendStrings);
+                        if (opened) values["skipOpening"] = new List<string> { "1" };
+                        if (TryStartTrigger(selfActor, scopes, values, AdvanceSaint, onLine, onDebug, allowSafeMode, roster))
+                            return true;
+                    }
+                    return false;
+                }
+                void AdvanceSaint()
+                {
+                    if (!Next(true)) onCompleted?.Invoke();
+                }
+                return Next(false);
+            }
             if (!ResolveEligibility(card, triggers[0], duelScopes, roster, out string swarmStages)) return false;
+            if (card is >= 79640 and <= 79644 && triggers[0] != "break_duelist" && triggers[0] != "discard"
+                && !SetToyRange(appendStrings)) return false;
             recoveryKiss = card == 199631 && triggers[0] == "endPhase";
+            if ((card, triggers[0]) is (59530, "doll") or (59532, "torment") or (59535, "flame") or (79530, "slave_torment")
+                or (79651, "den"))
+            {
+                if (!appendStrings.TryGetValue("duelCounters", out var damage) || damage?.Count != 1
+                    || !int.TryParse(damage[0], out int amountDealt) || amountDealt <= 0) return false;
+                int intensity = amountDealt;
+                // S1-A applies only to the four ShadDOLL hits. Goblin Den shares the JSON keys
+                // and still uses raw damage. Never write the reduced value back to duelCounters.
+                if (card != 79651)
+                {
+                    var recipient = duelScopes["duelOpponent"][0];
+                    bool master = card == 59532 && appendStrings.TryGetValue("shadowScene", out var scene)
+                        && scene.Count == 1 && scene[0] == "master";
+                    duelScopes.TryGetValue("duelSource", out var sources);
+                    intensity = ShadowIntensity(card, amountDealt,
+                        MistEra.Duels.EraDuelRoster.ExactGender(recipient) == "Male", master,
+                        sources?.Count == 1 ? sources[0] : null, recipient);
+                }
+                SetActionRange(appendStrings, "damageSegments", intensity);
+            }
             if (IsMindControlCommand(card) || card is 59840 or 99737 or 79884 ||
                 card == 79885 && triggers[0] == "massage" || card == 199631 && triggers[0] == "direct")
             {
@@ -651,13 +1143,13 @@ public static class EraDuelEvents
                     bool broadcast = (count & 0x10000) != 0;
                     int amount = count & 0xffff;
                     if (broadcast) PendingBroadcast(appendStrings, amount);
-                    appendStrings["mcMain"] = MindControlRange(broadcast && triggers[0] == "room" ? amount / 20 : amount);
+                    SetActionRange(appendStrings, "mcMain", broadcast && triggers[0] == "room" ? amount / 20 : amount);
                 }
-                else if (card == 199631) appendStrings["mcMain"] = MindControlRange(count / 5);
+                else if (card == 199631) SetActionRange(appendStrings, "mcMain", count / 5);
                 else if (card == 79885)
                 {
                     int intensity = Math.Min(count & 0xffff, 300) * 10;
-                    appendStrings["mcMain"] = MindControlRange(intensity);
+                    SetActionRange(appendStrings, "mcMain", intensity);
                     // The fallback restores no stamina or energy, so the ERB fee uses its minimum.
                     if ((count & 0x20000) != 0)
                     {
@@ -666,21 +1158,22 @@ public static class EraDuelEvents
                     }
                     if ((count & 0x10000) != 0)
                     {
-                        appendStrings["mcChannel"] = MindControlRange(100);
+                        SetActionRange(appendStrings, "mcChannel", 100);
                         PendingBroadcast(appendStrings, MindControlPayout(card, intensity, 0));
                     }
                 }
-                else if (!IsMindControlCommand(card)) appendStrings["mcMain"] = MindControlRange(count * 50);
+                else if (!IsMindControlCommand(card)) SetActionRange(appendStrings, "mcMain", count * 50);
                 else if (!appendStrings.ContainsKey("mcContinuation"))
                 {
                     commandId = card;
                     commandUser = duelScopes["duelOwner"][0];
                     commandRank = commandUser.GetSkillLevel(MindControlSkill(card));
+                    CommandNarration(card, commandUser, commandRank, appendStrings);
                     channel = (count & 0x10000) != 0;
                     copies = count & 0xffff;
                     int sensitivity = card == 79847 ? commandUser.GetSkillLevel("skill_sensitivity_M") : 0;
                     commandIntensity = 50 * (commandRank + sensitivity + copies + 1);
-                    appendStrings["mcMain"] = MindControlRange(commandIntensity);
+                    SetActionRange(appendStrings, "mcMain", commandIntensity);
                 }
             }
             if (card is 199551 or 99550)
@@ -726,11 +1219,48 @@ public static class EraDuelEvents
                 birthActor = duelScopes[birthScope][0];
                 if (MistEra.Duels.EraDuelRoster.ExactGender(birthActor) is not ("Female" or "Futanari")) return false;
             }
-            if (card is 39774 or 39775 or 39776 or 59774 or 99770)
+            if (card is 39774 or 39775 or 39776 or 59774 or 59775 or 99770 or 99771)
                 DogmarraBranch(card, triggers[0], duelScopes, appendStrings);
-            if (card == 59792)
-                IndecenturionBranch(card, triggers[0], duelScopes, appendStrings);
+            if ((card, triggers[0]) is (66676, "levelTwo") or (79653, "rope"))
+            {
+                if (GoblinLowPride(duelScopes["duelTargets"][0]))
+                    appendStrings["goblinLowPride"] = new List<string> { "1" };
+                else appendStrings.Remove("goblinLowPride");
+            }
+            if ((card, triggers[0]) is (59655, "attach") or (79653, "rope"))
+            {
+                var rider = duelScopes["duelTargets"][0];
+                string identity = rider.baseTemplateID ?? rider.BaseID;
+                if (identity is "era_duel_1920" or "era_duel_1921" or "era_duel_1934")
+                    appendStrings["riderIdentity"] = new List<string> { identity };
+            }
+            if (card == 79693 && triggers[0] == "brand")
+            {
+                // ERB 79693 L145–165. Rolls 5–8 still perform the action in silence.
+                for (int round = 1; round <= 4; round++)
+                    RollText(appendStrings, "markReaction" + round, 9);
+            }
+            if (card == 59792 && !IndecenturionBranch(triggers[0], duelScopes, appendStrings, roster)) return false;
+            if (card == 39904 && triggers[0] == "laser")
+            {
+                if (duelScopes["duelTargets"][0].BaseID == "era_duel_2130")
+                    RollText(appendStrings, "voice", 20);
+                else
+                {
+                    RollText(appendStrings, "laserOpen", 3);
+                    int line = UnityEngine.Random.Range(0, 10) * 3 + UnityEngine.Random.Range(0, 3);
+                    appendStrings["laserA"] = new List<string> { line.ToString() };
+                    RollText(appendStrings, "laserB", 10);
+                    RollText(appendStrings, "laserC", 10);
+                }
+            }
             MachineRounds(card, triggers[0], appendStrings);
+            if (card == 39907 && triggers[0] == "restore"
+                && duelScopes.TryGetValue("duelOwner", out var masters) && masters?.Count == 1
+                && masters[0]?.Body?.HasBodyTag("penis") == true
+                && duelScopes["duelTargets"][0].Body?.HasBodyTag("vagina") == true
+                && duelScopes["duelTargets"][0].SocialIdentity != masters[0].SocialIdentity)
+                appendStrings["mmPossession"] = new List<string> { "yes" };
         }
 
         var control = scr_System_CentralControl.current;
@@ -742,8 +1272,11 @@ public static class EraDuelEvents
             campaign.FindInstanceByID(selfActor.RefID) != selfActor)
             return false;
 
-        var candidates = serializer.MasterList.Events.GetByTrigger(EventTrigger.OnDuelEffect);
-        if (candidates == null || candidates.Count == 0) return false;
+        string FirstValue(string key) =>
+            appendStrings.TryGetValue(key, out var values) && values != null && values.Count > 0 ? values[0] : "";
+        var candidates = serializer.MasterList.Events.GetDuelCandidates(FirstValue("duelCardId"), FirstValue("duelTrigger"));
+        EraDuelTiming.Mark("eligibility + lookup", candidates.Count);
+        if (candidates.Count == 0) return false;
 
         EventInstance best = null;
         int bestPriority = int.MinValue;
@@ -753,7 +1286,9 @@ public static class EraDuelEvents
             if (def == null) continue;
             if (best != null && def.priority < bestPriority) continue;
 
-            var ev = new EventInstance(selfActor, def.ID, "", immediateInit: false) { displayOverride = true };
+            // Rejected candidates were never queued. Clear must not flush logs or run callbacks.
+            var ev = CreateDuelEvent(selfActor, def.ID, roster);
+            ev.QuietDiscard = true;
             ev.duelLine = onLine;
             ev.duelDebug = onDebug;
             foreach (var kv in duelScopes)
@@ -776,6 +1311,18 @@ public static class EraDuelEvents
         }
 
         if (best == null) return false;
+        best.PromoteProbe();
+        EraDuelTiming.Mark("validated " + best.CurrentEventID);
+        if (onNephilimFightBack != null && best.CurrentEventID == "EraDuel_59532_torment")
+        {
+            var scene = best;
+            best.OnCompleted(() =>
+            {
+                if (scene.AppendStrings.TryGetValue("nephilimChoice", out var choice)
+                    && choice.Count == 1 && choice[0] == "fight")
+                    onNephilimFightBack();
+            });
+        }
         if (recoveryKiss)
         {
             var done = onCompleted;
@@ -825,7 +1372,16 @@ public static class EraDuelEvents
                         if (extra > 0)
                         {
                             extra--;
-                            next[action] = MindControlRange(commandIntensity * multiplier);
+                            if (commandId >= 79848)
+                            {
+                                next["mcFollow"] = new List<string> { action };
+                                if (action == "mcSelf") RollText(next, "mcFantasy", 3);
+                                if (action == "mcOral") RollText(next, "mcNoun", 2);
+                            }
+                            if (commandId == 79842 && commandRank >= 5 && extra == 0)
+                                next["mcLastExtra"] = new List<string> { "1" };
+                            if (commandId == 79845) RollText(next, "mcEnd", 2);
+                            SetActionRange(next, action, commandIntensity * multiplier);
                         }
                         else if (preview)
                         {
@@ -837,7 +1393,7 @@ public static class EraDuelEvents
                         else
                         {
                             channel = false;
-                            next["mcChannel"] = MindControlRange(100 * (commandId == 79842 ? multiplier + 1 : 1));
+                            SetActionRange(next, "mcChannel", 100 * (commandId == 79842 ? multiplier + 1 : 1));
                             PendingBroadcast(next, MindControlPayout(commandId, commandIntensity, commandRank));
                         }
                         if (TryStartTrigger(selfActor, duelScopes, next, Advance, onLine, onDebug, allowSafeMode, roster)) return;
@@ -872,6 +1428,7 @@ public static class EraDuelEvents
         }
         if (onCompleted != null) best.OnCompleted(onCompleted);
         if (!manager.StartEvent(best, false)) return false;
+        EraDuelTiming.Started(best);
         if (windArousal) roster?.ApplyWind(windActor);
         else if (windActor != null)
         {
@@ -888,9 +1445,13 @@ public static class EraDuelEvents
             seedbedActor.Skills.AddExperienceByID("experience_sex_A_expansion", awards.expansion);
             seedbedActor.Skills.AddExperienceByID("experience_sex_A_climax", awards.climax);
         }
+        EraDuelTiming.Mark("switch begin");
         campaign.ChangeCurrentViewMode(ViewMode.View_Logs);
-        manager.Run();
+        EraDuelTiming.Mark("switch returned");
+        using (EraDuelTiming.BeginRun(best)) manager.Run();
+        EraDuelTiming.Mark("event run returned");
         campaign.NotifyUpdate(false);
+        EraDuelTiming.Mark("notify update returned");
         return true;
     }
 }

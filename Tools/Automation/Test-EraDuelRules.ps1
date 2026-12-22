@@ -18,6 +18,24 @@ if ($a.Height -lt 150 -or $a.Height -gt 169 -or $a.traits_body_sex[0] -notin 'tr
     $a.traits[0] -ne 'trait_SelfEsteem_high' -or $a.initialInventory.Count -ne 6) { throw 'Explicit zero, traits or outfit failed' }
 $ctx.talent.Remove('121')
 if ((Get-Fixture).Contains('traits_body_sex')) { throw 'Missing talent became zero' }
+$sizes = @{
+    '-3' = 'none'
+    '-2' = 'AAA','AA'
+    '-1' = 'A','B'
+    '0' = 'C','D'
+    '1' = 'E','F','G'
+    '2' = 'H'
+    '3' = 'I'
+    '4' = 'J'
+    '5' = 'J'
+    '6' = 'J'
+}
+foreach ($tier in -3..6) {
+    $ctx.talent['121'] = $tier
+    $actual = (Get-Fixture).traits_body_sex
+    $expected = $sizes["$tier"] | ForEach-Object { "trait_Size_B_$_" }
+    if ($actual.Count -ne 1 -or $actual[0] -cnotin $expected) { throw "Wrong size for talent 121 = $tier ($actual)" }
+}
 $ctx.talent['121'] = 1
 $ctx.flag['420'] = 16700
 $b = Get-Fixture
@@ -120,6 +138,10 @@ foreach ($outfit in $a,$male) {
 $baseline = Get-Content "$root/Tools/Templates/EraDuelGenerated.json" -Raw | ConvertFrom-Json -AsHashtable
 foreach ($id in $baseline.Keys) {
     $file = Get-Content "$root/Data/FactionDefs/Others_nsfw/EraDuel/$id.json" -Raw | ConvertFrom-Json -AsHashtable
+    if ($id -in 'era_duel_2110','era_duel_6012' -and
+        ('trait_Size_B_I' -cnotin $baseline[$id].traits_body_sex -or 'trait_Size_B_I' -cnotin $file.Template.traits_body_sex)) {
+        throw "Missing tier 3 size for $id"
+    }
     if (!$file.Template.initialInventory.Count) { throw "Missing outfit for $id" }
     if ($file.Template['Weight'] -isnot [long] -or $file.Template.Weight -lt 1) { throw "Invalid weight for $id" }
     foreach ($key in $baseline[$id].Keys) {

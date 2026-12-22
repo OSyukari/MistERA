@@ -107,6 +107,48 @@ namespace MistEra.Duels
         // Slot count is stable even when one or more linked characters are absent.
         public int Count(int originalCardId) => Links(originalCardId)?.Length ?? 1;
 
+        // 59740 ERB L270–274. Keep the first deck representation for each saint,
+        // including secondary slots, but always perform the scene in source order.
+        static readonly string[] LubellionSaints =
+            { "era_duel_1880", "era_duel_1881", "era_duel_1882", "era_duel_1883", "era_duel_1888" };
+
+        internal (int code, int slot)[] LubellionSlots(IEnumerable<int> startingDeck)
+        {
+            var matches = new (int code, int slot)[LubellionSaints.Length];
+            foreach (int code in startingDeck)
+            {
+                if (code <= 0) continue;
+                var ids = Links(code);
+                for (int slot = 0; slot < (ids?.Length ?? 1); slot++)
+                {
+                    int key = ids == null ? CustomCards.BaseId(code) : ids[slot];
+                    int index = Array.IndexOf(LubellionSaints, EraDuelActors.Character(key));
+                    if (index >= 0 && matches[index].code == 0) matches[index] = (code, slot);
+                }
+            }
+            return matches;
+        }
+
+        internal void AddLubellionSaints(IEnumerable<int> startingDeck, List<Character_Trainable> targets)
+        {
+            foreach (var (code, slot) in LubellionSlots(startingDeck))
+            {
+                if (code == 0) continue;
+                var actor = UnnumberedActor(code, Resolve(code, slot));
+                if (actor != null && !targets.Contains(actor)) targets.Add(actor);
+            }
+        }
+
+        internal void AddLubellionSaints(List<CardsDB.CardInfo> deck, List<Character_Trainable> targets)
+        {
+            IEnumerable<int> StartingCodes()
+            {
+                foreach (var card in deck)
+                    if (card.copies > 0) yield return card.id;
+            }
+            AddLubellionSaints(StartingCodes(), targets);
+        }
+
         private static void MigrateSourceBindings(IEnumerable<CardsDB.CardInfo> cards,
             HashSet<int> slots, Dictionary<int, int> table)
         {
@@ -177,12 +219,85 @@ namespace MistEra.Duels
                     if (Participant(id) is Character_Trainable actor) yield return actor;
         }
 
+        // Use the campaign preload path. Each actor can have custom portraits, while
+        // global handlers and Spine data are shared with later physical copies.
+        public System.Collections.IEnumerator CacheDuelPortraits(Action<float, string> progress, Ocg.OcgDuelHost host = null)
+        {
+            var actors = new List<Character_Trainable>();
+            var seen = new HashSet<int>();
+            void Add(Character_Trainable actor)
+            {
+                if (actor != null && seen.Add(actor.RefID)) actors.Add(actor);
+            }
+
+            // Seat artwork uses the original even when the event runs on a practice copy.
+            for (int seat = 0; seat < 2; seat++)
+            {
+                Add(Find(DuelistId(seat)));
+                Add(ResolveDuelist(seat));
+            }
+            foreach (var actor in CardActors()) Add(actor);
+            if (bodies != null)
+                foreach (int id in bodies.Values)
+                {
+                    var body = Find(id);
+                    Add(body);
+                    // DuelIdentity is restored lazily after loading a save.
+                    if (body?.DuelSourceRef is int source) Add(Find(source));
+                }
+
+            // Raw tournament decks can have linked artwork without a roster assignment.
+            // Warm those shared handlers without spawning actors or changing bindings.
+            var templates = new List<string>();
+            if (host != null)
+            {
+                var known = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var actor in actors) known.Add(actor.PortraitManager.PortraitTemplateID);
+                for (int seat = 0; seat < 2; seat++)
+                    foreach (int code in host.InitialDeckCodes(seat))
+                    {
+                        if (code <= 0) continue;
+                        for (int slot = 0; slot < Count(code); slot++)
+                        {
+                            if (Resolve(code, slot) != null) continue;
+                            string template = EraDuelActors.Character(Identity(code, slot));
+                            if (!string.IsNullOrEmpty(template) && known.Add(template)) templates.Add(template);
+                        }
+                    }
+            }
+            double lastYield = UnityEngine.Time.realtimeSinceStartupAsDouble;
+            int total = actors.Count + templates.Count;
+            for (int i = 0; i < total; i++)
+            {
+                bool actorSlot = i < actors.Count;
+                var actor = actorSlot ? actors[i] : null;
+                if (actorSlot && actor == null) continue;
+                string template = actorSlot ? actor.PortraitManager.PortraitTemplateID : templates[i - actors.Count];
+                string name = actorSlot ? actor.CallName :
+                    scr_System_Serializer.current?.MasterList?.Character_Bases?.GetByID(template)?.FullName;
+                progress?.Invoke((float)i / total, name);
+                // Let the name render before synchronous handler creation. Batch warm entries on resume.
+                if (i == 0 || scr_System_CentralControl.current?.NeedsGlobalPortraitCache(template) == true ||
+                    UnityEngine.Time.realtimeSinceStartupAsDouble - lastYield >= 0.016)
+                {
+                    yield return null;
+                    lastYield = UnityEngine.Time.realtimeSinceStartupAsDouble;
+                }
+                if (!actorSlot) scr_System_CentralControl.current.GetGlobalPortraitHandlers(template);
+                else if (actor != null) yield return actor.PortraitManager.CacheInternal(actor);
+            }
+            progress?.Invoke(1f, null);
+        }
+
         private int DuelistId(int player)
         {
             if (player == 0) return firstDuelist;
             if (player == 1) return secondDuelist;
             throw new ArgumentOutOfRangeException(nameof(player));
         }
+
+        // The original seat IDs survive practice copies and projected card bodies.
+        internal bool HasPlayerDuelist => firstDuelist == 0 || secondDuelist == 0;
 
         public Character_Trainable ResolveDuelist(int player) => Participant(DuelistId(player));
 

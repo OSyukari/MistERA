@@ -390,6 +390,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 yield return null;
                 while (playbackHost != null) yield return null;
                 if (!PlaybackLive(host)) yield break;
+                EraDuelTiming.ContinueBot(host, "playback finished");
                 var settings = BoardCanvas.animationSettings;
                 for (float elapsed = 0; settings.Speed > 0 && elapsed < settings.botPause; )
                 {
@@ -404,6 +405,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 }
                 if (this == null || host != ocgHost || Session.TouchSuspended || !liveBoard || cardPage == null || !cardPage.activeInHierarchy) yield break;
                 // Medium bots plan the turn on a worker thread; the board keeps rendering while it thinks.
+                EraDuelTiming.ContinueBot(host, "bot planning begin");
                 host.BeginPlanning();
                 while (host.PlanPending || pausedBot == host)
                 {
@@ -412,8 +414,14 @@ public abstract partial class scr_Menu_DuelCanvas
                 }
                 if (Session.TouchSuspended || !PlaybackLive(host)) yield break;
                 int first = host.Log.Count;
-                host.Step();
-                PresentOcgStep(host, first);
+                EraDuelTiming.Begin("bot step", host);
+                try
+                {
+                    host.Step();
+                    EraDuelTiming.Mark("step returned");
+                    PresentOcgStep(host, first);
+                }
+                finally { EraDuelTiming.End(host.BotTurn ? host : null); }
                 while (playbackHost != null) yield return null;
             }
         }
@@ -436,7 +444,30 @@ public abstract partial class scr_Menu_DuelCanvas
         DrawOcgSidebar(host);
         BindPlaybackControls(host);
         BindMatchActions(host);
+        if (host.VictoryPending) BindVictory(host.FirstWinner, EndDuel, ContinueDuel);
+        else BoardCanvas.victoryOverlay.gameObject.SetActive(false);
         if (host.BotTurn && !ocgPacing && runner != null) runner.StartCoroutine(PaceOcgBot(host));
+    }
+
+    private void ContinueDuel()
+    {
+        var host = ocgHost;
+        if (host?.VictoryPending != true || Session.TouchSuspended || playbackHost != null) return;
+        BoardCanvas.victoryOverlay.gameObject.SetActive(false);
+        ClearBoardFocus();
+        int first = host.Log.Count;
+        host.ContinueAfterVictory();
+        PresentOcgStep(host, first);
+    }
+
+    private void BindVictory(int winner, Callback leave, Callback resume)
+    {
+        var board = BoardCanvas;
+        board.victoryOverlay.gameObject.SetActive(true);
+        board.victoryPanel.gameObject.SetActive(true);
+        BindLabel(null, board.victoryTitle, OcgResult(winner, null));
+        BindButton(null, board.victoryLeave, DuelText("victory_leave"), leave, DuelText("victory_end_hint"));
+        BindButton(null, board.victoryContinue, DuelText("victory_continue"), resume, DuelText("victory_continue_hint"));
     }
 
     private void BindMatchActions(OcgDuelHost host)
@@ -451,6 +482,8 @@ public abstract partial class scr_Menu_DuelCanvas
         if (host.Transient) board.matchBack.gameObject.SetActive(false);
         else BindButton(board.matchActionsRow, board.matchBack, DuelText("step_away"), StepAwayFromDuel, DuelText("step_away_hint"));
         if (host.Finished) BindButton(board.matchActionsRow, board.leave, DuelText("done"), EndDuel);
+        else if (host.FirstWinner >= 0)
+            BindButton(board.matchActionsRow, board.leave, DuelText("victory_end"), AskToSurrender, DuelText("victory_end_hint"));
         else if (host.Transient)
             BindButton(board.matchActionsRow, board.leave, DuelText("end_test"), AskToSurrender, DuelText("end_test_hint"));
         else BindButton(board.matchActionsRow, board.leave, DuelText("leave"), AskToSurrender, DuelText("leave_hint"));
@@ -982,10 +1015,17 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         var host = ocgHost;
         if (host == null || Session.TouchSuspended || playbackHost != null || !host.AwaitingHuman) return;
-        ClearBoardFocus();
-        int first = host.Log.Count;
-        host.Reply(reply);
-        PresentOcgStep(host, first);
+        EraDuelTiming.Begin("action click");
+        try
+        {
+            ClearBoardFocus();
+            int first = host.Log.Count;
+            EraDuelTiming.Mark("reply begin");
+            host.Reply(reply);
+            EraDuelTiming.Mark("reply returned");
+            PresentOcgStep(host, first);
+        }
+        finally { EraDuelTiming.End(host.BotTurn ? host : null); }
     }
 
     // ---- board ----
@@ -1002,6 +1042,14 @@ public abstract partial class scr_Menu_DuelCanvas
         board.openPhase.forbidNotify = changePhase == null;
         board.openPhase.Text.raycastTarget = changePhase != null;
         BindButton(board.phaseRow, board.openPhase, phase, changePhase, phase);
+    }
+
+    private static int OcgPickNumber(OcgPrompt prompt, int index, List<int> localPicks)
+    {
+        // Select/unselect replies immediately. The next prompt lists selected cards after candidates.
+        if (prompt.Kind == OcgPromptKind.SelectUnselect)
+            return index < prompt.Cards.Count ? 0 : index - prompt.Cards.Count + 1;
+        return localPicks.IndexOf(index) + 1;
     }
 
     private void DrawOcgBoard(bool popupOnly)
@@ -1187,8 +1235,7 @@ public abstract partial class scr_Menu_DuelCanvas
         int Number(int slot)
         {
             if (!pickSlots.TryGetValue(slot, out int index)) return 0;
-            int n = ocgPicks.IndexOf(index);
-            return n < 0 ? 0 : n + 1;
+            return OcgPickNumber(p, index, ocgPicks);
         }
         bool CanConfirm()
         {
@@ -1754,10 +1801,12 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         if (boardWindow == BoardWindow.Exit)
         {
-            bool test = ocgHost?.Transient == true;
-            AddRow(cmdMenu.commandsContent, DuelText(test ? "end_test" : "leave"));
-            BindButton(cmdMenu.commandsContent, cmdMenu.confirmLeaveButton, DuelText(test ? "end_test_confirm" : "confirm"),
-                EndDuel, DuelText(test ? "end_test_hint" : "leave_hint"));
+            bool won = host.FirstWinner >= 0;
+            bool test = host.Transient;
+            AddRow(cmdMenu.commandsContent, DuelText(won ? "victory_end" : test ? "end_test" : "leave"));
+            BindButton(cmdMenu.commandsContent, cmdMenu.confirmLeaveButton,
+                DuelText(won ? "victory_confirm" : test ? "end_test_confirm" : "confirm"),
+                EndDuel, DuelText(won ? "victory_end_hint" : test ? "end_test_hint" : "leave_hint"));
             cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, null);
             return;
         }

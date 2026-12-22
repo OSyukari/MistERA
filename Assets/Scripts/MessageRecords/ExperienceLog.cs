@@ -68,6 +68,7 @@ public class ExperienceLog
 
     public void Finalize(out DescriptionCollector desc, bool printMessage = true, bool printClimax = true, bool printStats = true)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Experience);
         TransferNumericTo(numericSink);
         desc = new DescriptionCollector();
 

@@ -451,6 +451,24 @@
                     "trait_displayname": "Holy",
                     "trait_score":0,
                     "trait_tooltip": "Has breast."
+                },
+                {
+                    "trait_ID": "trait_Size_B_I",
+                    "tags": ["bust_huge"],
+                    "promptTags_always":["gigantic breasts"],
+                    "promptTags":["nipples"],
+                    "trait_displayname": "I",
+                    "trait_score":0,
+                    "trait_tooltip": "I cup"
+                },
+                {
+                    "trait_ID": "trait_Size_B_J",
+                    "tags": ["bust_huge"],
+                    "promptTags_always":["gigantic breasts"],
+                    "promptTags":["nipples"],
+                    "trait_displayname": "J",
+                    "trait_score":0,
+                    "trait_tooltip": "J cup"
                 }
             ],
             "allowPopulate":false,
@@ -721,6 +739,8 @@
                 "trait_Size_B_F":"F",
                 "trait_Size_B_G":"G",
                 "trait_Size_B_H":"H",
+                "trait_Size_B_I":"I",
+                "trait_Size_B_J":"J",
 
                 "ui_tooltip_trait_size":"关于部位的尺寸设置：目前只实装了部位的从无到有的生成规则，还未实装部位的尺寸实际调整（也就是目前选部位多大没任何变化）",
 
@@ -809,6 +829,8 @@
                 "trait_Size_B_F":"F",
                 "trait_Size_B_G":"G",
                 "trait_Size_B_H":"H",
+                "trait_Size_B_I":"I",
+                "trait_Size_B_J":"J",
 
                 "ui_tooltip_trait_size":"Note on body part size settings: Currently only the boolean generation (existence) is implemented. Actual size adjustment is not yet implemented (selecting a size will not result in visual changes).",
 

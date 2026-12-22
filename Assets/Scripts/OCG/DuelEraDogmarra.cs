@@ -413,7 +413,7 @@ namespace MistEra.Duels
                     for (int i = 0; i < Count; i++)
                         if (Controller(i) == player && (Field(Zone(i)) || Zone(i) == Graveyard) &&
                             cards[i].card.name == stolen.card.name) link.bounces++;
-                    EmitEraTrigger(id, "inspect", player, -1, new[] { slot });
+                    EmitEraTrigger(id, "inspect", player, -1, new[] { slot }, counters: link.bounces);
                     break;
                 case InspectDeck:
                     if (!accept.HasValue) return false;

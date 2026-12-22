@@ -125,6 +125,7 @@ namespace MistEra.Duels
         EraDuelRoster roster => Save.roster;
         readonly DuelState state;
         readonly Queue<(int actor, int target, string command)> pending = new Queue<(int,int,string)>();
+        EraDuelEvents.ShadowHistory shadowHistory;
         readonly Queue<EraTrigger> pendingTriggers = new Queue<EraTrigger>();
         int revision;
         int? inspectingSeat;
@@ -781,6 +782,8 @@ namespace MistEra.Duels
                         var opponent = EventBody(-1 - (1 - trigger.ownerSeat));
                         var source = Actor(trigger.source);
                         var targets = ResolveActors(trigger.targets);
+                        if (trigger.cardId == 59740 && trigger.trigger == "reaction")
+                            roster.AddLubellionSaints(plannerDecks[trigger.ownerSeat].data, targets);
                         var females = ResolveActors(trigger.fieldFemales);
                         var males = ResolveActors(trigger.fieldMales);
                         var selfActor = source ?? owner ?? opponent ?? (targets.Count > 0 ? targets[0] : null);
@@ -821,6 +824,8 @@ namespace MistEra.Duels
                             ["duelCardName"] = new List<string> { cardName }
                         };
 
+                        if (opponent != null && !shadowHistory.Prepare(trigger.cardId, trigger.trigger, trigger.ownerSeat,
+                            trigger.counters, state.Turn, append)) continue;
                         var beforeClimax = new long[all.Count];
                         for (int i = 0; i < all.Count; i++)
                             beforeClimax[i] = all[i].Body != null ? all[i].Body.ClimaxOccurrenceCount : 0;
@@ -892,7 +897,7 @@ namespace MistEra.Duels
                     if (!EraDuelEvents.TryStart(actor, target, request.command, () => {
                         Busy = false;
                         Pump();
-                    }, line => Log(line), reason => Log(reason,true))) { Busy = false; Log(Word("Unavailable event"), true); }
+                    }, line => Log(line), reason => Log(reason,true), roster: roster)) { Busy = false; Log(Word("Unavailable event"), true); }
                 }
             }
             finally { pumping = false; }

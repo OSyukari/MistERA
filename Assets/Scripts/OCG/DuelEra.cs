@@ -242,7 +242,7 @@ namespace MistEra.Duels
             var source = sourceSlot >= 0 && sourceSlot < Count && sourceActor == EraActorId(sourceSlot)
                 ? SnapshotParticipant(sourceSlot) : new EraParticipant(sourceActor);
             EraParticipant[] targets;
-            if (targetActorOverrides != null && targetActorOverrides.Length > 0)
+            if (targetActorOverrides != null)
             {
                 targets = Array.ConvertAll(targetActorOverrides, id => new EraParticipant(id));
             }
@@ -294,7 +294,24 @@ namespace MistEra.Duels
             }
         }
 
-        internal void EraReactionsEnd()
+        private int DistinctSealedToys(int player)
+        {
+            int seen = 0, count = 0;
+            for (int i = 0; i < Count; i++)
+            {
+                var c = cards[i];
+                if (!c.up || c.player != player || (c.zone != CardZone.BackRow && c.zone != CardZone.Monster)) continue;
+                int id = c.card.id;
+                if (id is < 79640 or > 79644) continue;
+                int bit = 1 << (id - 79640);
+                if ((seen & bit) != 0) continue;
+                seen |= bit;
+                count++;
+            }
+            return count;
+        }
+
+        private void EraPhaseReactions(Phase phase)
         {
             if (eraTriggerSink == null) return;
             for (int i = 0; i < Count; i++)
@@ -303,6 +320,13 @@ namespace MistEra.Duels
                 if (!c.up || HasChange(i, Change.Silence)) continue;
                 int id = c.card.id;
                 int p = c.player;
+                if (id == CrimsonLubellion && c.zone == CardZone.Monster)
+                {
+                    // The host resolves the saints from the controller's starting deck.
+                    EmitEraTrigger(id, "reaction", p, i, targetActorOverrides: Array.Empty<int>());
+                    continue;
+                }
+                if (phase != Phase.End) continue;
                 if (c.zone == CardZone.Monster)
                 {
                     switch (id)
@@ -332,11 +356,6 @@ namespace MistEra.Duels
                             foreach (var eq in equipment)
                                 if (eq.host == i && ActiveEquipment(eq.equip) && EraGender(eq.equip) == "Female")
                                     EmitEraTrigger(39716, "living_parts", p, i, new[] { eq.equip });
-                            break;
-                        case 59740:
-                            for (int j = 0; j < Count; j++)
-                                if (Zone(j) == CardZone.Monster && Controller(j) != p && cards[j].up && EraGender(j) == "Female")
-                                { EmitEraTrigger(59740, "revive", p, i, new[] { j }); break; }
                             break;
                         case 59760:
                         case 59761:
@@ -371,11 +390,11 @@ namespace MistEra.Duels
                             break;
                         case 79630: EmitEraTrigger(79630, "no_panties", p, -1); break;
                         case 79631: EmitEraTrigger(79631, "forced_dance", p, -1); break;
-                        case 79640: EmitEraTrigger(79640, "gag", p, -1); break;
-                        case 79641: EmitEraTrigger(79641, "milker", p, -1); break;
-                        case 79642: EmitEraTrigger(79642, "clit_sucker", p, -1); break;
-                        case 79643: EmitEraTrigger(79643, "vibrator", p, -1); break;
-                        case 79644: EmitEraTrigger(79644, "anal_plug", p, -1); break;
+                        case 79640: EmitEraTrigger(id, "gag_pulse", p, counters: DistinctSealedToys(p)); break;
+                        case 79641: EmitEraTrigger(id, "milker_pulse", p, counters: DistinctSealedToys(p)); break;
+                        case 79642: EmitEraTrigger(id, "clit_sucker_pulse", p, counters: DistinctSealedToys(p)); break;
+                        case 79643: EmitEraTrigger(id, "vibrator_pulse", p, counters: DistinctSealedToys(p)); break;
+                        case 79644: EmitEraTrigger(id, "anal_plug_pulse", p, counters: DistinctSealedToys(p)); break;
                         case 79655: EmitEraTrigger(79655, "brainwash_alt", p, -1); break;
                         case 79673: EmitEraTrigger(79673, "futa_stone", p, -1); break;
                         case 79695: EmitEraTrigger(79695, "channel", p, -1); break;

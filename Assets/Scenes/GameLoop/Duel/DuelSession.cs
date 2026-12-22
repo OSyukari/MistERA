@@ -247,6 +247,7 @@ public sealed class DuelSession
 
     // Setup, test-hand and board canvases share this listener and queue for the
     // lifetime of the live host, even while a log or choice hides the board.
+    private EraDuelEvents.ShadowHistory shadowHistory;
     private OcgDuelHost ocgEventHost;
 
     private void AttachOcgEvents(OcgDuelHost host)
@@ -258,6 +259,7 @@ public sealed class DuelSession
             if (ocgEventHost.Duel != null) ocgEventHost.Duel.EraSource = null;
         }
         waitingOcgEvents.Clear();
+        shadowHistory = default;
         runningOcgEvent = false;
         ocgEventHost = host;
         if (host == null) return;
@@ -402,6 +404,7 @@ public sealed class DuelSession
     private void OnOcgStageNotified(string text, int seat, int[] values)
     {
         if (string.IsNullOrEmpty(text) || !text.StartsWith("duel:")) return;
+        EraDuelTiming.Notified(text);
         // A chain can emit multiple events before the player advances the first log.
         // Keep later snapshots inert until the prior AP has finished using its actors.
         waitingOcgEvents.Enqueue((text, seat, values, ocgEventHost.CopyEventCards()));
@@ -488,6 +491,7 @@ public sealed class DuelSession
         if (sep <= 5 || sep >= text.Length - 1) return;
         if (!int.TryParse(text.Substring(5, sep - 5), out int cardId)) return;
         string trigger = text.Substring(sep + 1);
+        EraDuelTiming.Mark("dispatch");
         var cm = scr_System_CampaignManager.current;
         if (cm == null) return;
 
@@ -538,6 +542,13 @@ public sealed class DuelSession
                 var t = ResolveCardActor(values[3 + i * 2 + 1]);
                 if (t != null && !targets.Contains(t)) targets.Add(t);
             }
+        }
+        if (cardId == 59740 && trigger == "reaction")
+        {
+            if ((uint)seat > 1 || duelRoster == null || source == null) return;
+            targets.Clear();
+            duelRoster.AddLubellionSaints(ocgEventHost.InitialDeckCodes(seat), targets);
+            if (targets.Count == 0) return;
         }
         var owner = seat >= 0 ? duelRoster?.DuelistBody(seat) : null;
         var opponent = seat >= 0 ? duelRoster?.DuelistBody(1 - seat) : null;
@@ -616,6 +627,13 @@ public sealed class DuelSession
             ["duelCounters"] = new List<string> { counters.ToString(System.Globalization.CultureInfo.InvariantCulture) },
             ["duelCardName"] = new List<string> { DuelNames.Card(cardId == 0 ? sourceCode : cardId, (cardId == 0 ? sourceCode : cardId).ToString(System.Globalization.CultureInfo.InvariantCulture)) }
         };
+        // A multi-recipient scene carries framing bits after its one owner/code pair.
+        if (targetCount == 1 && values.Length == 6 && trigger == "living_part")
+        {
+            if ((values[5] & 1) != 0) append["skipOpening"] = new List<string> { "1" };
+            if ((values[5] & 2) != 0) append["skipClosing"] = new List<string> { "1" };
+        }
+        if (opponent != null && !shadowHistory.Prepare(cardId, trigger, seat, counters, ocgEventHost.Duel.Turn, append)) return;
         if (cardId == 0 && trigger.StartsWith("mat_", System.StringComparison.Ordinal))
         {
             append["duelSummonKind"] = new List<string> { OcgSummonKindKey(counters) };
@@ -624,15 +642,25 @@ public sealed class DuelSession
         }
         var host = ocgEventHost;
         runningOcgEvent = true;
+        void FightBack()
+        {
+            if (host != ocgEventHost) return;
+            waitingOcgEvents.Clear();
+            // Resolve the seat occupant, not the physical card body. Practice uses its own copy.
+            if (!host.Transient) duelRoster.ResolveDuelist(0)?.Stats?.Stamina?.SetValue(0);
+            host.EndNephilimFight();
+        }
         void Finished()
         {
             if (host != ocgEventHost) return;
             runningOcgEvent = false;
             PumpOcgEvents();
         }
+        EraDuelTiming.Mark("participants ready");
         if (!EraDuelEvents.TryStartTrigger(selfActor, scopes, append, Finished, null,
             reason => Debug.LogWarning($"[OcgDuelTrigger skipped] card={cardId} trigger={trigger} source={source?.FirstName ?? "none"} targets={targets.Count}: {reason}"),
-            allowSafeMode: cardId == 0 && IsSfwMaterialTrigger(trigger), roster: duelRoster)) Finished();
+            allowSafeMode: cardId == 0 && IsSfwMaterialTrigger(trigger), roster: duelRoster,
+            onNephilimFightBack: cardId == 59532 && trigger == "torment" && seat == 1 ? FightBack : null)) Finished();
     }
 
     private static string OcgSummonKindKey(int kind)

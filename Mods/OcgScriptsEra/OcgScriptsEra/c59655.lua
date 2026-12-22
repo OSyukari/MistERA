@@ -102,6 +102,6 @@ function c59655.epop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,c59655.ssfilter,tp,LOCATION_DECK,0,1,1,nil)
 	if #g>0 and Duel.SendtoGrave(g,REASON_EFFECT)>0 and c:IsRelateToEffect(e) and c:IsFaceup() then
 		Era.AddXyzMaterial(c,tp,1)
-		Era.Trigger(c,"attach",c,0,Era.GoblinDoer(tp,c))
+		Era.Trigger(c,"attach",c,1,Era.GoblinDoer(tp,c))
 	end
 end

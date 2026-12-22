@@ -786,7 +786,9 @@ namespace MistEra.Duels
             LabrynthPhase(nextTurn);
             BlueArchivePhase(phase, nextTurn);
             if (hasEra) EraCrestsTick(phase, nextTurn);
-            if (hasEra && phase == Phase.End) { DogmarraEnd(); EraBrandedEnd(); GoblinEnd(); EraReactionsEnd(); }
+            if (hasEra && phase == Phase.End) { DogmarraEnd(); EraBrandedEnd(); GoblinEnd(); }
+            if (hasEra && (phase == Phase.End || phase == Phase.Battle || (phase == Phase.Main && secondMain)))
+                EraPhaseReactions(phase);
             RunMaintenance();
             RunScheduled();
         }

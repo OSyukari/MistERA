@@ -791,10 +791,16 @@ public class scr_System_CentralControl : MonoBehaviour
     /// </summary>
     [NonSerialized] public bool skipGlobalPortraitHandlers = false;
 
+    bool CanLoadGlobalPortraits(string templateID) =>
+        !string.IsNullOrEmpty(templateID) && !isSafeMode && !skipGlobalPortraitHandlers &&
+        !string.IsNullOrEmpty(scr_System_Serializer.current?.GlobalPortraitTemplateJson);
+
+    internal bool NeedsGlobalPortraitCache(string templateID) =>
+        CanLoadGlobalPortraits(templateID) && !globalPortraitHandlers.ContainsKey(templateID);
+
     public List<PortraitManager.CharaPortrait> GetGlobalPortraitHandlers(string templateID, bool generatedAssets = false)
     {
-        if (string.IsNullOrEmpty(templateID) || isSafeMode || skipGlobalPortraitHandlers
-            || string.IsNullOrEmpty(scr_System_Serializer.current?.GlobalPortraitTemplateJson)) return emptyGlobalPortraitHandlers;
+        if (!CanLoadGlobalPortraits(templateID)) return emptyGlobalPortraitHandlers;
         if (!globalPortraitHandlers.TryGetValue(templateID, out var lists))
         {
             lists = new[] { new List<PortraitManager.CharaPortrait>(), new List<PortraitManager.CharaPortrait>() };

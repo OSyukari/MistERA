@@ -1593,6 +1593,7 @@ public partial class scr_UpdateHandler : MonoBehaviour
     }
     protected void ExecuteEventCallbacks(bool autoResumeUpdate)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Callbacks);
         //Debug.Log($"ExecuteEventCallbacks count {eventCallbacks.Count}");
         bool log = scr_System_CentralControl.current.LogPrefs.DLog_Events;
         FlushCollectedLogs(true, true, false);

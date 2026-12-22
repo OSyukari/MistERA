@@ -65,6 +65,10 @@ namespace MistEra.Duels.Ocg
 
         public bool Finished { get; private set; }
         public int Winner { get; private set; } = -1;     // seat, 2 = draw, -1 = none yet
+        // An intercepted victory leaves the core live. Hold its next prompt until the player chooses.
+        public int FirstWinner { get; private set; } = -1;
+        bool nephilimFightBack;
+        public bool VictoryPending { get; private set; }
         public int WinReason { get; private set; }
         public string Error { get; private set; }         // set when the duel had to stop (stuck bot, engine error)
         public int Retries { get; private set; }          // core rejections of the current prompt
@@ -72,7 +76,7 @@ namespace MistEra.Duels.Ocg
         public bool HasPrompt { get; private set; }
         public byte[] PromptBytes => promptBytes;     // raw message of the current prompt (do not modify)
         public int PromptSeat => CoreToSeat(Prompt.Player);
-        public bool AwaitingHuman => !Finished && HasPrompt && !Bot[PromptSeat];
+        public bool AwaitingHuman => !Finished && !VictoryPending && HasPrompt && !Bot[PromptSeat];
 
         public event Action Changed;
         public event Action<OcgLogEntry> Logged;
@@ -97,6 +101,11 @@ namespace MistEra.Duels.Ocg
         readonly uint seed;
         readonly uint[][] mains, extras;
         internal int InitialDeckCount(int seat, bool extra) => (extra ? extras : mains)[seat].Length;
+        internal IEnumerable<int> InitialDeckCodes(int seat)
+        {
+            foreach (uint code in mains[seat]) yield return (int)code;
+            foreach (uint code in extras[seat]) yield return (int)code;
+        }
         // Set only by the live creation path. Restored hosts never replay their journal.
         internal bool OpeningPending;
         readonly int lp, startHand, drawCount;
@@ -162,7 +171,7 @@ namespace MistEra.Duels.Ocg
 
         public IReadOnlyList<int> TouchSnapshot(int seat, byte location, int sequence, bool refresh = false)
         {
-            if ((uint)seat > 1 || !HasPrompt || Finished || PlanPending || Duel.Handle == IntPtr.Zero) return null;
+            if ((uint)seat > 1 || !HasPrompt || Finished || VictoryPending || PlanPending || Duel.Handle == IntPtr.Zero) return null;
             var player = Board.Players[SeatToCore(seat)];
             var slots = location == OcgLocation.MZone ? player.MZone :
                 location == OcgLocation.SZone ? player.SZone : null;
@@ -356,9 +365,11 @@ namespace MistEra.Duels.Ocg
                 variants = CustomCards.Snapshot(mains, extras),
 #endif
                 replies = new List<OcgReply>(Replies),
+                firstWinner = FirstWinner, victoryPending = VictoryPending,
+                nephilimFightBack = nephilimFightBack,
                 debugOps = DebugOps.Count > 0 ? new List<OcgDebugOp>(DebugOps) : null,
                 eraLog = new List<int>(Duel.EraLog),
-                fingerprint = Finished ? 0 : board.Fingerprint(), coreBuild = OcgNative.BuildId,
+                fingerprint = Finished && !nephilimFightBack ? 0 : board.Fingerprint(), coreBuild = OcgNative.BuildId,
                 practice = Practice, opponentRefId = OpponentRefId, opponentName = OpponentName, firstModule = FirstModule, secondModule = SecondModule, art = Art
             };
         }
@@ -385,11 +396,15 @@ namespace MistEra.Duels.Ocg
             host.replay = null;
             host.replayDebug = null;
             bool same = host.Finished ? save.fingerprint == 0 : save.fingerprint == host.FingerprintNow();
+            if (save.firstWinner >= 0 && save.firstWinner != host.FirstWinner) same = false;
+            if (save.victoryPending && host.FirstWinner < 0) same = false;
             if (host.Error != null || !consumed || !same)
             {
                 host.RestoreFailed = true;
                 host.Finish(-1, 0, "restore");
             }
+            else if (save.nephilimFightBack) host.EndNephilimFight();
+            else host.VictoryPending = save.victoryPending && !host.Finished;
             host.Refresh();
             return host;
         }
@@ -482,7 +497,7 @@ namespace MistEra.Duels.Ocg
         // Boards that pace the bot call this, wait while PlanPending, then Step().
         public void BeginPlanning()
         {
-            if (Finished || !HasPrompt || !Bot[PromptSeat] || Level[PromptSeat] != OcgBotLevel.Medium) return;
+            if (!BotTurn || Level[PromptSeat] != OcgBotLevel.Medium) return;
             if (planTask != null || PlanMatches()) return;
             var save = CreateSave();
             var codes = new List<uint>(announceCodes);
@@ -565,7 +580,15 @@ namespace MistEra.Duels.Ocg
         public bool AutoPassEmptyChains = true;
 
         // The bot owes a main action (idle / battle command). Hosts that pace the bot call Step() after a pause.
-        public bool BotTurn => !Finished && HasPrompt && Bot[PromptSeat];
+        public bool BotTurn => !Finished && !VictoryPending && HasPrompt && Bot[PromptSeat];
+
+        public void ContinueAfterVictory()
+        {
+            if (!VictoryPending) return;
+            VictoryPending = false;
+            RunToPrompt();
+            Refresh();
+        }
 
         // Runs to the next stop without pacing: every bot action, until a human prompt or the end.
         public void Advance()
@@ -629,6 +652,7 @@ namespace MistEra.Duels.Ocg
                         Send(replay[replayPos++]);
                         continue;
                     }
+                    if (VictoryPending) return;
                     bool bot = Bot[PromptSeat];
                     if (!bot && AutoPassEmptyChains && Prompt.Kind == OcgPromptKind.SelectChain && Prompt.Activatable.Count == 0)
                     {
@@ -1139,7 +1163,22 @@ namespace MistEra.Duels.Ocg
                 case OcgMsg.LpUpdate:
                 case OcgMsg.PayLpCost:
                     Add(id, CoreToSeat(b[o + 1]), 0, (int)U32(b, o + 2)); break;
-                case OcgMsg.WinIntercepted: Add(id, CoreToSeat(b[o + 1]), 0, b[o + 2]); break;
+                case OcgMsg.WinIntercepted:
+                {
+                    if (FirstWinner >= 0) break;
+                    int seat = CoreToSeat(b[o + 1]);
+                    if (Dark && seat < 2)
+                    {
+                        FirstWinner = seat;
+                        VictoryPending = replay == null;
+                        // Card conditions must see the result before the next prompt, including on replay.
+                        const string name = "era_dark_duel_victory.lua";
+                        OcgLibrary.SetVirtualScript(name, "Duel.EraVictoryRecorded=true");
+                        if (!Duel.LoadScript(name)) { Finish(-1, 0, "victory script"); return; }
+                    }
+                    Add(id, seat, 0, b[o + 2]);
+                    break;
+                }
                 case OcgMsg.StageNotify:
                 {
                     string text = OcgStage.ReadNotify(b, o, out int player, notifyValues);
@@ -1185,10 +1224,20 @@ namespace MistEra.Duels.Ocg
             Logged?.Invoke(e);
         }
 
+        // MASTER is table seat zero regardless of which player took the first turn.
+        public void EndNephilimFight()
+        {
+            if (Finished) return;
+            nephilimFightBack = true;
+            Finish(FirstWinner >= 0 ? FirstWinner : 1, 0, null);
+            Refresh();
+        }
+
         void Finish(int winner, int reason, string error)
         {
             if (Finished) return;
             Finished = true;
+            VictoryPending = false;
             Winner = winner;
             WinReason = reason;
             Error = error;
@@ -1228,7 +1277,7 @@ namespace MistEra.Duels.Ocg
 
         public bool ApplyDebugOp(OcgDebugOp op)
         {
-            if (Finished) return false;
+            if (Finished || VictoryPending) return false;
             op.atReply = Replies.Count;
             if (!ExecuteDebugOpRaw(op)) return false;
             DebugOps.Add(op);

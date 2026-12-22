@@ -39,6 +39,11 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     public scr_SelectableText leave;
 
     [Header("Overlays")]
+    public RectTransform victoryOverlay;
+    public RectTransform victoryPanel;
+    public scr_HoverableText victoryTitle;
+    public scr_SelectableText victoryLeave;
+    public scr_SelectableText victoryContinue;
     public DuelAnimationSettings animationSettings;
     public RectTransform animationLayer;
 
@@ -91,6 +96,7 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
     // Explicitly sets initial panel visibility on first open regardless of prefab preview state.
     public void PrepareInitialVisibility()
     {
+        victoryOverlay.gameObject.SetActive(false);
         if (animationLayer != null) animationLayer.gameObject.SetActive(true);
         if (playbackSpeed != null) playbackSpeed.gameObject.SetActive(false);
         if (timingColumn != null) timingColumn.gameObject.SetActive(false);

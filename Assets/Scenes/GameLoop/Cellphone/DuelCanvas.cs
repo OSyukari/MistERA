@@ -163,6 +163,8 @@ public abstract partial class scr_Menu_DuelCanvas
                 cardCampaign.Observer_CurrentViewMode += OnCardView;
                 runner = new GameObject("Duel page controller").AddComponent<CardPageRunner>();
                 runner.onUpdate = () => {
+                    if (hoveredBoardPointer != null && hoveredBoardPointer.commandHover)
+                        hoveredBoardPointer.CheckCommandHover(Input.mousePosition);
                     if (!CatalogScrollFrozen())
                     {
                         long pump = BuilderClock();
@@ -1184,6 +1186,9 @@ public abstract partial class scr_Menu_DuelCanvas
         var entry = preplaced ?? TakeDirectTile(parent, liveBoard);
         var tile = entry.root;
         var input = entry.input;
+        // A redraw can replace the card in an active pooled tile without a pointer exit.
+        if (hoveredBoardPointer == input && (concealed || card == null || entry.card != card || input.boardSlot != boardSlot))
+            input.OnPointerExit(null);
         string zone = isSample ? "Sample" : null;
         input.click = click;
         input.board = liveBoard && preplaced == null ? this : null;
@@ -1324,11 +1329,7 @@ public abstract partial class scr_Menu_DuelCanvas
             input.hover = () =>
             {
                 hover?.Invoke();
-                if (input.board != null)
-                {
-                    hoveredBoardPointer = input;
-                    BoardCanvas?.cardInfo?.SetCardHovered(true);
-                }
+                input.BeginBoardHover();
                 if (!view.showCardTooltip) return;
                 var anchor = view.NameText;
                 handler.NotifyExit();
@@ -1341,20 +1342,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 }
                 else handler.NotifyHover(anchor, string.Join("\n", CardData(card, actor, liveName)));
             };
-            input.exit = () =>
-            {
-                handler.NotifyExit();
-                if (input.board != null && hoveredBoardPointer == input)
-                {
-                    hoveredBoardPointer = null;
-                    BoardCanvas?.cardInfo?.SetCardHovered(false);
-                }
-            };
-        }
-        else if (hoveredBoardPointer == input)
-        {
-            hoveredBoardPointer = null;
-            BoardCanvas?.cardInfo?.SetCardHovered(false);
+            input.exit = () => handler.NotifyExit();
         }
         // The full tile, including a label-only placeholder, comes forward in its original slot.
         if (tile.transform.parent.TryGetComponent<OpeningHandLayout>(out var deckLayout))
@@ -1395,19 +1383,52 @@ public abstract partial class scr_Menu_DuelCanvas
             coveredBy == null || !coveredBy.gameObject.activeInHierarchy ||
             !RectTransformUtility.RectangleContainsScreenPoint(coveredBy, point, camera);
         public bool hovering { get; private set; }
+        internal bool commandHover { get; private set; }
+        private Camera hoverCamera;
+        private bool UnderCommand(Vector2 position) =>
+            board != null && board.boardWindow == BoardWindow.Command && board.boardFocus == boardSlot &&
+            RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, position, hoverCamera);
+
+        internal void CheckCommandHover(Vector2 position)
+        {
+            if (commandHover && !UnderCommand(position)) EndBoardHover();
+        }
+
+        internal void BeginBoardHover()
+        {
+            if (board == null) return;
+            board.hoveredBoardPointer = this;
+            board.BoardCanvas?.cardInfo?.SetCardHovered(true);
+        }
+
+        internal void EndBoardHover()
+        {
+            commandHover = false;
+            if (board != null && board.hoveredBoardPointer == this)
+            {
+                board.hoveredBoardPointer = null;
+                board.BoardCanvas?.cardInfo?.SetCardHovered(false);
+            }
+        }
+
         public void OnPointerExit(PointerEventData e)
         {
             hovering = false;
+            // The floating command menu takes the raycast even if the mouse hasn't moved.
+            commandHover = e != null && UnderCommand(e.position);
             exit?.Invoke();
+            if (!commandHover) EndBoardHover();
         }
         private void OnDisable()
         {
-            if (hovering) OnPointerExit(null);
+            if (hovering || commandHover) OnPointerExit(null);
         }
         public System.Action<string> drop;
         public void OnPointerEnter(PointerEventData e)
         {
             if (board != null && board.playbackHost != null) return;
+            commandHover = false;
+            hoverCamera = e?.enterEventCamera;
             hovering = true;
             hover?.Invoke();
         }
@@ -1424,9 +1445,9 @@ public abstract partial class scr_Menu_DuelCanvas
                 else (board ?? GetComponentInParent<scr_Menu_DuelCanvas>())?.HandleRightClick(e);
                 return;
             }
-            // A preview-only card remains hovered until the pointer actually leaves.
             if (click == null && inspect == null) return;
-            OnPointerExit(e);
+            // Only non-board tiles end their hover as part of a click.
+            if (board == null) OnPointerExit(e);
             if (leftClick)
             {
                 if (board != null)

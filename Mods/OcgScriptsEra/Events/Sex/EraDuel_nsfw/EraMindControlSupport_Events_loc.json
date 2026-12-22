@@ -7,12 +7,22 @@
         "ed_79884_room_0": "噩梦之调教室的道具升起，$doer.firstname$被迫赤裸地在道具上反复深蹲。",
         "ed_99631_convert_0": "催眠装置将$doer.firstname$变为魔力源。$doer.firstname$跨坐在$receiver.firstname$身上，随着身体的起伏释放魔力。",
         "ed_99631_convert_solo_0": "催眠装置将$doer.firstname$变为魔力源，借由体内的刺激不断汲取魔力。",
-        "ed_179813_pulse_0": "魔力指示物增加，$doer.firstname$身上的淫纹随之跳动，一阵酥麻传遍全身。",
-        "ed_199631_endPhase_0": "轮到交接回合，$doer.firstname$主动与$receiver.firstname$深吻。",
-        "ed_199631_battle_0": "战斗阶段开始，$doer.firstname$跪在$receiver.firstname$面前，用口交代替问候。",
+        "ed_179813_pulse_0": "魔力指示物越积越多，$doer.firstname$身上的印记也跳得越来越快。",
         "ed_199631_direct_0": "直接攻击宣言响起，$doer.firstname$随即骑上$receiver.firstname$，双方都受到伤害。",
         "ed_199631_directRide_0": "催眠仍在持续，$doer.firstname$再次跨坐到$receiver.firstname$身上。",
-        "ed_199631_directSolo_0": "身体里的刺激并未停歇，$doer.firstname$在催眠下颤抖起来。"
+        "ed_199631_directSolo_0": "身体里的刺激并未停歇，$doer.firstname$在催眠下颤抖起来。",
+        "ed_199631_endPhase_L470": "「宣布回合结束时，按规则必须用缠绵的深吻把主动权交给对手」——",
+        "ed_199631_endPhase_L473": "$doer.firstname$遵守「规则」，水汪汪的眼睛注视着$receiver.firstname$，轻轻依偎了过来。",
+        "ed_199631_endPhase_L474": "$doer.firstname$搂住$receiver.firstname$的脖子，主动把嘴唇贴了上去。",
+        "ed_199631_endPhase_L476": "「嗯……嗯啾……♥舔……啾噗……♥啾噜、啾噜噜……♥♥♥」",
+        "ed_199631_endPhase_L478": "舌头交缠的深吻结束了，双唇分开时，嘴角牵出一缕银丝。",
+        "ed_199631_endPhase_L479": "$doer.firstname$神情迷醉，交出了回合，仿佛在说任你处置……",
+        "ed_199631_endPhase_L483": "这一番缠绵让双方都恢复了元气。",
+        "ed_199631_battle_L497": "「开始战斗阶段时，向对手的鸡巴大人问好才合乎礼仪」——",
+        "ed_199631_battle_L500": "遵从催眠植入的命令，$doer.firstname$恭恭敬敬地跪在$receiver.firstname$面前，",
+        "ed_199631_battle_L501": "在龟头上仔细地亲了一口，啾♥随即把肉棒含进嘴里。",
+        "ed_199631_battle_L502": "$doer.firstname$用舌头缠住肉棒，尽心吮吸，$receiver.firstname$的肉棒渐渐坚硬挺立。",
+        "ed_199631_battle_L503": "确认战斗准备就绪，$doer.firstname$心满意足地回去了。"
       },
       "en-us": {
         "ed_mc_support_payout": "AliVe♡Twin Channel viewing fee pending — $duelPayout$. No funds have been credited.",
@@ -20,12 +30,22 @@
         "ed_79884_room_0": "A device rises in the Training Room. $doer.firstname$ is forced to perform naked squats over it.",
         "ed_99631_convert_0": "The device turns $doer.firstname$ into a power source. Each movement as $doer.firstname$ rides $receiver.firstname$ releases more magic.",
         "ed_99631_convert_solo_0": "The device turns $doer.firstname$ into a power source, drawing magic through relentless internal stimulation.",
-        "ed_179813_pulse_0": "As the Spell Counters accumulate, the mark on $doer.firstname$ pulses, sending a shiver through their body.",
-        "ed_199631_endPhase_0": "To hand over the turn, $doer.firstname$ draws $receiver.firstname$ into a deep kiss.",
-        "ed_199631_battle_0": "As the Battle Phase begins, $doer.firstname$ kneels before $receiver.firstname$ and offers oral service as a greeting.",
+        "ed_179813_pulse_0": "With each Spell Counter, the mark on $doer.firstname$ pulses faster.",
         "ed_199631_direct_0": "A direct attack is declared. $doer.firstname$ mounts $receiver.firstname$, and both duelists take damage.",
         "ed_199631_directRide_0": "Still hypnotized, $doer.firstname$ mounts $receiver.firstname$ again.",
-        "ed_199631_directSolo_0": "The stimulation continues, leaving $doer.firstname$ trembling under hypnosis."
+        "ed_199631_directSolo_0": "The stimulation continues, leaving $doer.firstname$ trembling under hypnosis.",
+        "ed_199631_endPhase_L470": "“The rules say you must end your turn by passing control to your opponent with a long, wet kiss”—",
+        "ed_199631_endPhase_L473": "Obeying the “rules,” $doer.firstname$ gazes at $receiver.firstname$ with dewy eyes and gently presses close.",
+        "ed_199631_endPhase_L474": "$doer.firstname$ puts her arms around $receiver.firstname$’s neck and eagerly presses her lips to the duelist’s.",
+        "ed_199631_endPhase_L476": "“Mmh… mwah…♥ Lick… smack…♥ Slurp, slurrrp…♥♥♥”",
+        "ed_199631_endPhase_L478": "Their deep kiss ends. As their tongues untwine and their lips part, a silver thread stretches between their mouths.",
+        "ed_199631_endPhase_L479": "With a dreamy look, $doer.firstname$ yields the turn as if to say, “Do whatever you like with me…”",
+        "ed_199631_endPhase_L483": "The intimacy of the embrace restores them both.",
+        "ed_199631_battle_L497": "“At the start of the Battle Phase, it’s only polite to pay your respects to your opponent’s cock”—",
+        "ed_199631_battle_L500": "Obeying the command planted under hypnosis, $doer.firstname$ kneels reverently before $receiver.firstname$,",
+        "ed_199631_battle_L501": "places a careful kiss on the tip, mwah♥, and takes the shaft into her mouth.",
+        "ed_199631_battle_L502": "As $doer.firstname$ curls her tongue around the shaft and sucks devotedly, $receiver.firstname$’s cock stiffens to attention.",
+        "ed_199631_battle_L503": "Satisfied that everything is ready for battle, $doer.firstname$ returns to her place."
       }
     }
   }

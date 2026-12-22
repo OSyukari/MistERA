@@ -404,9 +404,6 @@ namespace MistEra.Duels
                 case DramaSendExtra:
                     if (!Move(slot, Graveyard, MoveReason.Move)) { link.previous = false; break; }
                     link.previous = Move(source, Monster, MoveReason.Summon, player, procedure: true);
-                    if (link.previous)
-                        EmitEraTrigger(CrimsonLubellion, "revive", player, source,
-                            sourceActorOverride: 1885, targetActorOverrides: new[] { 1880, 1881, 1882, 1883, 1888 });
                     break;
                 case GenerateAlbaz:
                 {

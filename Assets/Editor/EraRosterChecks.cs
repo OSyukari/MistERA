@@ -415,6 +415,75 @@ public sealed class EraRosterChecks
         Assert.AreEqual(0f, lust.UnclampedSeverity);
     }
 
+    static void CheckDuelKojo(GameObject host, EraDuelRoster seats, Character_Trainable source,
+        Character_Trainable opponent, Character_Trainable monster)
+    {
+        var priorUpdate = scr_UpdateHandler.current;
+        var priorTime = scr_System_Time.current;
+        var campaign = scr_System_CampaignManager.current;
+        int start = campaign.Logs.Count;
+        var received = new List<MessageLog>();
+        void Observe(MessageLog log, bool animate) => received.Add(log);
+        campaign.Observer_MessageLogs += Observe;
+        try
+        {
+            var update = scr_UpdateHandler.current = host.AddComponent<scr_UpdateHandler>();
+            scr_System_Time.current = host.AddComponent<scr_System_Time>();
+            const BindingFlags fields = BindingFlags.NonPublic | BindingFlags.Instance;
+            var portrait = typeof(Character_Trainable).GetField("Portrait", fields);
+            portrait.SetValue(opponent, new PortraitManager(opponent));
+            portrait.SetValue(monster, new PortraitManager(monster));
+            var callbacks = (List<Action>)typeof(scr_UpdateHandler).GetField("eventCallbacks", fields).GetValue(update);
+            var create = typeof(EraDuelEvents).GetMethod("CreateDuelEvent", BindingFlags.NonPublic | BindingFlags.Static);
+            var flush = typeof(EventInstance).GetMethod("FlushCollectLogsWithExperience", fields);
+            EventInstance Duel(EraDuelRoster roster) => (EventInstance)create.Invoke(null,
+                new object[] { source, "EraDuel_79884_squat", roster });
+            KojoCollector Line(Character_Trainable speaker) => new KojoCollector
+            {
+                selfRef = speaker.RefID, doerRef = speaker.RefID,
+                collect = new MessageCollect_KojoEntry(speaker.RefID) { message = "Reaction", selfPortraitTag = { "eraduel" } }
+            };
+            void Check(EventInstance ev, bool automatic)
+            {
+                received.Clear();
+                var messages = new MessageCollect();
+                messages.AddKojo(Line(opponent));
+                messages.AddKojoAfter(Line(monster));
+                var milestone = Line(opponent);
+                milestone.Visibility = VisibilityLevel.Global;
+                messages.AddMessage_After(milestone);
+                flush.Invoke(ev, new object[] { messages, source, null });
+                foreach (var callback in callbacks) callback();
+                callbacks.Clear();
+                Assert.AreEqual(3, received.Count);
+                int offset = 0;
+                foreach (var speaker in new[] { opponent, monster, opponent })
+                {
+                    var log = received[offset++];
+                    Assert.AreSame(speaker.PortraitManager, log.Display.PortraitRef);
+                    Assert.IsTrue(log.DisplaPortrait && log.WaitForPortrait);
+                    Assert.AreEqual(automatic, log.autoAnimate, "Unrelated lines suppress the portrait by default");
+                }
+            }
+
+            Check(Duel(seats), false);
+            var other = new EraDuelRoster();
+            other.BindDuelist(0, source.RefID);
+            other.BindDuelist(1, 0);
+            Check(Duel(other), false);
+            other.BindDuelist(1, opponent.RefID);
+            Check(Duel(other), true);
+            Check(new EventInstance(source, "", "", immediateInit: false) { displayOverride = true }, true);
+        }
+        finally
+        {
+            campaign.Observer_MessageLogs -= Observe;
+            campaign.Logs.RemoveRange(start, campaign.Logs.Count - start);
+            scr_UpdateHandler.current = priorUpdate;
+            scr_System_Time.current = priorTime;
+        }
+    }
+
     public static void Run()
     {
         const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
@@ -479,6 +548,7 @@ public sealed class EraRosterChecks
             var identity = typeof(Character_Trainable).GetField("DuelIdentity", fields);
             Assert.AreSame(playerBody, seatBody.Invoke(seats, new object[] { 0 }));
             Assert.AreSame(opponentBody, seatBody.Invoke(seats, new object[] { 1 }));
+            CheckDuelKojo(host, seats, second, opponentBody, playerCard);
             Assert.AreSame(playerCard, typeof(EraDuelRoster).GetMethod("PhysicalActor", fields)
                 .Invoke(seats, new object[] { 1, first }));
             Assert.AreSame(first, identity.GetValue(playerBody));

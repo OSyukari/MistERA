@@ -162,6 +162,158 @@ local function st(id,i,p) return Debug.AddCard(id,p or 0,p or 0,LOCATION_SZONE,i
         Play("st(79640) st(79641,1) st(79642,2) st(79643,3) st(79644,4)",79640,win:0x41);
     }
 
+    static OcgDuelHost DarkToyDuel(int firstSeat = 1)
+    {
+        Init();
+        uint[] toys = { 79640, 79641, 79642, 79643, 79644 };
+        var host = new OcgDuelHost(79640, new[] { toys, toys },
+            new[] { Array.Empty<uint>(), Array.Empty<uint>() }, firstSeat, false, false, dark:true);
+        host.Advance();
+        return host;
+    }
+
+    static void EquipAllFive(OcgDuelHost host)
+    {
+        for (int i = 0; i < 60 && host.AwaitingHuman; i++)
+        {
+            var p = host.Prompt;
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                int index = p.Activatable.FindIndex(a => a.Card.Location == OcgLocation.Hand);
+                if (index < 0)
+                {
+                    Assert.AreEqual(5, host.Board.Players[p.Player].SZone.Count(c => c != null));
+                    return;
+                }
+                host.Reply(p.Activate(index));
+            }
+            else if (p.Kind == OcgPromptKind.SelectChain) host.Reply(p.Pass());
+            else if (p.Kind == OcgPromptKind.SelectPlace) host.Reply(host.SuggestReply());
+            else Assert.Fail("Unexpected Toy prompt " + p.Kind);
+        }
+        Assert.Fail("Could not equip all five Toys. " + host.Error);
+    }
+
+    [Test] public static void DarkVictoryBoardOffersBothChoicesAndReplacesSurrender()
+    {
+        using var host = DarkToyDuel();
+        host.Reply(host.Prompt.EndPhase());
+        Assert.IsTrue(host.VictoryPending, host.Error);
+        DuelCanvasPrefabChecks.VerifyVictoryPanel(host);
+    }
+
+    [Test] public static void DeckOutDisablesOnlyTheVictoryEffectOfLaterToys()
+    {
+        using var host = DarkToyDuel();
+        host.Reply(host.Prompt.EndPhase());
+        Assert.IsTrue(host.VictoryPending, host.Error);
+        Assert.AreEqual(1, host.FirstWinner);
+        host.Bot[0] = true;
+        int before = host.Replies.Count;
+        Assert.IsFalse(host.BotTurn);
+        host.Step();
+        Assert.AreEqual(before, host.Replies.Count);
+        host.Bot[0] = false;
+        host.ContinueAfterVictory();
+        Assert.AreEqual(0, host.PromptSeat);
+        EquipAllFive(host);
+        Assert.IsFalse(host.Prompt.Activatable.Exists(a => a.Card.Code == 79640));
+    }
+
+    [TestCase(-1, 1)]
+    [TestCase(0, 0)]
+    [TestCase(1, 1)]
+    public static void NephilimFightEndsPlayAndKeepsDeclaredWinner(int declared, int expected)
+    {
+        using var host = DarkToyDuel(declared == 1 ? 1 : 0);
+        if (declared >= 0)
+        {
+            EquipAllFive(host);
+            host.Reply(host.Prompt.Activate(host.Prompt.Activatable.FindIndex(a => a.Card.Code == 79640)));
+            for (int i = 0; i < 4 && host.AwaitingHuman && host.Prompt.Kind == OcgPromptKind.SelectChain; i++)
+                host.Reply(host.Prompt.Pass());
+            Assert.IsTrue(host.VictoryPending, host.Error);
+            host.ContinueAfterVictory();
+        }
+        Assert.IsTrue(host.AwaitingHuman);
+        host.EndNephilimFight();
+        host.EndNephilimFight();
+        Assert.AreEqual(1, host.Log.Count(e => e.Kind == OcgMsg.Win));
+        using var restored = OcgDuelHost.Restore(host.CreateSave());
+        foreach (var duel in new[] { host, restored })
+        {
+            Assert.IsFalse(duel.RestoreFailed, duel.Error);
+            Assert.IsTrue(duel.Finished);
+            Assert.IsFalse(duel.VictoryPending || duel.AwaitingHuman);
+            Assert.AreEqual(declared, duel.FirstWinner);
+            Assert.AreEqual(expected, duel.Winner);
+        }
+    }
+
+    [Test] public static void DarkVictoryPausesOnceAndDisablesTheFinaleAcrossReloads()
+    {
+        using var host = DarkToyDuel();
+        int finales = 0;
+        host.StageNotified += (key, seat, args) => { if (key == "duel:79640:break_duelist") finales++; };
+        EquipAllFive(host);
+        int finale = host.Prompt.Activatable.FindIndex(a => a.Card.Code == 79640);
+        Assert.GreaterOrEqual(finale, 0);
+        host.Reply(host.Prompt.Activate(finale));
+        for (int i = 0; i < 4 && host.AwaitingHuman && host.Prompt.Kind == OcgPromptKind.SelectChain; i++)
+            host.Reply(host.Prompt.Pass());
+        Assert.IsTrue(host.VictoryPending, host.Error);
+        Assert.AreEqual(1, host.FirstWinner, "First player is table seat 1");
+        Assert.AreEqual(1, finales);
+        Assert.AreEqual(0x41, host.Log.Single(e => e.Kind == OcgMsg.WinIntercepted).Value);
+        int replies = host.Replies.Count;
+        host.Step();
+        host.Reply(host.Prompt.Pass());
+        Assert.AreEqual(replies, host.Replies.Count);
+
+        OcgDuelHost Reload(OcgDuelHost source) => OcgDuelHost.Restore(
+            Newtonsoft.Json.JsonConvert.DeserializeObject<OcgDuelSave>(
+                Newtonsoft.Json.JsonConvert.SerializeObject(source.CreateSave())));
+        using var pending = Reload(host);
+        Assert.IsFalse(pending.RestoreFailed, pending.Error);
+        Assert.IsTrue(pending.VictoryPending);
+        pending.ContinueAfterVictory();
+        void CheckContinued(OcgDuelHost duel)
+        {
+            Assert.IsFalse(duel.RestoreFailed, duel.Error);
+            Assert.IsFalse(duel.VictoryPending);
+            Assert.IsTrue(duel.AwaitingHuman);
+            Assert.AreEqual(1, duel.FirstWinner);
+            Assert.AreEqual(OcgPromptKind.IdleCommand, duel.Prompt.Kind);
+            Assert.AreEqual(5, duel.Board.Players[0].SZone.Count(c => c != null));
+            Assert.IsFalse(duel.Prompt.Activatable.Exists(a => a.Card.Code == 79640));
+        }
+        CheckContinued(pending);
+        using var resumed = Reload(pending);
+        CheckContinued(resumed);
+        // The opponent has no cards left to draw. Deck-out must not interrupt continued play.
+        resumed.Reply(resumed.Prompt.EndPhase());
+        Assert.AreEqual(0, resumed.PromptSeat);
+        Assert.IsTrue(resumed.AwaitingHuman, resumed.Error);
+        Assert.AreEqual(1, resumed.FirstWinner);
+        Assert.AreEqual(1, resumed.Log.Count(e => e.Kind == OcgMsg.WinIntercepted));
+    }
+
+    [TestCase(79640, "gag")]
+    [TestCase(79641, "milker")]
+    [TestCase(79642, "clit_sucker")]
+    [TestCase(79643, "vibrator")]
+    [TestCase(79644, "anal_plug")]
+    public static void EndPhaseUsesPulseInsteadOfEquipmentText(int id, string trigger)
+    {
+        Play($"st({id}) d(39607,1)", (uint)id, end:true, notice:$"duel:{id}:{trigger}_pulse", intensity:1);
+    }
+
+    [Test] public static void SealedToyPulseCountsDistinctNamesOnly()
+    {
+        Play("st(79640) st(79641,1) st(79641,2) st(79643,3) st(79644,4) d(39607,1)",
+            79640, end:true, notice:"duel:79640:gag_pulse", intensity:4);
+    }
+
     [Test] public static void PlayerEquipment79640()
     {
         var p = Play("h(79640)",79640,notice:"duel:79640:gag",intensity:1);
@@ -172,6 +324,13 @@ local function st(id,i,p) return Debug.AddCard(id,p or 0,p or 0,LOCATION_SZONE,i
     {
         var p = Play("h(79641)",79641,notice:"duel:79641:milker",intensity:1);
         Assert.IsTrue(p[0].SZone.Any(c => c?.Code == 79641));
+    }
+
+    [Test] public static void DiscardNarrationRequiresAnActualSelection()
+    {
+        var board = Play("st(79642,0,1) m(39609,0,1) h(39608) d(39607,1)", 79642,
+            end:true, notice:"duel:79642:discard");
+        Assert.IsTrue(board[0].Grave.Any(c => c.Code == 39608));
     }
 
     [Test] public static void PlayerEquipment79642()

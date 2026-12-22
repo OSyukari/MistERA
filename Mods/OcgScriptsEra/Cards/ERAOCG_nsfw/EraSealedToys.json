@@ -77,7 +77,7 @@
               "E.R.A"
             ],
             "archetype": "SealedToy",
-            "desc": "Equip to the opposing player from your Spell & Trap Zone. During either turn, if you control 5 different Toy Equips, you can destroy the opposing duelist and win the Duel.",
+            "desc": "Equip to the opposing player from your Spell & Trap Zone. During either turn, if you control 5 different Toy Equips and the Duel is still undecided, you can destroy the opposing duelist and win the Duel.",
             "abilities": [],
             "typeline": [
               "DuelistEquip"

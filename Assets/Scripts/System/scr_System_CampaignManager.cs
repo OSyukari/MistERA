@@ -861,7 +861,7 @@ public class scr_System_CampaignManager : MonoBehaviour
     /// <param name="record"></param>
     /// <param name="visible"></param>
     /// <param name="animate"></param>
-    public void AddLog(I_Records record, Character_Trainable visible,  bool animate = false, Dictionary<string, string> replaceStrings = null, UISpec displaySnapshot = null)
+    public void AddLog(I_Records record, Character_Trainable visible, bool animate = false, Dictionary<string, string> replaceStrings = null, UISpec displaySnapshot = null, bool playerDuel = false)
     {
         if (record == null) return;
         if (HiddenFromUnconsciousPlayer(record))
@@ -899,7 +899,7 @@ public class scr_System_CampaignManager : MonoBehaviour
             // RefID -1 no display
             // RefID -2 
             if (desc == null) return;
-            if (desc.VisibleTo(visible, null)) AddLog(desc, animate, desc.RightAlign(visible), "", replaceStrings);
+            if (desc.VisibleTo(visible, null)) AddLog(desc, animate, desc.RightAlign(playerDuel ? null : visible), "", replaceStrings);
             else
             {
                 List<string> dump = new List<string>();
@@ -1107,6 +1107,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         }
 
 
+        EraDuelTiming.Publishing(instance, log);
         Observer_MessageLogs?.Invoke(log, false);
     }
     /// <summary>
@@ -1136,6 +1137,7 @@ public class scr_System_CampaignManager : MonoBehaviour
             log = LogManager.AddLog(new Message_Question(portraitRef, question, parent, question));
         }
         if (log != null) log.Display.LoadDataFrom(spec);
+        EraDuelTiming.Publishing(parent, log);
         Observer_MessageLogs?.Invoke(log, !log.DisplaPortrait);
     }
     /// <summary>

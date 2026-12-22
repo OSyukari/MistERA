@@ -1310,6 +1310,7 @@ public class Job : IDisposable, I_Disposable
     /// <param name="ap"></param>
     public void CollectLogs(ActionPackage ap, MessageCollect m = null)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.CollectLogs);
         if (m == null) m = this.m;
         bool rightAlign = false;
         bool displayOngoing = false;

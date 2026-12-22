@@ -55,7 +55,7 @@
             "def": 2500,
             "level": 8,
             "eraGender": "Female",
-            "desc": "\"El Shaddoll Construct\" + 1 Ritual, Fusion, Synchro, Xyz, or Link Monster (or \"Shadow-Prison Bound Female Slave\")\n①: During the Battle Phase, your opponent cannot target \"Shaddoll\" cards you control with card effects.\n②: Inflicts piercing battle damage. During the Battle Phase, gains 500 ATK for each \"Shaddoll\" monster in your GY and banishment.\n③: During the turn this card is Fusion Summoned, it can make additional attacks during each Battle Phase up to the number of \"Shaddoll\" Spells/Traps with different names in your GY and banishment.\n④: When this card inflicts battle damage to an opponent duelist, inflict torment upon them.",
+            "desc": "\"El Shaddoll Construct\" + 1 Ritual, Fusion, Synchro, Xyz, or Link Monster (or \"Shadow-Prison Bound Female Slave\")\n①: During the Battle Phase, your opponent cannot target \"Shaddoll\" cards you control with card effects.\n②: Inflicts piercing battle damage. During the Battle Phase, gains 500 ATK for each \"Shaddoll\" monster in your GY and banishment.\n③: During the turn this card is Fusion Summoned, it can make additional attacks during each Battle Phase up to the number of \"Shaddoll\" Spells/Traps with different names in your GY and banishment.\n④: When this card inflicts battle damage to an opponent duelist, inflict torment upon them. If the victim is the player, they may beg for mercy and endure the torment or fight back and lose all current stamina. Fighting back ends the duel in defeat unless a winner has already been declared.",
             "recipe": {
               "kind": "Fusion"
             },

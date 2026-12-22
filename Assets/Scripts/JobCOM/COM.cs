@@ -1990,6 +1990,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
     /// <returns></returns>
     public ActionPackage MakePackage(Job job, List<int> doers, List<int> receivers, int masterRef, Room_Instance room = null)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.MakePackage);
         ActionPackage returnValue = null;
         Manageable.ProductionOrder pOrder = null;
         if (!isJobCOM || (job.FactionOwner != null && job.FactionOwner.FactionOwnerRoot.GetProductionOrder(job as Job_Furniture, out var xxx, out pOrder)))

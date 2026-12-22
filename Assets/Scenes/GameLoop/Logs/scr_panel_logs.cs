@@ -108,6 +108,7 @@ public class scr_panel_logs : scr_Menu, IPointerClickHandler, IScrollHandler
         var cm = scr_System_CampaignManager.current;
         if (cm.LogSection != 0) messageSections[msg] = new LogSectionStamp { section = cm.LogSection, isFlushStart = cm.LogSectionIsFlushStart };
         todo.Add(msg);
+        EraDuelTiming.Queued(msg, todo.Count);
         var immediate = automaticMessages.Contains(todo[0]) && !WaitingForInput && CanAutoContinue(todo[0], true) && !HeldByPlayerImage(todo[0]);
         UpdateAnimatingStatus();
         //Debug.Log($"onLogsAdd firstline? {firstLine} or animate? {animate} canAnimate? {canAnimate}");
@@ -1310,6 +1311,7 @@ public class scr_panel_logs : scr_Menu, IPointerClickHandler, IScrollHandler
         }
         else if (!current.displayed)
         {
+            EraDuelTiming.Drawing(current);
             if (skipping) last = current;
 
             // re-establish the authoritative display mode before this message draws, undoing any
@@ -1380,6 +1382,7 @@ public class scr_panel_logs : scr_Menu, IPointerClickHandler, IScrollHandler
                 while (current.canAnimate()) current.Animate();
         }
 
+        if (drawnNew) EraDuelTiming.Drawn(current);
         if (current.displayed && drawnNew && firstLine && !current.autoAnimate) firstLine = false;
 
         if (current.displayed && !current.canAnimate())

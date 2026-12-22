@@ -443,7 +443,7 @@ Debug.AddCard(15005145,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
         Assert.IsTrue(board.Players[0].Extra.Any(c => c.Code == 59791), "99693 ② returned 59791 Xyz to Extra Deck");
         var brand = hits.FirstOrDefault(h => h.Id == "duel:79693:brand");
         Assert.AreEqual("duel:79693:brand", brand.Id);
-        Assert.AreEqual(59792, brand.Doer, "79693 passed distinct monster 59792 as explicit doer");
+        Assert.AreEqual(79693, brand.Doer, "The Spell identifies the trigger source. The brand acts on its target alone.");
         Assert.AreEqual(15005145, brand.FirstTarget);
     }
 
@@ -492,7 +492,7 @@ Duel.RegisterEffect(e,0)");
         var primera = FindMZone(board.Players[0], 59791);
         Assert.IsNotNull(primera);
         Assert.AreEqual(1, primera.Overlay.Count, "99693 ① detached 1 Xyz Material");
-        Assert.IsTrue(hits.Any(h => h.Id == "duel:99693:tempt" && h.FirstTarget == 39653), "99693 ① fired tempt trigger");
+        Assert.IsFalse(hits.Any(h => h.Id == "duel:99693:tempt"), "99693 has no source action");
     }
 
     [Test]

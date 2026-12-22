@@ -3,105 +3,67 @@
     "list": [
       {
         "ID": "EraDuel_59530_doll",
+        "_comment": "S1-A. Raw damage selects Midrash's dialogue. EraDuelEvents.ShadowIntensity caps damage at 10000 before reducing the AP budget. Keep both damageSegments keys dynamic.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59530"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "doll"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59530"]},{"parameters":["appendStringEquals","duelTrigger","doll"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59530_doll_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_torture",
-                "apSegmentLines": [
-                  "",
-                  "ed_59530_doll_1",
-                  "ed_59530_doll_2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_torture",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"damage"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"damage","options":[{"option":"branch low","Results":[{"Type":"JumpToLabel","arguments":["","low"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","low"]}]},{"option":"branch medium","Results":[{"Type":"JumpToLabel","arguments":["","medium"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","medium"]}]},{"option":"branch high","Results":[{"Type":"JumpToLabel","arguments":["","high"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","high"]}]},{"option":"branch extreme","Results":[{"Type":"JumpToLabel","arguments":["","extreme"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","extreme"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"low","line":"ed_59530_doll_L383","nextEntryLabel":"L385","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L385","line":"ed_59530_doll_L385","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"medium","line":"ed_59530_doll_L389","nextEntryLabel":"L391","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L391","line":"ed_59530_doll_L391","nextEntryLabel":"L392","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L392","line":"ed_59530_doll_L392","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"high","line":"ed_59530_doll_L398","nextEntryLabel":"L399","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L399","line":"ed_59530_doll_L399","nextEntryLabel":"L400","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L400","line":"ed_59530_doll_L400","nextEntryLabel":"L404","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L404","line":"ed_59530_doll_L404","nextEntryLabel":"L405","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L405","line":"ed_59530_doll_L405","nextEntryLabel":"L406","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L406","line":"ed_59530_doll_L406","nextEntryLabel":"L409","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L409","line":"ed_59530_doll_L409","nextEntryLabel":"L410","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L410","line":"ed_59530_doll_L410","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"extreme","line":"ed_59530_doll_L421","nextEntryLabel":"L422","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L422","line":"ed_59530_doll_L422","nextEntryLabel":"L423","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L423","line":"ed_59530_doll_L423","nextEntryLabel":"L424","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L424","line":"ed_59530_doll_L424","nextEntryLabel":"L426","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L426","line":"ed_59530_doll_L426","nextEntryLabel":"L427","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L427","line":"ed_59530_doll_L427","nextEntryLabel":"L428","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L428","line":"ed_59530_doll_L428","nextEntryLabel":"L431","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L431","line":"ed_59530_doll_L431","nextEntryLabel":"L432","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L432","line":"ed_59530_doll_L432","nextEntryLabel":"L434","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L434","line":"ed_59530_doll_L434","nextEntryLabel":"L436","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L436","line":"ed_59530_doll_L436","nextEntryLabel":"L437","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L437","line":"ed_59530_doll_L437","nextEntryLabel":"L438","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L438","line":"ed_59530_doll_L438","nextEntryLabel":"L440","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L440","line":"ed_59530_doll_L440","nextEntryLabel":"L441","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L441","line":"ed_59530_doll_L441","nextEntryLabel":"L443","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L443","line":"ed_59530_doll_L443","nextEntryLabel":"L444","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L444","line":"ed_59530_doll_L444","nextEntryLabel":"L445","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L445","line":"ed_59530_doll_L445","nextEntryLabel":"L446","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L446","line":"ed_59530_doll_L446","nextEntryLabel":"L447","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L447","line":"ed_59530_doll_L447","nextEntryLabel":"L448","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L448","line":"ed_59530_doll_L448","nextEntryLabel":"L449","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L449","line":"ed_59530_doll_L449","nextEntryLabel":"L450","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L450","line":"ed_59530_doll_L450","nextEntryLabel":"L452","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L452","line":"ed_59530_doll_L452","nextEntryLabel":"L453","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L453","line":"ed_59530_doll_L453","nextEntryLabel":"L454","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L454","line":"ed_59530_doll_L454","nextEntryLabel":"L456","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L456","line":"ed_59530_doll_L456","nextEntryLabel":"L459","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L459","line":"ed_59530_doll_L459","nextEntryLabel":"L460","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L460","line":"ed_59530_doll_L460","nextEntryLabel":"L462","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L462","line":"ed_59530_doll_L462","nextEntryLabel":"L467","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L467","line":"ed_59530_doll_L467","nextEntryLabel":"L468","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L468","line":"ed_59530_doll_L468","nextEntryLabel":"L469","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L469","line":"ed_59530_doll_L469","nextEntryLabel":"L470","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L470","line":"ed_59530_doll_L470","nextEntryLabel":"L471","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L471","line":"ed_59530_doll_L471","nextEntryLabel":"L472","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L472","line":"ed_59530_doll_L472","nextEntryLabel":"L473","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L473","line":"ed_59530_doll_L473","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_torture","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_torture","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none","repeatKey":"damageSegmentsRepeat"}],"apSuccessLabel":"completed","apFailureLabel":"completed","apSegmentCountKey":"damageSegments"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -109,312 +71,188 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59530"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "reset"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "owner"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59530"]},{"parameters":["appendStringEquals","duelTrigger","reset"]}]},
+        "TargetValidators": [{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59530_reset_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_59530_reset_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "Results": [
-              {
-                "Type": "MindAlterCalmAndReduceBadwill",
-                "arguments": [
-                  "receiver",
-                  "owner",
-                  "50"
-                ]
-              },
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
-            ],
-            "nextEntryLabel": "completed"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59530_reset_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"line_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_1","line":"ed_59530_reset_1","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"MindAlterCalmAndReduceBadwill","arguments":["receiver","owner","50"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"completed","options":[{"option":"end","Results":[{"Type":"EventEnd","arguments":[]}]}]}
         ]
       },
       {
         "ID": "EraDuel_59532_torment",
+        "_comment": "S1-A and S2. Construct's MASTER route deliberately keeps full damage on Mercy and skips the AP on Fight Back. Only the ordinary route resets hits of 15000+ to 10000 before reduction. See EraDuelEvents.ShadowIntensity.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59532"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "torment"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59532"]},{"parameters":["appendStringEquals","duelTrigger","torment"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59532_torment_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_torture",
-                "apSegmentLines": [
-                  "",
-                  "ed_59532_torment_1",
-                  "ed_59532_torment_2",
-                  "ed_59532_torment_3"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_torture",
-                    "repeat": 12,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"damage"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"damage","options":[{"option":"branch low","Results":[{"Type":"JumpToLabel","arguments":["","low"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","low"]}]},{"option":"branch medium","Results":[{"Type":"JumpToLabel","arguments":["","medium"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","medium"]}]},{"option":"branch high","Results":[{"Type":"JumpToLabel","arguments":["","high"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","high"]}]},{"option":"branch master","Results":[{"Type":"JumpToLabel","arguments":["","master"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","master"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"low","line":"ed_59532_torment_L249","nextEntryLabel":"L253","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L253","line":"ed_59532_torment_L253","nextEntryLabel":"L256","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L256","line":"ed_59532_torment_L256","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"medium","line":"ed_59532_torment_L259","nextEntryLabel":"L260","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L260","line":"ed_59532_torment_L260","nextEntryLabel":"L264","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L264","line":"ed_59532_torment_L264","nextEntryLabel":"L266","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L266","line":"ed_59532_torment_L266","nextEntryLabel":"L267","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L267","line":"ed_59532_torment_L267","nextEntryLabel":"L270","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L270","line":"ed_59532_torment_L270","nextEntryLabel":"L272","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L272","line":"ed_59532_torment_L272","nextEntryLabel":"L274","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L274","line":"ed_59532_torment_L274","nextEntryLabel":"L276","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L276","line":"ed_59532_torment_L276","nextEntryLabel":"L277","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L277","line":"ed_59532_torment_L277","nextEntryLabel":"L278","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L278","line":"ed_59532_torment_L278","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"high","line":"ed_59532_torment_L285","nextEntryLabel":"L286","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L286","line":"ed_59532_torment_L286","nextEntryLabel":"L288","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L288","line":"ed_59532_torment_L288","nextEntryLabel":"L291","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L291","line":"ed_59532_torment_L291","nextEntryLabel":"L293","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L293","line":"ed_59532_torment_L293","nextEntryLabel":"L294","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L294","line":"ed_59532_torment_L294","nextEntryLabel":"L296","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L296","line":"ed_59532_torment_L296","nextEntryLabel":"L297","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L297","line":"ed_59532_torment_L297","nextEntryLabel":"L298","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L298","line":"ed_59532_torment_L298","nextEntryLabel":"L300","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L300","line":"ed_59532_torment_L300","nextEntryLabel":"L301","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L301","line":"ed_59532_torment_L301","nextEntryLabel":"L302","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L302","line":"ed_59532_torment_L302","nextEntryLabel":"L305","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L305","line":"ed_59532_torment_L305","nextEntryLabel":"L308","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L308","line":"ed_59532_torment_L308","nextEntryLabel":"L309","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L309","line":"ed_59532_torment_L309","nextEntryLabel":"L310","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L310","line":"ed_59532_torment_L310","nextEntryLabel":"L311","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L311","line":"ed_59532_torment_L311","nextEntryLabel":"L314","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L314","line":"ed_59532_torment_L314","nextEntryLabel":"L317","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L317","line":"ed_59532_torment_L317","nextEntryLabel":"L318","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L318","line":"ed_59532_torment_L318","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"master","line":"ed_59532_torment_L504","nextEntryLabel":"L506","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L506","line":"ed_59532_torment_L506","nextEntryLabel":"L507","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L507","line":"ed_59532_torment_L507","nextEntryLabel":"L509","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L509","line":"ed_59532_torment_L509","nextEntryLabel":"L510","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L510","line":"ed_59532_torment_L510","nextEntryLabel":"L511","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L511","line":"ed_59532_torment_L511","nextEntryLabel":"L513","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L513","line":"ed_59532_torment_L513","nextEntryLabel":"L514","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L514","line":"ed_59532_torment_L514","nextEntryLabel":"L515","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L515","line":"ed_59532_torment_L515","nextEntryLabel":"masterChoice","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Question, Assembly-CSharp","label":"masterChoice","question":"ed_59532_torment_choice","UISpec":{"portraitRefKey":"receiver"},"options":[{"option":"ed_59532_torment_L517","isDefaultCancel":true,"Results":[{"Type":"JumpToLabel","arguments":["","L523"]}]},{"option":"ed_59532_torment_L518","Results":[{"Type":"JumpToLabel","arguments":["","L569"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L523","line":"ed_59532_torment_L523","nextEntryLabel":"L524","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L524","line":"ed_59532_torment_L524","nextEntryLabel":"L525","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L525","line":"ed_59532_torment_L525","nextEntryLabel":"L526","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L526","line":"ed_59532_torment_L526","nextEntryLabel":"L527","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L527","line":"ed_59532_torment_L527","nextEntryLabel":"L530","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L530","line":"ed_59532_torment_L530","nextEntryLabel":"L532","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L532","line":"ed_59532_torment_L532","nextEntryLabel":"L533","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L533","line":"ed_59532_torment_L533","nextEntryLabel":"L534","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L534","line":"ed_59532_torment_L534","nextEntryLabel":"L535","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L535","line":"ed_59532_torment_L535","nextEntryLabel":"L536","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L536","line":"ed_59532_torment_L536","nextEntryLabel":"L537","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L537","line":"ed_59532_torment_L537","nextEntryLabel":"L539","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L539","line":"ed_59532_torment_L539","nextEntryLabel":"L541","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L541","line":"ed_59532_torment_L541","nextEntryLabel":"L542","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L542","line":"ed_59532_torment_L542","nextEntryLabel":"L543","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L543","line":"ed_59532_torment_L543","nextEntryLabel":"L544","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L544","line":"ed_59532_torment_L544","nextEntryLabel":"L545","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L545","line":"ed_59532_torment_L545","nextEntryLabel":"L546","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L546","line":"ed_59532_torment_L546","nextEntryLabel":"L547","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L547","line":"ed_59532_torment_L547","nextEntryLabel":"L551","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L551","line":"ed_59532_torment_L551","nextEntryLabel":"L554","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L554","line":"ed_59532_torment_L554","nextEntryLabel":"L555","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L555","line":"ed_59532_torment_L555","nextEntryLabel":"L556","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L556","line":"ed_59532_torment_L556","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_torture","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_torture","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none","repeatKey":"damageSegmentsRepeat"}],"apSuccessLabel":"completed","apFailureLabel":"completed","apSegmentCountKey":"damageSegments"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"nextEntryLabel":"aftermath"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"aftermath","options":[{"option":"mercy","self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","master"]}],"Results":[{"Type":"JumpToLabel","arguments":["","L561"]}]},{"option":"end","Results":[{"Type":"EventEnd","arguments":[]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L561","line":"ed_59532_torment_L561","nextEntryLabel":"L562","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L562","line":"ed_59532_torment_L562","nextEntryLabel":"L563","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L563","line":"ed_59532_torment_L563","nextEntryLabel":"L564","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L564","line":"ed_59532_torment_L564","nextEntryLabel":"L565","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L565","line":"ed_59532_torment_L565","nextEntryLabel":"L566","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L566","line":"ed_59532_torment_L566","isLast":true,"UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L569","line":"ed_59532_torment_L569","nextEntryLabel":"L570","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L570","line":"ed_59532_torment_L570","nextEntryLabel":"L571","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L571","line":"ed_59532_torment_L571","nextEntryLabel":"L572","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L572","line":"ed_59532_torment_L572","nextEntryLabel":"L573","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L573","line":"ed_59532_torment_L573","nextEntryLabel":"L574","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L574","line":"ed_59532_torment_L574","nextEntryLabel":"L576","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Question, Assembly-CSharp","label":"L576","question":"","UISpec":{"portraitRefKey":"receiver"},"options":[{"option":"ed_59532_torment_L576","isDefaultCancel":true,"Results":[{"Type":"JumpToLabel","arguments":["","L579"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L579","line":"ed_59532_torment_L579","nextEntryLabel":"L580","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L580","line":"ed_59532_torment_L580","nextEntryLabel":"L581","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L581","line":"ed_59532_torment_L581","nextEntryLabel":"L587","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L587","line":"ed_59532_torment_L587","Results":[{"Type":"SetAppendString","arguments":["nephilimChoice","fight"]}],"isLast":true,"UISpec":{"portraitRefKey":"receiver"}}
         ]
       },
       {
         "ID": "EraDuel_59535_flame",
+        "_comment": "S1-A. Raw damage selects Vestarna's dialogue. EraDuelEvents.ShadowIntensity caps damage at 10000 before reducing the AP budget. Keep both damageSegments keys dynamic.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59535"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "flame"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59535"]},{"parameters":["appendStringEquals","duelTrigger","flame"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59535_flame_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_torture",
-                "apSegmentLines": [
-                  "",
-                  "ed_59535_flame_1",
-                  "ed_59535_flame_2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_torture",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"damage"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"damage","options":[{"option":"branch low","Results":[{"Type":"JumpToLabel","arguments":["","low"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","low"]}]},{"option":"branch medium","Results":[{"Type":"JumpToLabel","arguments":["","medium"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","medium"]}]},{"option":"branch high","Results":[{"Type":"JumpToLabel","arguments":["","high"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","high"]}]},{"option":"branch extreme","Results":[{"Type":"JumpToLabel","arguments":["","extreme"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","shadowScene","extreme"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"low","line":"ed_59535_flame_L298","nextEntryLabel":"L300","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L300","line":"ed_59535_flame_L300","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"medium","line":"ed_59535_flame_L304","nextEntryLabel":"L306","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L306","line":"ed_59535_flame_L306","nextEntryLabel":"L307","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L307","line":"ed_59535_flame_L307","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"high","line":"ed_59535_flame_L313","nextEntryLabel":"L314","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L314","line":"ed_59535_flame_L314","nextEntryLabel":"L315","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L315","line":"ed_59535_flame_L315","nextEntryLabel":"L318","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L318","line":"ed_59535_flame_L318","nextEntryLabel":"L319","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L319","line":"ed_59535_flame_L319","nextEntryLabel":"L320","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L320","line":"ed_59535_flame_L320","nextEntryLabel":"L323","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L323","line":"ed_59535_flame_L323","nextEntryLabel":"L324","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L324","line":"ed_59535_flame_L324","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"extreme","line":"ed_59535_flame_L334","nextEntryLabel":"L335","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L335","line":"ed_59535_flame_L335","nextEntryLabel":"L336","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L336","line":"ed_59535_flame_L336","nextEntryLabel":"L337","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L337","line":"ed_59535_flame_L337","nextEntryLabel":"L339","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L339","line":"ed_59535_flame_L339","nextEntryLabel":"L340","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L340","line":"ed_59535_flame_L340","nextEntryLabel":"L341","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L341","line":"ed_59535_flame_L341","nextEntryLabel":"L344","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L344","line":"ed_59535_flame_L344","nextEntryLabel":"L345","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L345","line":"ed_59535_flame_L345","nextEntryLabel":"L347","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L347","line":"ed_59535_flame_L347","nextEntryLabel":"L348","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L348","line":"ed_59535_flame_L348","nextEntryLabel":"L350","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L350","line":"ed_59535_flame_L350","nextEntryLabel":"L351","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L351","line":"ed_59535_flame_L351","nextEntryLabel":"L352","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L352","line":"ed_59535_flame_L352","nextEntryLabel":"L353","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L353","line":"ed_59535_flame_L353","nextEntryLabel":"L355","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L355","line":"ed_59535_flame_L355","nextEntryLabel":"L356","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L356","line":"ed_59535_flame_L356","nextEntryLabel":"L357","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L357","line":"ed_59535_flame_L357","nextEntryLabel":"L359","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L359","line":"ed_59535_flame_L359","nextEntryLabel":"L360","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L360","line":"ed_59535_flame_L360","nextEntryLabel":"L361","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L361","line":"ed_59535_flame_L361","nextEntryLabel":"L362","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L362","line":"ed_59535_flame_L362","nextEntryLabel":"L363","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L363","line":"ed_59535_flame_L363","nextEntryLabel":"L365","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L365","line":"ed_59535_flame_L365","nextEntryLabel":"L366","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L366","line":"ed_59535_flame_L366","nextEntryLabel":"L367","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L367","line":"ed_59535_flame_L367","nextEntryLabel":"L369","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L369","line":"ed_59535_flame_L369","nextEntryLabel":"L370","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L370","line":"ed_59535_flame_L370","nextEntryLabel":"L371","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L371","line":"ed_59535_flame_L371","nextEntryLabel":"L372","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L372","line":"ed_59535_flame_L372","nextEntryLabel":"L373","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L373","line":"ed_59535_flame_L373","nextEntryLabel":"L374","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L374","line":"ed_59535_flame_L374","nextEntryLabel":"L375","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L375","line":"ed_59535_flame_L375","nextEntryLabel":"L376","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L376","line":"ed_59535_flame_L376","nextEntryLabel":"L377","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L377","line":"ed_59535_flame_L377","nextEntryLabel":"L378","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L378","line":"ed_59535_flame_L378","nextEntryLabel":"L379","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L379","line":"ed_59535_flame_L379","nextEntryLabel":"L380","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L380","line":"ed_59535_flame_L380","nextEntryLabel":"L381","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L381","line":"ed_59535_flame_L381","nextEntryLabel":"L382","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L382","line":"ed_59535_flame_L382","nextEntryLabel":"L386","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L386","line":"ed_59535_flame_L386","nextEntryLabel":"L387","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L387","line":"ed_59535_flame_L387","nextEntryLabel":"L388","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L388","line":"ed_59535_flame_L388","nextEntryLabel":"L389","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L389","line":"ed_59535_flame_L389","nextEntryLabel":"L390","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L390","line":"ed_59535_flame_L390","nextEntryLabel":"L391","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L391","line":"ed_59535_flame_L391","nextEntryLabel":"L392","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L392","line":"ed_59535_flame_L392","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_torture","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_torture","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none","repeatKey":"damageSegmentsRepeat"}],"apSuccessLabel":"completed","apFailureLabel":"completed","apSegmentCountKey":"damageSegments"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -422,104 +260,12 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59535"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "heal"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "owner"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOwner"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59535"]},{"parameters":["appendStringEquals","duelTrigger","heal"]}]},
+        "TargetValidators": [{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59535_heal_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_59535_heal_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "Results": [
-              {
-                "Type": "RecoverStaminaAndEnergy",
-                "arguments": [
-                  "owner",
-                  "receiver"
-                ]
-              },
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
-            ],
-            "nextEntryLabel": "completed"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59535_heal_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"line_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_1","line":"ed_59535_heal_1","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"RecoverStaminaAndEnergy","arguments":["owner","receiver"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"completed","options":[{"option":"end","Results":[{"Type":"EventEnd","arguments":[]}]}]}
         ]
       },
       {
@@ -527,205 +273,26 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79530"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "pulsate"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79530"]},{"parameters":["appendStringEquals","duelTrigger","pulsate"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_79530_pulsate_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_restraint_expose",
-                "apSegmentLines": [
-                  "",
-                  "ed_79530_pulsate_1",
-                  "ed_79530_pulsate_2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_restraint_expose",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79530_pulsate_L646","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_79530_slave_torment",
+        "_comment": "S1-A. Only an attacker representing the opposing duelist triggers Pulsate's 4000 minimum before reduction. EraDuelEvents.ShadowIntensity compares social identities across duel bodies. This rule only applies to battle damage.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79530"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "slave_torment"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79530"]},{"parameters":["appendStringEquals","duelTrigger","slave_torment"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_79530_st_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_torture",
-                "apSegmentLines": [
-                  "",
-                  "ed_79530_st_1",
-                  "ed_79530_st_2"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_torture",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79530_st_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_torture","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_torture","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none","repeatKey":"damageSegmentsRepeat"}],"apSuccessLabel":"completed","apFailureLabel":"completed","apSegmentCountKey":"damageSegments"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -733,101 +300,12 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79530"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "reaction"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79530"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_79530_react_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_eraduel_restraint_expose",
-                "apSegmentLines": [
-                  "",
-                  "ed_79530_react_1"
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "receiver",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_restraint_expose",
-                    "repeat": 6,
-                    "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "completed",
-            "options": [
-              {
-                "option": "end",
-                "Results": [
-                  {
-                    "Type": "EventEnd",
-                    "arguments": []
-                  }
-                ]
-              }
-            ]
-          }
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79530_reaction_L680","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       }
     ]

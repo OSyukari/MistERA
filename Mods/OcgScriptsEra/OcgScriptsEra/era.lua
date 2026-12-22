@@ -330,8 +330,12 @@ function mia.powerCell(tc)
 end
 function mia.drain(c,tp)
 	local cells=Duel.GetMatchingGroup(mia.powerCell,tp,0,LOCATION_REMOVED,nil)
-	for cell in aux.Next(cells) do
-		if Era.OriginCode(cell)~=39760 then Era.Trigger(c,"living_part",cell,200,cell) end
+	local actors=cells:Filter(function(tc) return Era.OriginCode(tc)~=39760 end,nil)
+	local index=0
+	for cell in aux.Next(actors) do
+		index=index+1
+		local frame=(index>1 and 1 or 0)+(index<#actors and 2 or 0)
+		Era.Trigger(c,"living_part",cell,200,cell,tp,frame)
 	end
 end
 function mia.awake(e)
@@ -530,6 +534,13 @@ do
 	end
 end
 
+-- The duel session resolves the saints from the controller's deck, not the revival materials.
+function Era.LubellionReaction(c)
+	if c and c:GetOriginalCode()==59740 and c:IsFaceup() and c:IsLocation(LOCATION_MZONE) and not c:IsDisabled() then
+		Era.Trigger(c,"reaction",nil,0,c)
+	end
+end
+
 Era.Toys={}
 do
 	local T=Era.Toys
@@ -548,6 +559,7 @@ do
 		end,e:GetHandlerPlayer(),LOCATION_MZONE,0,1,nil)
 	end
 	local events={"gag","milker","clit_sucker","vibrator","anal_plug"}
+	local pulses={"gag_pulse","milker_pulse","clit_sucker_pulse","vibrator_pulse","anal_plug_pulse"}
 	function T.react(c,phase)
 		if not c:IsFaceup() or not c:IsLocation(LOCATION_ONFIELD) or c:IsDisabled() then return end
 		local tp=c:GetControler()
@@ -558,7 +570,8 @@ do
 				return tc:IsCode(39607) and tc:IsFaceup() and not tc:IsDisabled()
 			end,tp,LOCATION_MZONE,0,nil)
 		end
-		for i=1,copies do Era.Trigger(c,events[c:GetOriginalCode()-79639],nil,n) end
+		local trigger=(phase and pulses or events)[c:GetOriginalCode()-79639]
+		for i=1,copies do Era.Trigger(c,trigger,nil,n) end
 	end
 	function T.init(c)
 		local a=Effect.CreateEffect(c)
@@ -588,7 +601,18 @@ do
 			if chk==0 then return true end
 			c:RegisterFlagEffect(c:GetOriginalCode(),RESET_EVENT+RESETS_STANDARD+RESET_MSCHANGE,0,1)
 		end)
-		e:SetOperation(operation)
+		e:SetOperation(function(e,tp,...)
+			-- 79642–44 call CARD_REACTION_EFFECT before the discard or negation.
+			-- Only 79642 requires an opponent other than MASTER.
+			local master=EraMasterPlayer or 0
+			if Era.DuelistCode(1-tp)>0 and (c:GetOriginalCode()~=79642 or 1-tp~=master) then
+				for side=0,1 do
+					local player=side==0 and master or 1-master
+					for seq=0,6 do Era.LubellionReaction(Duel.GetFieldCard(player,LOCATION_MZONE,seq)) end
+				end
+			end
+			operation(e,tp,...)
+		end)
 		c:RegisterEffect(e)
 	end
 	function T.searchable(c,except)
@@ -2476,7 +2500,7 @@ end
 ---Duel event for the existing EraDuel events (Data/Events/.../EraDuel_*_Events.json, trigger OnDuelEffect, keyed by
 ---duelCardId + duelTrigger). Unity resolves the characters from (owner, code) and runs the event on committed moves.
 ---Notify id "duel:<cardId>:<trigger>", params: owner seat, source code (doer or c), counters, target count, (owner, code) pairs.
-function Era.Trigger(c,trigger,targets,counters,doer,tp)
+function Era.Trigger(c,trigger,targets,counters,doer,tp,frame)
 	tp=tp or c:GetControler()
 	local src=doer or c
 	local list={}
@@ -2489,6 +2513,8 @@ function Era.Trigger(c,trigger,targets,counters,doer,tp)
 		params[#params+1]=Era.OriginOwner(list[i])
 		params[#params+1]=Era.OriginCode(list[i])
 	end
+	-- Optional framing bits after the unchanged target pairs. 1 skips the opening, 2 the closing.
+	if frame and frame~=0 then params[#params+1]=frame end
 	Era.NotifyCards(tp,src,list)
 	Stage.Notify("duel:"..c:GetOriginalCode()..":"..trigger,tp,table.unpack(params))
 end

@@ -300,6 +300,7 @@ public class Character_Relationship
 
     protected void CheckMaintainRelationship()
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.MaintainRelationship);
         if (RelationshipCooldown > 0 || !CanCheckNaturalRelationship()) return;
         if (this.Relationship_Personal != null && this.Relationship_Personal.CanMaintain(this, !isA_Personal))
         {

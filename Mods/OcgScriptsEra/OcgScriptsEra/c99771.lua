@@ -42,14 +42,15 @@ function c99771.activate(e,tp,eg,ep,ev,re,r,rp)
 		Duel.ConfirmCards(tp,hg)
 		Duel.ShuffleHand(1-tp)
 	end
-	if Duel.IsExistingMatchingCard(Card.IsCode,tp,LOCATION_MZONE+LOCATION_GRAVE,0,2,nil,code) then
+	local copies=Duel.GetMatchingGroupCount(Card.IsCode,tp,LOCATION_MZONE+LOCATION_GRAVE,0,nil,code)
+	if copies>=2 then
 		local dg=Duel.GetFieldGroup(tp,0,LOCATION_DECK)
 		if #dg>0 then
 			Duel.ConfirmCards(tp,dg)
 			Duel.ShuffleDeck(1-tp)
 		end
 	end
-	Era.Trigger(c,"inspect",copy,0,c)
+	Era.Trigger(c,"inspect",copy,copies,c)
 end
 function c99771.thcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()

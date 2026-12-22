@@ -31,6 +31,7 @@ public class OcgDogmatikaBrandedChecks
         string ocgDir = Path.Combine(data, "Cards", "OCG");
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(nsfwDir, "EraDogmarra.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(nsfwDir, "EraBranded.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(nsfwDir, "EraSealedToys.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(origDir, "EraOriginalBranded.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(ocgDir, "Dogmatika.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(ocgDir, "DogmaSupport.json")));
@@ -44,7 +45,8 @@ public class OcgDogmatikaBrandedChecks
 
     static void OnScriptError(IntPtr duel, string text) { lock (scriptErrors) scriptErrors.Add(text); }
 
-    static (OcgBoard board, List<TriggerHit> hits) RunScenario(string setupLua, Func<OcgPrompt, int, OcgReply?> decide, int maxSteps = 80)
+    static (OcgBoard board, List<TriggerHit> hits) RunScenario(string setupLua, Func<OcgPrompt, int, OcgReply?> decide,
+        int maxSteps = 80, Action<TriggerHit> onHit = null, Action<byte> onConfirmedZone = null)
     {
         Init();
         string name = "ocgdogmabranded_" + System.Threading.Interlocked.Increment(ref serial) + ".lua";
@@ -68,7 +70,13 @@ public class OcgDogmatikaBrandedChecks
                 {
                     int len = OcgMsg.Length(b, o);
                     if (len <= 0) break;
-                    if (b[o] == OcgMsg.StageNotify)
+                    if (b[o] == OcgMsg.ConfirmCards && onConfirmedZone != null && b[o + 1] == 0)
+                    {
+                        // Each confirmed record contains code, controller, location and sequence.
+                        for (int i = 0; i < b[o + 3]; i++)
+                            onConfirmedZone(b[o + 4 + i * 7 + 5]);
+                    }
+                    else if (b[o] == OcgMsg.StageNotify)
                     {
                         string text = OcgStage.ReadNotify(b, o, out int player, vals);
                         hits.Add(new TriggerHit
@@ -80,6 +88,7 @@ public class OcgDogmatikaBrandedChecks
                             TargetCount = vals.Count > 2 ? vals[2] : 0,
                             FirstTarget = vals.Count > 4 ? vals[4] : 0
                         });
+                        onHit?.Invoke(hits[hits.Count - 1]);
                     }
                     else if (OcgPrompt.IsPrompt(b[o]))
                     {
@@ -310,7 +319,7 @@ Debug.ReloadFieldEnd()
         });
         Assert.AreEqual(1, CountMZone(board.Players[1], 60303688), "Donated Ecclesia to opponent field");
         Assert.AreEqual(1, CountZone(board.Players[1].Grave, 59773), "Purged female from opponent Extra Deck");
-        Assert.IsTrue(HasHit(hits, "duel:39772:donate", out _));
+        Assert.IsFalse(HasHit(hits, "duel:39772:donate", out _), "Donation has no source action");
         Assert.IsTrue(HasHit(hits, "duel:39772:purge", out _));
     }
 
@@ -458,6 +467,51 @@ Debug.ReloadFieldEnd()
     }
 
     [Test]
+    public void LegacyInterrogationReportsBothMatchingCards()
+    {
+        EraDogmarraChecks.Inspection(MistEra.Duels.EraDuelHost.LoadDeck("EraDogmarra"));
+    }
+
+    [TestCase(1, false)]
+    [TestCase(2, true)]
+    [TestCase(3, true)]
+    public void InterrogationReportMatchesRevealedZones(int copies, bool deck)
+    {
+        string lua = @"
+EraGenderTable={[60303688]=1}
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(99771,0,0,LOCATION_SZONE,0,POS_FACEDOWN)
+Debug.AddCard(60303688,1,1,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(68468459,1,1,LOCATION_HAND,0,POS_FACEUP)
+Debug.AddCard(39773,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+";
+        if (copies >= 2) lua += "Debug.AddCard(60303688,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)\n";
+        if (copies >= 3) lua += "Debug.AddCard(60303688,0,0,LOCATION_GRAVE,0,POS_FACEUP)\n";
+        var zones = new List<byte>();
+        bool activated = false;
+        var (_, hits) = RunScenario(lua + "Debug.ReloadFieldEnd()", (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            if (p.Kind != OcgPromptKind.IdleCommand) return DefaultSelect(p);
+            if (activated) return null;
+            activated = true;
+            int index = FindAct(p, 99771);
+            Assert.GreaterOrEqual(index, 0);
+            return p.Activate(index);
+        }, onConfirmedZone: zones.Add);
+        Assert.IsTrue(HasHit(hits, "duel:99771:inspect", out var hit));
+        Assert.AreEqual(copies, hit.Counters);
+        Assert.IsTrue(zones.Contains(OcgLocation.Hand));
+        Assert.AreEqual(deck, zones.Contains(OcgLocation.Deck));
+        var values = new Dictionary<string, List<string>> { ["duelCounters"] = new List<string> { hit.Counters.ToString() } };
+        typeof(EraDuelEvents).GetMethod("DogmarraBranch", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)
+            .Invoke(null, new object[] { 99771, "inspect", null, values });
+        Assert.AreEqual(deck ? "all" : "hand", values["dogmarraBranch"][0]);
+    }
+
+    [Test]
     public void Era79776_79777_99770_99771_SpellTrapSuite()
     {
         string lua = @"
@@ -497,8 +551,96 @@ Debug.ReloadFieldEnd()
         Assert.AreEqual(1, CountMZone(board.Players[0], 60303688), "79777 stole opponent's Ecclesia onto P0 field");
         Assert.AreEqual(1, CountZone(board.Players[0].Grave, 60303688), "99771 stole opponent's GY Ecclesia into P0 GY");
         Assert.IsTrue(HasHit(hits, "duel:79777:transfer", out _));
-        Assert.IsTrue(HasHit(hits, "duel:99771:inspect", out _));
+        Assert.IsTrue(HasHit(hits, "duel:99771:inspect", out var inspection));
+        Assert.AreEqual(1, inspection.Counters, "same-name copies after transfer");
         Assert.IsTrue(HasHit(hits, "duel:0:obtain_card", out _));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void LubellionReactsOnBothFieldsOncePerEnteredPhase(bool directEnd)
+    {
+        const string lua = @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(59740,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK,true)
+Debug.AddCard(59740,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK,true)
+Debug.ReloadFieldEnd()
+";
+        var phases = new[] { new List<string>(), new List<string>() };
+        string entering = "Main1";
+        RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (entering == "End") return null;
+                entering = directEnd || entering == "Main2" ? "End" : "Battle";
+                return entering == "End" ? p.EndPhase() : p.BattlePhase();
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                entering = "Main2";
+                return p.Main2();
+            }
+            return p.Kind == OcgPromptKind.SelectChain ? p.Pass() : DefaultSelect(p);
+        }, onHit: hit =>
+        {
+            if (hit.Id != "duel:59740:reaction") return;
+            Assert.AreEqual(59740, hit.Doer);
+            Assert.AreEqual(0, hit.TargetCount, "Saints come from the controller's deck, not the field");
+            phases[hit.Seat].Add(entering);
+        });
+        foreach (var actual in phases)
+            CollectionAssert.AreEqual(directEnd ? new[] { "End" } : new[] { "Battle", "Main2", "End" }, actual);
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void LubellionRevivalIsSeparateFromTheSealedToyReaction(bool negate)
+    {
+        const string toy = @"
+Debug.AddCard(59740,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK,true)
+Debug.AddCard(39609,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(79643,1,1,LOCATION_SZONE,0,POS_FACEUP,true)
+";
+        string lua = @"
+EraGenderTable={[60303688]=1,[95515789]=1,[24915933]=1,[59740]=2}
+EraDuelistCode={[0]=62962630,[1]=60303688}
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(59740,0,0,LOCATION_GRAVE,0,POS_FACEUP,true)
+Debug.AddCard(60303688,0,0,LOCATION_HAND,0,POS_FACEUP)
+Debug.AddCard(95515789,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(24915933,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+" + (negate ? toy : "") + "Debug.ReloadFieldEnd()";
+        bool activated = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (activated) return null;
+                int index = FindAct(p, 59740);
+                Assert.GreaterOrEqual(index, 0);
+                activated = true;
+                return p.Activate(index);
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int index = FindAct(p, 79643);
+                return index < 0 ? p.Pass() : p.Chain(index);
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(activated);
+        Assert.AreEqual(negate ? 0 : 1, CountMZone(board.Players[0], 59740));
+        foreach (uint material in new uint[] { 60303688, 95515789, 24915933 })
+            Assert.AreEqual(negate ? 0 : 1, CountZone(board.Players[0].Grave, material));
+        Assert.IsFalse(HasHit(hits, "duel:59740:revive", out _));
+        var reactions = hits.FindAll(h => h.Id == "duel:59740:reaction");
+        Assert.AreEqual(negate ? 1 : 0, reactions.Count);
+        if (negate) Assert.AreEqual(1, reactions[0].Seat);
     }
 
     [Test]

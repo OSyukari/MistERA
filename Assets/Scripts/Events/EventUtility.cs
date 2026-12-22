@@ -1640,7 +1640,11 @@ public static class EventUtility
         foreach(var i in block.Results) Execute(owner, i);
 
         if (snap != null) parsed = EventLineSnapshot.Take(owner, block.line, block.tooltip, snap.PortraitRefKey);
-        if (parsed != null) owner.duelLine?.Invoke(parsed.content);
+        if (parsed != null)
+        {
+            EraDuelTiming.LineReady(owner);
+            owner.duelLine?.Invoke(parsed.content);
+        }
 
         // silent: the line goes into the expedition log entry - parsed after its Results, as the visible path parses at display time
         if (owner.silent && block.line != "") owner.SilentSink?.AddLine(UtilityEX.ParseEventEntry(owner, block.line));
@@ -2323,6 +2327,7 @@ public static class EventUtility
 
     static string PreviewBlockReason(EventInstance owner, Event.EventEntry.Options op, bool optionalStatCost = false)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Preview);
         if (op == null) return "";
         if (op.apPreviews == null || op.apPreviews.Count == 0)
             return op.RunsAP ? LocalizeDictionary.QueryThenParse("ui_event_apPreview_invalidBlocked") : "";
@@ -2958,6 +2963,7 @@ public static class EventUtility
     /// <param name="requesterRefOverride">option APs: the requester EventAPPreview.requester resolved to (else event self / -1)</param>
     static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false, int? requesterRefOverride = null, bool optionalStatCost = false, Action<string> onFailure = null, bool autoUndress = false, bool ignoreRequireExisting = false, bool allowUpgrade = false)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.APSetup);
         bool duel = IsDuelEvent(owner);
         if (duel) resolveInEvent = true;
         bool untilClimax = exec.Type == Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax;
@@ -3179,6 +3185,7 @@ public static class EventUtility
 
             for (int iteration = 0; iteration < maxIteration; iteration++)
             {
+                using var roundTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Round);
                 attempted = iteration + 1;
                 bool firstEventRound = resolveInEvent && iteration == 0;
                 COM iterCom = com;
@@ -3314,7 +3321,8 @@ public static class EventUtility
 
                     // An internal check may already have granted the climax. Compare occurrences, not the
                     // return value of a second check (which also reports lingering blockage as true).
-                    foreach (var actor in participants) actor.Body.CheckClimax(collector);
+                    using (EraDuelTiming.Measure(EraDuelTiming.Phase.Climax))
+                        foreach (var actor in participants) actor.Body.CheckClimax(collector);
                 }
                 finally
                 {
@@ -3337,7 +3345,8 @@ public static class EventUtility
                             if (actor.Body.ClimaxOccurrenceCount != occurrences[actor]) completed.Add(actor);
                             // SkillManager banks grants per round; event APs do not advance the round.
                             // Commit now so the next AP sees the same earned experience in full and skip.
-                            actor.Skills.FinalizeExperience();
+                            using (EraDuelTiming.Measure(EraDuelTiming.Phase.Skills))
+                                actor.Skills.FinalizeExperience();
                         }
                     }
                     finally

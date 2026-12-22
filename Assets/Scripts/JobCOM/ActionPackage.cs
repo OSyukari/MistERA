@@ -1565,6 +1565,7 @@ public abstract partial class ActionPackage
     /// <returns></returns>
     public bool Validate()
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Validate);
         // a package settling its own actors before any check sees them (ActionPackage_DividerMove: who follows, who is invited)
         BeforeValidate();
         // Outside virtual PreEvaluate: specialized packages cannot accidentally bypass room substitution.
@@ -2119,7 +2120,9 @@ public abstract partial class ActionPackage
         // evaluate acceptance
 
         Execution(m, eventCollector);
-        LogMessage_AfterKojo(m);
+        using (EraDuelTiming.Measure(EraDuelTiming.Phase.AfterMessages))
+            LogMessage_AfterKojo(m);
+        using var cleanupTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Cleanup);
         // first experience tags only apply to kojo fetched within this execution (result / climax / after)
         foreach (var ep in ListEP) ep.ClearFirstExperienceRegistry();
 
@@ -2324,6 +2327,7 @@ public abstract partial class ActionPackage
     /// event's own lines, instead of into the job's messages</param>
     public bool ForceExecute1(DateTime currentTime, MessageCollect m = null)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Request);
         this.StartTime = currentTime;
         if (ResolveInEvent)
         {
@@ -2361,6 +2365,7 @@ public abstract partial class ActionPackage
     }
     public void ForceExecute2(MessageCollect m)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Execute);
         Ticked = true;
         duration = 0;
         toggleRepeat = false;
@@ -2543,6 +2548,7 @@ public abstract partial class ActionPackage
 
     public void LogResultCheck(MessageCollect m = null)
     {
+        using var resultTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.ResultCheck);
         if (isTemporaryAP) return;
         ResultKojo.Clear();
         bool logging = true;
@@ -2569,6 +2575,7 @@ public abstract partial class ActionPackage
         desc.message = LogsCheckResults && playerDesc == null ? $"{this.checkResults_result}" : "";
         if (targetCOM != null && COMVariantID >= 0 && !(eventHandledComplete && executeSuccessful))
         {
+            using var textTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.ResultText);
             //desc.message = targetCOM.variants[COMVariantID].GetDescription_OnComplete(targetCOM, this);
             desc.message_excludeRelated = targetCOM.variants[COMVariantID].GetDescription_OnComplete(targetCOM, this);
             UtilityEX.StringReplace(this, ref desc.message_excludeRelated);
@@ -2609,13 +2616,17 @@ public abstract partial class ActionPackage
             }
             if (exist && single) break;
         }
-        desc.LoadActors(this.actorRefs);
-        desc.LoadActors(this.job.GetLogRelevantActors(this));
+        using (EraDuelTiming.Measure(EraDuelTiming.Phase.ResultActors))
+        {
+            desc.LoadActors(this.actorRefs);
+            desc.LoadActors(this.job.GetLogRelevantActors(this));
+        }
 
         //desc.message_excludeRelated = desc.message;
         //desc.LoadPortraits(this.actorRefs, true);
         // results section: printed after this update's begin texts / kojo, so a package beginning and completing in
         // the same update (1 minute) still reads acceptance -> begin -> result
+        using var messageTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.ResultMessages);
         if (playerDesc != null)
         {
             playerDesc.LoadActors(this.job.GetLogRelevantActors(this));
@@ -2631,6 +2642,7 @@ public abstract partial class ActionPackage
 
     protected void TryRunCommandExpEvent(MessageCollect m = null)
     {
+        using var commandTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.CommandExperience);
         if (isTemporaryAP || targetCOM == null) return;
         if (epjson != null && epjson.Any(e => e != null && e.outcomeMode == LLMOutcomeMode.LLMVerdict)) return;
 
@@ -3013,6 +3025,7 @@ public abstract partial class ActionPackage
 
     protected virtual void Execution(MessageCollect m = null, List<Action> eventCollector = null)
     {
+        using var executionTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.ExecutionOther);
         if (IsSexSceneEntry)
         {
             if (sexEntryCommitted) return;
@@ -3044,6 +3057,7 @@ public abstract partial class ActionPackage
 
         if (this.targetCOM != null && (!ResolveInEvent || requestAccepted))
         {
+            using var difficultyTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Difficulty);
             // no DC, or one only an event rolls (Difficulty.noAutoRoll): the accepted package just succeeds
             if (!targetCOM.HasAutoDC)
             {
@@ -3120,7 +3134,10 @@ public abstract partial class ActionPackage
             ep.Execute(m, injectResult, pairDC);
             bool executed = ep.Response >= Memory_Response.Accept;
             executeSuccessful = executed && executeSuccessful;
-            if (executed) ep.GrantRequesterPermissions(ResolveInEvent ? m : null);
+            if (executed)
+                using (EraDuelTiming.Measure(EraDuelTiming.Phase.Permissions))
+                    ep.GrantRequesterPermissions(ResolveInEvent ? m : null);
+            using var interactionTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.RegisterInteraction);
             if (ep.Actors.Count > 1)
             {
                 // get EP relationship
@@ -3182,15 +3199,19 @@ public abstract partial class ActionPackage
             || sleepVariant?.result_event_AP?.deferSleepUntilEnd == true;
         var finishSleep = deferSleep && executeSuccessful && targetCOM != null && targetCOM.comTags.Contains("sleep")
             ? SnapshotSleepTransition(out prepareSleepEvent) : null;
-        if (targetCOM != null) targetCOM.ApplyResults_AP(this, prepareSleepEvent);
+        if (targetCOM != null)
+            using (EraDuelTiming.Measure(EraDuelTiming.Phase.ApplyResults))
+                targetCOM.ApplyResults_AP(this, prepareSleepEvent);
         if (executeSuccessful && onResolve != null && onResolve.isValid)
         {
+            using var resolveTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.ResolveEvent);
             var resolveSelf = receiver.Count > 0 ? receiver[0] : doer.Count > 0 ? doer[0] : null;
             var resolveEvent = EventUtility.StartEvent(resolveSelf, onResolve);
             if (resolveEvent != null) scr_UpdateHandler.current.EventHandler.StartEvent(resolveEvent, false);
             onResolve = null;
         }
 
+        using var attitudeTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Attitude);
         if (executeSuccessful)// && targetCOM.requirements.requirement.TreatReceiverAsDoer)         // this behavior does not need to be limited to treatreceiverasdoer, right ?
         {   // if job is recreation and result at least neutral, increase relationship between all participating actors
             TryRescueAttitude();
@@ -3276,6 +3297,7 @@ public abstract partial class ActionPackage
         }
 
         NotifyAttitudeRoundPending(actors);
+        using var postTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.PostExecution);
 
         // init or end train
         if (targetCOM != null && executeSuccessful)
@@ -3739,6 +3761,7 @@ public abstract partial class ActionPackage
 
     protected void CheckRelationshipChange(EvaluationPackage ep, Character_Trainable A, Character_Trainable B, Memory_Attitude b_attitude, Memory_Response response, List<string> tags, MessageCollect m, bool hasPermission, bool towardActivator = false)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Relationship);
         if (B != null && A != B && !B.Stats.isConsciousnessUnconscious && b_attitude != Memory_Attitude.None)
         {
             var goodwill = 0;

@@ -79,6 +79,7 @@ public class EventInstance
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] Action completion;
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] internal Action<string> duelLine;
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] internal Action<string> duelDebug;
+    [JsonIgnore, Newtonsoft.Json.JsonIgnore] internal bool playerDuel;
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] bool completionInvoked;
 
     /// <summary>Runtime-only, once per instance, including invalidation and external manager removal.</summary>
@@ -485,7 +486,7 @@ public class EventInstance
             collected.Clear();
             return;
         }
-        collected.FlushCollectLogsCallback(perspective, snapshot);
+        collected.FlushCollectLogsCallback(perspective, snapshot, playerDuel);
     }
 
     [JsonIgnore] public bool EntryResultsSilentActive => entryResultsSilentDepth > 0;

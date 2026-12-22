@@ -958,6 +958,7 @@ public partial class EvaluationPackage : I_ResultStorage
     //[JsonProperty] public ExperienceLog m = new ExperienceLog();
     public void Execute(MessageCollect m, Memory_Response injectResult = Memory_Response.None, bool pairDC = false)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Effects);
         pairDCFailed = false;
         // repeat rounds of an accepted action rebuild this EP without a request: accept it (as the shared DC result used to)
         // so its parts get picked. Only for genuine repeats - an unasked EP of a first round stays unanswered.
@@ -1709,6 +1710,7 @@ public partial class EvaluationPackage : I_ResultStorage
     /// </summary>
     public List<KojoCollector> LogMessage_Kojo(MessageCollect m = null, Character_Relationship injectRel = null)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Kojo);
         if (m == null) m = this.job.m;
         List<KojoCollector> responses = new List<KojoCollector>();
         if (scr_System_CentralControl.current.LogPrefs.DLog_KojoEvents) Debug.Log("Kojo Message triggered for " + Doer.FirstName + ", tags: [" + String.Join("|", DoerSelfTag) + "] -> [" + String.Join("|", ReceiverTargetTag) + $"], epStatus [{Response}]");
@@ -2103,6 +2105,7 @@ public partial class EvaluationPackage : I_ResultStorage
     /// </summary>
     public List<KojoCollector> LogMessage_AfterKojo(MessageCollect m)
     {
+        using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.AfterKojo);
         var responses = new List<KojoCollector>();
         if (targetCOM == null || Response < Memory_Response.Accept) return responses;
 

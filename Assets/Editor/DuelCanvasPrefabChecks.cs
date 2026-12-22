@@ -11,6 +11,127 @@ using UnityEngine.UI;
 
 public sealed class DuelCanvasPrefabChecks
 {
+    [Test]
+    public void DuelLoadingScreenUsesDiagonalCardAndResetsForCampaignLoads()
+    {
+        var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene("Assets/System.unity");
+        var previous = scr_System_LoadingScreen.current;
+        try
+        {
+            scr_System_LoadingScreen screen = null;
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.GetComponentInChildren<scr_System_LoadingScreen>(true) is scr_System_LoadingScreen found)
+                    screen = found;
+            Assert.NotNull(screen);
+            Assert.NotNull(screen.progressBar);
+            Assert.NotNull(screen.statusTitle);
+            Assert.NotNull(screen.statusLabel);
+            var serialized = new SerializedObject(screen);
+            var card = serialized.FindProperty("duelCard").objectReferenceValue as RawImage;
+            Assert.NotNull(card);
+            Assert.Greater(serialized.FindProperty("duelRotationSeconds").floatValue, 0f);
+            var up = card.rectTransform.localRotation * Vector3.up;
+            Assert.Greater(up.x, 0f);
+            Assert.AreEqual(up.x, up.y, 0.001f);
+            Assert.Greater(card.rectTransform.rect.height, card.rectTransform.rect.width);
+            Assert.IsFalse(card.raycastTarget);
+            // No language service or PlayMode animation loop in a preview scene.
+            serialized.FindProperty("duelRotationSeconds").floatValue = 0f;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            screen.statusLabel = null;
+            foreach (bool initial in new[] { false, true })
+            {
+                card.gameObject.SetActive(initial);
+                typeof(scr_System_LoadingScreen).GetMethod("Awake", BindingFlags.NonPublic | BindingFlags.Instance)
+                    .Invoke(screen, null);
+                Assert.IsFalse(card.gameObject.activeSelf);
+                screen.ShowDuel("Loading duel", null, Texture2D.whiteTexture);
+                Assert.IsTrue(screen.DuelLoading && card.gameObject.activeSelf);
+                Assert.AreSame(Texture2D.whiteTexture, card.texture);
+                Assert.IsTrue(screen.SelfCanvasGroup.blocksRaycasts);
+                screen.SetProgress(0.5f, "");
+                Assert.AreEqual(0.5f, screen.progressBar.value);
+                screen.Show();
+                Assert.IsFalse(screen.DuelLoading || card.gameObject.activeSelf);
+                Assert.IsNull(card.texture);
+                screen.ShowDuel("Loading duel", null, Texture2D.whiteTexture);
+                screen.Hide();
+                Assert.IsFalse(screen.DuelLoading || card.gameObject.activeSelf || screen.SelfCanvasGroup.blocksRaycasts);
+            }
+        }
+        finally
+        {
+            scr_System_LoadingScreen.current = previous;
+            UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+        }
+    }
+
+    [Test]
+    public void DuelPortraitLoadingFinishesEmptyRosterAndUnwindsInterruptedHandlers()
+    {
+        float progress = 0f;
+        var empty = new MistEra.Duels.EraDuelRoster().CacheDuelPortraits((value, name) =>
+        {
+            progress = value;
+            Assert.IsNull(name);
+        });
+        Assert.IsFalse(empty.MoveNext());
+        Assert.AreEqual(1f, progress);
+        var previous = scr_System_CampaignManager.current;
+        var root = new GameObject("Duel portrait loading check");
+        root.SetActive(false);
+        var actor = ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            var campaign = scr_System_CampaignManager.current = root.AddComponent<scr_System_CampaignManager>();
+            typeof(scr_System_CampaignManager).GetField("Index_referenceID", fields)
+                .SetValue(campaign, new Dictionary<int, Character_Trainable> { [17] = actor });
+            typeof(Character_Trainable).GetField("referenceID", fields).SetValue(actor, 17);
+            typeof(Character_Trainable).GetField("_callName", fields).SetValue(actor, "Duelist");
+            typeof(Character_Trainable).GetField("Portrait", fields).SetValue(actor, new PortraitManager());
+            var roster = new MistEra.Duels.EraDuelRoster();
+            roster.BindDuelist(1, 17);
+            var updates = new List<(float, string)>();
+            var load = roster.CacheDuelPortraits((value, name) => updates.Add((value, name)));
+            Assert.IsTrue(load.MoveNext());
+            Assert.IsNull(load.Current, "Render the name before portrait initialization");
+            Assert.AreEqual((0f, "Duelist"), updates[0]);
+            Assert.IsTrue(load.MoveNext());
+            Assert.IsInstanceOf<System.Collections.IEnumerator>(load.Current);
+            Assert.AreEqual(1, updates.Count);
+            Assert.IsFalse(load.MoveNext());
+            Assert.AreEqual((1f, (string)null), updates[1]);
+            var interrupted = roster.CacheDuelPortraits(null);
+            Assert.IsTrue(interrupted.MoveNext());
+            Object.DestroyImmediate(actor);
+            Assert.IsFalse(interrupted.MoveNext());
+        }
+        finally
+        {
+            scr_System_CampaignManager.current = previous;
+            if (actor != null) Object.DestroyImmediate(actor);
+            Object.DestroyImmediate(root);
+        }
+        bool innerClosed = false, outerClosed = false;
+        System.Collections.IEnumerator Inner()
+        {
+            try { yield return null; }
+            finally { innerClosed = true; }
+        }
+        System.Collections.IEnumerator Outer()
+        {
+            try { yield return Inner(); }
+            finally { outerClosed = true; }
+        }
+        var drive = typeof(scr_Menu_DuelCanvas).GetMethod("DrivePortraitCache", BindingFlags.NonPublic | BindingFlags.Static);
+        var cache = (System.Collections.IEnumerator)drive.Invoke(null, new object[] { Outer() });
+        Assert.IsTrue(cache.MoveNext());
+        Assert.IsNull(cache.Current);
+        ((System.IDisposable)cache).Dispose();
+        Assert.IsTrue(innerClosed && outerClosed);
+    }
+
     private static readonly string[] PrefabPaths =
     {
         "Assets/Scenes/GameLoop/Duel/Canvas_DuelSetup.prefab",
@@ -751,11 +872,60 @@ public sealed class DuelCanvasPrefabChecks
             info.OnPointerExit(evt);
             Assert.IsFalse(info.IsExpanded);
             Assert.AreEqual(configuredSpacerHeight, info.foldSpacer.preferredHeight, 0.05f);
+
+            CheckBoardCardClickHover(board, info);
         }
         finally
         {
             Object.DestroyImmediate(copy);
         }
+    }
+
+    private static void CheckBoardCardClickHover(scr_Menu_DuelBoard board, initScript_DuelCardInfo info)
+    {
+        const BindingFlags fields = BindingFlags.NonPublic | BindingFlags.Instance;
+        var canvas = typeof(scr_Menu_DuelCanvas);
+        var type = canvas.GetNestedType("CardPointer", BindingFlags.NonPublic);
+        var tile = new GameObject("Clickable card", typeof(RectTransform));
+        tile.transform.SetParent(board.transform, false);
+        var rect = (RectTransform)tile.transform;
+        var pointer = tile.AddComponent(type);
+        type.GetField("board", fields).SetValue(pointer, board);
+        type.GetField("boardSlot", fields).SetValue(pointer, 3);
+        type.GetField("hover").SetValue(pointer, System.Delegate.CreateDelegate(
+            typeof(System.Action), pointer, type.GetMethod("BeginBoardHover", fields)));
+        int clicks = 0;
+        type.GetField("click").SetValue(pointer, (System.Action)(() => clicks++));
+        var evt = new PointerEventData(null) {
+            button = PointerEventData.InputButton.Left,
+            position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center))
+        };
+        ((IPointerEnterHandler)pointer).OnPointerEnter(evt);
+        Assert.IsTrue(info.IsExpanded);
+        ((IPointerClickHandler)pointer).OnPointerClick(evt);
+        Assert.AreEqual(1, clicks);
+        Assert.IsTrue(info.IsExpanded, "Clicking must not simulate leaving the card");
+        ((IPointerExitHandler)pointer).OnPointerExit(evt);
+        Assert.IsFalse(info.IsExpanded);
+
+        ((IPointerEnterHandler)pointer).OnPointerEnter(evt);
+        ((IPointerClickHandler)pointer).OnPointerClick(evt);
+        var window = canvas.GetField("boardWindow", fields);
+        window.SetValue(board, System.Enum.Parse(window.FieldType, "Command"));
+        canvas.GetField("boardFocus", fields).SetValue(board, 3);
+        ((IPointerExitHandler)pointer).OnPointerExit(evt);
+        var check = type.GetMethod("CheckCommandHover", fields);
+        check.Invoke(pointer, new object[] { evt.position });
+        Assert.IsTrue(info.IsExpanded, "The command overlay took the raycast without mouse movement");
+        Assert.AreEqual(0f, info.foldSpacer.preferredHeight, 0.05f);
+        check.Invoke(pointer, new object[] { evt.position + Vector2.right * 10000f });
+        Assert.IsFalse(info.IsExpanded, "Moving away under the overlay should fold the preview");
+
+        ((IPointerEnterHandler)pointer).OnPointerEnter(evt);
+        ((IPointerExitHandler)pointer).OnPointerExit(evt);
+        Assert.IsTrue(info.IsExpanded);
+        ((IPointerExitHandler)pointer).OnPointerExit(null);
+        Assert.IsFalse(info.IsExpanded, "Releasing a pooled tile must clear hover even under the menu");
     }
 
     [Test]
@@ -1064,6 +1234,87 @@ public sealed class DuelCanvasPrefabChecks
         Assert.AreSame(decision, Show(board.decision.choicesContent, 1));
         Assert.IsFalse(picker.gameObject.activeSelf);
         Assert.AreSame(picker, Show(board.picker.choicesContent, 3));
+    }
+
+    public static void VerifyVictoryPanel(OcgDuelHost host)
+    {
+        var copy = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPaths[1]));
+        var old = LocalizeDictionary.Instance;
+        var control = scr_System_CentralControl.current;
+        var instance = typeof(LocalizeDictionary).GetProperty("Instance");
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.NonPublic | BindingFlags.Static);
+        var previousCache = cache.GetValue(null);
+        try
+        {
+            copy.SetActive(true);
+            var language = copy.AddComponent<LocalizeDictionary>();
+            instance.SetValue(null, language);
+            cache.SetValue(null, new Dictionary<string, string>());
+            scr_System_CentralControl.current = copy.AddComponent<scr_System_CentralControl>();
+            var board = copy.GetComponent<scr_Menu_DuelBoard>();
+            const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+            typeof(scr_Menu_DuelBoard).GetMethod("Awake", flags).Invoke(board, null);
+            foreach (string file in new[] { "dictionary_Phone.json", "dictionary_DuelBoard.json" })
+            {
+                string path = Path.Combine(Application.dataPath, "..", "Data", "Dictionary_UI", file);
+                var source = Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(path)).Dictionary;
+                foreach (string lang in new[] { "zh-cn", "en-us" })
+                    foreach (var pair in source.Entries[lang]) language.Index.Entries[lang][pair.Key] = pair.Value;
+            }
+            foreach (string lang in new[] { "zh-cn", "en-us" })
+            {
+                language.Index.cachedLang = lang;
+                LocalizeDictionary.ClearCache();
+                VerifyVictoryChoices(board, lang);
+                host.ContinueAfterVictory();
+                typeof(scr_Menu_DuelCanvas).GetMethod("BindMatchActions", flags).Invoke(board, new object[] { host });
+                StringAssert.Contains(lang == "zh-cn" ? "结束对决" : "End duel", board.leave.Text.text);
+                StringAssert.Contains(lang == "zh-cn" ? "暂时离开" : "Step away", board.matchBack.Text.text);
+            }
+        }
+        finally
+        {
+            scr_System_CentralControl.current = control;
+            instance.SetValue(null, old);
+            cache.SetValue(null, previousCache);
+            Object.DestroyImmediate(copy);
+        }
+    }
+
+    private static void VerifyVictoryChoices(scr_Menu_DuelBoard board, string lang)
+    {
+        var bind = typeof(scr_Menu_DuelCanvas).GetMethod("BindVictory", BindingFlags.NonPublic | BindingFlags.Instance);
+        Assert.AreEqual(Vector2.zero, board.victoryOverlay.anchorMin);
+        Assert.AreEqual(Vector2.one, board.victoryOverlay.anchorMax);
+        Assert.IsTrue(board.victoryOverlay.GetComponent<Image>().raycastTarget);
+        Assert.AreEqual(Vector2.zero, board.victoryPanel.anchoredPosition);
+        Assert.Greater(board.victoryOverlay.GetSiblingIndex(), board.commandMenu.menuBounds.GetSiblingIndex());
+        foreach (bool initial in new[] { true, false })
+        {
+            board.victoryOverlay.gameObject.SetActive(initial);
+            board.PrepareInitialVisibility();
+            Assert.IsFalse(board.victoryOverlay.gameObject.activeSelf);
+            board.victoryPanel.gameObject.SetActive(initial);
+            board.victoryTitle.gameObject.SetActive(initial);
+            board.victoryLeave.gameObject.SetActive(initial);
+            board.victoryContinue.gameObject.SetActive(initial);
+            int choice = 0;
+            System.Action leave = () => choice = 1, resume = () => choice = 2;
+            bind.Invoke(board, new object[] { initial ? 0 : 1, leave, resume });
+            Assert.IsTrue(board.victoryTitle.gameObject.activeInHierarchy);
+            StringAssert.Contains(initial ? "P1" : "P2", board.victoryTitle.replaceText);
+            StringAssert.Contains(lang == "zh-cn" ? "离开对决" : "Leave duel", board.victoryLeave.Text.text);
+            StringAssert.Contains(lang == "zh-cn" ? "继续游戏" : "Keep playing", board.victoryContinue.Text.text);
+            StringAssert.Contains("<color=#FF0000>", board.victoryContinue.Text.text);
+            foreach (var button in new[] { board.victoryLeave, board.victoryContinue })
+            {
+                Assert.IsTrue(button.gameObject.activeInHierarchy && button.Validator.IsButtonValid());
+                Assert.AreSame(board.victoryPanel, button.transform.parent);
+                board.Notify(button.optionID);
+                Assert.AreEqual(button == board.victoryLeave ? 1 : 2, choice);
+            }
+        }
+        board.PrepareInitialVisibility();
     }
 
     private static void VerifyCurtainPrompt(scr_Menu_DuelBoard board)

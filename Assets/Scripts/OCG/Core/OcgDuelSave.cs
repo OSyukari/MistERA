@@ -64,6 +64,9 @@ namespace MistEra.Duels.Ocg
         public List<OcgReply> replies = new List<OcgReply>();
         public List<OcgDebugOp> debugOps;       // optional debug manipulations recorded at reply boundaries
         public List<int> eraLog = new List<int>();
+        public int firstWinner = -1;         // first intercepted victory, verified against replay
+        public bool nephilimFightBack;        // player choice outside the native reply stream
+        public bool victoryPending;         // no core reply is sent for the choice to continue
         public ulong fingerprint;
         public string coreBuild;            // diagnostic only, never blocks loading
 

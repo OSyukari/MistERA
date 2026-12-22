@@ -270,7 +270,7 @@ Debug.ReloadFieldEnd()
     }
 
     [Test]
-    public void EvilSpiritAsmodeus_SpellMonster_Draw2_AndManifestEvent()
+    public void EvilSpiritAsmodeus_SpellMonster_Draw2_WithoutManifestEvent()
     {
         string lua = @"
 EraGenderTable={[79780]=2,[39781]=1}
@@ -301,7 +301,7 @@ Debug.ReloadFieldEnd()
         Assert.AreEqual(1, CountMZone(board.Players[0], 79780), "Asmodeus Special Summoned as Monster");
         Assert.AreEqual(8800, board.Players[1].LP, "Opponent gained 800 LP");
         Assert.AreEqual(2, board.Players[0].Hand.Count, "Bottom-decked 1 and drew 2");
-        Assert.IsTrue(HasHit(hits, "duel:79780:manifest", out _), "Asmodeus manifest event fired");
+        Assert.IsFalse(HasHit(hits, "duel:79780:manifest", out _), "Asmodeus has no source action");
     }
 
     [Test]
@@ -343,8 +343,7 @@ Debug.ReloadFieldEnd()
         Assert.AreEqual(1, CountMZone(board.Players[0], 42741437), "Mikailis Xyz Summoned by Pollution");
         Assert.AreEqual(7200, board.Players[0].LP, "Paid 800 LP");
         Assert.GreaterOrEqual(CountZone(board.Players[1].Removed, 89631139), 1, "Awakened Mikailis banished opp monster");
-        Assert.IsTrue(HasHit(hits, "duel:79782:pollute", out var hit), "Pollution event fired");
-        Assert.AreEqual(42741437, hit.FirstTarget);
+        Assert.IsFalse(HasHit(hits, "duel:79782:pollute", out _), "Pollution has no source action");
     }
 
     [Test]
@@ -459,12 +458,12 @@ Debug.ReloadFieldEnd()
         });
         Assert.GreaterOrEqual(CountZone(board.Players[0].Grave, 37343995), 1, "Martha sent to GY");
         Assert.AreEqual(1, CountMZone(board.Players[0], 16474916), "Exosister Elis Special Summoned");
-        Assert.IsTrue(HasHit(hits, "duel:79781:corrupt", out var hit), "Crime corrupt event fired");
-        Assert.AreEqual(16474916, hit.FirstTarget);
+        Assert.IsFalse(HasHit(hits, "duel:79781:corrupt", out _), "Crime has no source action");
     }
 
-    [Test]
-    public void CatharsisterElistella_PlacesEvilSpirit_AndTriggersCapture()
+    [TestCase(false)]
+    [TestCase(true)]
+    public void CatharsisterElistella_CaptureSelectsOneRecipient(bool monster)
     {
         string lua = @"
 EraGenderTable={[59781]=1,[79780]=2}
@@ -476,6 +475,8 @@ Debug.AddCard(59781,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
 Debug.AddCard(79780,0,0,LOCATION_GRAVE,0,POS_FACEUP)
 Debug.ReloadFieldEnd()
 ";
+        if (monster)
+            lua = lua.Replace("[79780]=2", "[16474916]=2").Replace("79780,0,0,LOCATION_GRAVE", "16474916,1,1,LOCATION_GRAVE");
         bool activated = false;
         var (board, hits) = RunScenario(lua, (p, i) =>
         {
@@ -490,9 +491,19 @@ Debug.ReloadFieldEnd()
             }
             return DefaultSelect(p);
         });
+        if (monster)
+        {
+            Assert.AreEqual(1, CountSZone(board.Players[0], 16474916));
+            Assert.IsTrue(HasHit(hits, "duel:59781:capture_target", out var target));
+            Assert.AreEqual(16474916, target.FirstTarget);
+            Assert.IsFalse(HasHit(hits, "duel:59781:capture", out _));
+            return;
+        }
         Assert.AreEqual(1, CountSZone(board.Players[0], 79780), "Asmodeus placed face-up in S/T Zone");
         Assert.IsTrue(HasHit(hits, "duel:59781:capture", out var hit), "Elistella capture event fired");
-        Assert.AreEqual(79780, hit.Doer);
+        Assert.AreEqual(59781, hit.Doer);
+        Assert.AreEqual(59781, hit.FirstTarget);
+        Assert.IsFalse(HasHit(hits, "duel:59781:capture_target", out _), "79780 is originally a Spell");
     }
 
     [Test]
@@ -522,12 +533,11 @@ Debug.ReloadFieldEnd()
         });
         Assert.AreEqual(1, CountMZone(board.Players[0], 99780), "Marchosias revived from S/T Zone via Return GY effect");
         Assert.AreEqual(0, CountMZone(board.Players[1], 89631139), "Opponent monster spun to Deck");
-        Assert.IsTrue(HasHit(hits, "duel:99781:feedback", out var hit), "Return feedback event fired");
-        Assert.AreEqual(99780, hit.Doer);
+        Assert.IsFalse(HasHit(hits, "duel:99781:feedback", out _), "Return has no source action");
     }
 
     [Test]
-    public void EvilSpiritMarchosias_TrapMonster_TriggersManifestPolarity()
+    public void EvilSpiritMarchosias_TrapMonster_WithoutManifestEvent()
     {
         string lua = @"
 EraGenderTable={[99780]=2,[39780]=1}
@@ -555,18 +565,18 @@ Debug.ReloadFieldEnd()
         });
         Assert.AreEqual(1, CountMZone(board.Players[0], 99780), "Marchosias Special Summoned as Monster");
         Assert.AreEqual(8800, board.Players[1].LP, "Opponent gained 800 LP");
-        Assert.IsTrue(HasHit(hits, "duel:99780:manifest", out var hit), "Marchosias manifest event fired");
-        Assert.AreEqual(99780, hit.Doer);
+        Assert.IsFalse(HasHit(hits, "duel:99780:manifest", out _), "Marchosias has no source action");
     }
 
     [Test]
     public void CatharsisterElistella_AndSophirene_ServiceAndCapturePolarity()
     {
-        // Verify 59781_service (com_sex_P_cowgirl -> doer=59781 Female), 59782_capture, and 59782_service (com_sex_oral_P -> doer=59782 Female)
         Init();
-        EraEventChecks.AssertDuelNotifyMatchesComPolarity("duel:59781:service", 59781, 0);
-        EraEventChecks.AssertDuelNotifyMatchesComPolarity("duel:59782:service", 59782, 0);
-        EraEventChecks.AssertDuelNotifyMatchesComPolarity("duel:59782:capture", 79780, 59782);
-        EraEventChecks.AssertDuelNotifyMatchesComPolarity("duel:59781:capture", 79780, 59781);
+        foreach (int sister in new[] { 59781, 59782 })
+        foreach (string stage in new[] { "capture", "service" })
+        {
+            EraEventChecks.AssertDuelNotifyMatchesComPolarity($"duel:{sister}:{stage}", sister, sister);
+            EraEventChecks.AssertDuelNotifyMatchesComPolarity($"duel:{sister}:{stage}_target", sister, 16474916);
+        }
     }
 }

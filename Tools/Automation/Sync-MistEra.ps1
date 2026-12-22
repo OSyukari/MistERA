@@ -112,13 +112,20 @@ $changed = [Collections.Generic.List[string]]::new()
 $stale = [Collections.Generic.List[string]]::new()
 $files = @('Assets','Packages','ProjectSettings','Data','FontAssets','Presets','Mods\OcgScripts','Mods\OcgScriptsEra' | Where-Object { Test-Path -LiteralPath "$source\$_" } | ForEach-Object { Get-SourceFiles $_ })
 if ($DuelPortraits) {
-    # Opt in to the normal Raye portrait for setup/board visual checks only.
+    # Opt in to the normal Raye portrait and the duel loading screen's card back.
     $path = 'Mods'
     foreach ($part in 'Assetpacks','_EraOCGArt','eraocg_2000','eraocg_2000_portrait','2000_body_1.webp') {
         $path = Join-Path $path $part
         Assert-PlainPath "$source\$path"
     }
     $files += $path
+    $path = 'Mods'
+    foreach ($part in 'Assetpacks','_DuelArt','Cards','Frames','Back.png') {
+        $path = Join-Path $path $part
+        if (!(Test-Path -LiteralPath "$source\$path")) { break }
+        Assert-PlainPath "$source\$path"
+    }
+    if ([IO.File]::Exists("$source\$path")) { $files += $path }
 }
 foreach ($key in ($files + $template)) {
     $hash = Get-ContentHash (Get-InputPath $key)

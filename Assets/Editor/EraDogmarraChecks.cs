@@ -112,9 +112,16 @@ public static class EraDogmarraChecks
         Assert.AreEqual(Graveyard, game.Zone(brand));
     }
 
-    private static void Inspection(CardsDB db)
+    internal static void Inspection(CardsDB db)
     {
         var game = new DuelState(db);
+        int copies = -1;
+        System.Action<EraTrigger> observe = hit =>
+        {
+            if (hit.cardId == 99771 && hit.trigger == "inspect") copies = hit.counters;
+        };
+        typeof(DuelState).GetMethod("BindEraTriggers", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+            .Invoke(game, new object[] { observe });
         int trap = game.Add(99771, 0, BackRow, false);
         int foe = game.Add(39774, 1, Graveyard);
         game.Add(39774, 0, Graveyard);
@@ -122,6 +129,7 @@ public static class EraDogmarraChecks
         int deck = game.Add(39771, 1, Deck);
         Assert.IsTrue(game.TryActivate(0, trap, 0));
         Assert.IsFalse(game.ResolveTop(foe));
+        Assert.AreEqual(2, copies, "The narration includes the newly captured monster");
         Assert.AreEqual(39770, game.VisibleId(0, hand));
         Assert.AreEqual(0, game.VisibleId(0, deck));
         Assert.IsFalse(game.ResolveTop(accept: true));

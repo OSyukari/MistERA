@@ -65,6 +65,7 @@ public class Index_Events : I_IndexMergeable, I_IndexHasID, I_SerializationCallb
             if (t >= triggerBuckets.Length) continue;
             (triggerBuckets[t] ??= new List<Event>()).Add(registered);
         }
+        BuildDuelIndex();
 
         s.Add($"Index_Events : registering questIDs with list length [{quests.Count}]");
         foreach (var q in quests)
@@ -94,6 +95,44 @@ public class Index_Events : I_IndexMergeable, I_IndexHasID, I_SerializationCallb
         int i = (int)trigger;
         return i >= 0 && i < triggerBuckets.Length && triggerBuckets[i] != null ? triggerBuckets[i] : NoEvents;
     }
+
+    readonly Dictionary<(string card, string trigger), List<Event>> duelEvents = new();
+    readonly List<Event> generalDuelEvents = new();
+
+    // Only use mandatory, side-effect-free leading checks. Other mod definitions
+    // must still compete in registration order, including for unknown keys.
+    static string DuelKeyPart(Event_CharaCondition condition, string key)
+    {
+        if (condition == null || condition.requireKojoVariable != null || condition.requireFactionDebt != null ||
+            condition.charaReq != null || condition.selfRelationshipRequirement != null) return null;
+        var p = condition.parameters;
+        return p != null && p.Count >= 3 && p[0] == "appendStringEquals" && p[1] == key ? p[2] : null;
+    }
+
+    void BuildDuelIndex()
+    {
+        duelEvents.Clear();
+        generalDuelEvents.Clear();
+        foreach (var def in GetByTrigger(EventTrigger.OnDuelEffect))
+        {
+            var checks = def.SelfValidator?.chara_conditions;
+            if (checks != null && checks.Count >= 2 &&
+                DuelKeyPart(checks[0], "duelCardId") is string card &&
+                DuelKeyPart(checks[1], "duelTrigger") is string trigger)
+            {
+                var key = (card, trigger);
+                if (!duelEvents.TryGetValue(key, out var bucket))
+                    duelEvents.Add(key, bucket = new List<Event>(generalDuelEvents));
+                bucket.Add(def);
+                continue;
+            }
+            generalDuelEvents.Add(def);
+            foreach (var bucket in duelEvents.Values) bucket.Add(def);
+        }
+    }
+
+    public IReadOnlyList<Event> GetDuelCandidates(string card, string trigger) =>
+        duelEvents.TryGetValue((card, trigger), out var bucket) ? bucket : generalDuelEvents;
 
     public EventChain GetChainByID(string ID)
     { return ID != null && Chain_ID_Dictionary.TryGetValue(ID, out var c) ? c : null; }

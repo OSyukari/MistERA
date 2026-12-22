@@ -25,8 +25,7 @@ public class scr_System_LoadingScreen : MonoBehaviour
     public static scr_System_LoadingScreen current;
 
     /// <summary>
-    /// Globally accessible - true whenever the loading screen is currently shown (boot, new game,
-    /// or load save in progress).
+    /// True whenever the loading screen is shown, including duel preparation.
     /// </summary>
     public static bool IsLoading() => current != null && current.isLoading;
 
@@ -36,11 +35,23 @@ public class scr_System_LoadingScreen : MonoBehaviour
     public TMP_Text statusTitle;
     public CanvasGroup SelfCanvasGroup;
 
+    [Header("Duel loading")]
+    [SerializeField] RawImage duelCard;
+    [SerializeField, Min(0.1f)] float duelRotationSeconds;
+    public bool DuelLoading { get; private set; }
+    Quaternion cardTilt;
+    Coroutine cardTurn;
+
     bool isLoading;
 
     void Awake()
     {
         current = this;
+        if (duelCard != null)
+        {
+            cardTilt = duelCard.rectTransform.localRotation;
+            ResetDuelCard();
+        }
 
         // Don't touch scr_System_CentralControl.current here - Awake-to-Awake ordering between
         // sibling singletons isn't guaranteed, so CentralControl might not have set its own
@@ -108,10 +119,48 @@ public class scr_System_LoadingScreen : MonoBehaviour
 
     public void Show(string initialStatus = "Loading...")
     {
+        ResetDuelCard();
         ApplyCurrentLanguageFont();
         if (progressBar != null) progressBar.value = 0f;
         if (statusTitle != null) statusTitle.text = initialStatus;
         SetActive(true);
+    }
+
+    public void ShowDuel(string title, Sprite back, Texture2D fallback)
+    {
+        Show(title);
+        DuelLoading = true;
+        if (statusLabel != null) statusLabel.text = string.Empty;
+        if (duelCard == null) return;
+        // DuelArtwork.Back uses a standalone, full-texture sprite.
+        duelCard.texture = back != null ? back.texture : fallback;
+        if (duelCard.texture == null) return;
+        duelCard.gameObject.SetActive(true);
+        if (duelRotationSeconds > 0f) cardTurn = StartCoroutine(TurnDuelCard());
+    }
+
+    System.Collections.IEnumerator TurnDuelCard()
+    {
+        float start = Time.unscaledTime;
+        while (DuelLoading)
+        {
+            // Swap to the identical opposite face at each edge so the back is never mirrored.
+            float degrees = (Time.unscaledTime - start) * 360f / duelRotationSeconds;
+            float face = Mathf.Repeat(degrees + 90f, 180f) - 90f;
+            duelCard.rectTransform.localRotation = cardTilt * Quaternion.AngleAxis(face, Vector3.up);
+            yield return null;
+        }
+    }
+
+    void ResetDuelCard()
+    {
+        DuelLoading = false;
+        if (cardTurn != null) StopCoroutine(cardTurn);
+        cardTurn = null;
+        if (duelCard == null) return;
+        duelCard.gameObject.SetActive(false);
+        duelCard.texture = null;
+        duelCard.rectTransform.localRotation = cardTilt;
     }
 
     public void SetProgress(float progress, string description)
@@ -123,6 +172,7 @@ public class scr_System_LoadingScreen : MonoBehaviour
 
     public void Hide()
     {
+        ResetDuelCard();
         SetActive(false);
     }
 

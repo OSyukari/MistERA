@@ -124,8 +124,18 @@
         },
         {
             "id": "size_b_h",
-            "when": {"appearance": "Female", "talent": {"121": {"in": [2, 3, 4, 5]}}},
+            "when": {"appearance": "Female", "talent": {"121": 2}},
             "apply": {"setTrait": {"trait_Size_B": "trait_Size_B_H"}}
+        },
+        {
+            "id": "size_b_i",
+            "when": {"appearance": "Female", "talent": {"121": 3}},
+            "apply": {"setTrait": {"trait_Size_B": "trait_Size_B_I"}}
+        },
+        {
+            "id": "size_b_j",
+            "when": {"appearance": "Female", "talent": {"121": {"gte": 4}}},
+            "apply": {"setTrait": {"trait_Size_B": "trait_Size_B_J"}}
         },
         {
             "id": "height_csv",
