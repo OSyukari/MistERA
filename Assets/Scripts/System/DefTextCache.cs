@@ -28,6 +28,8 @@ public static class DefTextCache
     static bool dirty;
     static int hits;
     static int misses;
+    static string readStatus;
+    static int newPaths, sizeOnly, timestampOnly, bothChanged;
 
     // editor: per project, next to the import cache; player: per user, the install folder may be read-only
     static string CachePath
@@ -49,16 +51,19 @@ public static class DefTextCache
         dirty = false;
         hits = 0;
         misses = 0;
+        newPaths = sizeOnly = timestampOnly = bothChanged = 0;
 
         string path = CachePath;
-        if (!File.Exists(path)) return;
         try
         {
             using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20))
             using (var reader = new BinaryReader(stream, Encoding.UTF8))
             {
-                if (reader.ReadString() != Magic || reader.ReadInt32() != FormatVersion) return;
+                if (reader.ReadString() != Magic) { readStatus = "invalid magic"; return; }
+                int version = reader.ReadInt32();
+                if (version != FormatVersion) { readStatus = $"version {version}, expected {FormatVersion}"; return; }
                 int count = reader.ReadInt32();
+                if (count < 0) { readStatus = "invalid entry count"; return; }
                 for (int i = 0; i < count; i++)
                 {
                     string file = reader.ReadString();
@@ -70,10 +75,14 @@ public static class DefTextCache
                     };
                     cached[file] = entry;
                 }
+                readStatus = "loaded";
             }
         }
+        catch (FileNotFoundException) { readStatus = "missing file"; }
+        catch (DirectoryNotFoundException) { readStatus = "missing directory"; }
         catch (Exception e)
         {
+            readStatus = $"read failed ({e.GetType().Name})";
             // corrupt or truncated: start over, End writes a fresh pack
             Debug.LogWarning($"DefTextCache: cannot read [{path}], rebuilding: {e.Message}");
             cached.Clear();
@@ -88,12 +97,20 @@ public static class DefTextCache
         string key = file.FullName;
         long length = file.Length;
         long ticks = file.LastWriteTimeUtc.Ticks;
-        if (cached.TryGetValue(key, out var entry) && entry.length == length && entry.lastWriteTicks == ticks)
+        bool found = cached.TryGetValue(key, out var entry);
+        if (found && entry.length == length && entry.lastWriteTicks == ticks)
         {
             hits++;
         }
         else
         {
+            if (readStatus == "loaded")
+            {
+                if (!found) newPaths++;
+                else if (entry.length == length) timestampOnly++;
+                else if (entry.lastWriteTicks == ticks) sizeOnly++;
+                else bothChanged++;
+            }
             entry = new Entry { length = length, lastWriteTicks = ticks, text = File.ReadAllText(key) };
             dirty = true;
             misses++;
@@ -113,13 +130,17 @@ public static class DefTextCache
                 if (!used.ContainsKey(key)) { dirty = true; break; }
             }
         }
-        if (dirty) Save();
-        Debug.Log($"DefTextCache: {hits} files from cache, {misses} read from disk{(dirty ? ", cache rewritten" : "")}");
+        string writeStatus = !dirty ? "unchanged" : Save() ? "rewritten" : "write failed";
+        string reasons = readStatus == "loaded"
+            ? $"unknown path={newPaths}, size only={sizeOnly}, timestamp only={timestampOnly}, both={bothChanged}"
+            : $"cache unavailable={misses}";
+        Debug.Log($"DefTextCache: {hits} files from cache, {misses} read from disk | read={readStatus}, " +
+            $"entries={cached.Count}, used={used.Count} | misses: {reasons} | write={writeStatus} | path={CachePath}");
         cached = null;
         used = null;
     }
 
-    static void Save()
+    static bool Save()
     {
         string path = CachePath;
         string temp = path + ".tmp";
@@ -142,12 +163,14 @@ public static class DefTextCache
             }
             if (File.Exists(path)) File.Replace(temp, path, null);
             else File.Move(temp, path);
+            return true;
         }
         catch (Exception e)
         {
             // only costs the next boot its speed
             Debug.LogWarning($"DefTextCache: cannot write [{path}]: {e.Message}");
             try { if (File.Exists(temp)) File.Delete(temp); } catch { }
+            return false;
         }
     }
 }

@@ -5,6 +5,7 @@ using System;
 using System.IO;
 using Newtonsoft.Json;
 using MistEra.Updates;
+using Stopwatch = System.Diagnostics.Stopwatch;
 
 
 public class scr_System_Serializer : MonoBehaviour
@@ -837,6 +838,7 @@ public class scr_System_Serializer : MonoBehaviour
     /// </summary>
     protected IEnumerator LoadDefs(bool safeMode)
     {
+        var total = Stopwatch.StartNew();
         List<string> skippedFiles = new List<string>();
         List<string> loadedFiles = new List<string>();
         string path = DataPath;
@@ -845,19 +847,31 @@ public class scr_System_Serializer : MonoBehaviour
         if (!Directory.Exists(path)) { Debug.LogError($"Error in LoadDefs, path [{path}] do not exist"); yield break; }
 
         characterFiles.Clear();
+        var scan = Stopwatch.StartNew();
         var defFiles = GetDefJsonFiles();
+        scan.Stop();
+        var cacheRead = Stopwatch.StartNew();
         DefTextCache.Begin();
-        var frameTimer = System.Diagnostics.Stopwatch.StartNew();
+        cacheRead.Stop();
+        var readPatched = new Stopwatch();
+        var deserialize = new Stopwatch();
+        var merge = new Stopwatch();
+        var frameWait = new Stopwatch();
+        var frameTimer = Stopwatch.StartNew();
         for (int i = 0; i < defFiles.Count; i++)
         {   // all files must be index_com files
             if (frameTimer.ElapsedMilliseconds > 50)
             {
                 Observer_LoadProgress?.Invoke(0.10f + 0.25f * i / defFiles.Count, $"Loading definitions... {i}/{defFiles.Count} files parsed");
+                frameWait.Start();
                 yield return null;
+                frameWait.Stop();
                 frameTimer.Restart();
             }
             var (file, relativePath, mod) = defFiles[i];
+            readPatched.Start();
             string text = ModLoader.ReadPatched(file, relativePath);
+            readPatched.Stop();
             // character candidates for LoadCharactersFoldersJSON, which applies its own filters (filtered files included).
             // Newtonsoft matches property names case-insensitively, so a file without "baseid" can't yield a baseID
             if (text.IndexOf("baseid", StringComparison.OrdinalIgnoreCase) >= 0) characterFiles.Add((file, text, mod));
@@ -869,33 +883,47 @@ public class scr_System_Serializer : MonoBehaviour
             }
             //Debug.Log($"reading directory {file.Name} in {file.FullName} in {file.DirectoryName} in {file.DirectoryName}");
             MasterList l;
+            deserialize.Start();
             try
             {
                 l = JsonConvert.DeserializeObject<MasterList>(text, UtilityEX.SerializerSettings);
             }
             catch (Exception e)
             {
+                deserialize.Stop();
                 Debug.LogError($"Failed to parse masterlist file [{file.FullName}], skipping. Reason: {e.Message}");
                 skippedFiles.Add($"Skipping file {file.Name} due to parse failure: {e.Message}");
                 continue;
             }
+            deserialize.Stop();
             if (l != null)
             {
+                merge.Start();
                 MasterList.MergeWith(l);
+                merge.Stop();
                 loadedFiles.Add($"Reading json file {file.FullName}");
             }
         }
+        var cacheEnd = Stopwatch.StartNew();
         DefTextCache.End();
+        cacheEnd.Stop();
         Observer_LoadProgress?.Invoke(0.35f, $"Loading definitions... {defFiles.Count}/{defFiles.Count} files parsed");
         // About.json "Dictionary" of every installed mod, enabled or not (display text only, the mod manager needs disabled
         // mods' names too), in load order. Localization without def files, so art-only mods stay art-only
         foreach (var mod in Mods)
         {
             if (mod.about?.Dictionary == null) continue;
+            merge.Start();
             MasterList.Dictionary.MergeWith(mod.about.Dictionary);
+            merge.Stop();
             loadedFiles.Add($"Reading About dictionary of mod [{mod.id}]");
         }
         Debug.Log($"LoadDefs Complete! \n-- Loaded Files Count {loadedFiles.Count} --\n{String.Join("\n", loadedFiles)}\n-- Skipped Files Count {skippedFiles.Count} --\n{String.Join("\n", skippedFiles)}");
+        total.Stop();
+        Debug.Log($"LoadDefs timings (ms): total={total.ElapsedMilliseconds}, files={defFiles.Count}, " +
+            $"scan={scan.ElapsedMilliseconds}, cacheRead={cacheRead.ElapsedMilliseconds}, " +
+            $"readAndPatch={readPatched.ElapsedMilliseconds}, deserialize={deserialize.ElapsedMilliseconds}, " +
+            $"merge={merge.ElapsedMilliseconds}, cacheEnd={cacheEnd.ElapsedMilliseconds}, frameWait={frameWait.ElapsedMilliseconds}");
     }
 
     /// <summary>

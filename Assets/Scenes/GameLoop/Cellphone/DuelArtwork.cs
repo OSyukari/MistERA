@@ -63,15 +63,52 @@ namespace MistEra.Duels
         static string Preference(int id) => "Duel.ArtChoice." + id;
         static string LegacyPreference(int id) => "Duel.Art." + id;
 
-        static string MdproHome() => Environment.GetEnvironmentVariable("MDPRO3_HOME") ?? @"D:\Game\MDPro3";
+        static string ConfiguredRoot()
+        {
+            string root = DuelArtImporter.LinkedArtRoot;
+#if UNITY_EDITOR
+            root ??= Environment.GetEnvironmentVariable("MDPRO3_HOME") ?? @"D:\Game\MDPro3";
+#endif
+            return root;
+        }
+
+        // Canvas field initializers may run on Unity's loading thread. Read preferences on first use.
+        readonly bool fixedRoot;
+        int rootRevision = -1;
+        string artRoot;
+
+        public DuelArtwork() { }
+        internal DuelArtwork(string root)
+        {
+            fixedRoot = true;
+            artRoot = root;
+        }
+
+        void RefreshArtRoot()
+        {
+            if (fixedRoot || rootRevision == DuelArtImporter.LinkedArtRevision) return;
+            artRoot = ConfiguredRoot();
+            rootRevision = DuelArtImporter.LinkedArtRevision;
+            localFolders.Clear();
+            ocgPrints.Clear();
+            ocgOptions.Clear();
+        }
 
         static string CardPath(int id, bool local = true)
         {
             string key = id.ToString(CultureInfo.InvariantCulture);
             string mod = FindMod("Cards", key, scr_System_Serializer.current?.Mods, scr_System_Serializer.current?.AssetPacks, Extensions);
             if (mod != null || !local) return mod;
-            string file = Path.Combine(MdproHome(), "Picture", "Art", key + ".jpg");
-            return File.Exists(file) ? file : null;
+            string root = ConfiguredRoot();
+            if (string.IsNullOrEmpty(root)) return null;
+            try
+            {
+                var dir = ArtDirectory(root, Path.Combine("Picture", "Art"));
+                if (dir == null) return null;
+                var file = new FileInfo(Path.Combine(dir.FullName, key + ".jpg"));
+                return IsArtFile(file) ? file.FullName : null;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return null; }
         }
 
         // Probing every mod for every card costs hundreds of disk checks per card, and a filter change shows many
@@ -124,7 +161,19 @@ namespace MistEra.Duels
             return modFolders[cacheKey] = files;
         }
 
-        // Local MDPro3 files by name, listed once.
+        static DirectoryInfo ArtDirectory(string root, string folder)
+        {
+            var dir = new DirectoryInfo(Path.Combine(root, folder));
+            if (!dir.Exists || (dir.Attributes & FileAttributes.ReparsePoint) != 0 ||
+                (dir.Parent.Attributes & FileAttributes.ReparsePoint) != 0 ||
+                (dir.Parent.Parent.Attributes & FileAttributes.ReparsePoint) != 0) return null;
+            return dir;
+        }
+
+        static bool IsArtFile(FileInfo file) =>
+            file.Exists && file.Length > 0 && (file.Attributes & FileAttributes.ReparsePoint) == 0;
+
+        // Linked MDPro3/4 files by name, listed once.
         HashSet<string> LocalFiles(string folder, string extension)
         {
             string cacheKey = folder + "|" + extension;
@@ -132,10 +181,10 @@ namespace MistEra.Duels
             var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             try
             {
-                var dir = new DirectoryInfo(Path.Combine(MdproHome(), folder));
-                if (dir.Exists)
+                var dir = ArtDirectory(artRoot, folder);
+                if (dir != null)
                     foreach (var file in dir.EnumerateFiles("*" + extension))
-                        names.Add(Path.GetFileNameWithoutExtension(file.Name));
+                        if (IsArtFile(file)) names.Add(Path.GetFileNameWithoutExtension(file.Name));
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
@@ -144,21 +193,30 @@ namespace MistEra.Duels
             return localFolders[cacheKey] = names;
         }
 
+        string LinkedFile(string key, string category, string extension)
+        {
+            RefreshArtRoot();
+            if (string.IsNullOrEmpty(artRoot)) return null;
+            string folder = Path.Combine(category, "Art");
+            if (!LocalFiles(folder, extension).Contains(key)) return null;
+            string path = Path.Combine(artRoot, folder, key + extension);
+            return File.Exists(path) ? path : null;
+        }
+
         string PrintImage(int print)
         {
             string key = print.ToString(CultureInfo.InvariantCulture);
             if (ModFiles("Cards", Extensions).TryGetValue(key, out var path)) return path;
-            return LocalFiles(Path.Combine("Picture", "Art"), ".jpg").Contains(key)
-                ? Path.Combine(MdproHome(), "Picture", "Art", key + ".jpg") : null;
+            return LinkedFile(key, "Picture", ".jpg");
         }
 
-        // MDPro3 animated illustrations are MP4 files named by print.
+        // A linked animation must not cover a custom or imported still for the same print.
         string PrintVideo(int print)
         {
             string key = print.ToString(CultureInfo.InvariantCulture);
             if (ModFiles("Cards", VideoExtensions).TryGetValue(key, out var path)) return path;
-            return LocalFiles(Path.Combine("Video", "Art"), ".mp4").Contains(key)
-                ? Path.Combine(MdproHome(), "Video", "Art", key + ".mp4") : null;
+            if (ModFiles("Cards", Extensions).ContainsKey(key)) return null;
+            return LinkedFile(key, "Video", ".mp4");
         }
 
         static bool IsEra(CardsDB.CardInfo card) => card.tags?.Contains("E.R.A") == true;
@@ -220,6 +278,7 @@ namespace MistEra.Duels
         // and the print list, or its alias. An ERA card has no OCG print of its own.
         int[] OcgPrints(CardsDB.CardInfo card)
         {
+            RefreshArtRoot();
             if (ocgPrints.TryGetValue(card.id, out var found)) return found;
             var prints = new List<int>();
             if (!IsEra(card))
@@ -266,6 +325,7 @@ namespace MistEra.Duels
 
         OcgOption[] OcgOptions(CardsDB.CardInfo card)
         {
+            RefreshArtRoot();
             if (ocgOptions.TryGetValue(card.id, out var found)) return found;
             var options = new List<OcgOption>();
             foreach (int print in OcgPrints(card))
@@ -468,7 +528,13 @@ namespace MistEra.Duels
             if (TryResolve(card, DefaultChoice(card), out resolved)) return resolved;
             var files = EraFiles(card);
             if (IsEra(card) && files.Length > 0) return new Resolved(ArtSource.Era, 0, files[0]);
-            if (OcgOptions(card).Length > 0) return OcgResolved(card, 0);
+            // A linked folder can disappear after its prints have been indexed.
+            var options = OcgOptions(card);
+            for (int i = 0; i < options.Length; i++)
+            {
+                resolved = OcgResolved(card, i);
+                if (resolved.path != null) return resolved;
+            }
             if (files.Length > 0) return new Resolved(ArtSource.Era, 0, files[0]);
             return default;
         }
@@ -660,15 +726,22 @@ namespace MistEra.Duels
             foreach (CardAttribute attr in Enum.GetValues(typeof(CardAttribute)))
                 if (attr != CardAttribute.None) names.Add(Path.Combine("Attributes", attr.ToString()));
 
+            // Snapshot the linked installation before starting the worker.
+            RefreshArtRoot();
+            string root = artRoot;
+            int revision = rootRevision;
             // No Unity objects are created by this worker. A cancelled load can discard the result.
             var scan = Task.Run(() =>
             {
-                var index = new DuelArtwork();
+                var index = new DuelArtwork(root);
                 index.IndexModFiles("Cards", Extensions, packs, mods);
                 index.IndexModFiles("Cards", VideoExtensions, packs, mods);
                 index.IndexModFiles(EraFolder, Extensions, packs, mods);
-                index.LocalFiles(Path.Combine("Picture", "Art"), ".jpg");
-                index.LocalFiles(Path.Combine("Video", "Art"), ".mp4");
+                if (!string.IsNullOrEmpty(root))
+                {
+                    index.LocalFiles(Path.Combine("Picture", "Art"), ".jpg");
+                    index.LocalFiles(Path.Combine("Video", "Art"), ".mp4");
+                }
                 index.IndexPrints(packs, mods);
                 var paths = new Dictionary<string, string>();
                 foreach (var name in names) paths[name] = FindMod("Cards", name, mods, packs, Extensions);
@@ -679,7 +752,8 @@ namespace MistEra.Duels
             using var staging = result.index;
             if (gen != generation || serializer != scr_System_Serializer.current) yield break;
             foreach (var pair in staging.modFolders) modFolders.TryAdd(pair.Key, pair.Value);
-            foreach (var pair in staging.localFolders) localFolders.TryAdd(pair.Key, pair.Value);
+            if (fixedRoot || revision == DuelArtImporter.LinkedArtRevision)
+                foreach (var pair in staging.localFolders) localFolders.TryAdd(pair.Key, pair.Value);
             printList ??= staging.printList;
 
             // Reuse the normal background decoders. Only transfer ownership of completed sprites.

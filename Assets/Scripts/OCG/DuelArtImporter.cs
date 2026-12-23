@@ -10,18 +10,58 @@ using UnityEngine;
 namespace MistEra.Duels
 {
     /// <summary>
-    /// Safe, dependency-free in-game importer for locally supplied MDPro3, Master Duel, and eraOCG2 art.
+    /// Safe, dependency-free in-game importer for locally supplied MDPro3, MDPro4, Master Duel, and eraOCG2 art.
     /// Read-only on user-selected source folders; writes strictly inside Mods/Assetpacks/_DuelArt or _EraOCGArt.
     /// Skips card IDs that already have artwork in the destination and never deletes unrelated files.
     /// </summary>
     public static class DuelArtImporter
     {
         public const string KindMdpro3 = "mdpro3";
+        public const string KindMdpro4 = "mdpro4";
         public const string KindMasterDuel = "masterduel";
         public const string KindEraOcg = "eraocg";
 
         public const string FolderMdpro3 = "_DuelArt";
         public const string FolderEraOcg = "_EraOCGArt";
+
+        // Main thread only. Keep the installation path local and out of saves and deck exports.
+        public const string LinkedArtKey = "Duel.LinkedArtRoot";
+        public static string LinkedArtRoot => PlayerPrefs.HasKey(LinkedArtKey) ? PlayerPrefs.GetString(LinkedArtKey) : null;
+        public static int LinkedArtRevision { get; private set; }
+
+        public static bool TryLinkArtFolder(string root)
+        {
+            if (!TryValidateSource(root, out string fullPath, out _)) return false;
+            try
+            {
+                string picture = Path.Combine(fullPath, "Picture");
+                string art = Path.Combine(picture, "Art");
+                if (IsReparsePoint(picture) || !Directory.Exists(art) || IsReparsePoint(art)) return false;
+                foreach (var file in new DirectoryInfo(art).EnumerateFiles("*.jpg"))
+                {
+                    if (!IsSafeNonEmptyFile(file)) continue;
+                    string stem = Path.GetFileNameWithoutExtension(file.Name);
+                    if (!int.TryParse(stem, NumberStyles.None, CultureInfo.InvariantCulture, out int id)
+                        || id <= 0 || stem[0] == '0') continue;
+                    PlayerPrefs.SetString(LinkedArtKey, fullPath);
+                    PlayerPrefs.Save();
+                    LinkedArtRevision++;
+                    return true;
+                }
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                return false;
+            }
+            return false;
+        }
+
+        public static void UnlinkArtFolder()
+        {
+            PlayerPrefs.DeleteKey(LinkedArtKey);
+            PlayerPrefs.Save();
+            LinkedArtRevision++;
+        }
 
         const int MasterDuelJpgQuality = 92;
         const int MasterDuelCardBackWidth = 480;
@@ -79,6 +119,7 @@ namespace MistEra.Duels
         public static bool IsSupportedKind(string kind)
         {
             return string.Equals(kind, KindMdpro3, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kind, KindMdpro4, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kind, KindMasterDuel, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kind, KindEraOcg, StringComparison.OrdinalIgnoreCase);
         }
@@ -86,6 +127,7 @@ namespace MistEra.Duels
         public static string TargetFolderName(string kind)
         {
             if (string.Equals(kind, KindMdpro3, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(kind, KindMdpro4, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(kind, KindMasterDuel, StringComparison.OrdinalIgnoreCase))
                 return FolderMdpro3;
             if (string.Equals(kind, KindEraOcg, StringComparison.OrdinalIgnoreCase)) return FolderEraOcg;
@@ -239,7 +281,7 @@ namespace MistEra.Duels
             int preSkipped = 0;
 
             // Card still images: strictly numeric <id>.jpg / <id>.png (.jpg preferred over .png per id).
-            // Any card ID that already has an image in _DuelArt/Cards/ (from MDPro3 or Master Duel) is skipped in O(1).
+            // Any card ID that already has an image in _DuelArt/Cards/ is skipped in O(1).
             var cardImages = new Dictionary<int, KeyValuePair<string, string>>();
             var skippedCardIds = new HashSet<int>();
             foreach (var file in new DirectoryInfo(artDir).EnumerateFiles())
@@ -264,7 +306,7 @@ namespace MistEra.Duels
                 copies.Add(new KeyValuePair<string, string>(kv.Value.Key, Path.Combine(cardsDir, key + kv.Value.Value)));
             }
 
-            // MDPro3 animated card videos: strictly numeric <id>.mp4.
+            // MDPro3 and MDPro4 animated card videos: strictly numeric <id>.mp4.
             string videoDir = Path.Combine(srcFull, "Video", "Art");
             if (Directory.Exists(videoDir) && !IsReparsePoint(videoDir))
             {
@@ -322,7 +364,7 @@ namespace MistEra.Duels
 
             if (copies.Count == 0 && preSkipped == 0)
             {
-                result.Error = "No matching MDPro3 card images, videos, or frames found in the selected folder.";
+                result.Error = "No matching card images, videos, or frames found in the selected folder.";
                 return result;
             }
 

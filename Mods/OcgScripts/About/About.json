@@ -5,17 +5,17 @@
   "description": "mod_ocg_scripts_desc",
   "author": "MistEra",
   "ArtImporter": "mdpro3",
-  "ArtImporters": ["mdpro3", "masterduel"],
+  "ArtImporters": ["mdpro3", "mdpro4", "masterduel"],
   "OptionalInSave": true,
   "Dictionary": {
     "Entries": {
       "zh-cn": {
         "mod_ocg_scripts_name": "OCG 决斗脚本",
-        "mod_ocg_scripts_desc": "提供 OCG 决斗核心所需的卡牌 Lua 脚本。启用后可从本地 MDPro3 或 Master Duel 导入卡图，以及从 MDPro3 导入动态卡图与卡框。"
+        "mod_ocg_scripts_desc": "提供 OCG 决斗核心所需的卡牌 Lua 脚本。启用后可从本地 MDPro3 或 MDPro4 导入卡图和动态卡图，也可关联安装目录直接使用。另支持从 MDPro3 导入卡框、从 Master Duel 导入卡图。"
       },
       "en-us": {
         "mod_ocg_scripts_name": "OCG Duel Scripts",
-        "mod_ocg_scripts_desc": "Provides official OCG card Lua scripts required by ocgcore duels. When enabled, lets you import card art from a local MDPro3 or Master Duel installation (plus animated art and frames from MDPro3)."
+        "mod_ocg_scripts_desc": "Provides official OCG card Lua scripts required by ocgcore duels. Import still and animated card art from MDPro3 or MDPro4, or link an installation to use its art directly. You can also import MDPro3 frames and Master Duel card art."
       }
     }
   }

@@ -80,6 +80,7 @@ public class scr_Menu_Updates : scr_Menu
         public readonly RowSlot main = new RowSlot(), update = new RowSlot(), delete = new RowSlot();
         public readonly List<ImportSlot> importActions = new List<ImportSlot>(); // installed list: optional art importer action buttons (ModAbout.ArtImporter/ArtImporters)
         public readonly List<OptionSlot> options = new List<OptionSlot>();
+        public RowSlot linkArt, unlinkArt;
         public readonly List<int> ids = new List<int>();
         public float armedUntil;
         public string name, nameTooltip, state;
@@ -594,12 +595,45 @@ public class scr_Menu_Updates : scr_Menu
                 RegisterButton(entry, button, slot, false, () => ClickImportAsset(entry, slot));
                 entry.importActions.Add(slot);
             }
+            if (importerKinds.Contains(DuelArtImporter.KindMdpro3) || importerKinds.Contains(DuelArtImporter.KindMdpro4))
+            {
+                RowSlot AddArtAction(System.Action action)
+                {
+                    var slot = new RowSlot();
+                    var button = Instantiate(prefab_modOption, view.box_options, false);
+                    button.isButtonToggle = false;
+                    RegisterButton(entry, button, slot, false, action);
+                    return slot;
+                }
+                entry.linkArt = AddArtAction(() => ChooseArtFolder(entry, false));
+                entry.unlinkArt = AddArtAction(() => ChooseArtFolder(entry, true));
+            }
         }
         installedRows.Add(entry);
     }
 
+    void ChooseArtFolder(ModRowEntry entry, bool unlink)
+    {
+        if (IsImportRunning || !entry.copy.enabled) return;
+        if (unlink)
+        {
+            DuelArtImporter.UnlinkArtFolder();
+            importStatus = Text("art_unlinked");
+        }
+        else
+        {
+            string picked = NativeFolderPicker.PickFolder(Text("art_link_title"));
+            if (string.IsNullOrWhiteSpace(picked)) return;
+            importStatus = DuelArtImporter.TryLinkArtFolder(picked)
+                ? Text("art_linked").Replace("$path$", Plain(picked))
+                : Text("art_link_invalid");
+        }
+        dirty = true;
+    }
+
     static string ImportTitleKey(string kind)
     {
+        if (kind == DuelArtImporter.KindMdpro4) return "mod_import_mdpro4_title";
         if (kind == DuelArtImporter.KindMdpro3) return "mod_import_mdpro3_title";
         if (kind == DuelArtImporter.KindMasterDuel) return "mod_import_masterduel_title";
         return "mod_import_eraocg_title";
@@ -607,6 +641,7 @@ public class scr_Menu_Updates : scr_Menu
 
     static string ImportTipKey(string kind)
     {
+        if (kind == DuelArtImporter.KindMdpro4) return "mod_import_mdpro4_tip";
         if (kind == DuelArtImporter.KindMdpro3) return "mod_import_mdpro3_tip";
         if (kind == DuelArtImporter.KindMasterDuel) return "mod_import_masterduel_tip";
         return "mod_import_eraocg_tip";
@@ -614,6 +649,10 @@ public class scr_Menu_Updates : scr_Menu
 
     static string ImportLabel(string kind, int count)
     {
+        if (kind == DuelArtImporter.KindMdpro4)
+            return count > 0
+                ? Text("mod_import_mdpro4_count").Replace("$n$", count.ToString())
+                : Text("mod_import_mdpro4");
         if (kind == DuelArtImporter.KindMdpro3)
             return count > 0
                 ? Text("mod_import_mdpro3_count").Replace("$n$", count.ToString())
@@ -643,7 +682,7 @@ public class scr_Menu_Updates : scr_Menu
         importTotal = 0;
         importStatus = Text("mod_importing");
 
-        if (kind == DuelArtImporter.KindMdpro3)
+        if (kind == DuelArtImporter.KindMdpro3 || kind == DuelArtImporter.KindMdpro4)
         {
             var catalogIds = DuelArtImporter.CollectCatalogOcgCardIds();
             importTask = Task.Run(() => DuelArtImporter.ImportMdpro3(picked, assetPacksRoot, catalogIds, (done, total) =>
@@ -1117,6 +1156,24 @@ public class scr_Menu_Updates : scr_Menu
             slot.tooltip = o.key + (ModManagerPrefs.IsOptionPending(copy, o) ? "\n" + Text("mod_pending") : "");
         }
 
+        if (entry.linkArt != null)
+        {
+            string root = DuelArtImporter.LinkedArtRoot;
+            bool linked = !string.IsNullOrEmpty(root);
+            entry.linkArt.label = Text(linked ? "art_change" : "art_link");
+            entry.linkArt.tooltip = Text("art_link_tip");
+            entry.unlinkArt.label = Text("art_unlink");
+            entry.unlinkArt.tooltip = Text("art_unlink_tip");
+            if (linked)
+            {
+                string current = "\n" + Text("art_current").Replace("$path$", Plain(root));
+                entry.linkArt.tooltip += current;
+                entry.unlinkArt.tooltip += current;
+            }
+            entry.linkArt.reason = entry.unlinkArt.reason =
+                !copy.enabled ? Text("mod_pending") : IsImportRunning ? Text("tooltip_busy") : null;
+            entry.unlinkArt.button.gameObject.SetActive(linked);
+        }
         for (int i = 0; i < entry.importActions.Count; i++)
         {
             var slot = entry.importActions[i];
@@ -1180,6 +1237,11 @@ public class scr_Menu_Updates : scr_Menu
         ApplySlot(entry.main);
         ApplySlot(entry.update);
         ApplySlot(entry.delete);
+        if (entry.linkArt != null)
+        {
+            ApplySlot(entry.linkArt);
+            ApplySlot(entry.unlinkArt);
+        }
         for (int i = 0; i < entry.options.Count; i++) ApplySlot(entry.options[i]);
         for (int i = 0; i < entry.importActions.Count; i++) ApplySlot(entry.importActions[i]);
         // options and mod actions only for a copy that is enabled (prefs view), so toggling the mod shows / hides them right away

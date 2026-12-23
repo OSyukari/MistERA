@@ -29,7 +29,7 @@ public static class OcgModAndImporterChecks
 
         Assert.AreEqual("mist.ocg.scripts", ocgAbout.ModID);
         Assert.AreEqual(ArtImporter.KindMdpro3, ocgAbout.ArtImporter);
-        CollectionAssert.AreEqual(new[] { ArtImporter.KindMdpro3, ArtImporter.KindMasterDuel }, ocgAbout.GetArtImporters());
+        CollectionAssert.AreEqual(new[] { ArtImporter.KindMdpro3, ArtImporter.KindMdpro4, ArtImporter.KindMasterDuel }, ocgAbout.GetArtImporters());
         Assert.IsTrue(ocgAbout.OptionalInSave, "OcgScripts must be OptionalInSave");
         Assert.AreEqual("mist.ocg.scripts.era", eraAbout.ModID);
         Assert.AreEqual(ArtImporter.KindEraOcg, eraAbout.ArtImporter);
@@ -112,6 +112,13 @@ public static class OcgModAndImporterChecks
     [Test]
     public static void DuelArtImporterMultiSourceAndMasterDuel()
     {
+        var installed = JsonConvert.DeserializeObject<ModAbout>(File.ReadAllText(
+            Path.Combine(ProjectRoot, "Mods", "OcgScripts", "About", "About.json")));
+        CollectionAssert.AreEqual(new[] { ArtImporter.KindMdpro3, ArtImporter.KindMdpro4, ArtImporter.KindMasterDuel },
+            installed.GetArtImporters());
+        Assert.IsTrue(ArtImporter.IsSupportedKind(ArtImporter.KindMdpro4));
+        Assert.AreEqual(ArtImporter.FolderMdpro3, ArtImporter.TargetFolderName(ArtImporter.KindMdpro4));
+        LinkedArtUsesSelectedInstallationOnly();
         var about = JsonConvert.DeserializeObject<ModAbout>(@"{""ModID"":""test"",""ArtImporter"":""mdpro3"",""ArtImporters"":[""mdpro3"",""masterduel""]}");
         CollectionAssert.AreEqual(new[] { ArtImporter.KindMdpro3, ArtImporter.KindMasterDuel }, about.GetArtImporters());
 
@@ -124,6 +131,66 @@ public static class OcgModAndImporterChecks
 
         ImportMdpro3CopiesOnlyCatalogFilesAndSkipsExistingOnReimport();
         PlanMasterDuelResolvesCrc32AndSkipsExistingCardArt();
+    }
+
+    [Test]
+    public static void LinkedArtUsesSelectedInstallationOnly()
+    {
+        string previous = ArtImporter.LinkedArtRoot;
+        string tmp = Path.Combine(Path.GetTempPath(), "mistera-link-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var type = typeof(scr_Menu_DuelCanvas).Assembly.GetType("MistEra.Duels.DuelArtwork", true);
+            using var resolver = (IDisposable)Activator.CreateInstance(type);
+            string Resolve(string method) => (string)type.GetMethod(method, System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic).Invoke(resolver, new object[] { 1900000011 });
+            foreach (string name in new[] { "MDPro3", "MDPro4" })
+            {
+                string root = Path.Combine(tmp, name);
+                string image = Path.Combine(root, "Picture", "Art", "1900000011.jpg");
+                string video = Path.Combine(root, "Video", "Art", "1900000011.mp4");
+                Directory.CreateDirectory(Path.GetDirectoryName(image));
+                Directory.CreateDirectory(Path.GetDirectoryName(video));
+                File.WriteAllBytes(image, new byte[] { 1 });
+                File.WriteAllBytes(video, new byte[] { 2 });
+                File.WriteAllBytes(Path.Combine(root, "Picture", "Art", "1900000012.jpg"), new byte[] { 3 });
+                Assert.IsTrue(ArtImporter.TryLinkArtFolder(root));
+                Assert.IsFalse(ArtImporter.TryLinkArtFolder(tmp));
+                Assert.AreEqual(root, ArtImporter.LinkedArtRoot);
+                Assert.AreEqual(image, Resolve("PrintImage"));
+                Assert.AreEqual(video, Resolve("PrintVideo"));
+            }
+            var card = new CardsDB.CardInfo { id = 1900000011, alternateArt = new[] { 1900000011, 1900000012 } };
+            string ChosenPath()
+            {
+                object choice = type.GetMethod("Resolve").Invoke(resolver, new object[] { card, "ocg:1900000011" });
+                return (string)choice.GetType().GetField("path").GetValue(choice);
+            }
+            string first = Path.Combine(tmp, "MDPro4", "Picture", "Art", "1900000011.jpg");
+            Assert.AreEqual(first, ChosenPath());
+            File.Move(first, first + ".offline");
+            Assert.AreEqual(Path.Combine(tmp, "MDPro4", "Picture", "Art", "1900000012.jpg"), ChosenPath());
+            File.Move(first + ".offline", first);
+            Directory.Move(Path.Combine(tmp, "MDPro4"), Path.Combine(tmp, "Moved"));
+            Assert.IsNull(Resolve("PrintImage"));
+            Assert.IsNull(Resolve("PrintVideo"));
+            Directory.Move(Path.Combine(tmp, "Moved"), Path.Combine(tmp, "MDPro4"));
+            ArtImporter.UnlinkArtFolder();
+            Assert.IsNull(ArtImporter.LinkedArtRoot);
+            Assert.IsNull(Resolve("PrintImage"));
+            Assert.IsNull(Resolve("PrintVideo"));
+            Assert.AreEqual(6, Directory.GetFiles(tmp, "*", SearchOption.AllDirectories).Length);
+        }
+        finally
+        {
+            ArtImporter.UnlinkArtFolder();
+            if (previous != null)
+            {
+                PlayerPrefs.SetString(ArtImporter.LinkedArtKey, previous);
+                PlayerPrefs.Save();
+            }
+            if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
+        }
     }
 
     [Test]
@@ -149,6 +216,20 @@ public static class OcgModAndImporterChecks
             File.WriteAllBytes(Path.Combine(vid, "89631139.mp4"), new byte[] { 10, 11 });
             File.WriteAllBytes(Path.Combine(frm, "card_frame00.png"), new byte[] { 12, 13 });
             File.WriteAllBytes(Path.Combine(frm, "evil.bat"), new byte[] { 14, 15 });
+
+            // Before import, only an Editor preview with an explicit source can see these files.
+            var artwork = typeof(scr_Menu_DuelCanvas).Assembly.GetType("MistEra.Duels.DuelArtwork", true);
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic;
+            foreach (string preview in new string[] { null, src })
+            {
+                using var resolver = (IDisposable)Activator.CreateInstance(artwork, flags, null, new object[] { preview }, null);
+                object[] print = { 89631139 };
+                Assert.AreEqual(preview == null ? null : Path.Combine(art, "89631139.jpg"),
+                    artwork.GetMethod("PrintImage", flags).Invoke(resolver, print));
+                Assert.AreEqual(preview == null ? null : Path.Combine(vid, "89631139.mp4"),
+                    artwork.GetMethod("PrintVideo", flags).Invoke(resolver, print));
+            }
 
             var catalogIds = new[] { 89631139 };
             var res = ArtImporter.ImportMdpro3(src, packs, catalogIds);
