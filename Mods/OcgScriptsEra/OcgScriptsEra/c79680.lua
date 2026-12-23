@@ -12,6 +12,11 @@ function c79680.initial_effect(c)
 		local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
 		if ft<=0 then return end
 		if g:GetCount()>ft then g=g:Select(tp,ft,ft,nil) end
-		if g:GetCount()>0 then Duel.GetControl(g,tp) end
+		if g:GetCount()>0 then
+			Duel.GetControl(g,tp)
+			-- JP 79680 L170-173: player-only narration when at least one marked monster changes control.
+			local taken=g:Filter(Card.IsControler,nil,tp)
+			if taken:GetCount()>0 and tp==0 then Era.Trigger(c,"sugar_control",taken) end
+		end
 	end)
 end

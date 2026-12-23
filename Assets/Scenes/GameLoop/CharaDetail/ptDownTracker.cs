@@ -6,9 +6,7 @@ public class ptDownTracker : MonoBehaviour, IScrollHandler//, IDragHandler
 {
     public scr_Menu_CharaDetail Parent;
     public RectTransform SelfRect, targetRect;
-#pragma warning disable CS0436 // Type conflicts with imported type
-    public ScrollRect parentScroll;
-#pragma warning restore CS0436 // Type conflicts with imported type
+    public scr_ScrollRect parentScroll;
 
     public void NotifyScrollViewUpdate(Vector2 scrollPos)
     {

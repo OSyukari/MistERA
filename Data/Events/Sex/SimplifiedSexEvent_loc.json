@@ -2,6 +2,12 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
+        "question_commands_self": "$command$（自己）",
+        "simplified_sex_generic": "$doer.firstname$向$partner.firstname$靠近了一些。",
+        "simplified_sex_generic_s1": "$sex_doer.firstname$和$sex_receiver.firstname$开始了$sex_name$。",
+        "simplified_sex_generic_s2": "$sex_doer.firstname$找到了节奏。",
+        "simplified_sex_generic_s3": "$sex_doer.firstname$加快了动作。",
+        "simplified_sex_generic_climax": "两人都停了下来，喘了口气。",
         "sleep_required_continue": "继续",
         "simplified_sex_foreplay_question": "炽热的体温与呼吸近在咫尺，要抚摸$partner.firstname$哪里？",
         "simplified_sex_fp_limit_question": "空气愈发滚烫，彼此间的距离几乎消失。接下来要怎么做？",
@@ -100,6 +106,12 @@
         "simplified_sex_no_enjoy_opt_stop": "算了，到此为止"
       },
       "en-us": {
+        "question_commands_self": "$command$ (self)",
+        "simplified_sex_generic": "$doer.firstname$ moves closer to $partner.firstname$.",
+        "simplified_sex_generic_s1": "$sex_doer.firstname$ begins $sex_name$ with $sex_receiver.firstname$.",
+        "simplified_sex_generic_s2": "$sex_doer.firstname$ finds a steady rhythm.",
+        "simplified_sex_generic_s3": "$sex_doer.firstname$ quickens the pace.",
+        "simplified_sex_generic_climax": "For a moment, both go still, catching their breath.",
         "sleep_required_continue": "Continue",
         "simplified_sex_foreplay_question": "Warmth and quickened breaths mingle between you. Where do you touch $partner.firstname$?",
         "simplified_sex_fp_limit_question": "The air feels thicker now, the distance between you nearly gone. What next?",

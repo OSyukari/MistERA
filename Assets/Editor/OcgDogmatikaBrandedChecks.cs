@@ -849,4 +849,116 @@ Debug.ReloadFieldEnd()
         });
         Assert.AreEqual(1, CountMZone(board.Players[0], 50617), "50617 Contact Fusion Summoned by sending Bystial + Albaz");
     }
+
+    [Test]
+    public void Era39775_Durga_KnightTriggerFiresWithFemaleOnlyOpponent()
+    {
+        string lua = @"
+EraGenderTable={[39775]=1,[60303688]=1}
+Debug.SetAIName('Bot')
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39775,0,0,LOCATION_HAND,0,POS_FACEUP)
+Debug.AddCard(60303688,0,0,LOCATION_GRAVE,0,POS_FACEUP)
+Debug.AddCard(60303688,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.ReloadFieldEnd()
+";
+        bool activated = false;
+        var (board, hits) = RunScenario(lua, (p, idx) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!activated)
+                {
+                    int act = FindAct(p, 39775);
+                    if (act >= 0) { activated = true; return p.Activate(act); }
+                }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.Option) return p.Choose(1);
+            return DefaultSelect(p);
+        });
+        Assert.AreEqual(1, CountMZone(board.Players[0], 39775), "Durga summoned against female-only board");
+        Assert.IsTrue(HasHit(hits, "duel:39775:knight", out _), "JP 39775 L185-197 fires unconditionally after Special Summon");
+    }
+
+    [Test]
+    public void Era39776_VahanaAlbaz_ConvertTriggerFiresOnLightFusion()
+    {
+        string lua = @"
+EraGenderTable={[39774]=1,[39776]=2,[59775]=1}
+Debug.SetAIName('Bot')
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39774,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39776,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(59775,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()
+";
+        bool fused = false;
+        var (board, hits) = RunScenario(lua, (p, idx) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!fused)
+                {
+                    int act = FindAct(p, 39776);
+                    if (act >= 0) { fused = true; return p.Activate(act); }
+                }
+                return null;
+            }
+            return DefaultSelect(p);
+        });
+        Assert.AreEqual(1, CountMZone(board.Players[0], 59775), "LIGHT Fusion Monster 59775 summoned");
+        Assert.IsTrue(HasHit(hits, "duel:39776:convert", out _), "JP 39776 L197-212 fires on any successful Fusion Summon, including LIGHT");
+    }
+
+    [Test]
+    public void EraDogmarra_NarrationAndClosureInvariants()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string evPath = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw", "EraDogmarra_Events.json");
+        string locPath = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw", "EraDogmarra_Events_loc.json");
+        var evRoot = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(evPath));
+        var locRoot = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(locPath));
+
+        foreach (string lang in new[] { "zh-cn", "en-us" })
+        {
+            var entries = (Newtonsoft.Json.Linq.JObject)locRoot["Dictionary"]["Entries"][lang];
+            string knight195 = (string)entries["ed_39775_knight_L195"];
+            var masterLines = new HashSet<string>();
+            for (int i = 0; i < 3; i++)
+            {
+                string line = (string)entries[$"ed_59775_endPhase_master_L195_v{i}"];
+                Assert.IsFalse(string.IsNullOrWhiteSpace(line), $"{lang} L195_v{i} missing");
+                Assert.AreNotEqual(knight195, line, $"{lang} 59775 L195_v{i} must not duplicate 39775 L195");
+                StringAssert.Contains("$doer.firstname$", line, $"{lang} L195_v{i} missing doer placeholder");
+                StringAssert.Contains("$master.firstname$", line, $"{lang} L195_v{i} missing master placeholder");
+                Assert.IsTrue(masterLines.Add(line), $"{lang} L195_v{i} must be distinct");
+            }
+            for (int i = 0; i < 20; i++)
+            {
+                string line = (string)entries[$"ed_59775_endPhase_pet_L194_v{i}"];
+                Assert.IsFalse(line.Contains("$$"), $"{lang} ed_59775_endPhase_pet_L194_v{i} contains stray double dollar");
+            }
+        }
+
+        Newtonsoft.Json.Linq.JToken inspectEv = null;
+        foreach (var ev in evRoot["Events"]["list"])
+        {
+            if ((string)ev["ID"] == "EraDuel_99771_inspect") { inspectEv = ev; break; }
+        }
+        Assert.IsNotNull(inspectEv, "EraDuel_99771_inspect missing");
+        Newtonsoft.Json.Linq.JToken resolveNode = null;
+        foreach (var node in inspectEv["events"])
+        {
+            if ((string)node["label"] == "resolve") { resolveNode = node; break; }
+        }
+        Assert.IsNotNull(resolveNode, "resolve node missing on EraDuel_99771_inspect");
+        Assert.AreEqual("report", (string)resolveNode["options"][0]["apSuccessLabel"]);
+        Assert.AreEqual("report", (string)resolveNode["options"][0]["apFailureLabel"]);
+        Assert.AreEqual("report", (string)resolveNode["options"][1]["Results"][0]["arguments"][1]);
+    }
 }

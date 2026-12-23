@@ -2,9 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
 using MistEra.Duels.Ocg;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using UnityEngine;
 
 public abstract class OcgSwarmEyesScenario
 {
@@ -295,5 +298,202 @@ blocker:RegisterEffect(stop)
         var side = Play(Add(79816, "HAND") + Add(39960, "MZONE") + Add(39963, "DECK"), 79816, 79816).Players[0];
         Assert.IsTrue(side.Hand.Any(c => c.Code == 39963));
         Assert.AreEqual(6u, side.MZone[0].Level);
+    }
+
+    [TestCase(39960, 59565)]
+    [TestCase(39961, 59566)]
+    [TestCase(39962, 59567)]
+    [TestCase(39963, 59568)]
+    public void OppositeSeatTransformEmitsTransformOther(int starter, int boss)
+    {
+        bool tuner = starter == 39960 || starter == 39961;
+        string setup = "EraMasterPlayer=1\n" + (tuner
+            ? Add((uint)starter, "GRAVE") + Add(39962, "MZONE")
+            : Add((uint)starter, "MZONE") + Add(39961, "HAND"))
+            + Add((uint)boss, "EXTRA");
+        Play(setup, tuner ? new[] { starter, starter } : new[] { starter });
+        Assert.IsFalse(events.Any(ev => ev.id == $"duel:{starter}:transform"));
+        var notification = events.Single(ev => ev.id == $"duel:{starter}:transform_other");
+        Assert.AreEqual(starter, notification.actor);
+        Assert.AreEqual(starter, notification.target);
+    }
+
+    [Test]
+    public void SlavelswarmNarrationLocalesCommentsAndSharedReporting()
+    {
+        string eventsDir = Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw");
+        var list = (JArray)JObject.Parse(File.ReadAllText(Path.Combine(eventsDir, "EraSlavelswarm_Events.json")))["Events"]["list"];
+        var loc = JObject.Parse(File.ReadAllText(Path.Combine(eventsDir, "EraSlavelswarm_Events_loc.json")))["Dictionary"]["Entries"];
+        var en = (JObject)loc["en-us"];
+        var zh = (JObject)loc["zh-cn"];
+
+        Assert.AreEqual(12, list.Count);
+        CollectionAssert.AreEquivalent(en.Properties().Select(p => p.Name), zh.Properties().Select(p => p.Name));
+        var kana = new Regex(@"[\u3040-\u309F\u30A0-\u30FF]");
+        var placeholder = new Regex(@"\$[A-Za-z0-9_.]+\$");
+        foreach (var prop in zh.Properties())
+        {
+            string zhText = (string)prop.Value;
+            string enText = (string)en[prop.Name];
+            Assert.IsFalse(string.IsNullOrWhiteSpace(zhText), prop.Name);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(enText), prop.Name);
+            Assert.IsFalse(kana.IsMatch(zhText), $"{prop.Name} contains Japanese kana.");
+            var zhVars = placeholder.Matches(zhText).Cast<Match>().Select(m => m.Value).OrderBy(v => v).ToArray();
+            var enVars = placeholder.Matches(enText).Cast<Match>().Select(m => m.Value).OrderBy(v => v).ToArray();
+            CollectionAssert.AreEqual(enVars, zhVars, $"Placeholder mismatch on {prop.Name}.");
+        }
+
+        const BindingFlags inst = BindingFlags.Instance | BindingFlags.NonPublic;
+        var logOnce = typeof(global::Event.EventEntry.Options).GetMethod("LogOnce", inst);
+        var kojoMode = typeof(global::Event.EventEntry.Options).GetMethod("KojoMode", inst);
+        var usedKeys = new HashSet<string>();
+
+        foreach (var ev in list)
+        {
+            string id = (string)ev["ID"];
+            string comment = (string)ev["_comment"];
+            Assert.IsFalse(string.IsNullOrWhiteSpace(comment), $"{id} missing _comment.");
+            Assert.IsTrue(comment.Contains(".ERB"), $"{id} _comment should cite its JP ERB source.");
+
+            foreach (var lineToken in ev.SelectTokens("$.events[*].line"))
+            {
+                string key = (string)lineToken;
+                if (string.IsNullOrEmpty(key)) continue;
+                usedKeys.Add(key);
+                Assert.IsNotNull(en[key], $"{id} missing en-us key {key}");
+                Assert.IsNotNull(zh[key], $"{id} missing zh-cn key {key}");
+            }
+
+            foreach (var optToken in ev.SelectTokens("$.events[*].options[*]").Where(o => o["apPreviews"] != null))
+            {
+                var opt = optToken.ToObject<global::Event.EventEntry.Options>();
+                Assert.IsTrue((bool)logOnce.Invoke(opt, new object[] { EventTrigger.OnDuelEffect }), $"{id} must inherit block logging.");
+                Assert.AreEqual(APKojoMode.SuccessOnly, kojoMode.Invoke(opt, new object[] { EventTrigger.OnDuelEffect }), $"{id} must inherit SuccessOnly kojo.");
+            }
+
+            if (id.Contains("_transform"))
+            {
+                bool other = id.EndsWith("_other", StringComparison.Ordinal);
+                string card = id.Split('_')[1];
+                var validators = (JArray)ev["TargetValidators"];
+                Assert.AreEqual(other ? "duelOpponent" : "duelOwner", (string)validators[1]["extraScopeArguments"][0], id);
+                var entries = ev["events"].ToDictionary(n => (string)n["label"]);
+                Assert.AreEqual($"ed_{card}_transform_0", (string)entries["start"]["line"], id);
+                Assert.AreEqual($"ed_{card}_transform_end", (string)entries["completed"]["line"], id);
+                string expectedCom = card == "39960" || card == "39961" ? "com_sex_P_cowgirl_A" : "com_sex_P_cowgirl";
+                Assert.AreEqual(expectedCom, (string)entries["ap_0"]["options"][0]["apPreviews"][0]["com"], id);
+            }
+            else
+            {
+                string card = id.Split('_')[1];
+                var entries = ev["events"].ToDictionary(n => (string)n["label"]);
+                Assert.AreEqual($"ed_{card}_capture_0", (string)entries["opening"]["line"], id);
+                Assert.AreEqual($"ed_{card}_capture_end", (string)entries["completed"]["line"], id);
+                Assert.AreEqual("ed_swarm_mist_end", (string)entries["mist_end"]["line"], id);
+                if (card == "59565")
+                {
+                    var preview = entries["ap_capture"]["options"][0]["apPreviews"][0].ToObject<EventAPPreview>();
+                    Assert.AreEqual("com_sex_oral_kiss_tongue", preview.com);
+                    Assert.IsTrue(preview.ignoreRequireExisting);
+                    Assert.IsFalse(preview.allowUpgrade);
+                }
+                if (card == "59567")
+                {
+                    var opts = (JArray)entries["ap_capture"]["options"];
+                    Assert.AreEqual("com_eraduel_vore_sacrifice", (string)opts[0]["apPreviews"][0]["com"]);
+                    Assert.AreEqual("com_sex_eraduel_restraint_expose", (string)opts[1]["apPreviews"][0]["com"]);
+                }
+            }
+        }
+
+        CollectionAssert.AreEquivalent(en.Properties().Select(p => p.Name), usedKeys, "Unused Slavelswarm localization keys found.");
+    }
+
+    [Test]
+    public void SlavelswarmEligibilityCoversBothSeatsAnatomyExactKissAndStages()
+    {
+        var prior = scr_System_CentralControl.current;
+        var priorSerializer = scr_System_Serializer.current;
+        var host = new GameObject("Slavelswarm eligibility");
+        host.SetActive(false);
+        var source = ScriptableObject.CreateInstance<Character_Trainable>();
+        var target = ScriptableObject.CreateInstance<Character_Trainable>();
+        var owner = ScriptableObject.CreateInstance<Character_Trainable>();
+        var opponent = ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            scr_System_CentralControl.current._SafeMode = true;
+            var serializer = scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+            typeof(scr_System_Serializer).GetField("sensitivityClass_statusID_LookUp", fields)
+                .SetValue(serializer, new Dictionary<string, string> { ["B"] = "test_b" });
+
+            var tags = typeof(Character_Body).GetField("_bodyTagCache", fields);
+            var internals = typeof(Character_Body).GetField("internals", fields);
+            var organ = new BodyInternal_Instance();
+            typeof(BodyInternal_Instance).GetField("basePointer", fields)
+                .SetValue(organ, new BodyInternal_Base { sensitivityClassString = "B" });
+
+            source.Body = new Character_Body();
+            target.Body = new Character_Body();
+            owner.Body = new Character_Body();
+            opponent.Body = new Character_Body();
+            internals.SetValue(target.Body, new List<BodyInternal_Instance> { organ });
+
+            var scopes = new Dictionary<string, List<Character_Trainable>>
+            {
+                ["duelSource"] = new List<Character_Trainable> { source },
+                ["duelTargets"] = new List<Character_Trainable> { target },
+                ["duelOwner"] = new List<Character_Trainable> { owner },
+                ["duelOpponent"] = new List<Character_Trainable> { opponent },
+                ["duelMaster"] = new List<Character_Trainable> { owner }
+            };
+            var resolve = typeof(EraDuelEvents).GetMethod("ResolveEligibility", BindingFlags.NonPublic | BindingFlags.Static);
+            (bool ok, string stages) Check(int card, string trigger)
+            {
+                var args = new object[] { card, trigger, scopes, null, null };
+                bool ok = (bool)resolve.Invoke(null, args);
+                return (ok, (string)args[4]);
+            }
+
+            // 39960-39963: seat 0 (transform -> duelOwner) vs seat 1 (transform_other -> duelOpponent)
+            target.isTemporaryActor = false;
+            owner.isTemporaryActor = opponent.isTemporaryActor = false;
+            tags.SetValue(owner.Body, new Dictionary<string, bool> { ["penis"] = true });
+            tags.SetValue(opponent.Body, new Dictionary<string, bool> { ["penis"] = false });
+            tags.SetValue(target.Body, new Dictionary<string, bool> { ["anus"] = true, ["vagina"] = false });
+            Assert.IsTrue(Check(39960, "transform").ok);
+            Assert.IsFalse(Check(39960, "transform_other").ok, "Opponent has no penis.");
+            Assert.IsFalse(Check(39962, "transform").ok, "Target has no vagina.");
+
+            tags.SetValue(opponent.Body, new Dictionary<string, bool> { ["penis"] = true });
+            tags.SetValue(target.Body, new Dictionary<string, bool> { ["anus"] = false, ["vagina"] = true });
+            Assert.IsFalse(Check(39961, "transform_other").ok, "Target has no anus.");
+            Assert.IsTrue(Check(39963, "transform_other").ok);
+
+            // 59565 exact kiss requires both mouths; 59567 requires duelMaster
+            source.isTemporaryActor = false;
+            tags.SetValue(source.Body, new Dictionary<string, bool> { ["mouth"] = true });
+            tags.SetValue(target.Body, new Dictionary<string, bool> { ["mouth"] = false });
+            Assert.AreEqual((true, "mist"), Check(59565, "capture"), "Missing target mouth falls back to mist only.");
+            tags.SetValue(target.Body, new Dictionary<string, bool> { ["mouth"] = true });
+            Assert.AreEqual((true, "both"), Check(59565, "capture"));
+
+            scopes["duelMaster"] = new List<Character_Trainable>();
+            Assert.AreEqual((true, "mist"), Check(59567, "capture"), "Missing duelMaster disables pair stage.");
+            scopes["duelMaster"] = new List<Character_Trainable> { opponent };
+            Assert.AreEqual((true, "both"), Check(59567, "capture"), "Opposite-seat master still qualifies 59567.");
+        }
+        finally
+        {
+            scr_System_Serializer.current = priorSerializer;
+            scr_System_CentralControl.current = prior;
+            UnityEngine.Object.DestroyImmediate(host);
+            UnityEngine.Object.DestroyImmediate(source);
+            UnityEngine.Object.DestroyImmediate(target);
+            UnityEngine.Object.DestroyImmediate(owner);
+            UnityEngine.Object.DestroyImmediate(opponent);
+        }
     }
 }

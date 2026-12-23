@@ -20,11 +20,10 @@ public class SexBehaviorRoot
     }
 }
 
+/// <summary>Command and body tag filters shared by personality stages and event command groups.</summary>
 [Serializable]
-public class SexBehaviorStage
+public class COMTagMatcher
 {
-    public string ID = "";
-    // ---- pool: command tags and the act's organs (doer / receiver body tags), never command IDs ----
     /// <summary> the command carries any of these (empty = no check) </summary>
     public List<string> comTagsAny = new List<string>();
     /// <summary> the command carries all of these </summary>
@@ -38,6 +37,49 @@ public class SexBehaviorStage
     /// <summary> the receiver's act organ has none of these body tags </summary>
     public List<string> receiverBodyTagsNot = new List<string>();
 
+    public bool Matches(COM com, bool self = false)
+    {
+        if (!MatchesCOMTags(com)) return false;
+        if (doerBodyTagsAny.Count > 0 && !AnyOf(com.GetDoerActTags(), com.requirements.requirement.req_Doers.BodyTags, doerBodyTagsAny)) return false;
+        if (receiverBodyTagsAny.Count == 0 && receiverBodyTagsNot.Count == 0) return true;
+        var receiverActTags = com.GetReceiverActTags(false);
+        var receiverTags = com.requirements.requirement.req_Receivers.BodyTags;
+        // A solo act without receiver organs stimulates the doer's own organ.
+        if (self && (receiverActTags == null || receiverActTags.Count == 0) && (receiverTags == null || receiverTags.Count == 0))
+        {
+            receiverActTags = com.GetDoerActTags();
+            receiverTags = com.requirements.requirement.req_Doers.BodyTags;
+        }
+        if (receiverBodyTagsAny.Count > 0 && !AnyOf(receiverActTags, receiverTags, receiverBodyTagsAny)) return false;
+        if (receiverBodyTagsNot.Count > 0 && AnyOf(receiverActTags, receiverTags, receiverBodyTagsNot)) return false;
+        return true;
+    }
+
+    protected bool MatchesCOMTags(COM com)
+    {
+        if (com == null) return false;
+        var tags = com.comTags;
+        if (comTagsAny.Count > 0 && !Utility.ListContainsLoose(tags, comTagsAny)) return false;
+        for (int i = 0; i < comTagsAll.Count; i++) if (!tags.Contains(comTagsAll[i])) return false;
+        for (int i = 0; i < comTagsNot.Count; i++) if (tags.Contains(comTagsNot[i])) return false;
+        return true;
+    }
+
+    static bool AnyOf(List<string> a, List<string> b, List<string> wanted)
+    {
+        for (int i = 0; i < wanted.Count; i++)
+        {
+            if (a != null && a.Contains(wanted[i])) return true;
+            if (b != null && b.Contains(wanted[i])) return true;
+        }
+        return false;
+    }
+}
+
+[Serializable]
+public class SexBehaviorStage : COMTagMatcher
+{
+    public string ID = "";
     /// <summary> rounds of this stage before moving on, rolled once per actor and stage within [min, max] </summary>
     public int minRounds = 1, maxRounds = 1;
     /// <summary> its act keeps running (repeats) and the sequence stays here: the act the scene builds up to </summary>
@@ -70,23 +112,7 @@ public class SexBehaviorStage
 
     [JsonIgnore] public bool IsAlongside { get { return !string.IsNullOrEmpty(alongside); } }
 
-    public bool Matches(COM com)
-    {
-        if (!MatchesCOMTags(com)) return false;
-        if (doerBodyTagsAny.Count > 0 && !AnyOf(com.GetDoerActTags(), com.requirements.requirement.req_Doers.BodyTags, doerBodyTagsAny)) return false;
-        var receiverActTags = com.GetReceiverActTags(false);
-        var receiverTags = com.requirements.requirement.req_Receivers.BodyTags;
-        // a self stage's stimulated organ is the receiver side; an act naming no receiver organ stimulates the doer's own
-        // (an onahole on its own penis) - the same rule as Job_Sex_Group.SelfSensitivity
-        if (self && (receiverActTags == null || receiverActTags.Count == 0) && (receiverTags == null || receiverTags.Count == 0))
-        {
-            receiverActTags = com.GetDoerActTags();
-            receiverTags = com.requirements.requirement.req_Doers.BodyTags;
-        }
-        if (receiverBodyTagsAny.Count > 0 && !AnyOf(receiverActTags, receiverTags, receiverBodyTagsAny)) return false;
-        if (receiverBodyTagsNot.Count > 0 && AnyOf(receiverActTags, receiverTags, receiverBodyTagsNot)) return false;
-        return true;
-    }
+    public bool Matches(COM com) => base.Matches(com, self);
 
     /// <summary> a self stage's act on a known organ of the actor (a worn toy's - ActionPackage_ItemSex.itemSexTargetOrgan) </summary>
     public bool MatchesOrgan(COM com, BodyInternal_Instance organ)
@@ -95,26 +121,6 @@ public class SexBehaviorStage
         if (receiverBodyTagsAny.Count > 0 && !organ.hasAnyTag(receiverBodyTagsAny)) return false;
         if (receiverBodyTagsNot.Count > 0 && organ.hasAnyTag(receiverBodyTagsNot)) return false;
         return true;
-    }
-
-    bool MatchesCOMTags(COM com)
-    {
-        if (com == null) return false;
-        var tags = com.comTags;
-        if (comTagsAny.Count > 0 && !Utility.ListContainsLoose(tags, comTagsAny)) return false;
-        for (int i = 0; i < comTagsAll.Count; i++) if (!tags.Contains(comTagsAll[i])) return false;
-        for (int i = 0; i < comTagsNot.Count; i++) if (tags.Contains(comTagsNot[i])) return false;
-        return true;
-    }
-
-    static bool AnyOf(List<string> a, List<string> b, List<string> wanted)
-    {
-        for (int i = 0; i < wanted.Count; i++)
-        {
-            if (a != null && a.Contains(wanted[i])) return true;
-            if (b != null && b.Contains(wanted[i])) return true;
-        }
-        return false;
     }
 
     public int RollRounds()

@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39770_reclaim",
+        "_comment": "JP 39770_淫教の天使.ERB L186–189: PRINTFORMW opening followed by solo EROTIC_MOVE('前穴凌辱', -1, 500) -> 5 segments / repeat 15.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -16,6 +17,7 @@
       },
       {
         "ID": "EraDuel_39771_reclaim",
+        "_comment": "JP 39771_淫教の性鎧.ERB L191–194: PRINTFORMW opening followed by solo EROTIC_MOVE('生体パーツ', -1, 500) -> 5 segments / repeat 15.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -29,6 +31,7 @@
       },
       {
         "ID": "EraDuel_39772_purge",
+        "_comment": "JP 39772_淫教の化身.ERB L174–177: per milled EX female, PRINTFORMW opening followed by solo EROTIC_MOVE('全身凌辱', -1, 500) -> 5 segments / repeat 15. Non-ERB 39772_donate remains trimmed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -42,6 +45,7 @@
       },
       {
         "ID": "EraDuel_39774_callPet",
+        "_comment": "JP 39774_淫教の性徒.ERB L159–170: PRINTFORMW opening then 50/50 paired caress (L162–164, intensity 500) or paizuri (L167–169, intensity 500) with duelOwner as MASTER. Flavor-only 39774_mill (L183) remains trimmed per baseline.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -61,6 +65,7 @@
       },
       {
         "ID": "EraDuel_39775_knight",
+        "_comment": "JP 39775_淫教の性騎士.ERB L186–197: fires unconditionally after Special Summon; PRINTFORMW opening then 50/50 oral (L189–191, intensity 800) or cowgirl (L194–196, intensity 800) with duelOwner as MASTER.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -80,7 +85,7 @@
       },
       {
         "ID": "EraDuel_39776_convert",
-        "_comment": "N1. Preserve the original TEXTR alternatives at the corresponding source choice.",
+        "_comment": "N1. JP 39776_淫教の飼竜.ERB L198–212: fires on any successful Fusion Summon; L198–199 opening then 50/50 masturbate (L202–205) or squat/expose (L208–211) at intensity 50 (1 segment / repeat 3). Preserve the original TEXTR alternatives at the corresponding source choice.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -109,7 +114,7 @@
       },
       {
         "ID": "EraDuel_59774_endPhase",
-        "_comment": "Preserve the exact kiss and separate intensity-600 budgets. The controller fills the MASTER role.",
+        "_comment": "JP 59774_淫教の性歌隊.ERB L212–228: End Phase 50/50 kiss_sex/kiss_caress (L215–220) or service (L223–227). Preserve the exact kiss (ignoreRequireExisting) and separate intensity-600 budgets (5 segments / repeat 15). The controller fills the MASTER role.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -144,7 +149,7 @@
       },
       {
         "ID": "EraDuel_59775_endPhase_pet",
-        "_comment": "N1. Preserve the original TEXTR alternatives at the corresponding source choice.",
+        "_comment": "N1. JP 59775_飼主と飼竜.ERB L192–194, L196: End Phase handjob stage (Ecclesia -> Albaz, intensity 100 -> 2 segments / repeat 6). Preserve the original TEXTR alternatives at the corresponding source choice.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -183,7 +188,7 @@
       },
       {
         "ID": "EraDuel_59775_endPhase_master",
-        "_comment": "N1. Preserve the original TEXTR alternatives at the corresponding source choice.",
+        "_comment": "N1. JP 59775_飼主と飼竜.ERB L195, L197: End Phase oral stage (Ecclesia -> duelOwner/MASTER, intensity 500 -> 5 segments / repeat 15). Preserve the original TEXTR alternatives at the corresponding source choice.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -200,6 +205,7 @@
       },
       {
         "ID": "EraDuel_79775_ritual",
+        "_comment": "JP 79775_淫教の夜宴.ERB L197–200 / L224–227 / L251–254: per tributed female, PRINTFORML opening followed by solo EROTIC_MOVE('全身凌辱', -1, 500) -> 5 segments / repeat 15.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -213,6 +219,7 @@
       },
       {
         "ID": "EraDuel_79777_transfer",
+        "_comment": "JP 79777_淫教の教育施設.ERB L145–148: PRINTFORMW opening followed by solo EROTIC_MOVE('全身凌辱', -1, 500) -> 5 segments / repeat 15.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -243,7 +250,7 @@
       },
       {
         "ID": "EraDuel_99771_inspect",
-        "_comment": "D2. Follow the printed L40–41 threshold over L147. Count matching copies on the controller's field and in the Graveyard after transfer, including the capture. One shows hand only (L156), two or more include the Deck (L158).",
+        "_comment": "D2. JP 99771_淫教の尋問.ERB L141–160: follow the printed L40–41 threshold over L147. Count matching copies on the controller's field and in the Graveyard after transfer, including the capture. One shows hand only (L156), two or more include the Deck (L158). Route apFailureLabel and continue to report so the unconditional JP L156/L158 closing always prints.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -251,7 +258,7 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"report","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"report","apFailureLabel":"report"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","report"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"report","options":[{"option":"branch all","Results":[{"Type":"JumpToLabel","arguments":["","all"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","all"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","hand"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"hand","line":"ed_99771_inspect_L156","nextEntryLabel":"completed","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"all","line":"ed_99771_inspect_L158","nextEntryLabel":"completed","UISpec":{"portraitRefKey":"receiver"}},

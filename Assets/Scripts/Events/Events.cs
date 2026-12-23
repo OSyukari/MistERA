@@ -440,6 +440,9 @@ public class EventScope_Target
 /// </summary>
 public class EventAPPreview
 {
+    // Event-local COM chosen by an earlier question. Other AP settings belong to this stage.
+    public string comKey = "";
+    public EventAPPreview Copy() => (EventAPPreview)MemberwiseClone();
     public string doer = "";
     public string receiver = "";
     public string com = "";
@@ -749,6 +752,26 @@ public class Event : I_SerializationCallbackReceiver
             public List<Executor> Results = new List<Executor>();
         }
 
+        public class EventEntry_QuestionCommands : EventEntry_Question
+        {
+            public List<QuestionCommandGroup> commandGroups = new List<QuestionCommandGroup>();
+            public string storeKey = "sex";
+            public string onSelected = "";
+            public string onEmpty = "";
+            public string commandLabelPrefix = "";
+            public Dictionary<string, string> commandAliases = new Dictionary<string, string>();
+            public Dictionary<string, List<string>> commandPortraitTags = new Dictionary<string, List<string>>();
+
+            // Only the copy sent to the log owns choices. Never retain a participant on a definition.
+            [JsonIgnore] public List<Options> resolvedOptions;
+            public EventEntry_QuestionCommands ForDisplay(List<Options> choices)
+            {
+                var copy = (EventEntry_QuestionCommands)MemberwiseClone();
+                copy.resolvedOptions = choices;
+                return copy;
+            }
+        }
+
         public class EventEntry_Question : EventEntry
         {
             public override string Name { get { return question; } }
@@ -815,6 +838,11 @@ public class Event : I_SerializationCallbackReceiver
         /// </summary>
         public class Options : I_hasPortrait
         {
+            [JsonIgnore] public bool isCommand, commandReverse, commandPreparation, commandSelectionOnly;
+            [JsonIgnore] public string commandFolder, commandName, commandStoreKey, commandDoer, commandReceiver;
+            [JsonIgnore] public COM selectedCOM;
+            [JsonIgnore] internal string commandAlias;
+            [JsonIgnore] internal List<string> commandTags;
             public string option = "";
             /// <summary>
             /// if tooltip key exist as a key in AppendStrings, then take content from appendstring as tooltip

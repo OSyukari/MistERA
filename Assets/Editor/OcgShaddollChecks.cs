@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using MistEra.Duels;
 using MistEra.Duels.Ocg;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
 // Per-card automated tests for:
@@ -509,5 +511,131 @@ Debug.AddCard(41833,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
             Assert.IsNull(host.Error, "Bot playout error: " + host.Error);
         }
         Assert.IsEmpty(scriptErrors, "Lua errors during playout: " + string.Join(" | ", scriptErrors));
+    }
+
+    static readonly Regex JapaneseKana = new Regex(@"[\u3040-\u309F\u30A0-\u30FF]", RegexOptions.Compiled);
+    static readonly Regex PlaceholderToken = new Regex(@"\$[A-Za-z0-9_.]+\$", RegexOptions.Compiled);
+
+    static (JObject eventsDoc, JObject locDoc) LoadShaddollEventFiles()
+    {
+        string projectRoot = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string dir = Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        var eventsDoc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraShadDOLL_Events.json")));
+        var locDoc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraShadDOLL_Events_loc.json")));
+        return (eventsDoc, locDoc);
+    }
+
+    [TestCase("zh-cn")]
+    [TestCase("en-us")]
+    public static void ShaddollUnblockedNarration_ResetAndHealPreserveAllThreeWaitsAndEffects(string language)
+    {
+        var (eventsDoc, locDoc) = LoadShaddollEventFiles();
+        var byId = eventsDoc["Events"]["list"].ToDictionary(e => (string)e["ID"]);
+        var loc = locDoc["Dictionary"]["Entries"][language].ToObject<Dictionary<string, string>>();
+
+        // 59530_reset (JP 59530 L318-326): 3 PRINTFORMW entries + MindAlterCalmAndReduceBadwill
+        var resetNodes = byId["EraDuel_59530_reset"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.AreEqual("ed_59530_reset_L318", (string)resetNodes["start"]["line"]);
+        Assert.AreEqual("L322", (string)resetNodes["start"]["nextEntryLabel"]);
+        Assert.AreEqual("ed_59530_reset_L322", (string)resetNodes["L322"]["line"]);
+        Assert.AreEqual("L325", (string)resetNodes["L322"]["nextEntryLabel"]);
+        Assert.AreEqual("ed_59530_reset_L325", (string)resetNodes["L325"]["line"]);
+        Assert.AreEqual("completed", (string)resetNodes["L325"]["nextEntryLabel"]);
+        var resetResults = resetNodes["L325"]["Results"];
+        Assert.AreEqual("MindAlterCalmAndReduceBadwill", (string)resetResults[0]["Type"]);
+        CollectionAssert.AreEqual(new[] { "receiver", "owner", "50" }, resetResults[0]["arguments"].Values<string>());
+        Assert.AreEqual("FlushMessageAll", (string)resetResults[1]["Type"]);
+        Assert.AreEqual("EventEnd", (string)resetNodes["completed"]["options"][0]["Results"][0]["Type"]);
+
+        Assert.AreEqual(3, loc["ed_59530_reset_L318"].Split('\n').Length, "L318-320 must keep 3 lines");
+        Assert.AreEqual(3, loc["ed_59530_reset_L322"].Split('\n').Length, "L322-324 dots must keep 3 lines");
+        Assert.AreEqual(2, loc["ed_59530_reset_L325"].Split('\n').Length, "L325-326 closing must keep 2 lines");
+        StringAssert.Contains("$receiver.firstname$", loc["ed_59530_reset_L318"]);
+        StringAssert.Contains("$receiver.firstname$", loc["ed_59530_reset_L325"]);
+
+        // 59535_heal (JP 59535 L271-276): 3 PRINTFORMW entries + RecoverStaminaAndEnergy
+        var healNodes = byId["EraDuel_59535_heal"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.AreEqual("ed_59535_heal_L271", (string)healNodes["start"]["line"]);
+        Assert.AreEqual("L274", (string)healNodes["start"]["nextEntryLabel"]);
+        Assert.AreEqual("ed_59535_heal_L274", (string)healNodes["L274"]["line"]);
+        Assert.AreEqual("L275", (string)healNodes["L274"]["nextEntryLabel"]);
+        Assert.AreEqual("ed_59535_heal_L275", (string)healNodes["L275"]["line"]);
+        Assert.AreEqual("completed", (string)healNodes["L275"]["nextEntryLabel"]);
+        var healResults = healNodes["L275"]["Results"];
+        Assert.AreEqual("RecoverStaminaAndEnergy", (string)healResults[0]["Type"]);
+        CollectionAssert.AreEqual(new[] { "owner", "receiver" }, healResults[0]["arguments"].Values<string>());
+        Assert.AreEqual("FlushMessageAll", (string)healResults[1]["Type"]);
+        Assert.AreEqual("EventEnd", (string)healNodes["completed"]["options"][0]["Results"][0]["Type"]);
+
+        Assert.AreEqual(2, loc["ed_59535_heal_L271"].Split('\n').Length, "L271-272 must keep 2 lines");
+        Assert.AreEqual(1, loc["ed_59535_heal_L274"].Split('\n').Length, "L274 must be 1 line");
+        Assert.AreEqual(2, loc["ed_59535_heal_L275"].Split('\n').Length, "L275-276 closing must keep 2 lines");
+        StringAssert.Contains("$receiver.firstname$", loc["ed_59535_heal_L271"]);
+        StringAssert.Contains("$receiver.firstname$", loc["ed_59535_heal_L274"]);
+        StringAssert.Contains("$receiver.firstname$", loc["ed_59535_heal_L275"]);
+
+        if (language == "zh-cn")
+        {
+            foreach (var key in new[] { "ed_59530_reset_L318", "ed_59530_reset_L322", "ed_59530_reset_L325",
+                "ed_59535_heal_L271", "ed_59535_heal_L274", "ed_59535_heal_L275" })
+                Assert.IsFalse(JapaneseKana.IsMatch(loc[key]), "zh-cn must not contain kana: " + key);
+        }
+    }
+
+    [Test]
+    public static void ShaddollUnblockedNarration_DamageRoutesAndLocIntegrity()
+    {
+        var (eventsDoc, locDoc) = LoadShaddollEventFiles();
+        var zh = locDoc["Dictionary"]["Entries"]["zh-cn"].ToObject<Dictionary<string, string>>();
+        var en = locDoc["Dictionary"]["Entries"]["en-us"].ToObject<Dictionary<string, string>>();
+        CollectionAssert.AreEquivalent(zh.Keys, en.Keys, "zh-cn and en-us must have identical key sets");
+
+        var usedKeys = new HashSet<string>();
+        foreach (var ev in eventsDoc["Events"]["list"])
+        {
+            var id = (string)ev["ID"];
+            var nodes = ev["events"].ToDictionary(n => (string)n["label"]);
+            foreach (var node in ev["events"])
+            {
+                string line = (string)node["line"];
+                if (!string.IsNullOrEmpty(line)) usedKeys.Add(line);
+                string question = (string)node["question"];
+                if (!string.IsNullOrEmpty(question)) usedKeys.Add(question);
+                string next = (string)node["nextEntryLabel"];
+                if (!string.IsNullOrEmpty(next))
+                    Assert.IsTrue(nodes.ContainsKey(next), $"{id}: missing nextEntryLabel {next}");
+                if (node["options"] is JArray opts)
+                {
+                    foreach (var opt in opts)
+                    {
+                        string optText = (string)opt["option"];
+                        if (!string.IsNullOrEmpty(optText) && optText.StartsWith("ed_"))
+                            usedKeys.Add(optText);
+                    }
+                }
+            }
+
+            if (id is "EraDuel_59530_doll" or "EraDuel_59532_torment" or "EraDuel_59535_flame")
+            {
+                var resolveOpt = nodes["resolve"]["options"][0];
+                Assert.AreEqual("damageSegments", (string)resolveOpt["apSegmentCountKey"], id);
+                Assert.AreEqual(5, resolveOpt["apSegmentLines"].Count(), id);
+                var ap = resolveOpt["apPreviews"].Single();
+                Assert.AreEqual("com_sex_eraduel_torture", (string)ap["com"], id);
+                Assert.AreEqual("damageSegmentsRepeat", (string)ap["repeatKey"], id);
+                Assert.AreEqual(15, (int)ap["repeat"], id);
+            }
+        }
+
+        CollectionAssert.AreEquivalent(usedKeys, zh.Keys, "Every loc key must be used and every referenced key must exist");
+        var allowedTokens = new HashSet<string> { "$receiver.firstname$", "$master.firstname$", "$duelCounters$" };
+        foreach (var key in zh.Keys)
+        {
+            Assert.IsFalse(JapaneseKana.IsMatch(zh[key]), "Japanese kana found in zh-cn key " + key);
+            foreach (Match m in PlaceholderToken.Matches(zh[key]))
+                Assert.IsTrue(allowedTokens.Contains(m.Value), $"Unexpected zh-cn placeholder {m.Value} on {key}");
+            foreach (Match m in PlaceholderToken.Matches(en[key]))
+                Assert.IsTrue(allowedTokens.Contains(m.Value), $"Unexpected en-us placeholder {m.Value} on {key}");
+        }
     }
 }

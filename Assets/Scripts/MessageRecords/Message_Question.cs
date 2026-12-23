@@ -43,6 +43,21 @@ public class Message_Question : MessageLog
     public bool answered = false;
     private scr_menu_question boxA, boxB;
 
+    public scr_menu_question CreateBox(scr_menu_question prefab)
+    {
+        if (question is Event.EventEntry.EventEntry_QuestionCommands) prefab = prefab.CommandsPrefab;
+        var box = UnityEngine.Object.Instantiate(prefab);
+        box.gameObject.SetActive(true);
+        return box;
+    }
+
+    public void NavigateCommands(bool reverse, string folder)
+    {
+        if (answered) return;
+        if (boxA is scr_QuestionCommands first && first != null) first.ShowPage(reverse, folder);
+        if (boxB is scr_QuestionCommands second && second != null) second.ShowPage(reverse, folder);
+    }
+
     /// <summary>
     /// Called by whichever box's button wins the click, so the other box can render the same answer
     /// read-only instead of remaining live and clickable.
@@ -50,7 +65,8 @@ public class Message_Question : MessageLog
     public void ResolveSibling(scr_menu_question source, QuestionBoxCollector collector)
     {
         var sibling = source == boxA ? boxB : boxA;
-        sibling?.ShowAnswered(collector);
+        if (sibling != null) sibling.ShowAnswered(collector);
+        if (source is scr_QuestionCommands && source != null) source.ShowAnswered(collector);
     }
 
     public void Draw(bool skipImage, Canvas mainCanvas, scr_menu_question boxA, scr_menu_question boxB = null, scr_panel_logs logs = null)

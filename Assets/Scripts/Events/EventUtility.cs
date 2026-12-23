@@ -1627,6 +1627,7 @@ public static class EventUtility
 
             // snapshot before this entry's own Results run, so a SetBGImage attached here only affects entries printed after it
             snap = owner.CurrentUISpec.Overwrite(block.UISpec);
+            ResolveCommandTags(owner, snap);
             // sticky fields (e.g. bgImagePath) this entry overrides become the new running default for entries after it
             block.UISpec.PersistInto(owner.CurrentUISpec);
 
@@ -1653,6 +1654,77 @@ public static class EventUtility
         owner.Notify(EventStatus.running);
     }
 
+    static void ContinueEmptyQuestion(EventInstance owner, Event.EventEntry.EventEntry_QuestionCommands question)
+    {
+        if (string.IsNullOrEmpty(question.onEmpty))
+        {
+            owner.Terminate($"Command question {question.label} has no usable choice or onEmpty destination");
+            return;
+        }
+        owner.LoadNext(label: question.onEmpty);
+        // The current entry still reports waiting. Resume it just like an answered question.
+        owner.Notify(EventStatus.running, true);
+    }
+
+    public static List<Event.EventEntry.Options> ExpandOptions(EventInstance owner, Event.EventEntry.EventEntry_Question block)
+    {
+        if (!(block is Event.EventEntry.EventEntry_QuestionCommands query))
+            return ExpandOptions(owner, block.options, block.loadOptionsKey, block.loadOptionsResults);
+        if (query.resolvedOptions != null) return query.resolvedOptions;
+
+        var options = QuestionCommandResolver.Resolve(owner, query);
+        foreach (var op in options)
+        {
+            if (!query.commandAliases.TryGetValue(op.selectedCOM.ID, out op.commandAlias))
+                op.commandAlias = "generic";
+            else if (string.IsNullOrEmpty(op.option) && !string.IsNullOrEmpty(query.commandLabelPrefix))
+            {
+                string label = query.commandLabelPrefix + op.commandAlias;
+                if (LocalizeDictionary.HasKey(label)) op.option = label;
+            }
+            query.commandPortraitTags.TryGetValue(op.commandAlias, out op.commandTags);
+        }
+        options.AddRange(query.options);
+        return ExpandOptions(owner, options, block.loadOptionsKey, block.loadOptionsResults, commandQuestion: true);
+    }
+
+    static string ResolveCommandID(EventInstance owner, EventAPPreview preview) =>
+        string.IsNullOrEmpty(preview.comKey) ? preview.com : GetFirstAppendString(owner, preview.comKey);
+
+    static void StoreCommand(EventInstance owner, Event.EventEntry.Options op)
+    {
+        string key = op.commandStoreKey;
+        var doer = ResolvePreviewActor(owner, op, op.commandDoer);
+        var receiver = ResolvePreviewActor(owner, op, op.commandReceiver);
+        // Capture both before assigning either target. A question may reuse its own previous bindings.
+        owner.Targets[key + "_doer"] = new List<Character_Trainable> { doer };
+        if (receiver != null) owner.Targets[key + "_receiver"] = new List<Character_Trainable> { receiver };
+        else owner.Targets.Remove(key + "_receiver");
+        var values = owner.AppendStrings;
+        values[key + "_com"] = new List<string> { op.selectedCOM.ID };
+        if (op.apPreviews[0].ignoreRequireExisting)
+            values[key + "_com_direct"] = new List<string> { op.selectedCOM.ID };
+        else values.Remove(key + "_com_direct");
+        values[key + "_doer"] = new List<string> { op.commandDoer };
+        values[key + "_receiver"] = new List<string> { op.commandReceiver ?? "" };
+        values[key + "_alias"] = new List<string> { op.commandAlias };
+        values[key + "_name"] = new List<string> { op.commandName };
+        values[key + "_tags"] = op.commandTags == null ? new List<string>() : new List<string>(op.commandTags);
+    }
+
+    static void ResolveCommandTags(EventInstance owner, UISpec snapshot)
+    {
+        var tags = snapshot.SelfTags;
+        for (int i = tags.Count - 1; i >= 0; i--)
+        {
+            string tag = tags[i];
+            if (string.IsNullOrEmpty(tag) || tag[0] != '$' || !tag.EndsWith("_tags$", StringComparison.Ordinal)) continue;
+            tags.RemoveAt(i);
+            if (owner.AppendStrings.TryGetValue(tag.Substring(1, tag.Length - 2), out var selected))
+                tags.InsertRange(i, selected);
+        }
+    }
+
     public static void Execute(EventInstance owner, Event.EventEntry.EventEntry_Question block)
     {
 
@@ -1667,6 +1739,17 @@ public static class EventUtility
             return;
         }
 
+        if (block is Event.EventEntry.EventEntry_QuestionCommands commands)
+        {
+            var choices = ExpandOptions(owner, commands);
+            if (!choices.Exists(op => isValid(op, owner)))
+            {
+                ContinueEmptyQuestion(owner, commands);
+                return;
+            }
+            block = commands.ForDisplay(choices);
+        }
+
         if (block.npcDecides && owner.Self != null && owner.Self != scr_System_CampaignManager.current.Player
             && !SleepSexUtility.RequiresPlayerChoice(owner))
         {
@@ -1677,6 +1760,7 @@ public static class EventUtility
         if (owner.isVisible)
         {
             var snap = owner.CurrentUISpec.Overwrite(block.UISpec);
+            ResolveCommandTags(owner, snap);
             block.UISpec.PersistInto(owner.CurrentUISpec);
             owner.QueueEventHeader();
             scr_UpdateHandler.current.AddEventCallback(() => scr_System_CampaignManager.current.AddLog_Question(owner, block, false, snap));
@@ -1688,7 +1772,9 @@ public static class EventUtility
 #if UNITY_EDITOR
             Debug.LogError($"Event {owner.Name} questionbox {block.Name} not visible to player! calling default cancel");
 #endif
-            var def = block.Default;
+            var def = block is Event.EventEntry.EventEntry_QuestionCommands qc
+                ? qc.resolvedOptions.Find(op => op.isDefaultCancel && isValid(op, owner))
+                : block.Default;
             // only loaded options (loadOptionsKey): pick like an NPC would - the default accept
             if (def == null)
             {
@@ -1708,12 +1794,14 @@ public static class EventUtility
     /// </summary>
     static void NpcDecide(EventInstance owner, Event.EventEntry.EventEntry_Question block)
     {
-        var all = ExpandOptions(owner, block.options, block.loadOptionsKey, block.loadOptionsResults);
+        var all = ExpandOptions(owner, block);
         var accepts = all.FindAll(x => x.isDefaultAccept && !x.IsDisabled && CanSelectOption(owner, x));
         var pick = accepts.Count > 0 ? Utility.GetRandomElement(accepts) : all.Find(x => x.isDefaultCancel && !x.IsDisabled);
         if (pick == null)
         {
-            owner.Terminate($"npcDecides question {block.Name}: no default accept or default cancel option");
+            if (block is Event.EventEntry.EventEntry_QuestionCommands commands)
+                ContinueEmptyQuestion(owner, commands);
+            else owner.Terminate($"npcDecides question {block.Name}: no default accept or default cancel option");
             return;
         }
         Execute(owner, pick, true);
@@ -1937,7 +2025,7 @@ public static class EventUtility
     /// Options.forEachTargetKey); other options pass through unchanged, in order. If loadOptionsKey is given, the options
     /// stored under it (EventInstance.StoredOptions) come first, each with the question's loadOptionsResults appended.
     /// </summary>
-    public static List<Event.EventEntry.Options> ExpandOptions(EventInstance owner, List<Event.EventEntry.Options> options, string loadOptionsKey = "", List<Event.EventEntry.Executor> loadOptionsResults = null)
+    public static List<Event.EventEntry.Options> ExpandOptions(EventInstance owner, List<Event.EventEntry.Options> options, string loadOptionsKey = "", List<Event.EventEntry.Executor> loadOptionsResults = null, bool commandQuestion = false)
     {
         var result = new List<Event.EventEntry.Options>();
         if (owner != null && !string.IsNullOrEmpty(loadOptionsKey) && owner.StoredOptions.TryGetValue(loadOptionsKey, out var stored))
@@ -1975,7 +2063,7 @@ public static class EventUtility
             var op = result[i];
             if (op == null || op.IsDisabled) continue;
             var reason = AppendedDisabledReason(owner, op);
-            if (reason.Length == 0) reason = PreviewBlockReason(owner, op);
+            if (reason.Length == 0) reason = PreviewBlockReason(owner, op, bindCommandName: op.isCommand);
             if (reason.Length == 0) continue;
             var blocked = op.CloneForTarget(op.boundTarget);
             blocked.disabledReasonText = reason;
@@ -1984,7 +2072,7 @@ public static class EventUtility
         if (owner != null && SleepSexUtility.RequiresPlayerChoice(owner))
         {
             result.RemoveAll(option => option.isDefaultCancel);
-            if (!result.Exists(option => !option.IsDisabled && CanSelectOption(owner, option)))
+            if (!commandQuestion && !result.Exists(option => !option.IsDisabled && CanSelectOption(owner, option)))
             {
                 string label = owner.CurrentEntryLabel;
                 string next = label == "foreplay_sleep_q" || label == "foreplay_q" || label == "foreplay_limit_q"
@@ -2019,7 +2107,9 @@ public static class EventUtility
     /// <summary>Display text of an option, with full/short name tokens resolved for per-target copies.</summary>
     public static string GetOptionText(EventInstance owner, Event.EventEntry.Options op)
     {
+        if (op.isCommand && string.IsNullOrEmpty(op.option)) return op.commandName;
         var text = UtilityEX.ParseEventEntry(owner, op.option);
+        if (op.isCommand) text = text.Replace("$command$", op.commandName);
         if (op.boundTarget != null)
             text = text.Replace("$name$", op.boundTarget.FullName)
                 .Replace("$callname$", op.boundTarget.CallName)
@@ -2254,7 +2344,7 @@ public static class EventUtility
     /// ignored), not yet validated. Null when an actor / COM / job is missing or the receiver fails receiver_conditions
     /// (the act will not run).
     /// </summary>
-    static ActionPackage BuildPreviewPackage(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview, bool optionalStatCost = false)
+    internal static ActionPackage BuildPreviewPackage(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview, bool optionalStatCost = false)
     {
         if (preview == null) return null;
         var doer = ResolvePreviewActor(owner, op, preview.doer);
@@ -2266,7 +2356,9 @@ public static class EventUtility
             foreach (var cond in preview.receiver_conditions)
                 if (!isValid(cond, owner, receiver)) return null;
 
-        var com = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(preview.com);
+        string id = ResolveCommandID(owner, preview);
+        if (string.IsNullOrEmpty(id)) return null;
+        var com = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(id);
         if (com != null && SleepSexUtility.IsRequiredPlayerSkip(owner) && com.comTags.Contains("initSex")) return null;
         var job = receiver == null ? doer.InteractionJob : receiver.InteractionJob;
         if (com == null || job == null || job.ParentRoom == null) return null;
@@ -2278,7 +2370,8 @@ public static class EventUtility
             ap.OptionalStatCost = optionalStatCost && !ap.IgnoreStatCost;
             ap.SkipPermissions = OptionAPPermissions(op, preview) == PermissionModeSkip;
             ap.AllowAutoUndress = preview.autoUndress;
-            ap.IgnoreRequireExisting = preview.ignoreRequireExisting;
+            ap.IgnoreRequireExisting = preview.ignoreRequireExisting || (!string.IsNullOrEmpty(preview.comKey)
+                && GetFirstAppendString(owner, preview.comKey + "_direct") == id);
             // Validate the option as ExecuteAPOnSingleChara will run it: a duel's projected pair acts from different rooms.
             if (op.RunsAP && IsDuelEvent(owner)) ConfigureEventRequest(owner, ap, preview.forceAccept);
         }
@@ -2325,7 +2418,7 @@ public static class EventUtility
             .Replace("$amount$", $"{Mathf.RoundToInt(pct * 100f)}%");
     }
 
-    static string PreviewBlockReason(EventInstance owner, Event.EventEntry.Options op, bool optionalStatCost = false)
+    static string PreviewBlockReason(EventInstance owner, Event.EventEntry.Options op, bool optionalStatCost = false, bool bindCommandName = false)
     {
         using var duelTiming = EraDuelTiming.Measure(EraDuelTiming.Phase.Preview);
         if (op == null) return "";
@@ -2348,7 +2441,16 @@ public static class EventUtility
             if (ap == null) continue;
             built++;
             string staminaReason = (!optionalStatCost && !ap.IgnoreStatCost) ? DoerStaminaBlockReason(owner, op, preview) : "";
-            if (!ap.Validate() || staminaReason.Length > 0)
+            bool valid = ap.Validate();
+            if (bindCommandName)
+            {
+                // Validation chooses the solo or paired variant. Upgrade labels may be shared by
+                // several parents, so keep the parent in the answer and in later narration.
+                var parent = op.selectedCOM.UpgradeParent;
+                op.commandName = parent == null ? ap.DisplayName : LocalizeDictionary.QueryThenParse("qc_variant")
+                    .Replace("$base$", parent.DisplayName()).Replace("$variant$", ap.DisplayName);
+            }
+            if (!valid || staminaReason.Length > 0)
             {
                 if (firstInvalidReasons == null)
                 {
@@ -2512,7 +2614,7 @@ public static class EventUtility
     }
 
     /// <summary>Preview actor key: the option's bindTargetKey is its bound character; otherwise "self" or a single bound target.</summary>
-    static Character_Trainable ResolvePreviewActor(EventInstance owner, Event.EventEntry.Options op, string key)
+    internal static Character_Trainable ResolvePreviewActor(EventInstance owner, Event.EventEntry.Options op, string key)
     {
         if (string.IsNullOrEmpty(key) || key == "none") return null;
         if (op.boundTarget != null && key == op.bindTargetKey) return op.boundTarget;
@@ -2551,10 +2653,10 @@ public static class EventUtility
     static void LogBranchAPFailure(EventInstance owner, Event.EventEntry.Options op, string reason)
     {
         var preview = op?.apPreviews?.FirstOrDefault(p => p != null);
-        string comName = preview?.com ?? "<unknown>";
-        if (preview != null && !string.IsNullOrEmpty(preview.com))
+        string comName = preview == null ? "<unknown>" : ResolveCommandID(owner, preview);
+        if (!string.IsNullOrEmpty(comName))
         {
-            var com = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(preview.com);
+            var com = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(comName);
             if (com != null) comName = com.DisplayName();
         }
         var doer = preview != null ? ResolvePreviewActor(owner, op, preview.doer) : null;
@@ -2596,6 +2698,7 @@ public static class EventUtility
     {
         if (owner.repeatingOption != null && owner.repeatingOption != ops) owner.InterruptAPReport();
         if (ops.RunsAP && sendNotify && !CanSelectOption(owner, ops, optionalStatCost)) return false;
+        if (ops.isCommand) StoreCommand(owner, ops);
         if (ops.boundTarget != null && !string.IsNullOrEmpty(ops.bindTargetKey))
             owner.Targets[ops.bindTargetKey] = new List<Character_Trainable>() { ops.boundTarget };
 
@@ -2633,7 +2736,11 @@ public static class EventUtility
             else continue_notify = false;
         }
         // The AP outcome schedules the next entry. A question or branch can be active with no next entry queued.
-        if (ops.RunsAP && continue_notify && owner.Active)
+        if (ops.commandSelectionOnly && continue_notify && owner.Active)
+        {
+            owner.LoadNext(label: ops.apSuccessLabel);
+        }
+        else if (ops.RunsAP && continue_notify && owner.Active)
         {
             if (segments > 0 && !owner.EntryResultsSilentActive && owner.silent && !string.IsNullOrEmpty(line))
                 owner.SilentSink?.AddLine(UtilityEX.ParseEventEntry(owner, line));
@@ -2706,7 +2813,7 @@ public static class EventUtility
             {
                 Type = untilClimax ? Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax
                     : Event.EventEntry.ExecutionType.ExecuteAPOnSingleChara,
-                arguments = new List<string> { config.doer, config.receiver, config.com, repeat.ToString() },
+                arguments = new List<string> { config.doer, config.receiver, ResolveCommandID(owner, config), repeat.ToString() },
                 stopAtFirstClimax = option.apSegmentLines != null,
                 birthVolume = config.volume,
                 birthObjectName = resolvedObjName
@@ -2716,7 +2823,7 @@ public static class EventUtility
             exec.arguments.Add(config.forceAccept.ToString());
             exec.arguments.Add(OptionAPPermissions(option, config));
             string captured = "";
-            bool ok = ExecuteAPOnSingleChara(owner, exec, resolveInEvent: true, requesterRefOverride: PreviewRequesterRef(owner, option, config), optionalStatCost: optionalStatCost, onFailure: r => captured = r, autoUndress: config.autoUndress, ignoreRequireExisting: config.ignoreRequireExisting, allowUpgrade: config.allowUpgrade);
+            bool ok = ExecuteAPOnSingleChara(owner, exec, resolveInEvent: true, requesterRefOverride: PreviewRequesterRef(owner, option, config), optionalStatCost: optionalStatCost, onFailure: r => captured = r, autoUndress: config.autoUndress, ignoreRequireExisting: ap.IgnoreRequireExisting, allowUpgrade: config.allowUpgrade);
             failureReason = captured;
             return ok;
         }

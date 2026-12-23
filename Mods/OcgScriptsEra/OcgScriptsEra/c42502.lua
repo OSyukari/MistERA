@@ -64,7 +64,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp,c)
 	local tg=e:GetLabelObject()
 	Duel.Release(tg,REASON_COST)
 	tg:DeleteGroup()
-	--EraDuel_42502_light: doer = female (42502), receiver = duelOwner (com_sex_oral_P)
+	--EraDuel_42502_light: doer = duelOwner, receiver = female (42502) (com_sex_P_missionary)
 	Era.Trigger(c,"light",c,0,c)
 end
 function s.thfilter(c)
@@ -80,6 +80,9 @@ function s.thop(e,tp,eg,ep,ev,re,r,rp)
 	if #g>0 then
 		Duel.SendtoHand(g,nil,REASON_EFFECT)
 		Duel.ConfirmCards(1-tp,g)
+		--42502 ERB L207-228: serve fires on ① search effect (戦場起動)
+		local c=e:GetHandler()
+		Era.Trigger(c,"serve",c,0,c)
 	end
 end
 function s.syncon(e,tp,eg,ep,ev,re,r,rp)
@@ -110,7 +113,6 @@ function s.synop(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetValue(RESET_TURN_SET)
 		tc:RegisterEffect(e2)
 		Duel.SpecialSummonComplete()
-		Era.Trigger(c,"serve",c,0,c)
 		Duel.AdjustAll()
 		local sg=Duel.GetMatchingGroup(Card.IsSynchroSummonable,tp,LOCATION_EXTRA,0,nil,nil)
 		if #sg>0 and Duel.SelectYesNo(tp,aux.Stringid(id,0)) then

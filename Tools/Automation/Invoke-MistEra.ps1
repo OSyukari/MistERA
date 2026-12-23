@@ -11,6 +11,7 @@ param(
     [switch]$BodyRegeneration,
     [switch]$SleepSpot,
     [switch]$SleepVisitors,
+    [switch]$QuestionCommands,
     [switch]$CardDefinitions,
     [switch]$Anusphere,
     [switch]$DuelTouch,
@@ -82,6 +83,11 @@ if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedAct
 if ($BodyRegeneration) { $testName = 'BodyRegenerationTests.RegenerationIgnoresFinishedActsAndProtectsLiveWork' }
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
+if ($QuestionCommands) {
+    $testName = 'QuestionCommandExecutionChecks.SelectionBindsParticipantsAndContinuesWithoutRunningAP'
+    $commandSuites = 'QuestionCommandExecutionChecks','QuestionCommandResolverChecks','QuestionCommandsUIChecks','QuestionCommandDataChecks'
+    $commandFilter = '^(' + ($commandSuites -join '|') + ')\..+$'
+}
 if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
 if ($Anusphere -or $DuelTouch) {
     $testName = 'OcgAnusphereChecks.PresetDuel'
@@ -303,6 +309,7 @@ function Invoke-EditorStep([string]$Step) {
     } elseif ($Step -eq 'Test') {
         if ($ComboGpu) { $arguments = @($arguments | Where-Object { $_ -ne '-nographics' }) }
         $exact = '^'+[regex]::Escape($testName)+'$'
+        if ($QuestionCommands) { $exact = $commandFilter }
         if ($DuelLoading) { $exact = '^(?:' + (($loadingTests | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')$' }
         if ($DuelStatus) { $exact = $statusFilter }
         if ($DuelBodies) { $exact = $bodyFilter }
@@ -362,6 +369,16 @@ function Invoke-EditorStep([string]$Step) {
             [xml]$doc = Get-Content -Raw $xml
             $cases = $doc.SelectNodes('//test-case')
             $expected = @($testName)
+            if ($QuestionCommands) {
+                $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
+                    if ($_ -cmatch '^MISTERA_TEST (.+)$' -and $Matches[1] -cmatch $commandFilter) {
+                        $_.Substring('MISTERA_TEST '.Length)
+                    }
+                })
+                foreach ($suite in $commandSuites) {
+                    if (!($expected -clike "$suite.*")) { throw "Missing $suite tests" }
+                }
+            }
             if ($DuelLoading) { $expected = $loadingTests }
             if ($IndecenturionNarration) {
                 $expected = @(Get-Content -LiteralPath "$run\Discover.log" | ForEach-Object {
@@ -474,6 +491,7 @@ function Invoke-EditorStep([string]$Step) {
                 throw "Unexpected test result. See $xml"
             }
             $result.test = $testName
+            if ($QuestionCommands) { $result.test = $expected }
             if ($DuelLoading) { $result.test = $expected }
             if ($DuelBodies) { $result.test = $bodyTests }
             if ($MadMachine -or $Era05Rewrites -or $IndecenturionNarration -or $MatEvents) { $result.test = $expected }

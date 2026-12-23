@@ -3,19 +3,27 @@
     "Entries": {
       "zh-cn": {
         "ed_79680_sugar_drug_L146": "$receiver.firstname$抵挡不住点心带来的兴奋，忍不住开始自慰。",
+        "ed_79680_sugar_control_L172": "对方场上的仆从为了索求点心，纷纷向你低下了头。\n从这一刻起，你就是他们的支配者了。那么，要怎么摆布他们才好呢？",
         "ed_79681_sugar_drug_L144": "$receiver.firstname$抵挡不住点心带来的兴奋，忍不住开始自慰。",
         "ed_79682_sugar_drug_L151": "$receiver.firstname$抵挡不住点心带来的兴奋，忍不住开始自慰。",
+        "ed_79682_sugar_defense_L177": "对方场上的仆从沉溺在点心的快感中，瘫软地坐倒在地！",
         "ed_99680_sugar_drug_L146": "$receiver.firstname$抵挡不住点心带来的兴奋，忍不住开始自慰。",
+        "ed_99680_sugar_nomaterial_L172": "对方场上的仆从被点心烧灼了大脑，再也无法充分回应主人的指示！",
         "ed_99681_sugar_drug_L140": "$receiver.firstname$抵挡不住点心带来的兴奋，忍不住开始自慰。",
-        "ed_99682_sugar_drug_L149": "$receiver.firstname$抵挡不住点心带来的兴奋，忍不住开始自慰。"
+        "ed_99682_sugar_drug_L149": "$receiver.firstname$抵挡不住点心带来的兴奋，忍不住开始自慰。",
+        "ed_99682_sugar_noattack_L176": "对方场上的仆从被点心烧灼了大脑，无法对主人的攻击命令做出反应！"
       },
       "en-us": {
         "ed_79680_sugar_drug_L146": "Unable to resist the rush the treat brings on, $receiver.firstname$ begins to masturbate.",
+        "ed_79680_sugar_control_L172": "The servants on your opponent's field bow their heads to you, craving more treats.\nFrom this moment on, you are their master. Now, how shall you handle them?",
         "ed_79681_sugar_drug_L144": "Unable to resist the rush the treat brings on, $receiver.firstname$ begins to masturbate.",
         "ed_79682_sugar_drug_L151": "Unable to resist the rush the treat brings on, $receiver.firstname$ begins to masturbate.",
+        "ed_79682_sugar_defense_L177": "The servants on your opponent's field sink into the treats' high and slump down onto the ground!",
         "ed_99680_sugar_drug_L146": "Unable to resist the rush the treat brings on, $receiver.firstname$ begins to masturbate.",
+        "ed_99680_sugar_nomaterial_L172": "With their minds fried by the treats, the servants on your opponent's field can no longer properly respond to their master's orders!",
         "ed_99681_sugar_drug_L140": "Unable to resist the rush the treat brings on, $receiver.firstname$ begins to masturbate.",
-        "ed_99682_sugar_drug_L149": "Unable to resist the rush the treat brings on, $receiver.firstname$ begins to masturbate."
+        "ed_99682_sugar_drug_L149": "Unable to resist the rush the treat brings on, $receiver.firstname$ begins to masturbate.",
+        "ed_99682_sugar_noattack_L176": "With their minds fried by the treats, the servants on your opponent's field can no longer respond to their master's attack orders!"
       }
     }
   }

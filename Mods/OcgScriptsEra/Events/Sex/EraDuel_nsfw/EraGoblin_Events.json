@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39650_weaken",
+        "_comment": "39650 L219–222. Preserve 3 PRINTFORMW pauses and ぶっかけ (100 -> 2 segments com_sex_oral_P_Force).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -18,7 +19,7 @@
       },
       {
         "ID": "EraDuel_39650_regroup",
-        "_comment": "N1. The source regroups from the Graveyard only. Keep the cave pauses and theft sequence in source order.",
+        "_comment": "N1/G1. 39650 L153–164. Source regroups from GY only (L153). Goblin-count loop (レイプ回数) is deferred under G1.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -94,6 +95,7 @@
       },
       {
         "ID": "EraDuel_39652_transform",
+        "_comment": "39652 L227–232. Preserve 5 PRINTFORMW cave pauses and 両穴凌辱 (500 -> 3 missionary + 2 doggy_A segments).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -112,16 +114,18 @@
       },
       {
         "ID": "EraDuel_39653_stop",
-        "_comment": "Use exposure for the source stop action.",
+        "_comment": "39653 L147–158. Branch on prior 服状 state via duelCounters (0 = first theft L148–150, 1 = repeat L152–154), then パンツ晒し (100 -> 2 segments com_sex_eraduel_expose).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39653"]},{"parameters":["appendStringEquals","duelTrigger","stop"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39653_stop_L148","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_149"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"stage"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage","options":[{"option":"already pantyless","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","start_152"]}]},{"option":"first theft","Results":[{"Type":"JumpToLabel","arguments":["","start_148"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_148","line":"ed_39653_stop_L148","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_149"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_149","line":"ed_39653_stop_L149","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_150"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_150","line":"ed_39653_stop_L150","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_152"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_150","line":"ed_39653_stop_L150","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_152","line":"ed_39653_stop_L152","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_153"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_153","line":"ed_39653_stop_L153","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_154"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_154","line":"ed_39653_stop_L154","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
@@ -131,6 +135,7 @@
       },
       {
         "ID": "EraDuel_59650_equip",
+        "_comment": "59650 L231–232. End Phase captive reaction (前穴凌辱 150 -> 2 segments). Separating the L207 summon notice is deferred under G1.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -144,6 +149,7 @@
       },
       {
         "ID": "EraDuel_59650_attack",
+        "_comment": "59650 L265–267. Preserve 2 PRINTFORMW pauses and 前穴凌辱 (150 -> 2 segments com_sex_P_doggy).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -173,6 +179,7 @@
       },
       {
         "ID": "EraDuel_59651_equip",
+        "_comment": "59651 L203–204. 全身凌辱 (300 -> 2 doggy + 2 missionary_A segments). Recurring End Phase reaction for all equipped captives is deferred under G1.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -187,7 +194,7 @@
       },
       {
         "ID": "EraDuel_59652_birth",
-        "_comment": "G1 deferred. Preview pseudo-birth before the full-body caress fallback. The stored identity acts alone.",
+        "_comment": "59652 L238–239. Stored identity acts alone via com_sex_eraduel_pseudo_contraction -> com_sex_eraduel_pseudo_birth (volume 1300), falling back to com_sex_eraduel_full_caress if vagina is unavailable.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -203,6 +210,7 @@
       },
       {
         "ID": "EraDuel_59652_attach",
+        "_comment": "59652 L255–256. Stored identity drains destroyed opp Male (前穴凌辱 400 -> 4 segments com_sex_P_cowgirl, receiver as doer).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -216,6 +224,7 @@
       },
       {
         "ID": "EraDuel_59652_boost",
+        "_comment": "59652 L276–278. Preserve L276+L277 lines and 前穴凌辱 (400 -> 4 segments com_sex_P_missionary).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -281,6 +290,7 @@
       },
       {
         "ID": "EraDuel_79652_crown",
+        "_comment": "79652 L127–128. Preserve L127 PRINTFORMW and 全身凌辱 (800 -> 3 missionary + 2 doggy_A segments).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

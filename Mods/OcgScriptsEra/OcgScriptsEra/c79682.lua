@@ -11,7 +11,11 @@ function c79682.initial_effect(c)
 	end,function(e,tp)
 		if S.extraSummon(e,tp) then
 			local g=Duel.GetMatchingGroup(S.marked,tp,0,LOCATION_MZONE,nil)
-			Duel.ChangePosition(g,POS_FACEUP_DEFENSE)
+			if g:GetCount()>0 then
+				Duel.ChangePosition(g,POS_FACEUP_DEFENSE)
+				-- JP 79682 L177-179: player-only narration when marked monsters are forced to Defense.
+				if tp==0 then Era.Trigger(c,"sugar_defense",g) end
+			end
 		end
 	end)
 end

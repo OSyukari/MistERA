@@ -3,7 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_51961_equip",
-        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
+        "_comment": "W1 (51961_水眷淫装-精液マスク.ERB @CARD_EQUIP_TEXT_51961 L217-232; L236-246 flat rewards replaced by W1). Keep the simulated com_sex_oral_P action (mermaid -> owner) before the L230-232 closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -32,7 +32,7 @@
       },
       {
         "ID": "EraDuel_51962_equip",
-        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
+        "_comment": "W1 (51962_水眷淫装-精液パンツ.ERB @CARD_EQUIP_TEXT_51962 L180-197; L201-211 flat rewards replaced by W1). Keep the simulated com_sex_finger_P action (mermaid -> owner) before the L192-197 closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -63,7 +63,7 @@
       },
       {
         "ID": "EraDuel_51963_equip",
-        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
+        "_comment": "W1 (51963_水眷淫装-精液グローブ.ERB @CARD_EQUIP_TEXT_51963 L190-212; L216-226 flat rewards replaced by W1). Keep the simulated com_sex_finger_P action (mermaid -> owner) before the L209-212 closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -99,7 +99,7 @@
       },
       {
         "ID": "EraDuel_51964_equip",
-        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
+        "_comment": "W1 (51964_水眷淫装-精液ブーツ.ERB @CARD_EQUIP_TEXT_51964 L216-238; L242-252 flat rewards replaced by W1). Keep the simulated com_sex_legs_P action (mermaid -> owner) before the L235-238 closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -135,7 +135,7 @@
       },
       {
         "ID": "EraDuel_51965_equip",
-        "_comment": "W1. Keep the simulated action before the closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
+        "_comment": "W1 (51965_水眷淫装-コンドームチャーム.ERB @CARD_EQUIP_TEXT_51965 L194-218; L222-232 flat rewards replaced by W1). Keep the simulated com_sex_P_missionary action (owner -> mermaid) before the L212-218 closing passage. Three segments with forceAccept and skipped permissions let the simulation handle experience, Goodwill and Desire. Do not stack the source's flat rewards or print their messages.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

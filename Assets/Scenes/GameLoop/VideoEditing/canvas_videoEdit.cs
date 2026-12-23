@@ -392,11 +392,11 @@ public class canvas_videoEdit : scr_Menu
             (current as Message_Text).Draw(true, msgbox.GetComponent<scr_MessageLogBox>(), this.prefab_LogLine);
             // if (waiting) Debug.Log("waiting!");
         }
-        else if (current is Message_Question)
+        else if (current is Message_Question prompt)
         {
-            var question = Instantiate(prefab_question);
+            var question = prompt.CreateBox(prefab_question);
             question.transform.SetParent(parent.messageList, false);
-            (current as Message_Question).Draw(true, this.m_Canvas, question);
+            prompt.Draw(true, this.m_Canvas, question);
         }
         else if (current is Message_InputField)
         {

@@ -1,0 +1,26 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "qc_variant": "$base$（$variant$）",
+        "qc_direction": "$from$ → $to$",
+        "qc_swap_tooltip": "交换行动者与对象",
+        "qc_open_folder": "$folder$ +",
+        "qc_open_folder_tooltip": "查看此组指令",
+        "qc_back": "[ 返回 ]",
+        "qc_back_tooltip": "返回指令列表",
+        "qc_exit": "[ X ]"
+      },
+      "en-us": {
+        "qc_variant": "$base$ ($variant$)",
+        "qc_direction": "$from$ → $to$",
+        "qc_swap_tooltip": "Swap actor and recipient",
+        "qc_open_folder": "$folder$ +",
+        "qc_open_folder_tooltip": "Show commands in this group",
+        "qc_back": "[ Back ]",
+        "qc_back_tooltip": "Return to the command list",
+        "qc_exit": "[ X ]"
+      }
+    }
+  }
+}

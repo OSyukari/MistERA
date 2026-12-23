@@ -1034,7 +1034,7 @@ public class scr_panel_logs : scr_Menu, IPointerClickHandler, IScrollHandler
     {
         if (msg is Message_Question q)
         {
-            var box = Instantiate(prefab_question);
+            var box = q.CreateBox(prefab_question);
             box.transform.SetParent(llm.rect_agentProgress, false);
             q.Draw(false, this.m_Canvas, box);
         }
@@ -1342,15 +1342,15 @@ public class scr_panel_logs : scr_Menu, IPointerClickHandler, IScrollHandler
                 if (!skipImage) UpdatePlayerImageHold(current);
                 drawnNew = true;
             }
-            else if (current is Message_Question)
+            else if (current is Message_Question prompt)
             {
                 ClearAVGList();
 
-                var questionERA = Instantiate(prefab_question);
+                var questionERA = prompt.CreateBox(prefab_question);
                 questionERA.transform.SetParent(rect_ERA, false);
-                var questionAVG = Instantiate(prefab_question);
+                var questionAVG = prompt.CreateBox(prefab_question);
                 questionAVG.transform.SetParent(rect_AVG, false);
-                (current as Message_Question).Draw(skipImage, this.m_Canvas, questionERA, questionAVG, this);
+                prompt.Draw(skipImage, this.m_Canvas, questionERA, questionAVG, this);
                 activePrompt = current;
                 drawnNew = true;
             }

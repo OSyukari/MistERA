@@ -76,6 +76,7 @@
       },
       {
         "ID": "EraDuel_199631_endPhase",
+        "_comment": "99631 ERB L468-485 (@CARDEFFECT_199631). Preserves all 6 opening waits, TEXTR choice groups on L473/L476/L478/L479, ignoreRequireExisting on com_sex_oral_kiss_tongue, and post-kiss recovery line L483 on AP success.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -95,6 +96,7 @@
       },
       {
         "ID": "EraDuel_199631_battle",
+        "_comment": "99631 ERB L495-506 (@CARDEFFECT_199631). Preserves all 5 opening waits, TEXTR choice groups on L500/L502/L503, and 4-segment com_sex_oral_P (intensity 300).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39960_transform",
+        "_comment": "JP 39960_スレイヴェルズ・シーカー.ERB L321-331: seat-0 activation binds MASTER via duelOwner; intensity 100 maps to 2 segments / repeat 6 of com_sex_P_cowgirl_A. Skip closing line on AP failure or continue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -17,6 +18,7 @@
       },
       {
         "ID": "EraDuel_39960_transform_other",
+        "_comment": "JP 39960_スレイヴェルズ・シーカー.ERB L321-331: opponent-seat activation binds MASTER (seat 0) via duelOpponent; intensity 100 maps to 2 segments / repeat 6 of com_sex_P_cowgirl_A. Skip closing line on AP failure or continue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -31,6 +33,7 @@
       },
       {
         "ID": "EraDuel_39961_transform",
+        "_comment": "JP 39961_スレイヴェルズ・ストルム.ERB L317-326: seat-0 activation binds MASTER via duelOwner; intensity 100 maps to 2 segments / repeat 6 of com_sex_P_cowgirl_A. Skip closing line on AP failure or continue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -45,6 +48,7 @@
       },
       {
         "ID": "EraDuel_39961_transform_other",
+        "_comment": "JP 39961_スレイヴェルズ・ストルム.ERB L317-326: opponent-seat activation binds MASTER (seat 0) via duelOpponent; intensity 100 maps to 2 segments / repeat 6 of com_sex_P_cowgirl_A. Skip closing line on AP failure or continue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -59,6 +63,7 @@
       },
       {
         "ID": "EraDuel_39962_transform",
+        "_comment": "JP 39962_スレイヴェルズ・デネボラ.ERB L190-200: seat-0 activation binds MASTER via duelOwner; intensity 100 maps to 2 segments / repeat 6 of com_sex_P_cowgirl. Skip closing line on AP failure or continue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -73,6 +78,7 @@
       },
       {
         "ID": "EraDuel_39962_transform_other",
+        "_comment": "JP 39962_スレイヴェルズ・デネボラ.ERB L190-200: opponent-seat activation binds MASTER (seat 0) via duelOpponent; intensity 100 maps to 2 segments / repeat 6 of com_sex_P_cowgirl. Skip closing line on AP failure or continue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -87,6 +93,7 @@
       },
       {
         "ID": "EraDuel_39963_transform",
+        "_comment": "JP 39963_スレイヴェルズ・アエムル.ERB L180-189: seat-0 activation binds MASTER via duelOwner; intensity 100 maps to 2 segments / repeat 6 of com_sex_P_cowgirl. Skip closing line on AP failure or continue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -101,6 +108,7 @@
       },
       {
         "ID": "EraDuel_39963_transform_other",
+        "_comment": "JP 39963_スレイヴェルズ・アエムル.ERB L180-189: opponent-seat activation binds MASTER (seat 0) via duelOpponent; intensity 100 maps to 2 segments / repeat 6 of com_sex_P_cowgirl. Skip closing line on AP failure or continue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -115,7 +123,7 @@
       },
       {
         "ID": "EraDuel_59565_capture",
-        "_comment": "The source directly requests the upgraded kiss. Preserve the two-mouth check without requiring a running base action. Keep capture and the following mist in one reaction with separate action checks. Preserve the source opening and closing once.",
+        "_comment": "JP 59565_キャプティヴェルズ・モリガーン.ERB L218-238: directly requests upgraded kiss (com_sex_oral_kiss_tongue, ignoreRequireExisting:true, intensity 300 -> 4 segs / repeat 12) then aphrodisiac mist (4 segs / repeat 12). Preserve the two-mouth check without requiring a running base action. Keep capture and the following mist in one reaction with separate action checks. Preserve the source opening and closing once.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -135,7 +143,7 @@
       },
       {
         "ID": "EraDuel_59566_capture",
-        "_comment": "Keep capture and the following mist in one reaction with separate action checks. Preserve the source opening and closing once.",
+        "_comment": "JP 59566_キャプティヴェルズ・ポレイア.ERB L202-223: paired whole-body caress (intensity 300 -> 4 segs / repeat 12) then aphrodisiac mist (4 segs / repeat 12). Keep capture and the following mist in one reaction with separate action checks. Preserve the source opening and closing once.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -155,7 +163,7 @@
       },
       {
         "ID": "EraDuel_59567_capture",
-        "_comment": "Keep the swallow preview before its restraint fallback. The oath addresses MASTER. The fallback does not implement swallowing. Keep capture and the following mist in one reaction with separate action checks. Preserve the source opening and closing once.",
+        "_comment": "JP 59567_キャプティヴェルズ・ボアズ.ERB L197-218: keep the swallow preview (com_eraduel_vore_sacrifice) before its restraint fallback (com_sex_eraduel_restraint_expose, gated on swarmStages==both), then aphrodisiac mist (4 segs / repeat 12 each). The oath addresses MASTER (duelMaster = seat 0). The fallback does not implement swallowing. Keep capture and the following mist in one reaction with separate action checks. Preserve the source opening and closing once.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -175,7 +183,7 @@
       },
       {
         "ID": "EraDuel_59568_capture",
-        "_comment": "Keep capture and the following mist in one reaction with separate action checks. Preserve the source opening and closing once.",
+        "_comment": "JP 59568_キャプティヴェルズ・カリュブディ.ERB L218-239: paired living-part tentacle restraint (intensity 300 -> 4 segs / repeat 12) then aphrodisiac mist (4 segs / repeat 12). Keep capture and the following mist in one reaction with separate action checks. Preserve the source opening and closing once.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,

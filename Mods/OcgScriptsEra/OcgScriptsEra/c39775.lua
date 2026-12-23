@@ -72,7 +72,6 @@ function c39775.spop(e,tp,eg,ep,ev,re,r,rp)
 			e2:SetValue(RESET_TURN_SET)
 			e2:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
 			tc:RegisterEffect(e2)
-			Era.Trigger(c,"knight",c,0,c)
 		end
 	end
 	--● Female on opponent's field: add or SS 1 Level 4 "Virtuous Maiden" monster from your GY
@@ -91,6 +90,8 @@ function c39775.spop(e,tp,eg,ep,ev,re,r,rp)
 			end
 		end
 	end
+	-- JP 39775 L185-197: fires unconditionally after Special Summon regardless of opponent gender branches
+	Era.Trigger(c,"knight",c,0,c)
 end
 function c39775.damtg(e,c)
 	return c:IsSetCard(SET_DOGMARRA) and c:GetBattleTarget()~=nil

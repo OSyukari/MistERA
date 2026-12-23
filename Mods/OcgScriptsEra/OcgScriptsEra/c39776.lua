@@ -87,8 +87,9 @@ function c39776.fusop(e,tp,eg,ep,ev,re,r,rp)
 			e2:SetValue(RESET_TURN_SET)
 			e2:SetReset(RESET_EVENT+RESETS_STANDARD)
 			tc:RegisterEffect(e2)
-			Era.Trigger(c,"convert",c,0,c)
 		end
+		-- JP 39776 L197-212: fires whenever Fusion Summon succeeds, even for LIGHT Fusion Monsters
+		Era.Trigger(c,"convert",c,0,c)
 	end
 end
 function c39776.femcon(e)

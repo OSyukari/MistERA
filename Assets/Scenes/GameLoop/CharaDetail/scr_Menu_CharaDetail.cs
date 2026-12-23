@@ -30,10 +30,8 @@ public class scr_Menu_CharaDetail : scr_Menu, IPointerClickHandler
         }
     }
     public UnityEngine.UI.Image picture;
-#pragma warning disable CS0436 // Type conflicts with imported type
-    public ScrollRect pictureRect;
+    public scr_ScrollRect pictureRect;
     public Scrollbar scrollbar_horizontal, scrollbar_vertical;
-#pragma warning restore CS0436 // Type conflicts with imported type
 
     public ptDownTracker portraitTracker;
 

@@ -17,7 +17,7 @@
       },
       {
         "ID": "EraDuel_79640_break_duelist",
-        "_comment": "T1. The source makes five independent intensity-3000 calls in M/C/V/B/A order. Keep separate actions so each gets its full budget and an unavailable device cannot skip later devices.",
+        "_comment": "T1 + N1. The source makes five independent intensity-3000 calls in M/C/V/B/A order. Keep separate actions so each gets its full budget and an unavailable device cannot skip later devices. JP 79640 L135 closing line renders on completed after all five devices.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -35,11 +35,12 @@
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"vaginal","options":[{"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"breast","apFailureLabel":"breast"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","breast"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"breast","options":[{"option":"execute com_sex_eraduel_breast_toy","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"anal","apFailureLabel":"anal"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","anal"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"anal","options":[{"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_79640_break_duelist_L135","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_79641_milker",
+        "_comment": "T1. Uses SetToyRange; see EraDuel_79640_gag.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -53,6 +54,7 @@
       },
       {
         "ID": "EraDuel_79642_clit_sucker",
+        "_comment": "T1. Uses SetToyRange; see EraDuel_79640_gag.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -66,6 +68,7 @@
       },
       {
         "ID": "EraDuel_79643_vibrator",
+        "_comment": "T1. Uses SetToyRange; see EraDuel_79640_gag.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -79,6 +82,7 @@
       },
       {
         "ID": "EraDuel_79644_anal_plug",
+        "_comment": "T1. Uses SetToyRange; see EraDuel_79640_gag.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -170,6 +174,32 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79642_discard_L157","nextEntryLabel":"completed","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79643_negate",
+        "_comment": "N1. JP 79643 L156 accompanies monster effect activation negation only. This cue has no AP and is independent of the phase pulse.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79643"]},{"parameters":["appendStringEquals","duelTrigger","negate"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79643_negate_L156","nextEntryLabel":"completed","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79644_negate_attack",
+        "_comment": "N1. JP 79644 L153 accompanies attack negation only. This cue has no AP and is independent of the phase pulse.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79644"]},{"parameters":["appendStringEquals","duelTrigger","negate_attack"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79644_negate_attack_L153","nextEntryLabel":"completed","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       }

@@ -63,11 +63,12 @@ namespace MistEraAutomation
         }
         // Set up the saved world only. Arrival, decisions and resolution happen after reload.
         static bool encounterSetup;
+        static bool loadedCommandStart;
         public static void PrepareEncounter(string mode)
         {
             Source("start01");
             var campaign = scr_System_CampaignManager.current;
-            if (!loadedStart || !Ready || statCase || encounterSetup || campaign.Player.FirstName != "John"
+            if (!(loadedStart || loadedCommandStart) || !Ready || statCase || encounterSetup || campaign.Player.FirstName != "John"
                 || !Regex.IsMatch(mode, @"\A((player|npc)-(refuse|forced)|npc-accept)\z"))
                 throw new InvalidOperationException("Expected a fresh start01 and an encounter case");
             encounterSetup = true;
@@ -307,6 +308,9 @@ namespace MistEraAutomation
                 throw new InvalidOperationException("Start a fresh session and wait for the Intro scene");
             var holder = Copy(id, false);
             loadedStart = id == "start01";
+            // Fresh 07:00 John Doe campaign captured through New Game for the command question checks.
+            loadedCommandStart = id == "startQC20261222" &&
+                Digest(holder.FilePath) == "79EBBF8545D3A2ADA8888317DBC7E970FB0BFFD113422FD78F5F33C9581F9795";
             loading = true;
             void Complete()
             {

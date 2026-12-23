@@ -498,7 +498,7 @@ public class EraEventChecks
             var light = events[card + ":light"].Single()["events"].ToArray();
             int action = Array.FindIndex(light, n => n["options"] != null);
             Assert.AreEqual(5, action, card.ToString());
-            Assert.AreEqual(6, light.Skip(action + 1).Count(n => !string.IsNullOrEmpty((string)n["line"])));
+            Assert.AreEqual(card == 42503 ? 7 : 6, light.Skip(action + 1).Count(n => !string.IsNullOrEmpty((string)n["line"])), card.ToString());
             var service = events[card + ":serve"].Single()["events"];
             int lines = card switch { 42501 or 42506 => 6, 42503 => 7, _ => 5 };
             Assert.AreEqual(lines, service.Count(n => !string.IsNullOrEmpty((string)n["line"])), card.ToString());
@@ -5031,7 +5031,7 @@ public class EraEventChecks
                 }
                 // Narration-only events (99693_tempt, SFW material dialogues) and utility-effect events (59530_reset, 59535_heal) have no sex AP.
                 if (id == "EraDuel_99693_tempt" || id.StartsWith("EraMat_Sfw_")
-                    || id == "EraDuel_79642_discard" || id == "EraDuel_59530_reset" || id == "EraDuel_59535_heal"
+                    || id is "EraDuel_79642_discard" or "EraDuel_79643_negate" or "EraDuel_79644_negate_attack" || id == "EraDuel_59530_reset" || id == "EraDuel_59535_heal"
                     || id is "EraDuel_88005_shield" or "EraDuel_88005_awaken" or "EraDuel_188009_generate"
                     or "EraDuel_59865_converted" or "EraDuel_59869_converted" or "EraDuel_79875_converted"
                     or "EraDuel_99720_converted" or "EraDuel_59866_search" or "EraDuel_59866_suppress"
@@ -5039,7 +5039,9 @@ public class EraEventChecks
                     or "EraDuel_79875_relics" or "EraDuel_99721_master" or "EraDuel_99721_unit"
                     or "EraDuel_59791_reaction" or "EraDuel_59794_reaction"
                     or "EraDuel_59781_attack" or "EraDuel_59782_attack"
-                    or "EraDuel_59771_intercept" or "EraDuel_99550_wind")
+                    or "EraDuel_59771_intercept" or "EraDuel_99550_wind"
+                    or "EraDuel_79680_sugar_control" or "EraDuel_79682_sugar_defense"
+                    or "EraDuel_99680_sugar_nomaterial" or "EraDuel_99682_sugar_noattack")
                     Assert.AreEqual(0, apCalls, id);
                 else Assert.GreaterOrEqual(apCalls, 1, $"{id} missing ExecuteAPOnSingleChara");
             }

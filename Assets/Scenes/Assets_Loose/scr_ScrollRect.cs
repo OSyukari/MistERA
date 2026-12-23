@@ -4,18 +4,18 @@ using UnityEngine.EventSystems;
 
 namespace UnityEngine.UI
 {
-    [AddComponentMenu("UI/Scroll Rect", 37)]
+    [AddComponentMenu("UI/Pan and Zoom Scroll Rect", 37)]
     [SelectionBase]
     [ExecuteAlways]
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]
     /// <summary>
-    /// A component for making a child RectTransform scroll.
+    /// Drag to pan and use the wheel to zoom portraits and maps. Use ScrollRect for ordinary lists.
     /// </summary>
     /// <remarks>
     /// ScrollRect will not do any clipping on its own. Combined with a Mask component, it can be turned into a scroll view.
     /// </remarks>
-    public class ScrollRect : UIBehaviour, IInitializePotentialDragHandler, IBeginDragHandler, IEndDragHandler, IDragHandler, IScrollHandler, ICanvasElement, ILayoutElement, ILayoutGroup
+    public class scr_ScrollRect : UIBehaviour, IInitializePotentialDragHandler, IBeginDragHandler, IEndDragHandler, IDragHandler, IScrollHandler, ICanvasElement, ILayoutElement, ILayoutGroup
     {
         /// <summary>
         /// A setting for which behavior to use when content moves beyond the confines of its container.
@@ -520,7 +520,7 @@ namespace UnityEngine.UI
         private DrivenRectTransformTracker m_Tracker;
 #pragma warning restore 649
 
-        protected ScrollRect()
+        protected scr_ScrollRect()
         { }
 
         /// <summary>
@@ -651,8 +651,6 @@ namespace UnityEngine.UI
 
             EnsureLayoutHasRebuilt();
             UpdateBounds();
-
-            //Debug.Log("scr_ScrollRect : OnScroll data y " + data.scrollDelta.y);
 
             Vector3 v3 = m_Content.localScale;
             var sensitivity = scrollSensitivity * 0.01f;

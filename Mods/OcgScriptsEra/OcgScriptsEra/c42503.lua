@@ -90,6 +90,8 @@ function s.eqop(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetLabelObject(tc)
 		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 		c:RegisterEffect(e1)
+		--42503 ERB L230-258: serve fires on ① equip effect (戦場起動)
+		Era.Trigger(c,"serve",c,0,c)
 	end
 end
 function s.rmfilter(c)
@@ -133,8 +135,6 @@ function s.effop(e,tp,eg,ep,ev,re,r,rp)
 		if #g1>0 and #g2>0 then
 			g1:Merge(g2)
 			Duel.Destroy(g1,REASON_EFFECT)
-			local c=e:GetHandler()
-			Era.Trigger(c,"serve",c,0,c)
 		end
 	else
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
@@ -142,8 +142,6 @@ function s.effop(e,tp,eg,ep,ev,re,r,rp)
 		if #g>0 then
 			Duel.SendtoHand(g,nil,REASON_EFFECT)
 			Duel.ConfirmCards(1-tp,g)
-			local c=e:GetHandler()
-			Era.Trigger(c,"serve",c,0,c)
 		end
 	end
 end

@@ -68,14 +68,16 @@
       },
       {
         "ID": "EraDuel_59530_reset",
+        "_comment": "D2, ERB 59530 L299-326. Preserves all three PRINTFORMW pauses (L318-320, L322-324, L325-326) and applies MindAlterCalmAndReduceBadwill(receiver, owner, 50) without an AP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59530"]},{"parameters":["appendStringEquals","duelTrigger","reset"]}]},
         "TargetValidators": [{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59530_reset_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"line_1"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_1","line":"ed_59530_reset_1","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"MindAlterCalmAndReduceBadwill","arguments":["receiver","owner","50"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59530_reset_L318","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L322"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L322","line":"ed_59530_reset_L322","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L325"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L325","line":"ed_59530_reset_L325","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"MindAlterCalmAndReduceBadwill","arguments":["receiver","owner","50"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"nextEntryLabel":"completed"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"completed","options":[{"option":"end","Results":[{"Type":"EventEnd","arguments":[]}]}]}
         ]
       },
@@ -257,14 +259,16 @@
       },
       {
         "ID": "EraDuel_59535_heal",
+        "_comment": "D2, ERB 59535 L254-276. Preserves all three PRINTFORMW pauses (L271-272, L274, L275-276) and applies RecoverStaminaAndEnergy(owner, receiver) without an AP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59535"]},{"parameters":["appendStringEquals","duelTrigger","heal"]}]},
         "TargetValidators": [{"refKeys":["owner"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59535_heal_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"line_1"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line_1","line":"ed_59535_heal_1","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"RecoverStaminaAndEnergy","arguments":["owner","receiver"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59535_heal_L271","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L274"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L274","line":"ed_59535_heal_L274","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L275"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L275","line":"ed_59535_heal_L275","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"RecoverStaminaAndEnergy","arguments":["owner","receiver"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"nextEntryLabel":"completed"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"completed","options":[{"option":"end","Results":[{"Type":"EventEnd","arguments":[]}]}]}
         ]
       },

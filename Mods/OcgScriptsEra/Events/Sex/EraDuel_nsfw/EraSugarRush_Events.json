@@ -3,7 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_79680_sugar_drug",
-        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
+        "_comment": "N1. JP 79680 L146–147. Retain the single source cue and committed aphrodisiac status timing (before Happy Counter placement). Two simulation segments (intensity 100 -> 2 segs / repeat 6) do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -16,8 +16,21 @@
         ]
       },
       {
+        "ID": "EraDuel_79680_sugar_control",
+        "_comment": "N1. JP 79680 L170–173. Narration-only post-effect cue when tp==0 takes control of opposing monsters with 2+ Happy Counters; two adjacent PRINTL lines share one entry with newline. No AP or extra status.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79680"]},{"parameters":["appendStringEquals","duelTrigger","sugar_control"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79680_sugar_control_L172","nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
         "ID": "EraDuel_79681_sugar_drug",
-        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
+        "_comment": "N1. JP 79681 L144–145. Retain the single source cue and committed aphrodisiac status timing (before Happy Counter placement). Two simulation segments (intensity 100 -> 2 segs / repeat 6) do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -31,7 +44,7 @@
       },
       {
         "ID": "EraDuel_79682_sugar_drug",
-        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
+        "_comment": "N1. JP 79682 L151–152. Retain the single source cue and committed aphrodisiac status timing (before Happy Counter placement). Two simulation segments (intensity 100 -> 2 segs / repeat 6) do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -44,8 +57,21 @@
         ]
       },
       {
+        "ID": "EraDuel_79682_sugar_defense",
+        "_comment": "N1. JP 79682 L177–179. Narration-only post-effect cue when tp==0 switches opposing marked monsters to Defense Position. No AP or extra status.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79682"]},{"parameters":["appendStringEquals","duelTrigger","sugar_defense"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79682_sugar_defense_L177","nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
         "ID": "EraDuel_99680_sugar_drug",
-        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
+        "_comment": "N1. JP 99680 L146–147. Retain the single source cue and committed aphrodisiac status timing (before Happy Counter placement). Two simulation segments (intensity 100 -> 2 segs / repeat 6) do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -58,8 +84,21 @@
         ]
       },
       {
+        "ID": "EraDuel_99680_sugar_nomaterial",
+        "_comment": "N1. JP 99680 L172–174. Narration-only post-effect cue when tp==0 locks opposing marked monsters from being used as material. No AP or extra status.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99680"]},{"parameters":["appendStringEquals","duelTrigger","sugar_nomaterial"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99680_sugar_nomaterial_L172","nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
         "ID": "EraDuel_99681_sugar_drug",
-        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
+        "_comment": "N1. JP 99681 L140–141. Retain the single source cue and committed aphrodisiac status timing (before Happy Counter placement). Two simulation segments (intensity 100 -> 2 segs / repeat 6) do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -73,7 +112,7 @@
       },
       {
         "ID": "EraDuel_99682_sugar_drug",
-        "_comment": "N1. Retain the single source cue and committed status change. The two simulation segments do not add narration or a counter readout.",
+        "_comment": "N1. JP 99682 L149–150. Retain the single source cue and committed aphrodisiac status timing (before Happy Counter placement). Two simulation segments (intensity 100 -> 2 segs / repeat 6) do not add narration or a counter readout.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -82,6 +121,19 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99682_sugar_drug_L149","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99682_sugar_noattack",
+        "_comment": "N1. JP 99682 L176–178. Narration-only post-effect cue when tp==0 prevents opposing marked monsters from attacking. No AP or extra status.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99682"]},{"parameters":["appendStringEquals","duelTrigger","sugar_noattack"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99682_sugar_noattack_L176","nextEntryLabel":"completed"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       }

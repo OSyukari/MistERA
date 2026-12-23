@@ -346,7 +346,7 @@ Debug.AddCard(97002,0,0,LOCATION_DECK,0,POS_FACEDOWN)
         Assert.IsTrue(board.Players[0].Hand.Any(c => c.Code == 97001) && board.Players[0].Hand.Any(c => c.Code == 97002),
             "42502 and 42503 searched Sex-Patron cards");
 
-        foreach (var id in new[] { "duel:42501:light", "duel:42502:light", "duel:42503:light" })
+        foreach (var id in new[] { "duel:42501:light", "duel:42502:light", "duel:42503:light", "duel:42502:serve", "duel:42503:serve" })
             Assert.IsTrue(hits.Any(h => h.Id == id), "missing trigger " + id);
     }
 
@@ -418,7 +418,7 @@ Debug.AddCard(97001,1,1,LOCATION_HAND,0,POS_FACEDOWN)
         Assert.IsTrue(board.Players[0].Hand.Any(c => c.Code == 56651978 || c.Code == 42508), "42506 ② added female Elfnote to hand " + diag);
         Assert.IsTrue(board.Players[0].Grave.Any(c => c.Code == 42507), "42507 tributed self " + diag);
         Assert.AreEqual(0, board.Players[1].Hand.Count, "42507 ② shuffled opp random hand card to Deck");
-        foreach (var id in new[] { "duel:42505:light", "duel:42506:light", "duel:42507:light" })
+        foreach (var id in new[] { "duel:42505:light", "duel:42506:light", "duel:42507:light", "duel:42506:serve", "duel:42507:serve" })
             Assert.IsTrue(hits.Any(h => h.Id == id), "missing trigger " + id);
     }
 
@@ -510,6 +510,68 @@ Debug.AddCard(97434754,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
         Assert.IsTrue(board.Players[0].Removed.Any(c => c.Code == 97001), "97001 GY recycle + draw resolved " + diag);
         Assert.IsTrue(board.Players[0].Hand.Any(c => c.Code == 78901), "97001 drew 1 " + diag);
         Assert.IsFalse(hits.Any(h => h.Id == "duel:97003:rite"), "97003 has no EROTIC_MOVE in JP ERB (trimmed)");
+    }
+
+    [Test]
+    public static void SexPatronUnblockedNarration_MatchesSourceLinesAndScriptedEndings()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string evPath = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw", "EraSexPatron_Events.json");
+        string locPath = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw", "EraSexPatron_Events_loc.json");
+        var evRoot = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(evPath));
+        var locRoot = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(locPath));
+        var byId = evRoot["Events"]["list"].ToDictionary(e => (string)e["ID"], e => (Newtonsoft.Json.Linq.JObject)e);
+        var zh = (Newtonsoft.Json.Linq.JObject)locRoot["Dictionary"]["Entries"]["zh-cn"];
+        var en = (Newtonsoft.Json.Linq.JObject)locRoot["Dictionary"]["Entries"]["en-us"];
+
+        // Expected (eventId, preLines, postLines) for all 11 unblocked routes (42505_serve is blocked on P1).
+        var expected = new (string id, int pre, int post)[]
+        {
+            ("EraDuel_42501_light", 5, 6),
+            ("EraDuel_42501_serve", 2, 4),
+            ("EraDuel_42502_light", 5, 6),
+            ("EraDuel_42502_serve", 2, 3),
+            ("EraDuel_42503_light", 5, 7),
+            ("EraDuel_42503_serve", 4, 3),
+            ("EraDuel_42505_light", 5, 6),
+            ("EraDuel_42506_light", 5, 6),
+            ("EraDuel_42506_serve", 3, 3),
+            ("EraDuel_42507_light", 5, 6),
+            ("EraDuel_42507_serve", 2, 3),
+        };
+
+        foreach (var (id, pre, post) in expected)
+        {
+            Assert.IsTrue(byId.ContainsKey(id), "missing event " + id);
+            var nodes = byId[id]["events"].ToArray();
+            int actionIdx = Array.FindIndex(nodes, n => n["options"] != null);
+            Assert.AreEqual(pre, actionIdx, id + " pre-action line count");
+            var postLines = nodes.Skip(actionIdx + 1).Where(n => !string.IsNullOrEmpty((string)n["line"])).ToArray();
+            Assert.AreEqual(post, postLines.Length, id + " post-action line count");
+
+            // Unconditional post-action narration: both AP failure and continue must reach completed.
+            var opts = nodes[actionIdx]["options"];
+            Assert.AreEqual("completed", (string)opts[0]["apSuccessLabel"], id + " apSuccessLabel");
+            Assert.AreEqual("completed", (string)opts[0]["apFailureLabel"], id + " apFailureLabel");
+            Assert.AreEqual("completed", (string)opts[1]["Results"][0]["arguments"][1], id + " continue target");
+
+            foreach (var n in nodes)
+            {
+                string key = (string)n["line"];
+                if (string.IsNullOrEmpty(key)) continue;
+                string zhVal = (string)zh[key];
+                string enVal = (string)en[key];
+                Assert.IsFalse(string.IsNullOrWhiteSpace(zhVal), "missing zh-cn: " + key);
+                Assert.IsFalse(string.IsNullOrWhiteSpace(enVal), "missing en-us: " + key);
+                foreach (char ch in zhVal)
+                    Assert.IsFalse((ch >= '\u3040' && ch <= '\u309F') || (ch >= '\u30A0' && ch <= '\u30FF'),
+                        "Japanese kana in zh-cn for " + key + ": " + zhVal);
+            }
+        }
+
+        // Regression: 42503_light includes restored L226 in both locales.
+        Assert.IsTrue(zh.ContainsKey("ed_42503_light_L226") && en.ContainsKey("ed_42503_light_L226"),
+            "42503_light must include L226");
     }
 
     [Test]

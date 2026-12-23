@@ -75,8 +75,10 @@ function c39653.negop(e,tp,eg,ep,ev,re,r,rp)
 		e2:SetCode(EFFECT_DISABLE_EFFECT)
 		e2:SetReset(RESET_EVENT+RESETS_STANDARD)
 		bc:RegisterEffect(e2)
+		-- 39653 L147-158: branch on whether the target already lost her panties (服状 != 0) before applying ERA_FLAG_NO_PANTIES.
+		local hadNoPanties=bc:GetFlagEffect(ERA_FLAG_NO_PANTIES)>0 or bc:GetFlagEffect(ERA_FLAG_NAKED)>0
 		Era.SetStatus(bc,ERA_FLAG_NO_PANTIES)
-		Era.Trigger(c,"stop",bc)
+		Era.Trigger(c,"stop",bc,hadNoPanties and 1 or 0)
 	end
 	Duel.NegateAttack()
 end

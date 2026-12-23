@@ -61,7 +61,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp,c)
 	local tg=e:GetLabelObject()
 	Duel.Release(tg,REASON_COST)
 	tg:DeleteGroup()
-	--EraDuel_42505_light: doer = female (42505), receiver = duelOwner (com_sex_breast_P)
+	--EraDuel_42505_light: doer = duelOwner, receiver = female (42505) (com_sex_P_missionary)
 	Era.Trigger(c,"light",c,0,c)
 end
 function s.tgcon(e,tp,eg,ep,ev,re,r,rp)

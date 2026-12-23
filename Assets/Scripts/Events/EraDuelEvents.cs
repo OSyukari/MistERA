@@ -2269,7 +2269,7 @@ public static class EraDuelEvents
                     || !int.TryParse(dmg[0], out int battleDamage) || battleDamage <= 0) return false;
                 SetActionRange(appendStrings, "zeroSegments", battleDamage);
             }
-            if (card is >= 79640 and <= 79644 && triggers[0] != "break_duelist" && triggers[0] != "discard"
+            if (card is >= 79640 and <= 79644 && triggers[0] is not ("break_duelist" or "discard" or "negate" or "negate_attack")
                 && !SetToyRange(appendStrings)) return false;
             recoveryKiss = card == 199631 && triggers[0] == "endPhase";
             if ((card, triggers[0]) is (59530, "doll") or (59532, "torment") or (59535, "flame") or (79530, "slave_torment")

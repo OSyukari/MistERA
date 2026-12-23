@@ -522,4 +522,130 @@ Debug.SetPlayerInfo(1,8000,0,0)
             Assert.IsTrue(host.Finished, "MindControl mirror failed to finish within 4000 steps.");
         }
     }
+
+    [Test]
+    public void MasturbationOathSeparatesRankFourAndRankFiveContinuations()
+    {
+        var flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+        var cont = typeof(EraDuelEvents).GetMethod("MindControlContinuation", flags);
+        var payout = typeof(EraDuelEvents).GetMethod("MindControlPayout", flags);
+        Assert.IsNull(cont.Invoke(null, new object[] { 79842, 0, false, false }));
+        for (int rank = 1; rank <= 5; rank++)
+            Assert.AreEqual("mcSelf", cont.Invoke(null, new object[] { 79842, rank, false, false }));
+        Assert.AreEqual(5000, (int)payout.Invoke(null, new object[] { 79842, 100, 4 }));
+        Assert.AreEqual(6000, (int)payout.Invoke(null, new object[] { 79842, 100, 5 }));
+
+        var evDir = Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw");
+        var eventsJson = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControl_Events.json")))["Events"]["list"];
+        var loc = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControl_Events_loc.json")))["Dictionary"]["Entries"];
+        var nodes = eventsJson.Single(e => (string)e["ID"] == "EraDuel_79842_control")["events"].ToDictionary(n => (string)n["label"]);
+
+        Assert.AreEqual("ed_79842_control_L134", (string)nodes["zero"]["line"]);
+        Assert.AreEqual("ed_79842_control_L136", (string)nodes["more"]["line"]);
+        Assert.AreEqual("completed", (string)nodes["which"]["options"][0]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("afterExtra", (string)nodes["which"]["options"][1]["Results"][0]["arguments"][1]);
+
+        Assert.AreEqual("wet", (string)nodes["afterExtra"]["options"][0]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("ed_79842_control_L142", (string)nodes["wet"]["line"]);
+        Assert.AreEqual("drip", (string)nodes["wet"]["nextEntryLabel"]);
+        Assert.AreEqual("ed_79842_control_L143", (string)nodes["drip"]["line"]);
+        Assert.AreEqual("completed", (string)nodes["drip"]["nextEntryLabel"]);
+
+        Assert.AreEqual("wait", (string)nodes["afterExtra"]["options"][1]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("ed_79842_control_L145", (string)nodes["wait"]["line"]);
+        Assert.AreEqual("watch", (string)nodes["wait"]["nextEntryLabel"]);
+        Assert.AreEqual("ed_79842_control_L146", (string)nodes["watch"]["line"]);
+        Assert.AreEqual("completed", (string)nodes["watch"]["nextEntryLabel"]);
+
+        Assert.AreEqual("blush", (string)nodes["afterExtra"]["options"][2]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("ed_79842_control_L140", (string)nodes["blush"]["line"]);
+
+        foreach (string lang in new[] { "zh-cn", "en-us" })
+        {
+            foreach (string key in new[] { "ed_79842_control_L118", "ed_79842_control_L140", "ed_79842_control_L142", "ed_79842_control_L146" })
+            {
+                string text = (string)loc[lang][key];
+                StringAssert.Contains("$receiver.firstname$", text);
+                StringAssert.Contains("$doer.firstname$", text);
+            }
+            string expanded = LocalizeDictionary.ExpandChoices((string)loc[lang]["ed_79842_channel"], _ => 0);
+            StringAssert.Contains("●AliVe♡Twin", expanded);
+            StringAssert.DoesNotContain("{", expanded);
+            StringAssert.DoesNotContain("}", expanded);
+        }
+    }
+
+    [Test]
+    public void MindControlRewrittenUnblockedRoutesHaveValidPlaceholdersAndClosings()
+    {
+        var evDir = Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw");
+        var mcEvents = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControl_Events.json")))["Events"]["list"]
+            .ToDictionary(e => (string)e["ID"]);
+        var mcLoc = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControl_Events_loc.json")))["Dictionary"]["Entries"];
+        var supEvents = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControlSupport_Events.json")))["Events"]["list"]
+            .ToDictionary(e => (string)e["ID"]);
+        var supLoc = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControlSupport_Events_loc.json")))["Dictionary"]["Entries"];
+
+        var malformed = new System.Text.RegularExpressions.Regex(@"\$(doer|receiver)\.(?!firstname\$)");
+        foreach (var dict in new[] { mcLoc, supLoc })
+            foreach (string lang in new[] { "zh-cn", "en-us" })
+                foreach (var prop in ((JObject)dict[lang]).Properties())
+                    Assert.IsFalse(malformed.IsMatch((string)prop.Value), $"{lang}[{prop.Name}] has malformed placeholder");
+
+        int[] cmdIds = { 79840, 79841, 79842, 79843, 79844, 79845, 79846, 79847, 79848, 79853, 79854, 79855, 79857 };
+        foreach (int cid in cmdIds)
+        {
+            var resolve = mcEvents[$"EraDuel_{cid}_control"]["events"].Single(n => (string)n["label"] == "resolve");
+            var channelOpt = resolve["options"].Single(o => (string)o["apSegmentCountKey"] == "mcChannel");
+            string key = $"ed_{cid}_channel";
+            Assert.AreEqual(key, (string)channelOpt["apSegmentLines"][0]);
+            foreach (string lang in new[] { "zh-cn", "en-us" })
+            {
+                string raw = (string)mcLoc[lang][key];
+                string expanded = LocalizeDictionary.ExpandChoices(raw, n => n - 1);
+                StringAssert.Contains("●AliVe♡Twin", expanded);
+                StringAssert.DoesNotContain("{", expanded);
+                StringAssert.DoesNotContain("}", expanded);
+            }
+        }
+
+        Assert.AreEqual("ed_59840_expose_L190", (string)mcEvents["EraDuel_59840_expose"]["events"].Single(n => (string)n["label"] == "start")["line"]);
+        Assert.AreEqual("ed_99737_expose_L339", (string)mcEvents["EraDuel_99737_expose"]["events"].Single(n => (string)n["label"] == "start")["line"]);
+
+        var contNodes = mcEvents["EraDuel_79885_contaminate"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.AreEqual("closing", (string)contNodes["resolve"]["options"][0]["apSuccessLabel"]);
+        Assert.AreEqual("closing", (string)contNodes["resolve"]["options"][0]["apFailureLabel"]);
+        Assert.AreEqual("closing", (string)contNodes["resolve"]["options"][1]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("ed_79885_contaminate_L350", (string)contNodes["closing"]["line"]);
+
+        foreach (string takeId in new[] { "EraDuel_99730_take_oral", "EraDuel_99730_take_breast", "EraDuel_99730_take_ride" })
+        {
+            var nodes = mcEvents[takeId]["events"].ToDictionary(n => (string)n["label"]);
+            Assert.AreEqual("resolve", (string)nodes["L146"]["nextEntryLabel"]);
+            Assert.IsFalse(nodes.ContainsKey("L148"));
+            Assert.AreEqual("completed", (string)nodes["resolve"]["options"][0]["apFailureLabel"]);
+            Assert.AreEqual("completed", (string)nodes["resolve"]["options"][1]["Results"][0]["arguments"][1]);
+        }
+        var flipNodes = mcEvents["EraDuel_99730_flip"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.AreEqual("completed", (string)flipNodes["resolve"]["options"][0]["apFailureLabel"]);
+        Assert.AreEqual("completed", (string)flipNodes["resolve"]["options"][1]["Results"][0]["arguments"][1]);
+
+        foreach (string key in new[]
+        {
+            "ed_199631_endPhase_L473", "ed_199631_endPhase_L476", "ed_199631_endPhase_L478", "ed_199631_endPhase_L479",
+            "ed_199631_battle_L500", "ed_199631_battle_L502", "ed_199631_battle_L503"
+        })
+        {
+            foreach (string lang in new[] { "zh-cn", "en-us" })
+            {
+                string raw = (string)supLoc[lang][key];
+                StringAssert.Contains("{", raw);
+                string first = LocalizeDictionary.ExpandChoices(raw, _ => 0);
+                string last = LocalizeDictionary.ExpandChoices(raw, n => n - 1);
+                Assert.AreNotEqual(first, last, $"{lang}[{key}] should have distinct choice alternatives");
+                StringAssert.DoesNotContain("{", first);
+                StringAssert.DoesNotContain("}", last);
+            }
+        }
+    }
 }

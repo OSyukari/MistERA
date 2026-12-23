@@ -2,10 +2,12 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
-        "ed_59530_reset_0": "米德拉什散成一缕缕黑线，缠上$receiver.firstname$。",
-        "ed_59530_reset_1": "黑线没入皮肤，$receiver.firstname$像人偶一样静了下来。",
-        "ed_59535_heal_0": "黑火顺着影线蔓延，将两名决斗者裹在一起。",
-        "ed_59535_heal_1": "火焰没有灼伤$receiver.firstname$。两人的伤口反而开始愈合。",
+        "ed_59530_reset_L318": "米德拉什的身影化作影线，将$receiver.firstname$的身体与心灵一并缠住！\n被影线束缚的$receiver.firstname$本因不适而面露苦闷，\n可随着影线一点点渗入$receiver.firstname$的肌肤，苦闷的神色也渐渐褪去所有情绪，她如人偶般彻底停止了动弹……",
+        "ed_59530_reset_L322": "·\n··\n···",
+        "ed_59530_reset_L325": "呆呆地用失焦空洞的双眼望了这边片刻后，$receiver.firstname$的双肩猛地剧烈一颤。\n神情骤然恢复的$receiver.firstname$，仿佛方才发生的一切都从记忆里消失了一般，重新开始了决斗……",
+        "ed_59535_heal_L271": "维斯塔娜的身影化作影线束缚住双方决斗者，紧接着咒缚的影线摇曳着燃成了漆黑的火焰！\n突如其来的变故让$receiver.firstname$大惊失色，拼命想甩开火焰，却被宛如活物般死死缠上的黑炎漩涡彻底吞没……",
+        "ed_59535_heal_L274": "然而，$receiver.firstname$很快察觉到，那黑炎非但没有将自己烧成灰烬，反而透出一股令人毛骨悚然的温暖。",
+        "ed_59535_heal_L275": "维斯塔娜的火焰正以肉眼可见的速度治愈着两人的伤痛与疲惫。那是火焰魔法的极致——蕴含『再生』魔力的炎环权能。\n全身被治愈并重获自由的$receiver.firstname$，满怀狐疑地朝这边投来戒备的目光，重新开始了决斗……",
         "ed_79530_st_0": "牢狱牵动傀儡的手臂，黑线随之一抖，抽向$receiver.firstname$。",
         "ed_79530_pulsate_L646": "「$receiver.firstname$」的四肢已像提线木偶一样被影线缚住，影牢里又伸出了更多的影线……",
         "ed_79530_reaction_L680": "受影牢诅咒的「$receiver.firstname$」被缠在身上的影线越勒越紧……",
@@ -212,10 +214,12 @@
         "ed_59532_torment_L587": "我的体力耗尽了。决斗结束。"
       },
       "en-us": {
-        "ed_59530_reset_0": "Midrash unravels into black threads that wind around $receiver.firstname$.",
-        "ed_59530_reset_1": "The threads sink beneath the skin. $receiver.firstname$ goes still as a doll.",
-        "ed_59535_heal_0": "Black flames follow the threads of shadow until they envelop both duelists.",
-        "ed_59535_heal_1": "The fire leaves no burns on $receiver.firstname$. Both duelists’ wounds begin to close.",
+        "ed_59530_reset_L318": "Midrash’s form unravels into shadow threads that ensnare $receiver.firstname$’s body and mind!\nBound fast by the threads, $receiver.firstname$ grimaces in discomfort and agony,\nbut as the shadow threads sink deep into $receiver.firstname$’s skin, every trace of emotion drains from that anguished face until $receiver.firstname$ goes utterly still, like a doll…",
+        "ed_59530_reset_L322": "·\n··\n···",
+        "ed_59530_reset_L325": "After staring blankly this way for a moment with unfocused, hollow eyes, $receiver.firstname$’s shoulders jolt violently.\nExpression snapping back all at once, $receiver.firstname$ resumes the duel as if everything that just happened had slipped clean out of memory…",
+        "ed_59535_heal_L271": "Vestarna’s form unravels into shadow threads that bind both duelists, and the cursed strands flicker into black flames!\nStartled, $receiver.firstname$ tries to shake the fire off, only to be swallowed by a vortex of flames clinging like a living thing…",
+        "ed_59535_heal_L274": "Yet $receiver.firstname$ realizes that instead of burning her to ash, the black fire brings an eerily warm sensation.",
+        "ed_59535_heal_L275": "Vestarna’s flames are visibly healing both duelists’ pain and exhaustion—the pinnacle of fire magic, the authority of the flame ring imbued with the magic of “Regeneration.”\nHealed from head to toe and released, $receiver.firstname$ casts a suspicious, wary glance this way and resumes the duel…",
         "ed_79530_st_0": "The prison jerks the puppet’s arm. Black threads lash out at $receiver.firstname$.",
         "ed_79530_pulsate_L646": "Shadow threads already bind “$receiver.firstname$” hand and foot like a marionette. More reach out from the Shadow Prison…",
         "ed_79530_reaction_L680": "The threads wound around “$receiver.firstname$”, bound by the curse of the Shadow Prison, draw tighter and tighter…",

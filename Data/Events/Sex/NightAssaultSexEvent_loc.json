@@ -2,6 +2,12 @@
   "Dictionary": {
     "Entries": {
       "en-us": {
+        "night_assault_generic": "$doer.firstname$ moves closer.",
+        "night_assault_generic_s1": "$doer.firstname$ starts with $assault_act_name$.",
+        "night_assault_generic_s2": "$doer.firstname$ settles into a steady rhythm.",
+        "night_assault_generic_s3": "$doer.firstname$ picks up the pace.",
+        "night_assault_generic_climax": "$doer.firstname$ shudders and lies still for a moment.",
+        "night_assault_generic_no_climax": "$doer.firstname$ slows to a stop, still unsatisfied.",
         "night_assault_foreplay_question": "$doer.name$ is on top of you, breathing harder and harder - what first?",
         "night_assault_sleep_foreplay_question": "You're still fast asleep. $doer.name$ has climbed onto the bed and straddles you, panting - what first?",
         "night_assault_awake_foreplay_question": "$doer.name$ pins you to the bed, not caring what you want - what first?",

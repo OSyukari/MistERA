@@ -12,17 +12,17 @@
         "ed_199631_directRide_0": "催眠仍在持续，$doer.firstname$再次跨坐到$receiver.firstname$身上。",
         "ed_199631_directSolo_0": "身体里的刺激并未停歇，$doer.firstname$在催眠下颤抖起来。",
         "ed_199631_endPhase_L470": "「宣布回合结束时，按规则必须用缠绵的深吻把主动权交给对手」——",
-        "ed_199631_endPhase_L473": "$doer.firstname$遵守「规则」，水汪汪的眼睛注视着$receiver.firstname$，轻轻依偎了过来。",
+        "ed_199631_endPhase_L473": "$doer.firstname$遵守「规则」，{用湿润的眼眸|用带着热意的视线|挑衅地}注视着$receiver.firstname$，轻轻依偎了过来。",
         "ed_199631_endPhase_L474": "$doer.firstname$搂住$receiver.firstname$的脖子，主动把嘴唇贴了上去。",
-        "ed_199631_endPhase_L476": "「嗯……嗯啾……♥舔……啾噗……♥啾噜、啾噜噜……♥♥♥」",
-        "ed_199631_endPhase_L478": "舌头交缠的深吻结束了，双唇分开时，嘴角牵出一缕银丝。",
-        "ed_199631_endPhase_L479": "$doer.firstname$神情迷醉，交出了回合，仿佛在说任你处置……",
-        "ed_199631_endPhase_L483": "这一番缠绵让双方都恢复了元气。",
+        "ed_199631_endPhase_L476": "「{嗯……嗯啾……♥舔……啾噗……♥啾噜、啾噜噜……♥♥♥|啾噜……♥舔……啾噜噜……嗯啾、噗哈……呼——♥♥♥|嗯呼……啾呜……♥嗯啾、啾啪……♥♥舔、舔啊……♥♥|啾姆……啾呜呜呜……♥♥嗯哈、啾姆、啾噗……♥♥♥|嗯啾……啾姆、舔♥啾噜噜呜……啾噜……♥♥♥}」",
+        "ed_199631_endPhase_L478": "{让彼此唾液深深交融的|舌头交缠的}浓厚深吻结束了，双唇分开时，嘴角牵出一缕银丝，",
+        "ed_199631_endPhase_L479": "$doer.firstname${露出迷醉的神情|摆出顺从母狗的脸色}，仿佛在说任你处置一般交出了回合……",
+        "ed_199631_endPhase_L483": "浓厚的缠绵让双方都恢复了元气。",
         "ed_199631_battle_L497": "「开始战斗阶段时，向对手的鸡巴大人问好才合乎礼仪」——",
-        "ed_199631_battle_L500": "遵从催眠植入的命令，$doer.firstname$恭恭敬敬地跪在$receiver.firstname$面前，",
+        "ed_199631_battle_L500": "遵从催眠植入的命令，$doer.firstname${恭恭敬敬地|神情陶醉地|理所当然地}跪在$receiver.firstname$面前，",
         "ed_199631_battle_L501": "在龟头上仔细地亲了一口，啾♥随即把肉棒含进嘴里。",
-        "ed_199631_battle_L502": "$doer.firstname$用舌头缠住肉棒，尽心吮吸，$receiver.firstname$的肉棒渐渐坚硬挺立。",
-        "ed_199631_battle_L503": "确认战斗准备就绪，$doer.firstname$心满意足地回去了。"
+        "ed_199631_battle_L502": "$doer.firstname${用舌头缠住肉棒|一口含到喉咙深处}{仔细地|尽心地|忘我地}吮吸起来，$receiver.firstname$的肉棒渐渐坚硬挺立。",
+        "ed_199631_battle_L503": "确认临战态势准备就绪，$doer.firstname${心满意足地|得意洋洋地|若无其事地}回去了。"
       },
       "en-us": {
         "ed_mc_support_payout": "AliVe♡Twin Channel viewing fee pending — $duelPayout$. No funds have been credited.",
@@ -35,17 +35,17 @@
         "ed_199631_directRide_0": "Still hypnotized, $doer.firstname$ mounts $receiver.firstname$ again.",
         "ed_199631_directSolo_0": "The stimulation continues, leaving $doer.firstname$ trembling under hypnosis.",
         "ed_199631_endPhase_L470": "“The rules say you must end your turn by passing control to your opponent with a long, wet kiss”—",
-        "ed_199631_endPhase_L473": "Obeying the “rules,” $doer.firstname$ gazes at $receiver.firstname$ with dewy eyes and gently presses close.",
-        "ed_199631_endPhase_L474": "$doer.firstname$ puts her arms around $receiver.firstname$’s neck and eagerly presses her lips to the duelist’s.",
-        "ed_199631_endPhase_L476": "“Mmh… mwah…♥ Lick… smack…♥ Slurp, slurrrp…♥♥♥”",
-        "ed_199631_endPhase_L478": "Their deep kiss ends. As their tongues untwine and their lips part, a silver thread stretches between their mouths.",
-        "ed_199631_endPhase_L479": "With a dreamy look, $doer.firstname$ yields the turn as if to say, “Do whatever you like with me…”",
-        "ed_199631_endPhase_L483": "The intimacy of the embrace restores them both.",
+        "ed_199631_endPhase_L473": "Obeying the “rules,” $doer.firstname$ gazes at $receiver.firstname$ {with dewy eyes|with a heated stare|provocatively} and gently presses close.",
+        "ed_199631_endPhase_L474": "$doer.firstname$ puts her arms around $receiver.firstname$’s neck and eagerly presses her lips to theirs.",
+        "ed_199631_endPhase_L476": "“{Mmh… mwah…♥ Lick… smack…♥ Slurp, slurrrp…♥♥♥|Slurp…♥ Lick… shlurp… mwah, haaah… fuuuh♥♥♥|Mmf… mwaaah…♥ Mwah, smaaack…♥♥ Lick, liiick…♥♥|Smooch… mwaaaah…♥♥ Mhaa, smooch, smack…♥♥♥|Mwah… smooch, lick♥ Shlurrrp… slurp…♥♥♥}”",
+        "ed_199631_endPhase_L478": "Ending their deep kiss {as their saliva mingles deeply|with their tongues entwined}, a silver thread stretches from the corners of their mouths as their lips part,",
+        "ed_199631_endPhase_L479": "and $doer.firstname$, {with a dreamy look|with the face of an obedient bitch}, yields the turn as if to say, “Do whatever you like with me…”",
+        "ed_199631_endPhase_L483": "Their deep, sloppy intimacy restores them both.",
         "ed_199631_battle_L497": "“At the start of the Battle Phase, it’s only polite to pay your respects to your opponent’s cock”—",
-        "ed_199631_battle_L500": "Obeying the command planted under hypnosis, $doer.firstname$ kneels reverently before $receiver.firstname$,",
+        "ed_199631_battle_L500": "Obeying the command planted under hypnosis, $doer.firstname$ kneels {reverently|with a rapturous expression|as if it were only natural} before $receiver.firstname$,",
         "ed_199631_battle_L501": "places a careful kiss on the tip, mwah♥, and takes the shaft into her mouth.",
-        "ed_199631_battle_L502": "As $doer.firstname$ curls her tongue around the shaft and sucks devotedly, $receiver.firstname$’s cock stiffens to attention.",
-        "ed_199631_battle_L503": "Satisfied that everything is ready for battle, $doer.firstname$ returns to her place."
+        "ed_199631_battle_L502": "As $doer.firstname$ {curls her tongue around it|takes it all the way down her throat} and sucks {carefully|devotedly|fervently}, $receiver.firstname$’s cock stiffens hard.",
+        "ed_199631_battle_L503": "Satisfied that everything is ready for battle, $doer.firstname$ returns to her place {looking content|looking proud|with an unruffled face}."
       }
     }
   }

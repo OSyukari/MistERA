@@ -351,6 +351,280 @@ local function st(id,i,p) return Debug.AddCard(id,p or 0,p or 0,LOCATION_SZONE,i
         Assert.IsTrue(p[0].SZone.Any(c => c?.Code == 79644));
     }
 
+    [Test] public static void NegateActivationEmitsCue()
+    {
+        var p = Play("st(79643,0,1) m(39609,0,1) h(39608) d(79641)", 39608, trigger: 79643,
+            notice: "duel:79643:negate", intensity: 0);
+        Assert.IsTrue(p[0].SZone.All(c => c == null), "79643 should negate 39608 so no toy is placed");
+    }
+
+    [Test] public static void NegateAttackEmitsCue()
+    {
+        Init();
+        string script = "toy_negate_attack_79644.lua";
+        var errors = new List<string>();
+        var args = new List<int>();
+        int matches = 0;
+        void Capture(IntPtr handle, string text) => errors.Add(text);
+        OcgLibrary.ScriptError += Capture;
+        OcgLibrary.SetVirtualScript(script, Setup + "m(59680,0,0) st(79644,0,1) m(39609,0,1)\nDebug.ReloadFieldEnd()");
+        try
+        {
+            using var duel = OcgDuel.Create(79644);
+            Assert.IsTrue(duel.LoadScript(script), string.Join("\n", errors));
+            duel.Start();
+            var p = new OcgPrompt();
+            bool attacked = false;
+            for (int n = 0; n < 200 && !duel.Ended; n++)
+            {
+                duel.Process();
+                Assert.IsEmpty(errors, string.Join("\n", errors));
+                for (int i = 0; i < duel.Length;)
+                {
+                    int len = OcgMsg.Length(duel.Buffer, i);
+                    Assert.Greater(len, 0);
+                    if (duel.Buffer[i] == OcgMsg.StageNotify)
+                    {
+                        string key = OcgStage.ReadNotify(duel.Buffer, i, out _, args);
+                        if (key.StartsWith("duel:"))
+                        {
+                            EraEventChecks.AssertDuelNotifyMatchesComPolarity(key, args[0], args.Count > 4 ? args[4] : 0);
+                            if (key == "duel:79644:negate_attack")
+                            {
+                                matches++;
+                                Assert.AreEqual(0, args[1]);
+                            }
+                        }
+                    }
+                    else if (OcgPrompt.IsPrompt(duel.Buffer[i]))
+                    {
+                        p.Parse(duel.Buffer, i);
+                        if (p.Kind == OcgPromptKind.IdleCommand)
+                        {
+                            if (attacked)
+                            {
+                                Assert.AreEqual(1, matches, "Expected duel:79644:negate_attack once");
+                                var board = new OcgBoard();
+                                board.Read(duel, true);
+                                Assert.AreEqual(8000, board.Players[1].LP, "Negated attack should deal no battle damage");
+                                return;
+                            }
+                            duel.Respond(p.BattlePhase());
+                        }
+                        else if (p.Kind == OcgPromptKind.BattleCommand)
+                        {
+                            duel.Respond(attacked ? p.Main2() : p.Attack(0));
+                            attacked = true;
+                        }
+                        else if (p.Kind == OcgPromptKind.EffectYesNo)
+                            duel.Respond(p.Card.Code == 79644 ? p.Yes() : p.No());
+                        else if (p.Kind == OcgPromptKind.SelectChain && p.Activatable.Exists(a => a.Card.Code == 79644))
+                            duel.Respond(p.Chain(p.Activatable.FindIndex(a => a.Card.Code == 79644)));
+                        else duel.Respond(OcgSimpleBot.Choose(p, 0, 0, null));
+                    }
+                    i += len;
+                }
+            }
+            Assert.Fail("Battle did not finish for 79644 attack negation");
+        }
+        finally
+        {
+            OcgLibrary.RemoveVirtualScript(script);
+            OcgLibrary.ScriptError -= Capture;
+        }
+    }
+
+    const System.Reflection.BindingFlags ToyInstanceFields =
+        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+
+    static List<string> DispatchSealedToysEvent(
+        int card,
+        string trigger,
+        string language,
+        string counters,
+        bool definedOpponent,
+        out Dictionary<string, string> loc,
+        out bool started,
+        out int completed)
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string dir = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        var data = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraSealedToys_Events.json")));
+        var ev = data["Events"]["list"].Single(e =>
+            e.SelectTokens("$.SelfValidator.chara_conditions[*]").Any(c => (string)c["parameters"][1] == "duelCardId" && (string)c["parameters"][2] == card.ToString())
+            && e.SelectTokens("$.SelfValidator.chara_conditions[*]").Any(c => (string)c["parameters"][1] == "duelTrigger" && (string)c["parameters"][2] == trigger));
+        var nodes = ev["events"];
+        var lineType = (string)nodes.First(n => n["line"] != null)["$type"];
+        foreach (var branch in nodes.Where(n => n.SelectTokens("options[*].apPreviews").Any()).ToArray())
+        {
+            var previewOpt = branch["options"].First(o => o["apPreviews"] != null);
+            branch.Replace(new JObject
+            {
+                ["$type"] = lineType,
+                ["label"] = (string)branch["label"],
+                ["line"] = "",
+                ["nextEntryLabel"] = (string)previewOpt["apSuccessLabel"]
+            });
+        }
+        loc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraSealedToys_Events_loc.json")))
+            ["Dictionary"]["Entries"][language].ToObject<Dictionary<string, string>>();
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        var oldCache = cache.GetValue(null);
+        var dictionary = typeof(LocalizeDictionary).GetProperty(nameof(LocalizeDictionary.Instance));
+        var oldDictionary = LocalizeDictionary.Instance;
+        var campaign = scr_System_CampaignManager.current;
+        var control = scr_System_CentralControl.current;
+        var serializer = scr_System_Serializer.current;
+        var time = scr_System_Time.current;
+        var update = scr_UpdateHandler.current;
+        var host = new UnityEngine.GameObject("SealedToys narration dispatch");
+        host.SetActive(false);
+        var actors = new Dictionary<int, Character_Trainable>();
+        var extraNames = new Dictionary<string, string>(loc);
+        Character_Trainable MakeActor(int id, string name, string baseId, bool temporary)
+        {
+            var actor = actors[id] = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+            typeof(Character_Trainable).GetField("referenceID", ToyInstanceFields).SetValue(actor, id);
+            actor.BaseID = baseId;
+            actor.isTemporaryActor = temporary;
+            actor.FirstName = name;
+            extraNames[name] = name;
+            _ = actor.Stats;
+            return actor;
+        }
+        try
+        {
+            dictionary.SetValue(null, host.AddComponent<LocalizeDictionary>());
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            scr_System_Time.current = host.AddComponent<scr_System_Time>();
+            scr_System_CampaignManager.current = host.AddComponent<scr_System_CampaignManager>();
+            typeof(scr_System_CampaignManager).GetField("Index_referenceID", ToyInstanceFields)
+                .SetValue(scr_System_CampaignManager.current, actors);
+            typeof(scr_System_CampaignManager).GetField("map", ToyInstanceFields)
+                .SetValue(scr_System_CampaignManager.current, new Map_Instance());
+            var room = new Room_Instance();
+            typeof(Room_Instance).GetField("refID", ToyInstanceFields).SetValue(room, 1);
+            scr_System_CampaignManager.current.Map.AddRoom(room);
+            scr_System_CampaignManager.current.ChangeCurrentRoom(room);
+            scr_UpdateHandler.current = host.AddComponent<scr_UpdateHandler>();
+            scr_UpdateHandler.current.Updating = true;
+            scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+            var master = scr_System_Serializer.current.MasterList =
+                Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(data.ToString(), UtilityEX.SerializerSettings);
+            master.Events.OnAfterDeserialize();
+            master.Events.RegisterAllID(new List<string>());
+            MakeActor(0, "Host", "era_duel_1950", false);
+            var owner = MakeActor(1, "Duelist", "era_duel_1951", false);
+            var opp = MakeActor(2, "Ecclesia", definedOpponent ? "era_duel_1880" : "temp_generated", !definedOpponent);
+            var scopes = new Dictionary<string, List<Character_Trainable>>
+            {
+                ["duelOwner"] = new List<Character_Trainable> { owner },
+                ["duelOpponent"] = new List<Character_Trainable> { opp }
+            };
+            var values = new Dictionary<string, List<string>>
+            {
+                ["duelCardId"] = new List<string> { card.ToString() },
+                ["duelTrigger"] = new List<string> { trigger },
+                ["duelCounters"] = new List<string> { counters }
+            };
+            cache.SetValue(null, extraNames);
+            var lines = new List<string>();
+            int done = 0;
+            started = EraDuelEvents.TryStartTrigger(actors[0], scopes, values, () => done++, lines.Add);
+            completed = done;
+            return lines;
+        }
+        finally
+        {
+            scr_UpdateHandler.current = update;
+            scr_System_CampaignManager.current = campaign;
+            scr_System_Serializer.current = serializer;
+            scr_System_CentralControl.current = control;
+            scr_System_Time.current = time;
+            dictionary.SetValue(null, oldDictionary);
+            cache.SetValue(null, oldCache);
+            foreach (var actor in actors.Values) UnityEngine.Object.DestroyImmediate(actor);
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [TestCase(79640, "gag", "ed_79640_gag_L161", "ed_79640_gag_pulse_L184", "zh-cn")]
+    [TestCase(79640, "gag", "ed_79640_gag_L161", "ed_79640_gag_pulse_L184", "en-us")]
+    [TestCase(79641, "milker", "ed_79641_milker_L124", "ed_79641_milker_pulse_L162", "zh-cn")]
+    [TestCase(79641, "milker", "ed_79641_milker_L124", "ed_79641_milker_pulse_L162", "en-us")]
+    [TestCase(79642, "clit_sucker", "ed_79642_clit_sucker_L143", "ed_79642_clit_sucker_pulse_L187", "zh-cn")]
+    [TestCase(79642, "clit_sucker", "ed_79642_clit_sucker_L143", "ed_79642_clit_sucker_pulse_L187", "en-us")]
+    [TestCase(79643, "vibrator", "ed_79643_vibrator_L141", "ed_79643_vibrator_pulse_L183", "zh-cn")]
+    [TestCase(79643, "vibrator", "ed_79643_vibrator_L141", "ed_79643_vibrator_pulse_L183", "en-us")]
+    [TestCase(79644, "anal_plug", "ed_79644_anal_plug_L138", "ed_79644_anal_plug_pulse_L176", "zh-cn")]
+    [TestCase(79644, "anal_plug", "ed_79644_anal_plug_L138", "ed_79644_anal_plug_pulse_L176", "en-us")]
+    public static void SealedToysEquipAndPulseNarrationMatchesSource(
+        int card, string trigger, string equipKey, string pulseKey, string language)
+    {
+        var equipLines = DispatchSealedToysEvent(card, trigger, language, "1", true, out var loc, out bool started, out int completed);
+        Assert.IsTrue(started, $"{card}:{trigger} ({language}) should start");
+        Assert.AreEqual(1, completed);
+        CollectionAssert.AreEqual(new[] { loc[equipKey].Replace("$receiver.firstname$", "Ecclesia") }, equipLines);
+
+        var pulseLines = DispatchSealedToysEvent(card, trigger + "_pulse", language, "4", true, out _, out started, out completed);
+        Assert.IsTrue(started, $"{card}:{trigger}_pulse ({language}) should start");
+        Assert.AreEqual(1, completed);
+        CollectionAssert.AreEqual(new[] { loc[pulseKey].Replace("$receiver.firstname$", "Ecclesia") }, pulseLines);
+        Assert.AreNotEqual(equipLines[0], pulseLines[0], "Placement and End Phase pulse must use distinct source lines");
+
+        var skipped = DispatchSealedToysEvent(card, trigger, language, "1", false, out _, out started, out completed);
+        Assert.IsFalse(started, "Undefined opponent must skip SealedToys narration");
+        Assert.AreEqual(0, completed);
+        Assert.IsEmpty(skipped);
+    }
+
+    [TestCase("zh-cn")]
+    [TestCase("en-us")]
+    public static void SealedToysFinalePrintsOpeningAllFiveDevicesAndClosingLine(string language)
+    {
+        var lines = DispatchSealedToysEvent(79640, "break_duelist", language, "5", true, out var loc, out bool started, out int completed);
+        Assert.IsTrue(started, $"79640:break_duelist ({language}) should start");
+        Assert.AreEqual(1, completed);
+        string[] expectedKeys =
+        {
+            "ed_79640_break_duelist_L114",
+            "ed_79640_break_duelist_L115",
+            "ed_79640_break_duelist_L116",
+            "ed_79640_break_duelist_L117",
+            "ed_79640_break_duelist_L118",
+            "ed_79640_break_duelist_L119",
+            "ed_79640_break_duelist_L135"
+        };
+        CollectionAssert.AreEqual(
+            expectedKeys.Select(k => loc[k].Replace("$receiver.firstname$", "Ecclesia")).ToArray(),
+            lines);
+
+        var skipped = DispatchSealedToysEvent(79640, "break_duelist", language, "5", false, out _, out started, out completed);
+        Assert.IsFalse(started);
+        Assert.AreEqual(0, completed);
+        Assert.IsEmpty(skipped);
+    }
+
+    [TestCase(79642, "discard", "ed_79642_discard_L157", "zh-cn")]
+    [TestCase(79642, "discard", "ed_79642_discard_L157", "en-us")]
+    [TestCase(79643, "negate", "ed_79643_negate_L156", "zh-cn")]
+    [TestCase(79643, "negate", "ed_79643_negate_L156", "en-us")]
+    [TestCase(79644, "negate_attack", "ed_79644_negate_attack_L153", "zh-cn")]
+    [TestCase(79644, "negate_attack", "ed_79644_negate_attack_L153", "en-us")]
+    public static void SealedToysCueOnlyEventsPrintSourceLineInBothLanguages(
+        int card, string trigger, string key, string language)
+    {
+        var lines = DispatchSealedToysEvent(card, trigger, language, "0", true, out var loc, out bool started, out int completed);
+        Assert.IsTrue(started, $"{card}:{trigger} ({language}) should start");
+        Assert.AreEqual(1, completed);
+        CollectionAssert.AreEqual(new[] { loc[key].Replace("$receiver.firstname$", "Ecclesia") }, lines);
+
+        var skipped = DispatchSealedToysEvent(card, trigger, language, "0", false, out _, out started, out completed);
+        Assert.IsFalse(started);
+        Assert.AreEqual(0, completed);
+        Assert.IsEmpty(skipped);
+    }
+
     internal static void Playout(string module)
     {
         var mod = Init();
@@ -495,5 +769,223 @@ Duel.RegisterEffect(e,0)";
     {
         var p=OcgSealedToysChecks.Play("m(59682) h(79680) d(79685) d(79685)",79680,59682);
         Assert.AreEqual(2,p[0].Grave.Count(c=>c.Code==79685));
+    }
+
+    const System.Reflection.BindingFlags SugarInstanceFields =
+        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+
+    static List<string> DispatchSugarRushEvent(
+        int card,
+        string trigger,
+        string language,
+        bool definedTarget,
+        out Dictionary<string, string> loc,
+        out bool started,
+        out int completed,
+        out float aphrodisiacSeverity)
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string dir = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        var data = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraSugarRush_Events.json")));
+        var ev = data["Events"]["list"].Single(e =>
+            e.SelectTokens("$.SelfValidator.chara_conditions[*]").Any(c => (string)c["parameters"][1] == "duelCardId" && (string)c["parameters"][2] == card.ToString())
+            && e.SelectTokens("$.SelfValidator.chara_conditions[*]").Any(c => (string)c["parameters"][1] == "duelTrigger" && (string)c["parameters"][2] == trigger));
+        var nodes = ev["events"];
+        var lineType = (string)nodes.First(n => n["line"] != null)["$type"];
+        foreach (var branch in nodes.Where(n => n.SelectTokens("options[*].apPreviews").Any()).ToArray())
+        {
+            var previewOpt = branch["options"].First(o => o["apPreviews"] != null);
+            branch.Replace(new JObject
+            {
+                ["$type"] = lineType,
+                ["label"] = (string)branch["label"],
+                ["line"] = "",
+                ["nextEntryLabel"] = (string)previewOpt["apSuccessLabel"]
+            });
+        }
+        loc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraSugarRush_Events_loc.json")))
+            ["Dictionary"]["Entries"][language].ToObject<Dictionary<string, string>>();
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        var oldCache = cache.GetValue(null);
+        var dictionary = typeof(LocalizeDictionary).GetProperty(nameof(LocalizeDictionary.Instance));
+        var oldDictionary = LocalizeDictionary.Instance;
+        var campaign = scr_System_CampaignManager.current;
+        var control = scr_System_CentralControl.current;
+        var serializer = scr_System_Serializer.current;
+        var time = scr_System_Time.current;
+        var update = scr_UpdateHandler.current;
+        var host = new UnityEngine.GameObject("SugarRush narration dispatch");
+        host.SetActive(false);
+        var actors = new Dictionary<int, Character_Trainable>();
+        var extraNames = new Dictionary<string, string>(loc);
+        Character_Trainable MakeActor(int id, string name, string baseId, bool temporary)
+        {
+            var actor = actors[id] = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+            typeof(Character_Trainable).GetField("referenceID", SugarInstanceFields).SetValue(actor, id);
+            actor.BaseID = baseId;
+            actor.isTemporaryActor = temporary;
+            actor.FirstName = name;
+            extraNames[name] = name;
+            _ = actor.Stats;
+            return actor;
+        }
+        try
+        {
+            dictionary.SetValue(null, host.AddComponent<LocalizeDictionary>());
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            scr_System_Time.current = host.AddComponent<scr_System_Time>();
+            scr_System_CampaignManager.current = host.AddComponent<scr_System_CampaignManager>();
+            typeof(scr_System_CampaignManager).GetField("Index_referenceID", SugarInstanceFields)
+                .SetValue(scr_System_CampaignManager.current, actors);
+            typeof(scr_System_CampaignManager).GetField("map", SugarInstanceFields)
+                .SetValue(scr_System_CampaignManager.current, new Map_Instance());
+            var room = new Room_Instance();
+            typeof(Room_Instance).GetField("refID", SugarInstanceFields).SetValue(room, 1);
+            scr_System_CampaignManager.current.Map.AddRoom(room);
+            scr_System_CampaignManager.current.ChangeCurrentRoom(room);
+            scr_UpdateHandler.current = host.AddComponent<scr_UpdateHandler>();
+            scr_UpdateHandler.current.Updating = true;
+            scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+            var master = scr_System_Serializer.current.MasterList =
+                Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(data.ToString(), UtilityEX.SerializerSettings);
+            var parser = Newtonsoft.Json.JsonSerializer.Create(new Newtonsoft.Json.JsonSerializerSettings
+                { TypeNameHandling = Newtonsoft.Json.TypeNameHandling.Auto });
+            var statusDoc = JObject.Parse(File.ReadAllText(Path.Combine(root, "Data", "PawnDefs", "Chara_Status_Sex.json")));
+            master.Status = statusDoc["Status"].ToObject<Index_Status>(parser);
+            master.Status.RegisterAllID(new List<string>());
+            master.Events.OnAfterDeserialize();
+            master.Events.RegisterAllID(new List<string>());
+            MakeActor(0, "Host", "era_duel_1950", false);
+            var owner = MakeActor(1, "Duelist", "era_duel_1951", false);
+            var target = MakeActor(2, "Ecclesia", definedTarget ? "era_duel_1880" : "temp_generated", !definedTarget);
+            var scopes = new Dictionary<string, List<Character_Trainable>>
+            {
+                ["duelOwner"] = new List<Character_Trainable> { owner },
+                ["duelTargets"] = new List<Character_Trainable> { target }
+            };
+            var values = new Dictionary<string, List<string>>
+            {
+                ["duelCardId"] = new List<string> { card.ToString() },
+                ["duelTrigger"] = new List<string> { trigger },
+                ["duelCounters"] = new List<string> { "3" }
+            };
+            cache.SetValue(null, extraNames);
+            var lines = new List<string>();
+            int done = 0;
+            started = EraDuelEvents.TryStartTrigger(actors[0], scopes, values, () => done++, lines.Add);
+            completed = done;
+            var status = target.Stats.FindStatusByExactID("chara_status_aphrodisiac");
+            aphrodisiacSeverity = status?.Severity ?? 0f;
+            return lines;
+        }
+        finally
+        {
+            scr_UpdateHandler.current = update;
+            scr_System_CampaignManager.current = campaign;
+            scr_System_Serializer.current = serializer;
+            scr_System_CentralControl.current = control;
+            scr_System_Time.current = time;
+            dictionary.SetValue(null, oldDictionary);
+            cache.SetValue(null, oldCache);
+            foreach (var actor in actors.Values) UnityEngine.Object.DestroyImmediate(actor);
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [TestCase(79680, 146, "zh-cn")]
+    [TestCase(79680, 146, "en-us")]
+    [TestCase(79681, 144, "zh-cn")]
+    [TestCase(79681, 144, "en-us")]
+    [TestCase(79682, 151, "zh-cn")]
+    [TestCase(79682, 151, "en-us")]
+    [TestCase(99680, 146, "zh-cn")]
+    [TestCase(99680, 146, "en-us")]
+    [TestCase(99681, 140, "zh-cn")]
+    [TestCase(99681, 140, "en-us")]
+    [TestCase(99682, 149, "zh-cn")]
+    [TestCase(99682, 149, "en-us")]
+    public static void SugarDrugCueMatchesSourceAndCommitsAphrodisiacWithoutCounterReadout(
+        int card, int sourceLine, string language)
+    {
+        var lines = DispatchSugarRushEvent(card, "sugar_drug", language, true,
+            out var loc, out bool started, out int completed, out float severity);
+
+        Assert.IsTrue(started, $"Card {card} sugar_drug should start");
+        Assert.AreEqual(1, completed, $"Card {card} sugar_drug should complete");
+        string expected = loc[$"ed_{card}_sugar_drug_L{sourceLine}"].Replace("$receiver.firstname$", "Ecclesia");
+        CollectionAssert.AreEqual(new[] { expected }, lines, $"Card {card} ({language})");
+        Assert.IsFalse(expected.Contains("3"), "Must not invent a counter readout");
+        if (language == "zh-cn")
+            Assert.IsFalse(System.Text.RegularExpressions.Regex.IsMatch(expected, @"[\u3041-\u3096\u30a1-\u30fa]"), "Zero kana in zh-cn");
+        Assert.GreaterOrEqual(severity, 100f, $"Card {card} sugar_drug should commit aphrodisiac");
+    }
+
+    [TestCase(79680)]
+    [TestCase(79681)]
+    [TestCase(79682)]
+    [TestCase(99680)]
+    [TestCase(99681)]
+    [TestCase(99682)]
+    public static void SugarDrugSkipsGeneratedTargetWithoutNarrationOrStatus(int card)
+    {
+        var lines = DispatchSugarRushEvent(card, "sugar_drug", "en-us", false,
+            out _, out bool started, out int completed, out float severity);
+
+        Assert.IsFalse(started, $"Card {card} should skip generated target");
+        Assert.AreEqual(0, completed);
+        Assert.IsEmpty(lines);
+        Assert.AreEqual(0f, severity, "Skipped target must not receive aphrodisiac");
+    }
+
+    [TestCase(79680, "sugar_control", 172, "zh-cn")]
+    [TestCase(79680, "sugar_control", 172, "en-us")]
+    [TestCase(79682, "sugar_defense", 177, "zh-cn")]
+    [TestCase(79682, "sugar_defense", 177, "en-us")]
+    [TestCase(99680, "sugar_nomaterial", 172, "zh-cn")]
+    [TestCase(99680, "sugar_nomaterial", 172, "en-us")]
+    [TestCase(99682, "sugar_noattack", 176, "zh-cn")]
+    [TestCase(99682, "sugar_noattack", 176, "en-us")]
+    public static void SugarPostEffectClosingCueMatchesSourceWithoutExtraStatus(
+        int card, string trigger, int sourceLine, string language)
+    {
+        var lines = DispatchSugarRushEvent(card, trigger, language, true,
+            out var loc, out bool started, out int completed, out float severity);
+
+        Assert.IsTrue(started, $"Card {card} {trigger} should start");
+        Assert.AreEqual(1, completed, $"Card {card} {trigger} should complete");
+        string expected = loc[$"ed_{card}_{trigger}_L{sourceLine}"];
+        CollectionAssert.AreEqual(new[] { expected }, lines, $"Card {card} {trigger} ({language})");
+        if (card == 79680) Assert.IsTrue(expected.Contains("\n"), "79680 L172-173 preserves both PRINTL lines");
+        if (language == "zh-cn")
+            Assert.IsFalse(System.Text.RegularExpressions.Regex.IsMatch(expected, @"[\u3041-\u3096\u30a1-\u30fa]"), "Zero kana in zh-cn");
+        Assert.AreEqual(0f, severity, "Post-effect closing cue must not apply aphrodisiac");
+    }
+
+    [Test] public static void ChocolateEmitsControlCueAfterSteal()
+    {
+        var p = OcgSealedToysChecks.Play("h(79680) d(79684) local c=m(39607,0,1) c:EnableCounterPermit(0x1e08) c:AddCounter(0x1e08,1)",
+            79680, monster: true, notice: "duel:79680:sugar_control", target: 39607, intensity: 0);
+        Assert.AreEqual(39607u, p[0].MZone[0].Code);
+    }
+
+    [Test] public static void ButterCookieEmitsDefenseCue()
+    {
+        var p = OcgSealedToysChecks.Play("h(79682) x(59680) m(39607,0,1)",
+            79682, monster: true, notice: "duel:79682:sugar_defense", target: 39607, intensity: 0);
+        Assert.AreEqual(59680u, p[0].MZone[0].Code);
+    }
+
+    [Test] public static void CraftColaEmitsNoMaterialCue()
+    {
+        var p = OcgSealedToysChecks.Play("Debug.AddCard(99680,0,0,LOCATION_SZONE,0,POS_FACEDOWN) x(59680) m(39607,0,1)",
+            99680, monster: true, notice: "duel:99680:sugar_nomaterial", target: 39607, intensity: 0);
+        Assert.AreEqual(59680u, p[0].MZone[0].Code);
+    }
+
+    [Test] public static void IceCreamEmitsNoAttackCue()
+    {
+        var p = OcgSealedToysChecks.Play("Debug.AddCard(99682,0,0,LOCATION_SZONE,0,POS_FACEDOWN) x(59680) m(39607,0,1)",
+            99682, monster: true, notice: "duel:99682:sugar_noattack", target: 39607, intensity: 0);
+        Assert.AreEqual(59680u, p[0].MZone[0].Code);
     }
 }

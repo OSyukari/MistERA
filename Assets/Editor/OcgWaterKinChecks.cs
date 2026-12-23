@@ -2,9 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using MistEra.Duels;
 using MistEra.Duels.Ocg;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using UnityEngine;
 
 // Per-card automated tests for all 14 Waterkin & Original Tearlaments cards:
 // 12 ERA Waterkin (15951-15953, 44951, 45951-45953, 51961-51965) + 2 Original Tearlaments (11950, 41951).
@@ -463,5 +466,206 @@ Debug.ReloadFieldEnd()
                 host.Step();
         }
         Assert.IsEmpty(scriptErrors, string.Join("\n", scriptErrors));
+    }
+
+    const BindingFlags InstanceFields = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+
+    static List<string> DispatchWaterKinEvent(
+        int card,
+        string trigger,
+        string language,
+        bool simulateSuccess,
+        Action<Func<int, string, string[], Character_Trainable>, Dictionary<string, List<Character_Trainable>>> configure,
+        out Dictionary<string, string> loc,
+        out bool started,
+        out int completed)
+    {
+        string projectRoot = Directory.GetParent(Application.dataPath).FullName;
+        string dir = Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        var data = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraWaterKin_Events.json")));
+        var ev = data["Events"]["list"].Single(e =>
+            e.SelectTokens("$.SelfValidator.chara_conditions[*]").Any(c => (string)c["parameters"][1] == "duelCardId" && (string)c["parameters"][2] == card.ToString())
+            && e.SelectTokens("$.SelfValidator.chara_conditions[*]").Any(c => (string)c["parameters"][1] == "duelTrigger" && (string)c["parameters"][2] == "equip"));
+        var nodes = ev["events"];
+        var lineType = (string)nodes.First(n => n["line"] != null)["$type"];
+        foreach (var branch in nodes.Where(n => n.SelectTokens("options[*].apPreviews").Any()).ToArray())
+        {
+            var previewOpt = branch["options"].First(o => o["apPreviews"] != null);
+            string target = (string)previewOpt[simulateSuccess ? "apSuccessLabel" : "apFailureLabel"];
+            branch.Replace(new JObject
+            {
+                ["$type"] = lineType,
+                ["label"] = (string)branch["label"],
+                ["line"] = "",
+                ["nextEntryLabel"] = target
+            });
+        }
+        loc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraWaterKin_Events_loc.json")))
+            ["Dictionary"]["Entries"][language].ToObject<Dictionary<string, string>>();
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.NonPublic | BindingFlags.Static);
+        var oldCache = cache.GetValue(null);
+        var dictionary = typeof(LocalizeDictionary).GetProperty(nameof(LocalizeDictionary.Instance));
+        var oldDictionary = LocalizeDictionary.Instance;
+        var campaign = scr_System_CampaignManager.current;
+        var control = scr_System_CentralControl.current;
+        var serializer = scr_System_Serializer.current;
+        var time = scr_System_Time.current;
+        var update = scr_UpdateHandler.current;
+        var host = new GameObject("WaterKin narration dispatch");
+        host.SetActive(false);
+        var actors = new Dictionary<int, Character_Trainable>();
+        var tagCacheField = typeof(Character_Body).GetField("_bodyTagCache", InstanceFields);
+        var extraNames = new Dictionary<string, string>(loc);
+        Character_Trainable MakeActor(int id, string name, string[] tags)
+        {
+            var actor = actors[id] = ScriptableObject.CreateInstance<Character_Trainable>();
+            typeof(Character_Trainable).GetField("referenceID", InstanceFields).SetValue(actor, id);
+            actor.BaseID = $"era_duel_195{id}";
+            actor.FirstName = name;
+            extraNames[name] = name;
+            actor.Body = new Character_Body();
+            tagCacheField.SetValue(actor.Body, new[] { "arm", "feet", "mouth", "penis", "vagina" }
+                .ToDictionary(t => t, t => tags != null && tags.Contains(t)));
+            return actor;
+        }
+        try
+        {
+            dictionary.SetValue(null, host.AddComponent<LocalizeDictionary>());
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            scr_System_Time.current = host.AddComponent<scr_System_Time>();
+            scr_System_CampaignManager.current = host.AddComponent<scr_System_CampaignManager>();
+            typeof(scr_System_CampaignManager).GetField("Index_referenceID", InstanceFields)
+                .SetValue(scr_System_CampaignManager.current, actors);
+            typeof(scr_System_CampaignManager).GetField("map", InstanceFields)
+                .SetValue(scr_System_CampaignManager.current, new Map_Instance());
+            var room = new Room_Instance();
+            typeof(Room_Instance).GetField("refID", InstanceFields).SetValue(room, 1);
+            scr_System_CampaignManager.current.Map.AddRoom(room);
+            scr_System_CampaignManager.current.ChangeCurrentRoom(room);
+            scr_UpdateHandler.current = host.AddComponent<scr_UpdateHandler>();
+            scr_UpdateHandler.current.Updating = true;
+            scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+            var master = scr_System_Serializer.current.MasterList =
+                Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(data.ToString(), UtilityEX.SerializerSettings);
+            master.Events.OnAfterDeserialize();
+            master.Events.RegisterAllID(new List<string>());
+            MakeActor(0, "Host", null);
+            var scopes = new Dictionary<string, List<Character_Trainable>>();
+            var values = new Dictionary<string, List<string>>
+            {
+                ["duelCardId"] = new List<string> { card.ToString() },
+                ["duelTrigger"] = new List<string> { trigger }
+            };
+            configure(MakeActor, scopes);
+            cache.SetValue(null, extraNames);
+            var lines = new List<string>();
+            int done = 0;
+            started = EraDuelEvents.TryStartTrigger(actors[0], scopes, values, () => done++, lines.Add);
+            completed = done;
+            return lines;
+        }
+        finally
+        {
+            scr_UpdateHandler.current = update;
+            scr_System_CampaignManager.current = campaign;
+            scr_System_Serializer.current = serializer;
+            scr_System_CentralControl.current = control;
+            scr_System_Time.current = time;
+            dictionary.SetValue(null, oldDictionary);
+            cache.SetValue(null, oldCache);
+            foreach (var actor in actors.Values) UnityEngine.Object.DestroyImmediate(actor);
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [TestCase(51961, 217, 229, 232, "zh-cn", true)]
+    [TestCase(51961, 217, 229, 232, "en-us", true)]
+    [TestCase(51961, 217, 229, 232, "zh-cn", false)]
+    [TestCase(51962, 180, 191, 197, "zh-cn", true)]
+    [TestCase(51962, 180, 191, 197, "en-us", true)]
+    [TestCase(51962, 180, 191, 197, "en-us", false)]
+    [TestCase(51963, 190, 208, 212, "zh-cn", true)]
+    [TestCase(51963, 190, 208, 212, "en-us", true)]
+    [TestCase(51963, 190, 208, 212, "zh-cn", false)]
+    [TestCase(51964, 216, 234, 238, "zh-cn", true)]
+    [TestCase(51964, 216, 234, 238, "en-us", true)]
+    [TestCase(51964, 216, 234, 238, "en-us", false)]
+    [TestCase(51965, 194, 211, 218, "zh-cn", true)]
+    [TestCase(51965, 194, 211, 218, "en-us", true)]
+    [TestCase(51965, 194, 211, 218, "zh-cn", false)]
+    public static void WaterKinEquipNarrationMatchesSourceOnSuccessAndFailure(
+        int card, int firstLine, int lastOpeningLine, int lastClosingLine, string language, bool simulateSuccess)
+    {
+        var lines = DispatchWaterKinEvent(card, "equip", language, simulateSuccess, (make, scopes) =>
+        {
+            scopes["duelOwner"] = new List<Character_Trainable> { make(1, "Duelist", new[] { "penis" }) };
+            scopes["duelTargets"] = new List<Character_Trainable> { make(2, "Kitkallos", new[] { "mouth", "arm", "feet", "vagina" }) };
+        }, out var loc, out bool started, out int completed);
+
+        Assert.IsTrue(started, $"Card {card} should start");
+        Assert.AreEqual(1, completed, $"Card {card} should finish cleanly");
+        int endLine = simulateSuccess ? lastClosingLine : lastOpeningLine;
+        var expected = Enumerable.Range(firstLine, endLine - firstLine + 1)
+            .Select(n => loc[$"ed_{card}_equip_L{n}"]
+                .Replace("$owner.firstname$", "Duelist")
+                .Replace("$mermaid.firstname$", "Kitkallos"))
+            .ToArray();
+        CollectionAssert.AreEqual(expected, lines, $"Card {card} ({language}, success={simulateSuccess})");
+    }
+
+    [TestCase(51961, "mouth")]
+    [TestCase(51962, "arm")]
+    [TestCase(51963, "arm")]
+    [TestCase(51964, "feet")]
+    [TestCase(51965, "vagina")]
+    public static void WaterKinEquipEligibilityRejectsMissingAnatomyOrSelfPair(int card, string requiredPart)
+    {
+        var allParts = new[] { "mouth", "arm", "feet", "vagina" };
+        var missingRequired = allParts.Where(p => p != requiredPart).ToArray();
+
+        // Missing penis on owner
+        var noPenis = DispatchWaterKinEvent(card, "equip", "en-us", true, (make, scopes) =>
+        {
+            scopes["duelOwner"] = new List<Character_Trainable> { make(1, "Duelist", new[] { "vagina" }) };
+            scopes["duelTargets"] = new List<Character_Trainable> { make(2, "Kitkallos", allParts) };
+        }, out _, out bool startedNoPenis, out _);
+        Assert.IsFalse(startedNoPenis, $"Card {card} must reject owner without penis");
+        Assert.IsEmpty(noPenis);
+
+        // Missing required target body part
+        var noPart = DispatchWaterKinEvent(card, "equip", "en-us", true, (make, scopes) =>
+        {
+            scopes["duelOwner"] = new List<Character_Trainable> { make(1, "Duelist", new[] { "penis" }) };
+            scopes["duelTargets"] = new List<Character_Trainable> { make(2, "Kitkallos", missingRequired) };
+        }, out _, out bool startedNoPart, out _);
+        Assert.IsFalse(startedNoPart, $"Card {card} must reject target without {requiredPart}");
+        Assert.IsEmpty(noPart);
+
+        // Self-pair (owner == target)
+        var selfPair = DispatchWaterKinEvent(card, "equip", "en-us", true, (make, scopes) =>
+        {
+            var both = make(1, "Self", new[] { "penis", "mouth", "arm", "feet", "vagina" });
+            scopes["duelOwner"] = new List<Character_Trainable> { both };
+            scopes["duelTargets"] = new List<Character_Trainable> { both };
+        }, out _, out bool startedSelf, out _);
+        Assert.IsFalse(startedSelf, $"Card {card} must reject self-pair");
+        Assert.IsEmpty(selfPair);
+    }
+
+    [Test]
+    public static void WaterKinCharacterIdentityPersistsAcrossJoyAndLewdSongForms()
+    {
+        string projectRoot = Directory.GetParent(Application.dataPath).FullName;
+        string path = Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw", "EraWaterKin.json");
+        var cards = JObject.Parse(File.ReadAllText(path))["Cards"]["modules"]["EraWaterKin"]["data"]
+            .ToDictionary(c => (int)c["id"], c => (string)c["eraCharacter"]);
+
+        Assert.AreEqual("era_duel_1951", cards[15951], "Joy-Song Scheiren");
+        Assert.AreEqual("era_duel_1951", cards[45953], "Lewd-Song Scheiren");
+        Assert.AreEqual("era_duel_1952", cards[15952], "Joy-Song Merrli");
+        Assert.AreEqual("era_duel_1952", cards[45951], "Lewd-Song Merrli");
+        Assert.AreEqual("era_duel_1953", cards[15953], "Joy-Song Havnis");
+        Assert.AreEqual("era_duel_1953", cards[45952], "Lewd-Song Havnis");
+        Assert.AreEqual("era_duel_1950", cards[44951], "Lewd-Song Kitkallos");
     }
 }

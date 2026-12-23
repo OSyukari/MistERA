@@ -314,7 +314,200 @@ Debug.ReloadFieldEnd()";
         });
         Assert.IsNotNull(FindInList(board.Players[0].Hand, 79651), "39653 ① searched 79651");
         Assert.IsNotNull(FindInList(board.Players[0].Grave, 39653), "39653 ① sent self to GY");
-        Assert.IsTrue(HasHit(hits, "duel:39653:stop", out var h) && h.Doer == 39653 && h.FirstTarget == 14558127, "39653 ② stop event");
+        Assert.IsTrue(HasHit(hits, "duel:39653:stop", out var h) && h.Doer == 39653 && h.FirstTarget == 14558127 && h.Counters == 0, "39653 ② first stop event has Counters == 0");
+    }
+
+    [Test]
+    public static void Goblin_39653_StopBranchesOnPantiesState()
+    {
+        // Two 39653s attack the same female in one Battle Phase: first battle emits Counters==0 (L148-150),
+        // second battle sees ERA_FLAG_NO_PANTIES already set and emits Counters==1 (L152-154).
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39653,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39653,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(14558127,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool enteredBp = false;
+        int attacks = 0;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!enteredBp) { enteredBp = true; return p.BattlePhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.BattleCommand)
+            {
+                if (attacks < 2 && p.Attackers.Count > 0) { attacks++; return p.Attack(0); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 39653);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        var stops = hits.FindAll(h => h.Id == "duel:39653:stop");
+        Assert.AreEqual(2, stops.Count, "39653 ② fired twice on same female");
+        Assert.AreEqual(0, stops[0].Counters, "first theft emits Counters==0 (服状 == 0)");
+        Assert.AreEqual(1, stops[1].Counters, "repeat battle emits Counters==1 (服状 != 0)");
+
+        // Verify EraDuel_39653_stop routes cleanly to L148-150 vs L152-154 with no cross-branch bleed.
+        var dir = Path.Combine(UnityEngine.Application.dataPath, "..", "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        var evs = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraGoblin_Events.json")))["Events"]["list"];
+        var loc = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraGoblin_Events_loc.json")))["Dictionary"]["Entries"];
+        Newtonsoft.Json.Linq.JToken stopEv = null;
+        foreach (var e in evs) if ((string)e["ID"] == "EraDuel_39653_stop") { stopEv = e; break; }
+        Assert.IsNotNull(stopEv);
+        var nodes = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+        foreach (var n in stopEv["events"]) nodes[(string)n["label"]] = n;
+        Assert.AreEqual("stage", (string)nodes["start"]["nextEntryLabel"]);
+        var stageOpts = nodes["stage"]["options"];
+        Assert.AreEqual("duelCounters", (string)stageOpts[0]["self_chara_conditions"][0]["parameters"][1]);
+        Assert.AreEqual("1", (string)stageOpts[0]["self_chara_conditions"][0]["parameters"][2]);
+        Assert.IsNull(stageOpts[1]["self_chara_conditions"]);
+
+        void CheckBranch(string startLabel, string[] expectedKeys)
+        {
+            string cur = startLabel;
+            foreach (var key in expectedKeys)
+            {
+                Assert.AreEqual(key, (string)nodes[cur]["line"]);
+                foreach (var lang in new[] { "zh-cn", "en-us" })
+                    Assert.IsNotEmpty((string)loc[lang][key], lang + ":" + key);
+                cur = (string)nodes[cur]["nextEntryLabel"];
+            }
+            Assert.AreEqual("resolve", cur);
+        }
+        CheckBranch((string)stageOpts[1]["Results"][0]["arguments"][1], new[] { "ed_39653_stop_L148", "ed_39653_stop_L149", "ed_39653_stop_L150" });
+        CheckBranch((string)stageOpts[0]["Results"][0]["arguments"][1], new[] { "ed_39653_stop_L152", "ed_39653_stop_L153", "ed_39653_stop_L154" });
+    }
+
+    [Test]
+    public static void Goblin_UnblockedRoutesNarrationAndEligibility()
+    {
+        var dir = Path.Combine(UnityEngine.Application.dataPath, "..", "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        var evs = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraGoblin_Events.json")))["Events"]["list"];
+        var loc = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraGoblin_Events_loc.json")))["Dictionary"]["Entries"];
+        var byId = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+        foreach (var e in evs) byId[(string)e["ID"]] = e;
+
+        var expectedChains = new Dictionary<string, string[]>
+        {
+            ["EraDuel_39650_weaken"] = new[] { "ed_39650_weaken_L219", "ed_39650_weaken_L220", "ed_39650_weaken_L221" },
+            ["EraDuel_39651_capture"] = new[] { "ed_39651_capture_L182", "ed_39651_capture_L183", "ed_39651_capture_L184", "ed_39651_capture_L186" },
+            ["EraDuel_39652_train"] = new[] { "ed_39652_train_L215" },
+            ["EraDuel_39652_transform"] = new[] { "ed_39652_transform_L227", "ed_39652_transform_L228", "ed_39652_transform_L229", "ed_39652_transform_L230", "ed_39652_transform_L231" },
+            ["EraDuel_59650_attack"] = new[] { "ed_59650_attack_L265", "ed_59650_attack_L266" },
+            ["EraDuel_59651_equip"] = new[] { "ed_59651_equip_L203" },
+            ["EraDuel_59652_birth"] = new[] { "ed_59652_birth_L238" },
+            ["EraDuel_59652_attach"] = new[] { "ed_59652_attach_L255" },
+            ["EraDuel_59652_boost"] = new[] { "ed_59652_boost_L276", "ed_59652_boost_L277" },
+            ["EraDuel_79651_den"] = new[] { "ed_79651_den_L140" },
+            ["EraDuel_79652_crown"] = new[] { "ed_79652_crown_L127" },
+        };
+
+        var kana = new System.Text.RegularExpressions.Regex(@"[\u3040-\u309F\u30A0-\u30FF]");
+        var ph = new System.Text.RegularExpressions.Regex(@"\$[^$]+\$");
+        foreach (var pair in expectedChains)
+        {
+            Assert.IsTrue(byId.TryGetValue(pair.Key, out var ev), pair.Key);
+            var nodes = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+            foreach (var n in ev["events"]) nodes[(string)n["label"]] = n;
+            string cur = "start";
+            var actual = new List<string>();
+            while (cur != "resolve")
+            {
+                var line = (string)nodes[cur]["line"];
+                if (!string.IsNullOrEmpty(line)) actual.Add(line);
+                cur = (string)nodes[cur]["nextEntryLabel"];
+            }
+            CollectionAssert.AreEqual(pair.Value, actual, pair.Key);
+            foreach (var key in actual)
+            {
+                string zh = (string)loc["zh-cn"][key];
+                string en = (string)loc["en-us"][key];
+                Assert.IsNotEmpty(zh, "zh-cn:" + key);
+                Assert.IsNotEmpty(en, "en-us:" + key);
+                Assert.IsFalse(kana.IsMatch(zh), "Japanese kana in zh-cn:" + key);
+                var zhPh = new HashSet<string>(); foreach (System.Text.RegularExpressions.Match m in ph.Matches(zh)) zhPh.Add(m.Value);
+                var enPh = new HashSet<string>(); foreach (System.Text.RegularExpressions.Match m in ph.Matches(en)) enPh.Add(m.Value);
+                CollectionAssert.AreEquivalent(zhPh, enPh, "placeholders mismatch for " + key);
+            }
+        }
+
+        // Eligibility check: defined actor passes, generated-only pair/solo fails.
+        var oldControl = scr_System_CentralControl.current;
+        var oldSerializer = scr_System_Serializer.current;
+        var oldCampaign = scr_System_CampaignManager.current;
+        var host = new UnityEngine.GameObject("Goblin eligibility check");
+        host.SetActive(false);
+        var actors = new Dictionary<int, Character_Trainable>();
+        const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+        try
+        {
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            var campaign = scr_System_CampaignManager.current = host.AddComponent<scr_System_CampaignManager>();
+            typeof(scr_System_CampaignManager).GetField("map", fields).SetValue(campaign, new Map_Instance());
+            typeof(scr_System_CampaignManager).GetField("Index_referenceID", fields).SetValue(campaign, actors);
+            scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+            var master = scr_System_Serializer.current.MasterList = new MasterList();
+            master.BodyPartBases = JsonConvert.DeserializeObject<Index_BodyPartBase>(@"{
+                'BodyPart_Base':[{'id':'core','internalID':['vagina','penis','breast','arm']}],
+                'BodyInternal_Base':[{'id':'vagina','tags':['vagina']},{'id':'penis','tags':['penis']},{'id':'breast','tags':['breast']},{'id':'arm','tags':['arm']}] }");
+            master.BodyPartBases.RegisterAllID(new List<string>());
+            Character_Trainable MakeActor(int id, bool male, bool temp)
+            {
+                var actor = UnityEngine.ScriptableObject.CreateInstance<Character_Trainable>();
+                actors.Add(id, actor);
+                typeof(Character_Trainable).GetField("referenceID", fields).SetValue(actor, id);
+                actor.Appearance = male ? Humanoid_GenderAppearance.Male : Humanoid_GenderAppearance.Female;
+                actor.Template = new CharaTrainableTemplate { Appearance = actor.Appearance };
+                typeof(Character_Trainable).GetField("Portrait", fields).SetValue(actor, new PortraitManager());
+                actor.isTemporaryActor = temp;
+                _ = actor.Stats;
+                string internals = male
+                    ? "[{'baseID':'penis'},{'baseID':'arm'}]"
+                    : "[{'baseID':'vagina'},{'baseID':'breast'},{'baseID':'arm'}]";
+                actor.Body = JsonConvert.DeserializeObject<Character_Body>("{'body':[{'baseID':'core','internals':" + internals + "}]}");
+                return actor;
+            }
+            var goblin = MakeActor(101, true, true);
+            var definedFemale = MakeActor(102, false, false);
+            var tempFemale = MakeActor(103, false, true);
+            var roster = new EraDuelRoster();
+            var gate = typeof(EraDuelEvents).GetMethod("Eligible", BindingFlags.NonPublic | BindingFlags.Static);
+            var pairOk = new Dictionary<string, List<Character_Trainable>>
+            {
+                ["duelSource"] = new List<Character_Trainable> { goblin },
+                ["duelTargets"] = new List<Character_Trainable> { definedFemale },
+                ["duelOpponent"] = new List<Character_Trainable> { definedFemale }
+            };
+            var pairTemp = new Dictionary<string, List<Character_Trainable>>
+            {
+                ["duelSource"] = new List<Character_Trainable> { goblin },
+                ["duelTargets"] = new List<Character_Trainable> { tempFemale },
+                ["duelOpponent"] = new List<Character_Trainable> { tempFemale }
+            };
+            foreach (var (card, trig) in new[] { (39650, "weaken"), (39651, "capture"), (39652, "train"), (39652, "transform"), (39653, "stop"), (59650, "attack"), (59651, "equip"), (59652, "birth"), (59652, "attach"), (59652, "boost"), (79651, "den"), (79652, "crown") })
+            {
+                Assert.IsTrue((bool)gate.Invoke(null, new object[] { card, trig, pairOk, roster }), $"eligible {card}:{trig}");
+                Assert.IsFalse((bool)gate.Invoke(null, new object[] { card, trig, pairTemp, roster }), $"ineligible temp {card}:{trig}");
+            }
+        }
+        finally
+        {
+            scr_System_CentralControl.current = oldControl;
+            scr_System_Serializer.current = oldSerializer;
+            scr_System_CampaignManager.current = oldCampaign;
+            foreach (var actor in actors.Values) UnityEngine.Object.DestroyImmediate(actor);
+            UnityEngine.Object.DestroyImmediate(host);
+        }
     }
 
     [Test]

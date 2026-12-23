@@ -10,6 +10,7 @@ public class scr_menu_question : scr_Menu
 
     public scr_HoverableText Text;
     public GridLayoutGroup Grid;
+    public scr_QuestionCommands CommandsPrefab;
 
     public CanvasGroup SelfGroup;
     public Image SelfImage;
@@ -51,6 +52,15 @@ public class scr_menu_question : scr_Menu
         SetCanvas(mainCanvas, true);
         this.Text.SetText(UtilityEX.ParseEventEntry(instance, query.question));
         SelfImage.color = scr_System_CentralControl.current.DisplaySetting.BackgroundColor_Transparent.Color;
+        BuildOptions(instance, query);
+        ValidateAll();
+        scr_UpdateHandler.current.InvokeEventStatus(EventStatus.waiting, true);
+
+        if (defaultCancel != null && logs != null) logs.Observer_OnClick += OnClick;
+    }
+
+    protected virtual void BuildOptions(EventInstance instance, Event.EventEntry.EventEntry_Question query)
+    {
         foreach (var option in EventUtility.ExpandOptions(instance, query.options, query.loadOptionsKey, query.loadOptionsResults))
         {
             var button = Instantiate(prefab_text_linkbutton).GetComponent<scr_SelectableText>();
@@ -61,12 +71,6 @@ public class scr_menu_question : scr_Menu
 
             this.options.Add(button.Validator as Button_OptionBtn);
         }
-       // Debug.Log($"Initializing question menu, grid size {Grid.cellSize.ToString()} rectTransformSizedelta {self.sizeDelta} deltaX {self.sizeDelta.x} rectwidth {self.rect.width} gridflexwidth {Grid.flexibleWidth} rectlocalscale");
-        //Grid.cellSize = new Vector2(Grid.cellSize.x, (float)Math.Min(self.rect.width * 0.9, preferredLen));
-        ValidateAll();
-        scr_UpdateHandler.current.InvokeEventStatus(EventStatus.waiting, true);
-
-        if (defaultCancel != null && logs != null) logs.Observer_OnClick += OnClick;
     }
     
     public void InitializeWithArgs(Canvas mainCanvas, QuestionBoxCollector collect, scr_panel_logs logs, Dictionary<string, string> replaceStrings = null)
@@ -131,7 +135,7 @@ public class scr_menu_question : scr_Menu
         Notify(defaultCancel.button.optionID);
     }
 
-    Button_OptionBtn defaultCancel = null;
+    protected Button_OptionBtn defaultCancel = null;
 
     public override void Notify(int optionID)
     {
@@ -152,10 +156,10 @@ public class scr_menu_question : scr_Menu
         ValidateAll();
     }
 
-    private void RegisterButton(int optionID, scr_SelectableText button, ButtonValidator validator)
+    protected void RegisterButton(int optionID, scr_SelectableText button, ButtonValidator validator, Transform container = null)
     {
         optionID = AssertUniqueHash(optionID);
-        button.transform.SetParent(this.Grid.transform, false);
+        button.transform.SetParent(container != null ? container : Grid.transform, false);
 
         button.Initialize(this, validator);
         button.optionID = optionID;
@@ -164,9 +168,11 @@ public class scr_menu_question : scr_Menu
         button.Validate();
     }
 
+    protected virtual QuestionBoxCollector CaptureAnswer() => new QuestionBoxCollector(this);
+
     public QuestionBoxCollector FinalizeQuestion()
     {
-        var box = new QuestionBoxCollector(this);
+        var box = CaptureAnswer();
         scr_System_CampaignManager.current.FinalizeLog_Question(box, evInstance == null || evInstance.Self == null ? null : evInstance.Self.CurrentRoom);
         return box;
     }
@@ -175,8 +181,9 @@ public class scr_menu_question : scr_Menu
     /// Destroys this box's currently-live interactive option buttons, so it can be re-initialized
     /// (e.g. into the read-only "answered" rendering via ShowAnswered) without leftover stale buttons.
     /// </summary>
-    private void ClearOptions()
+    protected virtual void ClearOptions()
     {
+        if (defaultCancel != null && logs != null) logs.Observer_OnClick -= OnClick;
         foreach (var opt in options)
         {
             if (opt.button != null) Destroy(opt.button.gameObject);
@@ -203,7 +210,7 @@ public class scr_menu_question : scr_Menu
         pendingAnsweredCollector = collector;
     }
 
-    private void Update()
+    protected void Update()
     {
         if (pendingAnsweredCollector == null) return;
         var collector = pendingAnsweredCollector;
@@ -271,7 +278,8 @@ public class scr_menu_question : scr_Menu
         public void OnClickButton()
         {
             if (parent.InnerQuestion != null && parent.InnerQuestion.answered) return;
-            if (option.RunsAP && !EventUtility.CanSelectOption(instance, option)) return;
+            if (parent is scr_QuestionCommands && (!parent.Active || !IsButtonValid())) return;
+            if ((option.RunsAP || option.isCommand) && !EventUtility.CanSelectOption(instance, option)) return;
             if (!selected)
             {
                 if (parent.InnerQuestion != null) parent.InnerQuestion.answered = true;

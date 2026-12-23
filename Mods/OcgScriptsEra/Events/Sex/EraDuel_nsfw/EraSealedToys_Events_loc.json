@@ -8,17 +8,20 @@
         "ed_79640_break_duelist_L117": "咔哒………",
         "ed_79640_break_duelist_L118": "……",
         "ed_79640_break_duelist_L119": "…",
+        "ed_79640_break_duelist_L135": "对方玩家被破坏了。",
         "ed_79640_gag_L161": "封淫具·口球装在了$receiver.firstname$的喉咙里。",
         "ed_79640_gag_pulse_L184": "一阵甜丝丝的震动挠得$receiver.firstname$喉咙发痒。",
         "ed_79641_milker_L124": "封淫具·榨乳器装在了$receiver.firstname$的乳头上。",
         "ed_79641_milker_pulse_L162": "$receiver.firstname$的乳头像被舌尖舔过似的，一阵发痒。",
-        "ed_79642_clit_sucker_L143": "封淫具·阴蒂吸吮器装在了$receiver.firstname$的阴蒂上。",
+        "ed_79642_clit_sucker_L143": "封淫具·吸豆阀装在了$receiver.firstname$的阴蒂上。",
         "ed_79642_clit_sucker_pulse_L187": "$receiver.firstname$的阴蒂像被舌尖舔过似的，一阵发痒。",
-        "ed_79643_vibrator_L141": "封淫具·震动棒装在了$receiver.firstname$的胯下。",
+        "ed_79643_vibrator_L141": "封淫具·雄怒竿装在了$receiver.firstname$的胯下。",
         "ed_79643_vibrator_pulse_L183": "那东西的轮廓从小腹上凸现出来，震得$receiver.firstname$扭动不止。",
-        "ed_79644_anal_plug_L138": "封淫具·肛塞装进了$receiver.firstname$的后穴。",
+        "ed_79644_anal_plug_L138": "封淫具·菊八尾装进了$receiver.firstname$的后穴。",
         "ed_79644_anal_plug_pulse_L176": "插在后穴里的珠子震动起来，$receiver.firstname$扭动着身体。",
-        "ed_79642_discard_L157": "$receiver.firstname$受不了封淫具带来的刺激，手牌脱手掉了下来。"
+        "ed_79642_discard_L157": "$receiver.firstname$受不了封淫具带来的刺激，手牌脱手掉了下来。",
+        "ed_79643_negate_L156": "$receiver.firstname$受不了封淫具带来的刺激，怪兽效果的宣言说到一半便硬生生卡住了。",
+        "ed_79644_negate_attack_L153": "$receiver.firstname$受不了封淫具带来的刺激，怪兽的攻击宣言说到一半便硬生生卡住了。"
       },
       "en-us": {
         "ed_79640_break_duelist_L114": "A button is dangled in front of $receiver.firstname$’s eyes. A shiver runs down her spine.",
@@ -27,17 +30,20 @@
         "ed_79640_break_duelist_L117": "Click………",
         "ed_79640_break_duelist_L118": "……",
         "ed_79640_break_duelist_L119": "…",
-        "ed_79640_gag_L161": "Sealed Toy – Ball Gag is fitted in $receiver.firstname$’s throat.",
+        "ed_79640_break_duelist_L135": "The opposing player has been destroyed.",
+        "ed_79640_gag_L161": "Sealed Lewd Toy – Ball Gag is fitted in $receiver.firstname$’s throat.",
         "ed_79640_gag_pulse_L184": "A sweet vibration tickles $receiver.firstname$’s throat.",
-        "ed_79641_milker_L124": "Sealed Toy – Milker is fitted to $receiver.firstname$’s nipples.",
+        "ed_79641_milker_L124": "Sealed Lewd Toy – Milker is fitted to $receiver.firstname$’s nipples.",
         "ed_79641_milker_pulse_L162": "A tickle runs across $receiver.firstname$’s nipples like the sweep of a tongue.",
-        "ed_79642_clit_sucker_L143": "Sealed Toy – Clit Sucker is fitted over $receiver.firstname$’s clitoris.",
+        "ed_79642_clit_sucker_L143": "Sealed Lewd Toy – Clit Sucker is fitted over $receiver.firstname$’s clitoris.",
         "ed_79642_clit_sucker_pulse_L187": "A tickle runs over $receiver.firstname$’s clitoris like the sweep of a tongue.",
-        "ed_79643_vibrator_L141": "Sealed Toy – Vibrator is fitted between $receiver.firstname$’s legs.",
+        "ed_79643_vibrator_L141": "Sealed Lewd Toy – Vibrator is fitted between $receiver.firstname$’s legs.",
         "ed_79643_vibrator_pulse_L183": "The outline of the device shows through $receiver.firstname$’s belly. Its vibrations keep her writhing.",
-        "ed_79644_anal_plug_L138": "Sealed Toy – Anal Plug is fitted in $receiver.firstname$’s anus.",
+        "ed_79644_anal_plug_L138": "Sealed Lewd Toy – Anal Plug is fitted in $receiver.firstname$’s anus.",
         "ed_79644_anal_plug_pulse_L176": "$receiver.firstname$ writhes as the beads inside her anus begin to vibrate.",
-        "ed_79642_discard_L157": "Overwhelmed by the stimulation from the sealed toy, $receiver.firstname$ drops a card from hand."
+        "ed_79642_discard_L157": "Overwhelmed by the stimulation from the sealed toy, $receiver.firstname$ drops a card from hand.",
+        "ed_79643_negate_L156": "Overwhelmed by the stimulation from the sealed toy, $receiver.firstname$ breaks off halfway through declaring her monster effect.",
+        "ed_79644_negate_attack_L153": "Overwhelmed by the stimulation from the sealed toy, $receiver.firstname$ breaks off halfway through declaring her monster’s attack."
       }
     }
   }
