@@ -147,7 +147,16 @@ namespace MistEra.Duels.Ocg
                     int g = OcgEraCards.GenderCode(c.gender);
                     if (g != OcgEraCards.GenderNone) catalogGenders[c.id] = g;
                     if (c.hasCharacter) characterCards.Add(c.id);
-                    if (!string.IsNullOrEmpty(c.characterBaseId)) characterBaseIds[c.id] = c.characterBaseId;
+                    if (c.primaryLink > 0) primaryLinks[c.id] = c.primaryLink;
+                    if (!string.IsNullOrEmpty(c.characterBaseId))
+                    {
+                        characterBaseIds[c.id] = c.characterBaseId;
+                        if (c.primaryLink > 0 && !linkBaseIds.ContainsKey(c.primaryLink))
+                            linkBaseIds[c.primaryLink] = c.characterBaseId;
+                        if (c.characterBaseId.StartsWith("era_duel_", StringComparison.Ordinal) &&
+                            int.TryParse(c.characterBaseId.Substring(9), out int numId) && numId > 0)
+                            linkBaseIds[numId] = c.characterBaseId;
+                    }
                     if (c.tags != null && c.tags.Contains("E.R.A")) eraCards.Add(c.id);
                     uint code = (uint)c.id;
                     bool isOfficial = cards.ContainsKey(code);
@@ -162,6 +171,8 @@ namespace MistEra.Duels.Ocg
         static readonly HashSet<int> eraCards = new HashSet<int>();
         static readonly HashSet<int> characterCards = new HashSet<int>();
         static readonly Dictionary<int, string> characterBaseIds = new Dictionary<int, string>();
+        static readonly Dictionary<int, int> primaryLinks = new Dictionary<int, int>();
+        static readonly Dictionary<int, string> linkBaseIds = new Dictionary<int, string>();
         static readonly Dictionary<uint, ushort[]> extraSetcodes = new Dictionary<uint, ushort[]>();
 
         public static bool IsEraCard(int code)
@@ -186,12 +197,25 @@ namespace MistEra.Duels.Ocg
 
         public static string CharacterBaseId(int code)
         {
-            lock (gate) return characterBaseIds.TryGetValue(BaseId(code), out var id) ? id : null;
+            lock (gate)
+            {
+                int id = BaseId(code);
+                if (characterBaseIds.TryGetValue(id, out var baseId)) return baseId;
+                if (primaryLinks.TryGetValue(id, out int link) && linkBaseIds.TryGetValue(link, out baseId)) return baseId;
+                return null;
+            }
         }
 
         public static Dictionary<int, string> AllCharacterBaseIds()
         {
-            lock (gate) return new Dictionary<int, string>(characterBaseIds);
+            lock (gate)
+            {
+                var result = new Dictionary<int, string>(characterBaseIds);
+                foreach (var kv in primaryLinks)
+                    if (!result.ContainsKey(kv.Key) && linkBaseIds.TryGetValue(kv.Value, out var baseId))
+                        result[kv.Key] = baseId;
+                return result;
+            }
         }
 
         // True when c<code>.lua exists in any script folder (ERA folder first).

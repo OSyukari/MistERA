@@ -17,6 +17,7 @@ namespace MistEra.Duels.Ocg
         public bool tuner;
         public bool hasCharacter;           // assigned character, authored link or imported source link
         public string characterBaseId;      // assigned eraCharacter baseID (e.g. "era_duel_1880")
+        public int primaryLink;             // first linked identity (eraLinks[0] or eraSourceLinks[0])
     }
 
     // Converts catalog cards (strings) into core card rows (bit fields), and maps catalog tags to set codes
@@ -363,9 +364,25 @@ namespace MistEra.Duels.Ocg
                         hasCharacter = !string.IsNullOrEmpty((string)t["eraCharacter"]) ||
                             t["eraLinks"] is JArray { Count: > 0 } || t["eraSourceLinks"] is JArray { Count: > 0 },
                         characterBaseId = (string)t["eraCharacter"],
+                        primaryLink = PrimaryLink(t),
                     };
                 }
             }
+        }
+
+        static int PrimaryLink(JToken t)
+        {
+            if (t["eraLinks"] is JArray { Count: > 0 } links)
+            {
+                int v = ToInt(links[0]);
+                if (v > 0) return v;
+            }
+            if (t["eraSourceLinks"] is JArray { Count: > 0 } source)
+            {
+                int v = ToInt(source[0]);
+                if (v > 0) return v;
+            }
+            return 0;
         }
 
         static int ToInt(JToken t) => t == null || t.Type == JTokenType.Null || t.Type == JTokenType.String ? 0 : (int)t;

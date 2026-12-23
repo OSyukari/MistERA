@@ -23,8 +23,6 @@ public abstract partial class scr_Menu_DuelCanvas
     // How the open decision is cancelled (pass a response, back out of a choice). Null when it cannot be.
     private Callback decisionCancel;
     private Vector2? menuPoint;
-    private bool holdLinkedPreview;
-    private CardPointer hoveredBoardPointer;
     private readonly List<int> gridSlots = new List<int>();
     private static readonly string[] phaseCodes = { "DP", "SP", "MP1", "BP", "MP2", "EP" };
     private static readonly string[] phaseNames = { "Draw", "Standby", "Main", "Battle", "Main 2", "End" };
@@ -36,7 +34,6 @@ public abstract partial class scr_Menu_DuelCanvas
         folderFolded = false;
         decisionCancel = null;
         boardFocus = -1;
-        holdLinkedPreview = false;
         boardWindow = BoardWindow.None;
         gridSlots.Clear();
         ocgPicks.Clear();
@@ -124,7 +121,6 @@ public abstract partial class scr_Menu_DuelCanvas
                 foreach (var old in decisionFrames)
                     if (old != null) old.SetHighlighted(false);
                 decisionFrames.Clear();
-                if (hoveredBoardPointer == null) BoardCanvas?.cardInfo?.SetCardHovered(false);
                 return;
             }
             if (slot >= 0)
@@ -137,10 +133,12 @@ public abstract partial class scr_Menu_DuelCanvas
                         frame.SetHighlighted(true);
                         decisionFrames.Add(frame);
                     }
-                PreviewBoardSlot(slot);
             }
+        }, () =>
+        {
+            if (slot >= 0) PreviewBoardSlot(slot);
             else Preview(source);
-            BoardCanvas.cardInfo.SetCardHovered(true);
+            BoardCanvas.cardInfo.ExpandForTitle(panel.questionContent);
         });
     }
 
@@ -148,10 +146,15 @@ public abstract partial class scr_Menu_DuelCanvas
     // The board slot is preferred (live art and actor); the catalog card covers cards that left it.
     private void BindSourceTitle(Transform group, scr_SelectableText button, string text, string tip, int slot, Card card)
     {
-        Callback show = null;
-        if (slot >= 0 && slot < boardSnapshot.Length && boardSnapshot[slot].card != null) show = () => PreviewBoardSlot(slot);
-        else if (card != null) show = () => Preview(card);
-        BindButton(group, button, ColorDuelSeats(text), show, tip == null ? null : ColorDuelSeats(tip));
+        bool live = slot >= 0 && slot < boardSnapshot.Length && boardSnapshot[slot].card != null;
+        void ShowSource()
+        {
+            if (live) PreviewBoardSlot(slot);
+            else Preview(card);
+            BoardCanvas.cardInfo.ExpandForTitle((RectTransform)button.transform);
+        }
+        BindButton(group, button, ColorDuelSeats(text), live || card != null ? (Callback)ShowSource : null,
+            tip == null ? null : ColorDuelSeats(tip));
     }
 
     // Pile view title: seat, zone and counts. The tooltip lists the visible cards newest first;
@@ -215,8 +218,6 @@ public abstract partial class scr_Menu_DuelCanvas
     {
         if (boardWindow == BoardWindow.Command) CancelBoardInput();
         Preview(card);
-        // Keep it while crossing board cards on the way to the sidebar.
-        holdLinkedPreview = true;
     }
 
     private void DrawDuelRelatedButton()

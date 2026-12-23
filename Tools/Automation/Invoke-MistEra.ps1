@@ -163,7 +163,7 @@ if ($HoverableText) { $testName = 'EraSaveChecks.HoverableTextBeforeStart' }
 if ($TournamentDecks) { $testName = 'OcgTournamentChecks' }
 if ($DuelCommandMenu) { $testName = 'DuelCanvasPrefabChecks.DuelCommandMenuIntegratesDismissAndStaysFullyVisibleAcrossDecisionStates' }
 if ($DuelRightClick) { $testName = 'DuelCanvasPrefabChecks.DuelRightClickCancelsOpenDecisionDoesNotFoldMandatoryAndUnfoldsFoldedDecision' }
-if ($DuelCardInfoFold) { $testName = 'DuelCanvasPrefabChecks.DuelCardInfoFoldsViaRectMaskPaddingAndExpandsOnCardOrPanelHover' }
+if ($DuelCardInfoFold) { $testName = 'DuelCanvasPrefabChecks.DuelCardInfoFoldsOnExitAndReopensOnlyForHighlightedCardOrPanel' }
 if ($DuelHistoryFold) { $testName = 'DuelCanvasPrefabChecks.DuelHistoryColumnFoldsToDeckHeightAndExpandsOnHover' }
 if ($OcgHistory) { $testName = 'OcgHistoryChecks.VerifyHistory' }
 if ($OcgHistoryView) { $testName = 'DuelCanvasPrefabChecks.OcgHistoryPresentation' }
@@ -190,7 +190,7 @@ if ($DuelBodies) {
 if ($DuelStatus) {
     if ($Action -ne 'Test') { throw 'DuelStatus requires Test' }
     $testName = 'OcgStatusChecks.InspectDuel'
-    $statusFilter = '^(OcgStatusChecks|OcgScriptAnalysisChecks|DuelStatusOverlayChecks|OcgHistoryChecks)\..+$|^DuelCanvasPrefabChecks\.(DuelPrompts|DuelCardViewAndDetailsReflectLiveOcgCardState|DuelPrefabsHaveCleanScriptsWiredFieldsAndUniqueOptionIds|DuelCardInfoFoldsViaRectMaskPaddingAndExpandsOnCardOrPanelHover|OcgHistoryPresentation)$'
+    $statusFilter = '^(OcgStatusChecks|OcgScriptAnalysisChecks|DuelStatusOverlayChecks|OcgHistoryChecks)\..+$|^DuelCanvasPrefabChecks\.(DuelPrompts|DuelCardViewAndDetailsReflectLiveOcgCardState|DuelPrefabsHaveCleanScriptsWiredFieldsAndUniqueOptionIds|DuelCardInfoFoldsOnExitAndReopensOnlyForHighlightedCardOrPanel|OcgHistoryPresentation)$'
 }
 
 function Assert-PlainPath([string]$Path) {

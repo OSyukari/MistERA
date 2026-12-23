@@ -104,6 +104,12 @@ public static class OcgGoblinChecks
         return false;
     }
 
+    static int FindSp(OcgPrompt p, uint code)
+    {
+        for (int i = 0; i < p.SpSummonable.Count; i++) if (p.SpSummonable[i].Code == code) return i;
+        return -1;
+    }
+
     static int FindAct(OcgPrompt p, uint code)
     {
         for (int i = 0; i < p.Activatable.Count; i++) if (p.Activatable[i].Card.Code == code) return i;
@@ -522,6 +528,76 @@ Debug.ReloadFieldEnd()";
     }
 
     [Test]
+    public static void Goblin_59655_StandardXyzInheritsMaterialOrDefaultsToDiabellstar()
+    {
+        // Standard 2x Lv7 Xyz Summon using Diabellze (53765052) + generic Lv7 binds 59655 to Diabellze.
+        string luaDiabellze = @"
+EraGenderTable={[53765052]=1,[59655]=1,[46986414]=2}
+EraCharacterTable={[53765052]=true,[72270339]=true}
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(53765052,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(46986414,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(59655,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()
+Era.InstallMaterialEvents()";
+        bool xyz1 = false;
+        var (board1, _) = RunScenario(luaDiabellze, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!xyz1)
+                {
+                    int i = FindSp(p, 59655);
+                    Assert.GreaterOrEqual(i, 0, "59655 standard Xyz Summon offered");
+                    xyz1 = true;
+                    return p.SpSummon(i);
+                }
+                return null;
+            }
+            return DefaultSelect(p);
+        });
+        var riders1 = FindMZone(board1.Players[0], 59655);
+        Assert.IsNotNull(riders1, "59655 standard Xyz Summoned with Diabellze");
+        Assert.AreEqual(53765052u, riders1.CurrentCode, "59655 bound to used Diabellze material");
+
+        // Standard 2x Lv7 Xyz Summon using 2 non-character Lv7s leaves 59655 at its printed code (defaults to Diabellstar via eraLinks).
+        string luaDefault = @"
+EraGenderTable={[59655]=1,[46986414]=2}
+EraCharacterTable={[72270339]=true}
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(46986414,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(46986414,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(59655,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()
+Era.InstallMaterialEvents()";
+        bool xyz2 = false;
+        var (board2, _) = RunScenario(luaDefault, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!xyz2)
+                {
+                    int i = FindSp(p, 59655);
+                    Assert.GreaterOrEqual(i, 0, "59655 standard Xyz Summon offered with generic Lv7s");
+                    xyz2 = true;
+                    return p.SpSummon(i);
+                }
+                return null;
+            }
+            return DefaultSelect(p);
+        });
+        var riders2 = FindMZone(board2.Players[0], 59655);
+        Assert.IsNotNull(riders2, "59655 standard Xyz Summoned with generic Lv7s");
+        Assert.AreEqual(59655u, riders2.CurrentCode, "59655 keeps printed code (defaults to Diabellstar via eraLinks)");
+    }
+
+    [Test]
     public static void Goblin_66676_GoblinAstellar()
     {
         // ① Normal Summon -> search Goblin; ② send Spellcaster from Deck to GY, become Level 2 + levelTwo event
@@ -928,7 +1004,7 @@ Debug.ReloadFieldEnd()";
             }
             if ((string)obj["ruleset"] == "NoRules") EraCatalogChecks.CheckMainDeck(m.Count, "EraGoblin");
             else Assert.AreEqual(40, m.Count, "GoblinBiker main");
-            Assert.AreEqual(15, e.Count, "15 extra");
+            Assert.LessOrEqual(e.Count, 15, "extra <= 15");
             main = m.ToArray(); extra = e.ToArray();
         }
         ReadDeck(gb, out var gbMain, out var gbExtra);

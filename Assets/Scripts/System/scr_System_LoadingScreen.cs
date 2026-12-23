@@ -36,10 +36,12 @@ public class scr_System_LoadingScreen : MonoBehaviour
     public CanvasGroup SelfCanvasGroup;
 
     [Header("Duel loading")]
+    [SerializeField] RectTransform duelCardContainer;
+    [SerializeField] RectTransform duelCardPivot;
     [SerializeField] RawImage duelCard;
     [SerializeField, Min(0.1f)] float duelRotationSeconds;
     public bool DuelLoading { get; private set; }
-    Quaternion cardTilt;
+    Rect cardUV;
     Coroutine cardTurn;
 
 #if UNITY_EDITOR
@@ -87,11 +89,8 @@ public class scr_System_LoadingScreen : MonoBehaviour
     void Awake()
     {
         current = this;
-        if (duelCard != null)
-        {
-            cardTilt = duelCard.rectTransform.localRotation;
-            ResetDuelCard();
-        }
+        if (duelCard != null) cardUV = duelCard.uvRect;
+        ResetDuelCard();
 
         // Don't touch scr_System_CentralControl.current here - Awake-to-Awake ordering between
         // sibling singletons isn't guaranteed, so CentralControl might not have set its own
@@ -171,11 +170,13 @@ public class scr_System_LoadingScreen : MonoBehaviour
         Show(title);
         DuelLoading = true;
         if (statusLabel != null) statusLabel.text = string.Empty;
-        if (duelCard == null) return;
+        if (duelCard == null || duelCardPivot == null || duelCardContainer == null) return;
         // DuelArtwork.Back uses a standalone, full-texture sprite.
         duelCard.texture = back != null ? back.texture : fallback;
         if (duelCard.texture == null) return;
         duelCard.gameObject.SetActive(true);
+        duelCardPivot.gameObject.SetActive(true);
+        duelCardContainer.gameObject.SetActive(true);
         if (duelRotationSeconds > 0f) cardTurn = StartCoroutine(TurnDuelCard());
     }
 
@@ -184,10 +185,7 @@ public class scr_System_LoadingScreen : MonoBehaviour
         float start = Time.unscaledTime;
         while (DuelLoading)
         {
-            // Swap to the identical opposite face at each edge so the back is never mirrored.
-            float degrees = (Time.unscaledTime - start) * 360f / duelRotationSeconds;
-            float face = Mathf.Repeat(degrees + 90f, 180f) - 90f;
-            duelCard.rectTransform.localRotation = cardTilt * Quaternion.AngleAxis(face, Vector3.up);
+            SetDuelCardAngle((Time.unscaledTime - start) * 360f / duelRotationSeconds);
 #if UNITY_EDITOR
             if (stage != null)
             {
@@ -205,16 +203,33 @@ public class scr_System_LoadingScreen : MonoBehaviour
         }
     }
 
+    void SetDuelCardAngle(float degrees)
+    {
+        // The tilted child's diagonal lies on the square pivot's vertical axis.
+        // Keep the pivot turning continuously and reverse only the artwork on the far side.
+        float angle = Mathf.Repeat(degrees, 360f);
+        duelCardPivot.localRotation = Quaternion.AngleAxis(angle, Vector3.up);
+        var uv = cardUV;
+        if (angle > 90f && angle < 270f)
+        {
+            uv.x += uv.width;
+            uv.width = -uv.width;
+        }
+        duelCard.uvRect = uv;
+    }
+
     void ResetDuelCard()
     {
         DuelStage(null);
         DuelLoading = false;
         if (cardTurn != null) StopCoroutine(cardTurn);
         cardTurn = null;
+        if (duelCardContainer != null) duelCardContainer.gameObject.SetActive(false);
+        if (duelCardPivot != null) duelCardPivot.localRotation = Quaternion.identity;
         if (duelCard == null) return;
         duelCard.gameObject.SetActive(false);
         duelCard.texture = null;
-        duelCard.rectTransform.localRotation = cardTilt;
+        duelCard.uvRect = cardUV;
     }
 
     public void SetProgress(float progress, string description)

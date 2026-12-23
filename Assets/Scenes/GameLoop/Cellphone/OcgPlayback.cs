@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using MistEra.Duels;
 using MistEra.Duels.Ocg;
 using UnityEngine;
+using UnityEngine.UI;
 using MotionKind = DuelCardAnimator.Kind;
 
 // The host has already completed the command. Only this board consumes the new
@@ -24,6 +25,7 @@ public abstract partial class scr_Menu_DuelCanvas
         internal int slot;
         internal RectTransform rect;
         internal DuelCardView view;
+        internal CardPointer pointer;
         internal OcgCardRef destination;
         internal MotionKind kind;
         internal uint startCode, endCode;
@@ -33,6 +35,37 @@ public abstract partial class scr_Menu_DuelCanvas
         internal float direction;
         internal bool centered;
         internal float aspect;
+    }
+
+    private bool MaskedPlaybackTile(Transform tile)
+    {
+        for (int i = 0; i < flightCount; i++)
+        {
+            var mask = flights[i].masked;
+            if (mask != null && mask.transform.IsChildOf(tile)) return true;
+        }
+        return false;
+    }
+
+    private void InspectFlight(Flight flight)
+    {
+        // During a flip the destination may already be populated behind the moving back.
+        var face = flight.view.BoundCard;
+        if (face == null) return;
+        int slot = flight.centered ? -1 : flight.slot >= 0 ? flight.slot : PlaybackSlot(flight.destination);
+        if (flight.kind == MotionKind.Shuffle && slot >= 0 && !UniquePlaybackHandCopy(slot)) slot = -1;
+        if ((uint)slot < (uint)boardSnapshot.Length && boardSnapshot[slot].card?.id == face.id)
+        {
+            flight.pointer.boardSlot = slot;
+            PreviewBoardSlot(slot);
+        }
+        else
+        {
+            flight.pointer.boardSlot = -1;
+            Preview(face);
+            highlightedPointer = flight.pointer;
+            BoardCanvas.cardInfo.SetCardHovered(true);
+        }
     }
 
     private OcgDuelHost pausedBot;
@@ -105,8 +138,27 @@ public abstract partial class scr_Menu_DuelCanvas
     private void PresentOcgStep(OcgDuelHost host, int first)
     {
         if (StartPlayback(host, first, false)) return;
-        boardSnapshot = null;
+        if (previewSlot >= 0 && boardSnapshot != null && ocgBoardHost == host)
+        {
+            BeginPlaybackState();
+            FollowSkippedMoves(host.Log, first, host.Log.Count, 0);
+            EndPlaybackState();
+        }
+        else boardSnapshot = null;
         RebuildDuel();
+    }
+
+    // Instant speed and switching animations off mid-draw must reach the same copy
+    // as normal playback. Reuse its movement rules without rendering intermediate frames.
+    private void FollowSkippedMoves(List<OcgLogEntry> log, int index, int end, int drawIndex)
+    {
+        while (previewSlot >= 0 && index < end)
+        {
+            var entry = log[index];
+            index = entry.Kind == OcgMsg.Draw && entry.Value > 0
+                ? ReadMovement(log, index, end, ref entry, ref drawIndex) : index + 1;
+            ApplyPlaybackEvent(entry);
+        }
     }
 
     private bool StartPlayback(OcgDuelHost host, int first, bool opening)
@@ -129,10 +181,19 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             var board = BoardCanvas;
             var settings = board.animationSettings;
-            if (opening) BeginOpeningPlaybackState(host);
-            else BeginPlaybackState();
+            if (opening)
+            {
+                ocgBoardHost = host;
+                Preview(null, null);
+                BeginOpeningPlaybackState(host);
+            }
+            else
+            {
+                BeginPlaybackState();
+                // The authoritative host is ahead. Strip live actions and effects until it catches up.
+                RefreshBoardPreview(previewSlot);
+            }
             ClearBoardFocus();
-            Preview(null, null);
             // Opening happens before the tooltip handler builds its popup in Start.
             if (!opening) cardPage.GetComponent<scr_Canvas_tooltipHandler>().NotifyExit();
             board.decision.SetState(false, false, false, false);
@@ -162,7 +223,8 @@ public abstract partial class scr_Menu_DuelCanvas
             RenderPlaybackBoard();
             yield return null; // leave the initiating input callback and finish first layout
             int drawIndex = 0;
-            for (int i = first; i < end && settings.Speed > 0;)
+            int i = first;
+            for (; i < end && settings.Speed > 0;)
             {
                 if (!PlaybackLive(host)) yield break;
                 var entry = host.Log[i];
@@ -231,6 +293,7 @@ public abstract partial class scr_Menu_DuelCanvas
                     t += Time.unscaledDeltaTime * settings.Speed;
                 }
             }
+            FollowSkippedMoves(host.Log, i, end, drawIndex);
         }
         finally
         {
@@ -469,12 +532,19 @@ public abstract partial class scr_Menu_DuelCanvas
             var root = (RectTransform)view.GetComponentInParent<prefab_DuelCardView>().transform;
             root.anchorMin = root.anchorMax = layer.pivot;
             root.pivot = layer.pivot;
-            if (!root.TryGetComponent<CanvasGroup>(out _)) root.gameObject.AddComponent<CanvasGroup>();
-            flights.Add(new Flight { rect = root, view = view,
-                aspect = view.Rect.GetComponent<UnityEngine.UI.AspectRatioFitter>().aspectRatio });
+            if (!root.TryGetComponent<CanvasGroup>(out var group)) group = root.gameObject.AddComponent<CanvasGroup>();
+            group.ignoreParentGroups = true;
+            view.EnableFlightRaycasts();
+            var pointer = root.gameObject.AddComponent<CardPointer>();
+            pointer.board = this;
+            var created = new Flight { rect = root, view = view, pointer = pointer,
+                aspect = view.Rect.GetComponent<AspectRatioFitter>().aspectRatio };
+            pointer.inspect = () => InspectFlight(created);
+            flights.Add(created);
         }
         var f = flights[flightCount++];
         f.slot = -1;
+        f.pointer.boardSlot = -1;
         f.shuffleCenter = null;
         f.progress = 0;
         f.kind = kind;
@@ -498,6 +568,7 @@ public abstract partial class scr_Menu_DuelCanvas
         bool outlineOnly = kind == MotionKind.Target && HasIndividualTile(from) ||
             kind == MotionKind.Reveal && start == end;
         f.view.gameObject.SetActive(!outlineOnly);
+        f.rect.GetComponent<CanvasGroup>().blocksRaycasts = !outlineOnly;
         if (!outlineOnly) BindFlight(f, start);
     }
 

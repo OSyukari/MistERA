@@ -23,13 +23,14 @@ public class OcgMatEventChecks
 
     static void Init()
     {
-        string data = Path.Combine(Directory.GetParent(UnityEngine.Application.dataPath).FullName, "Data");
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string data = Path.Combine(root, "Data");
         OcgLibrary.InitializeDefault(data);
-        string eraDir = Path.Combine(data, "Cards", "ERAOCG_nsfw");
+        string eraDir = Path.Combine(root, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw");
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraBranded.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraCrysisters.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraDir, "EraGoblin.json")));
-        string ocgDir = Path.Combine(data, "Cards", "OCG");
+        string ocgDir = Path.Combine(root, "Mods", "OcgScripts", "Cards", "OCG");
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(ocgDir, "Branded.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(ocgDir, "Dogmatika.json")));
         OcgLibrary.ScriptError -= OnScriptError;
@@ -296,18 +297,18 @@ Duel.RegisterEffect(e,0)
     [Test]
     public void EraTagDistinguishesCorruptedEcclesiaForAluber()
     {
-        // Custom/other card bound to era_duel_1880: E.R.A-tagged -> mat_aluber_ecclesia_slave; non-E.R.A -> mat_aluber_ecclesia.
-        string eraScript = "EraCharacterBaseTable={[62962630]='era_duel_1885',[39650]='era_duel_1880'}\n" +
-            SummonScript(87746184, new[] { 62962630, 39650 }, "SUMMON_TYPE_FUSION",
-                "{[62962630]=2,[39650]=1}", "{[39650]=true}");
-        var eraHits = RunMaterialSummon(eraScript, 39650);
+        // Custom/other Female card (69680031) bound to era_duel_1880: E.R.A-tagged -> mat_aluber_ecclesia_slave; non-E.R.A -> mat_aluber_ecclesia.
+        string eraScript = "EraCharacterBaseTable={[62962630]='era_duel_1885',[69680031]='era_duel_1880'}\n" +
+            SummonScript(87746184, new[] { 62962630, 69680031 }, "SUMMON_TYPE_FUSION",
+                "{[62962630]=2,[69680031]=1}", "{[69680031]=true}");
+        var eraHits = RunMaterialSummon(eraScript, 69680031);
         Assert.IsTrue(HasHit(eraHits, "duel:0:mat_aluber_ecclesia_slave", out _), "E.R.A card with era_duel_1880 should trigger slave event");
         Assert.IsFalse(HasHit(eraHits, "duel:0:mat_aluber_ecclesia", out _));
 
-        string pureScript = "EraCharacterBaseTable={[62962630]='era_duel_1885',[39650]='era_duel_1880'}\n" +
-            SummonScript(87746184, new[] { 62962630, 39650 }, "SUMMON_TYPE_FUSION",
-                "{[62962630]=2,[39650]=1}", "{}");
-        var pureHits = RunMaterialSummon(pureScript, 39650);
+        string pureScript = "EraCharacterBaseTable={[62962630]='era_duel_1885',[69680031]='era_duel_1880'}\n" +
+            SummonScript(87746184, new[] { 62962630, 69680031 }, "SUMMON_TYPE_FUSION",
+                "{[62962630]=2,[69680031]=1}", "{}");
+        var pureHits = RunMaterialSummon(pureScript, 69680031);
         Assert.IsTrue(HasHit(pureHits, "duel:0:mat_aluber_ecclesia", out _), "non-E.R.A card with era_duel_1880 should trigger SFW event");
         Assert.IsFalse(HasHit(pureHits, "duel:0:mat_aluber_ecclesia_slave", out _));
     }
@@ -325,6 +326,43 @@ Duel.RegisterEffect(e,0)
         CollectionAssert.AreEqual(new[] { 39780, 39781, 39782, 39783 }, h.Targets);
         Assert.IsTrue(HasHit(hits, "check:mat_flag", out var flagHit));
         Assert.AreEqual(1, flagHit.Doer);
+    }
+
+    [Test]
+    public void ExosisterMagnificaHoldsUpToTwoFemaleMaterials()
+    {
+        string lua = @"
+EraGenderTable={[59242457]=1,[5530780]=1,[41524885]=1}
+EraCharacterTable={[5530780]=true,[41524885]=true}
+EraCharacterBaseTable={[5530780]=""era_duel_2102"",[41524885]=""era_duel_2103""}
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+local m1=Debug.AddCard(5530780,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+local m2=Debug.AddCard(41524885,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+local sc=Debug.AddCard(59242457,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()
+Era.InstallMaterialEvents()
+local e=Effect.GlobalEffect()
+e:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e:SetCode(EVENT_PHASE_START+PHASE_MAIN1)
+e:SetCountLimit(1)
+e:SetOperation(function()
+  local mg=Duel.GetFieldGroup(0,LOCATION_MZONE,0)
+  local ex=Duel.GetFieldGroup(0,LOCATION_EXTRA,0):GetFirst()
+  ex:SetMaterial(mg)
+  Duel.Overlay(ex,mg)
+  Duel.SpecialSummon(ex,SUMMON_TYPE_XYZ,0,0,true,true,POS_FACEUP)
+  ex:CompleteProcedure()
+  Stage.Notify(""check:magnifica"",0,Era.OriginCode(ex),Era.OriginCode2(ex),ex:GetCode())
+end)
+Duel.RegisterEffect(e,0)
+";
+        var hits = RunMaterialSummon(lua, 59242457, 5530780, 41524885);
+        Assert.IsTrue(HasHit(hits, "check:magnifica", out var h), "expected check:magnifica");
+        CollectionAssert.AreEquivalent(new[] { 5530780, 41524885 }, new[] { h.Doer, h.SummonKind },
+            "Magnifica must hold both female material characters (Sophia + Irene)");
+        Assert.AreEqual(59242457, h.TargetCount, "Magnifica must keep its printed card name/code");
     }
 
     [Test]

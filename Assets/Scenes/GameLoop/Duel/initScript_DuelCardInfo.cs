@@ -43,7 +43,9 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
     [Tooltip("Easing curve for the fold/expand transition (evaluated over normalized time 0..1).")]
     public AnimationCurve foldCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
-    private bool cardHovered;
+    private bool overHighlightedCard;
+    private RectTransform clickedTitle;
+    private Camera titleCamera;
     private bool pointerInPanel;
     private bool animating;
     private float foldedSpacerHeight = -1f;
@@ -104,7 +106,7 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
         bindToggle(showStatus);
     }
 
-    public bool IsExpanded => cardHovered || pointerInPanel;
+    public bool IsExpanded => overHighlightedCard || pointerInPanel;
 
     private void EnsureFoldedHeightCached()
     {
@@ -112,16 +114,26 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
             foldedSpacerHeight = Mathf.Max(0f, foldSpacer.preferredHeight);
     }
 
-    public void SetCardHovered(bool hovered, bool immediate = false)
+    public void SetCardHovered(bool active, bool immediate = false)
     {
-        if (cardHovered == hovered && !immediate) return;
-        cardHovered = hovered;
+        clickedTitle = null;
+        if (overHighlightedCard == active && !immediate) return;
+        overHighlightedCard = active;
         UpdateFoldTarget(immediate);
+    }
+
+    public void ExpandForTitle(RectTransform title)
+    {
+        SetCardHovered(true);
+        clickedTitle = title;
+        var canvas = title.GetComponentInParent<Canvas>();
+        titleCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
     }
 
     public void ResetFold(bool immediate = true)
     {
-        cardHovered = false;
+        clickedTitle = null;
+        overHighlightedCard = false;
         pointerInPanel = false;
         UpdateFoldTarget(immediate);
     }
@@ -165,6 +177,9 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
 
     private void Update()
     {
+        if (clickedTitle != null && (!clickedTitle.gameObject.activeInHierarchy ||
+            !RectTransformUtility.RectangleContainsScreenPoint(clickedTitle, Input.mousePosition, titleCamera)))
+            SetCardHovered(false);
         if (!animating || foldSpacer == null) return;
         animElapsed += Time.unscaledDeltaTime;
         float t = foldDuration > 0f ? Mathf.Clamp01(animElapsed / foldDuration) : 1f;

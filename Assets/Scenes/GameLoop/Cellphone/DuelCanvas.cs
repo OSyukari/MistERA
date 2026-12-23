@@ -19,6 +19,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private CardPageRunner runner;
     private Card previewCard;
     private int previewSlot = -1;
+    private CardPointer highlightedPointer;
     private bool hasPreviewLinks;
     private string previewName;
 
@@ -61,8 +62,9 @@ public abstract partial class scr_Menu_DuelCanvas
         ClearDynamicList(pageButtons, pageObjects);
         previewCard = null;
         previewSlot = -1;
-        hasPreviewLinks = holdLinkedPreview = false;
-        hoveredBoardPointer = null;
+        pendingPreviewKey = -1;
+        highlightedPointer = null;
+        hasPreviewLinks = false;
         previewName = null;
         previewActor = null;
         stillPortraits.Clear();
@@ -168,8 +170,8 @@ public abstract partial class scr_Menu_DuelCanvas
                 cardCampaign.Observer_CurrentViewMode += OnCardView;
                 runner = new GameObject("Duel page controller").AddComponent<CardPageRunner>();
                 runner.onUpdate = () => {
-                    if (hoveredBoardPointer != null && hoveredBoardPointer.commandHover)
-                        hoveredBoardPointer.CheckCommandHover(Input.mousePosition);
+                    if (highlightedPointer != null && !highlightedPointer.hovering)
+                        highlightedPointer.CheckOverlayHover(Input.mousePosition);
                     if (!CatalogScrollFrozen())
                     {
                         long pump = BuilderClock();
@@ -228,9 +230,12 @@ public abstract partial class scr_Menu_DuelCanvas
                 var pickerPtr = board.picker.blocker.GetComponent<CardPointer>();
                 if (pickerPtr == null) pickerPtr = board.picker.blocker.gameObject.AddComponent<CardPointer>();
                 pickerPtr.click = pickerPtr.right = () => CancelBoardInput();
-                var infoPtr = board.cardInfo.cardInfoRoot.GetComponent<CardPointer>() ??
-                    board.cardInfo.cardInfoRoot.gameObject.AddComponent<CardPointer>();
-                infoPtr.hover = () => holdLinkedPreview = false;
+                // Modal click catchers cover the sidebar. Only pass through wheel input over its details.
+                foreach (var overlay in new Transform[] { board.commandMenu.dismissOverlay, board.decision.blocker.transform, board.picker.blocker.transform })
+                {
+                    var relay = overlay.GetComponent<DetailsScrollRelay>() ?? overlay.gameObject.AddComponent<DetailsScrollRelay>();
+                    relay.info = board.cardInfo;
+                }
             }
             else if (!builder)
             {
@@ -338,7 +343,7 @@ public abstract partial class scr_Menu_DuelCanvas
                     if (attachment.equippedTo == slot && !attachment.set)
                         EraCardTags.Add(ref providers, attachment.card?.eraEquipTargetTags);
             }
-            if (ocgHost != null && (uint)slot < (uint)ocgSlotMeta.Count)
+            if (playbackHost == null && ocgHost != null && (uint)slot < (uint)ocgSlotMeta.Count)
             {
                 var meta = ocgSlotMeta[slot];
                 if (meta.info != null && MistEra.Duels.Ocg.OcgInspection.Card(ocgHost, meta.seat,
@@ -604,7 +609,8 @@ public abstract partial class scr_Menu_DuelCanvas
 
     // A deck copy passes its key and accessors. Board slots use the duel's own choices.
     private void Preview(Card card, Character_Trainable actor, string nameOverride = null, int slot = -1,
-        string artKey = null, System.Func<string> readArt = null, System.Action<string> writeArt = null)
+        string artKey = null, System.Func<string> readArt = null, System.Action<string> writeArt = null,
+        bool refresh = false)
     {
         if (liveBoard && slot >= 0)
         {
@@ -618,18 +624,17 @@ public abstract partial class scr_Menu_DuelCanvas
             artwork.TryGetCached(artCard, liveBuilder && artKey == null ? artwork.FixedChoice(artCard)
                 : TileArt(card, artCard, slot, readArt?.Invoke()), out _);
         }
-        if (previewCard == card && actor == previewActor && previewName == nameOverride && previewSlot == slot &&
+        if (!refresh && previewCard == card && actor == previewActor && previewName == nameOverride && previewSlot == slot &&
             previewArtKey == artKey) return;
         previewArtKey = artKey;
         previewArtRead = readArt;
         previewArtWrite = writeArt;
         previewSlot = slot;
-        holdLinkedPreview = false;
         previewName = nameOverride;
         previewCard = card;
         previewActor = actor;
         if (liveBuilder) DrawBuilderDetails();
-        else DrawPreviewText();
+        else DrawPreviewText(refresh);
         DrawPreviewImage();
     }
 
@@ -643,7 +648,7 @@ public abstract partial class scr_Menu_DuelCanvas
         return string.IsNullOrWhiteSpace(effect) ? status : status + "\n" + effect;
     }
 
-    private void DrawPreviewText()
+    private void DrawPreviewText(bool refresh)
     {
         if (liveBoard)
         {
@@ -652,6 +657,12 @@ public abstract partial class scr_Menu_DuelCanvas
             ClearRows(detailsRoot);
             hasPreviewLinks = false;
             bool hasPreview = previewCard != null;
+            if (!refresh || highlightedPointer == null || highlightedPointer.boardSlot != previewSlot)
+            {
+                highlightedPointer = null;
+                if (hasPreview) info.SetCardHovered(false);
+                else info.ResetFold();
+            }
             if (info.cardInfoRoot != null) info.cardInfoRoot.gameObject.SetActive(hasPreview);
             info.detailsPane.gameObject.SetActive(hasPreview);
             if (!hasPreview)
@@ -684,7 +695,7 @@ public abstract partial class scr_Menu_DuelCanvas
                 }
                 if (liveHints.HasNumber) AddRow(detailsRoot, BuilderText("live_hint_number", liveHints.Number));
             }
-            if (previewSlot >= 0)
+            if (previewSlot >= 0 && playbackHost == null)
             {
                 foreach (var link in LinkedCards(boardSnapshot, previewSlot))
                 {
@@ -703,7 +714,7 @@ public abstract partial class scr_Menu_DuelCanvas
                     }
                 }
             }
-            ResetDuelScroll((RectTransform)detailsRoot);
+            if (!refresh) ResetDuelScroll((RectTransform)detailsRoot);
             return;
         }
     }
@@ -803,6 +814,61 @@ public abstract partial class scr_Menu_DuelCanvas
             "   ATK " + card.atk + (card.linkRating > 0 ? "" : "   DEF " + card.def);
     }
 
+    private string CardActorNames(Card card, MistEra.Duels.Ocg.OcgCardInfo liveInfo)
+    {
+        if (card == null) return null;
+        var names = new List<string>();
+        void AddName(string name)
+        {
+            if (!string.IsNullOrWhiteSpace(name) && !names.Contains(name)) names.Add(name);
+        }
+        void AddCode(int code)
+        {
+            if (code <= 0) return;
+            var actor = duelRoster?.Resolve(code);
+            if (actor != null) { AddName(actor.FullName); return; }
+            var def = DuelCatalog.Current?.Definition(code);
+            int identity = def != null ? EraDuelActors.Identity(def) : code;
+            var projected = Projection(identity);
+            if (projected != null) { AddName(projected.FullName); return; }
+            if (EraDuelActors.HasResident(identity))
+                AddName(EraDuelActors.TemporaryName(identity, def ?? card));
+        }
+        if (liveInfo != null)
+        {
+            int origin1 = (int)liveInfo.ArtOrigin;
+            int origin2 = 0;
+            for (int i = 0; i < inspectedEffects.Count; i++)
+            {
+                var effect = inspectedEffects[i];
+                if ((effect.Code & 0x20000000) == 0 || effect.Value <= 0) continue;
+                uint flag = effect.Code & 0x0fffffff;
+                if (flag == 0xe0e1 && origin1 <= 0) origin1 = effect.Value;
+                else if (flag == 0xe0f5) origin2 = effect.Value;
+            }
+            if ((origin1 > 0 && origin1 != card.id) || origin2 > 0)
+            {
+                AddCode(origin1 > 0 ? origin1 : card.id);
+                if (origin2 > 0) AddCode(origin2);
+                if (names.Count > 0) return string.Join(" · ", names);
+            }
+        }
+        var links = card.LinkedIdentities();
+        if (links != null && links.Length > 1)
+        {
+            for (int slot = 0; slot < links.Length; slot++)
+            {
+                var actor = duelRoster?.Resolve(card.id, slot) ?? Projection(links[slot]);
+                if (actor != null) AddName(actor.FullName);
+                else if (EraDuelActors.HasResident(links[slot]))
+                    AddName(EraDuelActors.TemporaryName(links[slot], card));
+            }
+            if (names.Count > 0) return string.Join(" · ", names);
+        }
+        return previewActor?.FullName ??
+            (EraDuelActors.HasResident(EraDuelActors.Identity(card)) ? EraDuelActors.TemporaryName(EraDuelActors.Identity(card), card) : null);
+    }
+
     private IEnumerable<string> CardData(Card card, Character_Trainable actor, string nameOverride)
     {
         yield return CardTitle(card, nameOverride);
@@ -832,8 +898,7 @@ public abstract partial class scr_Menu_DuelCanvas
         SetSlot(slots.typeData, CardTypeData(card, !memberSet.Contains(card.archetype ?? ""), liveInfo, liveGender));
         SetSlot(slots.stats, CardStats(card, liveInfo));
         // A defined character that does not exist yet is named from its definition.
-        SetSlot(slots.actorName, previewActor?.FullName ??
-            (EraDuelActors.HasResident(EraDuelActors.Identity(card)) ? EraDuelActors.TemporaryName(EraDuelActors.Identity(card), card) : null));
+        SetSlot(slots.actorName, CardActorNames(card, liveInfo));
         SetSlot(slots.description, Description(card));
         var parents = fields.ParentCards(card.id);
         var children = fields.ChildCards(card.id);
@@ -1192,7 +1257,8 @@ public abstract partial class scr_Menu_DuelCanvas
         var tile = entry.root;
         var input = entry.input;
         // A redraw can replace the card in an active pooled tile without a pointer exit.
-        if (hoveredBoardPointer == input && (concealed || card == null || entry.card != card || input.boardSlot != boardSlot))
+        if ((input.hovering || highlightedPointer == input) && input.board != null &&
+            (card == null || entry.card != card || input.boardSlot != boardSlot || entry.hidden != concealed))
             input.OnPointerExit(null);
         string zone = isSample ? "Sample" : null;
         input.click = click;
@@ -1331,17 +1397,17 @@ public abstract partial class scr_Menu_DuelCanvas
         if (visible)
         {
             var handler = cardPage.GetComponent<scr_Canvas_tooltipHandler>();
+            if (input.board != null)
+                input.inspect = () => Preview(card, actor, liveName, input.boardSlot);
             input.hover = () =>
             {
                 hover?.Invoke();
-                input.BeginBoardHover();
                 if (!view.showCardTooltip) return;
                 var anchor = view.NameText;
                 handler.NotifyExit();
                 if (input.board != null)
                 {
-                    if (holdLinkedPreview || boardWindow is BoardWindow.Command or BoardWindow.Roles) return;
-                    Preview(card, actor, liveName, input.boardSlot);
+                    if (boardWindow is BoardWindow.Command or BoardWindow.Roles) return;
                     var effect = BoardDescription(card, input.boardSlot);
                     if (!string.IsNullOrWhiteSpace(effect)) handler.NotifyHover(anchor, effect);
                 }
@@ -1378,7 +1444,37 @@ public abstract partial class scr_Menu_DuelCanvas
         private void Update() => onUpdate?.Invoke();
     }
 
-    private sealed class CardPointer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, IDropHandler, ICanvasRaycastFilter
+    private sealed class DetailsScrollRelay : MonoBehaviour, IScrollHandler, IPointerEnterHandler,
+        IPointerMoveHandler, IPointerExitHandler
+    {
+        internal initScript_DuelCardInfo info;
+        private bool overPanel;
+
+        public void OnPointerEnter(PointerEventData e) => OnPointerMove(e);
+        public void OnPointerMove(PointerEventData e) => SetOverPanel(info.cardInfoRoot.gameObject.activeInHierarchy &&
+            RectTransformUtility.RectangleContainsScreenPoint(info.cardInfoRoot, e.position, e.enterEventCamera));
+        public void OnPointerExit(PointerEventData e) => SetOverPanel(false);
+        private void OnDisable() => SetOverPanel(false);
+
+        private void SetOverPanel(bool inside)
+        {
+            if (overPanel == inside) return;
+            overPanel = inside;
+            if (info == null) return;
+            if (inside) info.OnPointerEnter(null);
+            else info.OnPointerExit(null);
+        }
+
+        public void OnScroll(PointerEventData e)
+        {
+            var pane = info.detailsPane;
+            if (pane.gameObject.activeInHierarchy &&
+                RectTransformUtility.RectangleContainsScreenPoint(pane, e.position, e.enterEventCamera))
+                ExecuteEvents.Execute(pane.gameObject, e, ExecuteEvents.scrollHandler);
+        }
+    }
+
+    private sealed class CardPointer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerClickHandler, IDropHandler, ICanvasRaycastFilter
     {
         internal scr_Menu_DuelCanvas board;
         internal int boardSlot;
@@ -1388,57 +1484,69 @@ public abstract partial class scr_Menu_DuelCanvas
             coveredBy == null || !coveredBy.gameObject.activeInHierarchy ||
             !RectTransformUtility.RectangleContainsScreenPoint(coveredBy, point, camera);
         public bool hovering { get; private set; }
-        internal bool commandHover { get; private set; }
         private Camera hoverCamera;
-        private bool UnderCommand(Vector2 position) =>
-            board != null && board.boardWindow == BoardWindow.Command && board.boardFocus == boardSlot &&
-            RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, position, hoverCamera);
+        private bool playbackPress;
 
-        internal void CheckCommandHover(Vector2 position)
+        private void ExpandIfHighlighted()
         {
-            if (commandHover && !UnderCommand(position)) EndBoardHover();
+            if (board == null || boardSlot < 0 || board.previewSlot != boardSlot || !isActiveAndEnabled) return;
+            board.highlightedPointer = this;
+            board.BoardCanvas.cardInfo.SetCardHovered(true);
         }
 
-        internal void BeginBoardHover()
+        private void ReleaseHighlightHover()
         {
-            if (board == null) return;
-            board.hoveredBoardPointer = this;
-            board.BoardCanvas?.cardInfo?.SetCardHovered(true);
+            if (board == null || board.highlightedPointer != this) return;
+            board.highlightedPointer = null;
+            board.BoardCanvas.cardInfo.SetCardHovered(false);
         }
 
-        internal void EndBoardHover()
+        // A command menu can take the raycast without the mouse moving off the clicked tile.
+        internal void CheckOverlayHover(Vector2 position)
         {
-            commandHover = false;
-            if (board != null && board.hoveredBoardPointer == this)
+            if (!isActiveAndEnabled || board.boardWindow != BoardWindow.Command || board.previewSlot != boardSlot)
             {
-                board.hoveredBoardPointer = null;
-                board.BoardCanvas?.cardInfo?.SetCardHovered(false);
+                ReleaseHighlightHover();
+                return;
             }
+            board.BoardCanvas.cardInfo.SetCardHovered(
+                RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, position, hoverCamera));
         }
 
         public void OnPointerExit(PointerEventData e)
         {
             hovering = false;
-            // The floating command menu takes the raycast even if the mouse hasn't moved.
-            commandHover = e != null && UnderCommand(e.position);
             exit?.Invoke();
-            if (!commandHover) EndBoardHover();
+            if (e != null && board != null && board.highlightedPointer == this) CheckOverlayHover(e.position);
+            else ReleaseHighlightHover();
         }
         private void OnDisable()
         {
-            if (hovering || commandHover) OnPointerExit(null);
+            if (hovering || (board != null && board.highlightedPointer == this)) OnPointerExit(null);
         }
         public System.Action<string> drop;
         public void OnPointerEnter(PointerEventData e)
         {
-            if (board != null && board.playbackHost != null) return;
-            commandHover = false;
-            hoverCamera = e?.enterEventCamera;
             hovering = true;
-            hover?.Invoke();
+            hoverCamera = e?.enterEventCamera;
+            if (board != null && board.playbackHost != null && board.MaskedPlaybackTile(transform)) return;
+            ExpandIfHighlighted();
+            if (board == null || board.playbackHost == null) hover?.Invoke();
+        }
+
+        // Capture the displayed face before the tile moves or is reassigned. Never let
+        // release after an animation submit a command on the newly bound card.
+        public void OnPointerDown(PointerEventData e)
+        {
+            playbackPress = board != null && board.playbackHost != null;
+            if (!playbackPress || e.button != PointerEventData.InputButton.Left || e.dragging ||
+                inspect == null || board.MaskedPlaybackTile(transform)) return;
+            inspect();
+            ExpandIfHighlighted();
         }
         public void OnPointerClick(PointerEventData e)
         {
+            if (playbackPress) { playbackPress = false; return; }
             if (board != null && board.playbackHost != null) return;
             if (e.dragging) return;
             bool leftClick = e.button == PointerEventData.InputButton.Left;
@@ -1457,11 +1565,11 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 if (board != null)
                 {
-                    board.holdLinkedPreview = false;
                     board.menuPoint = e.position;
+                    inspect?.Invoke();
                 }
-                if (e.clickCount == 2 && inspect != null) inspect();
-                else click?.Invoke();
+                click?.Invoke();
+                ExpandIfHighlighted();
             }
         }
         public void OnDrop(PointerEventData e)

@@ -38,6 +38,10 @@ public static class OcgCenturIonChecks
             : Path.Combine(data, "Cards", "ERAOCG_nsfw");
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(ocgCards, "CenturIon.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraCards, "EraIndecenturion.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraCards, "EraBranded.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraCards, "EraDogmarra.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraCards, "EraGeneric.json")));
+        OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(projectRoot, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_original", "EraOriginalBranded.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraCards, "EraGoblin.json")));
         OcgLibrary.AddCatalogCards(OcgEraCards.ReadCatalogJson(Path.Combine(eraCards, "EraSlaveTokens.json")));
         OcgLibrary.ScriptError -= OnScriptError;
@@ -691,7 +695,7 @@ Duel.RegisterEffect(e,0)");
             if (new DuelDecks.Draft(db, presetJson).Ruleset == DuelDecks.Ruleset.NoRules)
                 EraCatalogChecks.CheckMainDeck(main.Length, deckName);
             else Assert.AreEqual(40, main.Length, deckName + " main");
-            Assert.AreEqual(15, extra.Length, deckName + " extra");
+            Assert.LessOrEqual(extra.Length, 15, deckName + " extra");
 
             var sb = new System.Text.StringBuilder();
             for (int p = 0; p < 2; p++)

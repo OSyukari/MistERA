@@ -30,10 +30,15 @@ public sealed class DuelCanvasPrefabChecks
             var card = serialized.FindProperty("duelCard").objectReferenceValue as RawImage;
             Assert.NotNull(card);
             Assert.Greater(serialized.FindProperty("duelRotationSeconds").floatValue, 0f);
-            var up = card.rectTransform.localRotation * Vector3.up;
-            Assert.Greater(up.x, 0f);
-            Assert.AreEqual(up.x, up.y, 0.001f);
-            Assert.Greater(card.rectTransform.rect.height, card.rectTransform.rect.width);
+            var container = serialized.FindProperty("duelCardContainer").objectReferenceValue as RectTransform;
+            var pivot = serialized.FindProperty("duelCardPivot").objectReferenceValue as RectTransform;
+            Assert.AreSame(screen.transform, container.parent);
+            Assert.AreSame(container, pivot.parent);
+            Assert.AreSame(pivot, card.transform.parent);
+            Assert.AreEqual(Vector2.right, container.anchorMin);
+            Assert.AreEqual(Vector2.right, container.anchorMax);
+            var originalSize = container.sizeDelta;
+            var originalUV = card.uvRect;
             Assert.IsFalse(card.raycastTarget);
             // No language service or PlayMode animation loop in a preview scene.
             serialized.FindProperty("duelRotationSeconds").floatValue = 0f;
@@ -41,20 +46,31 @@ public sealed class DuelCanvasPrefabChecks
             screen.statusLabel = null;
             foreach (bool initial in new[] { false, true })
             {
+                container.gameObject.SetActive(initial);
+                pivot.gameObject.SetActive(initial);
                 card.gameObject.SetActive(initial);
                 typeof(scr_System_LoadingScreen).GetMethod("Awake", BindingFlags.NonPublic | BindingFlags.Instance)
                     .Invoke(screen, null);
                 Assert.IsFalse(card.gameObject.activeSelf);
                 screen.ShowDuel("Loading duel", null, Texture2D.whiteTexture);
-                Assert.IsTrue(screen.DuelLoading && card.gameObject.activeSelf);
+                Assert.IsTrue(screen.DuelLoading && card.gameObject.activeInHierarchy);
                 Assert.AreSame(Texture2D.whiteTexture, card.texture);
                 Assert.IsTrue(screen.SelfCanvasGroup.blocksRaycasts);
                 screen.SetProgress(0.5f, "");
+                CheckCardTurn(screen, container, pivot, card);
+                container.sizeDelta = new Vector2(originalSize.x / 2, originalSize.y);
+                CheckCardTurn(screen, container, pivot, card);
+                container.sizeDelta = new Vector2(originalSize.x, originalSize.y / 2);
+                CheckCardTurn(screen, container, pivot, card);
+                container.sizeDelta = originalSize;
                 Assert.AreEqual(0.5f, screen.progressBar.value);
                 screen.Show();
-                Assert.IsFalse(screen.DuelLoading || card.gameObject.activeSelf);
+                Assert.IsFalse(screen.DuelLoading || card.gameObject.activeSelf || container.gameObject.activeSelf);
+                Assert.AreEqual(Quaternion.identity, pivot.localRotation);
+                Assert.AreEqual(originalUV, card.uvRect);
                 Assert.IsNull(card.texture);
                 screen.ShowDuel("Loading duel", null, Texture2D.whiteTexture);
+                Assert.IsTrue(card.gameObject.activeInHierarchy);
                 screen.Hide();
                 Assert.IsFalse(screen.DuelLoading || card.gameObject.activeSelf || screen.SelfCanvasGroup.blocksRaycasts);
             }
@@ -63,6 +79,39 @@ public sealed class DuelCanvasPrefabChecks
         {
             scr_System_LoadingScreen.current = previous;
             UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+        }
+    }
+
+    static void CheckCardTurn(scr_System_LoadingScreen screen, RectTransform container, RectTransform pivot, RawImage card)
+    {
+        var turn = typeof(scr_System_LoadingScreen).GetMethod("SetDuelCardAngle", BindingFlags.NonPublic | BindingFlags.Instance);
+        var rect = card.rectTransform;
+        var corners = new Vector3[4];
+        rect.GetLocalCorners(corners);
+        float side = Mathf.Min(container.rect.width, container.rect.height);
+        Assert.Greater(side, 0f);
+        Assert.AreEqual(side, rect.rect.size.magnitude, 0.001f);
+        Assert.AreEqual(96f / 140f, rect.rect.width / rect.rect.height, 0.001f);
+        foreach (float angle in new[] { 0f, 45f, 89f, 91f, 180f, 269f, 271f, 360f, 540f })
+        {
+            turn.Invoke(screen, new object[] { angle });
+            float cosine = Mathf.Cos(angle * Mathf.Deg2Rad);
+            Assert.AreEqual(cosine < 0, card.uvRect.width < 0);
+            for (int i = 0; i < corners.Length; i++)
+            {
+                var point = pivot.localPosition + pivot.localRotation * (rect.localPosition + rect.localRotation * corners[i]);
+                var offset = point - (Vector3)container.rect.center;
+                Assert.LessOrEqual(Mathf.Abs(offset.x), side / 2 + 0.001f);
+                Assert.LessOrEqual(Mathf.Abs(offset.y), side / 2 + 0.001f);
+                if (i == 0 || i == 2) // Bottom left and top right stay on the vertical axis.
+                {
+                    Assert.AreEqual(0f, offset.x, 0.001f);
+                    Assert.AreEqual(0f, offset.z, 0.001f);
+                    Assert.AreEqual(i == 0 ? -side / 2 : side / 2, offset.y, 0.001f);
+                }
+                else
+                    Assert.AreEqual((i == 1 ? -1 : 1) * cosine * rect.rect.width * rect.rect.height / side, offset.x, 0.001f);
+            }
         }
     }
 
@@ -918,7 +967,7 @@ public sealed class DuelCanvasPrefabChecks
     }
 
     [Test]
-    public void DuelCardInfoFoldsViaRectMaskPaddingAndExpandsOnCardOrPanelHover()
+    public void DuelCardInfoFoldsOnExitAndReopensOnlyForHighlightedCardOrPanel()
     {
         var boardPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/GameLoop/Duel/Canvas_Duel.prefab");
         Assert.IsNotNull(boardPrefab, "Missing Canvas_Duel.prefab");
@@ -953,7 +1002,7 @@ public sealed class DuelCanvasPrefabChecks
             // Show CardInfo as if a card is highlighted.
             info.cardInfoRoot.gameObject.SetActive(true);
 
-            // Hovering a card expands CardInfo (FoldSpacer height == 0); leaving folds back.
+            // Only the highlighted card controls the card-side hover.
             info.SetCardHovered(true);
             Assert.IsTrue(info.IsExpanded);
             Assert.AreEqual(0f, info.foldSpacer.preferredHeight, 0.05f);
@@ -973,11 +1022,44 @@ public sealed class DuelCanvasPrefabChecks
             Assert.AreEqual(configuredSpacerHeight, info.foldSpacer.preferredHeight, 0.05f);
 
             CheckBoardCardClickHover(board, info);
+            CheckModalDetailsScroll(board);
         }
         finally
         {
             Object.DestroyImmediate(copy);
         }
+    }
+
+    private static void CheckModalDetailsScroll(scr_Menu_DuelBoard board)
+    {
+        var pane = board.cardInfo.detailsPane;
+        var content = (RectTransform)board.cardInfo.cardDetails.transform;
+        board.cardInfo.cardInfoRoot.gameObject.SetActive(true);
+        pane.gameObject.SetActive(true);
+        // Give the prefab a deterministic overflow without requiring live card text.
+        foreach (var layout in pane.GetComponentsInParent<LayoutGroup>()) layout.enabled = false;
+        foreach (var fitter in content.GetComponents<ContentSizeFitter>()) fitter.enabled = false;
+        pane.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 200);
+        pane.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 200);
+        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 800);
+        content.anchoredPosition = Vector2.zero;
+        var overlay = board.commandMenu.dismissOverlay;
+        overlay.gameObject.SetActive(true);
+        var type = typeof(scr_Menu_DuelCanvas).GetNestedType("DetailsScrollRelay", BindingFlags.NonPublic);
+        var relay = overlay.gameObject.AddComponent(type);
+        type.GetField("info", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(relay, board.cardInfo);
+        var wheel = new PointerEventData(null) { scrollDelta = Vector2.down };
+        var center = RectTransformUtility.WorldToScreenPoint(null, pane.TransformPoint(pane.rect.center));
+        wheel.position = center + Vector2.right * 10000;
+        ((IScrollHandler)relay).OnScroll(wheel);
+        Assert.Zero(content.anchoredPosition.y);
+        wheel.position = center;
+        ((IPointerMoveHandler)relay).OnPointerMove(wheel);
+        Assert.IsTrue(board.cardInfo.IsExpanded, "Left panel must expand through a modal overlay");
+        ((IScrollHandler)relay).OnScroll(wheel);
+        ((IPointerExitHandler)relay).OnPointerExit(wheel);
+        Assert.IsFalse(board.cardInfo.IsExpanded);
+        Assert.Greater(content.anchoredPosition.y, 0, "Wheel over details must scroll through an open menu");
     }
 
     private static void CheckBoardCardClickHover(scr_Menu_DuelBoard board, initScript_DuelCardInfo info)
@@ -991,40 +1073,87 @@ public sealed class DuelCanvasPrefabChecks
         var pointer = tile.AddComponent(type);
         type.GetField("board", fields).SetValue(pointer, board);
         type.GetField("boardSlot", fields).SetValue(pointer, 3);
-        type.GetField("hover").SetValue(pointer, System.Delegate.CreateDelegate(
-            typeof(System.Action), pointer, type.GetMethod("BeginBoardHover", fields)));
-        int clicks = 0;
-        type.GetField("click").SetValue(pointer, (System.Action)(() => clicks++));
+        int clicks = 0, inspected = -1;
+        type.GetField("inspect").SetValue(pointer, (System.Action)(() =>
+        {
+            inspected = (int)type.GetField("boardSlot", fields).GetValue(pointer);
+            canvas.GetField("previewSlot", fields).SetValue(board, inspected);
+        }));
+        type.GetField("click").SetValue(pointer, (System.Action)(() =>
+        {
+            Assert.AreEqual(type.GetField("boardSlot", fields).GetValue(pointer), inspected);
+            clicks++;
+        }));
         var evt = new PointerEventData(null) {
             button = PointerEventData.InputButton.Left,
             position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center))
         };
         ((IPointerEnterHandler)pointer).OnPointerEnter(evt);
-        Assert.IsTrue(info.IsExpanded);
+        Assert.IsFalse(info.IsExpanded);
         ((IPointerClickHandler)pointer).OnPointerClick(evt);
         Assert.AreEqual(1, clicks);
-        Assert.IsTrue(info.IsExpanded, "Clicking must not simulate leaving the card");
+        Assert.AreEqual(3, inspected);
+        Assert.IsTrue(info.IsExpanded);
+        Assert.Zero(info.foldSpacer.preferredHeight);
         ((IPointerExitHandler)pointer).OnPointerExit(evt);
-        Assert.IsFalse(info.IsExpanded);
-
+        Assert.IsFalse(info.IsExpanded, "Leaving folds the panel without losing the selection");
+        Assert.AreEqual(3, canvas.GetField("previewSlot", fields).GetValue(board));
         ((IPointerEnterHandler)pointer).OnPointerEnter(evt);
+        Assert.IsTrue(info.IsExpanded, "Returning to the highlighted card unfolds it");
+        ((IPointerExitHandler)pointer).OnPointerExit(evt);
+
+        type.GetField("boardSlot", fields).SetValue(pointer, 4);
+        ((IPointerEnterHandler)pointer).OnPointerEnter(evt);
+        Assert.AreEqual(3, inspected, "Crossing another card must keep the clicked card");
+        Assert.IsFalse(info.IsExpanded);
+        info.OnPointerEnter(evt);
+        Assert.IsTrue(info.IsExpanded);
+        info.OnPointerExit(evt);
+        Assert.IsFalse(info.IsExpanded);
+        evt.dragging = true;
         ((IPointerClickHandler)pointer).OnPointerClick(evt);
+        Assert.AreEqual(3, inspected);
+        evt.dragging = false;
+        evt.clickCount = 2;
+        ((IPointerClickHandler)pointer).OnPointerClick(evt);
+        Assert.AreEqual(4, inspected);
+        Assert.AreEqual(2, clicks);
+        Assert.IsTrue(info.IsExpanded);
         var window = canvas.GetField("boardWindow", fields);
         window.SetValue(board, System.Enum.Parse(window.FieldType, "Command"));
-        canvas.GetField("boardFocus", fields).SetValue(board, 3);
         ((IPointerExitHandler)pointer).OnPointerExit(evt);
-        var check = type.GetMethod("CheckCommandHover", fields);
+        Assert.IsTrue(info.IsExpanded, "An overlay taking the raycast is not a mouse departure");
+        var check = type.GetMethod("CheckOverlayHover", fields);
+        check.Invoke(pointer, new object[] { evt.position + Vector2.right * 10000 });
+        Assert.IsFalse(info.IsExpanded);
         check.Invoke(pointer, new object[] { evt.position });
-        Assert.IsTrue(info.IsExpanded, "The command overlay took the raycast without mouse movement");
-        Assert.AreEqual(0f, info.foldSpacer.preferredHeight, 0.05f);
-        check.Invoke(pointer, new object[] { evt.position + Vector2.right * 10000f });
-        Assert.IsFalse(info.IsExpanded, "Moving away under the overlay should fold the preview");
-
-        ((IPointerEnterHandler)pointer).OnPointerEnter(evt);
-        ((IPointerExitHandler)pointer).OnPointerExit(evt);
         Assert.IsTrue(info.IsExpanded);
-        ((IPointerExitHandler)pointer).OnPointerExit(null);
-        Assert.IsFalse(info.IsExpanded, "Releasing a pooled tile must clear hover even under the menu");
+        tile.SetActive(false);
+        // EditMode may not deliver MonoBehaviour.OnDisable. Exercise the controller's next tick too.
+        check.Invoke(pointer, new object[] { evt.position });
+        Assert.IsFalse(info.IsExpanded, "Recycling a tile clears hover under the menu");
+        tile.SetActive(true);
+        info.ExpandForTitle(rect);
+        Assert.IsTrue(info.IsExpanded);
+        tile.SetActive(false);
+        typeof(initScript_DuelCardInfo).GetMethod("Update", fields).Invoke(info, null);
+        Assert.IsFalse(info.IsExpanded, "Closing the clicked title releases its expansion");
+        board.PrepareInitialVisibility();
+        Assert.IsFalse(info.IsExpanded);
+        Assert.IsFalse(info.cardInfoRoot.gameObject.activeSelf);
+
+        var command = canvas.GetMethod("OcgPickCommand", BindingFlags.Static | BindingFlags.NonPublic);
+        var prompt = new OcgPrompt { Kind = OcgPromptKind.SelectUnselect };
+        prompt.Cards.Add(default);
+        prompt.Selected.Add(default);
+        string Label(int index) => (string)command.Invoke(null, new object[] { prompt, index });
+        Assert.AreEqual("select_card", Label(0));
+        Assert.AreEqual("unselect_card", Label(1));
+        foreach (var kind in new[] { OcgPromptKind.SelectCard, OcgPromptKind.SelectSum, OcgPromptKind.SelectTribute })
+        {
+            prompt.Kind = kind;
+            Assert.IsNull(Label(0), "Local picks already have an OK button");
+        }
     }
 
     private static void VerifyResponseWindows(LocalizeDictionary language, string lang)
@@ -1355,16 +1484,23 @@ public sealed class DuelCanvasPrefabChecks
             var frame = (RectTransform)new SerializedObject(highlight).FindProperty("frame").objectReferenceValue;
             foreach (var image in frame.GetComponentsInChildren<Image>(true)) Assert.IsFalse(image.raycastTarget);
             panel.SetState(true, true, false, true);
+            int inspections = 0;
             panel.titleHover.Bind(inside =>
             {
                 panel.SetSourcePreview(inside);
                 highlight.SetHighlighted(inside);
-            });
+            }, () => inspections++);
             panel.titleHover.OnPointerEnter(null);
+            Assert.Zero(inspections);
+            var titleClick = new PointerEventData(null) { button = PointerEventData.InputButton.Left };
+            ExecuteEvents.ExecuteHierarchy(panel.title.gameObject, titleClick, ExecuteEvents.pointerClickHandler);
+            Assert.AreEqual(1, inspections);
             Assert.IsTrue(frame.gameObject.activeSelf);
             Assert.IsTrue(panel.blocker.blocksRaycasts);
             Assert.Zero(panel.blocker.alpha);
             panel.HideControls();
+            panel.titleHover.OnPointerClick(titleClick);
+            Assert.AreEqual(1, inspections);
             Assert.AreEqual(1f, panel.blocker.alpha);
             Assert.IsFalse(frame.gameObject.activeSelf);
             panel.titleHover.Bind(highlight.SetHighlighted);

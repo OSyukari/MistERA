@@ -15,6 +15,7 @@ public sealed class EraRosterChecks
         Run();
         SourceSlotsPreserveAuthoredBindingsAndRejectUnrelatedPrimaries();
         MissingSourceTemplateKeepsThePreviousGenderFallback();
+        EraLinksInheritCharacterBaseWithoutRepeatingEraCharacter();
         var cards = new[]
         {
             new CardsDB.CardInfo { id = 4993187, eraSourceLinks = new[] { 1320, 1335 } },
@@ -762,5 +763,60 @@ public sealed class EraRosterChecks
             UnityEngine.Object.DestroyImmediate(host);
             foreach (var actor in actors.Values) UnityEngine.Object.DestroyImmediate(actor);
         }
+    }
+
+    [Test]
+    public void EraLinksInheritCharacterBaseWithoutRepeatingEraCharacter()
+    {
+        var cards = new[]
+        {
+            new CardsDB.CardInfo { id = 9205573, eraCharacter = "era_duel_2075", eraGender = "Female" },
+            new CardsDB.CardInfo { id = 9205574, eraCharacter = "era_duel_2076", eraGender = "Female" },
+            new CardsDB.CardInfo { id = 62098216, eraLinks = new[] { 2075, 2076 }, eraGender = "Female" },
+            new CardsDB.CardInfo { id = 26077387, eraCharacter = "era_duel_2000", eraGender = "Female" },
+            new CardsDB.CardInfo { id = 37351133, eraCharacter = "era_duel_2001", eraGender = "Female" },
+            new CardsDB.CardInfo { id = 76072561, eraLinks = new[] { 2000, 2001 }, eraGender = "Female" },
+            new CardsDB.CardInfo { id = 69680031, eraCharacter = "era_duel_1881", eraGender = "Female" },
+            new CardsDB.CardInfo { id = 62849088, eraSourceLinks = new[] { 1881 }, eraGender = "Female" },
+            new CardsDB.CardInfo { id = 72270339, eraCharacter = "era_duel_1920", eraGender = "Female" },
+            new CardsDB.CardInfo { id = 59655, eraLinks = new[] { 1920 }, eraGender = "Female" }
+        };
+        EraDuelActors.Configure(cards);
+        var roster = new EraDuelRoster();
+        roster.Configure(cards);
+
+        Assert.AreEqual(2, roster.Count(62098216));
+        Assert.AreEqual("era_duel_2075", EraDuelActors.Character(2075));
+        Assert.AreEqual("era_duel_2076", EraDuelActors.Character(2076));
+        CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_2075"), 62098216);
+        CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_2076"), 62098216);
+
+        Assert.AreEqual(2, roster.Count(76072561));
+        Assert.AreEqual("era_duel_2000", EraDuelActors.Character(2000));
+        Assert.AreEqual("era_duel_2001", EraDuelActors.Character(2001));
+        CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_2000"), 76072561);
+        CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_2001"), 76072561);
+
+        Assert.AreEqual("era_duel_1881", EraDuelActors.Character(EraDuelActors.Identity(cards[7])));
+        CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_1881"), 62849088);
+
+        Assert.AreEqual("era_duel_1920", EraDuelActors.Character(EraDuelActors.Identity(cards[9])));
+        CollectionAssert.Contains(EraDuelActors.CardsOf("era_duel_1920"), 59655);
+
+        string root = System.IO.Directory.GetParent(Application.dataPath).FullName;
+        MistEra.Duels.Ocg.OcgLibrary.InitializeDefault(System.IO.Path.Combine(root, "Data"));
+        string ocgDir = System.IO.Path.Combine(root, "Mods", "OcgScripts", "Cards", "OCG");
+        string eraDir = System.IO.Path.Combine(root, "Mods", "OcgScriptsEra", "Cards", "ERAOCG_nsfw");
+        MistEra.Duels.Ocg.OcgLibrary.AddCatalogCards(MistEra.Duels.Ocg.OcgEraCards.ReadCatalogJson(System.IO.Path.Combine(ocgDir, "Dogmatika.json")));
+        MistEra.Duels.Ocg.OcgLibrary.AddCatalogCards(MistEra.Duels.Ocg.OcgEraCards.ReadCatalogJson(System.IO.Path.Combine(ocgDir, "Swordsoul.json")));
+        MistEra.Duels.Ocg.OcgLibrary.AddCatalogCards(MistEra.Duels.Ocg.OcgEraCards.ReadCatalogJson(System.IO.Path.Combine(ocgDir, "EvilTwin.json")));
+        MistEra.Duels.Ocg.OcgLibrary.AddCatalogCards(MistEra.Duels.Ocg.OcgEraCards.ReadCatalogJson(System.IO.Path.Combine(ocgDir, "SkyStriker.json")));
+        MistEra.Duels.Ocg.OcgLibrary.AddCatalogCards(MistEra.Duels.Ocg.OcgEraCards.ReadCatalogJson(System.IO.Path.Combine(ocgDir, "WhiteForestAzamina.json")));
+        MistEra.Duels.Ocg.OcgLibrary.AddCatalogCards(MistEra.Duels.Ocg.OcgEraCards.ReadCatalogJson(System.IO.Path.Combine(eraDir, "EraGoblin.json")));
+        var baseIds = MistEra.Duels.Ocg.OcgLibrary.AllCharacterBaseIds();
+        Assert.AreEqual("era_duel_1881", baseIds[62849088], "Iris Swordsoul inherits Fleurdelis baseID from eraSourceLinks");
+        Assert.AreEqual("era_duel_2075", baseIds[62098216], "Evil★Twins Ki-sikil & Lil-la inherits Ki-sikil baseID from eraLinks");
+        Assert.AreEqual("era_duel_2000", baseIds[76072561], "Sky Striker Ace = Zero inherits Raye baseID from eraLinks");
+        Assert.AreEqual("era_duel_1920", baseIds[59655], "Diabell's Goblin Bikers defaults to Diabellstar baseID from eraLinks");
     }
 }

@@ -1,0 +1,319 @@
+{
+  "Cards": {
+    "modules": {
+      "Swordsoul": {
+        "order": 823,
+        "data": [
+          {
+            "id": 5141117,
+            "ocgId": 5141117,
+            "category": 262148,
+            "name": "The Abyss Dragon Swordsoul",
+            "type": "Effect Monster",
+            "race": "Wyrm",
+            "attribute": "FIRE",
+            "atk": 3000,
+            "def": 2900,
+            "level": 8,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "abilities": []
+          },
+          {
+            "id": 14821890,
+            "ocgId": 14821890,
+            "eraocgId": 92130,
+            "category": 786435,
+            "name": "Swordsoul Blackout",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "generatedCards": [
+              14821891,
+              20001444
+            ],
+            "abilities": []
+          },
+          {
+            "id": 20001443,
+            "eraCharacter": "era_duel_1895",
+            "ocgId": 20001443,
+            "eraocgId": 1895,
+            "category": 537657600,
+            "name": "Swordsoul of Mo Ye",
+            "type": "Effect Monster",
+            "race": "Wyrm",
+            "attribute": "WATER",
+            "atk": 1700,
+            "def": 1800,
+            "level": 4,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "eraGender": "Female",
+            "generatedCards": [
+              20001444
+            ],
+            "abilities": []
+          },
+          {
+            "id": 20001444,
+            "ocgId": 20001444,
+            "alternateArt": [
+              14821891,
+              56495148,
+              78836196,
+              93490857,
+              99137267
+            ],
+            "name": "Swordsoul Token",
+            "type": "Token",
+            "race": "Wyrm",
+            "attribute": "WATER",
+            "atk": 0,
+            "def": 0,
+            "level": 4,
+            "tuner": true,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "abilities": []
+          },
+          {
+            "id": 29884951,
+            "ocgId": 29884951,
+            "category": 537133062,
+            "name": "Swordsoul Auspice Chunjun",
+            "type": "Effect Monster",
+            "race": "Wyrm",
+            "attribute": "EARTH",
+            "atk": 2400,
+            "def": 1800,
+            "level": 6,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "abilities": []
+          },
+          {
+            "id": 47710198,
+            "ocgId": 47710198,
+            "eraocgId": 50612,
+            "category": 4194564,
+            "name": "Swordsoul Sinister Sovereign - Qixing Longyuan",
+            "type": "Synchro Monster",
+            "race": "Wyrm",
+            "attribute": "FIRE",
+            "atk": 2900,
+            "def": 2300,
+            "level": 10,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 56465981,
+            "ocgId": 56465981,
+            "eraocgId": 61895,
+            "category": 512,
+            "name": "Swordsoul Emergence",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "abilities": []
+          },
+          {
+            "id": 56495147,
+            "ocgId": 56495147,
+            "eraocgId": 21310,
+            "category": 537657352,
+            "name": "Swordsoul of Taia",
+            "type": "Effect Monster",
+            "race": "Wyrm",
+            "attribute": "WIND",
+            "atk": 1800,
+            "def": 1500,
+            "level": 4,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "eraGender": "Male",
+            "generatedCards": [
+              20001444,
+              56495148
+            ],
+            "abilities": []
+          },
+          {
+            "id": 62849088,
+            "ocgId": 62849088,
+            "eraocgId": 11881,
+            "category": 262402,
+            "eraSourceLinks": [
+              1881
+            ],
+            "name": "The Iris Swordsoul",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "eraGender": "Female",
+            "abilities": []
+          },
+          {
+            "id": 69248256,
+            "ocgId": 69248256,
+            "eraocgId": 50610,
+            "category": 2147484164,
+            "name": "Swordsoul Grandmaster - Chixiao",
+            "type": "Synchro Monster",
+            "race": "Wyrm",
+            "attribute": "LIGHT",
+            "atk": 2800,
+            "def": 1000,
+            "level": 8,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 78836195,
+            "ocgId": 78836195,
+            "category": 794628,
+            "name": "Swordsoul Assessment",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "generatedCards": [
+              20001444,
+              78836196
+            ],
+            "abilities": []
+          },
+          {
+            "id": 83308376,
+            "ocgId": 83308376,
+            "category": 1028,
+            "name": "Swordsoul Punishment",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "abilities": []
+          },
+          {
+            "id": 93490856,
+            "ocgId": 93490856,
+            "eraocgId": 21311,
+            "category": 541589504,
+            "name": "Swordsoul Strategist Longyuan",
+            "type": "Effect Monster",
+            "race": "Wyrm",
+            "attribute": "FIRE",
+            "atk": 1200,
+            "def": 2300,
+            "level": 6,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "eraGender": "Male",
+            "generatedCards": [
+              20001444,
+              93490857
+            ],
+            "abilities": []
+          },
+          {
+            "id": 93850690,
+            "ocgId": 93850690,
+            "eraocgId": 61896,
+            "category": 262144,
+            "name": "Swordsoul Sacred Summit",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "abilities": []
+          },
+          {
+            "id": 96633955,
+            "ocgId": 96633955,
+            "eraocgId": 50611,
+            "category": 16785412,
+            "name": "Swordsoul Supreme Sovereign - Chengying",
+            "type": "Synchro Monster",
+            "race": "Wyrm",
+            "attribute": "WATER",
+            "atk": 3000,
+            "def": 3000,
+            "level": 10,
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Synchro"
+            },
+            "abilities": []
+          },
+          {
+            "id": 99137266,
+            "ocgId": 99137266,
+            "category": 524292,
+            "name": "Swordsoul Strife",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Swordsoul"
+            ],
+            "archetype": "Swordsoul",
+            "generatedCards": [
+              20001444,
+              99137267
+            ],
+            "abilities": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -95,6 +95,7 @@ SET_DIACTORUS=0x1e7          --獄徒 (official OCG Diactorus setcode)
 SET_MEDIUS=0x1e8             --メディウス (official OCG Medius setcode)
 SET_SEX_PATRON=0xe1a         --性獄神 (ERA Sex-Patron archetype)
 SET_SEX_PATRON_DUELIST=0xe1b --性獄神の決闘者 (ERA Sex-Patron Duelist archetype: 666, 42504)
+SET_SWORDSOUL=0x16b --相剑 (official OCG setcode)
 SET_MITSURUGI=0x1c3 --巳剑 (official OCG setcode)
 SET_KAIJU=0xd3 --坏兽 (official OCG setcode)
 SET_STEELSWARM=0x100a --侵入魔鬼 (official OCG setcode)
@@ -1572,6 +1573,8 @@ EFFECT_ERA_GENDER=0xe0e0
 ERA_FLAG_ORIGIN_CODE=0xe0e1
 ERA_FLAG_ART_HOST=0xe0f3 -- optional per-instance illustration group (QUERY_ERA_ART)
 ERA_FLAG_ORIGIN_OWNER=0xe0e2
+ERA_FLAG_ORIGIN_CODE_2=0xe0f5
+ERA_FLAG_ORIGIN_OWNER_2=0xe0f6
 --Flag set on a monster when a specific material summon event fired (eraOCG2 MZ_言発).
 ERA_FLAG_MAT_EVENT=0xe0e4
 
@@ -1594,14 +1597,39 @@ function Era.OriginOwner(c)
 	if c:GetFlagEffect(ERA_FLAG_ORIGIN_OWNER)>0 then return c:GetFlagEffectLabel(ERA_FLAG_ORIGIN_OWNER) end
 	return c:GetOwner()
 end
+function Era.OriginCode2(c)
+	if c:GetFlagEffect(ERA_FLAG_ORIGIN_CODE_2)>0 then return c:GetFlagEffectLabel(ERA_FLAG_ORIGIN_CODE_2) end
+	return 0
+end
+function Era.OriginOwner2(c)
+	if c:GetFlagEffect(ERA_FLAG_ORIGIN_OWNER_2)>0 then return c:GetFlagEffectLabel(ERA_FLAG_ORIGIN_OWNER_2) end
+	return c:GetOwner()
+end
+function Era.OriginCodes(c)
+	local list={Era.OriginCode(c)}
+	local c2=Era.OriginCode2(c)
+	if c2>0 and c2~=list[1] then list[2]=c2 end
+	return list
+end
 function Era.SetOrigin(c,code,owner,reset)
 	local r=reset or 0
-	-- Replacing the stored identity also ends a prior Soul Exchange.
+	-- Replacing the stored identity also ends a prior Soul Exchange and clears any secondary slot.
 	c:ResetFlagEffect(ERA_FLAG_SOUL_SWAPPED)
 	c:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE)
 	c:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER)
+	c:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE_2)
+	c:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER_2)
 	c:RegisterFlagEffect(ERA_FLAG_ORIGIN_CODE,r,EFFECT_FLAG_CANNOT_DISABLE,1,code)
 	c:RegisterFlagEffect(ERA_FLAG_ORIGIN_OWNER,r,EFFECT_FLAG_CANNOT_DISABLE,1,owner)
+end
+function Era.SetSecondaryOrigin(c,code,owner,reset)
+	local r=reset or 0
+	c:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE_2)
+	c:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER_2)
+	if code and code>0 then
+		c:RegisterFlagEffect(ERA_FLAG_ORIGIN_CODE_2,r,EFFECT_FLAG_CANNOT_DISABLE,1,code)
+		c:RegisterFlagEffect(ERA_FLAG_ORIGIN_OWNER_2,r,EFFECT_FLAG_CANNOT_DISABLE,1,owner or c:GetOwner())
+	end
 end
 function Era.HasCharacter(code)
 	return EraCharacterTable and EraCharacterTable[code]==true
@@ -2688,8 +2716,9 @@ function Era.IsEraCard(c)
 	if EraCardTable and (EraCardTable[c:GetOriginalCode()] or EraCardTable[Era.OriginCode(c)]) then
 		return true
 	end
+	--Note: SET_VIRTUOUS_MAIDEN is shared with pure OCG Dogmatika maidens (e.g. 60303688 Ecclesia) and is not E.R.A-only.
 	return c:IsSetCard(SET_SLAVE) or c:IsSetCard(SET_DOGMARRA)
-		or c:IsSetCard(SET_VIRTUOUS_MAIDEN) or c:IsSetCard(SET_BYSTIAL_HOST)
+		or c:IsSetCard(SET_BYSTIAL_HOST)
 		or c:IsSetCard(SET_CRYSISTER) or c:IsSetCard(SET_CATHARSISTER) or c:IsSetCard(SET_EVIL_SPIRIT)
 		or c:IsSetCard(SET_MAD_MACHINE) or c:IsSetCard(SET_MC) or c:IsSetCard(SET_A_SKY_STRIKER) or c:IsSetCard(SET_DOT_ZIN)
 		or c:IsSetCard(SET_INDECENTURION) or c:IsSetCard(SET_SHADDOLL_ERA) or c:IsSetCard(SET_SEX_PATRON)
@@ -2752,9 +2781,23 @@ local function matHasChar(c,baseId,fallbackCodes,corrupted)
 	if not c then return false end
 	if corrupted==true and not Era.IsEraCard(c) then return false end
 	if corrupted==false and Era.IsEraCard(c) then return false end
-	local bid=matBaseId(c)
-	if bid then return bid==baseId end
-	return fallbackCodes and matHasCode(c,fallbackCodes) or false
+	local tbl=EraCharacterBaseTable
+	local c2=Era.OriginCode2(c)
+	if tbl then
+		local bid=matBaseId(c)
+		if bid==baseId then return true end
+		if c2>0 and tbl[c2]==baseId then return true end
+		if bid then return false end
+	end
+	if fallbackCodes then
+		if matHasCode(c,fallbackCodes) then return true end
+		if c2>0 then
+			for _,id in ipairs(fallbackCodes) do
+				if c2==id then return true end
+			end
+		end
+	end
+	return false
 end
 
 local function matFindChar(mg,baseId,fallbackCodes,corrupted)
@@ -2968,21 +3011,104 @@ local function checkMaterialEventForCard(sc)
 	end
 end
 
---Sky Striker Ace Link-1 (Kagari, Shizuku, Hayate, Kaina, Amatsu) and Link-2 Zeke pilot inheritance.
+--Sky Striker Ace Link-1 (Kagari, Shizuku, Hayate, Kaina, Amatsu), Link-2 Zeke,
+--Diabell's Goblin Bikers (59655, default Diabellstar 72270339), and Exosisters Magnifica (59242457, up to 2 female materials).
 local SKY_STRIKER_L1={[63288573]=true,[90673288]=true,[8491308]=true,[12421694]=true,[25072579]=true}
 local SKY_STRIKER_ZEKE=75147529
 local SKY_STRIKER_RAYE=26077387
 local SKY_STRIKER_ROZE=37351133
+local DIABELL_RIDERS=59655
+local DIABELLSTAR_DEFAULT=72270339
+local EXOSISTER_MAGNIFICA=59242457
 
 local function applyPilotInheritance(sc)
-	if not sc or not sc:IsFaceup() or not sc:IsSummonType(SUMMON_TYPE_LINK) then return end
+	if not sc or not sc:IsFaceup() then return end
 	local orig=sc:GetOriginalCode()
+	--Exosisters Magnifica (59242457): hold up to 2 distinct female character materials without altering its card name.
+	if orig==EXOSISTER_MAGNIFICA then
+		if not sc:IsSummonType(SUMMON_TYPE_XYZ) then return end
+		sc:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE)
+		sc:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER)
+		sc:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE_2)
+		sc:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER_2)
+		local mg=sc:GetMaterial()
+		if not mg or #mg==0 then mg=sc:GetOverlayGroup() end
+		if not mg or #mg==0 then return end
+		local held,seen={},{}
+		local tbl=EraCharacterBaseTable
+		for mc in aux.Next(mg) do
+			if Era.IsFemale(mc) then
+				local owner=Era.OriginOwner(mc)
+				for _,code in ipairs(Era.OriginCodes(mc)) do
+					if Era.HasCharacter(code) then
+						local key=(tbl and tbl[code]) or code
+						if not seen[key] then
+							seen[key]=true
+							held[#held+1]={code,owner}
+							if #held==2 then break end
+						end
+					end
+				end
+				if #held==2 then break end
+			end
+		end
+		if #held>=1 then
+			Era.SetOrigin(sc,held[1][1],held[1][2],0)
+			if #held>=2 then
+				Era.SetSecondaryOrigin(sc,held[2][1],held[2][2],0)
+			end
+		end
+		return
+	end
+	--Diabell's Goblin Bikers (59655): standard Xyz Summon binds to its female character material (preferring Diabell), defaulting to Diabellstar.
+	--Alt Xyz Summon (c59655.spop) has empty GetMaterial() here and applies Era.SetStoredCharacter immediately afterward.
+	if orig==DIABELL_RIDERS then
+		if not sc:IsSummonType(SUMMON_TYPE_XYZ) then return end
+		sc:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE)
+		sc:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER)
+		sc:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE_2)
+		sc:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER_2)
+		sc:ResetEffect(EFFECT_CHANGE_CODE,RESET_CODE)
+		local mg=sc:GetMaterial()
+		if not mg or #mg==0 then mg=sc:GetOverlayGroup() end
+		if not mg or #mg==0 then return end
+		local pOwner,pCode=nil,nil
+		for mc in aux.Next(mg) do
+			if Era.IsFemale(mc) then
+				local code=Era.OriginCode(mc)
+				if Era.HasCharacter(code) then
+					if mc:IsSetCard(SET_DIABELL) then
+						pOwner,pCode=Era.OriginOwner(mc),code
+						break
+					elseif not pCode then
+						pOwner,pCode=Era.OriginOwner(mc),code
+					end
+				end
+			end
+		end
+		if not pCode then return end
+		Era.SetOrigin(sc,pCode,pOwner,0)
+		if pCode~=DIABELLSTAR_DEFAULT then
+			local eCode=Effect.CreateEffect(sc)
+			eCode:SetType(EFFECT_TYPE_SINGLE)
+			eCode:SetProperty(EFFECT_FLAG_SINGLE_RANGE+EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+			eCode:SetCode(EFFECT_CHANGE_CODE)
+			eCode:SetRange(LOCATION_MZONE)
+			eCode:SetValue(pCode)
+			eCode:SetReset(RESET_EVENT+RESETS_STANDARD)
+			sc:RegisterEffect(eCode,true)
+		end
+		return
+	end
+	if not sc:IsSummonType(SUMMON_TYPE_LINK) then return end
 	local isL1=SKY_STRIKER_L1[orig]==true
 	local isZeke=(orig==SKY_STRIKER_ZEKE)
 	if not isL1 and not isZeke then return end
 	--Clear any stale pilot flags from a previous summon of this card
 	sc:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE)
 	sc:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER)
+	sc:ResetFlagEffect(ERA_FLAG_ORIGIN_CODE_2)
+	sc:ResetFlagEffect(ERA_FLAG_ORIGIN_OWNER_2)
 	local mg=sc:GetMaterial()
 	if not mg or #mg==0 then return end
 	local pOwner,pCode=nil,nil

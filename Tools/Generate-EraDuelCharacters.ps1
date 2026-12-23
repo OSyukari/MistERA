@@ -629,7 +629,9 @@ foreach ($pair in $characterCards.GetEnumerator()) {
 
 $templatePaths = @($changes.Keys)
 # Attach only the primary character. Secondary numbers get their own definition, never
-# a second eraCharacter property on the same card. Plan each file before any writes.
+# a second eraCharacter property on the same card. Linked cards (eraLinks / eraSourceLinks)
+# inherit from the canonical card that declares eraCharacter for that character/identity.
+# Plan each file before any writes.
 if (!$RefreshPortraitsOnly) {
     $missing = [Collections.Generic.SortedSet[int]]::new()
     foreach ($entry in $allCards) {
@@ -646,7 +648,13 @@ if (!$RefreshPortraitsOnly) {
             $diagnostics.Add("card $($card.id) already shares identity with $($attached[$entry.Identity]), skipping $($characterOf[$n])")
             continue
         }
+        $hasLinks = (@($card['eraLinks'] | Where-Object { $_ -gt 0 }).Count -gt 0) -or ($entry.SourceSlots.Count -gt 0)
+        if ($hasLinks -and ($attached.ContainsKey($entry.Identity) -or $named.ContainsKey($n))) {
+            continue
+        }
         $entry.Fields['eraCharacter'] = $characterOf[$n]
+        $attached[$entry.Identity] = $characterOf[$n]
+        $named[$n] = $characterOf[$n]
         $cardLinks.Add(@{ Path = $entry.File; Id = [int]$card.id; BaseId = $characterOf[$n] })
     }
     if ($missing.Count) { $diagnostics.Add("No generated character for source links: $($missing -join ', ')") }

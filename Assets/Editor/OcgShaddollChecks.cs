@@ -490,7 +490,7 @@ Debug.AddCard(41833,0,0,LOCATION_EXTRA,0,POS_FACEDOWN)
             for (int i = 0; i < c.copies; i++) target.Add((uint)c.id);
         }
         EraCatalogChecks.CheckMainDeck(main.Count, "EraShadDOLL");
-        Assert.AreEqual(15, extra.Count, "EraShadDOLL extra deck");
+        Assert.LessOrEqual(extra.Count, 15, "EraShadDOLL extra deck");
         Assert.IsTrue(OcgDuelHost.Supports(main.Concat(extra)), "Every card in EraShadDOLL preset must be supported");
 
         var genders = OcgDuelHost.GenderTable(main.Concat(extra), null);

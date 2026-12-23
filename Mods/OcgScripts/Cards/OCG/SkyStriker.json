@@ -582,6 +582,10 @@
             "id": 76072561,
             "ocgId": 76072561,
             "eraocgId": 42008,
+            "eraLinks": [
+              2000,
+              2001
+            ],
             "category": 263680,
             "references": {
               "cards": [

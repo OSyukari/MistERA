@@ -5,6 +5,7 @@ using MistEra.Duels;
 using MistEra.Duels.Ocg;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public static class OcgPlaybackStateChecks
 {
@@ -46,7 +47,42 @@ public static class OcgPlaybackStateChecks
                 "An explicitly public draw does not turn an opponent hand permanently face up.");
             int second = Slot(1);
             Assert.AreNotEqual(Slot(0), second);
+            // Press on a visible copy during playback. The tile moves before release and
+            // may be reused for a different copy after the host has caught up.
+            instance.SetActive(true);
+            var tile = new GameObject("Playback card", typeof(RectTransform));
+            tile.transform.SetParent(board.transform, false);
+            var pointerType = type.GetNestedType("CardPointer", BindingFlags.NonPublic);
+            var pointer = tile.AddComponent(pointerType);
+            pointerType.GetField("board", flags).SetValue(pointer, board);
+            var selected = type.GetField("previewSlot", flags);
+            var printed = type.GetField("previewCard", flags);
+            var playing = type.GetField("playbackHost", flags);
+            var firstCopy = Slot(0);
+            int submissions = 0;
+            pointerType.GetField("boardSlot", flags).SetValue(pointer, firstCopy);
+            pointerType.GetField("click").SetValue(pointer, (Action)(() => submissions++));
+            pointerType.GetField("inspect").SetValue(pointer, (Action)(() =>
+            {
+                selected.SetValue(board, firstCopy);
+                printed.SetValue(board, new CardsDB.CardInfo { id = (int)blue });
+            }));
+            var press = new PointerEventData(null) { button = PointerEventData.InputButton.Left };
+            playing.SetValue(board, host);
+            ((IPointerDownHandler)pointer).OnPointerDown(press);
+            Assert.AreEqual(firstCopy, selected.GetValue(board));
+            Assert.IsTrue(board.cardInfo.IsExpanded);
             Move(hand, a);
+            ((IPointerExitHandler)pointer).OnPointerExit(press);
+            playing.SetValue(board, null);
+            pointerType.GetField("boardSlot", flags).SetValue(pointer, second);
+            ((IPointerClickHandler)pointer).OnPointerClick(press);
+            Assert.Zero(submissions);
+            Assert.AreEqual(firstCopy, selected.GetValue(board));
+            Assert.IsFalse(board.cardInfo.IsExpanded);
+            long Key(OcgCardRef c) => ((long)c.Controller << 40) | ((long)(c.Location & ~OcgLocation.Overlay) << 24)
+                | ((long)c.Sequence << 8) | ((c.Location & OcgLocation.Overlay) == 0 ? 0L : c.Position + 1L);
+            Assert.AreEqual(Key(a), Call("PlaybackPreviewKey"));
             Assert.AreEqual(second, Slot(0), "Only the selected copy left the hand.");
             Assert.AreEqual(blue, Code(a));
             Apply(new OcgLogEntry { Kind = OcgMsg.ShuffleHand, Seat = 0, Cards = new[] { maxx, blue } });
@@ -65,18 +101,25 @@ public static class OcgPlaybackStateChecks
             Apply(new OcgLogEntry { Kind = OcgMsg.Swap, From = a, To = b });
             Assert.AreEqual(maxx, Code(a));
             Assert.AreEqual(blue, Code(b));
+            Assert.AreEqual(Key(b), Call("PlaybackPreviewKey"), "Selection follows the copy across control changes");
+            selected.SetValue(board, second);
             Assert.AreEqual(0u, Code(material));
             material.Sequence = b.Sequence;
             material.Controller = b.Controller;
             Assert.AreEqual(blue, Code(material), "Material follows its host across a control change.");
+            Assert.AreEqual(Key(material), Call("PlaybackPreviewKey"));
             var grave = new OcgCardRef { Location = OcgLocation.Grave, Code = blue };
             Move(material, grave);
             Assert.AreEqual(blue, Code(grave));
+            Assert.AreEqual(Key(grave), Call("PlaybackPreviewKey"));
             Assert.AreEqual(0u, Code(material));
             var set = b;
+            selected.SetValue(board, firstCopy);
             set.Position = OcgPosition.FaceDownDefense;
             Apply(new OcgLogEntry { Kind = OcgMsg.PosChange, From = b, To = set });
             Assert.AreEqual(0u, Code(set));
+            Assert.AreEqual(-1L, Call("PlaybackPreviewKey"));
+            Assert.AreEqual((int)blue, ((CardsDB.CardInfo)printed.GetValue(board)).id);
             var pending = (System.Collections.Generic.HashSet<int>)type.GetField("pendingPileArrivals", flags).GetValue(board);
             var mask = type.GetMethod("MaskDestination", BindingFlags.NonPublic | BindingFlags.Static);
             Assert.AreEqual(true, mask.Invoke(null, new object[] { DuelCardAnimator.Kind.Shuffle, OcgLocation.Hand, true }),
@@ -190,10 +233,69 @@ public static class OcgPlaybackStateChecks
             Assert.AreEqual((-1, CardZone.Monster, 6), anchor.Invoke(null, new object[] { b }));
             b.Location = OcgLocation.SZone;
             Assert.AreEqual((1, CardZone.BackRow, -1), anchor.Invoke(null, new object[] { b }));
+            Call("BeginOpeningPlaybackState", host);
+            Draw(0, blue);
+            Draw(0, blue);
+            Assert.AreEqual(false, Call("UniquePlaybackHandCopy", Slot(0)));
+            selected.SetValue(board, Slot(0));
+            Apply(new OcgLogEntry { Kind = OcgMsg.ShuffleHand, Seat = 0, Cards = new[] { blue, blue } });
+            Assert.AreEqual(-1, selected.GetValue(board), "Shuffled identical copies cannot be distinguished");
+            selected.SetValue(board, Slot(1));
+            var secondHand = hand;
+            secondHand.Sequence = 1;
+            // Raycast the actual face on the animation layer and dispatch a press through
+            // its hierarchy. No command or underlying tile is needed to inspect a flight.
+            playing.SetValue(board, host);
+            board.animationLayer.gameObject.SetActive(true);
+            var anchors = (System.Collections.IDictionary)type.GetField("playbackAnchors", flags).GetValue(board);
+            anchors[(0, CardZone.Monster, 0)] = (RectTransform)tile.transform;
+            anchors[(0, CardZone.Hand, 1)] = (RectTransform)tile.transform;
+            Call("TakeFlight", DuelCardAnimator.Kind.Activate, secondHand, secondHand, blue, blue, 1f, false);
+            var flights = (System.Collections.IList)type.GetField("flights", flags).GetValue(board);
+            var flight = flights[0];
+            var view = (DuelCardView)flight.GetType().GetField("view", flags).GetValue(flight);
+            var plate = (UnityEngine.UI.Image)typeof(DuelCardView).GetField("plate", flags).GetValue(view);
+            Assert.IsTrue(plate.isActiveAndEnabled && plate.raycastTarget);
+            press.position = RectTransformUtility.WorldToScreenPoint(null, plate.rectTransform.position);
+            Assert.IsTrue(plate.Raycast(press.position, null), "Animation canvas must permit inspection");
+            selected.SetValue(board, -1);
+            Assert.IsNotNull(ExecuteEvents.ExecuteHierarchy(plate.gameObject, press, ExecuteEvents.pointerDownHandler));
+            Assert.AreEqual(Slot(1), selected.GetValue(board));
+            Call("ReleaseFlights");
+            playing.SetValue(board, null);
+            var skipped = new System.Collections.Generic.List<OcgLogEntry> {
+                new() { Kind = OcgMsg.Move, From = secondHand, To = grave }
+            };
+            Call("FollowSkippedMoves", skipped, 0, skipped.Count, 0);
             Call("EndPlaybackState");
+            Assert.AreEqual(Key(grave), type.GetField("pendingPreviewKey", flags).GetValue(board));
             Assert.IsNull(snapshot.GetValue(board), "Reopen must redraw from the authoritative host.");
             Assert.AreEqual(0, Call("PlaybackHandCount", 1));
             Assert.AreEqual(0, host.Replies.Count, "Presentation never advances the duel.");
+
+            // A newly queried board numbers slots independently. Rebind by the final
+            // address even when the first card in the hand has the very same ID.
+            uint[] copies = { blue, blue, blue, blue };
+            using var settled = new OcgDuelHost(38, new[] { copies, copies },
+                new[] { Array.Empty<uint>(), Array.Empty<uint>() }, 1, false, false, startHand: 2);
+            settled.Step();
+            Call("BuildOcgSnapshot", settled);
+            Assert.IsNull(printed.GetValue(board), "Changing matches clears the preview");
+            Call("BeginPlaybackState");
+            int liveSecond = Slot(1);
+            Assert.GreaterOrEqual(liveSecond, 0);
+            Call("PreviewBoardSlot", liveSecond);
+            Call("EndPlaybackState");
+            selected.SetValue(board, 999); // obsolete playback slot
+            Call("BuildOcgSnapshot", settled);
+            Assert.AreEqual(liveSecond, selected.GetValue(board));
+            Assert.AreEqual((int)blue, ((CardsDB.CardInfo)printed.GetValue(board)).id);
+            Call("BeginPlaybackState");
+            Move(secondHand, grave);
+            Call("EndPlaybackState");
+            Call("BuildOcgSnapshot", settled);
+            Assert.AreEqual(-1, selected.GetValue(board), "A missing destination must not select another copy");
+            Assert.AreEqual((int)blue, ((CardsDB.CardInfo)printed.GetValue(board)).id);
         }
         finally { UnityEngine.Object.DestroyImmediate(instance); }
     }

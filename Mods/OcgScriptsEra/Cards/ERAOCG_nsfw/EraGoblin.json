@@ -680,6 +680,9 @@
           },
           {
             "id": 59655,
+            "eraLinks": [
+              1920
+            ],
             "eraOutfitTags": ["goblin_rider"],
             "eraocgId": 59655,
             "references": {

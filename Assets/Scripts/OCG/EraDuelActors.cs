@@ -32,9 +32,9 @@ namespace MistEra.Duels
             var bases = scr_System_Serializer.current?.MasterList?.Character_Bases;
             foreach (var card in cards)
             {
-                var source = card.CompatibleSourceLinks();
-                if (source == null) continue;
-                foreach (int link in source)
+                var links = card.LinkedIdentities();
+                if (links == null) continue;
+                foreach (int link in links)
                 {
                     if (link <= 0 || byIdentity.ContainsKey(link)) continue;
                     if (!declared.TryGetValue(link, out var template))

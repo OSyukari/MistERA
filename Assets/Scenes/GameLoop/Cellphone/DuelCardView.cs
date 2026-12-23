@@ -83,6 +83,13 @@ public sealed class DuelCardView : MonoBehaviour
     internal prefab_DuelCardView Prefab => prefab;
     internal Image Art => art;
     internal CardsDB.CardInfo BoundCard => boundCard;
+
+    // Moving cards have no board tile behind their artwork. The back intercepts
+    // presses too, so a concealed flight never selects a card underneath it.
+    internal void EnableFlightRaycasts()
+    {
+        plate.raycastTarget = sleeve.raycastTarget = defaultSleeve.raycastTarget = true;
+    }
     internal DuelArtwork Artwork { get; set; }
     bool showingPortrait;
     bool showingNoArtName;

@@ -781,6 +781,10 @@
             "ocgId": 62098216,
             "category": 270344,
             "eraGender": "Female",
+            "eraLinks": [
+              2075,
+              2076
+            ],
             "name": "Evil★Twins Ki-sikil & Lil-la",
             "type": "Effect Monster",
             "archetype": "Evil",

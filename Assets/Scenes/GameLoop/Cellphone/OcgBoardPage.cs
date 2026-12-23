@@ -141,7 +141,8 @@ public abstract partial class scr_Menu_DuelCanvas
                     scale = c.scale,
                     tuner = c.tuner,
                     hasCharacter = !string.IsNullOrEmpty(c.eraCharacter) || c.eraLinks?.Length > 0 || c.CompatibleSourceLinks() != null,
-                    characterBaseId = c.eraCharacter
+                    characterBaseId = !string.IsNullOrEmpty(c.eraCharacter) ? c.eraCharacter : EraDuelActors.Character(EraDuelActors.Identity(c)),
+                    primaryLink = EraDuelActors.Identity(c)
                 });
             }
             OcgLibrary.AddCatalogCards(rows);
@@ -619,7 +620,7 @@ public abstract partial class scr_Menu_DuelCanvas
         info = null;
         hints = null;
         liveGender = null;
-        if (!OcgMatch || !liveBoard || slot < 0 || slot >= ocgSlotMeta.Count ||
+        if (playbackHost != null || !OcgMatch || !liveBoard || slot < 0 || slot >= ocgSlotMeta.Count ||
             boardSnapshot == null || slot >= boardSnapshot.Length || boardSnapshot[slot].card == null)
             return false;
         var meta = ocgSlotMeta[slot];
@@ -676,6 +677,18 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void BuildOcgSnapshot(OcgDuelHost host)
     {
+        if (ocgBoardHost != host)
+        {
+            pendingPreviewKey = -1;
+            if (previewCard != null) Preview(null, null);
+            ocgBoardHost = host;
+        }
+        else if (boardSnapshot != null && previewSlot >= 0)
+        {
+            // A refresh without a movement journal can retain the last visible address.
+            foreach (var pair in ocgSlots)
+                if (pair.Value == previewSlot) { pendingPreviewKey = pair.Key; break; }
+        }
         var list = new List<BoardCard>();
         var infos = new List<OcgCardInfo>();      // per slot (null for Xyz materials), valid during this build only
         var equips = new List<(int slot, uint target)>();
@@ -801,6 +814,9 @@ public abstract partial class scr_Menu_DuelCanvas
             }
         }
         boardSnapshot = list.ToArray();
+        if (previewCard != null)
+            RefreshBoardPreview(ocgSlots.TryGetValue(pendingPreviewKey, out int restoredSlot) ? restoredSlot : -1);
+        pendingPreviewKey = -1;
     }
 
     private static int OcgPhaseStage(int phase)
@@ -1133,9 +1149,15 @@ public abstract partial class scr_Menu_DuelCanvas
         BindButton(board.phaseRow, board.openPhase, phase, changePhase, phase);
     }
 
+    private static string OcgPickCommand(OcgPrompt prompt, int index)
+    {
+        if (prompt.Kind != OcgPromptKind.SelectUnselect) return null;
+        return index < prompt.Cards.Count ? "select_card" : "unselect_card";
+    }
+
     private static int OcgPickNumber(OcgPrompt prompt, int index, List<int> localPicks)
     {
-        // Select/unselect replies immediately. The next prompt lists selected cards after candidates.
+        // The engine tracks confirmed picks. The next prompt lists selected cards after candidates.
         if (prompt.Kind == OcgPromptKind.SelectUnselect)
             return index < prompt.Cards.Count ? 0 : index - prompt.Cards.Count + 1;
         return localPicks.IndexOf(index) + 1;
@@ -1167,14 +1189,12 @@ public abstract partial class scr_Menu_DuelCanvas
         if (changed)
         {
             if (boardSnapshot != null) cardPage.GetComponent<scr_Canvas_tooltipHandler>().NotifyExit();
-            ocgBoardHost = host;
             ocgBoardVersion = version;
             ClearBoardFocus();
-            Preview(null, null);
             menuPoint = null;
+            artwork.BeginPage();
             BuildOcgSnapshot(host);
             popupOnly = false;
-            artwork.BeginPage();
         }
         var cards = boardSnapshot;
         bool human = !presenting && !Session.TouchSuspended && host.AwaitingHuman;
@@ -1359,7 +1379,13 @@ public abstract partial class scr_Menu_DuelCanvas
         void Pick(int slot)
         {
             if (!pickSlots.TryGetValue(slot, out int index)) return;
-            if (p.Kind == OcgPromptKind.SelectUnselect) { SendOcgReply(p.Pick(index)); return; }
+            if (OcgPickCommand(p, index) != null)
+            {
+                boardFocus = slot;
+                ocgCommandOverPile = false;
+                Show(BoardWindow.Command);
+                return;
+            }
             if (!ocgPicks.Remove(index))
             {
                 if (p.Kind == OcgPromptKind.SelectCard && ocgPicks.Count >= p.Max) return;
@@ -1541,6 +1567,8 @@ public abstract partial class scr_Menu_DuelCanvas
             void Click()
             {
                 if (ocgDebugPlacing) return;
+                // A known set card has a concealed tile, so it has no face-up inspection callback.
+                if (known && item.set && (placing || picking)) PreviewBoardSlot(slot);
                 if (placing) { if (destination != null) Place(destination.Value); return; }
                 if (picking) { if (legal) Pick(slot); return; }
                 MenuAt(slot);
@@ -1759,7 +1787,10 @@ public abstract partial class scr_Menu_DuelCanvas
         // ---- windows ----
         var dismiss = board.commandMenu.dismissOverlay.gameObject;
         var pointer = dismiss.GetComponent<CardPointer>();
-        if (boardWindow == BoardWindow.Command && !commands.ContainsKey(boardFocus))
+        int pickIndex = -1;
+        string pickCommand = boardWindow == BoardWindow.Command && picking && pickSlots.TryGetValue(boardFocus, out pickIndex)
+            ? OcgPickCommand(p, pickIndex) : null;
+        if (boardWindow == BoardWindow.Command && pickCommand == null && !commands.ContainsKey(boardFocus))
         {
             boardWindow = ocgCommandOverPile ? BoardWindow.Pile : BoardWindow.None;
             boardFocus = -1;
@@ -1888,8 +1919,11 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             int source = OcgSlot(host, p.Card);
             var sourceCard = OcgCard(p.Card.Code);
-            if (source >= 0 && cards[source].card != null) PreviewBoardSlot(source);
-            else if (sourceCard != null) Preview(sourceCard, CardActor(sourceCard), OcgCardName(p.Card.Code));
+            if (previewCard == null)
+            {
+                if (source >= 0 && cards[source].card != null) PreviewBoardSlot(source);
+                else if (sourceCard != null) Preview(sourceCard, CardActor(sourceCard), OcgCardName(p.Card.Code));
+            }
             if (p.Card.Code != 0) BindLabel(cmdMenu.closeInfoRow, cmdMenu.title, OcgCardName(p.Card.Code));
             AddRow(cmdMenu.commandsContent, prompt);
             foreach (var (label, reply) in positions)
@@ -1916,8 +1950,11 @@ public abstract partial class scr_Menu_DuelCanvas
                 BindLabel(cmdMenu.closeInfoRow, cmdMenu.title, cards[boardFocus].name);
             }
             else AddRow(cmdMenu.commandsContent, BoardLabel("Hidden"));
-            foreach (var (label, reply, tip) in commands[boardFocus])
-                AddRow(cmdMenu.commandsContent, label, () => SendOcgReply(reply), tip);
+            if (pickCommand != null)
+                AddRow(cmdMenu.commandsContent, CoreLabel(pickCommand), () => SendOcgReply(p.Pick(pickIndex)));
+            else
+                foreach (var (label, reply, tip) in commands[boardFocus])
+                    AddRow(cmdMenu.commandsContent, label, () => SendOcgReply(reply), tip);
             cmdMenu.FitMatchCommands(board.decision.titleRow, board.cardInfo.cardInfoRoot, menuPoint);
             // The pile behind the menu is redrawn below.
             if (!overPile) return;

@@ -9,6 +9,38 @@ public abstract partial class scr_Menu_DuelCanvas
     // Parallel to the displayed snapshot only. Event controllers already use table seats.
     // Preserve slot indices (including those of duplicate copies) while pile sequences shift.
     private readonly List<OcgCardRef> playbackRefs = new List<OcgCardRef>();
+    // The journal keeps a stable slot during playback. The next live snapshot uses a new
+    // slot order, so cross that boundary by final table address, never by card name or ID.
+    private long pendingPreviewKey = -1;
+
+    private void RefreshBoardPreview(int slot)
+    {
+        if (previewCard == null) return;
+        if ((uint)slot < (uint)boardSnapshot.Length && boardSnapshot[slot].card?.id == previewCard.id)
+        {
+            var item = boardSnapshot[slot];
+            Preview(item.card, OcgBoardActor(item), item.name, slot, refresh: true);
+        }
+        else Preview(previewCard, CardActor(previewCard), refresh: true);
+    }
+
+    private long PlaybackPreviewKey()
+    {
+        if ((uint)previewSlot >= (uint)playbackRefs.Count) return -1;
+        var c = playbackRefs[previewSlot];
+        if (c.Location == 0 || c.Code == 0 || c.Code != previewCard?.id) return -1;
+        return (c.Location & OcgLocation.Overlay) != 0
+            ? OcgKey(c.Controller, c.Location & ~OcgLocation.Overlay, c.Sequence, c.Position)
+            : OcgKey(c.Controller, c.Location, c.Sequence);
+    }
+
+    private void DetachPlaybackPreview(int slot)
+    {
+        if (previewSlot < 0 || previewSlot != slot) return;
+        // Never allow a recycled token slot or a later reveal to retarget a hidden copy.
+        if (playbackHost != null) RefreshBoardPreview(-1);
+        else previewSlot = -1;
+    }
 
     private static (int seat, CardZone zone, int column) PlaybackAnchor(OcgCardRef card)
     {
@@ -61,7 +93,10 @@ public abstract partial class scr_Menu_DuelCanvas
                 Position = attached ? (byte)meta.sequence : meta.position };
             // A just-answered picker can have temporarily exposed private choices.
             if (!PlaybackFaceVisible(address))
+            {
                 ConcealPlaybackCard(ref item);
+                if (previewSlot == i) previewSlot = -1;
+            }
             else if (item.card != null) address.Code = (uint)item.card.id;
             playbackRefs.Add(address);
         }
@@ -69,6 +104,7 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private void EndPlaybackState()
     {
+        pendingPreviewKey = PlaybackPreviewKey();
         playbackRefs.Clear();
         boardSnapshot = null;
     }
@@ -119,6 +155,18 @@ public abstract partial class scr_Menu_DuelCanvas
 
     private int PlaybackHandCount(int seat) => PlaybackCount(seat, OcgLocation.Hand);
 
+    private bool UniquePlaybackHandCopy(int slot)
+    {
+        var card = playbackRefs[slot];
+        for (int i = 0; i < playbackRefs.Count; i++)
+        {
+            var other = playbackRefs[i];
+            if (i != slot && other.Controller == card.Controller && other.Location == OcgLocation.Hand &&
+                other.Code == card.Code) return false;
+        }
+        return true;
+    }
+
     private int PlaybackCount(int seat, byte location)
     {
         int count = 0;
@@ -142,6 +190,11 @@ public abstract partial class scr_Menu_DuelCanvas
             case OcgMsg.PosChange:
                 break;
             case OcgMsg.ShuffleHand:
+                if ((uint)previewSlot < (uint)playbackRefs.Count &&
+                    playbackRefs[previewSlot].Controller == entry.Seat && playbackRefs[previewSlot].Location == OcgLocation.Hand)
+                {
+                    if (entry.Cards == null || !UniquePlaybackHandCopy(previewSlot)) DetachPlaybackPreview(previewSlot);
+                }
                 if (entry.Seat != OcgViewer || entry.Cards == null) return;
                 // Keep each physical copy in its slot. Swap sequence numbers into the
                 // shuffled order, matching only against the not-yet-placed suffix.
@@ -195,6 +248,11 @@ public abstract partial class scr_Menu_DuelCanvas
                     else continue;
                     PutPlaybackCard(i, c);
                 }
+                return;
+            case OcgMsg.ShuffleExtra:
+                if ((uint)previewSlot < (uint)playbackRefs.Count &&
+                    playbackRefs[previewSlot].Controller == entry.Seat && playbackRefs[previewSlot].Location == OcgLocation.Extra)
+                    DetachPlaybackPreview(previewSlot);
                 return;
             default: return;
         }
@@ -289,6 +347,7 @@ public abstract partial class scr_Menu_DuelCanvas
             }
         }
         playbackRefs[slot] = to;
+        if (to.Code == 0 || to.Location == 0 || to.Code != previewCard?.id) DetachPlaybackPreview(slot);
         if (item.materials > 0) MovePlaybackMaterials(slot, to);
     }
 
