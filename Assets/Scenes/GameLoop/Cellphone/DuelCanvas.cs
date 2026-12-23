@@ -626,6 +626,8 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         if (!refresh && previewCard == card && actor == previewActor && previewName == nameOverride && previewSlot == slot &&
             previewArtKey == artKey) return;
+        if (liveBoard && (previewSlot != slot || previewCard != card || previewActor != actor || previewName != nameOverride))
+            BoardCanvas.cardInfo.SetOriginalAvailable(false, null);
         previewArtKey = artKey;
         previewArtRead = readArt;
         previewArtWrite = writeArt;
@@ -724,7 +726,15 @@ public abstract partial class scr_Menu_DuelCanvas
         string primary = nameOverride ?? DuelNames.Card(card);
         string alt = nameOverride == null ? DuelNames.AlternateName(card) : string.Empty;
         string title = !string.IsNullOrEmpty(alt) && alt != primary ? primary + " (" + alt + ")" : primary;
-        return title + (card.id > 0 ? "  ·  #" + card.id : "");
+        return title;
+    }
+
+    private static string CardIds(Card card)
+    {
+        if (card.ocgId > 0 && card.eraocgId > 0)
+            return BuilderText("card_ids", card.ocgId, card.eraocgId);
+        int id = card.ocgId > 0 ? card.ocgId : card.eraocgId > 0 ? card.eraocgId : card.id;
+        return id > 0 ? id.ToString(System.Globalization.CultureInfo.InvariantCulture) : null;
     }
 
     private static string FormatLiveStat(int current, int printed)
@@ -814,25 +824,43 @@ public abstract partial class scr_Menu_DuelCanvas
             "   ATK " + card.atk + (card.linkRating > 0 ? "" : "   DEF " + card.def);
     }
 
-    private string CardActorNames(Card card, MistEra.Duels.Ocg.OcgCardInfo liveInfo)
+    private void DrawLinkedCharacters(DuelCardDetails.ListSlot slot, Card card, MistEra.Duels.Ocg.OcgCardInfo liveInfo)
     {
-        if (card == null) return null;
-        var names = new List<string>();
-        void AddName(string name)
+        ClearRows(slot.rows);
+        slot.root.SetActive(false);
+        if (card == null) return;
+        // Distinct actors can share a generic base template and even the same display name.
+        var shown = new HashSet<(Character_Trainable actor, int identity)>();
+        void AddName(string name, string id, Character_Trainable actor, int identity)
         {
-            if (!string.IsNullOrWhiteSpace(name) && !names.Contains(name)) names.Add(name);
+            if (string.IsNullOrWhiteSpace(name) || !shown.Add((actor, identity))) return;
+            if (shown.Count == 1)
+            {
+                slot.root.SetActive(true);
+                slot.rows.gameObject.SetActive(true);
+                BindLabel(slot.root.transform, slot.heading, BuilderText("linked_characters"));
+            }
+            AddRow(slot.rows, name, tip: string.IsNullOrEmpty(id) ? null : BuilderText("character_id", id));
+        }
+        void AddActor(Character_Trainable actor)
+        {
+            AddName(actor.FullName, string.IsNullOrEmpty(actor.baseTemplateID) ? actor.BaseID : actor.baseTemplateID, actor, 0);
+        }
+        void AddDefinition(int identity, Card definition)
+        {
+            if (EraDuelActors.HasResident(identity))
+                AddName(EraDuelActors.TemporaryName(identity, definition), EraDuelActors.Character(identity), null, identity);
         }
         void AddCode(int code)
         {
             if (code <= 0) return;
             var actor = duelRoster?.Resolve(code);
-            if (actor != null) { AddName(actor.FullName); return; }
+            if (actor != null) { AddActor(actor); return; }
             var def = DuelCatalog.Current?.Definition(code);
             int identity = def != null ? EraDuelActors.Identity(def) : code;
             var projected = Projection(identity);
-            if (projected != null) { AddName(projected.FullName); return; }
-            if (EraDuelActors.HasResident(identity))
-                AddName(EraDuelActors.TemporaryName(identity, def ?? card));
+            if (projected != null) AddActor(projected);
+            else AddDefinition(identity, def ?? card);
         }
         if (liveInfo != null)
         {
@@ -850,28 +878,27 @@ public abstract partial class scr_Menu_DuelCanvas
             {
                 AddCode(origin1 > 0 ? origin1 : card.id);
                 if (origin2 > 0) AddCode(origin2);
-                if (names.Count > 0) return string.Join(" · ", names);
+                if (shown.Count > 0) return;
             }
         }
         var links = card.LinkedIdentities();
         if (links != null && links.Length > 1)
         {
-            for (int slot = 0; slot < links.Length; slot++)
+            for (int i = 0; i < links.Length; i++)
             {
-                var actor = duelRoster?.Resolve(card.id, slot) ?? Projection(links[slot]);
-                if (actor != null) AddName(actor.FullName);
-                else if (EraDuelActors.HasResident(links[slot]))
-                    AddName(EraDuelActors.TemporaryName(links[slot], card));
+                var actor = duelRoster?.Resolve(card.id, i) ?? Projection(links[i]);
+                if (actor != null) AddActor(actor);
+                else AddDefinition(links[i], card);
             }
-            if (names.Count > 0) return string.Join(" · ", names);
+            if (shown.Count > 0) return;
         }
-        return previewActor?.FullName ??
-            (EraDuelActors.HasResident(EraDuelActors.Identity(card)) ? EraDuelActors.TemporaryName(EraDuelActors.Identity(card), card) : null);
+        if (previewActor != null) AddActor(previewActor);
+        else AddDefinition(EraDuelActors.Identity(card), card);
     }
 
     private IEnumerable<string> CardData(Card card, Character_Trainable actor, string nameOverride)
     {
-        yield return CardTitle(card, nameOverride);
+        yield return CardTitle(card, nameOverride) + (card.id > 0 ? "  ·  #" + card.id : "");
         string type = CardTypeData(card);
         if (type.Length > 0) yield return type;
         string stats = CardStats(card);
@@ -887,6 +914,9 @@ public abstract partial class scr_Menu_DuelCanvas
         MistEra.Duels.Ocg.OcgCardInfo liveInfo = null, string liveGender = null)
     {
         var slots = ActiveCardDetails;
+        slots.duelEffect.gameObject.SetActive(false);
+        slots.exclusionFields.SetActive(false);
+        slots.gameObject.SetActive(true);
         var fields = DuelCatalog.Current.Fields;
         // Each field shows once: 字段 first, then 关联. The archetype stays on the type line only when 字段 omits it.
         var members = new List<string>();
@@ -895,10 +925,11 @@ public abstract partial class scr_Menu_DuelCanvas
             if (memberSet.Add(key)) members.Add(key);
         var addedMembers = liveInfo != null ? AddLiveMembers(inspectedEffects, memberSet, members) : null;
         SetSlot(slots.title, CardTitle(card, previewName));
+        SetSlot(slots.ids, CardIds(card));
         SetSlot(slots.typeData, CardTypeData(card, !memberSet.Contains(card.archetype ?? ""), liveInfo, liveGender));
         SetSlot(slots.stats, CardStats(card, liveInfo));
         // A defined character that does not exist yet is named from its definition.
-        SetSlot(slots.actorName, CardActorNames(card, liveInfo));
+        DrawLinkedCharacters(slots.linkedCharacters, card, liveInfo);
         SetSlot(slots.description, Description(card));
         var parents = fields.ParentCards(card.id);
         var children = fields.ChildCards(card.id);
@@ -1015,18 +1046,22 @@ public abstract partial class scr_Menu_DuelCanvas
             view.Artwork = artwork;
             view.Bind(previewCard, sprite, null, null, false, showActor);
             view.SetMotion(showActor || artCard == null ? null : artwork.Video(artCard, copyArt));
-            view.SetName(previewName ?? DuelNames.Card(previewCard));
-            if (TryGetOcgLivePreview(previewSlot, out var liveInfo, out _, out string liveGender))
+            TryGetOcgLivePreview(previewSlot, out var liveInfo, out _, out string liveGender);
+            bool original = false;
+            if (liveBoard)
             {
-                string liveType = MistEra.Duels.Ocg.OcgEraCards.CardTypeName(liveInfo.Type) ?? previewCard.type;
-                var liveAttr = DuelFaceLabels.ParseAttribute(
-                    MistEra.Duels.Ocg.OcgEraCards.PrimaryAttributeName(liveInfo.Attribute));
-                view.ApplyLiveState(liveInfo, liveGender, artwork.Attribute(liveType, liveAttr));
+                var panel = BoardCanvas.cardInfo;
+                bool changed = view.FaceChanged(liveInfo, liveGender);
+                panel.SetOriginalAvailable(changed, DrawPreviewImage);
+                original = panel.ShowingOriginal;
+                if (changed)
+                {
+                    BindButton(null, panel.originalToggle, BuilderText("face_original"), panel.ToggleOriginal,
+                        BuilderText(original ? "face_current_hint" : "face_original_hint"), toggled: original);
+                }
             }
-            else
-            {
-                view.SetAttributeIcon(artwork.Attribute(previewCard));
-            }
+            view.SetName(original ? DuelNames.Card(previewCard) : previewName ?? DuelNames.Card(previewCard));
+            view.BindFace(original ? null : liveInfo, liveGender);
             if (mode == DuelCardView.DisplayMode.Large)
             {
                 if (embedded) ShowSidebarPortrait(showActor);
@@ -1285,11 +1320,14 @@ public abstract partial class scr_Menu_DuelCanvas
         TileMark(ref mark, TileStep.Art);
         bool portrait = visible && ShouldShowPortrait(card, actor, artCard, art, fixedArt);
         TileMark(ref mark, TileStep.Portrait);
+        var liveInfo = visible ? LiveFace(boardSlot) : null;
+        // Snapshot values because the core reuses the live card object between board draws.
+        var faceKey = (liveInfo?.Type ?? 0u, liveInfo?.Attribute ?? 0u, liveInfo?.LinkMarker ?? 0u);
         // The player view is updated in place, including its attribute and Tuner badge.
         bool same = entry != null && (!liveBoard || !portrait || entry.face == Face(card, actor, boardSlot)) &&
             card?.id != DeckCatalog.PlayerCardId && entry.card == card && entry.actor == actor && entry.caption == caption &&
             entry.hidden == concealed && (entry.view != null && entry.view.ShowingSetFace) == showSetFace &&
-            entry.portrait == portrait && entry.art == art &&
+            entry.portrait == portrait && entry.art == art && entry.liveFace == faceKey &&
             !entry.artPending && !asyncArt;
         if (entry != null)
         {
@@ -1330,7 +1368,7 @@ public abstract partial class scr_Menu_DuelCanvas
             view.SetDeckCopies(deckCopies, copiesMaxed);
             if (visible)
             {
-                view.SetAttributeIcon(artwork.Attribute(card));
+                view.BindFace(liveInfo);
                 string name = liveName ?? DuelNames.Card(card);
                 view.SetName(name);
                 if (!liveBoard && caption != null && caption.Length > name.Length &&
@@ -1351,6 +1389,7 @@ public abstract partial class scr_Menu_DuelCanvas
         {
             entry.view = view;
             entry.card = card;
+            entry.liveFace = faceKey;
             entry.actor = actor;
             entry.face = liveBoard && portrait ? Face(card, actor, boardSlot) : null;
             entry.caption = caption;

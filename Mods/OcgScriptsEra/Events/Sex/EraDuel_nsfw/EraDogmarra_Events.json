@@ -7,13 +7,122 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39770"]},{"parameters":["appendStringEquals","duelTrigger","reclaim"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39770"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "reclaim"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_39770_reclaim_L186","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_vaginal_assault",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_vaginal_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "desc"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_39770_reclaim_L186",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -22,13 +131,122 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39771"]},{"parameters":["appendStringEquals","duelTrigger","reclaim"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39771"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "reclaim"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_living_part","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_39771_reclaim_L191","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_living_part",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_living_part",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "desc"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_39771_reclaim_L191",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -37,13 +255,122 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39772"]},{"parameters":["appendStringEquals","duelTrigger","purge"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39772"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "purge"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_39772_purge_L174","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_assault",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "desc"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_39772_purge_L174",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -52,20 +379,270 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39774"]},{"parameters":["appendStringEquals","duelTrigger","callPet"]}]},
-        "TargetValidators": [{"refKeys":["ecclesia"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39774"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "callPet"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "ecclesia"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "master"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39774_callPet_L159","UISpec":{"portraitRefKey":"ecclesia"},"nextEntryLabel":"route"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"route","options":[{"option":"branch paizuri","Results":[{"Type":"JumpToLabel","arguments":["","paizuri"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","paizuri"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","caress_ap1"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"caress","line":"ed_39774_callPet_L162","UISpec":{"portraitRefKey":"ecclesia","portraitFromAP":"caress_ap1"},"nextEntryLabel":"caress_163"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"caress_163","line":"ed_39774_callPet_L163","UISpec":{"portraitRefKey":"ecclesia","portraitFromAP":"caress_ap1"},"nextEntryLabel":"flush_caress"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"caress_ap1","options":[{"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"ecclesia","com":"com_sex_eraduel_paired_caress","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true}],"apSuccessLabel":"caress","apFailureLabel":"caress","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","caress"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"paizuri","line":"ed_39774_callPet_L167","UISpec":{"portraitRefKey":"ecclesia"},"nextEntryLabel":"paizuri_ap"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"paizuri_168","line":"ed_39774_callPet_L168","UISpec":{"portraitRefKey":"ecclesia","portraitFromAP":"paizuri_ap"},"nextEntryLabel":"flush_paizuri"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"paizuri_ap","options":[{"option":"execute com_sex_breast_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"ecclesia","receiver":"master","com":"com_sex_breast_P","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"paizuri_168","apFailureLabel":"paizuri_168","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","paizuri_168"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_caress","line":"","Results":[{"Type":"FlushAPReport","arguments":["caress_ap1"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_paizuri","line":"","Results":[{"Type":"FlushAPReport","arguments":["paizuri_ap"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39774_callPet_L159",
+            "UISpec": {
+              "portraitRefKey": "ecclesia"
+            },
+            "nextEntryLabel": "route"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "route",
+            "options": [
+              {
+                "option": "branch paizuri",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dogmarraBranch",
+                      "paizuri"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "caress_ap1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "caress",
+            "line": "ed_39774_callPet_L162",
+            "UISpec": {
+              "portraitRefKey": "ecclesia",
+              "portraitFromAP": "caress_ap1"
+            },
+            "nextEntryLabel": "caress_163"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "caress_163",
+            "line": "ed_39774_callPet_L163",
+            "UISpec": {
+              "portraitRefKey": "ecclesia",
+              "portraitFromAP": "caress_ap1"
+            },
+            "nextEntryLabel": "flush_caress"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "caress_ap1",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "master",
+                    "receiver": "ecclesia",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "caress",
+                "apFailureLabel": "caress",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "caress"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri",
+            "line": "ed_39774_callPet_L167",
+            "UISpec": {
+              "portraitRefKey": "ecclesia"
+            },
+            "nextEntryLabel": "paizuri_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_168",
+            "line": "ed_39774_callPet_L168",
+            "UISpec": {
+              "portraitRefKey": "ecclesia",
+              "portraitFromAP": "paizuri_ap"
+            },
+            "nextEntryLabel": "flush_paizuri"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "paizuri_ap",
+            "options": [
+              {
+                "option": "execute com_sex_breast_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "ecclesia",
+                    "receiver": "master",
+                    "com": "com_sex_breast_P",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "paizuri_168",
+                "apFailureLabel": "paizuri_168",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_168"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_caress",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "caress_ap1"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_paizuri",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "paizuri_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -74,20 +651,274 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39775"]},{"parameters":["appendStringEquals","duelTrigger","knight"]}]},
-        "TargetValidators": [{"refKeys":["knight"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39775"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "knight"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "knight"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "master"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39775_knight_L186","UISpec":{"portraitRefKey":"knight"},"nextEntryLabel":"route"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"route","options":[{"option":"branch ride","Results":[{"Type":"JumpToLabel","arguments":["","ride_ap"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","ride"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","oral_ap"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"oral","line":"ed_39775_knight_L189","UISpec":{"portraitRefKey":"knight","portraitFromAP":"oral_ap"},"nextEntryLabel":"oral_190"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"oral_190","line":"ed_39775_knight_L190","UISpec":{"portraitRefKey":"knight","portraitFromAP":"oral_ap"},"nextEntryLabel":"flush_oral"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"oral_ap","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"knight","receiver":"master","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"oral","apFailureLabel":"oral","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","oral"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"ride","line":"ed_39775_knight_L194","UISpec":{"portraitRefKey":"knight","portraitFromAP":"ride_ap"},"nextEntryLabel":"ride_195"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"ride_195","line":"ed_39775_knight_L195","UISpec":{"portraitRefKey":"knight","portraitFromAP":"ride_ap"},"nextEntryLabel":"flush_ride"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ride_ap","options":[{"option":"execute com_sex_P_cowgirl","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"knight","receiver":"master","com":"com_sex_P_cowgirl","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"ride","apFailureLabel":"ride","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","ride"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_oral","line":"","Results":[{"Type":"FlushAPReport","arguments":["oral_ap"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_ride","line":"","Results":[{"Type":"FlushAPReport","arguments":["ride_ap"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39775_knight_L186",
+            "UISpec": {
+              "portraitRefKey": "knight"
+            },
+            "nextEntryLabel": "route"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "route",
+            "options": [
+              {
+                "option": "branch ride",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "ride_ap"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dogmarraBranch",
+                      "ride"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "oral_ap"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "oral",
+            "line": "ed_39775_knight_L189",
+            "UISpec": {
+              "portraitRefKey": "knight",
+              "portraitFromAP": "oral_ap"
+            },
+            "nextEntryLabel": "oral_190"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "oral_190",
+            "line": "ed_39775_knight_L190",
+            "UISpec": {
+              "portraitRefKey": "knight",
+              "portraitFromAP": "oral_ap"
+            },
+            "nextEntryLabel": "flush_oral"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "oral_ap",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "knight",
+                    "receiver": "master",
+                    "com": "com_sex_oral_P",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "oral",
+                "apFailureLabel": "oral",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "oral"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "ride",
+            "line": "ed_39775_knight_L194",
+            "UISpec": {
+              "portraitRefKey": "knight",
+              "portraitFromAP": "ride_ap"
+            },
+            "nextEntryLabel": "ride_195"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "ride_195",
+            "line": "ed_39775_knight_L195",
+            "UISpec": {
+              "portraitRefKey": "knight",
+              "portraitFromAP": "ride_ap"
+            },
+            "nextEntryLabel": "flush_ride"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ride_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "knight",
+                    "receiver": "master",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "ride",
+                "apFailureLabel": "ride",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "ride"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_oral",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "oral_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_ride",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ride_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -96,29 +927,441 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39776"]},{"parameters":["appendStringEquals","duelTrigger","convert"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "39776"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "convert"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39776_convert_L198","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_199"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_199","line":"ed_39776_convert_L199","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"route"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"route","options":[{"option":"branch squat","Results":[{"Type":"JumpToLabel","arguments":["","squat_ap"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","squat"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","masturbate_ap"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"masturbate","options":[{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","line202v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","albazTerm","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","line202v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","albazTerm","2"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","line202v0"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line202v0","line":"ed_39776_convert_L202_v0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"masturbate_ap"},"nextEntryLabel":"masturbate_203"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line202v1","line":"ed_39776_convert_L202_v1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"masturbate_ap"},"nextEntryLabel":"masturbate_203"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line202v2","line":"ed_39776_convert_L202_v2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"masturbate_ap"},"nextEntryLabel":"masturbate_203"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"masturbate_203","line":"ed_39776_convert_L203","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"masturbate_ap"},"nextEntryLabel":"masturbate_204"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"masturbate_204","line":"ed_39776_convert_L204","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"masturbate_ap"},"nextEntryLabel":"flush_masturbate"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"masturbate_ap","options":[{"option":"execute com_sex_eraduel_masturbate","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_masturbate","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"masturbate","apFailureLabel":"masturbate","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","masturbate"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"squat","options":[{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","line208v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","albazTerm","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","line208v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","albazTerm","2"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","line208v0"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line208v0","line":"ed_39776_convert_L208_v0","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"squat_ap"},"nextEntryLabel":"squat_209"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line208v1","line":"ed_39776_convert_L208_v1","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"squat_ap"},"nextEntryLabel":"squat_209"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line208v2","line":"ed_39776_convert_L208_v2","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"squat_ap"},"nextEntryLabel":"squat_209"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"squat_209","line":"ed_39776_convert_L209","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"squat_ap"},"nextEntryLabel":"squat_210"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"squat_210","line":"ed_39776_convert_L210","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"squat_ap"},"nextEntryLabel":"flush_squat"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"squat_ap","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"squat","apFailureLabel":"squat","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","squat"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_masturbate","line":"","Results":[{"Type":"FlushAPReport","arguments":["masturbate_ap"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_squat","line":"","Results":[{"Type":"FlushAPReport","arguments":["squat_ap"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_39776_convert_L198",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "start_199"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start_199",
+            "line": "ed_39776_convert_L199",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "route"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "route",
+            "options": [
+              {
+                "option": "branch squat",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "squat_ap"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dogmarraBranch",
+                      "squat"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "masturbate_ap"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "masturbate",
+            "options": [
+              {
+                "option": "branch 1",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line202v1"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "albazTerm",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 2",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line202v2"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "albazTerm",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line202v0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line202v0",
+            "line": "ed_39776_convert_L202_v0",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "masturbate_ap"
+            },
+            "nextEntryLabel": "masturbate_203"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line202v1",
+            "line": "ed_39776_convert_L202_v1",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "masturbate_ap"
+            },
+            "nextEntryLabel": "masturbate_203"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line202v2",
+            "line": "ed_39776_convert_L202_v2",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "masturbate_ap"
+            },
+            "nextEntryLabel": "masturbate_203"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "masturbate_203",
+            "line": "ed_39776_convert_L203",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "masturbate_ap"
+            },
+            "nextEntryLabel": "masturbate_204"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "masturbate_204",
+            "line": "ed_39776_convert_L204",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "masturbate_ap"
+            },
+            "nextEntryLabel": "flush_masturbate"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "masturbate_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "masturbate",
+                "apFailureLabel": "masturbate",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "masturbate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "squat",
+            "options": [
+              {
+                "option": "branch 1",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line208v1"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "albazTerm",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 2",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line208v2"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "albazTerm",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line208v0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line208v0",
+            "line": "ed_39776_convert_L208_v0",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "squat_ap"
+            },
+            "nextEntryLabel": "squat_209"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line208v1",
+            "line": "ed_39776_convert_L208_v1",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "squat_ap"
+            },
+            "nextEntryLabel": "squat_209"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line208v2",
+            "line": "ed_39776_convert_L208_v2",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "squat_ap"
+            },
+            "nextEntryLabel": "squat_209"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "squat_209",
+            "line": "ed_39776_convert_L209",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "squat_ap"
+            },
+            "nextEntryLabel": "squat_210"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "squat_210",
+            "line": "ed_39776_convert_L210",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "squat_ap"
+            },
+            "nextEntryLabel": "flush_squat"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "squat_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "squat",
+                "apFailureLabel": "squat",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "squat"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_masturbate",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "masturbate_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_squat",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "squat_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -127,36 +1370,681 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59774"]},{"parameters":["appendStringEquals","duelTrigger","endPhase"]}]},
-        "TargetValidators": [{"refKeys":["quem"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59774"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "endPhase"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "quem"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "master"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"quem"},"nextEntryLabel":"route"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"route","options":[{"option":"branch service","Results":[{"Type":"JumpToLabel","arguments":["","sv_ap1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","service"]}]},{"option":"branch kiss_caress","Results":[{"Type":"JumpToLabel","arguments":["","kiss_caress"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","kiss_caress"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","kiss_sex"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"kiss_sex","line":"ed_59774_endPhase_L215","UISpec":{"portraitRefKey":"quem"},"nextEntryLabel":"ks_ap1"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"kiss_sex_216","line":"ed_59774_endPhase_L216","UISpec":{"portraitRefKey":"quem","portraitFromAP":"ks_ap1"},"nextEntryLabel":"kiss_sex_217"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"kiss_sex_217","line":"ed_59774_endPhase_L217","UISpec":{"portraitRefKey":"quem","portraitFromAP":"ks_ap2"},"nextEntryLabel":"kiss_sex_218"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"kiss_sex_218","line":"ed_59774_endPhase_L218","UISpec":{"portraitRefKey":"quem","portraitFromAP":"ks_ap2"},"nextEntryLabel":"flush_ks"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ks_ap1","options":[{"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"quem","com":"com_sex_oral_kiss_tongue","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"ignoreRequireExisting":true}],"apSuccessLabel":"ks_ap2","apFailureLabel":"ks_ap2","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","ks_ap2"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"ks_ap2","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"quem","com":"com_sex_P_missionary","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"kiss_sex_216","apFailureLabel":"kiss_sex_216","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","kiss_sex_216"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"kiss_caress","line":"ed_59774_endPhase_L215","UISpec":{"portraitRefKey":"quem"},"nextEntryLabel":"kc_ap1"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"kiss_caress_216","line":"ed_59774_endPhase_L216","UISpec":{"portraitRefKey":"quem","portraitFromAP":"kc_ap1"},"nextEntryLabel":"kiss_caress_217"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"kiss_caress_217","line":"ed_59774_endPhase_L217","UISpec":{"portraitRefKey":"quem","portraitFromAP":"kc_ap2"},"nextEntryLabel":"kiss_caress_218"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"kiss_caress_218","line":"ed_59774_endPhase_L218","UISpec":{"portraitRefKey":"quem","portraitFromAP":"kc_ap2"},"nextEntryLabel":"flush_kc"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"kc_ap1","options":[{"option":"execute com_sex_oral_kiss_tongue","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"quem","com":"com_sex_oral_kiss_tongue","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"ignoreRequireExisting":true}],"apSuccessLabel":"kc_ap2","apFailureLabel":"kc_ap2","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","kc_ap2"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"kc_ap2","options":[{"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"master","receiver":"quem","com":"com_sex_eraduel_paired_caress","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true}],"apSuccessLabel":"kiss_caress_216","apFailureLabel":"kiss_caress_216","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","kiss_caress_216"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"service","line":"ed_59774_endPhase_L223","UISpec":{"portraitRefKey":"quem","portraitFromAP":"sv_ap1"},"nextEntryLabel":"service_224"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"service_224","options":[{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","line224v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","quemTerm","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","line224v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","quemTerm","2"]}]},{"option":"branch 3","Results":[{"Type":"JumpToLabel","arguments":["","line224v3"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","quemTerm","3"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","line224v0"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line224v0","line":"ed_59774_endPhase_L224_v0","UISpec":{"portraitRefKey":"quem","portraitFromAP":"sv_ap1"},"nextEntryLabel":"service_225"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line224v1","line":"ed_59774_endPhase_L224_v1","UISpec":{"portraitRefKey":"quem","portraitFromAP":"sv_ap1"},"nextEntryLabel":"service_225"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line224v2","line":"ed_59774_endPhase_L224_v2","UISpec":{"portraitRefKey":"quem","portraitFromAP":"sv_ap1"},"nextEntryLabel":"service_225"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line224v3","line":"ed_59774_endPhase_L224_v3","UISpec":{"portraitRefKey":"quem","portraitFromAP":"sv_ap1"},"nextEntryLabel":"service_225"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"service_225","line":"ed_59774_endPhase_L225","UISpec":{"portraitRefKey":"quem","portraitFromAP":"sv_ap2"},"nextEntryLabel":"flush_sv"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"sv_ap1","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"quem","receiver":"master","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"sv_ap2","apFailureLabel":"sv_ap2","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","sv_ap2"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"sv_ap2","options":[{"option":"execute com_sex_breast_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"quem","receiver":"master","com":"com_sex_breast_P","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"service","apFailureLabel":"service","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","service"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_ks","line":"","Results":[{"Type":"FlushAPReport","arguments":["ks_ap1"]},{"Type":"FlushAPReport","arguments":["ks_ap2"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_kc","line":"","Results":[{"Type":"FlushAPReport","arguments":["kc_ap1"]},{"Type":"FlushAPReport","arguments":["kc_ap2"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"flush_sv","line":"","Results":[{"Type":"FlushAPReport","arguments":["sv_ap1"]},{"Type":"FlushAPReport","arguments":["sv_ap2"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "quem"
+            },
+            "nextEntryLabel": "route"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "route",
+            "options": [
+              {
+                "option": "branch service",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "sv_ap1"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dogmarraBranch",
+                      "service"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch kiss_caress",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "kiss_caress"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dogmarraBranch",
+                      "kiss_caress"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "kiss_sex"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kiss_sex",
+            "line": "ed_59774_endPhase_L215",
+            "UISpec": {
+              "portraitRefKey": "quem"
+            },
+            "nextEntryLabel": "ks_ap1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kiss_sex_216",
+            "line": "ed_59774_endPhase_L216",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "ks_ap1"
+            },
+            "nextEntryLabel": "kiss_sex_217"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kiss_sex_217",
+            "line": "ed_59774_endPhase_L217",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "ks_ap2"
+            },
+            "nextEntryLabel": "kiss_sex_218"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kiss_sex_218",
+            "line": "ed_59774_endPhase_L218",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "ks_ap2"
+            },
+            "nextEntryLabel": "flush_ks"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ks_ap1",
+            "options": [
+              {
+                "option": "execute com_sex_oral_kiss_tongue",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "master",
+                    "receiver": "quem",
+                    "com": "com_sex_oral_kiss_tongue",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "ignoreRequireExisting": true
+                  }
+                ],
+                "apSuccessLabel": "ks_ap2",
+                "apFailureLabel": "ks_ap2",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "ks_ap2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ks_ap2",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "master",
+                    "receiver": "quem",
+                    "com": "com_sex_P_missionary",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "kiss_sex_216",
+                "apFailureLabel": "kiss_sex_216",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "kiss_sex_216"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kiss_caress",
+            "line": "ed_59774_endPhase_L215",
+            "UISpec": {
+              "portraitRefKey": "quem"
+            },
+            "nextEntryLabel": "kc_ap1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kiss_caress_216",
+            "line": "ed_59774_endPhase_L216",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "kc_ap1"
+            },
+            "nextEntryLabel": "kiss_caress_217"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kiss_caress_217",
+            "line": "ed_59774_endPhase_L217",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "kc_ap2"
+            },
+            "nextEntryLabel": "kiss_caress_218"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kiss_caress_218",
+            "line": "ed_59774_endPhase_L218",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "kc_ap2"
+            },
+            "nextEntryLabel": "flush_kc"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "kc_ap1",
+            "options": [
+              {
+                "option": "execute com_sex_oral_kiss_tongue",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "master",
+                    "receiver": "quem",
+                    "com": "com_sex_oral_kiss_tongue",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "ignoreRequireExisting": true
+                  }
+                ],
+                "apSuccessLabel": "kc_ap2",
+                "apFailureLabel": "kc_ap2",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "kc_ap2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "kc_ap2",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "master",
+                    "receiver": "quem",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "kiss_caress_216",
+                "apFailureLabel": "kiss_caress_216",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "kiss_caress_216"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "service",
+            "line": "ed_59774_endPhase_L223",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "sv_ap1"
+            },
+            "nextEntryLabel": "service_224"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "service_224",
+            "options": [
+              {
+                "option": "branch 1",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line224v1"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "quemTerm",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 2",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line224v2"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "quemTerm",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 3",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line224v3"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "quemTerm",
+                      "3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line224v0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line224v0",
+            "line": "ed_59774_endPhase_L224_v0",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "sv_ap1"
+            },
+            "nextEntryLabel": "service_225"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line224v1",
+            "line": "ed_59774_endPhase_L224_v1",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "sv_ap1"
+            },
+            "nextEntryLabel": "service_225"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line224v2",
+            "line": "ed_59774_endPhase_L224_v2",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "sv_ap1"
+            },
+            "nextEntryLabel": "service_225"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line224v3",
+            "line": "ed_59774_endPhase_L224_v3",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "sv_ap1"
+            },
+            "nextEntryLabel": "service_225"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "service_225",
+            "line": "ed_59774_endPhase_L225",
+            "UISpec": {
+              "portraitRefKey": "quem",
+              "portraitFromAP": "sv_ap2"
+            },
+            "nextEntryLabel": "flush_sv"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "sv_ap1",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "quem",
+                    "receiver": "master",
+                    "com": "com_sex_oral_P",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "sv_ap2",
+                "apFailureLabel": "sv_ap2",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "sv_ap2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "sv_ap2",
+            "options": [
+              {
+                "option": "execute com_sex_breast_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "quem",
+                    "receiver": "master",
+                    "com": "com_sex_breast_P",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "service",
+                "apFailureLabel": "service",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "service"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_ks",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ks_ap1"
+                ]
+              },
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ks_ap2"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_kc",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "kc_ap1"
+                ]
+              },
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "kc_ap2"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_sv",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "sv_ap1"
+                ]
+              },
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "sv_ap2"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -165,37 +2053,831 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59775"]},{"parameters":["appendStringEquals","duelTrigger","endPhase_pet"]}]},
-        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59775"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "endPhase_pet"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","line192v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaOrder","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","line192v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaOrder","2"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","line192v0"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line192v0","line":"ed_59775_endPhase_pet_L192_v0","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line192v1","line":"ed_59775_endPhase_pet_L192_v1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line192v2","line":"ed_59775_endPhase_pet_L192_v2","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_193","line":"ed_59775_endPhase_pet_L193","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"start_194"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start_194","options":[{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","line194v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","line194v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","2"]}]},{"option":"branch 3","Results":[{"Type":"JumpToLabel","arguments":["","line194v3"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","3"]}]},{"option":"branch 4","Results":[{"Type":"JumpToLabel","arguments":["","line194v4"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","4"]}]},{"option":"branch 5","Results":[{"Type":"JumpToLabel","arguments":["","line194v5"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","5"]}]},{"option":"branch 6","Results":[{"Type":"JumpToLabel","arguments":["","line194v6"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","6"]}]},{"option":"branch 7","Results":[{"Type":"JumpToLabel","arguments":["","line194v7"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","7"]}]},{"option":"branch 8","Results":[{"Type":"JumpToLabel","arguments":["","line194v8"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","8"]}]},{"option":"branch 9","Results":[{"Type":"JumpToLabel","arguments":["","line194v9"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","9"]}]},{"option":"branch 10","Results":[{"Type":"JumpToLabel","arguments":["","line194v10"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","10"]}]},{"option":"branch 11","Results":[{"Type":"JumpToLabel","arguments":["","line194v11"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","11"]}]},{"option":"branch 12","Results":[{"Type":"JumpToLabel","arguments":["","line194v12"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","12"]}]},{"option":"branch 13","Results":[{"Type":"JumpToLabel","arguments":["","line194v13"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","13"]}]},{"option":"branch 14","Results":[{"Type":"JumpToLabel","arguments":["","line194v14"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","14"]}]},{"option":"branch 15","Results":[{"Type":"JumpToLabel","arguments":["","line194v15"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","15"]}]},{"option":"branch 16","Results":[{"Type":"JumpToLabel","arguments":["","line194v16"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","16"]}]},{"option":"branch 17","Results":[{"Type":"JumpToLabel","arguments":["","line194v17"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","17"]}]},{"option":"branch 18","Results":[{"Type":"JumpToLabel","arguments":["","line194v18"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","18"]}]},{"option":"branch 19","Results":[{"Type":"JumpToLabel","arguments":["","line194v19"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaGesture","19"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","line194v0"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v0","line":"ed_59775_endPhase_pet_L194_v0","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v1","line":"ed_59775_endPhase_pet_L194_v1","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v2","line":"ed_59775_endPhase_pet_L194_v2","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v3","line":"ed_59775_endPhase_pet_L194_v3","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v4","line":"ed_59775_endPhase_pet_L194_v4","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v5","line":"ed_59775_endPhase_pet_L194_v5","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v6","line":"ed_59775_endPhase_pet_L194_v6","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v7","line":"ed_59775_endPhase_pet_L194_v7","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v8","line":"ed_59775_endPhase_pet_L194_v8","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v9","line":"ed_59775_endPhase_pet_L194_v9","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v10","line":"ed_59775_endPhase_pet_L194_v10","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v11","line":"ed_59775_endPhase_pet_L194_v11","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v12","line":"ed_59775_endPhase_pet_L194_v12","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v13","line":"ed_59775_endPhase_pet_L194_v13","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v14","line":"ed_59775_endPhase_pet_L194_v14","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v15","line":"ed_59775_endPhase_pet_L194_v15","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v16","line":"ed_59775_endPhase_pet_L194_v16","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v17","line":"ed_59775_endPhase_pet_L194_v17","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v18","line":"ed_59775_endPhase_pet_L194_v18","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line194v19","line":"ed_59775_endPhase_pet_L194_v19","UISpec":{"portraitRefKey":"doer","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_P","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_P","repeat":6,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"start_193","apFailureLabel":"start_193","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","start_193"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "branch 1",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line192v1"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaOrder",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 2",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line192v2"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaOrder",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line192v0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line192v0",
+            "line": "ed_59775_endPhase_pet_L192_v0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line192v1",
+            "line": "ed_59775_endPhase_pet_L192_v1",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line192v2",
+            "line": "ed_59775_endPhase_pet_L192_v2",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start_193",
+            "line": "ed_59775_endPhase_pet_L193",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "start_194"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start_194",
+            "options": [
+              {
+                "option": "branch 1",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v1"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 2",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v2"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 3",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v3"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 4",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v4"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 5",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v5"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "5"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 6",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v6"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 7",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v7"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "7"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 8",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v8"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 9",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v9"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "9"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 10",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v10"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "10"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 11",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v11"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "11"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 12",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v12"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "12"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 13",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v13"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "13"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 14",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v14"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "14"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 15",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v15"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "15"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 16",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v16"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "16"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 17",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v17"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "17"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 18",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v18"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "18"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 19",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v19"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaGesture",
+                      "19"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line194v0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v0",
+            "line": "ed_59775_endPhase_pet_L194_v0",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v1",
+            "line": "ed_59775_endPhase_pet_L194_v1",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v2",
+            "line": "ed_59775_endPhase_pet_L194_v2",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v3",
+            "line": "ed_59775_endPhase_pet_L194_v3",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v4",
+            "line": "ed_59775_endPhase_pet_L194_v4",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v5",
+            "line": "ed_59775_endPhase_pet_L194_v5",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v6",
+            "line": "ed_59775_endPhase_pet_L194_v6",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v7",
+            "line": "ed_59775_endPhase_pet_L194_v7",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v8",
+            "line": "ed_59775_endPhase_pet_L194_v8",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v9",
+            "line": "ed_59775_endPhase_pet_L194_v9",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v10",
+            "line": "ed_59775_endPhase_pet_L194_v10",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v11",
+            "line": "ed_59775_endPhase_pet_L194_v11",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v12",
+            "line": "ed_59775_endPhase_pet_L194_v12",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v13",
+            "line": "ed_59775_endPhase_pet_L194_v13",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v14",
+            "line": "ed_59775_endPhase_pet_L194_v14",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v15",
+            "line": "ed_59775_endPhase_pet_L194_v15",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v16",
+            "line": "ed_59775_endPhase_pet_L194_v16",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v17",
+            "line": "ed_59775_endPhase_pet_L194_v17",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v18",
+            "line": "ed_59775_endPhase_pet_L194_v18",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line194v19",
+            "line": "ed_59775_endPhase_pet_L194_v19",
+            "UISpec": {
+              "portraitRefKey": "doer",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_finger_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_finger_P",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "start_193",
+                "apFailureLabel": "start_193",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "start_193"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -204,15 +2886,200 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59775"]},{"parameters":["appendStringEquals","duelTrigger","endPhase_master"]}]},
-        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "59775"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "endPhase_master"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "doer"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "master"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelOwner"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","line195v1"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaWish","1"]}]},{"option":"branch 2","Results":[{"Type":"JumpToLabel","arguments":["","line195v2"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","ecclesiaWish","2"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","line195v0"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line195v0","line":"ed_59775_endPhase_master_L195_v0","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line195v1","line":"ed_59775_endPhase_master_L195_v1","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"line195v2","line":"ed_59775_endPhase_master_L195_v2","UISpec":{"portraitRefKey":"doer"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"doer","receiver":"master","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "branch 1",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line195v1"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaWish",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch 2",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line195v2"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "ecclesiaWish",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "line195v0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line195v0",
+            "line": "ed_59775_endPhase_master_L195_v0",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line195v1",
+            "line": "ed_59775_endPhase_master_L195_v1",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line195v2",
+            "line": "ed_59775_endPhase_master_L195_v2",
+            "UISpec": {
+              "portraitRefKey": "doer"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "master",
+                    "com": "com_sex_oral_P",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "completed",
+                "apFailureLabel": "completed",
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "completed"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -221,13 +3088,122 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79775"]},{"parameters":["appendStringEquals","duelTrigger","ritual"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79775"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "ritual"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79775_ritual_L197","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_assault",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "desc"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_79775_ritual_L197",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -236,13 +3212,122 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79777"]},{"parameters":["appendStringEquals","duelTrigger","transfer"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "79777"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "transfer"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79777_transfer_L145","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_assault",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "desc"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_79777_transfer_L145",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -251,16 +3336,326 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99770"]},{"parameters":["appendStringEquals","duelTrigger","negate"]}]},
-        "TargetValidators": [{"refKeys":["negated"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":0,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "99770"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "negate"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "negated"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelSource"
+            ],
+            "minTargetCount": 0,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          },
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"branch oral","Results":[{"Type":"JumpToLabel","arguments":["","oral"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","oral"]}]},{"option":"branch vaginal","Results":[{"Type":"JumpToLabel","arguments":["","vaginal"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","vaginal"]}]},{"option":"branch solo_oral","Results":[{"Type":"JumpToLabel","arguments":["","solo_oral"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","solo_oral"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","solo_vaginal"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"oral","options":[{"option":"execute com_sex_oral_P","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"negated","com":"com_sex_oral_P","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"L148","apFailureLabel":"L148"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L148"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"vaginal","options":[{"option":"execute com_sex_P_doggy","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"negated","receiver":"receiver","com":"com_sex_P_doggy","repeat":15,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"L148","apFailureLabel":"L148"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L148"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"solo_oral","options":[{"option":"execute com_sex_eraduel_mouth_toy","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L148","apFailureLabel":"L148"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L148"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"solo_vaginal","options":[{"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L148","apFailureLabel":"L148"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L148"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L148","line":"ed_99770_negate_L148","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "branch oral",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "oral"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dogmarraBranch",
+                      "oral"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch vaginal",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "vaginal"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dogmarraBranch",
+                      "vaginal"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch solo_oral",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "solo_oral"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dogmarraBranch",
+                      "solo_oral"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "solo_vaginal"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "oral",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "negated",
+                    "com": "com_sex_oral_P",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "L148",
+                "apFailureLabel": "L148"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L148"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "vaginal",
+            "options": [
+              {
+                "option": "execute com_sex_P_doggy",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "negated",
+                    "receiver": "receiver",
+                    "com": "com_sex_P_doggy",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "L148",
+                "apFailureLabel": "L148"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L148"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "solo_oral",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_mouth_toy",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_mouth_toy",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "L148",
+                "apFailureLabel": "L148"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L148"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "solo_vaginal",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_vaginal_assault",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_vaginal_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "L148",
+                "apFailureLabel": "L148"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "L148"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "L148",
+            "line": "ed_99770_negate_L148",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       },
       {
@@ -269,15 +3664,163 @@
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99771"]},{"parameters":["appendStringEquals","duelTrigger","inspect"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelCardId",
+                "99771"
+              ]
+            },
+            {
+              "parameters": [
+                "appendStringEquals",
+                "duelTrigger",
+                "inspect"
+              ]
+            }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [
+              "receiver"
+            ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [
+              "duelTargets"
+            ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"report","apFailureLabel":"report"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","report"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"report","options":[{"option":"branch all","Results":[{"Type":"JumpToLabel","arguments":["","all"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","dogmarraBranch","all"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","hand"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"hand","line":"ed_99771_inspect_L156","nextEntryLabel":"completed","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"all","line":"ed_99771_inspect_L158","nextEntryLabel":"completed","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "requester": "none"
+                  }
+                ],
+                "apSuccessLabel": "report",
+                "apFailureLabel": "report"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "report"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "report",
+            "options": [
+              {
+                "option": "branch all",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "all"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dogmarraBranch",
+                      "all"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "branch default",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "hand"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "hand",
+            "line": "ed_99771_inspect_L156",
+            "nextEntryLabel": "completed",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            }
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "all",
+            "line": "ed_99771_inspect_L158",
+            "nextEntryLabel": "completed",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            }
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          }
         ]
       }
     ]

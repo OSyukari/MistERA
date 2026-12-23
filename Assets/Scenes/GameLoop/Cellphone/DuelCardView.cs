@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MistEra.Duels;
+using MistEra.Duels.Ocg;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -440,6 +441,39 @@ public sealed class DuelCardView : MonoBehaviour
             if (pendulumLeftScale != null) pendulumLeftScale.SetText(DuelFaceLabels.PendulumScale(leftScale));
             if (pendulumRightScale != null) pendulumRightScale.SetText(DuelFaceLabels.PendulumScale(rightScale));
         }
+    }
+
+    internal bool FaceChanged(OcgCardInfo info, string gender)
+    {
+        var card = boundCard;
+        if (info == null || card == null || info.Type == 0) return false;
+        string liveType = OcgEraCards.CardTypeName(info.Type) ?? card.type;
+        if (DuelArtwork.FrameName(liveType, (info.Type & OcgEraCards.TypeRitual) != 0) != DuelArtwork.FrameName(card) ||
+            DuelFaceLabels.LiveType(info, card) != DuelFaceLabels.Type(card) ||
+            (!string.IsNullOrEmpty(gender) && DuelFaceLabels.Gender(gender) != DuelFaceLabels.Gender(card)))
+            return true;
+        bool pendulum = DuelFaceLabels.TryPendulumScales(card, out int left, out int right);
+        if (pendulum != ((info.Type & OcgEraCards.TypePendulum) != 0) ||
+            (pendulum && (left != info.LeftScale || right != info.RightScale))) return true;
+        if ((info.Type & OcgEraCards.TypeMonster) == 0 || card.id == DuelState.MaterialTokenId) return false;
+        bool linkMonster = (info.Type & OcgEraCards.TypeLink) != 0;
+        return card.attribute != DuelFaceLabels.ParseAttribute(OcgEraCards.PrimaryAttributeName(info.Attribute)) ||
+            DuelFaceLabels.IsTuner(card) != ((info.Type & OcgEraCards.TypeTuner) != 0) ||
+            card.atk != info.Attack || linkMonster != (card.linkRating > 0) ||
+            (linkMonster ? card.linkRating != info.Link || card.linkMarkers != info.LinkMarker
+                : card.def != info.Defense || card.level != ((info.Type & OcgEraCards.TypeXyz) != 0 ? info.Rank : info.Level));
+    }
+
+    internal void BindFace(OcgCardInfo info, string gender = null)
+    {
+        if (info == null)
+        {
+            SetAttributeIcon(Artwork?.Attribute(boundCard));
+            return;
+        }
+        string type = OcgEraCards.CardTypeName(info.Type) ?? boundCard.type;
+        var attr = DuelFaceLabels.ParseAttribute(OcgEraCards.PrimaryAttributeName(info.Attribute));
+        ApplyLiveState(info, gender, Artwork?.Attribute(type, attr));
     }
 
     internal void ApplyLiveState(MistEra.Duels.Ocg.OcgCardInfo info, string liveGender, Sprite liveAttrIcon)

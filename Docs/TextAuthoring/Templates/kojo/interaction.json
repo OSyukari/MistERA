@@ -19,13 +19,14 @@
   "axes": [
     {
       "id": "speakerStatus", "kind": "selfStatus", "label": "说话者状态",
-      "tags": ["timestop", "timestopped", "sleeping", "unconscious", "restrained", "carried"],
+      "tags": ["timestop", "timestopped", "sleeping", "unconscious", "hypnotised", "restrained", "carried"],
       "_comment_alias": "aliasSelfTags: lookup-specific self tags that mean this axis - recognised, never rewritten. firstexp_unaware = the speaker is time-stopped, asleep or unconscious (BodyInternal_Instance.GetUnawareReason).",
       "aliasSelfTags": ["firstexp_unaware"],
       "examples": [
         { "label": "时停中", "requirement": { "selfTags": ["timestop"], "requireSelfAction": false } },
         { "label": "睡眠中", "requirement": { "selfTags": ["sleeping"], "requireSelfAction": false } },
         { "label": "昏迷（非睡眠）", "requirement": { "selfTags": ["unconscious"], "excludeSelfTags": ["sleeping"], "requireSelfAction": false } },
+        { "label": "催眠中（受控服从）", "requirement": { "selfTags": ["hypnotised"], "requireSelfAction": false } },
         { "label": "被束缚", "requirement": { "selfTags": ["restrained"] } }
       ]
     },

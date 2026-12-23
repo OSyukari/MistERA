@@ -132,6 +132,7 @@ public sealed class scr_Menu_DuelBoard : scr_Menu_DuelCanvas
         }
         if (cardInfo != null)
         {
+            cardInfo.SetOriginalAvailable(false, null);
             cardInfo.ResetFold(immediate: true);
             cardInfo.SetTouchVisible(false);
             cardInfo.ResetStatus(EraDuelHost.BoardText("Board status_more"), BindStatusToggle);

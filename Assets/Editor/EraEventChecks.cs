@@ -129,12 +129,13 @@ public class EraEventChecks
                 index.GetByID("personality_era_" + voice).GetKOJOMessage(query)?.DumpMessage(output);
                 return output.Single();
             }
-            Assert.AreEqual("era_1881_999_c", Speak("1881", "03"));
+            Assert.AreEqual("era_1881_999_c", Speak("1881", "03_Begin"));
+            Assert.AreEqual("era_1881_999_v", Speak("1881", "01"));
             Assert.AreEqual("era_g8_999_v", Speak("generic_8", "01"));
             keys["era_g8_999_v"] = "{left|right}{1|2}";
             StringAssert.IsMatch("^(left|right)[12]$", Speak("generic_8", "01"));
             Assert.AreEqual("{left|right}{1|2}", LocalizeDictionary.QueryThenParse("era_g8_999_v"));
-            Assert.AreEqual("era_g8_999_c", Speak("generic_8", "03"));
+            Assert.AreEqual("era_g8_999_c", Speak("generic_8", "03_Begin"));
             StringAssert.StartsWith("pd_era_mm_01_", Speak("generic_9", "03"));
             StringAssert.StartsWith("pd_era_mm_04_", Speak("generic_10", "06"));
             Assert.AreSame(index.GetByID("personality_era_generic_4"), index.GetByID("personality_era_1881").FallbackPersonality);
@@ -1161,11 +1162,27 @@ public class EraEventChecks
     public void EventInjectedContextTagsAndCorruptedVariantWork()
     {
         // 1. EventAPPreview deserialization
-        var preview = JObject.Parse(@"{'doer':'doer','receiver':'receiver','com':'com_sex_P_doggy','doerTags':['rape'],'receiverTags':['raped'],'comTags':['forced']}")
+        var preview = JObject.Parse(@"{'doer':'doer','receiver':'receiver','com':'com_sex_P_doggy','doerTags':['rape'],'receiverTags':['raped'],'comTags':['forced'],'firstExpKojoID':'none','preventFirstExperience':true}")
             .ToObject<EventAPPreview>();
         CollectionAssert.AreEqual(new[] { "rape" }, preview.doerTags);
         CollectionAssert.AreEqual(new[] { "raped" }, preview.receiverTags);
         CollectionAssert.AreEqual(new[] { "forced" }, preview.comTags);
+        Assert.AreEqual("none", preview.firstExpKojoID);
+        Assert.IsTrue(preview.preventFirstExperience);
+
+        // 1b. Expanded OnFirstExperience_* branches have real ZH text (zero placeholders)
+        var feDoc = Read(Path.Combine("Personality", "personality_default", "Events", "nsfw_OnFirstExperience.json"));
+        var feZh = (JObject)feDoc["Dictionary"]["Entries"]["zh-cn"];
+        foreach (var cls in new[] { "V", "A", "W", "M", "C" })
+        {
+            foreach (var suffix in new[] { "hypnotised_1", "nonconsentToy_1", "raped_1" })
+            {
+                var key = $"OnFirstExperience_{cls}_{suffix}";
+                var val = (string)feZh[key];
+                Assert.IsFalse(string.IsNullOrWhiteSpace(val), key);
+                Assert.IsFalse(val.Contains("unimplemented"), key);
+            }
+        }
 
         // 2. Experiences.json rules: hypnotised excluded from raped/molested; ApplyToDoer enabled on hypnosis
         var expRoot = JObject.Parse(File.ReadAllText(Path.Combine(Application.dataPath, "..", "Data", "ExperienceDefs", "SexperienceDefs", "Experiences.json")));
@@ -1194,6 +1211,8 @@ public class EraEventChecks
                 .ToDictionary(label => "ui_diceroll_" + label, label => label));
             typeof(Character_Trainable).GetField("referenceID", InstanceFields).SetValue(doer, 101);
             typeof(Character_Trainable).GetField("referenceID", InstanceFields).SetValue(receiver, 202);
+            typeof(Character_Trainable).GetField("Portrait", InstanceFields).SetValue(doer, new PortraitManager(doer));
+            doer.SetDuelPresentation(0, null);
             var com = new COM_Sex { comTags = { "sex" } };
             var ap = new ActionPackage_Sex();
             var apType = typeof(ActionPackage);
@@ -1224,6 +1243,53 @@ public class EraEventChecks
             epType.GetMethod("InvalidateTagCache", InstanceFields).Invoke(soloEp, null);
             epType.GetMethod("AddCoercionExperienceTags", InstanceFields).Invoke(soloEp, null);
             CollectionAssert.Contains(soloEp.DoerSelfTag, "experience_raped_nonpenile");
+
+            // Non-masturbation solo COM_MadMachine emits receiver portrait role + portraitTags; masturbation keeps solo role
+            var assaultCom = new COM_MadMachine { action = 4, comTags = { "sex", "penetration" }, portraitTags = { "portrait_lower" } };
+            var assaultAp = new ActionPackage_Sex();
+            apType.GetField("targetCOMCache", InstanceFields).SetValue(assaultAp, assaultCom);
+            var assaultEp = new EvaluationPackage(doer, null, assaultCom, assaultAp);
+            var assaultPortraitTags = UtilityEX.GetEPPortraitActionTags(assaultEp, doer);
+            CollectionAssert.Contains(assaultPortraitTags, "receiver");
+            CollectionAssert.Contains(assaultPortraitTags, "portrait_lower");
+
+            var mastCom = new COM_MadMachine { action = 13, comTags = { "sex" }, portraitTags = { "portrait_lower" } };
+            var mastAp = new ActionPackage_Sex();
+            apType.GetField("targetCOMCache", InstanceFields).SetValue(mastAp, mastCom);
+            var mastEp = new EvaluationPackage(doer, null, mastCom, mastAp);
+            var mastPortraitTags = UtilityEX.GetEPPortraitActionTags(mastEp, doer);
+            CollectionAssert.DoesNotContain(mastPortraitTags, "receiver");
+            CollectionAssert.Contains(mastPortraitTags, "portrait_lower");
+
+            // Every non-status COM in COM_EraDuel_nsfw.json and COM_MadMachine_nsfw.json declares portraitTags
+            foreach (var file in new[] { "COM_EraDuel_nsfw.json", "COM_MadMachine_nsfw.json" })
+            {
+                var doc = Read(Path.Combine("COM_Defs", "COM_sex", file));
+                foreach (JObject c in (JArray)doc["COMs"]["list"])
+                {
+                    var id = (string)c["ID"];
+                    if (id == "com_sex_madmachine_12") continue; // status-only aphrodisiac
+                    bool hasPortrait = ((c["portraitTags"] as JArray)?.Count ?? 0) > 0
+                        || ((c["portraitTags_Receiver"] as JArray)?.Count ?? 0) > 0
+                        || ((c["portraitTags_Doer"] as JArray)?.Count ?? 0) > 0;
+                    Assert.IsTrue(hasPortrait, $"{file}:{id} missing portraitTags");
+                }
+            }
+
+            Assert.AreEqual(APKojoMode.MilestonesOnly, JObject.Parse(@"{'apKojoMode':'MilestonesOnly'}").ToObject<global::Event.EventEntry.Options>().apKojoMode);
+            var milestoneCollector = new MessageCollect(true);
+            milestoneCollector.AddKojo(new KojoCollector { collect = new MessageCollect_KojoEntry { message = "routine" } });
+            milestoneCollector.AddKojoAfter(new KojoCollector { collect = new MessageCollect_KojoEntry { message = "climax" } });
+            const BindingFlags anyInst = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            var mcType = typeof(MessageCollect);
+            var filterKojo = mcType.GetMethod("FilterAPKojo", anyInst);
+            var kojoField = mcType.GetField("messages_kojo", anyInst);
+            var kojoAfterField = mcType.GetField("messages_kojo_after", anyInst);
+            filterKojo.Invoke(milestoneCollector, new object[] { false });
+            Assert.AreEqual(0, ((System.Collections.ICollection)kojoField.GetValue(milestoneCollector)).Count);
+            Assert.AreEqual(1, ((System.Collections.ICollection)kojoAfterField.GetValue(milestoneCollector)).Count);
+            filterKojo.Invoke(milestoneCollector, new object[] { true });
+            Assert.AreEqual(0, ((System.Collections.ICollection)kojoAfterField.GetValue(milestoneCollector)).Count);
         }
         finally
         {

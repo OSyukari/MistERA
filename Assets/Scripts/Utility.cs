@@ -1341,6 +1341,7 @@ public static class UtilityEX
         string role = "";
         if (ep.Receiver == owner && ep.Doer != owner) role = "receiver";
         else if (ep.Doer == owner && ep.Receiver != null && ep.Receiver != owner) role = "doer";
+        else if (ep.Doer == owner && ep.Receiver == null && ep.targetCOM is COM_MadMachine machine && !machine.Masturbation) role = "receiver";
         if (role != "") tags.Add(role);
         if (owner.isRestrained) tags.Add("restrained");
         if (owner.Body != null && (!owner.HasDuelPresentation || owner.IsDuelNaked))

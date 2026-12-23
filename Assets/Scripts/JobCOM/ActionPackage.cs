@@ -102,6 +102,8 @@ public abstract partial class ActionPackage
     [JsonIgnore] internal List<string> EventInjectedReceiverTags;
     [JsonIgnore] internal List<string> EventInjectedCOMTags;
     [JsonIgnore] internal HashSet<int> CorruptedDuelActorRefs;
+    [JsonIgnore] internal string FirstExpKojoID;
+    [JsonIgnore] internal bool PreventFirstExperience;
     // Duel sex and device fitting events bypass minRevealingScore without changing outfits.
     // Never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool IgnoreCoverage = false;
@@ -5199,6 +5201,8 @@ public abstract partial class ActionPackage
             copy.EventInjectedReceiverTags = null;
             copy.EventInjectedCOMTags = null;
             copy.CorruptedDuelActorRefs = null;
+            copy.FirstExpKojoID = null;
+            copy.PreventFirstExperience = false;
             copy.IgnoreCoverage = false;
             copy.presetToyItemRef = -1;
             copy.roomRefOverride = roomRefOverride;

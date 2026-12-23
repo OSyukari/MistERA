@@ -57,6 +57,26 @@
                             ]
                         },
                         {
+                            "_comment": "hypnotised - character obeys under control",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "hypnotised"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "hypnotised",
+                                "empty"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_hypnotised_1",
+                                "OnFirstExperience_V_hypnotised_2"
+                            ]
+                        },
+                        {
                             "_comment": "no permission",
                             "requirement": {
                                 "requireEPSuccess": false,
@@ -66,6 +86,291 @@
                                 ]
                             },
                             "variants": [
+                                {
+                                    "_comment": "forced machine violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "madmachine"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_V_nonconsentMachine_1",
+                                        "OnFirstExperience_V_nonconsentMachine_2"
+                                    ]
+                                },
+                                {
+                                    "_comment": "forced toy / device violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "toy"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_V_nonconsentToy_1",
+                                        "OnFirstExperience_V_nonconsentToy_2"
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by goblin",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "goblin"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_V_rapedGoblin_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by animal",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "animal"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_V_rapedAnimal_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by insect",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "insect"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_V_rapedInsect_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by creature",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "creature"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_V_rapedMonster_1",
+                                        "OnFirstExperience_V_rapedMonster_2"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped while restrained",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped",
+                                            "restrained"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_V_rapedRestrained_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped - violent forced violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "angry",
+                                        "fear"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_V_raped_1",
+                                        "OnFirstExperience_V_raped_2"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
                                 {
                                     "_comment": "no permission but likes the partner - consensual scores",
                                     "requirement": {
@@ -170,6 +475,109 @@
                                         }
                                     ]
                                 }
+                            ]
+                        },
+                        {
+                            "_comment": "target - machine",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "madmachine"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_machine_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - goblin",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "goblin"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_goblin_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - animal",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "animal"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_animal_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - insect",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "insect"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - creature",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "creature"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - female",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "female"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_female_1"
                             ]
                         },
                         {
@@ -292,6 +700,135 @@
                             ]
                         },
                         {
+                            "_comment": "relationship - friendly",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_friend",
+                                    "relationship_bff",
+                                    "relationship_housemate"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_friend_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Goodwill",
+                                            "value": 8
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 5
+                                        }
+                                    ],
+                                    "modifyRelationship_reverse": [
+                                        {
+                                            "type": "Desire",
+                                            "value": 3
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - family",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_parent",
+                                    "relationship_sibling",
+                                    "relationship_stepparent",
+                                    "relationship_family",
+                                    "relationship_family_guardian"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_family_1"
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - hostile",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_enemy",
+                                    "relationship_rival",
+                                    "relationship_bully:A"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "blush"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_hostile_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Badwill",
+                                            "value": 10
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 2
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - victim",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_slave:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_bully:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sad",
+                                "empty"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_victim_1"
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - distant",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_stranger"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "confused",
+                                "blush"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_V_stranger_1"
+                            ]
+                        },
+                        {
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
@@ -380,6 +917,26 @@
                             ]
                         },
                         {
+                            "_comment": "hypnotised - character obeys under control",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "hypnotised"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "hypnotised",
+                                "empty"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_hypnotised_1",
+                                "OnFirstExperience_A_hypnotised_2"
+                            ]
+                        },
+                        {
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
@@ -388,6 +945,289 @@
                                 ]
                             },
                             "variants": [
+                                {
+                                    "_comment": "forced machine violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "madmachine"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_A_nonconsentMachine_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "forced toy / device violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "toy"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_A_nonconsentToy_1",
+                                        "OnFirstExperience_A_nonconsentToy_2"
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by goblin",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "goblin"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_A_rapedGoblin_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by animal",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "animal"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_A_rapedAnimal_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by insect",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "insect"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_A_rapedInsect_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by creature",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "creature"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_A_rapedMonster_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped while restrained",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped",
+                                            "restrained"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_A_rapedRestrained_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped - violent forced violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "angry",
+                                        "fear"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_A_raped_1",
+                                        "OnFirstExperience_A_raped_2"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requireEPSuccess": false,
@@ -487,6 +1327,91 @@
                                         }
                                     ]
                                 }
+                            ]
+                        },
+                        {
+                            "_comment": "target - goblin",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "goblin"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - animal",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "animal"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - insect",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "insect"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - creature",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "creature"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - female",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "female"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_female_1"
                             ]
                         },
                         {
@@ -604,6 +1529,64 @@
                             ]
                         },
                         {
+                            "_comment": "relationship - friendly",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_friend",
+                                    "relationship_bff",
+                                    "relationship_housemate"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_friend_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Goodwill",
+                                            "value": 8
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 5
+                                        }
+                                    ],
+                                    "modifyRelationship_reverse": [
+                                        {
+                                            "type": "Desire",
+                                            "value": 3
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - victim",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_slave:B",
+                                    "relationship_prisoner:B",
+                                    "relationship_bully:B"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sad",
+                                "empty"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_A_victim_1"
+                            ]
+                        },
+                        {
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
@@ -692,6 +1675,25 @@
                             ]
                         },
                         {
+                            "_comment": "hypnotised - character obeys under control",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "hypnotised"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "hypnotised",
+                                "empty"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_W_hypnotised_1"
+                            ]
+                        },
+                        {
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
@@ -700,6 +1702,158 @@
                                 ]
                             },
                             "variants": [
+                                {
+                                    "_comment": "forced machine violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "madmachine"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_W_nonconsentMachine_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "forced toy / device violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "toy"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_W_nonconsentToy_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by goblin",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "goblin"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_W_rapedGoblin_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by animal",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "animal"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_W_rapedAnimal_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by insect",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "insect"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_W_rapedMonster_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by creature",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "creature"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_W_rapedMonster_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped - violent forced violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "angry",
+                                        "fear"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_W_raped_1"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requireEPSuccess": false,
@@ -736,6 +1890,74 @@
                             ],
                             "responses": [
                                 "OnFirstExperience_W_player_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - goblin",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "goblin"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_W_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - animal",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "animal"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_W_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - insect",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "insect"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_W_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - creature",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "creature"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_W_monster_1"
                             ]
                         },
                         {
@@ -836,6 +2058,25 @@
                             ]
                         },
                         {
+                            "_comment": "hypnotised - character obeys under control",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "hypnotised"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "hypnotised",
+                                "empty"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_hypnotised_1"
+                            ]
+                        },
+                        {
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
@@ -845,55 +2086,266 @@
                             },
                             "variants": [
                                 {
-                                    "_comment": "stolen first kiss",
+                                    "_comment": "forced machine violation",
                                     "requirement": {
                                         "requireEPSuccess": false,
                                         "requireTargetAction": false,
-                                        "targetTags": [
-                                            "mouth"
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "madmachine"
                                         ]
                                     },
-                                    "variants": [
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_M_nonconsentMachine_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "forced toy / device violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "toy"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_M_nonconsentToy_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by goblin",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "goblin"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_M_rapedGoblin_1"
+                                    ],
+                                    "results": [
                                         {
-                                            "requirement": {
-                                                "requireEPSuccess": false,
-                                                "requireTargetAction": false,
-                                                "requireSelfAttitudeGTE": "Like"
-                                            },
-                                            "extraSelfPortraitTags": [
-                                                "blush",
-                                                "surprised"
-                                            ],
-                                            "responses": [
-                                                "OnFirstExperience_M_nonconsentLike_1"
-                                            ],
-                                            "results": [
+                                            "modifyRelationship": [
                                                 {
-                                                    "modifyRelationship": [
-                                                        {
-                                                            "type": "Goodwill",
-                                                            "value": 5
-                                                        },
-                                                        {
-                                                            "type": "Desire",
-                                                            "value": 3
-                                                        },
-                                                        {
-                                                            "type": "Desire",
-                                                            "value": 3,
-                                                            "reverse": true
-                                                        }
-                                                    ]
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
                                                 }
                                             ]
                                         }
-                                    ],
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by animal",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "animal"
+                                        ]
+                                    },
                                     "extraSelfPortraitTags": [
-                                        "angry",
-                                        "tearful"
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
                                     ],
                                     "responses": [
-                                        "OnFirstExperience_M_nonconsentKiss_1"
+                                        "OnFirstExperience_M_rapedAnimal_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by insect",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "insect"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_M_rapedMonster_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped by creature",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ],
+                                        "targetTags": [
+                                            "creature"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "disgust"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_M_rapedMonster_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped while restrained",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped",
+                                            "restrained"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_M_rapedRestrained_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped - violent forced violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "angry",
+                                        "fear"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_M_raped_1"
                                     ],
                                     "results": [
                                         {
@@ -972,6 +2424,91 @@
                                         }
                                     ]
                                 }
+                            ]
+                        },
+                        {
+                            "_comment": "target - goblin",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "goblin"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - animal",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "animal"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - insect",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "insect"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - creature",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "creature"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_monster_1"
+                            ]
+                        },
+                        {
+                            "_comment": "target - female",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "targetTags": [
+                                    "female"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_female_1"
                             ]
                         },
                         {
@@ -1126,6 +2663,66 @@
                             ]
                         },
                         {
+                            "_comment": "relationship - friendly",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_friend",
+                                    "relationship_bff",
+                                    "relationship_housemate"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_friend_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Goodwill",
+                                            "value": 8
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 5
+                                        }
+                                    ],
+                                    "modifyRelationship_reverse": [
+                                        {
+                                            "type": "Desire",
+                                            "value": 3
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "_comment": "relationship - family",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_parent",
+                                    "relationship_sibling",
+                                    "relationship_stepparent",
+                                    "relationship_family",
+                                    "relationship_family_guardian"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "confused"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_M_family_1"
+                            ]
+                        },
+                        {
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
@@ -1215,6 +2812,25 @@
                             ]
                         },
                         {
+                            "_comment": "hypnotised - character obeys under control",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "hypnotised"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "hypnotised",
+                                "empty"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_C_hypnotised_1"
+                            ]
+                        },
+                        {
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
@@ -1223,6 +2839,84 @@
                                 ]
                             },
                             "variants": [
+                                {
+                                    "_comment": "forced machine violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "madmachine"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_C_nonconsentMachine_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "forced toy / device violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "toy"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "fear",
+                                        "pain"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_C_nonconsentToy_1"
+                                    ]
+                                },
+                                {
+                                    "_comment": "raped - violent forced violation",
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "firstexp_nonconsent",
+                                            "raped"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "tearful",
+                                        "angry",
+                                        "fear"
+                                    ],
+                                    "responses": [
+                                        "OnFirstExperience_C_raped_1"
+                                    ],
+                                    "results": [
+                                        {
+                                            "modifyRelationship": [
+                                                {
+                                                    "type": "Badwill",
+                                                    "value": 15
+                                                },
+                                                {
+                                                    "type": "Fear",
+                                                    "value": 10
+                                                },
+                                                {
+                                                    "type": "Trust",
+                                                    "value": -15
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requireEPSuccess": false,
@@ -1434,6 +3128,45 @@
                             ]
                         },
                         {
+                            "_comment": "relationship - friendly",
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_friend",
+                                    "relationship_bff",
+                                    "relationship_housemate"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "shy"
+                            ],
+                            "responses": [
+                                "OnFirstExperience_C_friend_1"
+                            ],
+                            "results": [
+                                {
+                                    "modifyRelationship": [
+                                        {
+                                            "type": "Goodwill",
+                                            "value": 8
+                                        },
+                                        {
+                                            "type": "Desire",
+                                            "value": 5
+                                        }
+                                    ],
+                                    "modifyRelationship_reverse": [
+                                        {
+                                            "type": "Desire",
+                                            "value": 3
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requirement": {
                                 "requireEPSuccess": false,
                                 "requireTargetAction": false,
@@ -1555,7 +3288,139 @@
                 "OnFirstExperience_C_player_1": "\"我的第一次……是你，真好。\"\n\n$self$红着脸，傻傻地笑了。",
                 "OnFirstExperience_C_afterUnaware_1": "\"终于……告别第一次了。\"\n\n$self$长出一口气，并不知道那早已不是第一次。",
                 "OnFirstExperience_C_lover_1": "\"一直留着……就是为了你。\"\n\n$self$紧紧抱住了$target$。",
-                "OnFirstExperience_C_generic_1": "\"……这就是，第一次啊。\"\n\n$self$愣了好一会儿，才慢慢回过神来。"
+                "OnFirstExperience_C_generic_1": "\"……这就是，第一次啊。\"\n\n$self$愣了好一会儿，才慢慢回过神来。",
+                "OnFirstExperience_V_hypnotised_1": "\"……我的第一次，已经遵照指示交出去了……\"\n\n$self$眼神空洞而顺从，任由腿间的落红顺着大腿滑落，脸上没有丝毫抗拒。",
+                "OnFirstExperience_V_hypnotised_2": "\"嗯……初次已经献上了……接下来还需要我做什么吗……\"\n\n$self$在支配下乖巧地垂着眼帘，仿佛失去处女之身只是一道寻常命令。",
+                "OnFirstExperience_V_nonconsentToy_1": "\"不要……居然被这种冰冷的东西……夺走了第一次……\"\n\n$self$蜷缩着捂住渗血的下腹，对被$target$硬生生破处的屈辱浑身发颤。",
+                "OnFirstExperience_V_nonconsentToy_2": "\"骗人……我的处女……怎么会交给这种道具……\"\n\n$self$望着腿间刺目的红痕，泪水大颗大颗地砸落下来。",
+                "OnFirstExperience_V_rapedMonster_1": "\"不要……滚开……！我的第一次……居然被这种怪物……！\"\n\n$self$浑身剧烈颤抖，强忍着撕裂的剧痛与恶心，绝望地盯着$target$。",
+                "OnFirstExperience_V_rapedMonster_2": "\"呜……脏死了……我的第一次怎么会被$target$……\"\n\n$self$无力地瘫在地上，腿间的落红与屈辱感令她几乎喘不过气。",
+                "OnFirstExperience_V_raped_1": "\"住手……已经晚了……我的第一次被你硬生生抢走了……\"\n\n$self$紧紧抱住发抖的肩膀，眼里混杂着剧痛、恐惧与刻骨的憎恨。",
+                "OnFirstExperience_V_raped_2": "\"放开我……你这个畜生……！我的处女……居然被强暴了……\"\n\n$self$咬破了嘴唇，含着泪死死瞪着压在身上的$target$。",
+                "OnFirstExperience_V_monster_1": "\"……连第一次，都交给$target$了呢……\"\n\n$self$微微喘息着抚摸小腹，神情复杂地接受了这份异于常人的初次体验。",
+                "OnFirstExperience_A_hypnotised_1": "\"……后面的第一次，也已经照吩咐献上了……\"\n\n$self$神色呆滞而顺从，任由红肿的后穴微微张合，毫无反抗之意。",
+                "OnFirstExperience_A_hypnotised_2": "\"嗯……肛门的初次已经交出去了……请继续下令吧……\"\n\n$self$在支配下安静地趴着，温顺地接受了被开发的事实。",
+                "OnFirstExperience_A_nonconsentToy_1": "\"好痛……！后面居然被这种冰冷的器具硬生生撑开了……\"\n\n$self$疼得眼泪直流，因被$target$强行夺走后穴初次而屈辱地发抖。",
+                "OnFirstExperience_A_nonconsentToy_2": "\"不要……连那种地方的第一次都被这种道具夺走了……\"\n\n$self$死死抓着地面，身后火辣辣的撕裂感久久散不去。",
+                "OnFirstExperience_A_rapedMonster_1": "\"呜啊……！连后面都被$target$这种怪物硬捅进去了……！\"\n\n$self$屈辱得几乎昏厥，泪水混着汗水滑落脸颊。",
+                "OnFirstExperience_A_raped_1": "\"好痛……！你居然连后面都不放过……！\"\n\n$self$伏在地上剧烈发抖，被强行贯穿后穴的剧痛与羞耻令她恨意翻涌。",
+                "OnFirstExperience_A_raped_2": "\"混蛋……！后面的第一次……居然被你这样糟蹋了……\"\n\n$self$咬牙忍住抽泣，身后残留的撕裂痛楚让她浑身发冷。",
+                "OnFirstExperience_A_monster_1": "\"……后面的第一次，居然是和$target$……\"\n\n$self$轻轻颤了一下，神色恍惚地感受着后穴残留的异样撑开感。",
+                "OnFirstExperience_W_hypnotised_1": "\"……最深处的初次，也已经完全敞开献上了……\"\n\n$self$双手乖巧地贴在小腹上，目光空洞地接受了子宫被贯穿的事实。",
+                "OnFirstExperience_W_nonconsentToy_1": "\"呜……连子宫口都被那种冰冷的东西硬顶开了……\"\n\n$self$脸色惨白地按住小腹，被$target$粗暴捅入最深处的异物感令她反胃。",
+                "OnFirstExperience_W_rapedMonster_1": "\"不要……别进来……！子宫里面……被$target$顶到了……！\"\n\n$self$惊恐地捂着小腹，对被非人怪物侵犯到最深处感到彻底绝望。",
+                "OnFirstExperience_W_raped_1": "\"不要……那里不行……！连最里面都被你强行顶开了……\"\n\n$self$按着隐隐作痛的小腹，绝望地缩起身体。",
+                "OnFirstExperience_W_monster_1": "\"……连最深的地方，都被$target$触碰到了……\"\n\n$self$扶着发烫的小腹，呼吸有些紊乱。",
+                "OnFirstExperience_M_hypnotised_1": "\"……嘴唇和口腔的第一次，已经按要求奉上了……\"\n\n$self$顺从地咽下口中的津液，眼神温顺而空洞。",
+                "OnFirstExperience_M_nonconsentToy_1": "\"咳咳……！嘴巴的第一次……居然被这种器具硬塞进来……\"\n\n$self$捂着发酸的嘴角干呕起来，眼角渗出屈辱的泪水。",
+                "OnFirstExperience_M_rapedMonster_1": "\"呜呕……！嘴里全是$target$的味道……好恶心……！\"\n\n$self$拼命擦拭嘴唇，因初吻与口腔被怪物玷污而浑身发抖。",
+                "OnFirstExperience_M_raped_1": "\"咳、咳……！放开……你居然强行掰开我的嘴……！\"\n\n$self$捂着红肿的嘴唇不住干呕，眼里满是被侵犯的屈辱与愤怒。",
+                "OnFirstExperience_M_monster_1": "\"……嘴里的第一次，居然给了$target$……\"\n\n$self$轻轻舔了舔嘴唇，神色有些发愣。",
+                "OnFirstExperience_C_hypnotised_1": "\"……那里的第一次，已经遵命交出去了……\"\n\n$self$面无表情地顺从着，对敏感处初次被开发毫无异议。",
+                "OnFirstExperience_C_nonconsentToy_1": "\"唔……！第一次居然是被这种冷冰冰的器具强行弄出来的……\"\n\n$self$羞愤地别开脸，对被$target$强行夺走初次体验咬牙切齿。",
+                "OnFirstExperience_C_raped_1": "\"住手……！我的第一次居然是被你强迫的……\"\n\n$self$紧咬牙关，强忍着屈辱与怒火瞪着$target$。",
+                "OnFirstExperience_V_nonconsentMachine_1": "\"不要……居然被冷冰冰的机械……硬生生破了处……\"\n\n$self$在金属冰冷的运转声中浑身发抖，腿间的落红沿着冰凉的机械表面滑落。",
+                "OnFirstExperience_V_nonconsentMachine_2": "\"停下……快关掉……！我的第一次怎么会被这种机器夺走……\"\n\n$self$绝望地拍打着冰冷的拘束装置，泪水模糊了视线。",
+                "OnFirstExperience_A_nonconsentMachine_1": "\"好痛……！后面居然被机械臂硬生生捅进去了……\"\n\n$self$在冰冷的金属震动中疼得浑身痉挛，屈辱的泪水止不住地流下。",
+                "OnFirstExperience_W_nonconsentMachine_1": "\"呜……连子宫最深处都被冰冷的机械顶开了……\"\n\n$self$脸色惨白地颤抖着，机械毫无怜悯的深处冲撞让她几乎失去意识。",
+                "OnFirstExperience_M_nonconsentMachine_1": "\"咳咳……！嘴巴的第一次……居然被这种机械硬塞进来……\"\n\n$self$眼角挂着泪水不住干呕，嘴唇残留着冰冷的金属与异物感。",
+                "OnFirstExperience_C_nonconsentMachine_1": "\"呜……第一次居然是被冷冰冰的机器硬逼出来的……\"\n\n$self$羞愤地咬紧嘴唇，身体仍在机械残留的震动中微微发颤。",
+                "OnFirstExperience_V_rapedGoblin_1": "\"不要……滚开！好臭……！我的第一次……居然被哥布林这种丑陋的东西……！\"\n\n$self$绝望地干呕着，被$target$当成泄欲母畜般强行破处的屈辱令她几近崩溃。",
+                "OnFirstExperience_A_rapedGoblin_1": "\"滚开……！连后面都被哥布林这种下贱怪物玷污了……！\"\n\n$self$浑身发抖，泪水与恶心感一起涌上喉头。",
+                "OnFirstExperience_W_rapedGoblin_1": "\"不要……别射在里面……！子宫被哥布林顶到了……！\"\n\n$self$惊恐地死死捂住小腹，仿佛连灵魂都被$target$玷污。",
+                "OnFirstExperience_M_rapedGoblin_1": "\"呕……！哥布林的臭味……嘴里全是……！\"\n\n$self$拼命吐着口水擦嘴，因口腔初体验被$target$夺走而崩溃痛哭。",
+                "OnFirstExperience_V_rapedAnimal_1": "\"不要……！我居然被野兽……夺走了处女……！\"\n\n$self$面无血色地瘫倒在地，被$target$像雌兽般强行交配的屈辱让她眼神失焦。",
+                "OnFirstExperience_A_rapedAnimal_1": "\"呜啊……！后面居然被野兽硬生生撑开了……！\"\n\n$self$浑身战栗，被$target$粗暴侵犯后穴的剧痛与耻辱令她泪流不止。",
+                "OnFirstExperience_W_rapedAnimal_1": "\"不行……太深了……！野兽的肉棒顶进子宫里了……！\"\n\n$self$绝望地按住发胀的小腹，被野兽顶开最深处的恐惧吞没了理智。",
+                "OnFirstExperience_M_rapedAnimal_1": "\"咳呕……！居然被迫用嘴服侍野兽……！\"\n\n$self$捂着发酸的嘴角剧烈干呕，眼里满是屈辱与崩溃。",
+                "OnFirstExperience_V_rapedInsect_1": "\"咿呀……！虫子……我的第一次居然被虫子钻进去了……！\"\n\n$self$浑身起满鸡皮疙瘩，黏腻冰凉的异物感让她几乎发疯。",
+                "OnFirstExperience_A_rapedInsect_1": "\"不要……！后面有虫子钻进去了……快弄出去……！\"\n\n$self$惊恐地发抖，后穴里残留的蠕动感令她惨叫出声。",
+                "OnFirstExperience_V_rapedRestrained_1": "\"放开我……！动不了……就这样被绑着夺走了第一次……！\"\n\n$self$徒劳地挣动着被束缚的手腕，眼泪顺着发烫的脸颊滑落。",
+                "OnFirstExperience_A_rapedRestrained_1": "\"呜……绑着我连逃都逃不掉……后面的第一次就这么……\"\n\n$self$被牢牢束缚着无力反抗，只能在屈辱中剧烈颤抖。",
+                "OnFirstExperience_M_rapedRestrained_1": "\"唔咕……！连头都躲不开……就这么被强行灌进嘴里……\"\n\n$self$被束缚着动弹不得，眼角挂着泪水不住咳嗽。",
+                "OnFirstExperience_V_machine_1": "\"……连第一次，都主动交给冰冷的机械了呢……\"\n\n$self$望着缓缓退出的机械装置，神色恍惚地轻抚着发烫的小腹。",
+                "OnFirstExperience_V_goblin_1": "\"……居然把处女交给了哥布林……我已经彻底回不去了呢……\"\n\n$self$低头看着满脸贪婪的$target$，嘴角泛起一丝自嘲又沉沦的苦笑。",
+                "OnFirstExperience_V_animal_1": "\"……我的第一次，居然给了野兽……\"\n\n$self$轻轻喘息着抚过$target$的皮毛，脸颊滚烫却没有推开。",
+                "OnFirstExperience_V_female_1": "\"……没想到，我的第一次会是和女孩子一起呢。\"\n\n$self$红着脸贴近$target$温暖柔软的身体，心跳得又快又轻。",
+                "OnFirstExperience_A_female_1": "\"连后面的第一次……都交给$target$了呢……\"\n\n$self$羞红着脸埋进$target$怀里，小声喘着气。",
+                "OnFirstExperience_M_female_1": "\"……女孩子的嘴唇，原来这么软啊。\"\n\n$self$脸颊微红，轻轻碰了碰还留着$target$温度的唇瓣。",
+                "OnFirstExperience_V_friend_1": "\"没想到……我的第一次，最后是给了你啊，$target$。\"\n\n$self$红着脸别开视线，手指却轻轻勾住了$target$的衣角。",
+                "OnFirstExperience_V_family_1": "\"我们明明是家人……我的第一次却……\"\n\n$self$咬着唇低下头，既羞耻又无法否认胸口涌上的异样悸动。",
+                "OnFirstExperience_V_hostile_1": "\"……真讽刺，我的第一次居然给了最讨厌的你。\"\n\n$self$冷冷别过脸，掩饰着眼底复杂难言的动摇。",
+                "OnFirstExperience_V_victim_1": "\"……反抗也没用吧，连第一次也早就注定是你的了。\"\n\n$self$顺从地垂下眼帘，像失去抵抗意志般安静地靠在$target$身旁。",
+                "OnFirstExperience_V_stranger_1": "\"……居然把第一次，给了连名字都不熟的人。\"\n\n$self$望着天花板轻轻叹了口气，一时不知该后悔还是释然。",
+                "OnFirstExperience_A_friend_1": "\"居然连后面都让你碰了……$target$，这件事绝对要保密哦。\"\n\n$self$羞得耳根通红，小声叮嘱着。",
+                "OnFirstExperience_A_victim_1": "\"……连后面的第一次，也全都交给你了……\"\n\n$self$低垂着头，温顺得近乎麻木地承受着一切。",
+                "OnFirstExperience_M_friend_1": "\"……刚才那样，以后还能像普通朋友一样相处吗？\"\n\n$self$红着脸抿了抿嘴唇，偷瞄着$target$的神情。",
+                "OnFirstExperience_M_family_1": "\"明明是家人……居然用嘴做了这种事……\"\n\n$self$捂着发烫的脸颊，不敢直视$target$的眼睛。",
+                "OnFirstExperience_C_friend_1": "\"被你看到这种样子……以后可怎么面对你啊，$target$。\"\n\n$self$红着脸轻哼一声，却没有真的生气。"
+            },
+            "en-us": {
+                "OnFirstExperience_V_hypnotised_1": "\"...My first time has been surrendered as instructed...\"\n\n$self$'s eyes remain vacant and compliant as a trickle of blood slides down her thigh, without a trace of resistance.",
+                "OnFirstExperience_V_hypnotised_2": "\"Yes... my virginity has been offered... What else do you require of me...?\"\n\nUnder control, $self$ lowers her gaze obediently, as though losing her maidenhood were nothing more than a routine order.",
+                "OnFirstExperience_V_nonconsentToy_1": "\"No... my first time was taken... by something this cold and lifeless...\"\n\n$self$ curls up clutching her bleeding lower belly, trembling at the humiliation of being broken by $target$.",
+                "OnFirstExperience_V_nonconsentToy_2": "\"It can't be... how could my virginity be taken by a thing like this...?\"\n\nStaring at the stark red stain between her thighs, $self$ breaks down in heavy tears.",
+                "OnFirstExperience_V_rapedMonster_1": "\"No... get off me...! My first time... taken by a monster like this...!\"\n\nTrembling violently through the tearing pain and revulsion, $self$ glares at $target$ in despair.",
+                "OnFirstExperience_V_rapedMonster_2": "\"Ugh... it's filthy... how could my first time be taken by $target$...\"\n\nCollapsed helplessly on the ground, $self$ can barely breathe through the blood and humiliation.",
+                "OnFirstExperience_V_raped_1": "\"Stop... it's already too late... you tore my first time away by force...\"\n\nHugging her shaking shoulders, $self$ stares with a mix of raw pain, terror, and deep hatred.",
+                "OnFirstExperience_V_raped_2": "\"Let go of me... you bastard...! My virginity... raped away like this...\"\n\nBiting her lip until it bleeds, $self$ glares tearfully at $target$.",
+                "OnFirstExperience_V_monster_1": "\"...Even my first time ended up belonging to $target$...\"\n\nBreathing softly with a hand over her belly, $self$ takes in the inhuman first experience with tangled emotions.",
+                "OnFirstExperience_A_hypnotised_1": "\"...My rear's first time has also been offered as ordered...\"\n\nBlank-eyed and docile, $self$ offers no resistance as her reddened rear twitches open.",
+                "OnFirstExperience_A_hypnotised_2": "\"Yes... my anal virginity is yours... please give your next order...\"\n\nDocile under control, $self$ stays still and quietly accepts being broken in.",
+                "OnFirstExperience_A_nonconsentToy_1": "\"It hurts...! My rear was forced open by a cold device like this...\"\n\nTears streaming from the pain, $self$ shivers in humiliation after $target$ violates her rear for the first time.",
+                "OnFirstExperience_A_nonconsentToy_2": "\"No... even that place's first time was stolen by a toy like this...\"\n\nClawing at the floor, $self$ endures the lingering burning ache behind her.",
+                "OnFirstExperience_A_rapedMonster_1": "\"Nghh...! Even my ass was violently impaled by a monster like $target$...!\"\n\nNearly fainting from humiliation, $self$ weeps as sweat and tears run down her cheeks.",
+                "OnFirstExperience_A_raped_1": "\"It hurts...! You wouldn't even spare my rear...!\"\n\nShaking violently on the ground, $self$ burns with hatred through the pain and shame of being forcefully sodomized.",
+                "OnFirstExperience_A_raped_2": "\"Bastard...! You ruined my rear's first time like this...\"\n\nBiting back sobs, $self$ goes cold from the tearing ache left behind.",
+                "OnFirstExperience_A_monster_1": "\"...My first time in the back was with $target$...\"\n\nShivering slightly, $self$ stares off in a daze at the unfamiliar stretched sensation.",
+                "OnFirstExperience_W_hypnotised_1": "\"...Even my deepest place has been opened and surrendered...\"\n\nResting her hands obediently on her belly, $self$ blankly accepts having her womb breached.",
+                "OnFirstExperience_W_nonconsentToy_1": "\"Ugh... even my cervix was forced open by something that cold...\"\n\nPale and clutching her lower belly, $self$ gags at the alien sensation of $target$ breaching her deepest place.",
+                "OnFirstExperience_W_rapedMonster_1": "\"No... stay out...! My womb... $target$ reached all the way inside...!\"\n\nClutching her belly in terror, $self$ despairs at being violated to her very core by an inhuman beast.",
+                "OnFirstExperience_W_raped_1": "\"No... not there...! You forced your way all the way into my womb...\"\n\nPressing a hand over her aching lower belly, $self$ curls up in despair.",
+                "OnFirstExperience_W_monster_1": "\"...Even my deepest place was reached by $target$...\"\n\nSteady hands resting on her flushed belly, $self$ breathes unevenly.",
+                "OnFirstExperience_M_hypnotised_1": "\"...My mouth's first time has been offered as requested...\"\n\nSwallowing obediently, $self$ looks on with a docile, vacant stare.",
+                "OnFirstExperience_M_nonconsentToy_1": "\"Cough...! My mouth's first time... violated by a device shoved down my throat...\"\n\nGagging with a hand over her aching lips, $self$ fights back humiliating tears.",
+                "OnFirstExperience_M_rapedMonster_1": "\"Ghk...! My mouth tastes like $target$... it's disgusting...!\"\n\nScrubbing frantically at her lips, $self$ shakes at having her mouth defiled by a monster.",
+                "OnFirstExperience_M_raped_1": "\"Cough, cough...! Get off... you forced my mouth open...!\"\n\nGagging over her bruised lips, $self$ glares in humiliation and fury.",
+                "OnFirstExperience_M_monster_1": "\"...My mouth's first time went to $target$...\"\n\nLicking her lips lightly, $self$ looks slightly dazed.",
+                "OnFirstExperience_C_hypnotised_1": "\"...That place's first time has been surrendered as ordered...\"\n\nExpressionless and compliant, $self$ raises no objection to her first stimulation.",
+                "OnFirstExperience_C_nonconsentToy_1": "\"Ngh...! My first time was forced out of me by a cold device like this...\"\n\nTurning away in shame and anger, $self$ grits her teeth at $target$.",
+                "OnFirstExperience_C_raped_1": "\"Stop...! You forced my first time out of me...\"\n\nClenching her jaw, $self$ glares at $target$ through humiliation and rage.",
+                "OnFirstExperience_V_nonconsentMachine_1": "\"No... my virginity was torn away by a cold machine...\"\n\n$self$ trembles amid the hum of metal pistons as a trickle of blood runs down the cold machinery.",
+                "OnFirstExperience_V_nonconsentMachine_2": "\"Stop... shut it off...! How could my first time be stolen by a machine like this...\"\n\nBeating weakly against the cold restraints, $self$ weeps as tears blur her vision.",
+                "OnFirstExperience_A_nonconsentMachine_1": "\"It hurts...! A mechanical shaft just forced its way into my rear...\"\n\nConvulsing against the cold vibration of metal, $self$ sheds tears of humiliation.",
+                "OnFirstExperience_W_nonconsentMachine_1": "\"Ugh... even my womb was forced open by cold machinery...\"\n\nPale and trembling, $self$ nearly blacks out from the merciless mechanical thrusting.",
+                "OnFirstExperience_M_nonconsentMachine_1": "\"Cough...! My mouth's first time... violated by machinery shoved down my throat...\"\n\nGagging with tears in her eyes, $self$ shudders at the cold metallic aftertaste.",
+                "OnFirstExperience_C_nonconsentMachine_1": "\"Ngh... my first time was forced out of me by a cold machine...\"\n\nBiting her lip in humiliation, $self$ still trembles from the lingering mechanical vibration.",
+                "OnFirstExperience_V_rapedGoblin_1": "\"No... get off! It stinks...! My first time... taken by a filthy goblin...!\"\n\nGagging in despair, $self$ nearly breaks down at being deflowered like breeding stock by $target$.",
+                "OnFirstExperience_A_rapedGoblin_1": "\"Get off me...! Even my rear was defiled by a wretched goblin...!\"\n\nShaking uncontrollably, $self$ chokes back both tears and nausea.",
+                "OnFirstExperience_W_rapedGoblin_1": "\"No... don't come inside...! A goblin reached all the way into my womb...!\"\n\nClutching her belly in horror, $self$ feels defiled to her very core by $target$.",
+                "OnFirstExperience_M_rapedGoblin_1": "\"Ghk...! The goblin stench... it's all in my mouth...!\"\n\nSpitting and scrubbing her lips frantically, $self$ sobs at having her mouth defiled by $target$.",
+                "OnFirstExperience_V_rapedAnimal_1": "\"No...! My virginity was taken... by a beast...!\"\n\nCollapsed and drained of color, $self$ stares blankly after being forcibly mated by $target$.",
+                "OnFirstExperience_A_rapedAnimal_1": "\"Nghh...! My rear was forced open by a beast...!\"\n\nTrembling from head to toe, $self$ weeps from the brutal pain and shame inflicted by $target$.",
+                "OnFirstExperience_W_rapedAnimal_1": "\"No... too deep...! A beast's cock pushed straight into my womb...!\"\n\nPressing her swollen belly in terror, $self$ is overwhelmed by the violation.",
+                "OnFirstExperience_M_rapedAnimal_1": "\"Ghk...! Forced to take a beast in my mouth...!\"\n\nGagging violently over her aching lips, $self$ breaks down in humiliation.",
+                "OnFirstExperience_V_rapedInsect_1": "\"Eek...! A bug... my first time was taken by an insect crawling inside...!\"\n\nCovered in goosebumps, $self$ nearly loses her mind from the slimy, cold sensation.",
+                "OnFirstExperience_A_rapedInsect_1": "\"No...! An insect crawled into my rear... get it out...!\"\n\nShaking in panic, $self$ cries out at the lingering wriggling sensation.",
+                "OnFirstExperience_V_rapedRestrained_1": "\"Let me go...! I can't move... my first time was stolen while I was tied up...!\"\n\nStruggling fruitlessly against her restraints, $self$ weeps down her flushed cheeks.",
+                "OnFirstExperience_A_rapedRestrained_1": "\"Ngh... tied up so I couldn't even run... my rear's first time taken like this...\"\n\nBound tight and helpless to resist, $self$ shivers in humiliation.",
+                "OnFirstExperience_M_rapedRestrained_1": "\"Mmph...! Couldn't even turn my head away... forced straight into my mouth...\"\n\nImmobilized by her bonds, $self$ coughs with tears spilling from her eyes.",
+                "OnFirstExperience_V_machine_1": "\"...I really surrendered my first time to cold machinery...\"\n\nWatching the mechanical shaft withdraw, $self$ strokes her flushed belly in a daze.",
+                "OnFirstExperience_V_goblin_1": "\"...I actually gave my virginity to a goblin... there's no going back now...\"\n\nLooking down at the leering $target$, $self$ lets out a hollow, resigned smile.",
+                "OnFirstExperience_V_animal_1": "\"...My first time actually went to a beast...\"\n\nBreathing softly with a hand on $target$'s fur, $self$ flushes deeply without pushing away.",
+                "OnFirstExperience_V_female_1": "\"...I never thought my first time would be with another girl.\"\n\nBlushing as she leans into $target$'s warm, soft body, $self$ feels her heart race.",
+                "OnFirstExperience_A_female_1": "\"Even my rear's first time... ended up belonging to $target$...\"\n\nBurying her flushed face against $target$, $self$ breathes softly.",
+                "OnFirstExperience_M_female_1": "\"...A girl's lips really are this soft.\"\n\nBlushing faintly, $self$ touches her lips where $target$'s warmth still lingers.",
+                "OnFirstExperience_V_friend_1": "\"I didn't expect... my first time would end up being with you, $target$.\"\n\nLooking away with a bright blush, $self$ gently tugs at $target$'s sleeve.",
+                "OnFirstExperience_V_family_1": "\"We're supposed to be family... yet my first time...\"\n\nLowering her head and biting her lip, $self$ is torn between shame and an undeniable flutter in her chest.",
+                "OnFirstExperience_V_hostile_1": "\"...How ironic, giving my first time to someone I despise.\"\n\nTurning her face away coldly, $self$ hides the conflicted tremor in her eyes.",
+                "OnFirstExperience_V_victim_1": "\"...There was no point resisting anyway. Even my first time was always yours to take.\"\n\nLowering her gaze submissively, $self$ stays quiet beside $target$ as if her will to fight has faded.",
+                "OnFirstExperience_V_stranger_1": "\"...I really gave my first time to someone I barely even know.\"\n\nSighing softly at the ceiling, $self$ isn't sure whether to feel regret or relief.",
+                "OnFirstExperience_A_friend_1": "\"I can't believe I let you touch me back there too... $target$, you have to keep this a secret.\"\n\nEars burning red, $self$ whispers her warning.",
+                "OnFirstExperience_A_victim_1": "\"...Even my rear's first time belongs to you now...\"\n\nHead bowed, $self$ endures it with an almost numb obedience.",
+                "OnFirstExperience_M_friend_1": "\"...After doing that, can we really still act like ordinary friends?\"\n\nPursing her lips with a blush, $self$ glances shyly at $target$.",
+                "OnFirstExperience_M_family_1": "\"We're family... yet I just did that with my mouth...\"\n\nCovering her burning cheeks, $self$ can't bring herself to meet $target$'s eyes.",
+                "OnFirstExperience_C_friend_1": "\"Letting you see me like that... how am I supposed to face you now, $target$?\"\n\nHuffing softly with a blush, $self$ doesn't look genuinely upset."
             }
         }
     }

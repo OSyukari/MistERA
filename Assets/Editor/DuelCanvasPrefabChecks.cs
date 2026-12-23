@@ -1001,6 +1001,22 @@ public sealed class DuelCanvasPrefabChecks
 
             // Show CardInfo as if a card is highlighted.
             info.cardInfoRoot.gameObject.SetActive(true);
+            Assert.IsTrue(info.originalToggle.transform.IsChildOf(info.displayArea));
+            Assert.IsTrue(info.originalToggle.isButtonToggle);
+            Assert.IsTrue(info.originalToggle.showBrackets);
+            Assert.IsFalse(info.originalControl.gameObject.activeSelf);
+            int redraws = 0;
+            info.SetOriginalAvailable(true, () => redraws++);
+            info.OnPointerEnter(null);
+            info.ToggleOriginal();
+            Assert.IsTrue(info.ShowingOriginal);
+            info.OnPointerExit(null);
+            Assert.IsFalse(info.ShowingOriginal, "Folding restores the current card");
+            Assert.AreEqual(2, redraws);
+            info.ToggleOriginal();
+            info.SetOriginalAvailable(false, null);
+            Assert.IsFalse(info.ShowingOriginal);
+            Assert.IsFalse(info.originalToggle.gameObject.activeSelf);
 
             // Only the highlighted card controls the card-side hover.
             info.SetCardHovered(true);
@@ -1948,6 +1964,92 @@ public sealed class DuelCanvasPrefabChecks
         }
     }
 
+    private static void CheckSharedCardDetails(Transform parent)
+    {
+        const string folder = "Assets/Scenes/GameLoop/Duel/";
+        var board = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Canvas_Duel.prefab").GetComponent<scr_Menu_DuelBoard>();
+        var builder = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Canvas_DeckBuilder.prefab").GetComponent<scr_Menu_DeckBuilder>();
+        var source = PrefabUtility.GetCorrespondingObjectFromSource(board.cardInfo.cardDetails);
+        Assert.NotNull(source, "Duel details must be a nested prefab");
+        Assert.AreEqual(source, PrefabUtility.GetCorrespondingObjectFromSource(builder.sidebarSection.cardDetails));
+        Assert.AreSame(builder.sidebarSection.cardDetails.transform, builder.sidebarSection.builderDetailsContent);
+        Assert.AreSame(board.cardInfo.cardDetails.transform, board.cardInfo.duelEffectLabel.transform.parent);
+        Assert.AreSame(board.cardInfo.duelEffectLabel, board.cardInfo.cardDetails.duelEffect);
+        Assert.NotNull(builder.sidebarSection.cardDetails.exclusionFields);
+
+        var format = typeof(scr_Menu_DuelCanvas).GetMethod("CardIds", BindingFlags.Static | BindingFlags.NonPublic);
+        Assert.NotNull(format);
+        string Ids(int ygo, int era) => (string)format.Invoke(null, new object[]
+        {
+            new CardsDB.CardInfo { id = 912345, ocgId = ygo, eraocgId = era }
+        });
+        Assert.AreEqual("36326160 · 2077", Ids(36326160, 2077));
+        Assert.AreEqual("36326160", Ids(36326160, 0));
+        Assert.AreEqual("2077", Ids(0, 2077));
+        Assert.AreEqual("912345", Ids(0, 0));
+
+        var draw = typeof(scr_Menu_DuelCanvas).GetMethod("DrawLinkedCharacters", BindingFlags.Instance | BindingFlags.NonPublic);
+        var tip = typeof(scr_HoverableText).GetField("tooltip_external", BindingFlags.Instance | BindingFlags.NonPublic);
+        var dedicated = typeof(MistEra.Duels.EraDuelActors).GetField("dedicated", BindingFlags.Static | BindingFlags.NonPublic);
+        var previous = dedicated.GetValue(null);
+        var alice = ScriptableObject.CreateInstance<Character_Trainable>();
+        var beth = ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            alice.FirstName = "Alice";
+            beth.FirstName = "Beth";
+            alice.baseTemplateID = beth.baseTemplateID = "era_duel_human_Female";
+            // The two unspawned characters share the same fallback display name.
+            dedicated.SetValue(null, new Dictionary<int, string> { [31] = "era_duel_31", [42] = "era_duel_42" });
+            foreach (var prefab in new scr_Menu_DuelCanvas[] { board, builder })
+            {
+                var menu = Object.Instantiate(prefab, parent, false);
+                var slot = menu.GetComponentInChildren<DuelCardDetails>(true).linkedCharacters;
+                Assert.NotNull(slot.root.GetComponent<HorizontalLayoutGroup>());
+                Assert.NotNull(slot.rows.GetComponent<VerticalLayoutGroup>());
+                Assert.Less(slot.heading.transform.GetSiblingIndex(), slot.rows.GetSiblingIndex());
+                void Show(params int[] links)
+                {
+                    var card = new CardsDB.CardInfo { id = 912345, name = "Linked pair", eraLinks = links };
+                    draw.Invoke(menu, new object[] { slot, card, null });
+                }
+                slot.root.SetActive(false);
+                Show(31, 42);
+                Assert.IsTrue(slot.root.activeSelf);
+                var rows = slot.rows.GetComponentsInChildren<scr_HoverableText>(true);
+                Assert.AreEqual(2, rows.Length);
+                Assert.IsTrue(rows[0].GetComponent<TMP_Text>().raycastTarget);
+                StringAssert.Contains("era_duel_31", (string)tip.GetValue(rows[0]));
+                StringAssert.Contains("era_duel_42", (string)tip.GetValue(rows[1]));
+                Show(42);
+                StringAssert.Contains("era_duel_42", (string)tip.GetValue(rows[0]));
+                Assert.IsFalse(rows[1].gameObject.activeSelf);
+                Show();
+                Assert.IsFalse(slot.root.activeSelf);
+                Show(31);
+                Assert.IsTrue(slot.root.activeSelf);
+                StringAssert.Contains("era_duel_31", (string)tip.GetValue(rows[0]));
+
+                var projections = (Dictionary<int, Character_Trainable>)typeof(scr_Menu_DuelCanvas)
+                    .GetField("projections", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(menu);
+                projections[31] = alice;
+                projections[42] = beth;
+                Show(31, 42);
+                Assert.IsTrue(rows[1].gameObject.activeSelf, "Distinct actors may share a template");
+                StringAssert.Contains("era_duel_human_Female", (string)tip.GetValue(rows[1]));
+                projections[42] = projections[31];
+                Show(31, 42);
+                Assert.IsFalse(rows[1].gameObject.activeSelf, "The same actor should appear once");
+            }
+        }
+        finally
+        {
+            dedicated.SetValue(null, previous);
+            Object.DestroyImmediate(alice);
+            Object.DestroyImmediate(beth);
+        }
+    }
+
     [Test]
     public void DuelCardViewAndDetailsReflectLiveOcgCardState()
     {
@@ -1982,6 +2084,7 @@ public sealed class DuelCanvasPrefabChecks
             languageProp.SetValue(null, dictionary);
             cacheField.SetValue(null, new Dictionary<string, string>());
 
+            CheckSharedCardDetails(canvas.transform);
             var root = Object.Instantiate(template, canvas.transform, false);
             root.Palette.gameObject.SetActive(false);
             root.gameObject.SetActive(true);
@@ -2037,6 +2140,35 @@ public sealed class DuelCanvasPrefabChecks
             applyLiveMethod.Invoke(view, new object[] { liveTrap, "Female", null });
             Assert.AreEqual(0, (int)starCountField.GetValue(stars), "Trap state should hide monster stars");
             Assert.IsFalse(((scr_HoverableText)attackField.GetValue(view)).gameObject.activeSelf, "Trap state should hide ATK");
+
+            var changed = typeof(DuelCardView).GetMethod("FaceChanged", hidden);
+            Assert.IsTrue((bool)changed.Invoke(view, new object[] { liveTrap, "Female" }));
+            Assert.IsTrue((bool)changed.Invoke(view, new object[] { liveMonster, "Female" }));
+            var printed = new OcgCardInfo { Type = OcgEraCards.TypeMonster | OcgEraCards.TypeEffect,
+                Race = 0x80, Attribute = 0x20, Level = 4, Attack = 1000, Defense = 2000 };
+            Assert.IsFalse((bool)changed.Invoke(view, new object[] { printed, "Female" }));
+            var plate = (Image)typeof(DuelCardView).GetField("plate", hidden).GetValue(view);
+            var trapColor = plate.color;
+            var trapBadge = ((scr_HoverableText)typeof(DuelCardView).GetField("attribute", hidden).GetValue(view)).replaceText;
+            var smallBadge = (scr_HoverableText)typeof(DuelCardView).GetField("smallAttribute", hidden).GetValue(view);
+            var face = typeof(DuelCardView).GetMethod("BindFace", hidden);
+            view.SetMode(DuelCardView.DisplayMode.Small);
+            bindMethod.Invoke(view, new object[] { trudea, null, null, null, false, false });
+            var monsterColor = plate.color;
+            Assert.AreNotEqual(trapColor, monsterColor);
+            face.Invoke(view, new object[] { liveTrap, null });
+            Assert.AreEqual(trapColor, plate.color);
+            Assert.AreEqual(trapBadge, smallBadge.replaceText);
+            face.Invoke(view, new object[] { printed, null });
+            Assert.AreEqual(monsterColor, plate.color);
+            Assert.AreNotEqual(trapBadge, smallBadge.replaceText);
+            trudea.type = "Hyperdimension Monster";
+            printed.Type |= OcgEraCards.TypeHyperdimension;
+            Assert.IsFalse((bool)changed.Invoke(view, new object[] { printed, "Female" }));
+            printed.Type |= OcgEraCards.TypeRitual;
+            Assert.IsTrue((bool)changed.Invoke(view, new object[] { printed, "Female" }),
+                "A ritual frame change alone should enable Original");
+            trudea.type = "Effect Monster";
 
             // Details text: increased stats in green (#5CE65C), decreased stats in red (#FF6666), race expansion collapsed.
             var statsMethod = typeof(scr_Menu_DuelCanvas).GetMethod("CardStats", BindingFlags.Static | BindingFlags.NonPublic);

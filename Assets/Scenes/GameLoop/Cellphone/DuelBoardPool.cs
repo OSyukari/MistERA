@@ -263,6 +263,7 @@ public abstract partial class scr_Menu_DuelCanvas
         internal Character_Trainable actor;
         internal PortraitManager face;
         internal string caption, iconLabel;
+        internal (uint type, uint attribute, uint markers) liveFace;
         // The art choice the tile shows, and where a deck copy reads it. Null uses the card's default choice.
         internal string art;
         internal System.Func<string> readArt;

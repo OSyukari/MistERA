@@ -14,11 +14,13 @@
   "axes": [
     {
       "id": "speakerStatus", "kind": "selfStatus", "label": "说话者状态",
-      "tags": ["timestop", "timestopped", "sleeping", "unconscious", "restrained", "carried"],
+      "tags": ["timestop", "timestopped", "sleeping", "unconscious", "hypnotised", "restrained", "carried"],
       "aliasSelfTags": ["firstexp_unaware"],
       "examples": [
         { "label": "时停中", "requirement": { "selfTags": ["firstexp_unaware", "timestop"], "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false } },
-        { "label": "无意识（睡眠/昏迷）", "requirement": { "selfTags": ["firstexp_unaware"], "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false } }
+        { "label": "无意识（睡眠/昏迷）", "requirement": { "selfTags": ["firstexp_unaware"], "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "催眠中（受控服从）", "requirement": { "selfTags": ["hypnotised"], "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "被束缚", "requirement": { "selfTags": ["restrained"], "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false } }
       ]
     },
     {
@@ -29,15 +31,24 @@
       "id": "consent", "kind": "consent", "label": "同意",
       "aliasSelfTags": ["firstexp_consent", "firstexp_nonconsent"],
       "examples": [
+        { "label": "无许可（机械）", "requirement": { "selfTags": ["firstexp_nonconsent", "madmachine"], "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "无许可（道具 / 器具）", "requirement": { "selfTags": ["firstexp_nonconsent", "toy"], "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "无许可（强暴）", "requirement": { "selfTags": ["firstexp_nonconsent", "raped"], "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false } },
         { "label": "无许可", "requirement": { "selfTags": ["firstexp_nonconsent"], "requireTargetAction": false, "requireEPSuccess": false } }
       ]
     },
     {
       "id": "target", "kind": "target", "label": "对方是谁",
       "tags": ["male", "female", "ambi", "human", "animal", "creature", "insect", "corpse", "pov",
-               "humanrace", "playableRace", "humanoid", "large_animal", "dog", "horse", "pig", "bear", "goblin", "android", "child", "corrupted", "BlueArchive", "NIKKE"],
+               "humanrace", "playableRace", "humanoid", "large_animal", "dog", "horse", "pig", "bear", "goblin", "android", "child", "corrupted", "madmachine", "toy", "BlueArchive", "NIKKE"],
       "examples": [
-        { "label": "玩家", "requirement": { "targetBaseID": "PLAYER", "requireTargetAction": false, "requireEPSuccess": false } }
+        { "label": "玩家", "requirement": { "targetBaseID": "PLAYER", "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "机械装置", "requirement": { "selfTags": ["madmachine"], "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "哥布林", "requirement": { "targetTags": ["goblin"], "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "动物", "requirement": { "targetTags": ["animal"], "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "昆虫", "requirement": { "targetTags": ["insect"], "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "魔物 / 异形生物", "requirement": { "targetTags": ["creature"], "requireTargetAction": false, "requireEPSuccess": false } },
+        { "label": "女性", "requirement": { "targetTags": ["female"], "requireTargetAction": false, "requireEPSuccess": false } }
       ]
     },
     {
@@ -45,7 +56,10 @@
       "examples": [
         { "label": "亲密", "group": "intimate" },
         { "label": "友好", "group": "friendly" },
-        { "label": "敌对", "group": "hostile" }
+        { "label": "家人", "group": "family" },
+        { "label": "敌对", "group": "hostile" },
+        { "label": "受害方（奴隶 / 囚犯）", "group": "victim" },
+        { "label": "陌生人 / 熟人", "group": "distant" }
       ]
     },
     {

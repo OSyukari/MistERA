@@ -1103,6 +1103,7 @@ public partial class EvaluationPackage : I_ResultStorage
             if (Receiver != null && Receiver.RefID != Doer.RefID && !Package.ComTags.Contains("ignored")) targetCOM.ApplyResults(job, p, this, attitude_receiver, Receiver, m.exp, comSuccess);
         }
 
+        if (Package?.PreventFirstExperience != true)
         foreach(var entry in logExps)
         {
             var unawareReason = BodyInternal_Instance.GetUnawareReason(entry.body.Owner);
@@ -2995,6 +2996,7 @@ public partial class EvaluationPackage : I_ResultStorage
 
     void CheckFirstExperience(Character_Trainable actor, BodyInternal_Instance part, BodyInternal_Instance partnerPart, List<string> tags)
     {
+        if (Package?.PreventFirstExperience == true) return;
         if (part == null || part.Owner == null || part.Base.sensitivityClassString == "") return;
         if (part.Owner != actor && (partnerPart == null || partnerPart.Owner != actor)) return;
         if (!part.WouldLoseFirstExperience(targetCOM.comTags, partnerPart == null ? null : partnerPart.Base.tags, BodyInternal_Instance.GetUnawareReason(part.Owner))) return;
@@ -3014,7 +3016,10 @@ public partial class EvaluationPackage : I_ResultStorage
         var partner = scr_System_CampaignManager.current.FindInstanceByID(exp.targetRef);
         var rel = partner == null ? null : owner.Relationships.FindRelationshipWith(partner);
 
-        var kol = new KojoCollector(owner, "OnFirstExperience", "_" + cls);
+        string baseId = ep?.Package?.FirstExpKojoID;
+        if (string.Equals(baseId, "none", StringComparison.OrdinalIgnoreCase)) return null;
+        if (string.IsNullOrEmpty(baseId)) baseId = "OnFirstExperience";
+        var kol = new KojoCollector(owner, baseId, "_" + cls);
         kol.LoadEP(ep, partner);
         // LoadEP shares the EP's own cached tag lists - copy so the tags below don't leak back into the EP
         kol = kol.Copy();

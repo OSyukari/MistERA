@@ -1,282 +1,2394 @@
 {
   "BodyPartBases": {
     "BodyInternal_Base": [
-      {"id":"eraduel_toy_probe","displayName":"%%eraduel_toy_probe%%","tooltip":"%%eraduel_toy_probe%%","isArtificial":true,"tags":["nsfw","artificial","external","toy"]},
-      {"id":"eraduel_toy_shaft","displayName":"%%eraduel_toy_shaft%%","tooltip":"%%eraduel_toy_shaft%%","isArtificial":true,"tags":["nsfw","artificial","external","toy","penetration"],"fixedSize":13,"fixedDepth":15},
-      {"id":"eraduel_toy_dual","displayName":"%%eraduel_toy_dual%%","tooltip":"%%eraduel_toy_dual%%","isArtificial":true,"tags":["nsfw","artificial","external","toy","penetration"],"fixedSize":12,"fixedDepth":14},
-      {"id":"eraduel_toy_birth","displayName":"%%eraduel_toy_birth%%","tooltip":"%%eraduel_toy_birth%%","isArtificial":true,"tags":["nsfw","artificial","external","toy","penetration"],"fixedSize":22,"fixedDepth":15,"volumeShapeFactor":0.67}
+      {
+        "id": "eraduel_toy_probe",
+        "displayName": "%%eraduel_toy_probe%%",
+        "tooltip": "%%eraduel_toy_probe%%",
+        "isArtificial": true,
+        "tags": [
+          "nsfw",
+          "artificial",
+          "external",
+          "toy"
+        ]
+      },
+      {
+        "id": "eraduel_toy_shaft",
+        "displayName": "%%eraduel_toy_shaft%%",
+        "tooltip": "%%eraduel_toy_shaft%%",
+        "isArtificial": true,
+        "tags": [
+          "nsfw",
+          "artificial",
+          "external",
+          "toy",
+          "penetration"
+        ],
+        "fixedSize": 13,
+        "fixedDepth": 15
+      },
+      {
+        "id": "eraduel_toy_dual",
+        "displayName": "%%eraduel_toy_dual%%",
+        "tooltip": "%%eraduel_toy_dual%%",
+        "isArtificial": true,
+        "tags": [
+          "nsfw",
+          "artificial",
+          "external",
+          "toy",
+          "penetration"
+        ],
+        "fixedSize": 12,
+        "fixedDepth": 14
+      },
+      {
+        "id": "eraduel_toy_birth",
+        "displayName": "%%eraduel_toy_birth%%",
+        "tooltip": "%%eraduel_toy_birth%%",
+        "isArtificial": true,
+        "tags": [
+          "nsfw",
+          "artificial",
+          "external",
+          "toy",
+          "penetration"
+        ],
+        "fixedSize": 22,
+        "fixedDepth": 15,
+        "volumeShapeFactor": 0.67
+      }
     ]
   },
   "COMs": {
     "list": [
       {
-        "$type":"COM_SexPackage, Assembly-CSharp","ID":"com_sex_eraduel_paired_full_assault",
-        "subCommands":["com_sex_P_missionary","com_sex_P_doggy_A","com_sex_oral_P_Force"],"minRepeatPerSubCommand":30,"requireDoerClimax":true,"clearClimaxDebuffBetweenSteps":true,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_paired_full_assault_name","hidden":true,"injectOnly":true,"kojoParticipants":"PairDistinct","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","penetration","forced"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"BodyTags":["penis"],"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_paired_full_assault_name","requirements":{"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"BodyTags":["penis"],"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_SexPackage, Assembly-CSharp",
+        "ID": "com_sex_eraduel_paired_full_assault",
+        "subCommands": [
+          "com_sex_P_missionary",
+          "com_sex_P_doggy_A",
+          "com_sex_oral_P_Force"
+        ],
+        "minRepeatPerSubCommand": 30,
+        "requireDoerClimax": true,
+        "clearClimaxDebuffBetweenSteps": true,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_paired_full_assault_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "PairDistinct",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "penetration",
+          "forced"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 1,
+            "req_Doers": {
+              "BodyTags": [
+                "penis"
+              ],
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_paired_full_assault_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 1,
+                "req_Doers": {
+                  "BodyTags": [
+                    "penis"
+                  ],
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v",
+          "com_category_a",
+          "com_category_m"
+        ],
+        "portraitTags": [
+          "missionary"
+        ],
+        "portraitTags_Receiver": [
+          "portrait_lower",
+          "restrained"
+        ]
       },
       {
-        "$type":"COM_EraDuelPair, Assembly-CSharp","ID":"com_sex_eraduel_paired_hypnosis_massage","channels":"CVABM","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_paired_hypnosis_massage_name","hidden":true,"injectOnly":true,"kojoParticipants":"PairDistinct","kojoSourceID":"com_sex_eraduel_paired_caress","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","service","hypnotised"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_paired_hypnosis_massage_name","requirements":{"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_EraDuelPair, Assembly-CSharp",
+        "ID": "com_sex_eraduel_paired_hypnosis_massage",
+        "channels": "CVABM",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_paired_hypnosis_massage_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "PairDistinct",
+        "kojoSourceID": "com_sex_eraduel_paired_caress",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "service",
+          "hypnotised"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 1,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_paired_hypnosis_massage_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 1,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_service"
+        ],
+        "portraitTags_Receiver": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_hypnosis_massage","action":0,"channels":"CVABM","toy":"","insertions":"","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_hypnosis_massage_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_full_caress","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","hypnotised"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_hypnosis_massage_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_hypnosis_massage",
+        "action": 0,
+        "channels": "CVABM",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_hypnosis_massage_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_full_caress",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "hypnotised"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_hypnosis_massage_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_c",
+          "com_category_b"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_EraDuelPair, Assembly-CSharp","ID":"com_sex_eraduel_paired_caress","channels":"CVABM","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_paired_caress_name","hidden":true,"injectOnly":true,"kojoParticipants":"PairDistinct","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","service"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_paired_caress_name","requirements":{"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_EraDuelPair, Assembly-CSharp",
+        "ID": "com_sex_eraduel_paired_caress",
+        "channels": "CVABM",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_paired_caress_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "PairDistinct",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "service"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 1,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_paired_caress_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 1,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_service"
+        ],
+        "portraitTags_Receiver": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_EraDuelPair, Assembly-CSharp","ID":"com_sex_eraduel_paired_living_part","channels":"CVABM","strength":2.5,"pain":6,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_paired_living_part_name","hidden":true,"injectOnly":true,"kojoParticipants":"PairDistinct","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","forced"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_paired_living_part_name","requirements":{"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_EraDuelPair, Assembly-CSharp",
+        "ID": "com_sex_eraduel_paired_living_part",
+        "channels": "CVABM",
+        "strength": 2.5,
+        "pain": 6,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_paired_living_part_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "PairDistinct",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "forced"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 1,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_paired_living_part_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 1,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "portraitTags_Receiver": [
+          "restrained",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_restraint_expose","action":19,"channels":"BC","toy":"","insertions":"","strength":3,"pain":3,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_restraint_expose_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","forced","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_restraint_expose_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_restraint_expose",
+        "action": 19,
+        "channels": "BC",
+        "toy": "",
+        "insertions": "",
+        "strength": 3,
+        "pain": 3,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_restraint_expose_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "forced",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_restraint_expose_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "portraitTags": [
+          "restrained",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_vaginal_assault","action":4,"channels":"CV","toy":"eraduel_toy_shaft","surfaceToy":"eraduel_toy_probe","insertions":"V","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_vaginal_assault_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","penetration","forced","raped","experience_raped_nonpenile","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_vaginal_assault_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_vaginal_assault",
+        "action": 4,
+        "channels": "CV",
+        "toy": "eraduel_toy_shaft",
+        "surfaceToy": "eraduel_toy_probe",
+        "insertions": "V",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_vaginal_assault_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "penetration",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_vaginal_assault_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_anal_assault","action":5,"channels":"CA","toy":"eraduel_toy_shaft","surfaceToy":"eraduel_toy_probe","insertions":"A","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_anal_assault_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","penetration","forced","raped","experience_raped_nonpenile","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_anal_assault_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_anal_assault",
+        "action": 5,
+        "channels": "CA",
+        "toy": "eraduel_toy_shaft",
+        "surfaceToy": "eraduel_toy_probe",
+        "insertions": "A",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_anal_assault_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "penetration",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_anal_assault_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_a"
+        ],
+        "portraitTags": [
+          "anal",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_double_assault","action":6,"channels":"CVA","toy":"eraduel_toy_dual","surfaceToy":"eraduel_toy_probe","insertions":"VA","strength":2.5,"pain":1,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_double_assault_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_vaginal_assault","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","penetration","forced","raped","experience_raped_nonpenile","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_double_assault_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_double_assault",
+        "action": 6,
+        "channels": "CVA",
+        "toy": "eraduel_toy_dual",
+        "surfaceToy": "eraduel_toy_probe",
+        "insertions": "VA",
+        "strength": 2.5,
+        "pain": 1,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_double_assault_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_vaginal_assault",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "penetration",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_double_assault_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v",
+          "com_category_a"
+        ],
+        "portraitTags": [
+          "restrained",
+          "anal",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_full_assault","action":9,"channels":"CVABM","toy":"eraduel_toy_dual","surfaceToy":"eraduel_toy_probe","insertions":"VA","strength":2.5,"pain":2,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_full_assault_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_vaginal_assault","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_full_assault_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_full_assault",
+        "action": 9,
+        "channels": "CVABM",
+        "toy": "eraduel_toy_dual",
+        "surfaceToy": "eraduel_toy_probe",
+        "insertions": "VA",
+        "strength": 2.5,
+        "pain": 2,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_full_assault_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_vaginal_assault",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_full_assault_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v",
+          "com_category_a"
+        ],
+        "portraitTags": [
+          "restrained",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_lust_mark_pulse","action":11,"channels":"VW","strength":2.5,"pain":1,"hiddenLustGain":1,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_lust_mark_pulse_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags":["sex","eraduel","norepeat","no_masturbation","naked"],
-        "requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants":[{"displayName":"com_sex_eraduel_lust_mark_pulse_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck":{"baseAcceptanceValue":0},"DifficultyCheck":{"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_lust_mark_pulse",
+        "action": 11,
+        "channels": "VW",
+        "strength": 2.5,
+        "pain": 1,
+        "hiddenLustGain": 1,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_lust_mark_pulse_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_lust_mark_pulse_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_full_caress","action":0,"channels":"CVABM","toy":"eraduel_toy_probe","insertions":"","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_full_caress_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_full_caress_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_full_caress",
+        "action": 0,
+        "channels": "CVABM",
+        "toy": "eraduel_toy_probe",
+        "insertions": "",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_full_caress_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_full_caress_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_living_part","action":21,"channels":"CVABM","toy":"eraduel_toy_dual","surfaceToy":"eraduel_toy_probe","insertions":"VA","strength":2.5,"pain":6,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_living_part_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_living_part_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_living_part",
+        "action": 21,
+        "channels": "CVABM",
+        "toy": "eraduel_toy_dual",
+        "surfaceToy": "eraduel_toy_probe",
+        "insertions": "VA",
+        "strength": 2.5,
+        "pain": 6,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_living_part_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_living_part_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v",
+          "com_category_a"
+        ],
+        "portraitTags": [
+          "restrained",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_anal_loosen","action":5,"channels":"A","toy":"eraduel_toy_shaft","insertions":"A","strength":2.5,"pain":3,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_anal_loosen_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_anal_assault","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","penetration","forced","raped","experience_raped_nonpenile","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_anal_loosen_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_anal_loosen",
+        "action": 5,
+        "channels": "A",
+        "toy": "eraduel_toy_shaft",
+        "insertions": "A",
+        "strength": 2.5,
+        "pain": 3,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_anal_loosen_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_anal_assault",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "penetration",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_anal_loosen_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_a"
+        ],
+        "portraitTags": [
+          "anal",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_anal_self","action":13,"channels":"A","toy":"","insertions":"","strength":2.2,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_anal_self_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_furniture_masturbate","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","hypnotised"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_anal_self_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_anal_self",
+        "action": 13,
+        "channels": "A",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.2,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_anal_self_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_furniture_masturbate",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "hypnotised"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_anal_self_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_a"
+        ],
+        "portraitTags": [
+          "anal",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_climax_ray","action":10,"channels":"CVABM","toy":"","insertions":"","strength":1,"pain":1,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_climax_ray_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","forced","raped","experience_raped_nonpenile"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_climax_ray_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_climax_ray",
+        "action": 10,
+        "channels": "CVABM",
+        "toy": "",
+        "insertions": "",
+        "strength": 1,
+        "pain": 1,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_climax_ray_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_climax_ray_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_masturbate","action":13,"channels":"CB","toy":"","insertions":"","strength":2.2,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_masturbate_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_furniture_masturbate","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_masturbate_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_masturbate",
+        "action": 13,
+        "channels": "CB",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.2,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_masturbate_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_furniture_masturbate",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_masturbate_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_c",
+          "com_category_b"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_expose","action":19,"channels":"BC","toy":"","insertions":"","strength":2.2,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_expose_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_restraint_expose","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_expose_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_expose",
+        "action": 19,
+        "channels": "BC",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.2,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_expose_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_restraint_expose",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_expose_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "portraitTags": [
+          "spread_pussy",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_torture","action":23,"channels":"CVABM","toy":"eraduel_toy_dual","surfaceToy":"eraduel_toy_probe","insertions":"VA","strength":2.5,"pain":6,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_torture_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_living_part","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false,"cost_ST":1,"cost_EN":1},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_torture_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_torture",
+        "action": 23,
+        "channels": "CVABM",
+        "toy": "eraduel_toy_dual",
+        "surfaceToy": "eraduel_toy_probe",
+        "insertions": "VA",
+        "strength": 2.5,
+        "pain": 6,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_torture_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_living_part",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false,
+              "cost_ST": 1,
+              "cost_EN": 1
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_torture_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "portraitTags": [
+          "restrained",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_mouth_toy","action":1,"channels":"M","toy":"eraduel_toy_probe","insertions":"","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_mouth_toy_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_full_caress","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_mouth_toy_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_mouth_toy",
+        "action": 1,
+        "channels": "M",
+        "toy": "eraduel_toy_probe",
+        "insertions": "",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_mouth_toy_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_full_caress",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_mouth_toy_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_m"
+        ],
+        "portraitTags": [
+          "irrumatio"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_breast_toy","action":2,"channels":"B","toy":"eraduel_toy_probe","insertions":"","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_breast_toy_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_full_caress","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_breast_toy_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_breast_toy",
+        "action": 2,
+        "channels": "B",
+        "toy": "eraduel_toy_probe",
+        "insertions": "",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_breast_toy_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_full_caress",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_breast_toy_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_b"
+        ],
+        "portraitTags": [
+          "portrait_breast"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_clit_toy","action":3,"channels":"C","toy":"eraduel_toy_probe","insertions":"","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_clit_toy_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_full_caress","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","forced","raped","experience_raped_nonpenile"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_clit_toy_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_clit_toy",
+        "action": 3,
+        "channels": "C",
+        "toy": "eraduel_toy_probe",
+        "insertions": "",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_clit_toy_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_full_caress",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "forced",
+          "raped",
+          "experience_raped_nonpenile"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_clit_toy_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_c"
+        ],
+        "portraitTags": [
+          "portrait_lower",
+          "fingering"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_drug_masturbate","action":13,"channels":"CB","toy":"","insertions":"","strength":2.5,"pain":1,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_drug_masturbate_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_furniture_masturbate","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","hypnotised"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_drug_masturbate_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_drug_masturbate",
+        "action": 13,
+        "channels": "CB",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.5,
+        "pain": 1,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_drug_masturbate_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_furniture_masturbate",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "hypnotised"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_drug_masturbate_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_c",
+          "com_category_b"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_breast_self","action":13,"channels":"B","toy":"","insertions":"","strength":2.2,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_breast_self_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_furniture_masturbate","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","hypnotised"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_breast_self_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_breast_self",
+        "action": 13,
+        "channels": "B",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.2,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_breast_self_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_furniture_masturbate",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "hypnotised"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_breast_self_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_b"
+        ],
+        "portraitTags": [
+          "portrait_breast"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_clit_self","action":13,"channels":"C","toy":"","insertions":"","strength":2.2,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_clit_self_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_furniture_masturbate","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","hypnotised"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_clit_self_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_clit_self",
+        "action": 13,
+        "channels": "C",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.2,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_clit_self_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_furniture_masturbate",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "hypnotised"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_clit_self_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_c"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_ingest","action":16,"channels":"M","toy":"","insertions":"","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_ingest_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","hypnotised"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"BodyTags":["mouth"],"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_ingest_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"BodyTags":["mouth"],"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_ingest",
+        "action": 16,
+        "channels": "M",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_ingest_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "hypnotised"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "BodyTags": [
+                "mouth"
+              ],
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_ingest_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "BodyTags": [
+                    "mouth"
+                  ],
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_m"
+        ],
+        "portraitTags": [
+          "irrumatio"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_vaginal_self","action":13,"channels":"V","toy":"","insertions":"","strength":2.2,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_vaginal_self_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_furniture_masturbate","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","hypnotised"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_vaginal_self_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_vaginal_self",
+        "action": 13,
+        "channels": "V",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.2,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_vaginal_self_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_furniture_masturbate",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "hypnotised"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_vaginal_self_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_stench_stun","action":19,"channels":"M","toy":"","insertions":"","strength":2.0,"pain":2,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_stench_stun_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_restraint_expose","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","forced"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false,"cost_ST":1,"cost_EN":1},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_stench_stun_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_stench_stun",
+        "action": 19,
+        "channels": "M",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.0,
+        "pain": 2,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_stench_stun_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_restraint_expose",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "forced"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false,
+              "cost_ST": 1,
+              "cost_EN": 1
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_stench_stun_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_m"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_aphrodisiac_mist","action":0,"channels":"CB","toy":"","insertions":"","strength":2.5,"pain":0,
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_aphrodisiac_mist_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_aphrodisiac_mist_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_aphrodisiac_mist",
+        "action": 0,
+        "channels": "CB",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.5,
+        "pain": 0,
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_aphrodisiac_mist_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_aphrodisiac_mist_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_rope_bind","action":19,"channels":"BC","toy":"","insertions":"","strength":4,"pain":5,
-        "_comment":"S1-B1. Rope binding uses the ERB's B/C contact and higher pain. Scale 200/250 to 4/5 against the display's 150/150 to 3/3. Share generic restraint dialogue without the naked tag. The simulation determines outcomes.",
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_rope_bind_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_restraint_expose","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","forced"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_rope_bind_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_rope_bind",
+        "action": 19,
+        "channels": "BC",
+        "toy": "",
+        "insertions": "",
+        "strength": 4,
+        "pain": 5,
+        "_comment": "S1-B1. Rope binding uses the ERB's B/C contact and higher pain. Scale 200/250 to 4/5 against the display's 150/150 to 3/3. Share generic restraint dialogue without the naked tag. The simulation determines outcomes.",
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_rope_bind_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_restraint_expose",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "forced"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_rope_bind_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "portraitTags": [
+          "restrained",
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_pseudo_contraction","action":25,"channels":"V","toy":"","insertions":"","strength":2.0,"pain":0,
-        "_comment":"Pseudo-birth contraction stage: mirrors Labor_Contraction (chara_status_pain_birth +2, Stamina -3, Energy -2) with building V stimulation, before single delivery via com_sex_eraduel_pseudo_birth.",
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_pseudo_contraction_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","forced","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_pseudo_contraction_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_pseudo_contraction",
+        "action": 25,
+        "channels": "V",
+        "toy": "",
+        "insertions": "",
+        "strength": 2.0,
+        "pain": 0,
+        "_comment": "Pseudo-birth contraction stage: mirrors Labor_Contraction (chara_status_pain_birth +2, Stamina -3, Energy -2) with building V stimulation, before single delivery via com_sex_eraduel_pseudo_birth.",
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_pseudo_contraction_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "forced",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_pseudo_contraction_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_pseudo_birth","action":26,"channels":"V","toy":"eraduel_toy_birth","insertions":"V","strength":3.5,"pain":0,
-        "_comment":"Pseudo-birth delivery stage: mirrors Womb.GiveBirthTo (experience_birth) + Labor_Contraction pain/drain with large V expansion (eraduel_toy_birth) and heavy V stimulation, without spawning an Ovum or postpartum bed rest.",
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_pseudo_birth_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
-        "comTags": ["sex","eraduel","norepeat","no_masturbation","toy","penetration","forced","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_eraduel_pseudo_birth_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_eraduel_pseudo_birth",
+        "action": 26,
+        "channels": "V",
+        "toy": "eraduel_toy_birth",
+        "insertions": "V",
+        "strength": 3.5,
+        "pain": 0,
+        "_comment": "Pseudo-birth delivery stage: mirrors Womb.GiveBirthTo (experience_birth) + Labor_Contraction pain/drain with large V expansion (eraduel_toy_birth) and heavy V stimulation, without spawning an Ovum or postpartum bed rest.",
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_eraduel_pseudo_birth_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "eraduel",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "penetration",
+          "forced",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_eraduel_pseudo_birth_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       },
       {
-        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_birth_delivery","action":26,"grantBirthExperience":false,"channels":"V","toy":"eraduel_toy_birth","insertions":"V","strength":3.5,"pain":0,
-        "_comment":"Natural birth delivery penetration: shares action 26 volume-scaled V penetration with com_sex_eraduel_pseudo_birth using the active IntenseLabor baby's (name, volume), without double-granting experience_birth (already granted by Womb.GiveBirthTo).",
-        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_birth_delivery_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_pseudo_birth","timeScale":1,
-        "comTags": ["sex","norepeat","no_masturbation","toy","penetration","naked"],
-        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
-        "variants": [{"displayName":"com_sex_birth_delivery_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
-        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+        "$type": "COM_MadMachine, Assembly-CSharp",
+        "ID": "com_sex_birth_delivery",
+        "action": 26,
+        "grantBirthExperience": false,
+        "channels": "V",
+        "toy": "eraduel_toy_birth",
+        "insertions": "V",
+        "strength": 3.5,
+        "pain": 0,
+        "_comment": "Natural birth delivery penetration: shares action 26 volume-scaled V penetration with com_sex_eraduel_pseudo_birth using the active IntenseLabor baby's (name, volume), without double-granting experience_birth (already granted by Womb.GiveBirthTo).",
+        "ActionPackageClass": "ActionPackage_Sex",
+        "displayName": "com_sex_birth_delivery_name",
+        "hidden": true,
+        "injectOnly": true,
+        "kojoParticipants": "SoloOnly",
+        "kojoSourceID": "com_sex_eraduel_pseudo_birth",
+        "timeScale": 1,
+        "comTags": [
+          "sex",
+          "norepeat",
+          "no_masturbation",
+          "toy",
+          "penetration",
+          "naked"
+        ],
+        "requirements": {
+          "requirement": {
+            "doerCount": 1,
+            "receiverCount": 0,
+            "req_Doers": {
+              "requireAction": false,
+              "requireConscious": false
+            },
+            "req_Receivers": {
+              "requireAction": false,
+              "requireConscious": false
+            }
+          }
+        },
+        "variants": [
+          {
+            "displayName": "com_sex_birth_delivery_name",
+            "requirements": {
+              "requirement": {
+                "doerCount": 1,
+                "receiverCount": 0,
+                "req_Doers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                },
+                "req_Receivers": {
+                  "requireAction": false,
+                  "requireConscious": false
+                }
+              }
+            }
+          }
+        ],
+        "AcceptanceCheck": {
+          "baseAcceptanceValue": 0
+        },
+        "DifficultyCheck": {
+          "baseD20Check": 0
+        },
+        "categoryTags": [
+          "com_category_v"
+        ],
+        "portraitTags": [
+          "portrait_lower"
+        ]
       }
     ]
   },

@@ -2,232 +2,4515 @@
   "Character_Personalities": {
     "_comment": "D3. Japanese M_HNYO_DUEL_K*_999 command results. Match only known solo command roles. The source CASEELSE is scoped to these compatible commands. K05 uses the title Master for MASCALL.",
     "looselist": [
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_01","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_02","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_03","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_c"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_04","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_v_assault"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_05","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_06","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_07","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_08","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_09","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_full"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_10","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_12","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_13","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_14","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_15","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_16","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_17","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_19","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_20","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_21","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_22","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_capture"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_madmachine_23","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_anal_loosen","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_full_assault","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_full"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_climax_ray","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_breast_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_clit_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_c"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_mouth_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_clit_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_breast_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_vaginal_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_ingest","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_living_part","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_torture","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_aphrodisiac_mist","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_4","Entry":{"ID":"com_sex_eraduel_rope_bind","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g4_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_01","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_02","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_03","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_c"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_04","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_v_assault"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_05","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_06","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_07","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_08","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_09","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_full"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_10","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_12","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_13","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_14","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_15","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_16","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_17","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_19","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_20","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_21","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_22","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_capture"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_madmachine_23","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_anal_loosen","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_full_assault","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_full"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_climax_ray","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_breast_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_clit_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_c"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_mouth_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_clit_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_breast_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_vaginal_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_ingest","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_living_part","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_torture","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_aphrodisiac_mist","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_5","Entry":{"ID":"com_sex_eraduel_rope_bind","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g5_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_01","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_v"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_02","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_03","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_c"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_04","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_05","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_06","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_07","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_08","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_09","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_10","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_12","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_13","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_14","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_15","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_16","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_17","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_19","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_20","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_21","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_22","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_madmachine_23","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_anal_loosen","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_full_assault","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_climax_ray","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_breast_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_b"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_clit_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_c"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_mouth_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_m"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_clit_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_breast_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_vaginal_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_ingest","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_living_part","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_torture","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_aphrodisiac_mist","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_8","Entry":{"ID":"com_sex_eraduel_rope_bind","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g8_999_other"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_03","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_c"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_04","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_v_assault"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_06","template":"none","variants":[],"templateNote":"K10 has no matching case. Resume the base personality for MM06 itself before MM04 can supply its narrower response."}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_09","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_full"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_13","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_self"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_14","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_self"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_15","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_oral"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_16","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_ingest"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_17","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_ride"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_madmachine_22","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_capture"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_eraduel_full_assault","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_full"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_eraduel_clit_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_c"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_eraduel_clit_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_self"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_eraduel_breast_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_self"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_eraduel_vaginal_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_self"]}]}},
-      {"ID":"personality_era_generic_10","Entry":{"ID":"com_sex_eraduel_ingest","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g10_999_ingest"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_01","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_single"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_02","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_single"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_03","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_single"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_04","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_assault"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_05","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_assault"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_06","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_assault"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_07","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_assault"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_08","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_assault"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_09","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_assault"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_10","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_ray"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_12","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_other"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_13","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_self"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_14","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_self"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_15","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_oral"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_16","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_ingest"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_17","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_ride"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_19","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_other"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_20","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_other"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_21","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_other"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_22","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_capture"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_madmachine_23","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_torture"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_anal_loosen","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_assault"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_full_assault","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_assault"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_climax_ray","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_ray"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_breast_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_single"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_clit_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_single"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_mouth_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_m"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_clit_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_self"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_breast_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_self"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_vaginal_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_v_self"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_ingest","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_ingest"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_living_part","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_other"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_torture","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_torture"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_aphrodisiac_mist","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_other"]}]}},
-      {"ID":"personality_era_generic_11","Entry":{"ID":"com_sex_eraduel_rope_bind","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g11_999_other"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_01","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_single"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_02","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_single"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_03","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_single"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_04","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_assault"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_05","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_assault"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_06","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_assault"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_07","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_assault"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_08","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_assault"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_09","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_assault"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_10","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_ray"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_12","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_other"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_13","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_self"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_14","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_self"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_15","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_oral"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_16","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_ingest"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_17","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_ride"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_19","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_other"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_20","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_other"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_21","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_other"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_22","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_capture"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_madmachine_23","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_torture"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_anal_loosen","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_assault"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_full_assault","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_assault"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_climax_ray","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_ray"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_breast_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_single"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_clit_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_single"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_mouth_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_m"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_clit_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_self"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_breast_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_self"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_vaginal_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_v_self"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_ingest","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_ingest"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_living_part","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_other"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_torture","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_torture"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_aphrodisiac_mist","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_other"]}]}},
-      {"ID":"personality_era_generic_12","Entry":{"ID":"com_sex_eraduel_rope_bind","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g12_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_01","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_02","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_03","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_c"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_04","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_v_assault"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_05","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_06","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_07","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_08","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_09","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_full"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_10","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_12","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_13","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_14","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_15","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_16","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_17","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_19","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_20","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_21","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_22","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_capture"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_madmachine_23","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_anal_loosen","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_full_assault","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_full"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_climax_ray","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_breast_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_clit_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_c"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_mouth_toy","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_clit_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_breast_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_vaginal_self","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_ingest","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_living_part","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_torture","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_aphrodisiac_mist","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}},
-      {"ID":"personality_era_generic_15","Entry":{"ID":"com_sex_eraduel_rope_bind","template":"commandResult","variants":[{"requireSelfOnly":true,"hideWhenNotFocused":false,"requirement":{"requireSelfAction":false,"requireTargetAction":false},"responses":["era_g15_999_other"]}]}}
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_01_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_02_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_03_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_04",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_v_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_05_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_06_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_07_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_08_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_09_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_full"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_10_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_12_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_13_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_14_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_15_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_16_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_17_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_19_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_20_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_21_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_22_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_capture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_madmachine_23_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_anal_loosen_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_full_assault_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_full"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_climax_ray_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_mouth_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_vaginal_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_ingest_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_living_part_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_torture_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_aphrodisiac_mist_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_4",
+        "Entry": {
+          "ID": "com_sex_eraduel_rope_bind_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g4_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_01_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_02_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_03_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_04_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_v_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_05_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_06_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_07_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_08_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_09",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_full"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_10_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_12_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_13_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_14_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_15_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_16_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_17_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_19_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_20_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_21_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_22_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_capture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_madmachine_23_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_anal_loosen_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_full_assault",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_full"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_climax_ray_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_mouth_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_vaginal_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_ingest_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_living_part_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_torture_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_aphrodisiac_mist_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_5",
+        "Entry": {
+          "ID": "com_sex_eraduel_rope_bind_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g5_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_01",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_v"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_02_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_03_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_04_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_05_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_06_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_07_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_08_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_09_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_10_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_12_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_13_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_14_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_15_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_16_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_17_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_19_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_20_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_21_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_22_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_madmachine_23_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_anal_loosen_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_full_assault_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_climax_ray_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_b"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_mouth_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_m"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_vaginal_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_ingest_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_living_part_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_torture_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_aphrodisiac_mist_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_8",
+        "Entry": {
+          "ID": "com_sex_eraduel_rope_bind_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g8_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_03_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_04",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_v_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_06",
+          "template": "none",
+          "variants": [],
+          "templateNote": "K10 has no matching case. Resume the base personality for MM06 itself before MM04 can supply its narrower response."
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_09",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_full"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_13",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_14",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_15",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_oral"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_16",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_ingest"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_17",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_ride"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_madmachine_22_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_capture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_eraduel_full_assault",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_full"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_self",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_self",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_eraduel_vaginal_self",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_10",
+        "Entry": {
+          "ID": "com_sex_eraduel_ingest",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g10_999_ingest"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_01_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_02_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_03_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_04",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_05",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_06",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_07",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_08",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_09",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_10",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_ray"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_12",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_13",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_14",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_15",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_oral"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_16",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_ingest"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_17",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_ride"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_19",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_20",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_21",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_22_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_capture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_madmachine_23",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_torture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_anal_loosen",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_full_assault",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_climax_ray",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_ray"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_mouth_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_m"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_self",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_self",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_vaginal_self",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_v_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_ingest",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_ingest"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_living_part",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_torture",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_torture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_aphrodisiac_mist",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_11",
+        "Entry": {
+          "ID": "com_sex_eraduel_rope_bind",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g11_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_01",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_02",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_03",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_04",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_05",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_06",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_07",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_08",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_09",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_10",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_ray"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_12",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_13",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_14",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_15",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_oral"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_16",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_ingest"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_17",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_ride"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_19",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_20",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_21",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_22_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_capture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_madmachine_23",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_torture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_anal_loosen",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_full_assault",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_climax_ray",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_ray"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_toy",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_toy",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_single"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_mouth_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_m"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_self",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_self",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_vaginal_self",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_v_self"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_ingest",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_ingest"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_living_part",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_torture",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_torture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_aphrodisiac_mist",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_12",
+        "Entry": {
+          "ID": "com_sex_eraduel_rope_bind",
+          "template": "commandResult",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g12_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_01_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_02_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_03_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_04_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_v_assault"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_05_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_06_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_07_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_08_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_09_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_full"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_10_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_12_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_13_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_14_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_15_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_16_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_17_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_19_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_20_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_21_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_22_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_capture"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_madmachine_23_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_anal_loosen_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_full_assault_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_full"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_climax_ray_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_mouth_toy_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_clit_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_breast_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_vaginal_self_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_ingest_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_living_part_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_torture_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_aphrodisiac_mist_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ID": "personality_era_generic_15",
+        "Entry": {
+          "ID": "com_sex_eraduel_rope_bind_Begin",
+          "template": "commandAct",
+          "variants": [
+            {
+              "requireSelfOnly": true,
+              "hideWhenNotFocused": false,
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false
+              },
+              "responses": [
+                "era_g15_999_other"
+              ]
+            }
+          ]
+        }
+      }
     ]
   },
   "Dictionary": {

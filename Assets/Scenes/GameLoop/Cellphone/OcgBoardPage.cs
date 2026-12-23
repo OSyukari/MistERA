@@ -629,17 +629,22 @@ public abstract partial class scr_Menu_DuelCanvas
         return card != null ? DuelNames.Card(card) : "#" + code;
     }
 
+    private OcgCardInfo LiveFace(int slot)
+    {
+        if (slot < 0 || !liveBoard || playbackHost != null || !OcgMatch || slot >= ocgSlotMeta.Count ||
+            boardSnapshot == null || slot >= boardSnapshot.Length || boardSnapshot[slot].card == null)
+            return null;
+        var info = ocgSlotMeta[slot].info;
+        return info != null && info.Type != 0 ? info : null;
+    }
+
     private bool TryGetOcgLivePreview(int slot, out OcgCardInfo info, out OcgCardHints hints, out string liveGender)
     {
-        info = null;
+        info = LiveFace(slot);
         hints = null;
         liveGender = null;
-        if (playbackHost != null || !OcgMatch || !liveBoard || slot < 0 || slot >= ocgSlotMeta.Count ||
-            boardSnapshot == null || slot >= boardSnapshot.Length || boardSnapshot[slot].card == null)
-            return false;
+        if (info == null) return false;
         var meta = ocgSlotMeta[slot];
-        if (meta.info == null || meta.info.Type == 0) return false;
-        info = meta.info;
         hints = ocgHost.GetCardHints(meta.seat, meta.location, meta.sequence);
         int genderId = boardSnapshot[slot].actorId > 0 ? boardSnapshot[slot].actorId : (int)info.Code;
         if (ocgHost.Genders != null && ocgHost.Genders.TryGetValue(genderId, out int g))
@@ -1599,7 +1604,6 @@ public abstract partial class scr_Menu_DuelCanvas
             if (known && !item.set)
             {
                 var view = boardTiles[tile].view;
-                if (item.card.linkRating > 0) view.SetMarkers(item.card.linkMarkers, false);
                 string counts = null;
                 if (item.materials > 0) counts = "X×" + item.materials;
                 if (item.counters > 0) counts += " ×" + item.counters;

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// The card detail slots of a sidebar. The builder and duel canvases each wire their own copy.
+// Shared by the deck builder and the duel sidebar.
 [DisallowMultipleComponent]
 public sealed class DuelCardDetails : MonoBehaviour
 {
@@ -17,12 +17,14 @@ public sealed class DuelCardDetails : MonoBehaviour
     {
         [Tooltip("Hidden while the list is empty.")]
         public GameObject root;
-        [Tooltip("Heading above the rows.")]
+        [Tooltip("Heading for the rows.")]
         public scr_HoverableText heading;
         [Tooltip("Rows are added here.")]
         public RectTransform rows;
     }
 
-    public Slot title, typeData, stats, actorName, description;
-    public ListSlot memberFields, referenceFields, parentCards, childCards;
+    public Slot title, ids, typeData, stats, description;
+    public ListSlot linkedCharacters, memberFields, referenceFields, parentCards, childCards;
+    public scr_HoverableText duelEffect;
+    public GameObject exclusionFields;
 }

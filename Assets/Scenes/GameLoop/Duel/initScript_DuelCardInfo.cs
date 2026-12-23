@@ -24,6 +24,25 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
     public scr_SelectableText statusToggle;
     public RectTransform touchControl;
     public scr_SelectableText touchButton;
+    public RectTransform originalControl;
+    public scr_SelectableText originalToggle;
+    public bool ShowingOriginal { get; private set; }
+    private System.Action refreshFace;
+
+    public void SetOriginalAvailable(bool available, System.Action refresh)
+    {
+        if (!available) ShowingOriginal = false;
+        refreshFace = available ? refresh : null;
+        originalControl.gameObject.SetActive(available);
+        originalToggle.gameObject.SetActive(available);
+    }
+
+    public void ToggleOriginal()
+    {
+        if (refreshFace == null) return;
+        ShowingOriginal = !ShowingOriginal;
+        refreshFace();
+    }
 
     [Header("Details")]
     public RectTransform detailsPane;
@@ -152,12 +171,14 @@ public sealed class initScript_DuelCardInfo : MonoBehaviour, IPointerEnterHandle
 
     private void OnDisable()
     {
+        ShowingOriginal = false;
         pointerInPanel = false;
         animating = false;
     }
 
     private void UpdateFoldTarget(bool immediate)
     {
+        if (!IsExpanded && ShowingOriginal) ToggleOriginal();
         if (foldSpacer == null) return;
         EnsureFoldedHeightCached();
         float target = IsExpanded ? 0f : foldedSpacerHeight;

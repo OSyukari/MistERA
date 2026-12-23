@@ -285,7 +285,7 @@ public class EventChain
     public List<string> events = new List<string>();
 }
 
-public enum APKojoMode { SuccessOnly, None, Always }
+public enum APKojoMode { SuccessOnly, None, Always, MilestonesOnly }
 
 public enum EventTrigger
 {
@@ -479,6 +479,10 @@ public class EventAPPreview
     public List<string> doerTags;
     public List<string> receiverTags;
     public List<string> comTags;
+    /// <summary>Override first-experience kojo base ID ("" = default "OnFirstExperience", "none" = suppress first-exp kojo while keeping mechanical loss).</summary>
+    public string firstExpKojoID = "";
+    /// <summary>When true, inhibits mechanical first-experience loss on this AP.</summary>
+    public bool preventFirstExperience = false;
 }
 
 /// <summary>
@@ -964,6 +968,8 @@ public class Event : I_SerializationCallbackReceiver
             [JsonIgnore] internal List<string> injectedDoerTags;
             [JsonIgnore] internal List<string> injectedReceiverTags;
             [JsonIgnore] internal List<string> injectedCOMTags;
+            [JsonIgnore] internal string firstExpKojoID;
+            [JsonIgnore] internal bool preventFirstExperience;
             public List<Condition> conditions = new List<Condition>();
             public ExecutionType Type = ExecutionType.None;
             public List<string> arguments = new List<string>();
