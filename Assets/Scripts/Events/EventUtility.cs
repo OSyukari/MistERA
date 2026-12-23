@@ -2393,6 +2393,7 @@ public static class EventUtility
             ap.AllowAutoUndress = preview.autoUndress;
             ap.IgnoreRequireExisting = preview.ignoreRequireExisting || (!string.IsNullOrEmpty(preview.comKey)
                 && GetFirstAppendString(owner, preview.comKey + "_direct") == id);
+            ApplyEventInjectedTags(ap, preview.doerTags, preview.receiverTags, preview.comTags);
             // Validate the option as ExecuteAPOnSingleChara will run it: a duel's projected pair acts from different rooms.
             if (op.RunsAP && IsDuelEvent(owner)) ConfigureEventRequest(owner, ap, preview.forceAccept);
         }
@@ -2871,7 +2872,10 @@ public static class EventUtility
                         arguments = new List<string> { config.doer, config.receiver, subId, subRepeat.ToString() },
                         stopAtFirstClimax = !subUntilClimax,
                         birthVolume = config.volume,
-                        birthObjectName = resolvedObjName
+                        birthObjectName = resolvedObjName,
+                        injectedDoerTags = config.doerTags,
+                        injectedReceiverTags = config.receiverTags,
+                        injectedCOMTags = config.comTags
                     };
                     if (subUntilClimax) subExec.arguments.Add(subReqClimax);
                     subExec.arguments.Add(config.ignoreStatCost.ToString());
@@ -2893,7 +2897,10 @@ public static class EventUtility
                 arguments = new List<string> { config.doer, config.receiver, resolvedComId, repeat.ToString() },
                 stopAtFirstClimax = option.apSegmentLines != null,
                 birthVolume = config.volume,
-                birthObjectName = resolvedObjName
+                birthObjectName = resolvedObjName,
+                injectedDoerTags = config.doerTags,
+                injectedReceiverTags = config.receiverTags,
+                injectedCOMTags = config.comTags
             };
             if (untilClimax) exec.arguments.Add(config.requiredClimax);
             exec.arguments.Add(config.ignoreStatCost.ToString());
@@ -3145,10 +3152,22 @@ public static class EventUtility
     static bool IsDuelEvent(EventInstance owner) =>
         owner.CurrentEventID == EraDuelEvents.EventId || owner.CurrentEventTrigger == EventTrigger.OnDuelEffect;
 
+    static void ApplyEventInjectedTags(ActionPackage ap, List<string> doerTags, List<string> receiverTags, List<string> comTags)
+    {
+        if (ap == null) return;
+        if (doerTags != null && doerTags.Count > 0) ap.EventInjectedDoerTags = new List<string>(doerTags);
+        if (receiverTags != null && receiverTags.Count > 0) ap.EventInjectedReceiverTags = new List<string>(receiverTags);
+        if (comTags != null && comTags.Count > 0) ap.EventInjectedCOMTags = new List<string>(comTags);
+    }
+
     static void ConfigureEventRequest(EventInstance owner, ActionPackage ap, bool forceAccept)
     {
         bool duel = IsDuelEvent(owner);
-        if (duel) ap.SourceEvent = owner; // Needed for remote pair validation before injection.
+        if (duel)
+        {
+            ap.SourceEvent = owner; // Needed for remote pair validation before injection.
+            ap.CorruptedDuelActorRefs = owner.corruptedDuelActorRefs;
+        }
         bool duelSex = duel && ap is ActionPackage_Sex;
         ap.ForceAccept = duelSex || forceAccept;
         ap.IgnoreCoverage = duelSex || EquipmentEventUtility.IsEquipEvent(owner);
@@ -3459,6 +3478,7 @@ public static class EventUtility
                     ap.devicePulseOrgan = EquipmentEventUtility.GetEventEquipmentOrgan(owner);
                     ap.IgnoreRequireExisting = true;
                 }
+                ApplyEventInjectedTags(ap, exec.injectedDoerTags, exec.injectedReceiverTags, exec.injectedCOMTags);
                 ConfigureEventRequest(owner, ap, acceptRound);
                 if (!ap.Validate())
                 {
@@ -3480,6 +3500,7 @@ public static class EventUtility
                             if (exec.birthVolume > 0f) sexApVolFallback.birthVolume = exec.birthVolume;
                             if (!string.IsNullOrEmpty(exec.birthObjectName)) sexApVolFallback.birthObjectName = exec.birthObjectName;
                         }
+                        ApplyEventInjectedTags(ap, exec.injectedDoerTags, exec.injectedReceiverTags, exec.injectedCOMTags);
                         ConfigureEventRequest(owner, ap, acceptRound);
                         if (!ap.Validate()) return Fail("validation failed: " + (ap.tooltip == null ? "<null tooltip>" : string.Join(" | ", ap.tooltip)), true);
                     }

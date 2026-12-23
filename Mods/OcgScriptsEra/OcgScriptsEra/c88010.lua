@@ -27,10 +27,15 @@ function s.initial_effect(c)
 	X.effect(c,EFFECT_TYPE_ACTIVATE,nil,EVENT_FREE_CHAIN,0,function(e,tp)
 		if not s.valid(e,tp) or Duel.GetLocationCount(1-tp,LOCATION_MZONE)<=0 then return end
 		local tc
-		if not Duel.IsExistingMatchingCard(s.victim,tp,0,zones,1,nil,e,tp) or Duel.SelectYesNo(tp,aux.Stringid(id,0)) then
+		local isDuelist=not Duel.IsExistingMatchingCard(s.victim,tp,0,zones,1,nil,e,tp) or Duel.SelectYesNo(tp,aux.Stringid(id,0))
+		if isDuelist then
 			tc=Duel.CreateToken(1-tp,Era.DuelistCode(1-tp))
 		else tc=X.pick(tp,s.victim,0,zones,HINTMSG_SPSUMMON,e,tp) end
-		if tc and Duel.SpecialSummon(tc,0,tp,1-tp,true,true,POS_FACEUP_ATTACK)>0 then s.apply(c,tp,tc:GetOriginalCode()) end
+		if tc and Duel.SpecialSummon(tc,0,tp,1-tp,true,true,POS_FACEUP_ATTACK)>0 then
+			s.apply(c,tp,tc:GetOriginalCode())
+			-- JP 88010 L202-206 & L327-334: SEXTEXT_88010_2_1 + 催眠晒しもの belong to Effect 1 summon/emblem, not Effect 2 reveal.
+			X.scene(c,"expose",tc,isDuelist and 1 or 0)
+		end
 	end,function(e,tp,eg,ep,ev,re,r,rp,chk)
 		if chk==0 then return Duel.GetLocationCount(1-tp,LOCATION_MZONE)>0 and Duel.IsExistingMatchingCard(s.continuous,tp,LOCATION_SZONE,0,1,nil) end
 	end,s.valid)
@@ -40,9 +45,6 @@ function s.initial_effect(c)
 		local g=Duel.GetFieldGroup(tp,0,LOCATION_HAND)
 		g:Merge(Duel.GetMatchingGroup(Card.IsFacedown,tp,0,LOCATION_ONFIELD,nil))
 		if #g>0 then Duel.ConfirmCards(tp,g) end
-		for tc in aux.Next(g) do
-			if tc:IsLocation(LOCATION_MZONE) and X.female(tc) then X.scene(c,"expose",tc) end
-		end
 		if Duel.GetFieldGroupCount(tp,0,LOCATION_HAND)>0 then Duel.ShuffleHand(1-tp) end
 	end,nil,function(e,tp)
 		return s.valid(e,tp) and X.has(tp,88008,LOCATION_SZONE) and (Duel.GetFieldGroupCount(tp,0,LOCATION_HAND)>0

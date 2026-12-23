@@ -395,7 +395,14 @@ namespace MistEra.Duels.Ocg
                 eraLog = new List<int>(Duel.EraLog),
                 fingerprint = Finished && !nephilimFightBack ? 0 : board.Fingerprint(), coreBuild = OcgNative.BuildId,
                 responseMode = ResponseMode,
-                practice = Practice, opponentRefId = OpponentRefId, opponentName = OpponentName, firstModule = FirstModule, secondModule = SecondModule, art = Art
+                practice = Practice, opponentRefId = OpponentRefId, opponentName = OpponentName, firstModule = FirstModule, secondModule = SecondModule, art = Art,
+                seatGoalsJson = (SeatGoals[0].Count > 0 || SeatGoals[1].Count > 0)
+                    ? new[]
+                    {
+                        SeatGoals[0].Count > 0 ? OcgGoal.WriteGoals(SeatGoals[0]).ToString(Newtonsoft.Json.Formatting.None) : null,
+                        SeatGoals[1].Count > 0 ? OcgGoal.WriteGoals(SeatGoals[1]).ToString(Newtonsoft.Json.Formatting.None) : null
+                    }
+                    : null
             };
         }
 
@@ -460,6 +467,16 @@ namespace MistEra.Duels.Ocg
         void CopyMeta(OcgDuelSave save)
         {
             if (save.levels != null && save.levels.Length == 2) { Level[0] = save.levels[0]; Level[1] = save.levels[1]; }
+            if (save.seatGoalsJson != null)
+            {
+                for (int s = 0; s < 2 && s < save.seatGoalsJson.Length; s++)
+                {
+                    SeatGoals[s].Clear();
+                    if (string.IsNullOrWhiteSpace(save.seatGoalsJson[s])) continue;
+                    try { SeatGoals[s].AddRange(OcgGoal.ParseGoals(Newtonsoft.Json.Linq.JToken.Parse(save.seatGoalsJson[s]))); }
+                    catch { }
+                }
+            }
             Practice = save.practice;
             ResponseMode = save.responseMode switch
             {
@@ -571,6 +588,8 @@ namespace MistEra.Duels.Ocg
                 planPos++;
                 return true;
             }
+            // Do not pay for a full TurnSearch replan on trivial / non-branching prompts (SelectPlace, SelectUnselect, etc.).
+            if (OcgPlanner.Options(Prompt, actionsThisTurn).Count <= 1) return false;
             TurnSearch.Goals = SeatGoals[PromptSeat].Count > 0 ? SeatGoals[PromptSeat] : null;
             plan = TurnSearch.Search(CreateSave(), announceCodes, ReplanTimeMs);
             planPos = 0;

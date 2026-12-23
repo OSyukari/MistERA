@@ -14,6 +14,7 @@ public static class CharaReqUtility
     {
         bool logging = _tooltip != null && (!scr_UpdateHandler.current.Updating || scr_System_CentralControl.current.LogPrefs.DLog_Update);
         hardlock = false;
+        if (q.requireAppearance.HasValue && c.Appearance != q.requireAppearance.Value) return false;
         bool skipStatCostCheck = p?.IgnoreStatCost == true || p?.OptionalStatCost == true;
         if (!skipStatCostCheck && q.cost_EN != 0 && (c.Stats.Energy.Value - q.cost_EN) < 0)
         {

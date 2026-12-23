@@ -57,6 +57,7 @@ namespace MistEra.Duels
         [JsonProperty] private int firstDuelist = -1, secondDuelist = -1;
 
         [NonSerialized, JsonIgnore] private Dictionary<int, int[]> links;
+        [NonSerialized, JsonIgnore] internal HashSet<int> CorruptedActorRefs;
 
         public void Configure(IEnumerable<CardsDB.CardInfo> cards)
         {

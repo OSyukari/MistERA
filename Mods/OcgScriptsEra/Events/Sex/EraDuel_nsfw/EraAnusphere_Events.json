@@ -3,7 +3,8 @@
     "list": [
       {
         "ID": "EraDuel_39551_tail_fit",
-        "_comment": "Resolve the represented wearer when the Tail is fitted. Releasing the equipment ends continuous arousal.",
+        "_comment_eraocg": "JP 39551_アヌスフィア-ビッグテイル.ERB L228-232; NEGUSTAR_COM.ERB L360-361.",
+        "_comment": "Resolve the represented wearer when Big Tail is fitted. Generic NEGUSTAR_KOJO insertion line (character-specific Gusto kojo stays under D3) followed by autonomous com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -11,39 +12,53 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39551_tail_fit_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39551_tail_release",
+        "_comment_eraocg": "JP 39551_アヌスフィア-ビッグテイル.ERB L244-248; NEGUSTAR_COM.ERB L394-397.",
+        "_comment": "Generic NEGUSTAR_KOJO withdrawal lines (3 lines) before com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12). Optional post-release Winda summon (39551 L258-264) has no EROTIC_MOVE.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39551"]},{"parameters":["appendStringEquals","duelTrigger","tail_release"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39551_tail_release_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39551_tail_release_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_1","line":"ed_39551_tail_release_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39551_tail_replace",
+        "_comment_eraocg": "JP 39551_アヌスフィア-ビッグテイル.ERB L306-350.",
+        "_comment": "Restores full JP L308-346 sequence: rewrite banner, warning, 50/50 RAND:2 resist vs obey branch preserving every PRINTFORMW boundary, then com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39551"]},{"parameters":["appendStringEquals","duelTrigger","tail_replace"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39551_tail_replace_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39551_tail_replace_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"warn"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"warn","line":"ed_39551_tail_replace_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"branch_roll"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"branch_roll","options":[{"option":"resist","self_chara_conditions":[{"parameters":["randomChance","0.5"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resist_0"]}]},{"option":"obey","Results":[{"Type":"JumpToLabel","arguments":["","obey_0"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resist_0","line":"ed_39551_tail_replace_r0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resist_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resist_1","line":"ed_39551_tail_replace_r1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resist_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resist_2","line":"ed_39551_tail_replace_r2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"obey_0","line":"ed_39551_tail_replace_o0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"obey_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"obey_1","line":"ed_39551_tail_replace_o1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"obey_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"obey_2","line":"ed_39551_tail_replace_o2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39552_tail_fit",
-        "_comment": "Resolve the represented wearer when the Tail is fitted. Releasing the equipment ends continuous arousal.",
+        "_comment_eraocg": "JP 39552_アヌスフィア-イビルテイル.ERB L207-214; NEGUSTAR_COM.ERB L432-434.",
+        "_comment": "Generic NEGUSTAR_KOJO Evil Tail insertion lines (2 lines) before com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12). NEGUSTAR_ANUS_DEBUFF_MSG(39552) is empty in source.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -51,12 +66,14 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39552_tail_fit_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39552_tail_release",
+        "_comment_eraocg": "JP 39552_アヌスフィア-イビルテイル.ERB L226-244; NEGUSTAR_COM.ERB L465-467.",
+        "_comment": "Generic NEGUSTAR_KOJO Evil Tail withdrawal lines before com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12). Era.Anusphere.union triggers tail_release before s.release destroys the wearer, so post-destruction survive/break lines (L241/243) and Pilica-only recovery kojo (L259) are not separately dispatched.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -64,13 +81,14 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39552_tail_release_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39553_tail_fit",
-        "_comment": "Resolve the represented wearer when the Tail is fitted. Releasing the equipment ends continuous arousal.",
+        "_comment_eraocg": "JP 39553_アヌスフィア-雌犬の尻尾.ERB L264-271; NEGUSTAR_COM.ERB L536-538.",
+        "_comment": "Generic NEGUSTAR_KOJO Bitch Tail insertion lines before com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12). Continuous arousal applies while equipped and ends on release.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -78,51 +96,75 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39553_tail_fit_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39553_tail_release",
+        "_comment_eraocg": "JP 39553_アヌスフィア-雌犬の尻尾.ERB L283-287; NEGUSTAR_COM.ERB L576-579.",
+        "_comment": "Generic NEGUSTAR_KOJO Bitch Tail withdrawal lines (3 lines) before com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39553"]},{"parameters":["appendStringEquals","duelTrigger","tail_release"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39553_tail_release_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39553_tail_release_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_1","line":"ed_39553_tail_release_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39553_tail_replace",
+        "_comment_eraocg": "JP 39553_アヌスフィア-雌犬の尻尾.ERB L384-441.",
+        "_comment": "Restores full JP L387-437 sequence: rewrite banner, shock/aphrodisiac training command, 50/50 RAND:2 resist vs obey branch preserving every PRINTFORMW boundary, then com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39553"]},{"parameters":["appendStringEquals","duelTrigger","tail_replace"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39553_tail_replace_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39553_tail_replace_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"warn_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"warn_1","line":"ed_39553_tail_replace_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"warn_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"warn_2","line":"ed_39553_tail_replace_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"branch_roll"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"branch_roll","options":[{"option":"resist","self_chara_conditions":[{"parameters":["randomChance","0.5"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resist_0"]}]},{"option":"obey","Results":[{"Type":"JumpToLabel","arguments":["","obey_0"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resist_0","line":"ed_39553_tail_replace_r0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resist_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resist_1","line":"ed_39553_tail_replace_r1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resist_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resist_2","line":"ed_39553_tail_replace_r2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resist_3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resist_3","line":"ed_39553_tail_replace_r3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"obey_0","line":"ed_39553_tail_replace_o0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"obey_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"obey_1","line":"ed_39553_tail_replace_o1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"obey_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"obey_2","line":"ed_39553_tail_replace_o2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"obey_3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"obey_3","line":"ed_39553_tail_replace_o3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"obey_4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"obey_4","line":"ed_39553_tail_replace_o4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39553_tail_level",
+        "_comment_eraocg": "JP 39553_アヌスフィア-雌犬の尻尾.ERB L330, L352-359.",
+        "_comment": "Restores all 3 pre-AP lines (L330, L352, L353), com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12), and both post-AP closing lines (L358, L359).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39553"]},{"parameters":["appendStringEquals","duelTrigger","tail_level"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39553_tail_level_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39553_tail_level_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_1","line":"ed_39553_tail_level_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_2","line":"ed_39553_tail_level_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"after_0","apFailureLabel":"after_0"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","after_0"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"after_0","line":"ed_39553_tail_level_3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_39553_tail_level_4","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_79551_battle",
+        "_comment_eraocg": "JP NEGUSTAR_COM.ERB @NEGUSTAR_BATTLE L2635-2639, @NEGUSTAR_KOJO L65-86.",
+        "_comment": "Prevented battle damage against a female monster: Negustar fingers and stretches the opposing monster's anus, then com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12). Individual Negustar character dialogue stays under D3.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -130,12 +172,14 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79551_battle_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_79551_battle_self",
+        "_comment_eraocg": "JP NEGUSTAR_COM.ERB @NEGUSTAR_BATTLE L2642-2659, @NEGUSTAR_KOJO L88-156.",
+        "_comment": "Prevented battle damage or direct attack against male/futanari/genderless opposition: battling Negustar offers and stretches her own anus, then com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -143,12 +187,14 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79551_battle_self_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_79551_battle_opponent",
+        "_comment_eraocg": "JP NEGUSTAR_COM.ERB @NEGUSTAR_BATTLE L2635-2639, L2663-2668.",
+        "_comment": "Direct attack against a female opposing duelist: anal service + com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12), followed by L2667 red-eyed mind erosion line.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -156,12 +202,14 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79551_battle_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_79551_battle_opponent_1","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_99550_wind",
+        "_comment_eraocg": "JP 99550_媚毒の風.ERB L127-133.",
+        "_comment": "Activation / Standby Phase arousal on female opposing duelist. Pure status event (no EROTIC_MOVE); EraDuelEvents applies ApplyWind.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -173,20 +221,27 @@
       },
       {
         "ID": "EraDuel_99550_rewrite",
+        "_comment_eraocg": "JP 99550_媚毒の風.ERB L205-263, L312-315.",
+        "_comment": "Rewrites 79846 into solo anal self-stimulation under Venom Wind (MASTER watches only). Sets windResolved=1 on AP success for EraDuelEvents extra rounds and rank-up progression. Intensity 300 -> 4 segs / repeat 12.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99550"]},{"parameters":["appendStringEquals","duelTrigger","rewrite"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99550_rewrite_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_self","apSegmentLines":["","ed_anusphere_self_1","ed_anusphere_self_2","ed_anusphere_self_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_self","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"resolved","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resolved","line":"","Results":[{"Type":"SetAppendString","arguments":["windResolved","1"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99550_rewrite_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_1","line":"ed_99550_rewrite_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_2","line":"ed_99550_rewrite_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_3","line":"ed_99550_rewrite_3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_self","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_self","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"resolved","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resolved","line":"ed_99550_rewrite_4","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"SetAppendString","arguments":["windResolved","1"]}],"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_99550_rewrite_5","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_99550_rewrite_repeat",
+        "_comment_eraocg": "JP 99550_媚毒の風.ERB L294-311.",
+        "_comment": "Rank 5+ extra self-stimulation rounds triggered by EraDuelEvents.WindExtraRounds. Preserves windResolved=1 and 4 segs / repeat 12 per round.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -194,349 +249,491 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99550_rewrite_repeat_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_self","apSegmentLines":["","ed_anusphere_self_1","ed_anusphere_self_2","ed_anusphere_self_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_self","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"resolved","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_self","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_self","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"resolved","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"resolved","line":"","Results":[{"Type":"SetAppendString","arguments":["windResolved","1"]}],"nextEntryLabel":"completed"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_99550_rewrite_repeat_1","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_199551_expand",
+        "_comment_eraocg": "JP 99551_拡張するAns.ERB L335-350.",
+        "_comment": "Equip expansion when prior copies >= 1 (duelCounters = prior). Branches on duelCounters 1 / 2 / 3+ to match JP SELECTCASE 本数. Uses anusphereSegments + anusphereSegmentsRepeat (coordinator patches EraDuelEvents L2545 argument order).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","199551"]},{"parameters":["appendStringEquals","duelTrigger","expand"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_199551_expand_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3","ed_anusphere_loosen_4"],"apSegmentCountKey":"anusphereSegments","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"copy 1","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","copy_1"]}]},{"option":"copy 2","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","2"]}],"Results":[{"Type":"JumpToLabel","arguments":["","copy_2"]}]},{"option":"copy 3+","Results":[{"Type":"JumpToLabel","arguments":["","copy_3"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"copy_1","line":"ed_199551_expand_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"copy_2","line":"ed_199551_expand_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"copy_3","line":"ed_199551_expand_3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","","",""],"apSegmentCountKey":"anusphereSegments","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":15,"repeatKey":"anusphereSegmentsRepeat","forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_199551_burst",
+        "_comment_eraocg": "JP 99551_拡張するAns.ERB L353-364.",
+        "_comment": "ATK drops to 0 on equip: restores all 3 PRINTFORMW lines (L355, L356, L358) before com_sex_eraduel_climax_ray scaled by anusphereSegments.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","199551"]},{"parameters":["appendStringEquals","duelTrigger","burst"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_199551_burst_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","ed_anusphere_ray_1","ed_anusphere_ray_2","ed_anusphere_ray_3","ed_anusphere_ray_4"],"apSegmentCountKey":"anusphereSegments","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_199551_burst_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_1","line":"ed_199551_burst_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_2","line":"ed_199551_burst_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","","",""],"apSegmentCountKey":"anusphereSegments","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":15,"repeatKey":"anusphereSegmentsRepeat","forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_199551_attack_expand",
+        "_comment_eraocg": "JP 99551_拡張するAns.ERB L426-447, L461.",
+        "_comment": "Attack-triggered anal expansion: branches on duelCounters == 1 (L437-446) vs 2+ (L427-434) preserving every PRINTFORMW boundary, then com_sex_eraduel_anal_loosen scaled by anusphereSegments.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","199551"]},{"parameters":["appendStringEquals","duelTrigger","attack_expand"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_199551_attack_expand_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3","ed_anusphere_loosen_4"],"apSegmentCountKey":"anusphereSegments","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"one copy","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","one_0"]}]},{"option":"multi copy","Results":[{"Type":"JumpToLabel","arguments":["","multi_0"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"one_0","line":"ed_199551_attack_one_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"one_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"one_1","line":"ed_199551_attack_one_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"one_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"one_2","line":"ed_199551_attack_one_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"one_3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"one_3","line":"ed_199551_attack_one_3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"one_4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"one_4","line":"ed_199551_attack_one_4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"one_5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"one_5","line":"ed_199551_attack_one_5","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"one_6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"one_6","line":"ed_199551_attack_one_6","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"multi_0","line":"ed_199551_attack_multi_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"multi_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"multi_1","line":"ed_199551_attack_multi_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"multi_2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"multi_2","line":"ed_199551_attack_multi_2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"multi_3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"multi_3","line":"ed_199551_attack_multi_3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"multi_4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"multi_4","line":"ed_199551_attack_multi_4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","","",""],"apSegmentCountKey":"anusphereSegments","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":15,"repeatKey":"anusphereSegmentsRepeat","forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_199551_attack_burst",
+        "_comment_eraocg": "JP 99551_拡張するAns.ERB L451-456, L462.",
+        "_comment": "Attack-triggered climax ray following attack_expand: restores L453-454 restraint/seedbed lines before com_sex_eraduel_climax_ray scaled by anusphereSegments.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","199551"]},{"parameters":["appendStringEquals","duelTrigger","attack_burst"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_199551_attack_burst_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","ed_anusphere_ray_1","ed_anusphere_ray_2","ed_anusphere_ray_3","ed_anusphere_ray_4"],"apSegmentCountKey":"anusphereSegments","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_199551_attack_burst_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"open_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"open_1","line":"ed_199551_attack_burst_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","","",""],"apSegmentCountKey":"anusphereSegments","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":15,"repeatKey":"anusphereSegmentsRepeat","forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage1",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L307-311.",
+        "_comment": "Stage 1 opposing monster reaction. Retains com_eraduel_panty_expose stub via apPreviews with com_sex_eraduel_expose fallback (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage1"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage1_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_panty_expose","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_panty_expose","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage1_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_panty_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_panty_expose","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage1_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L145-154, L307-311.",
+        "_comment": "Stage 1 Pilica monologue (L146-153) followed by opposing duelist reaction. Retains com_eraduel_panty_expose stub via apPreviews with com_sex_eraduel_expose fallback (4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage1_opponent"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage1_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_panty_expose","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_panty_expose","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s1_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s1_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s1_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s1_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s1_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_stage1_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_panty_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_panty_expose","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage2",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L312-317.",
+        "_comment": "Stage 2 opposing monster reaction. Paired Pilica -> target for com_eraduel_spank stub via apPreviews with solo com_sex_eraduel_restraint_expose pain fallback (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage2"]}]},
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage2_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_spank","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["doer","receiver","com_eraduel_spank","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage2_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_spank","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_eraduel_spank","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_restraint_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage2_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L155-167, L312-317.",
+        "_comment": "Stage 2 Pilica monologue (L157-166) followed by opposing duelist reaction. Retains com_eraduel_spank stub via apPreviews with solo com_sex_eraduel_restraint_expose pain fallback (4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage2_opponent"]}]},
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage2_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_spank","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["doer","receiver","com_eraduel_spank","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s2_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s2_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s2_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s2_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s2_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_stage2_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_spank","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_eraduel_spank","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_restraint_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage3",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L318-328.",
+        "_comment": "Stage 3 opposing monster reaction + com_sex_eraduel_expose (intensity 300 -> 4 segs / repeat 12). c59554.lua sets ERA_FLAG_NAKED on defined opposing monsters.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage3"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage3_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["","ed_anusphere_com_sex_eraduel_expose_1","ed_anusphere_com_sex_eraduel_expose_2","ed_anusphere_com_sex_eraduel_expose_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage3_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage3_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L168-181, L318-325.",
+        "_comment": "Stage 3 Pilica monologue (L170-180) followed by opposing duelist reaction + com_sex_eraduel_expose (4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage3_opponent"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage3_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["","ed_anusphere_com_sex_eraduel_expose_1","ed_anusphere_com_sex_eraduel_expose_2","ed_anusphere_com_sex_eraduel_expose_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s3_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s3_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s3_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s3_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s3_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m5","line":"ed_59554_s3_m5","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m6","line":"ed_59554_s3_m6","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m7"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m7","line":"ed_59554_s3_m7","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_stage3_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage4",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L329-335.",
+        "_comment": "Stage 4 opposing monster reaction + com_sex_eraduel_climax_ray (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage4"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage4_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","ed_anusphere_ray_1","ed_anusphere_ray_2","ed_anusphere_ray_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage4_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage4_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L183-194, L329-335.",
+        "_comment": "Stage 4 Pilica monologue (L185-193) followed by opposing duelist reaction + com_sex_eraduel_climax_ray (4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage4_opponent"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage4_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","ed_anusphere_ray_1","ed_anusphere_ray_2","ed_anusphere_ray_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s4_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s4_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s4_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s4_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s4_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m5","line":"ed_59554_s4_m5","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_stage4_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage5",
-        "_comment": "Stage 5 uses the shared temporary Touch status. Do not grant permanent permission.",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L336-351.",
+        "_comment": "Stage 5 opposing monster reaction + com_sex_eraduel_anal_loosen (intensity 300 -> 4 segs / repeat 12). Uses shared temporary Touch status (c59554.lua Era.GrantTouch on defined monsters only); never grants permanent permission.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage5"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage5_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage5_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage5_opponent",
-        "_comment": "Stage 5 uses the shared temporary Touch status. Do not grant permanent permission.",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L196-210, L336-348.",
+        "_comment": "Stage 5 Pilica monologue (L198-208) followed by opposing duelist reaction + com_sex_eraduel_anal_loosen (4 segs / repeat 12). Temporary Touch is monster-only per JP L348.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage5_opponent"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage5_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","ed_anusphere_loosen_1","ed_anusphere_loosen_2","ed_anusphere_loosen_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s5_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s5_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s5_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s5_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s5_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m5","line":"ed_59554_s5_m5","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m6","line":"ed_59554_s5_m6","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m7"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m7","line":"ed_59554_s5_m7","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_stage5_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage6",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L352-359.",
+        "_comment": "Stage 6 opposing monster reaction + paired com_sex_finger_insert_A (Pilica -> target, arm+anus checked, intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage6"]}]},
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage6_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_insert_A","apSegmentLines":["","ed_anusphere_finger_1","ed_anusphere_finger_2","ed_anusphere_finger_3"],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_A","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage6_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_insert_A","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_A","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage6_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L211-222, L352-359.",
+        "_comment": "Stage 6 Pilica monologue (L213-220) followed by opposing duelist reaction + paired com_sex_finger_insert_A (4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage6_opponent"]}]},
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage6_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_insert_A","apSegmentLines":["","ed_anusphere_finger_1","ed_anusphere_finger_2","ed_anusphere_finger_3"],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_A","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s6_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s6_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s6_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s6_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s6_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_stage6_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_insert_A","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_A","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage7",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L360-366.",
+        "_comment": "Stage 7 opposing monster reaction + solo hypnotized com_sex_eraduel_anal_self (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage7"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage7_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_self","apSegmentLines":["","ed_anusphere_self_1","ed_anusphere_self_2","ed_anusphere_self_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_self","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage7_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_self","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_self","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage7_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L223-235, L360-366.",
+        "_comment": "Stage 7 Pilica monologue (L225-234) followed by opposing duelist reaction + solo hypnotized com_sex_eraduel_anal_self (4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage7_opponent"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage7_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_self","apSegmentLines":["","ed_anusphere_self_1","ed_anusphere_self_2","ed_anusphere_self_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_self","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s7_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s7_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s7_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s7_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s7_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m5","line":"ed_59554_s7_m5","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_stage7_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_self","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_self","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage8",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L367-379.",
+        "_comment": "Stage 8 opposing monster reaction + paired com_sex_finger_insert_A (intensity 300 -> 4 segs / repeat 12). Eligibility gated by EraDuelEvents.CanApplyPilicaStageEight (distinct identities, defined participant, Pilica arm + target anus); c59554.lua gates arousal on pilica_stage8.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage8"]}]},
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage8_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_insert_A","apSegmentLines":["","ed_anusphere_finger_1","ed_anusphere_finger_2","ed_anusphere_finger_3"],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_A","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage8_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_insert_A","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_A","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage8_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L236-252, L367-376.",
+        "_comment": "Stage 8 Pilica monologue (L238-249) followed by opposing duelist reaction + paired com_sex_finger_insert_A (4 segs / repeat 12). Gated by CanApplyPilicaStageEight.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage8_opponent"]}]},
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage8_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_insert_A","apSegmentLines":["","ed_anusphere_finger_1","ed_anusphere_finger_2","ed_anusphere_finger_3"],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_A","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s8_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s8_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s8_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s8_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s8_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m5","line":"ed_59554_s8_m5","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m6","line":"ed_59554_s8_m6","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m7"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m7","line":"ed_59554_s8_m7","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m8"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m8","line":"ed_59554_s8_m8","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_stage8_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_insert_A","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_insert_A","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage9",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L380-388.",
+        "_comment": "Stage 9 opposing monster reaction (L383-387). Retains com_eraduel_anal_plug stub via apPreviews with solo com_sex_eraduel_anal_loosen fallback (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage9"]}]},
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage9_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_anal_plug","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["doer","receiver","com_eraduel_anal_plug","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage9_react_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react_1","line":"ed_59554_stage9_react_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_anal_plug","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_eraduel_anal_plug","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage9_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L253-265, L380-388.",
+        "_comment": "Stage 9 Pilica monologue (L255-262) followed by opposing duelist reaction. Retains com_eraduel_anal_plug stub via apPreviews with solo com_sex_eraduel_anal_loosen fallback (4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage9_opponent"]}]},
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage9_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_anal_plug","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["doer","receiver","com_eraduel_anal_plug","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s9_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s9_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s9_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s9_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s9_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react_0"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react_0","line":"ed_59554_stage9_react_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react_1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react_1","line":"ed_59554_stage9_react_1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_anal_plug","apSegmentLines":["","","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_eraduel_anal_plug","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_anal_loosen","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_loosen","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage10",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L389-396.",
+        "_comment": "Stage 10 opposing monster reaction + com_sex_eraduel_climax_ray (intensity 300 -> 4 segs / repeat 12).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage10"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage10_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","ed_anusphere_ray_1","ed_anusphere_ray_2","ed_anusphere_ray_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage10_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_stage10_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L266-282, L389-396, L406-410.",
+        "_comment": "Stage 10 Pilica countdown monologue (L268-281), opposing duelist reaction + com_sex_eraduel_climax_ray (4 segs / repeat 12), and duel victory closing lines (L407, L409).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","stage10_opponent"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_stage10_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","ed_anusphere_ray_1","ed_anusphere_ray_2","ed_anusphere_ray_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_s10_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_s10_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_s10_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_s10_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_s10_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m5"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m5","line":"ed_59554_s10_m5","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m6"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m6","line":"ed_59554_s10_m6","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m7"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m7","line":"ed_59554_s10_m7","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_stage10_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"after_0","apFailureLabel":"after_0"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","after_0"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"after_0","line":"ed_59554_s10_end_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59554_s10_end_1","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_finish",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L437-450.",
+        "_comment": "Early lethal burn finish on opposing monster + com_sex_eraduel_climax_ray (intensity 300 -> 4 segs / repeat 12; EraDuelEvents grants 1-2 experience_sex_A_expansion).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","finish"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_finish_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","ed_anusphere_ray_1","ed_anusphere_ray_2","ed_anusphere_ray_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_finish_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59554_finish_opponent",
+        "_comment_eraocg": "JP 59554_アヌスフィア NpNpピリカ.ERB L415-423, L437-456.",
+        "_comment": "Early lethal burn finish Pilica monologue (L416-422), opposing duelist reaction + com_sex_eraduel_climax_ray (4 segs / repeat 12; EraDuelEvents grants 1-2 experience_sex_A_expansion), and finish closing lines (L454, L456).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59554"]},{"parameters":["appendStringEquals","duelTrigger","finish_opponent"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_finish_opponent_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","ed_anusphere_ray_1","ed_anusphere_ray_2","ed_anusphere_ray_3"],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59554_fin_m0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m1"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m1","line":"ed_59554_fin_m1","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m2"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m2","line":"ed_59554_fin_m2","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m3"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m3","line":"ed_59554_fin_m3","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"m4"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"m4","line":"ed_59554_fin_m4","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"react"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"react","line":"ed_59554_finish_react","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":false}],"apSuccessLabel":"after_0","apFailureLabel":"after_0"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","after_0"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"after_0","line":"ed_59554_fin_end_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_59554_fin_end_1","UISpec":{"portraitRefKey":"receiver"},"Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       }
     ]

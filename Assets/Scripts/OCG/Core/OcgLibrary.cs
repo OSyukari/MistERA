@@ -158,6 +158,7 @@ namespace MistEra.Duels.Ocg
                             linkBaseIds[numId] = c.characterBaseId;
                     }
                     if (c.tags != null && c.tags.Contains("E.R.A")) eraCards.Add(c.id);
+                    characterCardIndexDirty = true;
                     uint code = (uint)c.id;
                     bool isOfficial = cards.ContainsKey(code);
                     if (!isOfficial) cards[code] = OcgEraCards.ToRow(c);
@@ -173,11 +174,52 @@ namespace MistEra.Duels.Ocg
         static readonly Dictionary<int, string> characterBaseIds = new Dictionary<int, string>();
         static readonly Dictionary<int, int> primaryLinks = new Dictionary<int, int>();
         static readonly Dictionary<int, string> linkBaseIds = new Dictionary<int, string>();
+        static readonly Dictionary<string, HashSet<int>> cardsByCharacterBase = new Dictionary<string, HashSet<int>>(StringComparer.Ordinal);
+        static bool characterCardIndexDirty = true;
         static readonly Dictionary<uint, ushort[]> extraSetcodes = new Dictionary<uint, ushort[]>();
 
         public static bool IsEraCard(int code)
         {
             lock (gate) return eraCards.Contains(BaseId(code));
+        }
+
+        // True when the card has the E.R.A keyword and multiple distinct catalog cards resolve to the same character.
+        public static bool IsCorruptedVariant(int code)
+        {
+            if (code <= 0) return false;
+            lock (gate)
+            {
+                int id = BaseId(code);
+                if (!eraCards.Contains(id)) return false;
+                if (characterCardIndexDirty) RebuildCharacterCardIndexUnlocked();
+                string baseId = CharacterBaseIdUnlocked(id);
+                return !string.IsNullOrEmpty(baseId)
+                    && cardsByCharacterBase.TryGetValue(baseId, out var set) && set.Count > 1;
+            }
+        }
+
+        static string CharacterBaseIdUnlocked(int id)
+        {
+            if (characterBaseIds.TryGetValue(id, out var baseId)) return baseId;
+            if (primaryLinks.TryGetValue(id, out int link) && linkBaseIds.TryGetValue(link, out baseId)) return baseId;
+            return null;
+        }
+
+        static void RebuildCharacterCardIndexUnlocked()
+        {
+            cardsByCharacterBase.Clear();
+            void Add(int cardId, string baseId)
+            {
+                if (string.IsNullOrEmpty(baseId)) return;
+                if (!cardsByCharacterBase.TryGetValue(baseId, out var set))
+                    cardsByCharacterBase[baseId] = set = new HashSet<int>();
+                set.Add(cardId);
+            }
+            foreach (var kv in characterBaseIds) Add(kv.Key, kv.Value);
+            foreach (var kv in primaryLinks)
+                if (linkBaseIds.TryGetValue(kv.Value, out var baseId))
+                    Add(kv.Key, baseId);
+            characterCardIndexDirty = false;
         }
 
         public static bool HasCharacter(int code)

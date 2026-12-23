@@ -68,6 +68,9 @@ public class CharaReq
 
     public bool requireMale = false;
     public bool requireFemale = false;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public Humanoid_GenderAppearance? requireAppearance;
 
     // membertype requirement: does the character hold any MemberType in requireMemberType, read from the
     // faction/party picked by requireMemberTypeScope (see CharaReqUtility.ValidateMemberType).
@@ -138,6 +141,7 @@ public class CharaReq
         requireAction = requireAction && req.requireAction;
         requireMale = this.requireMale || req.requireMale;
         requireFemale = this.requireFemale || req.requireFemale;
+        requireAppearance ??= req.requireAppearance;
 
         if (this.requireMemberType.Count == 0 && req.requireMemberType.Count > 0)
         {

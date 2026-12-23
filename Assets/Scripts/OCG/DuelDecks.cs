@@ -1316,13 +1316,7 @@ namespace MistEra.Duels
 
         public static bool ValidName(string name)
         {
-            if (string.IsNullOrWhiteSpace(name) || name != name.Trim() || name.EndsWith(".", StringComparison.Ordinal)
-                || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || name.IndexOfAny("<>:\"/\\|?*".ToCharArray()) >= 0
-                || name.Any(char.IsControl)) return false;
-            string stem = name.Split('.')[0].TrimEnd().ToUpperInvariant();
-            if (stem == "CON" || stem == "AUX" || stem == "PRN" || stem == "NUL") return false;
-            return stem.Length != 4 || !(stem.StartsWith("COM", StringComparison.Ordinal) ||
-                stem.StartsWith("LPT", StringComparison.Ordinal)) || !char.IsDigit(stem[3]);
+            return PlayerFileName.ValidJsonStem(name) && name == name.Trim() && !name.EndsWith(".", StringComparison.Ordinal);
         }
 
         static void RejectLink(string path)
@@ -1342,14 +1336,22 @@ namespace MistEra.Duels
         {
             if (!ValidName(name)) throw new ArgumentException(nameof(name));
             string dir = Path.Combine(DuelCatalog.PresetRoot, "Custom");
+            if (name.Length > PlayerFileName.MaxStemLength(dir)) throw new PathTooLongException();
             CheckDirectory(dir);
             return Path.Combine(dir, name + ".json");
         }
 
         public static string DeriveFileName(string displayName, IEnumerable<Entry> existingCustom = null)
         {
-            var invalid = new HashSet<char>(Path.GetInvalidFileNameChars().Concat("<>:\"/\\|?*"));
-            var clean = new string((displayName ?? "").Trim().Where(c => !invalid.Contains(c) && !char.IsControl(c)).ToArray()).Trim().TrimEnd('.');
+            var clean = new string((displayName ?? "").Trim().Where(c => !PlayerFileName.InvalidCharacter(c)).ToArray()).Trim().TrimEnd('.');
+            int limit = PlayerFileName.MaxStemLength(Path.Combine(DuelCatalog.PresetRoot, "Custom"));
+            if (clean.Length > limit && limit > 10)
+            {
+                // Leave room for copy suffixes without splitting a UTF-16 surrogate pair.
+                int end = limit - 8;
+                if (char.IsHighSurrogate(clean[end - 1])) end--;
+                clean = clean.Substring(0, end).TrimEnd(' ', '.');
+            }
             if (!ValidName(clean)) clean = "Deck";
             var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             if (existingCustom != null)
@@ -1357,7 +1359,15 @@ namespace MistEra.Duels
                     if (e.custom) taken.Add(e.fileName);
             string candidate = clean;
             int suffix = 2;
-            while (taken.Contains(candidate)) candidate = clean + " " + suffix++;
+            while (taken.Contains(candidate))
+            {
+                candidate = clean + " " + suffix++;
+                if (!ValidName(candidate) || candidate.Length > limit)
+                {
+                    if (clean == "Deck") throw new PathTooLongException();
+                    candidate = clean = "Deck";
+                }
+            }
             return candidate;
         }
 
@@ -1399,7 +1409,7 @@ namespace MistEra.Duels
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
             }
             string text = draft.Json();
-            string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            string temp = Path.Combine(Path.GetDirectoryName(path), Guid.NewGuid().ToString("N") + ".tmp");
             try
             {
                 File.WriteAllText(temp, text);

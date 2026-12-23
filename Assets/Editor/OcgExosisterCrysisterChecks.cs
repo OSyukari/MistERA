@@ -748,8 +748,21 @@ Debug.ReloadFieldEnd()
             Assert.AreEqual(com, (string)opt1["apPreviews"][0]["com"], id);
             Assert.AreEqual(5, ((JArray)opt1["apSegmentLines"]).Count, id);
             Assert.AreEqual(15, (int)opt1["apPreviews"][0]["repeat"], id);
-            Assert.AreEqual("check_second", (string)opt1["apSuccessLabel"], id);
-            Assert.AreEqual("check_second", (string)opt1["apFailureLabel"], id);
+            if (id.EndsWith("_capture", StringComparison.Ordinal))
+            {
+                Assert.AreEqual("check_second", (string)opt1["apSuccessLabel"], id);
+                Assert.AreEqual("check_second", (string)opt1["apFailureLabel"], id);
+            }
+            else
+            {
+                Assert.IsTrue((bool?)opt1["apSilent"] == true, id + " silent AP");
+                Assert.AreEqual("desc", (string)opt1["apSuccessLabel"], id);
+                Assert.AreEqual("desc", (string)opt1["apFailureLabel"], id);
+                Assert.AreEqual("resolve", (string)nodes["desc"]["UISpec"]?["portraitFromAP"], id);
+                Assert.AreEqual("flush", (string)nodes["desc"]["nextEntryLabel"], id);
+                Assert.IsTrue(nodes["flush"]["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve"), id + " FlushAPReport");
+                Assert.AreEqual("check_second", (string)nodes["flush"]["nextEntryLabel"], id);
+            }
             var opt2 = (JObject)nodes["resolve2"]["options"][0];
             Assert.AreEqual("receiver2", (string)opt2["apPreviews"][0]["doer"], id);
             Assert.AreEqual(com, (string)opt2["apPreviews"][0]["com"], id);

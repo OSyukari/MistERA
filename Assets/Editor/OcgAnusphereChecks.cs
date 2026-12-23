@@ -42,6 +42,66 @@ public static class OcgAnusphereChecks
     }
 
     [Test]
+    public static void AnusphereNarrationRewriteAndStubFallbacks()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        string dir = Path.Combine(root, "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        var events = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraAnusphere_Events.json")))["Events"]["list"]
+            .ToDictionary(e => (string)e["ID"]);
+        var loc = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraAnusphere_Events_loc.json")))["Dictionary"]["Entries"];
+        Assert.AreEqual(41, events.Count);
+        foreach (var pair in events)
+        {
+            Assert.IsNotEmpty((string)pair.Value["_comment_eraocg"], pair.Key);
+            Assert.IsNotEmpty((string)pair.Value["_comment"], pair.Key);
+            foreach (var r in pair.Value.SelectTokens("$.events[*].options[*].Results[*]"))
+                Assert.AreNotEqual("ExecuteAPOnSingleChara", (string)r["Type"], pair.Key);
+        }
+        // Stubs on 59554 stages 1, 2, 9 must use apPreviews + Option 1 fallback COM.
+        foreach (var (trigger, stub, fallback) in new[] {
+            ("stage1", "com_eraduel_panty_expose", "com_sex_eraduel_expose"),
+            ("stage1_opponent", "com_eraduel_panty_expose", "com_sex_eraduel_expose"),
+            ("stage2", "com_eraduel_spank", "com_sex_eraduel_restraint_expose"),
+            ("stage2_opponent", "com_eraduel_spank", "com_sex_eraduel_restraint_expose"),
+            ("stage9", "com_eraduel_anal_plug", "com_sex_eraduel_anal_loosen"),
+            ("stage9_opponent", "com_eraduel_anal_plug", "com_sex_eraduel_anal_loosen")
+        })
+        {
+            var opts = events["EraDuel_59554_" + trigger]["events"].Single(n => (string)n["label"] == "resolve")["options"];
+            Assert.AreEqual(3, opts.Count(), trigger);
+            Assert.AreEqual(stub, (string)opts[0]["apPreviews"][0]["com"], trigger);
+            Assert.AreEqual("completed", (string)opts[0]["apSuccessLabel"], trigger);
+            Assert.AreEqual(fallback, (string)opts[1]["apPreviews"][0]["com"], trigger);
+            Assert.AreEqual(12, (int)opts[1]["apPreviews"][0]["repeat"], trigger);
+        }
+        // 39551/39553 tail_replace preserve 50/50 resist vs obey branches.
+        foreach (string id in new[] { "EraDuel_39551_tail_replace", "EraDuel_39553_tail_replace" })
+        {
+            var roll = events[id]["events"].Single(n => (string)n["label"] == "branch_roll")["options"];
+            CollectionAssert.AreEqual(new[] { "randomChance", "0.5" },
+                roll[0]["self_chara_conditions"][0]["parameters"].Values<string>().ToArray(), id);
+        }
+        // 199551 expand and attack_expand branch on duelCounters and use anusphereSegmentsRepeat.
+        Assert.AreEqual("copy_1", (string)events["EraDuel_199551_expand"]["events"][0]["options"][0]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("one_0", (string)events["EraDuel_199551_attack_expand"]["events"][0]["options"][0]["Results"][0]["arguments"][1]);
+        foreach (string trig in new[] { "expand", "burst", "attack_expand", "attack_burst" })
+        {
+            var ap = events["EraDuel_199551_" + trig]["events"].Single(n => (string)n["label"] == "resolve")["options"][0]["apPreviews"][0];
+            Assert.AreEqual("anusphereSegmentsRepeat", (string)ap["repeatKey"], trig);
+        }
+        // 39553_tail_level, 59554 stage10_opponent and finish_opponent restore post-AP closing lines.
+        Assert.AreEqual("ed_39553_tail_level_4", (string)events["EraDuel_39553_tail_level"]["events"].Last()["line"]);
+        Assert.AreEqual("ed_59554_s10_end_1", (string)events["EraDuel_59554_stage10_opponent"]["events"].Last()["line"]);
+        Assert.AreEqual("ed_59554_fin_end_1", (string)events["EraDuel_59554_finish_opponent"]["events"].Last()["line"]);
+        // Localization parity and zero Japanese kana.
+        var zh = ((Newtonsoft.Json.Linq.JObject)loc["zh-cn"]).Properties().Select(p => p.Name).ToHashSet();
+        var en = ((Newtonsoft.Json.Linq.JObject)loc["en-us"]).Properties().Select(p => p.Name).ToHashSet();
+        CollectionAssert.AreEquivalent(zh, en);
+        foreach (var key in zh)
+            Assert.IsFalse(System.Text.RegularExpressions.Regex.IsMatch((string)loc["zh-cn"][key], @"[\u3040-\u309F\u30A0-\u30FF]"), key);
+    }
+
+    [Test]
     public static void PresetDuel()
     {
         string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;

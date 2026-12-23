@@ -5,6 +5,7 @@
     <DefineConstants>$(DefineConstants);DUEL_BRIDGE</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="$(Rules)/../System/PlayerFileName.cs" Link="Rules/PlayerFileName.cs" />
     <Compile Include="$(Rules)/BoardRanking.cs;$(Rules)/CardAdvantage.cs;$(Rules)/DisruptionSearch.cs;
                       $(Rules)/PhasedBattle.cs;$(Rules)/PhasedResponses.cs;$(Rules)/OpponentTurnChecks.cs"
              Link="Rules/%(Filename)%(Extension)" />

@@ -3,289 +3,345 @@
     "list": [
       {
         "ID": "EraDuel_39750_slime_birth",
+        "_comment": "Slime rewrite (JP 39750 L183-187 墓地起動 -> 疑似出産 100 -> 2 segs / repeat 6). Runs com_sex_eraduel_pseudo_contraction then single delivery com_sex_eraduel_pseudo_birth (volume 1300, ed_birth_obj_slime_egg) on the chosen field Seedbed, with com_sex_eraduel_full_caress fallback if V is unavailable. Flavor-only L155 in Effect 1 has no EROTIC_MOVE.",
+        "_comment_eraocg": "39750_スライムエッグ.ERB L183-187",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39750"]},{"parameters":["appendStringEquals","duelTrigger","slime_birth"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39750_slime_birth_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_simulated_birth","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_simulated_birth","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39750_slime_birth_L184","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":1300,"objectName":"ed_birth_obj_slime_egg","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39751_slime_seedbed",
+        "_comment": "Slime rewrite (JP 39751 L160-164 F素材時効果 -> 苗床捕縛 200 -> 3 segs / repeat 9). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with channel-appropriate fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "39751_スライムコア.ERB L160-164",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39751"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39751_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39751_slime_seedbed_L161","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39752_slime_seedbed",
+        "_comment": "Slime rewrite (JP 39752 L163-167 戦破壊→墓地 -> 苗床捕縛 300 -> 4 segs / repeat 12). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1. Flavor-only L139 in Effect 1 has no EROTIC_MOVE.",
+        "_comment_eraocg": "39752_分裂スライム.ERB L163-167",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39752"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39752_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39752_slime_seedbed_L164","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39753_slime_birth",
+        "_comment": "Slime rewrite (JP 39753 L184-188 バトル開始時 -> 疑似出産 300 -> 4 segs / repeat 12). Runs com_sex_eraduel_pseudo_contraction then single delivery com_sex_eraduel_pseudo_birth (volume 2000, ed_birth_obj_tentacle_slime) on the chosen field Seedbed, with com_sex_eraduel_full_caress fallback if V is unavailable.",
+        "_comment_eraocg": "39753_触手スライム.ERB L184-188",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39753"]},{"parameters":["appendStringEquals","duelTrigger","slime_birth"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39753_slime_birth_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_simulated_birth","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_simulated_birth","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39753_slime_birth_L185","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":2000,"objectName":"ed_birth_obj_tentacle_slime","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39753_slime_seedbed",
-        "_comment": "Audit pending. Compare the captured character with the recipient of later processing instead of assuming both are the opposing duelist.",
+        "_comment": "Slime rewrite & recipient audit resolved (JP 39753 L198-211 戦闘→墓地 -> 苗床捕縛 300 -> 4 segs / repeat 12). Verified c39753.lua passes the stolen battle-destroying female monster (c:GetReasonCard()) as duelTargets, matching JP CARD_EROTICS_FIELD(決闘者,'戦場',コントロール先) rather than the opposing duelist. Preserves both L207 PRINTFORML and L208 PRINTFORMW in order. Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "39753_触手スライム.ERB L198-211",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39753"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39753_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39753_slime_seedbed_L207","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39754_slime_seedbed",
+        "_comment": "Slime rewrite (JP 39754 L145-149 手札起動 -> 苗床捕縛 300 -> 4 segs / repeat 12). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "39754_寄生スライム.ERB L145-149",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39754"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39754_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
-        ]
-      },
-      {
-        "ID": "EraDuel_59751_slime_seedbed",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59751"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
-        "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59751_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
-        ]
-      },
-      {
-        "ID": "EraDuel_59752_slime_shield",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59752"]},{"parameters":["appendStringEquals","duelTrigger","slime_shield"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
-        "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59752_slime_shield_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
-        ]
-      },
-      {
-        "ID": "EraDuel_59752_slime_seedbed",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59752"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
-        "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59752_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
-        ]
-      },
-      {
-        "ID": "EraDuel_59753_slime_seedbed",
-        "_comment": "Audit pending. Compare the captured character with the recipient of later processing instead of assuming both are the opposing duelist.",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59753"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
-        "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59753_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
-        ]
-      },
-      {
-        "ID": "EraDuel_59753_slime_birth",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59753"]},{"parameters":["appendStringEquals","duelTrigger","slime_birth"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
-        "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59753_slime_birth_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_simulated_birth","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_simulated_birth","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
-        ]
-      },
-      {
-        "ID": "EraDuel_79750_slime_seedbed",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79750"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
-        "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79750_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
-        ]
-      },
-      {
-        "ID": "EraDuel_99750_slime_seedbed",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99750"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
-        "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99750_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
-        ]
-      },
-      {
-        "ID": "EraDuel_99751_slime_seedbed",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99751"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
-        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
-        "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99751_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39754_slime_seedbed_L146","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39755_slime_seedbed",
+        "_comment": "Slime rewrite (JP 39755 L181 フリー誘発 -> 苗床捕縛 300 -> 4 segs / repeat 12; L205 リアクション効果 -> 苗床捕縛 100 -> 2 segs / repeat 6). JP ERB has intentional silence (no PRINT line). Branches on duelCounters == 300 (captured opponent monster) vs default 100 (self S/T Zone placement). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "39755_氷水涕床コスモクロア.ERB L181, L205",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39755"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39755_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"scale"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"scale","options":[{"option":"intensity 300","self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","300"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve_300"]}]},{"option":"default 100","Results":[{"Type":"JumpToLabel","arguments":["","resolve_100"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_300","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_100","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39756_slime_seedbed",
+        "_comment": "Slime rewrite (JP 39756 L204 リアクション効果 -> 苗床捕縛 100 -> 2 segs / repeat 6). JP ERB has intentional silence (no PRINT line). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "39756_氷水諦床エジル.ERB L204",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39756"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39756_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39757_slime_seedbed",
+        "_comment": "Slime rewrite (JP 39757 L159 リアクション効果 -> 苗床捕縛 100 -> 2 segs / repeat 6). JP ERB has intentional silence (no PRINT line). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "39757_氷水床のアクティ.ERB L159",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39757"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39757_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39757_slime_birth",
+        "_comment": "Slime rewrite (JP 39757 L152 効果後誘発 -> 疑似出産 100 -> 2 segs / repeat 6). JP ERB has intentional silence (no PRINT line). Runs com_sex_eraduel_pseudo_contraction then single delivery com_sex_eraduel_pseudo_birth (volume 2000, ed_birth_obj_slime) on Acti (1903), with com_sex_eraduel_full_caress fallback if V is unavailable.",
+        "_comment_eraocg": "39757_氷水床のアクティ.ERB L152",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39757"]},{"parameters":["appendStringEquals","duelTrigger","slime_birth"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39757_slime_birth_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_simulated_birth","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_simulated_birth","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":2000,"objectName":"ed_birth_obj_slime","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39758_slime_seedbed",
+        "_comment": "Slime rewrite (JP 39758 L165 リアクション効果 -> 苗床捕縛 100 -> 2 segs / repeat 6). JP ERB has intentional silence (no PRINT line). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "39758_氷水床のティノーラ.ERB L165",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39758"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39758_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39758_slime_birth",
+        "_comment": "Slime rewrite (JP 39758 L158 効果後誘発 -> 疑似出産 100 -> 2 segs / repeat 6). JP ERB has intentional silence (no PRINT line). Runs com_sex_eraduel_pseudo_contraction then single delivery com_sex_eraduel_pseudo_birth (volume 2000, ed_birth_obj_slime) on Tinola (1904), with com_sex_eraduel_full_caress fallback if V is unavailable.",
+        "_comment_eraocg": "39758_氷水床のティノーラ.ERB L158",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39758"]},{"parameters":["appendStringEquals","duelTrigger","slime_birth"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39758_slime_birth_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_simulated_birth","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_simulated_birth","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":2000,"objectName":"ed_birth_obj_slime","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39759_slime_seedbed",
+        "_comment": "Slime rewrite (JP 39759 L174 リアクション効果 -> 苗床捕縛 100 -> 2 segs / repeat 6). JP ERB has intentional silence (no PRINT line). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "39759_氷水床のトレモラ.ERB L174",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39759"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39759_slime_seedbed_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_tentacle_seedbed","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39759_slime_birth",
+        "_comment": "Slime rewrite (JP 39759 L167 効果後誘発 -> 疑似出産 100 -> 2 segs / repeat 6). JP ERB has intentional silence (no PRINT line). Runs com_sex_eraduel_pseudo_contraction then single delivery com_sex_eraduel_pseudo_birth (volume 2000, ed_birth_obj_slime) on Tremora (1905), with com_sex_eraduel_full_caress fallback if V is unavailable.",
+        "_comment_eraocg": "39759_氷水床のトレモラ.ERB L167",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39759"]},{"parameters":["appendStringEquals","duelTrigger","slime_birth"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39759_slime_birth_0","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_simulated_birth","Results":[{"Type":"ExecuteAPOnSingleChara","arguments":["receiver","none","com_eraduel_simulated_birth","1","false","false","skip","full"]},{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":2000,"objectName":"ed_birth_obj_slime","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59751_slime_seedbed",
+        "_comment": "Slime rewrite (JP 59751 L178-182 戦場起動 -> 苗床捕縛 500 -> 5 segs / repeat 15). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1. Flavor-only gene inheritance line L210 has no EROTIC_MOVE.",
+        "_comment_eraocg": "59751_スライムプリンセス.ERB L178-182",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59751"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59751_slime_seedbed_L179","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59752_slime_shield",
+        "_comment": "Slime rewrite (JP 59752 L197-200 発動誘発 -> 苗床捕縛 200 -> 3 segs / repeat 9). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "59752_スライムクイーン.ERB L197-200",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59752"]},{"parameters":["appendStringEquals","duelTrigger","slime_shield"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59752_slime_shield_L198","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59752_slime_seedbed",
+        "_comment": "Slime rewrite (JP 59752 L222-226 & L244-248 戦場起動 -> 苗床捕縛 500 -> 5 segs / repeat 15). Fires once per captured female from hand and/or Deck. Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1. Flavor-only gene inheritance line L277 has no EROTIC_MOVE.",
+        "_comment_eraocg": "59752_スライムクイーン.ERB L222-226, L244-248",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59752"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59752_slime_seedbed_L223","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59753_slime_seedbed",
+        "_comment": "Slime rewrite & recipient audit resolved (JP 59753 L184-209 EX召喚時 / 0-seedbed 戦場起動 -> 苗床捕縛 500 -> 5 segs / repeat 15). Verified c59753.lua loops up to 5 times and passes each placed opponent female monster as duelTargets, matching JP CARD_EROTICS(RESULT:1) rather than the opposing duelist. Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "59753_スライムゴッデス.ERB L184-209",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59753"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59753_slime_seedbed_L199","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59753_slime_birth",
+        "_comment": "Slime rewrite & recipient audit resolved (JP 59753 L225-254 戦場起動 >=4 seedbeds -> 疑似出産 500 -> 5 segs / repeat 15). Verified c59753.lua saves the sacrificed Seedbed in e:SetLabelObject(tc) and passes it as duelTargets to slime_birth, matching JP CARD_EROTICS(RESULT:1). Runs com_sex_eraduel_pseudo_contraction then single delivery com_sex_eraduel_pseudo_birth (volume 2000, ed_birth_obj_slime), with com_sex_eraduel_full_caress fallback if V is unavailable.",
+        "_comment_eraocg": "59753_スライムゴッデス.ERB L225-254",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59753"]},{"parameters":["appendStringEquals","duelTrigger","slime_birth"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59753_slime_birth_L248","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":2000,"objectName":"ed_birth_obj_slime","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79750_slime_seedbed",
+        "_comment": "Slime rewrite (JP 79750 L133-137 魔罠起動 -> 苗床捕縛 300 -> 4 segs / repeat 12). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "79750_スライムネスト.ERB L133-137",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79750"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79750_slime_seedbed_L134","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99750_slime_seedbed",
+        "_comment": "Slime rewrite (JP 99750 L167-171 魔罠起動 -> 苗床捕縛 300 -> 4 segs / repeat 12). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "99750_スライム泉.ERB L167-171",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99750"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99750_slime_seedbed_L168","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_99751_slime_seedbed",
+        "_comment": "Slime rewrite (JP 99751 L144-148 効果後誘発 -> 苗床捕縛 300 -> 4 segs / repeat 12). Retains stub com_eraduel_tentacle_seedbed in Option 0 via apPreviews with fallback com_sex_eraduel_living_part in Option 1.",
+        "_comment_eraocg": "99751_スライム溜まりの落とし穴.ERB L144-148",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99751"]},{"parameters":["appendStringEquals","duelTrigger","slime_seedbed"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99751_slime_seedbed_L145","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_tentacle_seedbed","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_tentacle_seedbed","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"fallback com_sex_eraduel_living_part","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       }

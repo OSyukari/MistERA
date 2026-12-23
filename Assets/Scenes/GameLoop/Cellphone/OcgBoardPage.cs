@@ -262,7 +262,7 @@ public abstract partial class scr_Menu_DuelCanvas
         }
         int firstSeat = openingHand != null ? 0 : firstChoice == 2 ? Random.Range(0, 2) : firstChoice;
         return CaptureOcgHost(mains, extras, allCodes, art, firstSeat, practice, dark, opponent,
-            deckChoice[1], null, openingHand, openingSize);
+            deckChoice[1], null, openingHand, openingSize, first.json, second.json);
     }
 
     // Starts a core duel against a raw tournament deck (seat 1) operated by the BOT, displaying its player name.
@@ -297,14 +297,15 @@ public abstract partial class scr_Menu_DuelCanvas
         var extras = new[] { extra0.ToArray(), (uint[])oppExtra.Clone() };
         int firstSeat = firstChoice == 2 ? Random.Range(0, 2) : firstChoice;
         return CaptureOcgHost(mains, extras, allCodes, art, firstSeat, practice, dark, opponent,
-            null, opponentName, null, 0);
+            null, opponentName, null, 0, first.json, null);
     }
 
     // Snapshot campaign data and Unity RNG on the main thread. Only the private
     // core instance is built on a worker, before the campaign installs callbacks.
     private System.Func<OcgDuelHost> CaptureOcgHost(uint[][] mains, uint[][] extras, List<uint> allCodes,
         Dictionary<int, string> art, int firstSeat, bool practice, bool dark, Character_Trainable opponent,
-        string secondModule, string opponentName, uint[] openingHand, int openingSize)
+        string secondModule, string opponentName, uint[] openingHand, int openingSize,
+        string firstDeckJson = null, string secondDeckJson = null)
     {
         var linkedGenders = duelRoster != null ? duelRoster.SnapshotGenderStrings() : null;
         var linkedBaseIds = duelRoster != null ? duelRoster.SnapshotCharacterBaseIds() : null;
@@ -327,8 +328,21 @@ public abstract partial class scr_Menu_DuelCanvas
                 OpponentName = opponentName, FirstModule = firstModule, SecondModule = secondModule, Art = art
             };
             host.Level[1] = level;
+            LoadSeatGoals(host.SeatGoals[0], firstDeckJson);
+            LoadSeatGoals(host.SeatGoals[1], secondDeckJson);
             return host;
         };
+    }
+
+    private static void LoadSeatGoals(List<OcgGoal> destination, string deckJson)
+    {
+        if (destination == null || string.IsNullOrWhiteSpace(deckJson)) return;
+        try
+        {
+            var token = Newtonsoft.Json.Linq.JObject.Parse(deckJson)["goals"];
+            if (token != null) destination.AddRange(OcgGoal.ParseGoals(token));
+        }
+        catch { }
     }
 
     private static bool StartOcgHost(OcgDuelHost host)

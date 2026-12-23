@@ -10,6 +10,8 @@ function s.same(e,tc)
 end
 function s.replace(tc,c,eg) return tc:IsAbleToRemove() and (tc==c or not eg:IsContains(tc)) end
 function s.returnLater(c,tp,tc)
+	-- JP 188005 L564-566: SEXTEXT_188005_4_1 fires whenever destruction replacement succeeds.
+	X.scene(c,"shield",c)
 	if tc~=c or not c:IsLocation(LOCATION_REMOVED) then return end
 	local turn=Duel.GetTurnCount()
 	c:RegisterFlagEffect(id,X.reset,0,1)
@@ -34,7 +36,10 @@ function s.initial_effect(c)
 	X.single(c,EFFECT_UPDATE_DEFENSE,s.gain)
 	X.effect(c,EFFECT_TYPE_QUICK_O,LOCATION_MZONE,EVENT_CHAINING,nil,function(e,tp)
 		local tc=X.pick(tp,Card.IsAbleToRemove,LOCATION_GRAVE,LOCATION_GRAVE,HINTMSG_REMOVE)
-		if tc and Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)>0 and X.female(tc) then X.scene(c,"banish",tc) end
+		if tc and Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)>0 then
+			-- JP 188005 L515-526: female uses SEXTEXT_188005_2_1 + 全身愛撫 + 2_2; non-female uses SEXTEXT_188005_2_0 + 2_2.
+			if X.female(tc) then X.scene(c,"banish",tc) else X.scene(c,"banish_other",c) end
+		end
 	end,function(e,tp,eg,ep,ev,re,r,rp,chk)
 		if chk==0 then return Duel.IsExistingMatchingCard(Card.IsAbleToRemove,tp,LOCATION_GRAVE,LOCATION_GRAVE,1,nil) end
 	end,function(e,tp,eg,ep,ev,re,r,rp) return tp~=rp and re:IsActiveType(TYPE_MONSTER) and Era.IsFemale(re:GetHandler()) end)

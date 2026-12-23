@@ -10,9 +10,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79640"]},{"parameters":["appendStringEquals","duelTrigger","gag"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79640_gag_L161","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_mouth_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_mouth_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79640_gag_L161","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -47,9 +47,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79641"]},{"parameters":["appendStringEquals","duelTrigger","milker"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79641_milker_L124","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_breast_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_breast_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79641_milker_L124","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -61,9 +61,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79642"]},{"parameters":["appendStringEquals","duelTrigger","clit_sucker"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79642_clit_sucker_L143","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_clit_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_clit_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_clit_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_clit_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79642_clit_sucker_L143","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -75,9 +75,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79643"]},{"parameters":["appendStringEquals","duelTrigger","vibrator"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79643_vibrator_L141","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_vaginal_assault","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_vaginal_assault","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79643_vibrator_L141","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -89,9 +89,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79644"]},{"parameters":["appendStringEquals","duelTrigger","anal_plug"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79644_anal_plug_L138","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_assault","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_anal_assault","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79644_anal_plug_L138","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -103,9 +103,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79640"]},{"parameters":["appendStringEquals","duelTrigger","gag_pulse"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79640_gag_pulse_L184","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_mouth_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_mouth_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_mouth_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79640_gag_pulse_L184","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -117,9 +117,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79641"]},{"parameters":["appendStringEquals","duelTrigger","milker_pulse"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79641_milker_pulse_L162","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_breast_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_breast_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_breast_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79641_milker_pulse_L162","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -131,9 +131,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79642"]},{"parameters":["appendStringEquals","duelTrigger","clit_sucker_pulse"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79642_clit_sucker_pulse_L187","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_clit_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_clit_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_clit_toy","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_clit_toy","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79642_clit_sucker_pulse_L187","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -145,9 +145,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79643"]},{"parameters":["appendStringEquals","duelTrigger","vibrator_pulse"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79643_vibrator_pulse_L183","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_vaginal_assault","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_vaginal_assault","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79643_vibrator_pulse_L183","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -159,9 +159,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79644"]},{"parameters":["appendStringEquals","duelTrigger","anal_plug_pulse"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOpponent"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79644_anal_plug_pulse_L176","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_assault","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_anal_assault","apSegmentCountKey":"toySegments","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":9,"repeatKey":"toySegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79644_anal_plug_pulse_L176","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {

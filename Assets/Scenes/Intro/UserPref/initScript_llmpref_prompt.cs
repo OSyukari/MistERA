@@ -22,7 +22,7 @@ public class initScript_llmpref_prompt : MonoBehaviour
 
         this.parent = parent;
 
-        currentPresetName.self_inputfield.onValueChanged.AddListener(s => { draftName = s; parent.ValidateAll(); });
+        currentPresetName.self_inputfield.onValueChanged.AddListener(s => { draftName = s; fileError = ""; parent.ValidateAll(); });
 
         RebuildPresetList();
         LoadPreset(scr_System_CentralControl.current.LLMSetting.currentPromptTemplateId);
@@ -43,6 +43,28 @@ public class initScript_llmpref_prompt : MonoBehaviour
     bool editingNewUnsavedPreset = false; // true right after "Create" and until the first Save persists it under a real id
     LLMPresetTemplateData draft = null;   // in-memory copy of whichever preset is being viewed/edited
     string draftName = "";
+    string fileError = "";
+
+    bool TryFileAction(System.Action action, string failure)
+    {
+        fileError = "";
+        try { action(); return true; }
+        catch (System.Exception ex) when (PlayerFileName.IsFileError(ex) || ex is Newtonsoft.Json.JsonException)
+        {
+            fileError = failure;
+            Debug.LogWarning(failure + " " + ex.Message);
+            parent.ValidateAll();
+            return false;
+        }
+    }
+
+    void SelectPreset(string id)
+    {
+        var control = scr_System_CentralControl.current;
+        control.LLMSetting.currentPromptTemplateId = id == scr_System_CentralControl.DefaultPresetID ? null : id;
+        TryFileAction(control.StoreLLMSetting, "Preset selection could not be saved to settings.");
+        LoadPreset(id);
+    }
 
     List<presetEditor_llm_Message> rootNodes = new List<presetEditor_llm_Message>();
     List<int> presetRowButtonIDs = new List<int>();
@@ -113,8 +135,11 @@ public class initScript_llmpref_prompt : MonoBehaviour
         editingNewUnsavedPreset = false;
         loadedPresetId = (string.IsNullOrEmpty(id) || id == scr_System_CentralControl.DefaultPresetID) ? null : id;
 
-        var source = loadedPresetId == null ? scr_System_CentralControl.current.LLMPresetTemplate : scr_System_CentralControl.current.GetPreset(loadedPresetId);
-        draft = scr_System_CentralControl.current.ClonePreset(source);
+        var control = scr_System_CentralControl.current;
+        var source = control.GetPreset(loadedPresetId);
+        // A stale preference must never turn a missing or unreadable file into an editable blank draft.
+        if (source == null) loadedPresetId = null;
+        draft = control.ClonePreset(source ?? control.LLMPresetTemplate);
 
         draftName = loadedPresetId ?? scr_System_CentralControl.DefaultPresetID;
         currentPresetName.self_inputfield.SetTextWithoutNotify(draftName);
@@ -132,6 +157,7 @@ public class initScript_llmpref_prompt : MonoBehaviour
     /// </summary>
     void LoadNewUnsavedPreset()
     {
+        fileError = "";
         if (loadCoroutine != null) { StopCoroutine(loadCoroutine); scr_System_LoadingScreen.current?.Hide(); }
         loadCoroutine = StartCoroutine(LoadNewUnsavedPresetCoroutine());
     }
@@ -215,9 +241,7 @@ public class initScript_llmpref_prompt : MonoBehaviour
 
         public void OnClickButton()
         {
-            scr_System_CentralControl.current.LLMSetting.currentPromptTemplateId = (id == scr_System_CentralControl.DefaultPresetID ? null : id);
-            scr_System_CentralControl.current.StoreLLMSetting();
-            panel.LoadPreset(id);
+            panel.SelectPreset(id);
         }
     }
 
@@ -270,6 +294,8 @@ public class initScript_llmpref_prompt : MonoBehaviour
                 tooltip = "cannot delete default preset, please create new";
                 return false;
             }
+            tooltip = panel.fileError;
+            state = tooltip == "" ? ButtonValidator_States.Valid : ButtonValidator_States.Conflict;
             return true;
         }
 
@@ -277,8 +303,11 @@ public class initScript_llmpref_prompt : MonoBehaviour
         {
             if (!panel.editingNewUnsavedPreset)
             {
-                scr_System_CentralControl.current.DeletePromptPreset(panel.loadedPresetId);
+                if (!panel.TryFileAction(() => scr_System_CentralControl.current.DeletePromptPreset(panel.loadedPresetId),
+                    "Could not delete preset. Check file access and retry.")) return;
                 panel.RebuildPresetList();
+                panel.SelectPreset(null);
+                return;
             }
             panel.LoadPreset(null);
         }
@@ -330,24 +359,30 @@ public class initScript_llmpref_prompt : MonoBehaviour
                 return false; // must Create (or select a player preset) before Save is meaningful
             }
             string name = (panel.draftName ?? "").Trim();
-            if (string.IsNullOrEmpty(name) || name == scr_System_CentralControl.DefaultPresetID)
+            int limit = scr_System_CentralControl.PromptPresetNameLimit;
+            if (!PromptPresetStore.ValidId(name) || name.Length > limit)
             {
-                tooltip = "please rename the preset to a valid unique name";
+                tooltip = $"Use a non-reserved filename of up to {limit} characters without path separators or a trailing dot.";
                 return false;
             }
+            foreach (var id in scr_System_CentralControl.current.PlayerPromptPresetIDs)
+                if (id != panel.loadedPresetId && string.Equals(id, name, System.StringComparison.OrdinalIgnoreCase))
+                {
+                    tooltip = "Another preset already uses this name.";
+                    return false;
+                }
+            tooltip = panel.fileError;
+            state = tooltip == "" ? ButtonValidator_States.Valid : ButtonValidator_States.Conflict;
             return true;
         }
 
         public void OnClickButton()
         {
             string name = panel.draftName.Trim();
-            if (panel.loadedPresetId == null || name == panel.loadedPresetId) scr_System_CentralControl.current.SavePromptPreset(name, panel.draft);
-            else scr_System_CentralControl.current.RenamePromptPreset(panel.loadedPresetId, name, panel.draft);
-
-            scr_System_CentralControl.current.LLMSetting.currentPromptTemplateId = name;
-            scr_System_CentralControl.current.StoreLLMSetting();
+            if (!panel.TryFileAction(() => scr_System_CentralControl.current.SavePromptPreset(panel.loadedPresetId, name, panel.draft),
+                "Could not save preset. Check the name and file access, then retry.")) return;
             panel.RebuildPresetList();
-            panel.LoadPreset(name);
+            panel.SelectPreset(name);
         }
     }
 }

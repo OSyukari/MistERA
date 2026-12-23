@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OcgWebLab")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cd2aae7a0c7e18308c78c757b9cb01dd4f2fb584")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d3d1128dfadaf0223ef9eb1c4b33784bdc34f67d")]
 [assembly: System.Reflection.AssemblyProductAttribute("OcgWebLab")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OcgWebLab")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

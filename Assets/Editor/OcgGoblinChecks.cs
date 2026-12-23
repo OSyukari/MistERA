@@ -373,6 +373,23 @@ Debug.ReloadFieldEnd()";
         Assert.AreEqual("duelCounters", (string)stageOpts[0]["self_chara_conditions"][0]["parameters"][1]);
         Assert.AreEqual("1", (string)stageOpts[0]["self_chara_conditions"][0]["parameters"][2]);
         Assert.IsNull(stageOpts[1]["self_chara_conditions"]);
+        Assert.AreEqual("resolve", (string)stageOpts[0]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("start_148", (string)stageOpts[1]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("ed_39653_stop_L148", (string)nodes["start_148"]["line"]);
+        Assert.AreEqual("resolve", (string)nodes["start_148"]["nextEntryLabel"]);
+        foreach (var lang in new[] { "zh-cn", "en-us" })
+            Assert.IsNotEmpty((string)loc[lang]["ed_39653_stop_L148"], lang + ":ed_39653_stop_L148");
+
+        var resOpts = nodes["resolve"]["options"];
+        Assert.IsTrue((bool?)resOpts[0]["apSilent"] == true, "39653_stop silent AP");
+        Assert.AreEqual("stage_after", (string)resOpts[0]["apSuccessLabel"]);
+        Assert.AreEqual("stage_after", (string)resOpts[0]["apFailureLabel"]);
+        Assert.AreEqual("stage_after", (string)resOpts[1]["Results"][0]["arguments"][1]);
+
+        var afterOpts = nodes["stage_after"]["options"];
+        Assert.AreEqual("duelCounters", (string)afterOpts[0]["self_chara_conditions"][0]["parameters"][1]);
+        Assert.AreEqual("1", (string)afterOpts[0]["self_chara_conditions"][0]["parameters"][2]);
+        Assert.IsNull(afterOpts[1]["self_chara_conditions"]);
 
         void CheckBranch(string startLabel, string[] expectedKeys)
         {
@@ -380,14 +397,20 @@ Debug.ReloadFieldEnd()";
             foreach (var key in expectedKeys)
             {
                 Assert.AreEqual(key, (string)nodes[cur]["line"]);
+                Assert.AreEqual("resolve", (string)nodes[cur]["UISpec"]?["portraitFromAP"], cur + " portraitFromAP");
                 foreach (var lang in new[] { "zh-cn", "en-us" })
                     Assert.IsNotEmpty((string)loc[lang][key], lang + ":" + key);
                 cur = (string)nodes[cur]["nextEntryLabel"];
             }
-            Assert.AreEqual("resolve", cur);
+            Assert.AreEqual("completed", cur);
         }
-        CheckBranch((string)stageOpts[1]["Results"][0]["arguments"][1], new[] { "ed_39653_stop_L148", "ed_39653_stop_L149", "ed_39653_stop_L150" });
-        CheckBranch((string)stageOpts[0]["Results"][0]["arguments"][1], new[] { "ed_39653_stop_L152", "ed_39653_stop_L153", "ed_39653_stop_L154" });
+        CheckBranch((string)afterOpts[1]["Results"][0]["arguments"][1], new[] { "ed_39653_stop_L149", "ed_39653_stop_L150" });
+        CheckBranch((string)afterOpts[0]["Results"][0]["arguments"][1], new[] { "ed_39653_stop_L152", "ed_39653_stop_L153", "ed_39653_stop_L154" });
+
+        bool flushed = false;
+        foreach (var r in nodes["completed"]["Results"])
+            if ((string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve") flushed = true;
+        Assert.IsTrue(flushed, "39653_stop completed must FlushAPReport(resolve)");
     }
 
     [Test]
@@ -429,11 +452,37 @@ Debug.ReloadFieldEnd()";
             foreach (var n in ev["events"]) nodes[(string)n["label"]] = n;
             string cur = "start";
             var actual = new List<string>();
-            while (cur != "resolve" && cur != "completed")
+            var visited = new HashSet<string>();
+            while (cur != "completed")
             {
-                var line = (string)nodes[cur]["line"];
+                Assert.IsTrue(visited.Add(cur), $"{pair.Key}: cycle at {cur}");
+                var node = nodes[cur];
+                var line = (string)node["line"];
                 if (!string.IsNullOrEmpty(line)) actual.Add(line);
-                cur = (string)nodes[cur]["nextEntryLabel"];
+                if (node["options"] != null)
+                {
+                    var opt0 = node["options"][0];
+                    if ((bool?)opt0["apSilent"] == true)
+                    {
+                        bool hasFlush = false;
+                        bool hasPortrait = false;
+                        foreach (var n in ev["events"])
+                        {
+                            if ((string)n["UISpec"]?["portraitFromAP"] == cur) hasPortrait = true;
+                            if (n["Results"] != null)
+                                foreach (var r in n["Results"])
+                                    if ((string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == cur) hasFlush = true;
+                        }
+                        Assert.IsTrue(hasFlush, $"{pair.Key}: missing FlushAPReport({cur})");
+                        if (!(pair.Key == "EraDuel_59652_birth" && cur == "resolve"))
+                            Assert.IsTrue(hasPortrait, $"{pair.Key}: missing portraitFromAP({cur})");
+                    }
+                    cur = (string)opt0["apSuccessLabel"];
+                }
+                else
+                {
+                    cur = (string)node["nextEntryLabel"];
+                }
             }
             CollectionAssert.AreEqual(pair.Value, actual, pair.Key);
             foreach (var key in actual)

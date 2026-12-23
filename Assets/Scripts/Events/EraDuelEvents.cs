@@ -254,7 +254,8 @@ public static class EraDuelEvents
         => new EventInstance(actor, id, "", immediateInit: false)
         {
             displayOverride = true,
-            playerDuel = roster?.HasPlayerDuelist == true
+            playerDuel = roster?.HasPlayerDuelist == true,
+            corruptedDuelActorRefs = roster?.CorruptedActorRefs != null ? new HashSet<int>(roster.CorruptedActorRefs) : null
         };
 
     // Per duel. Effect 4 resets each turn, D1 remains spent until the duel ends.
@@ -357,14 +358,23 @@ public static class EraDuelEvents
             swarmStages = pair ? (mist ? "both" : "pair") : "mist";
             return true;
         }
-        if (card is >= 179556 and <= 179559 or 99555)
-            return trigger == "milk" ? Pair("duelOwner", "duelTargets") : Defined("duelTargets");
+        bool Has(string key, string part) => Single(key)?.Body?.HasBodyTag(part) == true;
+        bool HasOrNoBody(string key, string part) => Single(key)?.Body == null || Has(key, part);
+        if (card is >= 179556 and <= 179559 or 99554 or 99555 or 99556)
+            return trigger == "milk"
+                ? Pair("duelOwner", "duelTargets") && HasOrNoBody("duelOwner", "arm") && HasOrNoBody("duelTargets", "breast")
+                : trigger == "impression"
+                    ? Pair("duelSource", "duelTargets") && HasOrNoBody("duelSource", "arm") && HasOrNoBody("duelTargets", "breast")
+                    : Defined("duelTargets");
         if (card is >= 88001 and <= 88005 or >= 88008 and <= 88011 or 188005 or 188009)
         {
-            if (card == 88005 && trigger == "awaken") return true;
+            if ((card == 88005 && trigger == "awaken")
+                || (card == 88009 && trigger == "generate")
+                || (card == 188005 && trigger is "banish_other" or "shield"))
+                return true;
             if (card == 188009) return trigger == "generate" ? Defined("duelOwner")
                 : Pair("duelOwner", "duelOpponent") && HasPenis("duelOpponent");
-            if (card == 188005 && trigger == "return") return Pair("duelSource", "duelTargets");
+            if (card == 188005 && trigger == "return") return Pair("duelOwner", "duelTargets");
             if (card == 88001 || (card == 88002 && trigger == "bind") || (card == 88010 && trigger == "expose"))
                 return Pair("duelTargets", "duelOwner");
             if (card == 88003) return Pair("duelTargets", "duelOwner") && HasPenis("duelOwner");
@@ -372,7 +382,7 @@ public static class EraDuelEvents
             return Defined("duelTargets");
         }
         if (card is >= 39891 and <= 39894 or 59770 or 59771 or >= 79742 and <= 79744 or 99616)
-            return trigger is "transform" or "rebirth" or "intercept"
+            return trigger is "transform" or "rebirth" or "intercept" or "battle"
                 ? Defined("duelTargets") : Pair("duelSource", "duelTargets");
         if (card is >= 59865 and <= 59869 or 79875 or 99720 or 99721)
         {
@@ -384,7 +394,6 @@ public static class EraDuelEvents
         }
         if (card is 59840 or 99737) return Defined("duelOpponent");
         if (card == 179813) return Defined("duelTargets");
-        bool Has(string key, string part) => Single(key)?.Body?.HasBodyTag(part) == true;
         bool NonMale(string key) => MistEra.Duels.EraDuelRoster.ExactGender(Single(key)) is "Female" or "Futanari";
         if (card == 79884) return Defined("duelOpponent") && (trigger != "room" || Has("duelOpponent", "anus"));
         if (card == 99631) return trigger == "convert_solo"
@@ -497,9 +506,11 @@ public static class EraDuelEvents
         }
         if (card is 39760 or >= 59760 and <= 59762 or 79760 or 79761 or 99760 or 99761)
             return Defined("duelTargets");
-        if (card is 39700 or 39703 or 39705 or 39706 or 59701 or 59704)
-            return Defined("duelTargets") || Defined("duelSource");
-        if (card is 39702 or 39707 or 79770 or 99703 || (card == 99831 && trigger == "tentacle_wall"))
+        if (card == 39703)
+            return (Pair("duelSource", "duelTargets") && HasPenis("duelSource") && Has("duelTargets", "vagina")) || Defined("duelTargets");
+        if (card == 39705)
+            return Pair("duelTargets", "duelSource") && Has("duelTargets", "mouth") && HasPenis("duelSource");
+        if (card is 39700 or 39702 or 39706 or 39707 or 59701 or 59704 or 79770 or 99703 || (card == 99831 && trigger == "tentacle_wall"))
             return Defined("duelTargets");
         if (card is 39930 or 39931 or >= 59930 and <= 59932 or 79940 or 79941 or 99830 or 199700
             || (card == 99831 && trigger == "wall_owner")) return Defined("duelOwner");
@@ -979,6 +990,17 @@ public static class EraDuelEvents
         var owner = scopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1 ? owners[0] : null;
         var host = scopes.TryGetValue("duelTargets", out var targets) && targets?.Count == 1 ? targets[0] : null;
         if (host == null) return "";
+        var ownerRel = owner?.SocialIdentity != null
+            ? host.SocialIdentity?.Relationships?.PeekRelationshipWith(owner.SocialIdentity) : null;
+        bool fallen = ownerRel != null && host.GetEraMarkScore(ownerRel) >= 3;
+        values["rogueFallen"] = new List<string> { fallen ? "1" : "0" };
+        string bust = host.Body?.Size_B?.ID switch
+        {
+            "trait_Size_B_AAA" or "trait_Size_B_AA" or "trait_Size_B_A" or "trait_Size_B_B" => "small",
+            "trait_Size_B_C" or "trait_Size_B_D" => "mid",
+            _ => "large"
+        };
+        values["rogueBust"] = new List<string> { bust };
         bool hasPenis = owner?.Body?.HasBodyTag("penis") == true;
         bool pair = owner != null && owner.SocialIdentity != host.SocialIdentity;
         bool solo = roster != null ? roster.HasDefinedActor(host) : host.SocialIdentity?.isTemporaryActor == false;
@@ -989,10 +1011,14 @@ public static class EraDuelEvents
             if (!values.TryGetValue("duelCounters", out var data) || data.Count == 0 || !int.TryParse(data[0], out int batch)) return "";
             int remaining = batch & 255;
             int total = (batch >> 8) & 255;
+            bool masterPresent = (batch & 0x10000) != 0;
+            values["rogueMasterPresent"] = new List<string> { masterPresent ? "1" : "0" };
+            if (total == remaining) values["rogueFeastOpen"] = new List<string> { "1" };
+            if (remaining == 1) values["rogueFeastClose"] = new List<string> { "1" };
             var key = owner ?? host;
             if (total == remaining) relics.Remove(key);
             var group = relics.GetValue(key, _ => new RelicsGroup());
-            string pick = group.Pick(remaining, (batch & 0x10000) != 0, hasPenis, pair, solo);
+            string pick = group.Pick(remaining, masterPresent, hasPenis, pair, solo);
             if (remaining == 1) relics.Remove(key);
             return pick;
         }
@@ -1032,10 +1058,33 @@ public static class EraDuelEvents
     static void KaikanjuRound(string trigger, Dictionary<string, List<string>> values,
         Dictionary<string, List<Character_Trainable>> scopes, MistEra.Duels.EraDuelRoster roster)
     {
-        if (trigger is not ("capture" or "train" or "welcome" or "reward")) return;
-        var host = scopes["duelTargets"][0];
+        if (!scopes.TryGetValue("duelTargets", out var targets) || targets == null || targets.Count == 0 || targets[0] == null)
+            return;
+        var host = targets[0];
         bool solo = roster != null ? roster.HasDefinedActor(host) : host.SocialIdentity?.isTemporaryActor == false;
         values["plantHostDefined"] = new List<string> { solo ? "1" : "0" };
+        if (trigger is "transform" or "battle")
+        {
+            int desire = host.GetEraABL(Character_Trainable.EraABL.Desire);
+            values["kaikanjuDesireBand"] = new List<string> { desire <= 3 ? "low" : desire <= 5 ? "mid" : "high" };
+        }
+        if (trigger == "battle")
+        {
+            values["kaikanjuScene"] = new List<string> { "0_" + UnityEngine.Random.Range(0, 2) };
+            string bust = host.Body?.Size_B?.ID switch
+            {
+                "trait_Size_B_AAA" or "trait_Size_B_AA" or "trait_Size_B_A" or "trait_Size_B_B" => "flat",
+                "trait_Size_B_C" or "trait_Size_B_D" => "normal",
+                "trait_Size_B_E" or "trait_Size_B_F" or "trait_Size_B_G" => "big",
+                "trait_Size_B_H" => "huge",
+                "trait_Size_B_I" => "gigantic",
+                "trait_Size_B_J" => "lewd",
+                _ => "normal"
+            };
+            values["kaikanjuBustBand"] = new List<string> { bust };
+            return;
+        }
+        if (trigger is not ("capture" or "train" or "welcome" or "reward")) return;
         int beast = 0;
         if (trigger is "capture" or "train")
         {
@@ -2535,7 +2584,8 @@ public static class EraDuelEvents
                 {
                     int segments = AnusphereSegments(triggers[0], copies);
                     if (segments == 0) return false;
-                    appendStrings["anusphereSegments"] = new List<string> { "0", segments.ToString() };
+                    appendStrings["anusphereSegments"] = new List<string> { segments.ToString(System.Globalization.CultureInfo.InvariantCulture), "0" };
+                    appendStrings["anusphereSegmentsRepeat"] = new List<string> { (segments * 3).ToString(System.Globalization.CultureInfo.InvariantCulture) };
                 }
                 else
                 {
@@ -2564,6 +2614,14 @@ public static class EraDuelEvents
             }
             if (card == 79885 && triggers[0] == "contaminate" && duelScopes.TryGetValue("duelOwner", out var drugOwners) && drugOwners?.Count == 1)
                 sugarDrugTarget = drugOwners[0];
+            if (card is 39930 or 39931 or >= 59930 and <= 59932 or 79940 or 79941 or 99830
+                || (card == 99831 && triggers[0] == "wall_owner"))
+            {
+                var bedroomActor = duelScopes["duelOwner"][0];
+                if (MistEra.Duels.EraDuelRoster.ExactGender(bedroomActor) is not ("Female" or "Futanari")) return false;
+                int births = bedroomActor.SocialIdentity.tentacleBirths;
+                appendStrings["tentacleTier"] = new List<string> { births > 100 ? "2" : births > 50 ? "1" : "0" };
+            }
             var birthScope = TentacleBirthScope(card, triggers[0]);
             if (birthScope != null)
             {

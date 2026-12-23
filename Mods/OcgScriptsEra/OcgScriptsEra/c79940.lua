@@ -9,5 +9,6 @@ function s.activate(e,tp)
 		and T.place(tp,zone)>0 then Era.Trigger(e:GetHandler(),"nest",nil,500) end
 end
 function s.recover(e,tp)
-	if e:GetHandler():IsRelateToEffect(e) and T.place(tp,LOCATION_GRAVE)>0 then Era.Trigger(e:GetHandler(),"nest",nil,500) end
+	-- JP 79940 L209-278: distinct post-birth re-impregnation narration (counter 501 vs 500 on activation).
+	if e:GetHandler():IsRelateToEffect(e) and T.place(tp,LOCATION_GRAVE)>0 then Era.Trigger(e:GetHandler(),"nest",nil,501) end
 end

@@ -157,7 +157,7 @@ assert(spell:IsLocation(LOCATION_HAND))",new[]{"duel:99710:painting_capture:300"
     {
         Play(@"suit=add(79920,LOCATION_HAND)
 body=add(89631139,LOCATION_MZONE,1)",79920,"assert(suit:GetEquipTarget()==body)",
-            new[]{"duel:79920:suit_caress:50","duel:79920:suit_display:150"});
+            new[]{"duel:79920:suit_equip:150"});
     }
 
     const string Reaction = @"

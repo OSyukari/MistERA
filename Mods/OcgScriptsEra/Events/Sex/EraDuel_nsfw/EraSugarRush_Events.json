@@ -10,9 +10,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79680"]},{"parameters":["appendStringEquals","duelTrigger","sugar_drug"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79680_sugar_drug_L146","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79680_sugar_drug_L146","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -37,9 +37,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79681"]},{"parameters":["appendStringEquals","duelTrigger","sugar_drug"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79681_sugar_drug_L144","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79681_sugar_drug_L144","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -51,9 +51,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79682"]},{"parameters":["appendStringEquals","duelTrigger","sugar_drug"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79682_sugar_drug_L151","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_79682_sugar_drug_L151","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -78,9 +78,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99680"]},{"parameters":["appendStringEquals","duelTrigger","sugar_drug"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99680_sugar_drug_L146","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_99680_sugar_drug_L146","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -105,9 +105,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99681"]},{"parameters":["appendStringEquals","duelTrigger","sugar_drug"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99681_sugar_drug_L140","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_99681_sugar_drug_L140","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
@@ -119,9 +119,9 @@
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","99682"]},{"parameters":["appendStringEquals","duelTrigger","sugar_drug"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99682_sugar_drug_L149","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"start","options":[{"option":"execute com_sex_eraduel_drug_masturbate","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_drug_masturbate","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"desc","apFailureLabel":"desc","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","desc"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"desc","line":"ed_99682_sugar_drug_L149","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"start"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["start"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {

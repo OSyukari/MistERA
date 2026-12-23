@@ -1,4 +1,7 @@
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
 public sealed class OcgIllusionEyesChecks : OcgSwarmEyesScenario
@@ -109,6 +112,7 @@ public sealed class OcgIllusionEyesChecks : OcgSwarmEyesScenario
         Assert.AreEqual(188009u, other.Deck.Single().Code);
         Assert.AreEqual(188009u, other.Grave.Single().Code);
         Assert.AreEqual(88003u, board.Players[0].Hand.Single().Code);
+        Assert.IsTrue(events.Any(ev => ev.id == "duel:88009:generate"));
     }
 
     [Test]
@@ -148,5 +152,46 @@ public sealed class OcgIllusionEyesChecks : OcgSwarmEyesScenario
         CollectionAssert.DoesNotContain(available, 188009u);
         Play("EraMasterPlayer=1\nEraDuelistCode={[0]=39961}\n" + setup);
         CollectionAssert.Contains(available, 188009u);
+    }
+
+    [Test]
+    public void IllusionEyesEventsHaveZeroPlaceholdersValidSegmentsAndLocParity()
+    {
+        var dir = Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw");
+        var evDoc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraIllusionEyes_Events.json")));
+        var locDoc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraIllusionEyes_Events_loc.json")))["Dictionary"]["Entries"];
+        var list = (JArray)evDoc["Events"]["list"];
+        Assert.AreEqual(22, list.Count);
+        foreach (JObject ev in list)
+        {
+            string id = (string)ev["ID"];
+            Assert.IsNotEmpty((string)ev["_comment"], id);
+            Assert.IsNotEmpty((string)ev["_comment_eraocg"], id);
+            foreach (var opt in ev.SelectTokens("$.events[*].options[*]"))
+            {
+                var previews = opt["apPreviews"] as JArray;
+                if (previews == null) continue;
+                var segs = (JArray)opt["apSegmentLines"];
+                Assert.IsNotNull(segs, id);
+                foreach (JObject p in previews)
+                {
+                    string com = (string)p["com"];
+                    Assert.IsFalse(com.StartsWith("com_eraduel_"), $"{id} still references placeholder {com}");
+                    Assert.AreEqual(segs.Count * 3, (int)p["repeat"], $"{id} {com} repeat != segments*3");
+                    if (com == "com_sex_oral_kiss_tongue")
+                        Assert.IsTrue((bool?)p["ignoreRequireExisting"] == true, $"{id} missing ignoreRequireExisting");
+                }
+            }
+            foreach (var node in ev["events"])
+            {
+                string key = (string)node["line"];
+                if (string.IsNullOrEmpty(key)) continue;
+                string zh = (string)locDoc["zh-cn"][key];
+                string en = (string)locDoc["en-us"][key];
+                Assert.IsNotEmpty(zh, $"{id} zh-cn {key}");
+                Assert.IsNotEmpty(en, $"{id} en-us {key}");
+                Assert.IsFalse(Regex.IsMatch(zh, @"[\u3041-\u3096\u30a1-\u30fa]"), $"{id} kana in zh-cn {key}");
+            }
+        }
     }
 }

@@ -9,6 +9,119 @@
   "banlist": "tcg:2026-10-19",
   "archetype": "Ars Magna Elfnote",
   "sourceUrl": "https://ygoprodeck.com/deck/ars-magna-elfnote-749820",
+  "goals": [
+    {
+      "name": "Medicurius + Photon Lord + Citrinitas + Rhapsodia",
+      "active": true,
+      "mirror": true,
+      "requirements": [
+        {
+          "cardId": 4063756,
+          "count": 1,
+          "zone": "Monster",
+          "column": 5,
+          "position": "FaceUp",
+          "hostId": 0
+        },
+        {
+          "cardId": 8165596,
+          "count": 1,
+          "zone": "Monster",
+          "column": -1,
+          "position": "FaceUp",
+          "hostId": 0
+        },
+        {
+          "cardId": 37279096,
+          "count": 1,
+          "zone": "BackRow",
+          "column": -1,
+          "position": "FaceUp",
+          "hostId": 0
+        },
+        {
+          "cardId": 24092792,
+          "count": 1,
+          "zone": "BackRow",
+          "column": -1,
+          "position": "Any",
+          "hostId": 0
+        }
+      ],
+      "actionHints": [
+        {
+          "cardId": 36270527,
+          "effectId": "activate",
+          "actionKind": "Activate",
+          "targetId": 62368221
+        },
+        {
+          "cardId": 62368221,
+          "effectId": "activate",
+          "actionKind": "Activate",
+          "targetId": 37279096
+        },
+        {
+          "cardId": 37279096,
+          "effectId": "activate",
+          "actionKind": "Activate",
+          "targetId": 99753860
+        },
+        {
+          "cardId": 31822037,
+          "effectId": "spsummon",
+          "actionKind": "SpSummon"
+        },
+        {
+          "cardId": 8165596,
+          "effectId": "spsummon",
+          "actionKind": "SpSummon"
+        },
+        {
+          "cardId": 4063756,
+          "effectId": "spsummon",
+          "actionKind": "SpSummon"
+        },
+        {
+          "cardId": 73082255,
+          "effectId": "avoid_zombie_vampire",
+          "actionKind": "SpSummon",
+          "avoid": true
+        }
+      ]
+    },
+    {
+      "name": "Medicurius + Infinity + Citrinitas (Ars Magna Line)",
+      "active": true,
+      "mirror": true,
+      "requirements": [
+        {
+          "cardId": 4063756,
+          "count": 1,
+          "zone": "Monster",
+          "column": 5,
+          "position": "FaceUp",
+          "hostId": 0
+        },
+        {
+          "cardId": 36270527,
+          "count": 1,
+          "zone": "Monster",
+          "column": -1,
+          "position": "FaceUp",
+          "hostId": 0
+        },
+        {
+          "cardId": 37279096,
+          "count": 1,
+          "zone": "BackRow",
+          "column": -1,
+          "position": "FaceUp",
+          "hostId": 0
+        }
+      ]
+    }
+  ],
   "main": [
     12375297,
     12375297,

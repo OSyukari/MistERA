@@ -36,7 +36,11 @@ function s.equip(e,tp)
 	local c=e:GetHandler()
 	if not c:IsRelateToEffect(e) then return end
 	local tc=T.select(tp,HINTMSG_EQUIP,s.host,0,LOCATION_MZONE,1,1,nil,c:GetTextAttack()):GetFirst()
-	if tc and T.equip(c,tp,c,tc) then Era.Trigger(c,"larva_bind",tc,80) end
+	if tc and T.equip(c,tp,c,tc) then
+		-- JP 39706 L266-278: branch on original DEF/ATK (1: DEF<=200 & ATK<=200, 2: DEF<=200 & ATK>200, 3: DEF>200).
+		local tag=tc:GetTextDefense()>200 and 3 or (tc:GetTextAttack()<=200 and 1 or 2)
+		Era.Trigger(c,"larva_bind",tc,tag)
+	end
 end
 function s.xyz(c) return c:IsFaceup() and c:IsType(TYPE_XYZ) end
 function s.canAttach(e,tp)
@@ -46,7 +50,9 @@ end
 function s.attach(e,tp)
 	local c=e:GetHandler()
 	if not c:IsRelateToEffect(e) or not s.canAttach(e,tp) then return end
+	local host=c:GetEquipTarget()
 	local tc=T.select(tp,HINTMSG_FACEUP,s.xyz,LOCATION_MZONE,0,1,1,nil):GetFirst()
-	local n=Era.AddXyzMaterial(tc,tp,math.floor(c:GetEquipTarget():GetAttack()/500))
-	if n>0 then Era.Trigger(c,"larva_feed",tc,50*n) end
+	local n=Era.AddXyzMaterial(tc,tp,math.floor(host:GetAttack()/500))
+	-- JP 39706 L341: the equipped Seedbed host is the victim tormented by worms, not the friendly Xyz receiving materials.
+	if n>0 then Era.Trigger(c,"larva_feed",host,50*n) end
 end

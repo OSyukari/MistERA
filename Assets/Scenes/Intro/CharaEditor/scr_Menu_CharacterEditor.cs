@@ -867,7 +867,11 @@ public class scr_Canvas_CharacterEditor : scr_Menu
                     break;
                 case 9998:
                     SaveCharacter();
-                    scr_System_Serializer.current.SavePresetJSON(c);
+                    if (!scr_System_Serializer.current.SavePresetJSON(c))
+                    {
+                        GetButtonByID(9998).SetText(LocalizeDictionary.QueryThenParse("char_editor_save_failed_retry", "Save failed. Retry"));
+                        return;
+                    }
                     if (refresh != null) refresh("something");
                     scr_System_SceneManager.current.UnloadLastCanvasFromScene();
                     break;

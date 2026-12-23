@@ -70,7 +70,10 @@ function s.fit(e,tp)
 		limit:SetReset(RESET_EVENT+RESETS_STANDARD)
 		limit:SetValue(function(_,host) return host==tc end)
 		c:RegisterEffect(limit)
-		Era.Trigger(c,"tail_fit",tc,300,tc)
+		-- JP 39550 L211 / NEGUSTAR_COM.ERB L2971-2996: pass frame=2 (skipClosing) when Gusto or sensitivity_a >= 3 exempts the host from the material-lock debuff message.
+		local exempt=tc:IsSetCard(SET_GUSTO)
+			or Era.Get("sensitivity_a",Era.OriginOwner(tc),Era.OriginCode(tc))>=3
+		Era.Trigger(c,"tail_fit",tc,300,tc,nil,exempt and 2 or 0)
 	end
 end
 function s.releasetg(e,tp,eg,ep,ev,re,r,rp,chk)

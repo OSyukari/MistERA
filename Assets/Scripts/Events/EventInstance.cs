@@ -572,6 +572,7 @@ public class EventInstance
     }
 
     [JsonIgnore] internal EventAPReport apReport;
+    [JsonIgnore] internal HashSet<int> corruptedDuelActorRefs;
 
     // Each labeled execution owns its pending output. Segment re-entry continues the same
     // execution, but a new visit to the label replaces it even if no option qualifies.

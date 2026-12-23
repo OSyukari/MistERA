@@ -152,7 +152,7 @@ public partial class EvaluationPackage
     void ExecuteEraDuelPair(MessageCollect m, COM_EraDuelPair pair)
     {
         if (Receiver == null || Doer.SocialIdentity == Receiver.SocialIdentity) return;
-        if (pair.comTags.Contains("forced")) hasPermission = false;
+        if (pair.comTags.Contains("forced") || ExtraCOMTags.Contains("forced")) hasPermission = false;
         stimulationBaseReceiverTags = new List<string>(ReceiverSelfTag);
         int pleasure = 0;
         float remainingPain = pair.pain;
@@ -185,7 +185,7 @@ public partial class EvaluationPackage
         }
 
         // Bypassing the permission check for a device is not a relationship grant.
-        if (machine.comTags.Contains("forced")) hasPermission = false;
+        if (machine.comTags.Contains("forced") || ExtraCOMTags.Contains("forced")) hasPermission = false;
 
         // Artificial organs use the same definitions and geometry as handheld
         // toys, but have no inventory ID, wearer, or character to credit.

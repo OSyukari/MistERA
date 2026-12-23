@@ -224,20 +224,28 @@ public class scr_System_CentralControl : MonoBehaviour
                     _llmPresets.Add(LLMPresetTemplate);
                 }
 
-                string dirPath = Application.persistentDataPath + "/LLMPresets";
-                Directory.CreateDirectory(dirPath); // no-op if it exists; keeps the folder discoverable
-                foreach (var filePath in Directory.GetFiles(dirPath, "*.json"))
+                string dirPath = PromptPresetDirectory;
+                string[] files;
+                try
+                {
+                    Directory.CreateDirectory(dirPath);
+                    files = Directory.GetFiles(dirPath, "*.json");
+                }
+                catch (Exception ex) when (PlayerFileName.IsFileError(ex))
+                {
+                    Debug.LogWarning("Could not list prompt presets: " + ex.Message);
+                    return _llmPresets;
+                }
+                foreach (var filePath in files)
                 {
                     string id = Path.GetFileNameWithoutExtension(filePath);
                     if (_llmPresetsByID.ContainsKey(id))
                     {
-                        Debug.LogError($"Player LLM preset at {filePath} has id [{id}] which collides with an existing preset, skipping.");
+                        Debug.LogWarning($"Player LLM preset at {filePath} has id [{id}] which collides with an existing preset, skipping.");
                         continue;
                     }
-                    LLMPresetTemplateData preset;
-                    try { preset = JsonConvert.DeserializeObject<LLMPresetTemplateData>(File.ReadAllText(filePath), UtilityEX.SerializerSettings); }
-                    catch (Exception e) { Debug.LogError($"Player LLM preset at {filePath} failed to parse: {e.Message}, skipping."); continue; }
-                    if (preset == null) { Debug.LogError($"Player LLM preset at {filePath} failed to parse, skipping."); continue; }
+                    var preset = PromptPresetStore.Read(filePath);
+                    if (preset == null) continue;
                     _llmPresetsByID[id] = preset;
                     _llmPresets.Add(preset);
                 }
@@ -283,51 +291,19 @@ public class scr_System_CentralControl : MonoBehaviour
         return JsonConvert.DeserializeObject<LLMPresetTemplateData>(json, UtilityEX.SerializerSettings);
     }
 
-    /// <summary>
-    /// Writes a player prompt-template preset to persistentDataPath/LLMPresets/&lt;id&gt;.json (creating
-    /// or overwriting), then invalidates the preset cache so LLMPresets/GetPreset re-read it from disk.
-    /// </summary>
-    public void SavePromptPreset(string id, LLMPresetTemplateData data)
+    static string PromptPresetDirectory => Path.Combine(Application.persistentDataPath, "LLMPresets");
+    public static int PromptPresetNameLimit => PlayerFileName.MaxStemLength(PromptPresetDirectory);
+
+    public void SavePromptPreset(string oldId, string id, LLMPresetTemplateData data)
     {
-        if (string.IsNullOrEmpty(id) || id == DefaultPresetID) return;
-        string dirPath = Application.persistentDataPath + "/LLMPresets";
-        Directory.CreateDirectory(dirPath);
-        string filePath = Path.Combine(dirPath, id + ".json");
-        string json = JsonConvert.SerializeObject(data, Formatting.Indented, UtilityEX.SerializerSettings);
-        File.WriteAllText(filePath, json);
+        PromptPresetStore.Save(PromptPresetDirectory, oldId, id, data);
         ResetLLMRequestTemplate();
     }
 
-    /// <summary>
-    /// Saves data under newId, then deletes the old file if the id actually changed - used when the
-    /// player renames a preset via the "current preset name" field while saving.
-    /// </summary>
-    public void RenamePromptPreset(string oldId, string newId, LLMPresetTemplateData data)
-    {
-        SavePromptPreset(newId, data);
-        if (!string.IsNullOrEmpty(oldId) && oldId != DefaultPresetID && oldId != newId)
-        {
-            string oldPath = Application.persistentDataPath + "/LLMPresets/" + oldId + ".json";
-            if (File.Exists(oldPath)) File.Delete(oldPath);
-            ResetLLMRequestTemplate();
-        }
-    }
-
-    /// <summary>
-    /// Deletes a player prompt-template preset file. Refuses to touch the shipped default. Clears
-    /// currentPromptTemplateId (falling back to the default) if it pointed at the deleted preset.
-    /// </summary>
     public void DeletePromptPreset(string id)
     {
-        if (string.IsNullOrEmpty(id) || id == DefaultPresetID) return;
-        string filePath = Application.persistentDataPath + "/LLMPresets/" + id + ".json";
-        if (File.Exists(filePath)) File.Delete(filePath);
+        PromptPresetStore.Delete(PromptPresetDirectory, id);
         ResetLLMRequestTemplate();
-        if (LLMSetting.currentPromptTemplateId == id)
-        {
-            LLMSetting.currentPromptTemplateId = null;
-            StoreLLMSetting();
-        }
     }
 
     public LLMPresetTemplateData CurrentPreset

@@ -97,6 +97,11 @@ public abstract partial class ActionPackage
         MachineControlledDoer = MachinePossession = false;
         MachineVoice = null;
     }
+    // Explicit event package only; never inherited by child/copied APs or persisted.
+    [JsonIgnore] internal List<string> EventInjectedDoerTags;
+    [JsonIgnore] internal List<string> EventInjectedReceiverTags;
+    [JsonIgnore] internal List<string> EventInjectedCOMTags;
+    [JsonIgnore] internal HashSet<int> CorruptedDuelActorRefs;
     // Duel sex and device fitting events bypass minRevealingScore without changing outfits.
     // Never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool IgnoreCoverage = false;
@@ -5190,6 +5195,10 @@ public abstract partial class ActionPackage
             copy.SkipPermissions = false;
             copy.RequestPermissions = false;
             copy.ClearMachineControl();
+            copy.EventInjectedDoerTags = null;
+            copy.EventInjectedReceiverTags = null;
+            copy.EventInjectedCOMTags = null;
+            copy.CorruptedDuelActorRefs = null;
             copy.IgnoreCoverage = false;
             copy.presetToyItemRef = -1;
             copy.roomRefOverride = roomRefOverride;

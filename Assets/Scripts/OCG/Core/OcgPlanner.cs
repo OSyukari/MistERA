@@ -43,6 +43,7 @@ namespace MistEra.Duels.Ocg
         }
 
         // Options worth comparing. Prompts with nothing to weigh (zones, sorting, counters...) return none.
+        // Deduplicates identical (action, card code, location, description) copies to avoid wasting beam width.
         internal static List<OcgReply> Options(OcgPrompt p, int actionsThisTurn)
         {
             var o = new List<OcgReply>();
@@ -51,12 +52,40 @@ namespace MistEra.Duels.Ocg
                 case OcgPromptKind.IdleCommand:
                     if (actionsThisTurn < OcgSimpleBot.ActionsPerTurn)
                     {
-                        for (int i = 0; i < p.SpSummonable.Count; i++) o.Add(p.SpSummon(i));
-                        for (int i = 0; i < p.Summonable.Count; i++) o.Add(p.Summon(i));
-                        for (int i = 0; i < p.Activatable.Count; i++) o.Add(p.Activate(i));
-                        for (int i = 0; i < p.MSettable.Count; i++) o.Add(p.SetMonster(i));
-                        for (int i = 0; i < p.SSettable.Count; i++) o.Add(p.SetSpellTrap(i));
-                        for (int i = 0; i < p.Repositionable.Count; i++) o.Add(p.Reposition(i));
+                        var seen = new HashSet<ulong>();
+                        ulong Key(int kind, uint code, byte loc, uint desc = 0) =>
+                            ((ulong)(uint)kind << 56) | ((ulong)loc << 48) | ((ulong)(desc & 0xffff) << 32) | code;
+
+                        for (int i = 0; i < p.SpSummonable.Count; i++)
+                        {
+                            var c = p.SpSummonable[i];
+                            if (seen.Add(Key(1, c.Code, c.Location))) o.Add(p.SpSummon(i));
+                        }
+                        for (int i = 0; i < p.Activatable.Count; i++)
+                        {
+                            var a = p.Activatable[i];
+                            if (seen.Add(Key(5, a.Card.Code, a.Card.Location, a.Description))) o.Add(p.Activate(i));
+                        }
+                        for (int i = 0; i < p.Summonable.Count; i++)
+                        {
+                            var c = p.Summonable[i];
+                            if (seen.Add(Key(0, c.Code, c.Location))) o.Add(p.Summon(i));
+                        }
+                        for (int i = 0; i < p.Repositionable.Count; i++)
+                        {
+                            var c = p.Repositionable[i];
+                            if (seen.Add(Key(2, c.Code, c.Location))) o.Add(p.Reposition(i));
+                        }
+                        for (int i = 0; i < p.SSettable.Count; i++)
+                        {
+                            var c = p.SSettable[i];
+                            if (seen.Add(Key(4, c.Code, c.Location))) o.Add(p.SetSpellTrap(i));
+                        }
+                        for (int i = 0; i < p.MSettable.Count; i++)
+                        {
+                            var c = p.MSettable[i];
+                            if (seen.Add(Key(3, c.Code, c.Location))) o.Add(p.SetMonster(i));
+                        }
                     }
                     if (p.CanBattlePhase) o.Add(p.BattlePhase());
                     if (p.CanEndPhase) o.Add(p.EndPhase());
@@ -71,7 +100,14 @@ namespace MistEra.Duels.Ocg
                 {
                     bool forced = false;
                     foreach (var a in p.Activatable) forced |= a.Forced;
-                    for (int i = 0; i < p.Activatable.Count; i++) if (!forced || p.Activatable[i].Forced) o.Add(p.Chain(i));
+                    var seen = new HashSet<ulong>();
+                    for (int i = 0; i < p.Activatable.Count; i++)
+                    {
+                        var a = p.Activatable[i];
+                        if (forced && !a.Forced) continue;
+                        ulong key = ((ulong)a.Card.Location << 48) | ((ulong)(a.Description & 0xffff) << 32) | a.Card.Code;
+                        if (seen.Add(key)) o.Add(p.Chain(i));
+                    }
                     if (!forced) o.Add(p.Pass());
                     break;
                 }
@@ -88,15 +124,40 @@ namespace MistEra.Duels.Ocg
                         if ((p.Mask & pos) != 0) o.Add(p.Position(pos));
                     break;
                 case OcgPromptKind.SelectCard:
-                    // Single picks (searches, targets): weigh each candidate. Multi-picks use the simple order.
+                    // Single picks (searches, targets): weigh each distinct (card, location) candidate.
                     if (p.Min == 1 && p.Max == 1)
-                        for (int i = 0; i < p.Cards.Count; i++) o.Add(p.Select(new[] { i }));
+                    {
+                        var seen = new HashSet<ulong>();
+                        for (int i = 0; i < p.Cards.Count; i++)
+                        {
+                            var c = p.Cards[i].Card;
+                            ulong key = ((ulong)c.Location << 32) | c.Code;
+                            if (seen.Add(key)) o.Add(p.Select(new[] { i }));
+                        }
+                    }
                     break;
                 case OcgPromptKind.StageAsk:
                     o.Add(p.Choose(p.BotDefault));     // events are not planned
                     break;
             }
             return o;
+        }
+
+        // Shallow beam-ordering bonus so combo starters (Activate / SpSummon) are not pruned at depth 1
+        // by passive SetMonster / Normal Summon of low-ATK handtraps before reaching depth 2-4.
+        // Used for frontier selection only, never added to final endboard evaluation.
+        internal static double SearchExpansionBias(OcgPrompt p, OcgReply r)
+        {
+            if (p == null || p.Kind != OcgPromptKind.IdleCommand || r.IsBytes) return 0.0;
+            int cmd = r.Value & 0xffff;
+            switch (cmd)
+            {
+                case 1: return 24.0;  // SpSummon
+                case 5: return 22.0;  // Activate effect / Spell
+                case 3: return -14.0; // SetMonster
+                case 4: return -6.0;  // SetSpellTrap
+                default: return 0.0;
+            }
         }
 
         // Applies the reply and plays on with the simple policy (opponent passive) until the bot's next main decision,
@@ -174,7 +235,7 @@ namespace MistEra.Duels.Ocg
             if (b.LP <= 0 && a.LP > 0) { bd.WinLoss = 1e7; bd.Total = 1e7; return bd; }
             bd.LpDiff = (a.LP - b.LP) * 0.05;
             bd.OwnField = Field(a);
-            bd.OppField = -Field(b) * 1.1;
+            bd.OppField = -Field(b) * 1.45;
             bd.OwnHand = a.HandCount * 12;
             bd.OppHand = -b.HandCount * 4;
             bd.OwnGrave = a.GraveCount * 1.0;
@@ -194,21 +255,209 @@ namespace MistEra.Duels.Ocg
             return bd;
         }
 
+        static readonly Dictionary<uint, double> staticDisruptCache = new Dictionary<uint, double>();
+        static readonly object disruptCacheGate = new object();
+
+        // Cached static disruption value derived from Lua script operations via OcgScriptAnalysis.
+        // Ensures negate/banish bosses (e.g. Photon Lord, Medicurius, Victim Sanctuary, S:P) beat pure beatsticks
+        // during Phase 1 beam search before Phase 2's OcgDisruptionProbe runs.
+        internal static double StaticDisruptionValue(uint code)
+        {
+            if (code == 0) return 0.0;
+            lock (disruptCacheGate)
+                if (staticDisruptCache.TryGetValue(code, out double cached)) return cached;
+
+            double val = 0.0;
+            var script = OcgLibrary.CardScript(code);
+            if (script != null && script.Length > 0)
+            {
+                var analysis = OcgScriptAnalysis.Analyze(script);
+                bool hasNegate = false, hasBanish = false, hasDestroy = false, hasControl = false;
+                for (int i = 0; i < analysis.Effects.Count; i++)
+                {
+                    var ops = analysis.Effects[i].Operations;
+                    if (ops == null) continue;
+                    for (int j = 0; j < ops.Length; j++)
+                    {
+                        string op = ops[j];
+                        if (op == "negate_activation" || op == "negate_effect" || op == "negate_summon") hasNegate = true;
+                        else if (op == "banish") hasBanish = true;
+                        else if (op == "destroy") hasDestroy = true;
+                        else if (op == "control") hasControl = true;
+                    }
+                }
+                if (hasNegate) val += 28.0;
+                if (hasBanish) val += 12.0;
+                else if (hasDestroy || hasControl) val += 8.0;
+            }
+            lock (disruptCacheGate) staticDisruptCache[code] = val;
+            return val;
+        }
+
+        // Smarter material / non-branching choice: avoids linking/tributing away Extra Deck negates or cards
+        // required by active Endboard Goals when non-goal fodder is available.
+        internal static OcgReply ChooseSmartFallback(OcgPrompt p, int retries, int actionsThisTurn, IList<uint> announceCodes, IReadOnlyList<OcgGoal> goals)
+        {
+            if (retries > 0) return OcgSimpleBot.Choose(p, retries, actionsThisTurn, announceCodes);
+            if (p.Kind == OcgPromptKind.SelectUnselect && p.Cards.Count > 0)
+            {
+                if (p.Finishable) return p.Finish();
+                int bestIdx = 0;
+                double lowestKeep = double.MaxValue;
+                for (int i = 0; i < p.Cards.Count; i++)
+                {
+                    uint code = p.Cards[i].Card.Code;
+                    double keep = MaterialKeepCost(code, goals);
+                    if (keep < lowestKeep) { lowestKeep = keep; bestIdx = i; }
+                }
+                return p.Pick(bestIdx);
+            }
+            if ((p.Kind == OcgPromptKind.SelectCard || p.Kind == OcgPromptKind.SelectTribute) && p.Min > 1 && p.Cards.Count >= p.Min)
+            {
+                var ranked = new List<(int idx, double keep)>(p.Cards.Count);
+                for (int i = 0; i < p.Cards.Count; i++)
+                    ranked.Add((i, MaterialKeepCost(p.Cards[i].Card.Code, goals)));
+                ranked.Sort((a, b) => a.keep.CompareTo(b.keep));
+                var picks = new int[p.Min];
+                for (int i = 0; i < p.Min; i++) picks[i] = ranked[i].idx;
+                return p.Select(picks);
+            }
+            if ((p.Kind == OcgPromptKind.SelectPlace || p.Kind == OcgPromptKind.SelectDisfield) && p.Count <= 1)
+            {
+                var places = new List<OcgPlace>();
+                p.AvailablePlaces(places);
+                if (places.Count > 0)
+                {
+                    int bestIdx = 0;
+                    int bestScore = int.MinValue;
+                    for (int i = 0; i < places.Count; i++)
+                    {
+                        var pl = places[i];
+                        int sc = 0;
+                        if (pl.Location == OcgLocation.MZone)
+                        {
+                            // Prefer EMZ (5/6) when offered (Link Monsters), then Center MMZ (2, critical for Elfnote & EMZ arrows),
+                            // then zones under EMZ L (0, 1, 2) so Link-3 Medicurius gets 2-3 linked monsters.
+                            if (pl.Sequence == 5) sc += 50;
+                            else if (pl.Sequence == 6) sc += 45;
+                            else if (pl.Sequence == 2) sc += 35;
+                            else if (pl.Sequence == 1) sc += 25;
+                            else if (pl.Sequence == 0) sc += 20;
+                            else if (pl.Sequence == 3) sc += 15;
+                            else sc += 10;
+                        }
+                        else if (pl.Location == OcgLocation.SZone)
+                        {
+                            sc += pl.Sequence == 2 ? 15 : 10;
+                        }
+                        if (sc > bestScore) { bestScore = sc; bestIdx = i; }
+                    }
+                    return p.Place(new[] { places[bestIdx] });
+                }
+            }
+            return OcgSimpleBot.Choose(p, retries, actionsThisTurn, announceCodes);
+        }
+
+        static double MaterialKeepCost(uint code, IReadOnlyList<OcgGoal> goals)
+        {
+            double cost = StaticDisruptionValue(code);
+            if (OcgLibrary.TryGetCard(code, out var row))
+            {
+                const uint ExtraTypes = 0x40 | 0x2000 | 0x800000 | 0x4000000 | OcgEraCards.TypeHyperdimension;
+                if ((row.type & ExtraTypes) != 0) cost += 25.0;
+                cost += System.Math.Max(0, row.atk) / 100.0;
+            }
+            if (goals != null)
+            {
+                for (int g = 0; g < goals.Count; g++)
+                {
+                    var goal = goals[g];
+                    if (goal == null || !goal.Active) continue;
+                    for (int r = 0; r < goal.Requirements.Count; r++)
+                    {
+                        var req = goal.Requirements[r];
+                        if (!req.Opponent && req.Zone == OcgGoalZone.Monster && req.CardId == (int)code)
+                            cost += 60.0;
+                    }
+                }
+            }
+            return cost;
+        }
+
         static double Field(OcgPlayerBoard p)
         {
             const uint ExtraTypes = 0x40 | 0x2000 | 0x800000 | 0x4000000 | OcgEraCards.TypeHyperdimension;
             double s = 0;
-            foreach (var c in p.MZone)
+            for (int i = 0; i < p.MZone.Length; i++)
             {
+                var c = p.MZone[i];
                 if (c == null) continue;
-                s += 40;
-                if (c.FaceUp) s += System.Math.Max(0, c.Attack) / 50.0;
-                if ((c.Type & ExtraTypes) != 0) s += 15;
-                s += c.Overlay.Count * 4;
+                bool isExtra = (c.Type & ExtraTypes) != 0;
+                if (!c.FaceUp)
+                {
+                    // Face-down Set monster is worth less than keeping a card in hand (+12),
+                    // preventing the bot from blindly Setting handtraps/bricks face-down on Turn 1.
+                    s += 8;
+                    continue;
+                }
+                // Low-level, low-ATK Main Deck monsters (e.g. Lv1-4 handtraps with 0-500 ATK) get reduced body value
+                // below hand value (+12) so they stay in hand unless converted into Extra Deck bosses,
+                // while high-level combo/disruption monsters (e.g. Lv8 1000 ATK Ars Magnas) keep full value (+38).
+                bool lowMainBody = !isExtra && c.Level <= 4 && c.BaseAttack <= 500 && c.Attack <= 500;
+                s += lowMainBody ? 10 : 38;
+                s += System.Math.Max(0, c.Attack) / 50.0;
+                if (isExtra)
+                {
+                    s += 26;
+                    s += StaticDisruptionValue(c.Code);
+                    if ((c.Type & OcgEraCards.TypeLink) != 0 && c.Link >= 2)
+                        s += CountLinkedOwnMonsters(p, i, c.LinkMarker) * 10.0;
+                }
+                else if (!lowMainBody)
+                {
+                    s += StaticDisruptionValue(c.Code) * 0.5;
+                }
+                s += c.Overlay.Count * 6;
             }
+            var seenST = new HashSet<uint>();
             for (int i = 0; i < p.SZone.Length; i++)
-                if (p.SZone[i] != null) s += i == 5 ? 25 : 18;
+            {
+                var c = p.SZone[i];
+                if (c == null) continue;
+                if (i == 5) { s += 24; continue; }
+                // Face-down Normal/Continuous/Equip/Ritual Spells do not disrupt on the opponent's turn;
+                // only face-up S/T, Traps, and Quick-Play Spells earn backrow credit.
+                // Deduplicate face-up S/T by code so redundant 2nd copies of the same Continuous Spell earn no extra score.
+                bool usableSet = (c.Type & (OcgEraCards.TypeTrap | OcgEraCards.TypeQuickPlay)) != 0;
+                if (c.FaceUp)
+                {
+                    if (seenST.Add(c.Code)) s += 18;
+                    else s += 1;
+                }
+                else if (usableSet) s += 18;
+                else s += 2;
+            }
             return s;
+        }
+
+        // Counts own monsters in zones pointed to by a Link Monster at slot `seq` (0..4 MMZ, 5=EMZ L, 6=EMZ R).
+        static int CountLinkedOwnMonsters(OcgPlayerBoard p, int seq, uint markers)
+        {
+            if (markers == 0) return 0;
+            int count = 0;
+            if (seq == 5 || seq == 6)
+            {
+                int center = seq == 5 ? 1 : 3;
+                if ((markers & 0x01) != 0 && center - 1 >= 0 && p.MZone[center - 1] != null) count++; // Bottom-Left
+                if ((markers & 0x02) != 0 && p.MZone[center] != null) count++;                        // Bottom
+                if ((markers & 0x04) != 0 && center + 1 < 5 && p.MZone[center + 1] != null) count++; // Bottom-Right
+            }
+            else if (seq >= 0 && seq < 5)
+            {
+                if ((markers & 0x08) != 0 && seq - 1 >= 0 && p.MZone[seq - 1] != null) count++;      // Left
+                if ((markers & 0x20) != 0 && seq + 1 < 5 && p.MZone[seq + 1] != null) count++;       // Right
+            }
+            return count;
         }
     }
 }

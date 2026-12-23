@@ -22,6 +22,8 @@ function s.initial_effect(c)
 	Duel.AddCustomActivityCounter(id,ACTIVITY_SPSUMMON,function(tc) return tc:IsRace(X.magic) end)
 	X.effect(c,EFFECT_TYPE_ACTIVATE,nil,EVENT_FREE_CHAIN,0,function(e,tp)
 		for _,zone in ipairs({LOCATION_HAND,LOCATION_DECK,LOCATION_GRAVE}) do Era.MC.create(1-tp,zone,1,188009) end
+		-- JP 88009 L167-170: SEXTEXT_88009_1_1 (pass 1 when opposing duelist is female for L249-251).
+		X.scene(c,"generate",c,Era.IsFemaleOpponentDuelist(tp) and 1 or 0)
 		X.search(tp,s.search,LOCATION_DECK)
 	end,function(e,tp,eg,ep,ev,re,r,rp,chk)
 		if chk==0 then return Duel.IsExistingMatchingCard(s.search,tp,LOCATION_DECK,0,1,nil) end

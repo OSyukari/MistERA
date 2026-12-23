@@ -31,6 +31,25 @@ namespace OcgWebLab
                 var sessions = new DuelSessionManager(catalog, decks);
                 return SelfTests.RunAll(catalog, decks, sessions);
             }
+            if (cmd == "bench")
+            {
+                var catalog = new CardCatalogService(projectRoot);
+                var decks = new DeckStore(projectRoot);
+                string deck0 = args.Length > 1 ? args[1] : "Tournament/T_749820_Ars_Magna_Elfnote";
+                string deck1 = args.Length > 2 ? args[2] : "Tournament/T_749916_Exosister";
+                int count = args.Length > 3 && int.TryParse(args[3], out int n) ? n : 6;
+                uint baseSeed = args.Length > 4 && uint.TryParse(args[4], out uint s) ? s : 5000u;
+                return SelfTests.RunBench(catalog, decks, deck0, deck1, count, baseSeed);
+            }
+            if (cmd == "goal-bench")
+            {
+                var catalog = new CardCatalogService(projectRoot);
+                var decks = new DeckStore(projectRoot);
+                string deckKey = args.Length > 1 ? args[1] : "Tournament/T_749820_Ars_Magna_Elfnote";
+                int count = args.Length > 2 && int.TryParse(args[2], out int n) ? n : 10;
+                uint baseSeed = args.Length > 3 && uint.TryParse(args[3], out uint s) ? s : 8000u;
+                return SelfTests.RunGoalBench(catalog, decks, deckKey, count, baseSeed);
+            }
 
             int port = 5189;
             bool openBrowser = false;

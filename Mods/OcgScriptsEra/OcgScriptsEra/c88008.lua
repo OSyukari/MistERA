@@ -31,7 +31,9 @@ function s.initial_effect(c)
 		c:RegisterEffect(e)
 	end
 	X.effect(c,EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F,LOCATION_SZONE,EVENT_ATTACK_ANNOUNCE,nil,function(e,tp)
-		if X.active(e) then X.scene(c,"battle",nil,0,Duel.GetAttacker()) end
+		-- JP 88008 L222-228: pass 1 when Mimic Princess (188005) attacks so 88008_battle branches to SEXTEXT_88008_4_2.
+		local a=Duel.GetAttacker()
+		if X.active(e) and a then X.scene(c,"battle",nil,a:GetOriginalCode()==188005 and 1 or 0,a) end
 	end,nil,function(e,tp)
 		local a=Duel.GetAttacker()
 		return a and a:IsControler(tp) and a:IsCode(88005) and not Duel.GetAttackTarget() and Era.IsFemaleOpponentDuelist(tp)

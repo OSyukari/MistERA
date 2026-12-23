@@ -144,14 +144,20 @@
     if (decks.length > 0 && !editDeck) await loadDeckForEdit(decks[0].key);
   }
 
-  async function refreshSessions() {
+  async function refreshSessions(autoAttach = false) {
     const data = await api('/api/duels');
     const sel = $('sessionSelect');
     const list = data.duels || [];
     sel.innerHTML = `<option value="">(None)</option>` + list.map(d =>
-      `<option value="${d.id}">${d.id}: ${d.deck0} (${d.mode0}) vs ${d.deck1} (${d.mode1}) T${d.turn}${d.paused ? ' [PAUSED]' : ''}</option>`
+      `<option value="${d.id}">${d.id}: ${d.deck0} (${d.mode0}) vs ${d.deck1} (${d.mode1}) T${d.turn}${d.paused ? ' [PAUSED]' : ''}${d.finished ? ' [DONE]' : ''}</option>`
     ).join('');
-    if (currentSessionId && list.some(d => d.id === currentSessionId)) sel.value = currentSessionId;
+    if (currentSessionId && list.some(d => d.id === currentSessionId)) {
+      sel.value = currentSessionId;
+    } else if (autoAttach && list.length > 0) {
+      const live = list.find(d => !d.finished) || list[list.length - 1];
+      attachSession(live.id);
+    }
+    return list;
   }
 
   function attachSession(id) {
@@ -175,7 +181,8 @@
 
   function renderDuel(s) {
     $('duelToolbar').hidden = false;
-    $('duelTurnBadge').textContent = `Turn ${s.turn} · ${s.phaseName} (Seat ${s.turnSeat + 1})`;
+    const score = s.wins ? ` · G${s.matchNumber || 1} (${s.wins[0]}-${s.wins[1]}${s.wins[2] ? '-' + s.wins[2] : ''})` : '';
+    $('duelTurnBadge').textContent = `Turn ${s.turn} · ${s.phaseName} (Seat ${s.turnSeat + 1})${score}`;
     $('duelStatusBadge').textContent = s.finished ? `Finished (Winner: ${s.winner === 2 ? 'Draw' : 'Seat ' + (s.winner + 1)})`
       : s.paused ? 'PAUSED (Instant)' : s.botTurn ? 'AI Acting' : `Waiting: Seat ${s.promptSeat + 1} (${s.players[s.promptSeat]?.mode})`;
     $('pauseBtn').textContent = s.paused ? '▶ Resume' : '⏸ Pause';
@@ -512,6 +519,14 @@
     });
     renderDuel(currentState);
   };
+  $('rematchBtn').onclick = async () => {
+    if (!currentSessionId) return;
+    currentState = await api(`/api/duel/${encodeURIComponent(currentSessionId)}/rematch`, {
+      method: 'POST', body: {}
+    });
+    renderDuel(currentState);
+    toast(`Rematch started (Game #${currentState.matchNumber})`);
+  };
   [0, 1].forEach(seat => {
     $(`hotswap${seat}`).onchange = async () => {
       if (!currentSessionId) return;
@@ -522,6 +537,19 @@
       toast(`Seat ${seat + 1} → ${currentState.players[seat].mode}`);
     };
   });
+
+  $('autoplayBtn').onclick = async () => {
+    if (!currentSessionId) return;
+    toast('Calculating & autoplaying route to endboard...', 4000);
+    try {
+      currentState = await api(`/api/duel/${encodeURIComponent(currentSessionId)}/autoplay`, {
+        method: 'POST', body: { nodeBudget: 1800, timeLimitMs: 3500, useDisruptionProbe: true }
+      });
+      renderDuel(currentState);
+      const ap = currentState.autoplay;
+      toast(`Autoplay: ${ap.executed}/${ap.totalSteps} steps (${ap.stopReason})`, 4000);
+    } catch (e) { toast(e.message, 4000); }
+  };
 
   $('inMatchCalcBtn').onclick = async () => {
     if (!currentSessionId) return;
@@ -548,13 +576,18 @@
     (r.routes || []).forEach(rt => {
       const b = rt.breakdown || {};
       const goalBadge = rt.goal ? ` · Goal "${rt.goal.name}": ${rt.goal.matched}/${rt.goal.total}${rt.goal.complete ? ' ✅' : ''}` : '';
+      const disBadge = rt.disruption ? ` · 🛡 ${rt.disruption.effective} (${rt.disruption.sources} src)` : '';
+      const disEvents = rt.disruption?.events?.length
+        ? `<div style="font-size:11px;color:#8de3b8"><strong>Verified Disruptions:</strong> ${rt.disruption.events.map(e => `${e.cardName}${e.negated ? ' [NEG]' : ''}${e.removed ? ' [REM]' : ''}`).join(', ')}</div>`
+        : '';
       const monsters = (rt.endBoard?.ownMonsters || []).map(m => `${m.name}(${m.atk})`).join(', ') || 'None';
       const st = (rt.endBoard?.ownBackRow || []).map(m => m.name).join(', ') || 'None';
       html += `<div class="route-card">
-        <div class="route-head"><span>Route #${rt.rank} · Score ${rt.score}${goalBadge}</span><span>${rt.steps.length} steps</span></div>
+        <div class="route-head"><span>Route #${rt.rank} · Score ${rt.score}${disBadge}${goalBadge}</span><span>${rt.steps.length} steps</span></div>
         <div class="score-grid">
-          <span>Field:${b.ownField}</span><span>Opp:${b.oppField}</span><span>Hand:${b.ownHand}</span><span>Goal:+${b.goalBonus}</span><span>Hint:+${b.hintBonus}</span>
+          <span>Field:${b.ownField}</span><span>Opp:${b.oppField}</span><span>Hand:${b.ownHand}</span><span>Disrupt:+${b.disruptionBonus ?? 0}</span><span>Goal:+${b.goalBonus}</span><span>Hint:+${b.hintBonus}</span>
         </div>
+        ${disEvents}
         <div style="font-size:11px"><strong>Monsters:</strong> ${monsters}<br><strong>S/T:</strong> ${st}</div>
         <details><summary style="cursor:pointer;font-size:11px;margin-top:4px">Ordered Steps</summary>
           <ol class="step-list">${rt.steps.map(s => `<li>${s.label}</li>`).join('')}</ol>
@@ -774,7 +807,7 @@
       const name = allCards.find(c => c.id === h.cardId)?.name || `#${h.cardId}`;
       const row = document.createElement('div');
       row.className = 'row-item';
-      row.innerHTML = `<span><strong>${name}</strong> · ${h.actionKind || h.effectId}${h.targetId ? ` → #${h.targetId}` : ''}${h.desc ? ` (desc:${h.desc})` : ''}</span>
+      row.innerHTML = `<span>${h.avoid ? '<span class="badge" style="background:#d94c4c">AVOID</span> ' : ''}<strong>${name}</strong> · ${h.actionKind || h.effectId}${h.targetId ? ` → #${h.targetId}` : ''}${h.desc ? ` (desc:${h.desc})` : ''}</span>
         <button class="btn small danger">×</button>`;
       row.querySelector('button').onclick = () => { g.actionHints.splice(i, 1); renderGoalsEditor(); };
       hintEl.appendChild(row);
@@ -828,18 +861,28 @@
       effectId: kind.toLowerCase(),
       actionKind: kind,
       targetId: Number($('hintTargetInput').value) || 0,
-      desc: Number($('hintDescInput').value) || 0
+      desc: Number($('hintDescInput').value) || 0,
+      avoid: $('hintAvoidChk').checked
     });
     renderGoalsEditor();
   };
 
   $('sessionSelect').onchange = () => attachSession($('sessionSelect').value);
-  $('refreshSessionsBtn').onclick = refreshSessions;
+  $('refreshSessionsBtn').onclick = () => refreshSessions(false);
+  $('spectateLatestBtn').onclick = async () => {
+    const list = await refreshSessions(false);
+    if (list.length === 0) { toast('No active duels on server.'); return; }
+    const live = list.find(d => !d.finished) || list[list.length - 1];
+    attachSession(live.id);
+    document.querySelector('.tab[data-tab="duel"]').click();
+    toast(`Spectating ${live.id}`);
+  };
 
-  // Boot
+  // Boot + auto-discover new agent duels every 2s
   (async () => {
     await loadDecks();
-    await refreshSessions();
+    await refreshSessions(true);
     await searchPool();
+    setInterval(() => refreshSessions(!currentSessionId), 2000);
   })();
 })();

@@ -231,4 +231,84 @@ public sealed class OcgHolsteinChecks : OcgConvertedCardFixture
         Assert.IsTrue(board.Players[0].Grave.Any(tc => tc.Code == 79556));
         Assert.IsTrue(board.Players[1].MZone.All(tc => tc == null));
     }
+
+    [Test]
+    public void HolsteinEventsHaveZeroPlaceholdersAndBilingualSourceCoverage()
+    {
+        var evDoc = JObject.Parse(File.ReadAllText(Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw", "EraHolstein_Events.json")));
+        var locDoc = JObject.Parse(File.ReadAllText(Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw", "EraHolstein_Events_loc.json")))["Dictionary"]["Entries"];
+        var zh = (JObject)locDoc["zh-cn"];
+        var en = (JObject)locDoc["en-us"];
+        var list = evDoc["Events"]["list"].ToDictionary(e => (string)e["ID"]);
+
+        var expectedIds = new[]
+        {
+            "EraDuel_99554_drip", "EraDuel_99555_size", "EraDuel_99556_impression",
+            "EraDuel_179556_milk", "EraDuel_179556_interrupt",
+            "EraDuel_179557_milk", "EraDuel_179557_interrupt",
+            "EraDuel_179558_milk", "EraDuel_179558_interrupt",
+            "EraDuel_179559_milk", "EraDuel_179559_interrupt"
+        };
+        CollectionAssert.AreEquivalent(expectedIds, list.Keys);
+
+        var usedKeys = new HashSet<string>();
+        foreach (var kv in list)
+        {
+            var ev = kv.Value;
+            Assert.IsNotEmpty((string)ev["_comment"], kv.Key);
+            Assert.IsNotEmpty((string)ev["_comment_eraocg"], kv.Key);
+            var nodes = ev["events"].ToDictionary(n => (string)n["label"]);
+            Assert.IsTrue(nodes.ContainsKey("start"), kv.Key);
+
+            foreach (var node in ev["events"])
+            {
+                string lineKey = (string)node["line"];
+                if (!string.IsNullOrEmpty(lineKey))
+                {
+                    usedKeys.Add(lineKey);
+                    Assert.IsNotEmpty((string)zh[lineKey], $"{kv.Key} missing zh-cn {lineKey}");
+                    Assert.IsNotEmpty((string)en[lineKey], $"{kv.Key} missing en-us {lineKey}");
+                    Assert.IsFalse(System.Text.RegularExpressions.Regex.IsMatch((string)zh[lineKey], @"[\u3041-\u3096\u30a1-\u30fa]"),
+                        $"{kv.Key} kana in zh-cn {lineKey}");
+                }
+                foreach (var opt in node.SelectTokens("$.options[*]"))
+                {
+                    foreach (var preview in opt.SelectTokens("$.apPreviews[*]"))
+                    {
+                        string com = (string)preview["com"];
+                        Assert.IsFalse(com.StartsWith("com_eraduel_", StringComparison.Ordinal), $"{kv.Key} still uses placeholder {com}");
+                    }
+                    foreach (string lbl in new[] { "apSuccessLabel", "apFailureLabel" })
+                    {
+                        string dst = (string)opt[lbl];
+                        if (!string.IsNullOrEmpty(dst)) Assert.IsTrue(nodes.ContainsKey(dst), $"{kv.Key} missing label {dst}");
+                    }
+                }
+            }
+        }
+
+        // Verify standardized repeat budgets and COMs per route family
+        foreach (int id in new[] { 179556, 179557, 179558, 179559 })
+        {
+            var milkOpt = list[$"EraDuel_{id}_milk"]["events"].SelectMany(n => n.SelectTokens("$.options[*]")).First(o => o["apPreviews"] != null);
+            Assert.AreEqual("com_sex_finger_caress_B", (string)milkOpt["apPreviews"][0]["com"]);
+            Assert.AreEqual(12, (int)milkOpt["apPreviews"][0]["repeat"]);
+            Assert.AreEqual(4, milkOpt["apSegmentLines"].Count());
+
+            var intOpt = list[$"EraDuel_{id}_interrupt"]["events"].SelectMany(n => n.SelectTokens("$.options[*]")).First(o => o["apPreviews"] != null);
+            Assert.AreEqual("com_sex_eraduel_breast_self", (string)intOpt["apPreviews"][0]["com"]);
+            Assert.AreEqual(15, (int)intOpt["apPreviews"][0]["repeat"]);
+            Assert.AreEqual(5, intOpt["apSegmentLines"].Count());
+        }
+
+        // Verify 99555_size branches on duelCounters and scales segments 3/4/5
+        var sizeOpts = list["EraDuel_99555_size"]["events"].SelectMany(n => n.SelectTokens("$.options[*]")).Where(o => o["apPreviews"] != null).ToArray();
+        Assert.AreEqual(3, sizeOpts.Length);
+        CollectionAssert.AreEquivalent(new[] { 9, 12, 15 }, sizeOpts.Select(o => (int)o["apPreviews"][0]["repeat"]).ToArray());
+        Assert.IsTrue(sizeOpts.All(o => (string)o["apPreviews"][0]["com"] == "com_sex_eraduel_breast_self"));
+
+        // Verify exact key parity between events and both dictionaries
+        CollectionAssert.AreEquivalent(usedKeys, zh.Properties().Select(p => p.Name).ToArray());
+        CollectionAssert.AreEquivalent(usedKeys, en.Properties().Select(p => p.Name).ToArray());
+    }
 }

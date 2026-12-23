@@ -29,6 +29,8 @@ namespace OcgWebLab
         public bool Paused { get; private set; }
         public int StepDelayMs = 200;
         public int Version { get; private set; }
+        public int MatchNumber { get; private set; } = 1;
+        public readonly int[] Wins = new int[3]; // [seat0Wins, seat1Wins, draws]
         public readonly List<AgentNote> Notes = new List<AgentNote>();
         public readonly object Gate = new object();
 
@@ -37,6 +39,7 @@ namespace OcgWebLab
         readonly ConcurrentDictionary<Guid, Action<string>> subscribers = new ConcurrentDictionary<Guid, Action<string>>();
         int stepGen;
         bool disposed;
+        bool resultRecorded;
 
         public DuelSession(string id, OcgDuelHost host, string[] deckKeys, string[] deckNames, string[] seatModes,
             List<OcgGoal>[] seatGoals, CardCatalogService catalog, bool startPaused = false)
@@ -69,13 +72,52 @@ namespace OcgWebLab
 
         public void Unsubscribe(Guid token) => subscribers.TryRemove(token, out _);
 
+        void RecordResultIfFinishedLocked()
+        {
+            if (!Host.Finished || resultRecorded) return;
+            resultRecorded = true;
+            if (Host.Winner >= 0 && Host.Winner <= 2) Wins[Host.Winner]++;
+        }
+
         void BroadcastLocked()
         {
+            RecordResultIfFinishedLocked();
             Version++;
-            string payload = $"{{\"id\":\"{Id}\",\"version\":{Version},\"paused\":{(Paused ? "true" : "false")},\"turn\":{Host.Duel.Turn},\"phase\":{Host.Duel.Phase},\"finished\":{(Host.Finished ? "true" : "false")}}}";
+            string payload = $"{{\"id\":\"{Id}\",\"version\":{Version},\"match\":{MatchNumber},\"paused\":{(Paused ? "true" : "false")},\"turn\":{Host.Duel.Turn},\"phase\":{Host.Duel.Phase},\"finished\":{(Host.Finished ? "true" : "false")}}}";
             foreach (var sub in subscribers.Values)
             {
                 try { sub(payload); } catch { }
+            }
+        }
+
+        public void Rematch(OcgDuelHost newHost, string[] deckKeys, string[] deckNames, List<OcgGoal>[] seatGoals, bool? pausedOverride = null)
+        {
+            lock (Gate)
+            {
+                if (disposed) return;
+                RecordResultIfFinishedLocked();
+                stepGen++;
+                Host.Dispose();
+                Host = newHost;
+                DeckKeys = deckKeys;
+                DeckNames = deckNames;
+                MatchNumber++;
+                resultRecorded = false;
+                if (pausedOverride.HasValue) Paused = pausedOverride.Value;
+                for (int s = 0; s < 2; s++)
+                {
+                    if (seatGoals?[s] != null)
+                    {
+                        Host.SeatGoals[s].Clear();
+                        Host.SeatGoals[s].AddRange(seatGoals[s]);
+                    }
+                    ApplySeatModeLocked(s, SeatModes[s]);
+                }
+                history.Clear();
+                history.Add(Host.CreateSave());
+                Notes.Clear();
+                BroadcastLocked();
+                if (!Paused && Host.BotTurn) ScheduleAutoStepLocked();
             }
         }
 
@@ -308,6 +350,118 @@ namespace OcgWebLab
             }
         }
 
+        // One-click player autoplay: calculates the best route toward the seat's active Endboard Goals
+        // and executes its steps on the live duel, stopping safely if state diverges or opponent responds.
+        public (int executed, OcgComboRoute route, string stopReason) AutoplayToEndboard(OcgComboOptions opts, string lang)
+        {
+            OcgDuelSave save;
+            int mySeat;
+            lock (Gate)
+            {
+                if (disposed || Host.Finished || !Host.HasPrompt)
+                    throw new InvalidOperationException("No active prompt for autoplay.");
+                mySeat = Host.PromptSeat;
+                save = Host.CreateSave();
+                if (opts.Goals == null || opts.Goals.Count == 0)
+                    opts.Goals = new List<OcgGoal>(Host.SeatGoals[mySeat]);
+            }
+
+            var calc = new OcgComboCalculator();
+            var res = calc.CalculateFromSave(save, null, opts);
+            var route = res.Routes.FirstOrDefault();
+            if (route == null || route.Steps.Count == 0)
+                return (0, null, res.Error ?? "No combo route found.");
+
+            int executed = 0;
+            string reason = "Completed calculated route.";
+            foreach (var step in route.Steps)
+            {
+                lock (Gate)
+                {
+                    if (disposed || Host.Finished || !Host.HasPrompt || Host.PromptSeat != mySeat)
+                    {
+                        reason = Host.Finished ? "Duel finished." : "Handed control to opponent.";
+                        break;
+                    }
+                    // OcgDuelHost auto-passes empty SelectChain windows; skip redundant Pass steps from the solver trace.
+                    if (step.PromptKind == OcgPromptKind.SelectChain && step.ActionKind == "Pass" && Host.Prompt.Kind != OcgPromptKind.SelectChain)
+                        continue;
+
+                    if (Host.Prompt.Kind != step.PromptKind)
+                    {
+                        reason = $"Stopped: prompt diverged (expected {step.PromptKind}, got {Host.Prompt.Kind}).";
+                        break;
+                    }
+
+                    OcgReply liveReply = MatchLiveReply(Host.Prompt, step);
+                    int beforeReplies = Host.Replies.Count;
+                    Host.Reply(liveReply);
+                    if (Host.Retries > 0)
+                    {
+                        reason = $"Stopped: engine rejected {step.Label} (state diverged).";
+                        break;
+                    }
+                    if (Host.Replies.Count > beforeReplies)
+                    {
+                        executed++;
+                        history.Add(Host.CreateSave());
+                        Notes.Add(new AgentNote
+                        {
+                            ReplyIndex = beforeReplies,
+                            Seat = mySeat,
+                            Actor = "autoplay",
+                            ActionLabel = step.Label,
+                            Comment = route.Goal != null ? $"Autoplay → {route.Goal.GoalName} ({route.Goal.MatchedCount}/{route.Goal.TotalCount})" : "Autoplay combo",
+                            TimestampUtc = DateTime.UtcNow
+                        });
+                        BroadcastLocked();
+                    }
+                }
+            }
+            lock (Gate)
+            {
+                if (!Paused && Host.BotTurn) ScheduleAutoStepLocked();
+            }
+            return (executed, route, reason);
+        }
+
+        // Matches a planned step by meaning (ActionKind + CardCode + Description) against the live prompt
+        // so masked deck order differences never break one-click Autoplay.
+        static OcgReply MatchLiveReply(OcgPrompt p, OcgComboStep step)
+        {
+            if (p.Kind == OcgPromptKind.SelectCard && step.CardCode != 0 && p.Min == 1 && p.Max == 1)
+            {
+                for (int i = 0; i < p.Cards.Count; i++)
+                    if (p.Cards[i].Card.Code == step.CardCode) return p.Select(new[] { i });
+            }
+            if (p.Kind == OcgPromptKind.IdleCommand && step.CardCode != 0)
+            {
+                if (step.ActionKind == "SpSummon")
+                    for (int i = 0; i < p.SpSummonable.Count; i++) if (p.SpSummonable[i].Code == step.CardCode) return p.SpSummon(i);
+                if (step.ActionKind == "Summon")
+                    for (int i = 0; i < p.Summonable.Count; i++) if (p.Summonable[i].Code == step.CardCode) return p.Summon(i);
+                if (step.ActionKind == "Activate")
+                {
+                    for (int i = 0; i < p.Activatable.Count; i++)
+                        if (p.Activatable[i].Card.Code == step.CardCode && p.Activatable[i].Description == step.Description) return p.Activate(i);
+                    for (int i = 0; i < p.Activatable.Count; i++)
+                        if (p.Activatable[i].Card.Code == step.CardCode) return p.Activate(i);
+                }
+                if (step.ActionKind == "SetMonster")
+                    for (int i = 0; i < p.MSettable.Count; i++) if (p.MSettable[i].Code == step.CardCode) return p.SetMonster(i);
+                if (step.ActionKind == "SetSpellTrap")
+                    for (int i = 0; i < p.SSettable.Count; i++) if (p.SSettable[i].Code == step.CardCode) return p.SetSpellTrap(i);
+            }
+            if (p.Kind == OcgPromptKind.SelectChain && step.ActionKind == "Chain" && step.CardCode != 0)
+            {
+                for (int i = 0; i < p.Activatable.Count; i++)
+                    if (p.Activatable[i].Card.Code == step.CardCode && p.Activatable[i].Description == step.Description) return p.Chain(i);
+                for (int i = 0; i < p.Activatable.Count; i++)
+                    if (p.Activatable[i].Card.Code == step.CardCode) return p.Chain(i);
+            }
+            return step.Reply;
+        }
+
         OcgReply BuildReplyFromRequest(OcgPrompt p, JObject req, string lang, out string actionLabel)
         {
             actionLabel = p.Kind.ToString();
@@ -353,6 +507,7 @@ namespace OcgWebLab
         {
             lock (Gate)
             {
+                RecordResultIfFinishedLocked();
                 Host.Board.Read(Host.Duel, includeDeck: revealAll);
                 int promptSeat = Host.HasPrompt ? Host.PromptSeat : -1;
                 var playersArr = new JArray();
@@ -439,6 +594,8 @@ namespace OcgWebLab
                 {
                     ["id"] = Id,
                     ["version"] = Version,
+                    ["matchNumber"] = MatchNumber,
+                    ["wins"] = new JArray(Wins),
                     ["turn"] = Host.Duel.Turn,
                     ["turnSeat"] = Host.CoreToSeat(Host.Duel.TurnPlayer),
                     ["phase"] = Host.Duel.Phase,
@@ -929,6 +1086,40 @@ namespace OcgWebLab
                 if (oldest != null && sessions.TryRemove(oldest, out var old)) old.Dispose();
             }
             sessions[id] = session;
+            return session;
+        }
+
+        public DuelSession Rematch(string id, JObject req)
+        {
+            var session = Get(id) ?? throw new ArgumentException($"Duel session not found: {id}");
+            string deck0Key = (string)req["deck0"] ?? session.DeckKeys[0];
+            string deck1Key = (string)req["deck1"] ?? session.DeckKeys[1];
+            var d0 = decks.Get(deck0Key) ?? throw new ArgumentException($"Unknown deck0: {deck0Key}");
+            var d1 = decks.Get(deck1Key) ?? throw new ArgumentException($"Unknown deck1: {deck1Key}");
+
+            uint seed = req["seed"]?.Type == JTokenType.Integer ? (uint)(long)req["seed"] : (uint)Random.Shared.Next(1, int.MaxValue);
+            int firstSeat = req["firstSeat"]?.Type == JTokenType.Integer ? (int)req["firstSeat"] : Random.Shared.Next(0, 2);
+            if (firstSeat < 0 || firstSeat > 1) firstSeat = Random.Shared.Next(0, 2);
+            bool dark = req["dark"]?.Type == JTokenType.Boolean ? (bool)req["dark"] : session.Host.Dark;
+            int lp = req["lp"]?.Type == JTokenType.Integer ? (int)req["lp"] : 8000;
+            bool? pausedOverride = req["paused"]?.Type == JTokenType.Boolean ? (bool)req["paused"] : (bool?)null;
+
+            uint[][] topCards = null;
+            int[] startHands = null;
+            if (req["topCards0"] is JArray || req["topCards1"] is JArray)
+            {
+                var t0 = (req["topCards0"] as JArray)?.Select(x => (uint)(long)x).ToArray() ?? Array.Empty<uint>();
+                var t1 = (req["topCards1"] as JArray)?.Select(x => (uint)(long)x).ToArray() ?? Array.Empty<uint>();
+                topCards = new[] { t0, t1 };
+                startHands = new[] { t0.Length > 0 ? t0.Length : 5, t1.Length > 0 ? t1.Length : 5 };
+            }
+
+            var mains = new[] { d0.ExpandMain(), d1.ExpandMain() };
+            var extras = new[] { d0.ExpandExtra(), d1.ExpandExtra() };
+            var newHost = new OcgDuelHost(seed, mains, extras, firstSeat, false, false, lp: lp, startHand: 5, drawCount: 1, dark: dark, startHands: startHands, topCards: topCards);
+            newHost.Step();
+
+            session.Rematch(newHost, new[] { d0.Key, d1.Key }, new[] { d0.Name, d1.Name }, new[] { d0.Goals, d1.Goals }, pausedOverride);
             return session;
         }
     }

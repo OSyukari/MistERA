@@ -378,16 +378,29 @@ blocker:RegisterEffect(stop)
                 var validators = (JArray)ev["TargetValidators"];
                 Assert.AreEqual(other ? "duelOpponent" : "duelOwner", (string)validators[1]["extraScopeArguments"][0], id);
                 var entries = ev["events"].ToDictionary(n => (string)n["label"]);
-                Assert.AreEqual($"ed_{card}_transform_0", (string)entries["start"]["line"], id);
-                Assert.AreEqual($"ed_{card}_transform_end", (string)entries["completed"]["line"], id);
                 string expectedCom = card == "39960" || card == "39961" ? "com_sex_P_cowgirl_A" : "com_sex_P_cowgirl";
-                Assert.AreEqual(expectedCom, (string)entries["ap_0"]["options"][0]["apPreviews"][0]["com"], id);
+                var apOpt = entries["start"]["options"][0];
+                Assert.IsTrue((bool?)apOpt["apSilent"] == true, id);
+                Assert.AreEqual(expectedCom, (string)apOpt["apPreviews"][0]["com"], id);
+                Assert.AreEqual("desc", (string)apOpt["apSuccessLabel"], id);
+                Assert.AreEqual("desc_fail", (string)apOpt["apFailureLabel"], id);
+                Assert.AreEqual($"ed_{card}_transform_0", (string)entries["desc"]["line"], id);
+                Assert.AreEqual("start", (string)entries["desc"]["UISpec"]?["portraitFromAP"], id);
+                Assert.IsTrue(entries["desc"]["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "start"), id);
+                Assert.AreEqual("completed", (string)entries["desc"]["nextEntryLabel"], id);
+                Assert.AreEqual($"ed_{card}_transform_0", (string)entries["desc_fail"]["line"], id);
+                Assert.AreEqual("finish", (string)entries["desc_fail"]["nextEntryLabel"], id);
+                Assert.IsTrue(entries["finish"]["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "start"), id);
+                Assert.AreEqual($"ed_{card}_transform_end", (string)entries["completed"]["line"], id);
             }
             else
             {
                 string card = id.Split('_')[1];
                 var entries = ev["events"].ToDictionary(n => (string)n["label"]);
+                Assert.IsTrue((bool?)entries["ap_capture"]["options"][0]["apSilent"] == true, id);
                 Assert.AreEqual($"ed_{card}_capture_0", (string)entries["opening"]["line"], id);
+                Assert.AreEqual("ap_capture", (string)entries["opening"]["UISpec"]?["portraitFromAP"], id);
+                Assert.IsTrue(entries["opening"]["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "ap_capture"), id);
                 Assert.AreEqual($"ed_{card}_capture_end", (string)entries["completed"]["line"], id);
                 Assert.AreEqual("ed_swarm_mist_end", (string)entries["mist_end"]["line"], id);
                 if (card == "59565")

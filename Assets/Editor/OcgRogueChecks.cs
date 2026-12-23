@@ -313,7 +313,63 @@ cost:RegisterEffect(removal)
         CollectionAssert.Contains(side.MZone.Single(c => c?.Code == 59869).Overlay, 59865u);
         Assert.AreEqual(3500, side.MZone.Single(c => c?.Code == 59866).Attack);
         Assert.AreEqual(4, side.SZone.Count(c => c != null && !c.FaceUp));
-        Assert.AreEqual(4, events.Count(e => e.id == "duel:59869:stride"));
+        var strides = events.Where(e => e.id == "duel:59869:stride").ToList();
+        Assert.AreEqual(4, strides.Count);
+        CollectionAssert.AreEqual(new[] { 1, 2, 2, 3 }, strides.Select(e => e.counters).ToArray(),
+            "Fall Stride fan-out must mark first (1), middle (2), and last (3) hosts so opening and closing print once.");
+    }
+
+    [Test]
+    public void RogueEventsHaveZeroPlaceholdersValidUpgradesAndCleanLoc()
+    {
+        var evDoc = JObject.Parse(File.ReadAllText(Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw", "EraRogue_Events.json")));
+        var loc = JObject.Parse(File.ReadAllText(Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw", "EraRogue_Events_loc.json")))["Dictionary"]["Entries"];
+        var list = (JArray)evDoc["Events"]["list"];
+        Assert.AreEqual(61, list.Count);
+        var upgraded = new HashSet<string> { "com_sex_P_missionary_force", "com_sex_finger_caress_B_force", "com_sex_oral_kiss_tongue" };
+        var usedKeys = new HashSet<string>();
+        foreach (var ev in list)
+        {
+            string id = (string)ev["ID"];
+            Assert.IsNotEmpty((string)ev["_comment_eraocg"], $"{id} missing _comment_eraocg");
+            var refs = new HashSet<string>(ev["TargetValidators"].SelectMany(tv => tv["refKeys"].Values<string>()));
+            var labels = new HashSet<string>(ev["events"].Select(n => (string)n["label"]));
+            foreach (var node in ev["events"])
+            {
+                string line = (string)node["line"];
+                if (!string.IsNullOrEmpty(line))
+                {
+                    usedKeys.Add(line);
+                    foreach (string lang in new[] { "zh-cn", "en-us" })
+                    {
+                        string text = (string)loc[lang][line];
+                        Assert.IsNotEmpty(text, $"{id} {lang} {line}");
+                        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, @"\$([a-zA-Z0-9_]+)\.firstname\$"))
+                            Assert.IsTrue(refs.Contains(m.Groups[1].Value), $"{id} {lang} {line} references unbound ${m.Groups[1].Value}.firstname$");
+                    }
+                    Assert.IsFalse(System.Text.RegularExpressions.Regex.IsMatch((string)loc["zh-cn"][line], @"[\u3041-\u3096\u30a1-\u30fa]"), $"{id} kana in {line}");
+                }
+                string next = (string)node["nextEntryLabel"];
+                if (!string.IsNullOrEmpty(next)) Assert.IsTrue(labels.Contains(next), $"{id} missing nextEntryLabel {next}");
+                foreach (var opt in node.SelectTokens("$.options[*]"))
+                {
+                    foreach (var p in opt.SelectTokens("$.apPreviews[*]"))
+                    {
+                        string com = (string)p["com"];
+                        Assert.IsFalse(com.StartsWith("com_eraduel_", StringComparison.Ordinal), $"{id} still uses placeholder {com}");
+                        if (upgraded.Contains(com))
+                            Assert.IsTrue((bool?)p["ignoreRequireExisting"] == true, $"{id} missing ignoreRequireExisting on upgraded {com}");
+                        int segs = opt["apSegmentLines"]?.Count() ?? 0;
+                        Assert.Greater(segs, 0, $"{id} missing apSegmentLines");
+                        Assert.AreEqual(segs * 3, (int)p["repeat"], $"{id} repeat must equal segments * 3");
+                    }
+                }
+            }
+        }
+        var zhKeys = ((JObject)loc["zh-cn"]).Properties().Select(p => p.Name).ToHashSet();
+        var enKeys = ((JObject)loc["en-us"]).Properties().Select(p => p.Name).ToHashSet();
+        CollectionAssert.AreEquivalent(zhKeys, enKeys, "zh-cn and en-us keys must match");
+        CollectionAssert.AreEquivalent(usedKeys, zhKeys, "All loc keys must be referenced by EraRogue_Events.json");
     }
 
     [Test]

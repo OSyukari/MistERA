@@ -8,6 +8,9 @@ param(
     [ValidatePattern('\A[A-Za-z0-9_-]{1,64}\z')][string]$BenchmarkFixture = 'start01',
     [switch]$PendingInheritance,
     [switch]$UpgradeReload,
+    [switch]$CharacterPreset,
+    [switch]$SenseiPortrait,
+    [switch]$NamedSaves,
     [switch]$BodyRegeneration,
     [switch]$SleepSpot,
     [switch]$SleepVisitors,
@@ -80,6 +83,9 @@ $root = 'E:\UnityProjects\MistEra_workspace'
 $testName = 'DialogueGreetingTests.DialogueGreetingEvent_CoversResponsiveChecksAllGreetingStatesAndCallback'
 if ($PendingInheritance) { $testName = 'CampaignInheritanceTests.PendingInheritance_SurvivesReloadAndConsumesOnce' }
 if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedActBeforeEitherResumePath' }
+if ($CharacterPreset) { $testName = 'CharacterPresetTests.PresetNamesSurviveSaveAndReload' }
+if ($SenseiPortrait) { $testName = 'SenseiPortraitTests.PresetUsesAppearanceAndPortraitFallback' }
+if ($NamedSaves) { $testName = 'NamedSaveTests.PromptAndDeckNamesProtectExistingFiles' }
 if ($BodyRegeneration) { $testName = 'BodyRegenerationTests.RegenerationIgnoresFinishedActsAndProtectsLiveWork' }
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
@@ -102,7 +108,11 @@ if ($Era05Rewrites) {
     $testName = 'EraEventChecks.MachineActionsAndRepeatBudgets'
     $rewriteSuites = 'EraEventChecks','OcgMadMachineChecks','OcgGoblinChecks','OcgDogmatikaBrandedChecks',
         'OcgExosisterCrysisterChecks','OcgCenturIonChecks','OcgPowerPatronChecks','OcgShaddollChecks',
-        'OcgWaterKinChecks','OcgMIAChecks','OcgSealedToysChecks','OcgSugarRushChecks','OcgMindControlChecks','OcgSlavelswarmChecks','OcgMatEventChecks','OcgSkyStrikerChecks'
+        'OcgWaterKinChecks','OcgMIAChecks','OcgSealedToysChecks','OcgSugarRushChecks','OcgMindControlChecks',
+        'OcgSlavelswarmChecks','OcgMatEventChecks','OcgSkyStrikerChecks',
+        'OcgHolsteinChecks','OcgNegastarSupportChecks','OcgPaintingChecks','OcgIllusionEyesChecks',
+        'OcgSlimeChecks','OcgKaikanjuChecks','OcgTentacleChecks',
+        'OcgAnusphereChecks','OcgAnusphereTailChecks','OcgNegustarChecks','OcgRogueChecks'
     $rewriteFilter = '^(' + ($rewriteSuites -join '|') + ')\..+$'
 }
 if ($MatEvents) {

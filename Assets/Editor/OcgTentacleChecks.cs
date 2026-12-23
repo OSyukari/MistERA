@@ -209,4 +209,146 @@ aux.BeginPuzzle()";
             Assert.IsTrue(host.Finished, "Tentacle mirror duel did not finish");
         });
     }
+
+    [Test]
+    public static void TentacleEventDefinitionsAndTriggersAreFaithful()
+    {
+        var evPath = Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw", "EraTentacle_Events.json");
+        var locPath = Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw", "EraTentacle_Events_loc.json");
+        var list = (JArray)JObject.Parse(File.ReadAllText(evPath))["Events"]["list"];
+        var entries = (JObject)JObject.Parse(File.ReadAllText(locPath))["Dictionary"]["Entries"];
+        var zh = (JObject)entries["zh-cn"];
+        var en = (JObject)entries["en-us"];
+
+        Assert.AreEqual(34, list.Count, "Expected 34 Tentacle events (33 rewritten + 59701_swarm_endPhase)");
+        CollectionAssert.AreEquivalent(zh.Properties().Select(p => p.Name), en.Properties().Select(p => p.Name),
+            "zh-cn and en-us keys must match");
+
+        var approvedStubs = new HashSet<string>
+        {
+            "com_eraduel_tentacle_seedbed",
+            "com_eraduel_tentacle_spray",
+            "com_eraduel_vore_sacrifice"
+        };
+        var foundStubs = new HashSet<string>();
+        var usedKeys = new HashSet<string>();
+        var kana = new System.Text.RegularExpressions.Regex(@"[\u3040-\u309F\u30A0-\u30FF]");
+
+        foreach (JObject ev in list)
+        {
+            string id = (string)ev["ID"];
+            Assert.IsFalse(string.IsNullOrWhiteSpace((string)ev["_comment"]), id + " missing _comment");
+            Assert.IsFalse(string.IsNullOrWhiteSpace((string)ev["_comment_eraocg"]), id + " missing _comment_eraocg");
+            foreach (JObject node in (JArray)ev["events"])
+            {
+                string line = (string)node["line"];
+                if (!string.IsNullOrEmpty(line))
+                {
+                    usedKeys.Add(line);
+                    Assert.IsNotNull(zh[line], id + " missing zh-cn key " + line);
+                    Assert.IsNotNull(en[line], id + " missing en-us key " + line);
+                }
+                if (node["options"] is not JArray opts) continue;
+                for (int i = 0; i < opts.Count; i++)
+                {
+                    var opt = (JObject)opts[i];
+                    if (opt["Results"] is JArray res)
+                        foreach (JObject r in res)
+                            Assert.AreNotEqual("ExecuteAPOnSingleChara", (string)r["Type"], id + " still uses legacy ExecuteAPOnSingleChara");
+                    if (opt["apPreviews"] is not JArray aps) continue;
+                    int segs = (opt["apSegmentLines"] as JArray)?.Count ?? 0;
+                    foreach (JObject ap in aps)
+                    {
+                        string com = (string)ap["com"];
+                        if (com.StartsWith("com_eraduel_", StringComparison.Ordinal))
+                        {
+                            Assert.IsTrue(approvedStubs.Contains(com), id + " unexpected stub " + com);
+                            Assert.AreEqual(0, i, id + " stub " + com + " must be in Option 0");
+                            foundStubs.Add(com);
+                        }
+                        if (com != "com_sex_eraduel_pseudo_birth")
+                            Assert.AreEqual(segs * 3, (int)ap["repeat"], id + " repeat mismatch for " + com);
+                    }
+                }
+            }
+        }
+        CollectionAssert.AreEquivalent(approvedStubs, foundStubs, "Expected exactly the 3 approved stubs");
+        CollectionAssert.AreEquivalent(usedKeys, zh.Properties().Select(p => p.Name), "Unused or missing loc keys");
+        foreach (var p in zh.Properties())
+            Assert.IsFalse(kana.IsMatch((string)p.Value), "Japanese kana in zh-cn key " + p.Name);
+
+        // Verify 39702 both-fields order, 39706 larva_feed host recipient, and 59701 swarm_endPhase emission.
+        WithScripts(() =>
+        {
+            const string script = @"
+EraGenderTable={[39704]=1,[59700]=1}
+Debug.ReloadFieldBegin(DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+local stork=Debug.AddCard(39702,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+local ownF=Debug.AddCard(39704,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+local oppF=Debug.AddCard(59700,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+local swarm=Debug.AddCard(59701,0,0,LOCATION_MZONE,2,POS_FACEUP_ATTACK)
+local szBed=Debug.AddCard(39704,0,0,LOCATION_SZONE,0,POS_FACEUP)
+Era.MarkSeedbed(szBed)
+Debug.ReloadFieldEnd()
+local e1=Effect.CreateEffect(stork)
+e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e1:SetCode(EVENT_ADJUST)
+e1:SetRange(LOCATION_MZONE)
+e1:SetOperation(function(e,tp)
+    e:Reset()
+    c39702.mark(e,0)
+end)
+stork:RegisterEffect(e1)
+local e2=Effect.CreateEffect(swarm)
+e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+e2:SetCode(EVENT_ADJUST)
+e2:SetRange(LOCATION_MZONE)
+e2:SetOperation(function(e,tp)
+    e:Reset()
+    c59701.endPhase(e,0)
+    Stage.Notify('tentacle_triggers_ok',0)
+end)
+swarm:RegisterEffect(e2)
+aux.BeginPuzzle()";
+            const string name = "tentacle_trigger_checks.lua";
+            OcgLibrary.SetVirtualScript(name, script);
+            var triggers = new List<(string key, int target, int counter)>();
+            bool done = false;
+            try
+            {
+                using var duel = OcgDuel.Create(39702);
+                Assert.IsTrue(duel.LoadScript(name));
+                duel.Start();
+                var values = new List<int>();
+                for (int i = 0; i < 40 && !done && !duel.Ended; i++)
+                {
+                    duel.Process();
+                    var b = duel.Buffer;
+                    for (int o = 0; o < duel.Length;)
+                    {
+                        int len = OcgMsg.Length(b, o);
+                        if (len <= 0) break;
+                        if (b[o] == OcgMsg.StageNotify)
+                        {
+                            string key = OcgStage.ReadNotify(b, o, out _, values);
+                            if (key == "tentacle_triggers_ok") done = true;
+                            else if (key.StartsWith("duel:", StringComparison.Ordinal))
+                                triggers.Add((key, values.Count > 4 ? values[4] : 0, values.Count > 1 ? values[1] : 0));
+                        }
+                        o += len;
+                    }
+                }
+            }
+            finally { OcgLibrary.RemoveVirtualScript(name); }
+            Assert.IsTrue(done, "Trigger check script did not finish");
+            Assert.IsTrue(triggers.Any(t => t.key == "duel:39702:seedbed_fog" && t.target == 59700 && t.counter == 0),
+                "39702 must fire on opponent field first with counter 0");
+            Assert.IsTrue(triggers.Any(t => t.key == "duel:39702:seedbed_fog" && t.target == 39704 && t.counter == 3),
+                "39702 must fire on own field second with counter 3");
+            Assert.IsTrue(triggers.Any(t => t.key == "duel:59701:swarm_endPhase" && t.target == 39704),
+                "59701 must fire swarm_endPhase on S&T Seedbed Monster Cards");
+        });
+    }
 }

@@ -853,8 +853,23 @@ namespace MistEra.Duels
 
                         Busy = true;
                         roster.SetSeatTags(owner, trigger.ownerTags, opponent, trigger.opponentTags);
+                        HashSet<int> corruptedRefs = null;
+                        void MarkCorrupted(EraParticipant p, Character_Trainable resolved)
+                        {
+                            if (resolved == null || p.actorId <= 0 || !Ocg.OcgLibrary.IsCorruptedVariant(p.actorId)) return;
+                            (corruptedRefs ??= new HashSet<int>()).Add(resolved.RefID);
+                        }
+                        MarkCorrupted(trigger.source, source);
+                        if (trigger.targets != null)
+                            for (int i = 0; i < trigger.targets.Length; i++) MarkCorrupted(trigger.targets[i], Actor(trigger.targets[i]));
+                        if (trigger.fieldFemales != null)
+                            for (int i = 0; i < trigger.fieldFemales.Length; i++) MarkCorrupted(trigger.fieldFemales[i], Actor(trigger.fieldFemales[i]));
+                        if (trigger.fieldMales != null)
+                            for (int i = 0; i < trigger.fieldMales.Length; i++) MarkCorrupted(trigger.fieldMales[i], Actor(trigger.fieldMales[i]));
+                        roster.CorruptedActorRefs = corruptedRefs;
                         if (!EraDuelEvents.TryStartTrigger(selfActor, scopes, append, () => {
                             roster.SetSeatTags();
+                            roster.CorruptedActorRefs = null;
                             int climaxCount = 0, climaxParts = 0, climaxStrength = 0;
                             for (int i = 0; i < all.Count; i++)
                             {
@@ -879,6 +894,7 @@ namespace MistEra.Duels
                         }, line => Log(line), reason => Log(reason, true), roster: roster))
                         {
                             roster.SetSeatTags();
+                            roster.CorruptedActorRefs = null;
                             Busy = false;
                             if (trigger.cardId == 79621)
                                 RecordClimaxOutcome(1, 1, 0);

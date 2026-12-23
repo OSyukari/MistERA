@@ -36,6 +36,7 @@ namespace MistEra.Duels.Ocg
         // Optional OCG Core extensions (backward-compatible with Unity DuelDecks.ActionHint)
         public string ActionKind;   // "SpSummon", "Summon", "Activate", "Set", "Attack", "Select"
         public uint Description;
+        public bool Avoid;          // Penalize this action while chasing this endboard (e.g. avoid Zombie Vampire T1)
 
         public OcgActionHint Copy() => (OcgActionHint)MemberwiseClone();
     }
@@ -149,6 +150,7 @@ namespace MistEra.Duels.Ocg
                     int targetId = row["targetId"]?.Type == JTokenType.Integer ? (int)row["targetId"] : 0;
                     string actionKind = (string)row["actionKind"];
                     uint desc = row["desc"]?.Type == JTokenType.Integer ? (uint)(long)row["desc"] : 0u;
+                    bool avoid = row["avoid"]?.Type == JTokenType.Boolean && (bool)row["avoid"];
                     if (cardId <= 0) continue;
                     if (string.IsNullOrWhiteSpace(effectId))
                         effectId = !string.IsNullOrWhiteSpace(actionKind) ? actionKind.ToLowerInvariant()
@@ -159,7 +161,8 @@ namespace MistEra.Duels.Ocg
                         EffectId = effectId,
                         TargetId = targetId,
                         ActionKind = actionKind,
-                        Description = desc
+                        Description = desc,
+                        Avoid = avoid
                     });
                 }
             }
@@ -204,6 +207,7 @@ namespace MistEra.Duels.Ocg
                     if (h.TargetId != 0) row["targetId"] = h.TargetId;
                     if (!string.IsNullOrWhiteSpace(h.ActionKind)) row["actionKind"] = h.ActionKind;
                     if (h.Description != 0) row["desc"] = h.Description;
+                    if (h.Avoid) row["avoid"] = true;
                     hints.Add(row);
                 }
                 if (hints.Count > 0) entry["actionHints"] = hints;
@@ -245,10 +249,13 @@ namespace MistEra.Duels.Ocg
     // Evaluates OcgGoal requirements and action hints against live OcgBoard / OcgPrompt.
     public static class OcgGoalEvaluator
     {
-        public const double RequirementWeight = 45.0;
-        public const double CompleteBonus = 180.0;
-        public const double PlacementBonus = 12.0;
-        public const double ActionHintWeight = 22.0;
+        public const double RequirementWeight = 95.0;
+        public const double CompleteBonusBase = 140.0;
+        public const double CompleteBonusPerReq = 70.0;
+        public const double PlacementBonus = 18.0;
+        public const double IntermediateShaping = 24.0;
+        public const double ActionHintWeight = 55.0;
+        public const double AvoidHintPenalty = -220.0;
 
         public static OcgGoalEvaluation Evaluate(OcgBoard board, int corePlayer, IReadOnlyList<OcgGoal> goals)
         {
@@ -295,7 +302,30 @@ namespace MistEra.Duels.Ocg
             eval.Complete = total > 0 && matched >= total;
             eval.ProgressRatio = total > 0 ? (double)matched / total : 0.0;
             double bonus = matched * RequirementWeight;
-            if (eval.Complete) bonus += CompleteBonus;
+            if (eval.Complete) bonus += CompleteBonusBase + total * CompleteBonusPerReq;
+            else
+            {
+                // Automatic intermediate shaping so minimal-hint endboards guide beam search toward unmet targets:
+                // - Having an unmet Main/BackRow target in Hand or Banished earns partial shaping credit.
+                // - Having >=2 monsters of the matching Level for an unmet Xyz target earns partial shaping credit.
+                var p = board.Players[corePlayer];
+                for (int i = 0; i < goal.Requirements.Count; i++)
+                {
+                    var req = goal.Requirements[i];
+                    if (req.Opponent || req.CardId <= 0) continue;
+                    if (CountMatching(board, corePlayer, req, mirror) >= Math.Max(1, req.Count)) continue;
+                    if (HasInHandOrBanished(p, (uint)req.CardId))
+                        bonus += IntermediateShaping;
+                    else if (req.Zone == OcgGoalZone.Monster && OcgLibrary.TryGetCard((uint)req.CardId, out var row) && (row.type & OcgEraCards.TypeXyz) != 0)
+                    {
+                        uint rank = row.level & 0xff;
+                        int readyMats = 0;
+                        for (int m = 0; m < p.MZone.Length; m++)
+                            if (p.MZone[m] != null && p.MZone[m].FaceUp && p.MZone[m].Level == rank) readyMats++;
+                        if (readyMats >= 2) bonus += IntermediateShaping * 1.25;
+                    }
+                }
+            }
             for (int i = 0; i < goal.Placements.Count; i++)
             {
                 if (CountMatching(board, corePlayer, goal.Placements[i], mirror) > 0)
@@ -303,6 +333,13 @@ namespace MistEra.Duels.Ocg
             }
             eval.BonusScore = bonus;
             return eval;
+        }
+
+        static bool HasInHandOrBanished(OcgPlayerBoard p, uint code)
+        {
+            for (int i = 0; i < p.Hand.Count; i++) if (p.Hand[i].Code == code) return true;
+            for (int i = 0; i < p.Removed.Count; i++) if (p.Removed[i].Code == code) return true;
+            return false;
         }
 
         static int CountMatching(OcgBoard board, int corePlayer, OcgGoalRequirement req, bool mirror)
@@ -442,25 +479,45 @@ namespace MistEra.Duels.Ocg
 
             if (cardCode == 0 && targetCode == 0) return 0.0;
             double best = 0.0;
+            bool matchedAny = false;
             for (int g = 0; g < goals.Count; g++)
             {
                 var goal = goals[g];
                 if (goal == null || !goal.Active) continue;
+                // Automatic direct-goal bonus: summoning/activating/setting/searching any card in Requirements
+                // gets strong search priority even with zero explicit actionHints!
+                for (int r = 0; r < goal.Requirements.Count; r++)
+                {
+                    var req = goal.Requirements[r];
+                    if (req.Opponent) continue;
+                    if (cardCode != 0 && cardCode == (uint)req.CardId && (kind == "SpSummon" || kind == "Summon" || kind == "Activate" || kind == "Set"))
+                    {
+                        double direct = ActionHintWeight * 1.4;
+                        if (!matchedAny || direct > best) { best = direct; matchedAny = true; }
+                    }
+                    else if (kind == "Select" && targetCode != 0 && targetCode == (uint)req.CardId)
+                    {
+                        double direct = ActionHintWeight * 0.8;
+                        if (!matchedAny || direct > best) { best = direct; matchedAny = true; }
+                    }
+                }
                 for (int i = 0; i < goal.Hints.Count; i++)
                 {
                     var h = goal.Hints[i];
                     if (kind == "Select" && h.TargetId > 0 && targetCode == (uint)h.TargetId)
                     {
-                        if (ActionHintWeight * 0.5 > best) best = ActionHintWeight * 0.5;
+                        double w = h.Avoid ? AvoidHintPenalty : ActionHintWeight * 0.75;
+                        if (!matchedAny || (h.Avoid ? w < best : w > best)) { best = w; matchedAny = true; }
                         continue;
                     }
                     if (cardCode == 0 || cardCode != (uint)h.CardId) continue;
                     if (h.Description != 0 && desc != h.Description) continue;
                     if (!string.IsNullOrEmpty(h.ActionKind) && !string.Equals(h.ActionKind, kind, StringComparison.OrdinalIgnoreCase)) continue;
-                    if (ActionHintWeight > best) best = ActionHintWeight;
+                    double hw = h.Avoid ? AvoidHintPenalty : ActionHintWeight;
+                    if (!matchedAny || (h.Avoid ? hw < best : hw > best)) { best = hw; matchedAny = true; }
                 }
             }
-            return best;
+            return matchedAny ? best : 0.0;
         }
     }
 }

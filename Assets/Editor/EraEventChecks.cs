@@ -426,8 +426,8 @@ public class EraEventChecks
         }
     }
 
-    [TestCase("66676:summon", "pride", "L157,L158", "L155", "resolve")]
-    [TestCase("66676:synchro", "pride", "L183,L184", "L181", "resolve")]
+    [TestCase("66676:summon", "pride", "L157,L158", "L155", "completed")]
+    [TestCase("66676:synchro", "pride", "L183,L184", "L181", "completed")]
     [TestCase("79653:rope", "reins", "L182", "L180", "start_185")]
     [TestCase("79653:shield", "pride", "L216", "L214", "start_218")]
     [TestCase("79653:reaction", "pride", "L282", "L280", "start_284")]
@@ -436,6 +436,16 @@ public class EraEventChecks
     {
         var nodes = LoadEventsByTriggerKey()[key].Single()["events"].ToDictionary(n => (string)n["label"]);
         var entries = JObject.Parse(File.ReadAllText(Path.Combine(EraDuelEventsDir(), "EraGoblin_Events_loc.json")))["Dictionary"]["Entries"];
+        bool silentPre = resume == "completed";
+        if (silentPre)
+        {
+            var resolve = nodes["resolve"]["options"][0];
+            Assert.IsTrue((bool)resolve["apSilent"], key);
+            Assert.AreEqual(branch, (string)resolve["apSuccessLabel"], key);
+            Assert.AreEqual(branch, (string)resolve["apFailureLabel"], key);
+            Assert.IsTrue(nodes["completed"]["Results"].Any(r =>
+                (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve"), key);
+        }
         var options = nodes[branch]["options"];
         CollectionAssert.AreEqual(new[] { "appendStringEquals", "goblinLowPride", "1" },
             options[0]["self_chara_conditions"][0]["parameters"].Values<string>());
@@ -448,6 +458,7 @@ public class EraEventChecks
                 Assert.AreEqual(label, next);
                 string line = "ed_" + key.Replace(':', '_') + "_" + label;
                 Assert.AreEqual(line, (string)nodes[next]["line"]);
+                if (silentPre) Assert.AreEqual("resolve", (string)nodes[next]["UISpec"]["portraitFromAP"]);
                 foreach (string language in new[] { "zh-cn", "en-us" })
                     Assert.IsNotEmpty((string)entries[language][line]);
                 next = (string)nodes[next]["nextEntryLabel"];
@@ -477,9 +488,24 @@ public class EraEventChecks
             if (node["options"] != null)
             {
                 var action = node["options"][0];
-                Assert.AreEqual("finish", (string)action["apFailureLabel"]);
-                next = (string)action["apSuccessLabel"];
-                actions++;
+                if ((string)node["label"] == "resolve")
+                {
+                    Assert.IsTrue((bool)action["apSilent"], $"{card} resolve apSilent");
+                    Assert.AreEqual("ok", (string)action["apSuccessLabel"]);
+                    Assert.AreEqual($"L{expected}", (string)action["apFailureLabel"]);
+                    next = "ok";
+                    actions++;
+                    continue;
+                }
+                if ((string)node["label"] == "ok")
+                {
+                    next = (string)action["Results"].Last["arguments"][1];
+                    continue;
+                }
+                Assert.AreEqual("after_sex", (string)node["label"]);
+                Assert.AreEqual("completed", (string)action["Results"][0]["arguments"][1]);
+                Assert.AreEqual("finish", (string)node["options"][1]["Results"][0]["arguments"][1]);
+                next = "completed";
                 continue;
             }
             string key = $"ed_{card}_equip_L{expected++}";
@@ -1131,6 +1157,96 @@ public class EraEventChecks
         CollectionAssert.Contains(first.SelfTags, "poseA");
     }
 
+    [Test]
+    public void EventInjectedContextTagsAndCorruptedVariantWork()
+    {
+        // 1. EventAPPreview deserialization
+        var preview = JObject.Parse(@"{'doer':'doer','receiver':'receiver','com':'com_sex_P_doggy','doerTags':['rape'],'receiverTags':['raped'],'comTags':['forced']}")
+            .ToObject<EventAPPreview>();
+        CollectionAssert.AreEqual(new[] { "rape" }, preview.doerTags);
+        CollectionAssert.AreEqual(new[] { "raped" }, preview.receiverTags);
+        CollectionAssert.AreEqual(new[] { "forced" }, preview.comTags);
+
+        // 2. Experiences.json rules: hypnotised excluded from raped/molested; ApplyToDoer enabled on hypnosis
+        var expRoot = JObject.Parse(File.ReadAllText(Path.Combine(Application.dataPath, "..", "Data", "ExperienceDefs", "SexperienceDefs", "Experiences.json")));
+        var expList = (JArray)expRoot["Experiences"]["list"];
+        JObject FindExp(string id) => expList.OfType<JObject>().First(e => (string)e["ExperienceID"] == id);
+        foreach (var id in new[] { "experience_sex_raped", "experience_sex_raped_climax", "experience_sex_molested", "experience_sex_molested_climax" })
+            CollectionAssert.Contains(FindExp(id)["ExcludeOwnerTags"].ToObject<List<string>>(), "hypnotised", id);
+        foreach (var id in new[] { "experience_sex_hypnosis", "experience_sex_hypnosis_climax" })
+            Assert.IsTrue((bool)FindExp(id)["ApplyToDoer"], id);
+
+        // 3. EvaluationPackage injected tags, corrupted tag, IsAlteredMindstate, solo AddCoercionExperienceTags
+        var host = new GameObject("Injected tags fixture");
+        host.SetActive(false);
+        var priorSerializer = scr_System_Serializer.current;
+        var priorControl = scr_System_CentralControl.current;
+        var cache = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.Static | BindingFlags.NonPublic);
+        var priorCache = cache.GetValue(null);
+        var doer = ScriptableObject.CreateInstance<Character_Trainable>();
+        var receiver = ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+            scr_System_Serializer.current.MasterList = new MasterList();
+            cache.SetValue(null, new[] { "success", "failure", "autosuccess", "autofailure", "forcedsuccess", "forcedfailure" }
+                .ToDictionary(label => "ui_diceroll_" + label, label => label));
+            typeof(Character_Trainable).GetField("referenceID", InstanceFields).SetValue(doer, 101);
+            typeof(Character_Trainable).GetField("referenceID", InstanceFields).SetValue(receiver, 202);
+            var com = new COM_Sex { comTags = { "sex" } };
+            var ap = new ActionPackage_Sex();
+            var apType = typeof(ActionPackage);
+            apType.GetField("targetCOMCache", InstanceFields).SetValue(ap, com);
+            apType.GetField("EventInjectedDoerTags", InstanceFields).SetValue(ap, new List<string> { "rape" });
+            apType.GetField("EventInjectedReceiverTags", InstanceFields).SetValue(ap, new List<string> { "hypnotised" });
+            apType.GetField("EventInjectedCOMTags", InstanceFields).SetValue(ap, new List<string> { "forced" });
+            apType.GetField("CorruptedDuelActorRefs", InstanceFields).SetValue(ap, new HashSet<int> { 101 });
+            var ep = new EvaluationPackage(doer, receiver, com, ap);
+            var epType = typeof(EvaluationPackage);
+            epType.GetMethod("ApplyPackageInjectedTags", InstanceFields).Invoke(ep, null);
+            epType.GetMethod("InvalidateTagCache", InstanceFields).Invoke(ep, null);
+            CollectionAssert.Contains(ep.DoerSelfTag, "rape");
+            CollectionAssert.Contains(ep.DoerSelfTag, "corrupted");
+            CollectionAssert.DoesNotContain(ep.ReceiverSelfTag, "corrupted");
+            CollectionAssert.Contains(ep.ReceiverSelfTag, "hypnotised");
+            CollectionAssert.Contains(ep.ExtraCOMTags, "forced");
+            var isAltered = epType.GetMethod("IsAlteredMindstate", InstanceFields);
+            Assert.IsTrue((bool)isAltered.Invoke(ep, new object[] { receiver, false }));
+            Assert.IsFalse((bool)isAltered.Invoke(ep, new object[] { doer, true }));
+
+            // Solo COM_MadMachine with injected "raped" gets experience_raped_nonpenile
+            var soloAp = new ActionPackage_Sex();
+            apType.GetField("targetCOMCache", InstanceFields).SetValue(soloAp, com);
+            apType.GetField("EventInjectedDoerTags", InstanceFields).SetValue(soloAp, new List<string> { "raped" });
+            var soloEp = new EvaluationPackage(doer, null, com, soloAp);
+            epType.GetMethod("ApplyPackageInjectedTags", InstanceFields).Invoke(soloEp, null);
+            epType.GetMethod("InvalidateTagCache", InstanceFields).Invoke(soloEp, null);
+            epType.GetMethod("AddCoercionExperienceTags", InstanceFields).Invoke(soloEp, null);
+            CollectionAssert.Contains(soloEp.DoerSelfTag, "experience_raped_nonpenile");
+        }
+        finally
+        {
+            cache.SetValue(null, priorCache);
+            scr_System_Serializer.current = priorSerializer;
+            scr_System_CentralControl.current = priorControl;
+            UnityEngine.Object.DestroyImmediate(doer);
+            UnityEngine.Object.DestroyImmediate(receiver);
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+
+        // 4. OcgLibrary.IsCorruptedVariant
+        OcgLibrary.AddCatalogCards(new[]
+        {
+            new OcgCatalogCard { id = 9999001, characterBaseId = "test_corrupt_char", tags = new List<string> { "Monster" } },
+            new OcgCatalogCard { id = 9999002, characterBaseId = "test_corrupt_char", tags = new List<string> { "E.R.A" } },
+            new OcgCatalogCard { id = 9999003, characterBaseId = "test_solo_era_char", tags = new List<string> { "E.R.A" } }
+        });
+        Assert.IsFalse(OcgLibrary.IsCorruptedVariant(9999001));
+        Assert.IsTrue(OcgLibrary.IsCorruptedVariant(9999002));
+        Assert.IsFalse(OcgLibrary.IsCorruptedVariant(9999003));
+    }
+
     static void CheckAPBlock(APKojoMode mode, bool pass, string expected, int speaker)
     {
         var ev = new EventInstance(null, "", "", immediateInit: false)
@@ -1299,6 +1415,7 @@ public class EraEventChecks
         {
             var options = nodes[label]["options"];
             var ap = options[0]["apPreviews"].Single();
+            Assert.IsTrue((bool)options[0]["apSilent"], label);
             Assert.AreEqual("com_sex_eraduel_" + command, (string)ap["com"]);
             Assert.AreEqual("receiver", (string)ap["doer"]);
             Assert.AreEqual("none", (string)ap["receiver"]);
@@ -1308,20 +1425,31 @@ public class EraEventChecks
             Assert.AreEqual(next, (string)options[0]["apFailureLabel"]);
             Assert.AreEqual(next, (string)options[1]["Results"][0]["arguments"][1]);
         }
-        Branch("start", "pulsateCaptive", "captive_start", "meshachrer_start");
-        Assert.AreEqual("rope", (string)nodes["captive_start"]["nextEntryLabel"]);
-        ActionAt("rope", "rope_bind", 1, "mirror");
-        Branch("mirror", "pulsateMirror", "L689", "counter");
+        void AssertFlushes(string label, string apLabel) =>
+            Assert.IsTrue(nodes[label]["Results"].Any(r =>
+                (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == apLabel), label);
+        Branch("start", "pulsateCaptive", "rope", "resolve");
+        ActionAt("rope", "rope_bind", 1, "captive_start");
+        Assert.AreEqual("rope", (string)nodes["captive_start"]["UISpec"]["portraitFromAP"]);
+        AssertFlushes("captive_start", "rope");
+        Assert.AreEqual("mirror", (string)nodes["captive_start"]["nextEntryLabel"]);
+        Branch("mirror", "pulsateMirror", "display", "counter");
+        ActionAt("display", "restraint_expose", 5, "L689");
+        Assert.AreEqual("display", (string)nodes["L689"]["UISpec"]["portraitFromAP"]);
         Assert.AreEqual("L690", (string)nodes["L689"]["nextEntryLabel"]);
-        Assert.AreEqual("display", (string)nodes["L690"]["nextEntryLabel"]);
-        ActionAt("display", "restraint_expose", 5, "counter");
+        Assert.AreEqual("display", (string)nodes["L690"]["UISpec"]["portraitFromAP"]);
+        AssertFlushes("L690", "display");
+        Assert.AreEqual("counter", (string)nodes["L690"]["nextEntryLabel"]);
         Branch("counter", "pulsateGain", "L703", "completed");
         Assert.AreEqual("L704", (string)nodes["L703"]["nextEntryLabel"]);
+        ActionAt("resolve", "restraint_expose", 5, "meshachrer_start");
+        Assert.AreEqual("meshachrerSegments", (string)nodes["resolve"]["options"][0]["apSegmentCountKey"]);
+        Assert.AreEqual("resolve", (string)nodes["meshachrer_start"]["UISpec"]["portraitFromAP"]);
         Assert.AreEqual("meshachrer_open", (string)nodes["meshachrer_start"]["nextEntryLabel"]);
         Assert.AreEqual(4, nodes["meshachrer_open"]["options"].Count());
-        ActionAt("resolve", "restraint_expose", 5, "meshachrer_after");
-        Assert.AreEqual("meshachrerSegments", (string)nodes["resolve"]["options"][0]["apSegmentCountKey"]);
         Assert.AreEqual(13, nodes["meshachrer_after"]["options"].Count());
+        foreach (var opt in nodes["meshachrer_after"]["options"])
+            AssertFlushes((string)opt["Results"][0]["arguments"][1], "resolve");
         Branch("meshachrer_counter", "pulsateGain", "m_gain_L664", "completed");
         Assert.AreEqual("m_gain_L665", (string)nodes["m_gain_L664"]["nextEntryLabel"]);
         var rope = Read("COM_Defs/COM_sex/COM_EraDuel_nsfw.json")["COMs"]["list"]
@@ -1423,11 +1551,12 @@ public class EraEventChecks
                 select.Invoke(null, new object[] { "Alice", "Bob", end == 0 ? "" : "Chris", ev.AppendStrings,
                     (Func<int, int>)Roll, (Func<string, string>)(key => LocalizeDictionary.QueryThenParse(key)) });
                 Assert.IsEmpty(rolls);
-                var node = nodes["start"];
+                var node = nodes["open"];
                 string Print()
                 {
                     string line = (string)node["line"];
                     Assert.AreEqual("doer", (string)node["UISpec"]["portraitRefKey"]);
+                    Assert.AreEqual("start", (string)node["UISpec"]["portraitFromAP"]);
                     string actual = EventLineSnapshot.Take(ev, line, "", "doer").content;
                     Assert.AreEqual(actual, UtilityEX.ParseEventEntry(ev, line));
                     StringAssert.DoesNotMatch(@"[${}|ぁ-ヿ]", actual);
@@ -1443,16 +1572,19 @@ public class EraEventChecks
                 Assert.AreEqual((loc["ed_59791_milk_voice" + voice] + "\n" + loc["ed_59791_milk_end" + end])
                     .Replace("$master.firstname$", master), speech);
                 Assert.IsTrue(seen.Add(opening + speech));
-                Assert.AreSame(nodes["resolve"], node);
+                Assert.AreSame(nodes["completed"], node);
             }
-            var action = nodes["resolve"]["options"][0];
+            var action = nodes["start"]["options"][0];
             var ap = action["apPreviews"].Single();
+            Assert.IsTrue((bool)action["apSilent"]);
             Assert.AreEqual("com_sex_P_cowgirl", (string)ap["com"]);
             Assert.AreEqual(12, (int)ap["repeat"]);
             Assert.AreEqual("doer", (string)ap["doer"]);
             Assert.AreEqual("receiver", (string)ap["receiver"]);
-            Assert.AreEqual("completed", (string)action["apSuccessLabel"]);
-            Assert.AreEqual("completed", (string)action["apFailureLabel"]);
+            Assert.AreEqual("open", (string)action["apSuccessLabel"]);
+            Assert.AreEqual("open", (string)action["apFailureLabel"]);
+            Assert.IsTrue(nodes["completed"]["Results"].Any(r =>
+                (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "start"));
         }
         finally
         {
@@ -1561,6 +1693,7 @@ public class EraEventChecks
         {
             var options = nodes[label]["options"];
             var ap = options[0]["apPreviews"].Single();
+            Assert.IsTrue((bool)options[0]["apSilent"], label);
             Assert.AreEqual("com_sex_eraduel_lust_mark_pulse", (string)ap["com"]);
             Assert.AreEqual("receiver", (string)ap["doer"]);
             Assert.AreEqual("none", (string)ap["receiver"]);
@@ -1573,23 +1706,32 @@ public class EraEventChecks
         foreach (int card in new[] { 59790, 59793 })
         {
             nodes = Nodes($"{card}_revive");
-            Draws(Line("start", $"ed_{card}_revive_0", "receiver", "pulse1"), 5, 7);
-            Pulse("pulse1", 2, "completed");
+            Pulse("start", 2, "desc");
+            Draws(Line("desc", $"ed_{card}_revive_0", "receiver", "completed"), 5, 7);
+            Assert.AreEqual("start", (string)nodes["desc"]["UISpec"]["portraitFromAP"]);
+            Assert.IsTrue(nodes["completed"]["Results"].Any(r =>
+                (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "start"));
         }
         nodes = Nodes("59790_summon");
         Line("start", "ed_59790_summon_open0", "receiver", "open1");
-        Line("open1", "ed_59790_summon_open1", "receiver", "round1");
+        Line("open1", "ed_59790_summon_open1", "receiver", "pulse1");
         for (int i = 1; i <= 3; i++)
         {
-            Draws(Line("round" + i, "ed_59790_summon_round", "receiver", "pulse" + i), 9, 7);
-            Pulse("pulse" + i, 2, i == 3 ? "completed" : "round" + (i + 1));
+            Pulse("pulse" + i, 2, "round" + i);
+            Draws(Line("round" + i, "ed_59790_summon_round", "receiver", i == 3 ? "completed" : "pulse" + (i + 1)), 9, 7);
+            Assert.AreEqual("pulse" + i, (string)nodes["round" + i]["UISpec"]["portraitFromAP"]);
+            Assert.IsTrue(nodes["round" + i]["Results"].Any(r =>
+                (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "pulse" + i));
         }
         nodes = Nodes("59795_summon");
         Line("start", "ed_59795_summon_open", "receiver", "crest");
-        Line("crest", "ed_59795_summon_crest", "receiver", "round1");
+        Line("crest", "ed_59795_summon_crest", "receiver", "pulse1");
         for (int i = 1; i <= 3; i++)
         {
+            string nextPulse = i == 3 ? "completed" : "pulse" + (i + 1);
+            Pulse("pulse" + i, 2, "round" + i);
             Draws(Line("round" + i, "ed_59795_summon_pulse", "receiver", "roll" + i), 10);
+            Assert.AreEqual("pulse" + i, (string)nodes["round" + i]["UISpec"]["portraitFromAP"]);
             var options = nodes["roll" + i]["options"];
             Assert.AreEqual(10, options.Count());
             for (int n = 0; n < 10; n++)
@@ -1599,28 +1741,37 @@ public class EraEventChecks
                     options[n]["self_chara_conditions"][0]["parameters"].Values<string>());
                 Assert.AreEqual("voice" + suffix, (string)options[n]["Results"][0]["arguments"][1]);
                 bool extra = n is 0 or 2 or 5 or 9;
-                Line("voice" + suffix, "ed_59795_summon_voice" + n, "receiver", extra ? "tail" + suffix : "pulse" + i);
-                if (extra) Line("tail" + suffix, "ed_59795_summon_tail" + n, "receiver", "pulse" + i);
+                Line("voice" + suffix, "ed_59795_summon_voice" + n, "receiver", extra ? "tail" + suffix : nextPulse);
+                if (extra) Line("tail" + suffix, "ed_59795_summon_tail" + n, "receiver", nextPulse);
+                string endLabel = (extra ? "tail" : "voice") + suffix;
+                Assert.IsTrue(nodes[endLabel]["Results"].Any(r =>
+                    (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "pulse" + i));
             }
-            Pulse("pulse" + i, 2, i == 3 ? "completed" : "round" + (i + 1));
         }
         nodes = Nodes("59794_replace");
         Draws(Line("start", "ed_59794_replace_open", "receiver", "check"), 3);
-        Draws(Line("voice", "ed_59794_replace_voice", "receiver", "pulse"), 9);
-        var decrement = nodes["voice"]["Results"].Single();
-        Assert.AreEqual("ModAppendNumber", (string)decrement["Type"]);
-        CollectionAssert.AreEqual(new[] { "duelCounters", "-1" }, decrement["arguments"].Values<string>());
         var check = nodes["check"]["options"];
         CollectionAssert.AreEqual(new[] { "appendStringEquals", "duelCounters", "0" },
             check[0]["self_chara_conditions"][0]["parameters"].Values<string>());
         Assert.AreEqual("completed", (string)check[0]["Results"][0]["arguments"][1]);
-        Assert.AreEqual("voice", (string)check[1]["Results"][0]["arguments"][1]);
-        Pulse("pulse", 4, "check");
+        Assert.AreEqual("pulse", (string)check[1]["Results"][0]["arguments"][1]);
+        Pulse("pulse", 4, "voice");
+        Draws(Line("voice", "ed_59794_replace_voice", "receiver", "check"), 9);
+        Assert.AreEqual("pulse", (string)nodes["voice"]["UISpec"]["portraitFromAP"]);
+        var decrement = nodes["voice"]["Results"].Single(r => (string)r["Type"] == "ModAppendNumber");
+        CollectionAssert.AreEqual(new[] { "duelCounters", "-1" }, decrement["arguments"].Values<string>());
+        Assert.IsTrue(nodes["voice"]["Results"].Any(r =>
+            (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "pulse"));
         nodes = Nodes("59792_summon");
-        Line("start", "ed_59792_summon_0", "receiver", "offer1");
+        Line("start", "ed_59792_summon_0", "receiver", "resolve");
+        var summonResolve = nodes["resolve"]["options"][0];
+        Assert.IsTrue((bool)summonResolve["apSilent"]);
+        Assert.AreEqual(6, (int)summonResolve["apPreviews"][0]["repeat"]);
+        Assert.AreEqual("offer1", (string)summonResolve["apSuccessLabel"]);
         Line("offer1", "ed_59792_summon_1", "receiver", "offer2");
-        Line("offer2", "ed_59792_summon_2", "receiver", "resolve");
-        Assert.AreEqual(6, (int)nodes["resolve"]["options"][0]["apPreviews"][0]["repeat"]);
+        Line("offer2", "ed_59792_summon_2", "receiver", "completed");
+        Assert.AreEqual("resolve", (string)nodes["offer1"]["UISpec"]["portraitFromAP"]);
+        Assert.AreEqual("resolve", (string)nodes["offer2"]["UISpec"]["portraitFromAP"]);
         foreach (var (card, lead, partner, firstSuffix, replySuffix) in new[] {
             (59792, "trudea", "primera", "P", "T"), (59795, "chimerea", "atrii", "A", "C") })
         {
@@ -1639,29 +1790,42 @@ public class EraEventChecks
             string Jump(string label, string branch) => (string)nodes[label]["options"].First(o =>
                 o["self_chara_conditions"] == null || (string)o["self_chara_conditions"][0]["parameters"][2] == branch)
                 ["Results"][0]["arguments"][1];
-            foreach (var (branch, ap) in new[] { ("pairHand","handjob_ap"), ("pairOral","oral_ap"), ("pairMutual","mast_ap") })
+            foreach (var (branch, ap, desc) in new[] {
+                ("pairHand","handjob_ap","handjob_desc"),
+                ("pairOral","oral_ap","oral_desc"),
+                ("pairMutual","mast_ap","mast_desc") })
             {
                 Assert.AreEqual(branch, Jump("start", branch));
                 string key = $"ed_{card}_ep_" + branch;
-                Line(branch, key + "0", lead, branch + firstSuffix);
-                Draws(Line(branch + firstSuffix, key + "1", partner, partner + "_ap"), 5);
-                Assert.AreEqual(branch + replySuffix, Jump("reply", branch));
-                Draws(Line(branch + replySuffix, key + "2", lead, ap), 5);
+                Line(branch, key + "0", lead, partner + "_ap");
+                Assert.AreEqual(branch + firstSuffix, Jump("p_desc", branch));
+                Draws(Line(branch + firstSuffix, key + "1", partner, ap), 5);
+                Assert.AreEqual(partner + "_ap", (string)nodes[branch + firstSuffix]["UISpec"]["portraitFromAP"]);
+                Assert.AreEqual(branch + replySuffix, Jump(desc, branch));
+                Draws(Line(branch + replySuffix, key + "2", lead, "completed"), 5);
+                Assert.AreEqual(ap, (string)nodes[branch + replySuffix]["UISpec"]["portraitFromAP"]);
             }
             var first = nodes[partner + "_ap"]["options"][0];
+            Assert.IsTrue((bool)first["apSilent"]);
             Assert.AreEqual(partner, (string)first["apPreviews"][0]["doer"]);
             Assert.AreEqual("none", (string)first["apPreviews"][0]["receiver"]);
             Assert.AreEqual(9, (int)first["apPreviews"][0]["repeat"]);
-            Assert.AreEqual("reply", (string)first["apSuccessLabel"]);
+            Assert.AreEqual("p_desc", (string)first["apSuccessLabel"]);
             Assert.AreEqual("completed", (string)first["apFailureLabel"]);
             foreach (string branch in new[] { "kiss", "handjob", "oral", "masturbate" })
             {
-                Assert.AreEqual(branch, Jump("start", branch));
                 string key = $"ed_{card}_ep_" + branch[0];
                 string ap = branch == "masturbate" ? "mast_ap" : branch + "_ap";
+                Assert.AreEqual(ap, Jump("start", branch));
+                var apOpt = nodes[ap]["options"][0];
+                Assert.IsTrue((bool)apOpt["apSilent"]);
+                string afterAp = (string)apOpt["apSuccessLabel"];
+                Assert.AreEqual(branch, branch == "kiss" ? afterAp : Jump(afterAp, branch));
                 Line(branch, key + "0", lead, branch + "_voice");
-                Draws(Line(branch + "_voice", key + "1", lead, ap), 5);
-                var preview = nodes[ap]["options"][0]["apPreviews"][0];
+                Draws(Line(branch + "_voice", key + "1", lead, "completed"), 5);
+                Assert.AreEqual(ap, (string)nodes[branch]["UISpec"]["portraitFromAP"]);
+                Assert.AreEqual(ap, (string)nodes[branch + "_voice"]["UISpec"]["portraitFromAP"]);
+                var preview = apOpt["apPreviews"][0];
                 Assert.AreEqual(lead, (string)preview["doer"]);
                 Assert.AreEqual(branch == "masturbate" ? "none" : "master", (string)preview["receiver"]);
                 Assert.AreEqual(9, (int)preview["repeat"]);
@@ -1670,30 +1834,43 @@ public class EraEventChecks
         foreach (int knight in new[] { 59791, 59794 })
         {
             nodes = Nodes($"{knight}_endPhase");
-            var endings = nodes["start"]["options"];
-            Assert.AreEqual(4, endings.Count());
+            var startOpts = nodes["start"]["options"];
+            Assert.AreEqual(2, startOpts.Count());
+            CollectionAssert.AreEqual(new[] { "appendStringEquals", "knightEnding", "2" },
+                startOpts[0]["self_chara_conditions"].Single()["parameters"].Values<string>());
+            Assert.AreEqual("expose", (string)startOpts[0]["Results"].Single()["arguments"][1]);
+            Assert.AreEqual("masturbate", (string)startOpts[1]["Results"].Single()["arguments"][1]);
             int[][] sizes = { new[] { 3 }, new[] { 3 }, new[] { 4, 3 }, new[] { 4, 4 } };
             for (int i = 0; i < 4; ++i)
             {
-                CollectionAssert.AreEqual(new[] { "appendStringEquals", "knightEnding", i.ToString() },
-                    endings[i]["self_chara_conditions"].Single()["parameters"].Values<string>());
-                Assert.AreEqual("ending" + i, (string)endings[i]["Results"].Single()["arguments"][1]);
                 string action = i == 2 ? "expose" : "masturbate";
-                Draws(Line("ending" + i, "ed_beast_knight_end" + i, "receiver", action), sizes[i]);
                 var option = nodes[action]["options"][0];
                 var preview = option["apPreviews"].Single();
+                Assert.IsTrue((bool)option["apSilent"]);
                 Assert.AreEqual("receiver", (string)preview["doer"]);
                 Assert.AreEqual("none", (string)preview["receiver"]);
                 Assert.AreEqual("com_sex_eraduel_" + action, (string)preview["com"]);
                 Assert.AreEqual(3, option["apSegmentLines"].Count());
                 Assert.AreEqual(9, (int)preview["repeat"]);
-                Assert.AreEqual("completed", (string)option["apFailureLabel"]);
-                Assert.AreEqual("completed", (string)option["apSuccessLabel"]);
+                string expectedNext = i == 2 ? "ending2" : "desc_mast";
+                Assert.AreEqual(expectedNext, (string)option["apFailureLabel"]);
+                Assert.AreEqual(expectedNext, (string)option["apSuccessLabel"]);
+                Draws(Line("ending" + i, "ed_beast_knight_end" + i, "receiver", "completed"), sizes[i]);
+                Assert.AreEqual(action, (string)nodes["ending" + i]["UISpec"]["portraitFromAP"]);
             }
+            var descMast = nodes["desc_mast"]["options"];
+            Assert.AreEqual(3, descMast.Count());
+            Assert.AreEqual("ending0", (string)descMast[0]["Results"].Single()["arguments"][1]);
+            Assert.AreEqual("ending1", (string)descMast[1]["Results"].Single()["arguments"][1]);
+            Assert.AreEqual("ending3", (string)descMast[2]["Results"].Single()["arguments"][1]);
         }
         nodes = Nodes("59794_frenzy");
-        Draws(Line("start", "ed_59794_frenzy_0", "receiver", "resolve"), 3, 3);
-        Assert.AreEqual(9, (int)nodes["resolve"]["options"][0]["apPreviews"][0]["repeat"]);
+        var frenzyOpt = nodes["start"]["options"][0];
+        Assert.IsTrue((bool)frenzyOpt["apSilent"]);
+        Assert.AreEqual(9, (int)frenzyOpt["apPreviews"][0]["repeat"]);
+        Assert.AreEqual("desc", (string)frenzyOpt["apSuccessLabel"]);
+        Draws(Line("desc", "ed_59794_frenzy_0", "receiver", "completed"), 3, 3);
+        Assert.AreEqual("start", (string)nodes["desc"]["UISpec"]["portraitFromAP"]);
     }
 
     [TestCase("zh-cn")]
@@ -1902,7 +2079,19 @@ public class EraEventChecks
         var nodes = brand["events"].ToDictionary(e => (string)e["label"]);
         for (int round = 1; round <= 4; round++)
         {
-            string pulse = "pulse" + round;
+            string pulse = round == 1 ? "start" : "pulse" + round;
+            string next = round == 4 ? "completed" : "pulse" + (round + 1);
+            var action = nodes[pulse]["options"][0];
+            Assert.IsTrue((bool)action["apSilent"], pulse);
+            Assert.AreEqual("com_sex_eraduel_lust_mark_pulse", (string)action["apPreviews"][0]["com"]);
+            Assert.AreEqual("receiver", (string)action["apPreviews"][0]["doer"]);
+            Assert.AreEqual("none", (string)action["apPreviews"][0]["receiver"]);
+            Assert.AreEqual(3, (int)action["apPreviews"][0]["repeat"]);
+            string afterAction = round == 1 ? "L140" : "roll" + round;
+            Assert.AreEqual(afterAction, (string)action["apSuccessLabel"]);
+            Assert.AreEqual(afterAction, (string)action["apFailureLabel"]);
+            Assert.AreEqual(afterAction, (string)nodes[pulse]["options"][1]["Results"][0]["arguments"][1]);
+            Assert.IsFalse(nodes.ContainsKey(pulse + "_fallback"));
             var choices = nodes["roll" + round]["options"];
             Assert.AreEqual(6, choices.Count());
             for (int i = 0; i < 5; i++)
@@ -1910,20 +2099,16 @@ public class EraEventChecks
                 CollectionAssert.AreEqual(new[] { "appendStringEquals", "markReaction" + round, i.ToString() },
                     choices[i]["self_chara_conditions"][0]["parameters"].Values<string>());
                 var line = nodes[(string)choices[i]["Results"][0]["arguments"][1]];
-                Assert.AreEqual(pulse, (string)line["nextEntryLabel"]);
+                Assert.AreEqual(pulse, (string)line["UISpec"]["portraitFromAP"]);
+                Assert.IsTrue(line["Results"].Any(r =>
+                    (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == pulse));
+                Assert.AreEqual(next, (string)line["nextEntryLabel"]);
                 StringAssert.EndsWith("_L" + (149 + i * 3), (string)line["line"]);
             }
-            Assert.AreEqual(pulse, (string)choices[5]["Results"][0]["arguments"][1]);
-            Assert.IsFalse(nodes.ContainsKey(pulse + "_fallback"));
-            var action = nodes[pulse]["options"][0];
-            Assert.AreEqual("com_sex_eraduel_lust_mark_pulse", (string)action["apPreviews"][0]["com"]);
-            Assert.AreEqual("receiver", (string)action["apPreviews"][0]["doer"]);
-            Assert.AreEqual("none", (string)action["apPreviews"][0]["receiver"]);
-            string next = round == 4 ? "completed" : "roll" + (round + 1);
-            Assert.AreEqual(next, (string)action["apFailureLabel"]);
-            Assert.AreEqual(next, (string)nodes[pulse]["options"][1]["Results"][0]["arguments"][1]);
-            Assert.AreEqual(3, (int)action["apPreviews"][0]["repeat"]);
-            Assert.AreEqual(next, (string)action["apSuccessLabel"]);
+            var silentResults = choices[5]["Results"];
+            Assert.IsTrue(silentResults.Any(r =>
+                (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == pulse));
+            Assert.AreEqual(next, (string)silentResults.Single(r => (string)r["Type"] == "JumpToLabel")["arguments"][1]);
         }
     }
 
@@ -2006,18 +2191,24 @@ public class EraEventChecks
                 StringAssert.IsMatch($"^ed_39902_revive_saw{(score == 8 ? 4 + pick : 2)}_[0-9]$", sampled[2 * i - 1]);
                 foreach (string prefix in new[] { "mmSaw", "mmReply" })
                     StringAssert.IsMatch("^a[bc]d[ef]$", values[prefix + i].Single());
-                Assert.AreEqual("reply" + i, (string)nodes["saw" + i]["nextEntryLabel"]);
-                Assert.AreEqual("act" + i, (string)nodes["reply" + i]["nextEntryLabel"]);
                 var options = nodes["act" + i]["options"];
                 var active = options.Single(o => o["apPreviews"] != null &&
                     o["self_chara_conditions"].All(c => values[(string)c["parameters"][1]][0] == (string)c["parameters"][2]));
                 string command = pick == 1 ? "03" : score == 8 ? "01" : "04";
+                Assert.IsTrue((bool)active["apSilent"]);
                 Assert.AreEqual("com_sex_madmachine_" + command, (string)active["apPreviews"][0]["com"]);
                 Assert.AreEqual("mmRepeat" + i, (string)active["apSegmentCountKey"]);
-                string next = i < 4 ? "saw" + (i + 1) : "close";
-                Assert.AreEqual(next, (string)active["apSuccessLabel"]);
-                Assert.AreEqual(next, (string)active["apFailureLabel"]);
-                Assert.AreEqual(next, (string)options.Last["Results"][0]["arguments"][1], "zero-share round");
+                Assert.AreEqual("saw" + i, (string)active["apSuccessLabel"]);
+                Assert.AreEqual("saw" + i, (string)active["apFailureLabel"]);
+                Assert.AreEqual("saw" + i, (string)options.Last["Results"][0]["arguments"][1], "zero-share round");
+                Assert.AreEqual("act" + i, (string)nodes["saw" + i]["UISpec"]["portraitFromAP"]);
+                Assert.AreEqual("reply" + i, (string)nodes["saw" + i]["nextEntryLabel"]);
+                Assert.AreEqual("act" + i, (string)nodes["reply" + i]["UISpec"]["portraitFromAP"]);
+                Assert.AreEqual("flush_act" + i, (string)nodes["reply" + i]["nextEntryLabel"]);
+                Assert.IsTrue(nodes["flush_act" + i]["Results"].Any(r =>
+                    (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "act" + i));
+                string next = i < 4 ? "act" + (i + 1) : "close";
+                Assert.AreEqual(next, (string)nodes["flush_act" + i]["nextEntryLabel"]);
             }
         }
         finally
@@ -2040,11 +2231,25 @@ public class EraEventChecks
         var actions = nodes.Where(n => n.SelectTokens("options[*].apPreviews").Any()).ToArray();
         Assert.IsNotEmpty(actions);
         var lineType = (string)nodes.First(n => n["line"] != null)["$type"];
-        foreach (var action in actions)
-            action.Replace(new JObject {
-                ["$type"] = lineType, ["label"] = (string)action["label"],
+        foreach (var flush in nodes.Where(n => n.SelectTokens("Results[*].Type").Values<string>().Contains("FlushAPReport")).ToArray())
+            flush.Replace(new JObject {
+                ["$type"] = lineType, ["label"] = (string)flush["label"],
                 ["line"] = "", ["isLast"] = true
             });
+        foreach (var action in actions)
+        {
+            var firstAp = action["options"].First(o => o["apPreviews"] != null);
+            if ((bool?)firstAp["apSilent"] == true)
+                action.Replace(new JObject {
+                    ["$type"] = lineType, ["label"] = (string)action["label"],
+                    ["line"] = "", ["nextEntryLabel"] = (string)firstAp["apSuccessLabel"]
+                });
+            else
+                action.Replace(new JObject {
+                    ["$type"] = lineType, ["label"] = (string)action["label"],
+                    ["line"] = "", ["isLast"] = true
+                });
+        }
         loc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraMachines_Events_loc.json")))
             ["Dictionary"]["Entries"][language].ToObject<Dictionary<string, string>>();
         var cache = typeof(LocalizeDictionary).GetField("_cacheResult", BindingFlags.NonPublic | BindingFlags.Static);
@@ -2272,7 +2477,25 @@ public class EraEventChecks
                             PrintExpected(Expand($"ed_39903_counter_weak_g{tier}_{opening}_2"));
                     }
 
+                    // MM09 (intensity 50 -> 1 segment, repeat 3, silent before helper)
+                    Assert.AreEqual("start_s1", (string)node["label"]);
+                    var mm09Opts = node["options"];
+                    var mm09 = mm09Opts.First;
+                    var mm09Preview = mm09["apPreviews"].Single();
+                    Assert.IsTrue((bool)mm09["apSilent"]);
+                    Assert.AreEqual("com_sex_madmachine_09", (string)mm09Preview["com"]);
+                    Assert.AreEqual("receiver", (string)mm09Preview["doer"]);
+                    Assert.AreEqual("none", (string)mm09Preview["receiver"]);
+                    Assert.AreEqual(3, (int)mm09Preview["repeat"]);
+                    Assert.AreEqual("", (string)mm09["apSegmentLines"].Single());
+                    string afterMm09 = (string)mm09["apSuccessLabel"];
+                    Assert.AreEqual("helper", afterMm09);
+                    Assert.AreEqual(afterMm09, (string)mm09["apFailureLabel"]);
+                    Assert.AreEqual(afterMm09, (string)mm09Opts.Last["Results"][0]["arguments"][1]);
+                    node = nodes[afterMm09];
+
                     Assert.AreEqual("helper", (string)node["label"]);
+                    Assert.AreEqual("start_s1", (string)node["UISpec"]["portraitFromAP"]);
                     int txtFirst = advanced ? 6 : 4;
                     int fallPattern = advanced
                         ? (voiceArm == 0 ? 0 : voiceArm == 1 ? 4 : 5)
@@ -2282,19 +2505,9 @@ public class EraEventChecks
                         + Expand($"ed_39903_counter_weak_fall{fallPattern}_{pC}");
                     PrintExpected(expectedHelper);
 
-                    // MM09 (intensity 50 -> 1 segment, repeat 3)
-                    var mm09Opts = node["options"];
-                    var mm09 = mm09Opts.First;
-                    var mm09Preview = mm09["apPreviews"].Single();
-                    Assert.AreEqual("com_sex_madmachine_09", (string)mm09Preview["com"]);
-                    Assert.AreEqual("receiver", (string)mm09Preview["doer"]);
-                    Assert.AreEqual("none", (string)mm09Preview["receiver"]);
-                    Assert.AreEqual(3, (int)mm09Preview["repeat"]);
-                    Assert.AreEqual("", (string)mm09["apSegmentLines"].Single());
-                    string afterMm09 = (string)mm09["apSuccessLabel"];
-                    Assert.AreEqual(afterMm09, (string)mm09["apFailureLabel"]);
-                    Assert.AreEqual(afterMm09, (string)mm09Opts.Last["Results"][0]["arguments"][1]);
-                    node = nodes[afterMm09];
+                    Assert.AreEqual("flush_start_s1", (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
 
                     // MM12 (intensity 300 -> repeat 1, no apSegmentLines)
                     var mm12Opts = node["options"];
@@ -2414,17 +2627,12 @@ public class EraEventChecks
                     if (hasOpen3)
                         PrintExpected(loc[openPrefix + 3].Replace("$receiver.firstname$", receiverName));
 
-                    Assert.AreEqual("helper", (string)node["label"]);
-                    string expectedHelper = string.Join("\n", prefixes.Select((prefix, i) =>
-                        prefix == "helpervoice"
-                            ? loc[$"ed_39904_laser_L{69 + 2 * helperRolls[i]}_helpervoice"]
-                            : loc[prefix + helperRolls[i]]));
-                    PrintExpected(expectedHelper);
-
-                    // MM09 (intensity 100 -> 2 segments, repeat 6)
+                    // MM09 (intensity 100 -> 2 segments, repeat 6, silent before helper)
+                    Assert.AreEqual("start_s2", (string)node["label"]);
                     var mm09Opts = node["options"];
                     var mm09 = mm09Opts.First;
                     var mm09Preview = mm09["apPreviews"].Single();
+                    Assert.IsTrue((bool)mm09["apSilent"]);
                     Assert.AreEqual("com_sex_madmachine_09", (string)mm09Preview["com"]);
                     Assert.AreEqual("receiver", (string)mm09Preview["doer"]);
                     Assert.AreEqual("none", (string)mm09Preview["receiver"]);
@@ -2432,9 +2640,22 @@ public class EraEventChecks
                     Assert.AreEqual(2, mm09["apSegmentLines"].Count());
                     Assert.IsTrue(mm09["apSegmentLines"].Values<string>().All(string.IsNullOrEmpty));
                     string afterMm09 = (string)mm09["apSuccessLabel"];
+                    Assert.AreEqual("helper", afterMm09);
                     Assert.AreEqual(afterMm09, (string)mm09["apFailureLabel"]);
                     Assert.AreEqual(afterMm09, (string)mm09Opts.Last["Results"][0]["arguments"][1]);
                     node = nodes[afterMm09];
+
+                    Assert.AreEqual("helper", (string)node["label"]);
+                    Assert.AreEqual("start_s2", (string)node["UISpec"]["portraitFromAP"]);
+                    string expectedHelper = string.Join("\n", prefixes.Select((prefix, i) =>
+                        prefix == "helpervoice"
+                            ? loc[$"ed_39904_laser_L{69 + 2 * helperRolls[i]}_helpervoice"]
+                            : loc[prefix + helperRolls[i]]));
+                    PrintExpected(expectedHelper);
+
+                    Assert.AreEqual("flush_start_s2", (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
 
                     // MM12 (intensity 300 -> repeat 1, no apSegmentLines)
                     var mm12Opts = node["options"];
@@ -2540,31 +2761,46 @@ public class EraEventChecks
                         node = nodes["open3"];
                         PrintNode();
                     }
-                    else node = nodes["saw1"];
+                    else node = nodes["start_s1"];
                 }
-                else node = nodes["saw1"];
+                else node = nodes["start_s1"];
 
                 string[] actLabels = { "start_s1", "start_s2", "start_s3" };
                 string[] washActLabels = { "start_s1_s1", "start_s2_s1", null };
                 for (int r = 0; r < 3; r++)
                 {
-                    Assert.AreEqual("saw" + (r + 1), (string)node["label"]);
-                    PrintNode();
                     Assert.AreEqual(actLabels[r], (string)node["label"]);
                     var pick = ev.AppendStrings["mmChoice" + (r + 1)][0];
                     var opt = node["options"].Single(o => o["apPreviews"] != null &&
                         (string)o["self_chara_conditions"][0]["parameters"][2] == pick);
+                    Assert.IsTrue((bool)opt["apSilent"]);
                     Assert.AreEqual(pick == "0" ? "com_sex_madmachine_04" : "com_sex_madmachine_07",
                         (string)opt["apPreviews"][0]["com"]);
                     Assert.AreEqual("mmRepeat" + (r + 1), (string)opt["apSegmentCountKey"]);
                     node = nodes[(string)opt["apSuccessLabel"]];
-                    Assert.AreEqual("wash" + (r + 1), (string)node["label"]);
+                    Assert.AreEqual("saw" + (r + 1), (string)node["label"]);
+                    Assert.AreEqual(actLabels[r], (string)node["UISpec"]["portraitFromAP"]);
                     PrintNode();
+                    Assert.AreEqual("flush_" + actLabels[r], (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
                     if (washActLabels[r] != null)
                     {
                         Assert.AreEqual(washActLabels[r], (string)node["label"]);
+                        Assert.IsTrue((bool)node["options"][0]["apSilent"]);
                         Assert.AreEqual("com_sex_madmachine_20", (string)node["options"][0]["apPreviews"][0]["com"]);
                         node = nodes[(string)node["options"][0]["apSuccessLabel"]];
+                        Assert.AreEqual("wash" + (r + 1), (string)node["label"]);
+                        Assert.AreEqual(washActLabels[r], (string)node["UISpec"]["portraitFromAP"]);
+                        PrintNode();
+                        Assert.AreEqual("flush_" + washActLabels[r], (string)node["label"]);
+                        Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                        node = nodes[(string)node["nextEntryLabel"]];
+                    }
+                    else
+                    {
+                        Assert.AreEqual("wash" + (r + 1), (string)node["label"]);
+                        PrintNode();
                     }
                 }
 
@@ -2655,20 +2891,41 @@ public class EraEventChecks
                 }
 
                 PrintNode(loc[$"ed_39902_host_end_open{arm / 2}"].Replace("$receiver.firstname$", receiverName));
-                Assert.AreEqual("helper", (string)node["label"]);
-                string helperContent = EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content;
-                Assert.AreEqual(3, helperContent.Split('\n').Length);
-                PrintNode();
-
                 Assert.AreEqual("start_s1", (string)node["label"]);
                 node = nodes[(string)node["options"][arm]["Results"][0]["arguments"][1]];
-                var ap = node["options"].First;
-                var preview = ap["apPreviews"].Single();
-                Assert.AreEqual(expectedComs[arm], (string)preview["com"]);
-                Assert.AreEqual(arm == 5 ? 1 : 9, (int)preview["repeat"]);
-                if (arm == 5) Assert.IsNull(ap["apSegmentLines"]);
-                else Assert.AreEqual(3, ap["apSegmentLines"].Count());
-                node = nodes[(string)ap["apSuccessLabel"]];
+                if (arm < 5)
+                {
+                    string pickLabel = "start_s1_pick" + arm;
+                    Assert.AreEqual(pickLabel, (string)node["label"]);
+                    var ap = node["options"].First;
+                    var preview = ap["apPreviews"].Single();
+                    Assert.IsTrue((bool)ap["apSilent"]);
+                    Assert.AreEqual(expectedComs[arm], (string)preview["com"]);
+                    Assert.AreEqual(9, (int)preview["repeat"]);
+                    Assert.AreEqual(3, ap["apSegmentLines"].Count());
+                    node = nodes[(string)ap["apSuccessLabel"]];
+                    Assert.AreEqual("helper_" + arm, (string)node["label"]);
+                    Assert.AreEqual(pickLabel, (string)node["UISpec"]["portraitFromAP"]);
+                    string helperContent = EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content;
+                    Assert.AreEqual(3, helperContent.Split('\n').Length);
+                    PrintNode();
+                    Assert.AreEqual("flush_" + pickLabel, (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
+                }
+                else
+                {
+                    Assert.AreEqual("helper_5", (string)node["label"]);
+                    string helperContent = EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content;
+                    Assert.AreEqual(3, helperContent.Split('\n').Length);
+                    PrintNode();
+                    var ap = node["options"].First;
+                    var preview = ap["apPreviews"].Single();
+                    Assert.AreEqual(expectedComs[arm], (string)preview["com"]);
+                    Assert.AreEqual(1, (int)preview["repeat"]);
+                    Assert.IsNull(ap["apSegmentLines"]);
+                    node = nodes[(string)ap["apSuccessLabel"]];
+                }
 
                 Assert.IsTrue((bool)node["isLast"]);
                 Assert.AreEqual("", (string)node["line"]);
@@ -2725,11 +2982,18 @@ public class EraEventChecks
                 PrintNode(); PrintNode(); PrintNode(); // open0..2
                 for (int r = 1; r <= 3; r++)
                 {
-                    Assert.AreEqual("r" + r, (string)node["label"]);
-                    Assert.AreEqual(3, EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content.Split('\n').Length);
-                    PrintNode();
+                    string apLabel = r == 1 ? "start_s1" : $"start_s1_s{r - 1}";
+                    Assert.AreEqual(apLabel, (string)node["label"]);
+                    Assert.IsTrue((bool)node["options"][0]["apSilent"]);
                     Assert.AreEqual("com_sex_madmachine_10", (string)node["options"][0]["apPreviews"][0]["com"]);
                     node = nodes[(string)node["options"][0]["apSuccessLabel"]];
+                    Assert.AreEqual("r" + r, (string)node["label"]);
+                    Assert.AreEqual(apLabel, (string)node["UISpec"]["portraitFromAP"]);
+                    Assert.AreEqual(3, EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content.Split('\n').Length);
+                    PrintNode();
+                    Assert.AreEqual("flush_" + apLabel, (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
                 }
                 PrintNode(); PrintNode(); PrintNode(); // close0..2
                 Assert.IsTrue((bool)node["isLast"]);
@@ -2789,14 +3053,22 @@ public class EraEventChecks
                 PrintNode(); PrintNode(); PrintNode();
                 for (int r = 1; r <= 3; r++)
                 {
-                    Assert.AreEqual(3, EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content.Split('\n').Length);
-                    PrintNode();
+                    string apLabel = r == 1 ? "start_s1" : $"start_s1_s{r - 1}";
+                    Assert.AreEqual(apLabel, (string)node["label"]);
                     string pick = ev.AppendStrings["mmChoice" + r][0];
                     var opt = node["options"].Single(o => o["apPreviews"] != null &&
                         (string)o["self_chara_conditions"][0]["parameters"][2] == pick);
+                    Assert.IsTrue((bool)opt["apSilent"]);
                     Assert.AreEqual(pick == "0" ? "com_sex_madmachine_01" : "com_sex_madmachine_02",
                         (string)opt["apPreviews"][0]["com"]);
                     node = defNodes[(string)opt["apSuccessLabel"]];
+                    Assert.AreEqual("r" + r, (string)node["label"]);
+                    Assert.AreEqual(apLabel, (string)node["UISpec"]["portraitFromAP"]);
+                    Assert.AreEqual(3, EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content.Split('\n').Length);
+                    PrintNode();
+                    Assert.AreEqual("flush_" + apLabel, (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = defNodes[(string)node["nextEntryLabel"]];
                 }
                 PrintNode(); PrintNode(); PrintNode();
                 Assert.IsTrue((bool)node["isLast"]);
@@ -3053,20 +3325,41 @@ public class EraEventChecks
                 }
 
                 PrintNode(loc[$"ed_39901_host_end_open{arm / 2}"].Replace("$receiver.firstname$", receiverName));
-                Assert.AreEqual("helper", (string)node["label"]);
-                string helperContent = EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content;
-                Assert.AreEqual(3, helperContent.Split('\n').Length);
-                PrintNode();
-
                 Assert.AreEqual("start_s1", (string)node["label"]);
                 node = nodes[(string)node["options"][arm]["Results"][0]["arguments"][1]];
-                var ap = node["options"].First;
-                var preview = ap["apPreviews"].Single();
-                Assert.AreEqual(expectedComs[arm], (string)preview["com"]);
-                Assert.AreEqual(arm == 5 ? 1 : 9, (int)preview["repeat"]);
-                if (arm == 5) Assert.IsNull(ap["apSegmentLines"]);
-                else Assert.AreEqual(3, ap["apSegmentLines"].Count());
-                node = nodes[(string)ap["apSuccessLabel"]];
+                if (arm < 5)
+                {
+                    string pickLabel = "start_s1_pick" + arm;
+                    Assert.AreEqual(pickLabel, (string)node["label"]);
+                    var ap = node["options"].First;
+                    var preview = ap["apPreviews"].Single();
+                    Assert.IsTrue((bool)ap["apSilent"]);
+                    Assert.AreEqual(expectedComs[arm], (string)preview["com"]);
+                    Assert.AreEqual(9, (int)preview["repeat"]);
+                    Assert.AreEqual(3, ap["apSegmentLines"].Count());
+                    node = nodes[(string)ap["apSuccessLabel"]];
+                    Assert.AreEqual("helper_" + arm, (string)node["label"]);
+                    Assert.AreEqual(pickLabel, (string)node["UISpec"]["portraitFromAP"]);
+                    string helperContent = EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content;
+                    Assert.AreEqual(3, helperContent.Split('\n').Length);
+                    PrintNode();
+                    Assert.AreEqual("flush_" + pickLabel, (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
+                }
+                else
+                {
+                    Assert.AreEqual("helper_5", (string)node["label"]);
+                    string helperContent = EventLineSnapshot.Take(ev, (string)node["line"], "", "receiver").content;
+                    Assert.AreEqual(3, helperContent.Split('\n').Length);
+                    PrintNode();
+                    var ap = node["options"].First;
+                    var preview = ap["apPreviews"].Single();
+                    Assert.AreEqual(expectedComs[arm], (string)preview["com"]);
+                    Assert.AreEqual(1, (int)preview["repeat"]);
+                    Assert.IsNull(ap["apSegmentLines"]);
+                    node = nodes[(string)ap["apSuccessLabel"]];
+                }
 
                 Assert.IsTrue((bool)node["isLast"]);
                 Assert.AreEqual("", (string)node["line"]);
@@ -3187,14 +3480,21 @@ public class EraEventChecks
 
                     for (int r = 1; r <= 4; r++)
                     {
-                        Assert.AreEqual($"r{r}", (string)node["label"]);
-                        PrintNode();
+                        string apLabel = r == 1 ? "start_s1" : $"start_s1_s{r - 1}";
+                        Assert.AreEqual(apLabel, (string)node["label"]);
                         var opts = node["options"];
                         Assert.AreEqual(3, opts.Count());
+                        Assert.IsTrue((bool)opts[0]["apSilent"]);
                         Assert.AreEqual("com_sex_madmachine_04", (string)opts[0]["apPreviews"].Single()["com"]);
                         Assert.AreEqual("com_sex_madmachine_05", (string)opts[1]["apPreviews"].Single()["com"]);
                         Assert.AreEqual($"mmRepeat{r}", (string)opts[0]["apSegmentCountKey"]);
                         node = nodes[(string)opts[0]["apSuccessLabel"]];
+                        Assert.AreEqual($"r{r}", (string)node["label"]);
+                        Assert.AreEqual(apLabel, (string)node["UISpec"]["portraitFromAP"]);
+                        PrintNode();
+                        Assert.AreEqual("flush_" + apLabel, (string)node["label"]);
+                        Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                        node = nodes[(string)node["nextEntryLabel"]];
                     }
 
                     Assert.AreEqual("close", (string)node["label"]);
@@ -3322,22 +3622,38 @@ public class EraEventChecks
                     if (hasOpen3) PrintNode(); // open3
                 }
 
-                // Round 1 & 2: drill -> MM06(3) -> wash -> MM20(3)
+                // Round 1 & 2: silent MM06(3) -> drill -> flush -> silent MM20(3) -> wash -> flush
+                string[] drillApLabels = { "start_s2", "start_s2_s2" };
+                string[] washApLabels = { "start_s2_s1", "start_s2_s3" };
                 for (int r = 1; r <= 2; r++)
                 {
-                    Assert.AreEqual($"drill{r}", (string)node["label"]);
-                    PrintNode();
+                    string drillAp = drillApLabels[r - 1];
+                    Assert.AreEqual(drillAp, (string)node["label"]);
                     var mm06 = node["options"].First;
+                    Assert.IsTrue((bool)mm06["apSilent"]);
                     Assert.AreEqual("com_sex_madmachine_06", (string)mm06["apPreviews"].Single()["com"]);
                     Assert.AreEqual(3, (int)mm06["apPreviews"].Single()["repeat"]);
                     node = nodes[(string)mm06["apSuccessLabel"]];
-
-                    Assert.AreEqual($"wash{r}", (string)node["label"]);
+                    Assert.AreEqual($"drill{r}", (string)node["label"]);
+                    Assert.AreEqual(drillAp, (string)node["UISpec"]["portraitFromAP"]);
                     PrintNode();
+                    Assert.AreEqual("flush_" + drillAp, (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
+
+                    string washAp = washApLabels[r - 1];
+                    Assert.AreEqual(washAp, (string)node["label"]);
                     var mm20 = node["options"].First;
+                    Assert.IsTrue((bool)mm20["apSilent"]);
                     Assert.AreEqual("com_sex_madmachine_20", (string)mm20["apPreviews"].Single()["com"]);
                     Assert.AreEqual(3, (int)mm20["apPreviews"].Single()["repeat"]);
                     node = nodes[(string)mm20["apSuccessLabel"]];
+                    Assert.AreEqual($"wash{r}", (string)node["label"]);
+                    Assert.AreEqual(washAp, (string)node["UISpec"]["portraitFromAP"]);
+                    PrintNode();
+                    Assert.AreEqual("flush_" + washAp, (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
                 }
 
                 // Round 3: drill3 -> wash3 (zero mechanical share)
@@ -3447,30 +3763,37 @@ public class EraEventChecks
                 }
                 else
                 {
-                    Assert.AreEqual("round1", (string)node["label"]);
+                    Assert.AreEqual("start_s1", (string)node["label"]);
                 }
 
                 for (int round = 0; round < 2; round++)
                 {
-                    Print(Enumerable.Range(0, 3).Select(p => $"p{p}_{rolls[3 * round + p]}").ToArray());
+                    string apLabel = round == 0 ? "start_s1" : "start_s1_s1";
+                    string roundLabel = "round" + (round + 1);
+                    Assert.AreEqual(apLabel, (string)node["label"]);
                     var options = node["options"];
                     Assert.AreEqual(3, options.Count());
-                    string expectedNext = round == 0 ? "round2" : "completed";
                     for (int arm = 0; arm < 2; arm++)
                     {
                         var ap = options[arm];
                         var preview = ap["apPreviews"].Single();
+                        Assert.IsTrue((bool)ap["apSilent"]);
                         Assert.AreEqual(arm == 0 ? "com_sex_madmachine_01" : "com_sex_madmachine_02", (string)preview["com"]);
                         Assert.AreEqual("receiver", (string)preview["doer"]);
                         Assert.AreEqual("none", (string)preview["receiver"]);
                         Assert.AreEqual(6, (int)preview["repeat"]);
                         Assert.AreEqual(2, ap["apSegmentLines"].Count());
                         Assert.AreEqual($"mmRepeat{round + 1}", (string)ap["apSegmentCountKey"]);
-                        Assert.AreEqual(expectedNext, (string)ap["apSuccessLabel"]);
-                        Assert.AreEqual(expectedNext, (string)ap["apFailureLabel"]);
+                        Assert.AreEqual(roundLabel, (string)ap["apSuccessLabel"]);
+                        Assert.AreEqual(roundLabel, (string)ap["apFailureLabel"]);
                     }
-                    Assert.AreEqual(expectedNext, (string)options[2]["Results"][0]["arguments"][1]);
-                    node = nodes[expectedNext];
+                    Assert.AreEqual(roundLabel, (string)options[2]["Results"][0]["arguments"][1]);
+                    node = nodes[roundLabel];
+                    Assert.AreEqual(apLabel, (string)node["UISpec"]["portraitFromAP"]);
+                    Print(Enumerable.Range(0, 3).Select(p => $"p{p}_{rolls[3 * round + p]}").ToArray());
+                    Assert.AreEqual("flush_" + apLabel, (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
                 }
 
                 Assert.IsTrue((bool)node["isLast"]);
@@ -3534,19 +3857,27 @@ public class EraEventChecks
                 for (int i = 0; i < 3; i++) Print($"open{opening}_{i}");
                 for (int round = 0; round < 2; round++)
                 {
-                    Print(Enumerable.Range(0, 3).Select(p => $"p{p}_{rolls[3 * round + p]}").ToArray());
+                    string apLabel = "start_s" + (round + 1);
+                    string roundLabel = "round" + (round + 1);
+                    Assert.AreEqual(apLabel, (string)node["label"]);
                     var options = node["options"];
                     var ap = options.First;
                     var preview = ap["apPreviews"].Single();
+                    Assert.IsTrue((bool)ap["apSilent"]);
                     Assert.AreEqual("com_sex_madmachine_01", (string)preview["com"]);
                     Assert.AreEqual("receiver", (string)preview["doer"]);
                     Assert.AreEqual("none", (string)preview["receiver"]);
                     Assert.AreEqual(3, (int)preview["repeat"]);
                     Assert.AreEqual("", (string)ap["apSegmentLines"].Single());
-                    string next = (string)ap["apSuccessLabel"];
-                    Assert.AreEqual(next, (string)ap["apFailureLabel"]);
-                    Assert.AreEqual(next, (string)options.Last["Results"][0]["arguments"][1]);
-                    node = nodes[next];
+                    Assert.AreEqual(roundLabel, (string)ap["apSuccessLabel"]);
+                    Assert.AreEqual(roundLabel, (string)ap["apFailureLabel"]);
+                    Assert.AreEqual(roundLabel, (string)options.Last["Results"][0]["arguments"][1]);
+                    node = nodes[roundLabel];
+                    Assert.AreEqual(apLabel, (string)node["UISpec"]["portraitFromAP"]);
+                    Print(Enumerable.Range(0, 3).Select(p => $"p{p}_{rolls[3 * round + p]}").ToArray());
+                    Assert.AreEqual("flush_" + apLabel, (string)node["label"]);
+                    Assert.AreEqual("FlushAPReport", (string)node["Results"].Single()["Type"]);
+                    node = nodes[(string)node["nextEntryLabel"]];
                 }
                 Assert.AreEqual(7, calls);
                 Assert.IsTrue((bool)node["isLast"]);
@@ -3583,19 +3914,37 @@ public class EraEventChecks
             var option = nodes["start"]["options"].Single(o =>
                 o["self_chara_conditions"].Single()["parameters"].Values<string>()
                     .SequenceEqual(new[] { "appendStringEquals", "mmBoxArm", arm.ToString() }));
-            var node = nodes[(string)option["Results"].Single()["arguments"][1]];
+            string target = (string)option["Results"].Single()["arguments"][1];
+            bool hypnosis = high && (draw == 2 || draw == 4 || draw == 5);
+            JToken node;
+            if (hypnosis)
+            {
+                string hypLabel = "hyp_" + arm;
+                Assert.AreEqual(hypLabel, target);
+                CheckBoxAction(nodes[hypLabel], 13, 6, "arm" + arm);
+                Assert.IsTrue((bool)nodes[hypLabel]["options"][0]["apSilent"]);
+                node = nodes["arm" + arm];
+                Assert.AreEqual(hypLabel, (string)node["UISpec"]["portraitFromAP"]);
+                Assert.AreEqual("reply3_" + arm, (string)node["nextEntryLabel"]);
+                Assert.AreEqual(hypLabel, (string)nodes["reply3_" + arm]["UISpec"]["portraitFromAP"]);
+                Assert.AreEqual("flush_" + hypLabel, (string)nodes["reply3_" + arm]["nextEntryLabel"]);
+                Assert.AreEqual("FlushAPReport", (string)nodes["flush_" + hypLabel]["Results"].Single()["Type"]);
+                Assert.AreEqual("start_s1", (string)nodes["flush_" + hypLabel]["nextEntryLabel"]);
+            }
+            else
+            {
+                node = nodes[target];
+                Assert.AreEqual(high ? "reply3" : "reply2", (string)node["nextEntryLabel"]);
+            }
             string key = "ed_39912_spread_" + (high ? "high" : "low") + draw;
             Assert.AreEqual(key, (string)node["line"]);
             string text = loc[key].Replace("$receiver.firstname$", "Jane");
             StringAssert.Contains("Jane", text);
             openings.Add(text);
-            bool hypnosis = high && (draw == 2 || draw == 4 || draw == 5);
-            Assert.AreEqual(hypnosis ? "hypnosis" : high ? "reply3" : "reply2", (string)node["nextEntryLabel"]);
         }
         int chosen = openings.IndexOf(lines.First());
         Assert.GreaterOrEqual(chosen, 0);
-        bool stopsAtHypnosis = high && (chosen == 2 || chosen == 4 || chosen == 5);
-        Assert.AreEqual(stopsAtHypnosis ? 1 : 2, lines.Count);
+        Assert.AreEqual(2, lines.Count);
         var reply = nodes[high ? "reply3" : "reply2"];
         Assert.AreEqual("start_s1", (string)reply["nextEntryLabel"]);
         var samples = new List<string>();
@@ -3606,8 +3955,7 @@ public class EraEventChecks
                 return draw;
             }));
         Assert.AreEqual(10, samples.Distinct().Count());
-        if (!stopsAtHypnosis) CollectionAssert.Contains(samples, lines[1]);
-        CheckBoxAction(nodes["hypnosis"], 13, 6, "reply3");
+        CollectionAssert.Contains(samples, lines[1]);
         CheckBoxAction(nodes["start_s1"], 12, 1, "completed");
     }
 
@@ -3632,12 +3980,18 @@ public class EraEventChecks
         var nodes = LoadEventsByTriggerKey()["39912:refine"].Single()["events"].ToDictionary(n => (string)n["label"]);
         Assert.AreEqual(2, lines.Single().Split('\n').Length);
         StringAssert.DoesNotMatch(@"[{}|$]", lines.Single());
-        Assert.AreEqual("ed_39912_cycle_box", (string)nodes["start"]["line"]);
-        Assert.AreEqual("laser1", (string)nodes["start"]["nextEntryLabel"]);
-        CheckBoxAction(nodes["laser1"], 10, 3, "round2");
+        CheckBoxAction(nodes["start"], 10, 3, "round1");
+        Assert.IsTrue((bool)nodes["start"]["options"][0]["apSilent"]);
+        Assert.AreEqual("ed_39912_cycle_box", (string)nodes["round1"]["line"]);
+        Assert.AreEqual("start", (string)nodes["round1"]["UISpec"]["portraitFromAP"]);
+        Assert.AreEqual("flush_start", (string)nodes["round1"]["nextEntryLabel"]);
+        Assert.AreEqual("laser2", (string)nodes["flush_start"]["nextEntryLabel"]);
+        CheckBoxAction(nodes["laser2"], 10, 3, "round2");
+        Assert.IsTrue((bool)nodes["laser2"]["options"][0]["apSilent"]);
         Assert.AreEqual("ed_39912_cycle_box", (string)nodes["round2"]["line"]);
-        Assert.AreEqual("laser2", (string)nodes["round2"]["nextEntryLabel"]);
-        CheckBoxAction(nodes["laser2"], 10, 3, "exitRoll");
+        Assert.AreEqual("laser2", (string)nodes["round2"]["UISpec"]["portraitFromAP"]);
+        Assert.AreEqual("flush_laser2", (string)nodes["round2"]["nextEntryLabel"]);
+        Assert.AreEqual("exitRoll", (string)nodes["flush_laser2"]["nextEntryLabel"]);
         for (int arm = 0; arm < 3; arm++)
         {
             string label = (string)nodes["exitRoll"]["options"][arm]["Results"][0]["arguments"][1];
@@ -3780,12 +4134,13 @@ public class EraEventChecks
         for (int i = 1; i <= 2; i++)
         foreach (string who in new[] { "primera", "trudea" })
         {
-            string next = who == "primera" ? "trudea" + i : i == 1 ? "round2" : "completed";
+            string next = who == "primera" ? "round" + i : i == 1 ? "primera2" : "completed";
             var options = nodes[who + i]["options"];
             for (int choice = 0; choice < 2; choice++)
             {
                 var option = options[choice];
                 var ap = option["apPreviews"].Single();
+                Assert.AreEqual(who == "primera", (bool?)option["apSilent"] == true);
                 Assert.AreEqual(who == "primera" ? "receiver" : "trudea", (string)ap["doer"]);
                 Assert.AreEqual("com_sex_madmachine_0" + (1 + choice), (string)ap["com"]);
                 Assert.AreEqual("mmChoice" + i, (string)option["self_chara_conditions"][0]["parameters"][1]);
@@ -3794,6 +4149,12 @@ public class EraEventChecks
                 Assert.AreEqual(next, (string)option["apFailureLabel"]);
             }
             Assert.AreEqual(next, (string)options.Last["Results"][0]["arguments"][1]);
+            if (who == "primera")
+            {
+                Assert.AreEqual("primera" + i, (string)nodes["round" + i]["UISpec"]["portraitFromAP"]);
+                Assert.AreEqual("flush_primera" + i, (string)nodes["round" + i]["nextEntryLabel"]);
+                Assert.AreEqual("trudea" + i, (string)nodes["flush_primera" + i]["nextEntryLabel"]);
+            }
         }
     }
 
@@ -3837,16 +4198,21 @@ public class EraEventChecks
             Assert.AreEqual(4, nodes["start"]["options"].Count());
             for (int i = 1; i <= 4; i++)
             {
+                string apLabel = i == 1 ? "start_s1" : $"start_s1_s{i - 1}";
+                ActionTo(nodes[apLabel], 9, i == 1 ? 6 : 3, "round" + i);
+                Assert.IsTrue((bool)nodes[apLabel]["options"][0]["apSilent"]);
                 var round = nodes["round" + i];
                 Assert.AreEqual("ed_mm_power_round", (string)round["line"]);
-                ActionTo(nodes[(string)round["nextEntryLabel"]], 9, i == 1 ? 6 : 3, i == 4 ? "plea" : "round" + (i + 1));
+                Assert.AreEqual(apLabel, (string)round["UISpec"]["portraitFromAP"]);
+                Assert.AreEqual("flush_" + apLabel, (string)round["nextEntryLabel"]);
+                Assert.AreEqual(i == 4 ? "plea" : $"start_s1_s{i}", (string)nodes["flush_" + apLabel]["nextEntryLabel"]);
             }
             Assert.AreEqual("ed_mm_power_plea", (string)nodes["plea"]["line"]);
             Assert.AreEqual("close", (string)nodes["plea"]["nextEntryLabel"]);
             Assert.AreEqual($"ed_{card}_call_close", (string)nodes["close"]["line"]);
         }
         // JP 79892 L258 prints after the action, L341 and both other production
-        // scenes print before it. Every exit must still reach four independent reports.
+        // scenes run silent AP before the narration and flush after it. Every exit still reaches four independent reports.
         foreach (var route in new[] { "79892:customize", "79892:produce", "39913:produce", "99666:produce" })
         {
             var nodes = Nodes(route);
@@ -3856,22 +4222,35 @@ public class EraEventChecks
             for (int i = 0; i < arms; i++)
             {
                 string opening = (string)nodes["start"]["options"][i]["Results"][0]["arguments"][1];
-                Assert.AreEqual(after ? "action1" : "round1", (string)nodes[opening]["nextEntryLabel"]);
+                Assert.AreEqual("action1", (string)nodes[opening]["nextEntryLabel"]);
                 foreach (var language in new[] { "zh-cn", "en-us" })
                     Assert.AreEqual(3, ((string)loc[language][(string)nodes[opening]["line"]]).Split('\n').Length);
             }
             for (int i = 1; i <= 4; i++)
             {
-                string next = i == 4 ? "plea" : (after ? "action" : "round") + (i + 1);
-                ActionTo(nodes["action" + i], 9, i == 1 ? 6 : 3, after ? "round" + i : next);
+                string next = i == 4 ? "plea" : "action" + (i + 1);
+                ActionTo(nodes["action" + i], 9, i == 1 ? 6 : 3, "round" + i);
                 Assert.AreEqual("ed_mm_power_round", (string)nodes["round" + i]["line"]);
-                Assert.AreEqual(after ? next : "action" + i, (string)nodes["round" + i]["nextEntryLabel"]);
+                if (after)
+                {
+                    Assert.AreEqual(next, (string)nodes["round" + i]["nextEntryLabel"]);
+                }
+                else
+                {
+                    Assert.IsTrue((bool)nodes["action" + i]["options"][0]["apSilent"]);
+                    Assert.AreEqual("action" + i, (string)nodes["round" + i]["UISpec"]["portraitFromAP"]);
+                    Assert.AreEqual("flush_action" + i, (string)nodes["round" + i]["nextEntryLabel"]);
+                    Assert.AreEqual(next, (string)nodes["flush_action" + i]["nextEntryLabel"]);
+                }
             }
             Assert.AreEqual(route == "39913:produce" ? "ed_39913_produce_dance" : "ed_mm_power_plea", (string)nodes["plea"]["line"]);
             Assert.AreEqual("close", (string)nodes["plea"]["nextEntryLabel"]);
             Assert.AreEqual("completed", (string)nodes["close"]["nextEntryLabel"]);
         }
-        ActionTo(Nodes("99665:box")["start_s1"], 9, 12, "completed");
+        var boxRoute = Nodes("99665:box");
+        ActionTo(boxRoute["start"], 9, 12, "body");
+        Assert.IsTrue((bool)boxRoute["start"]["options"][0]["apSilent"]);
+        Assert.AreEqual("completed", (string)boxRoute["body"]["nextEntryLabel"]);
         ActionTo(Nodes("99665:shield")["start_s1"], 12, 1, "completed");
         var tow = Nodes("39910:host_end");
         int[] commands = { 8, 21, 10, 4, 5, 16, 7 };
@@ -3880,8 +4259,12 @@ public class EraEventChecks
             Pools("39910_host_end_round" + i, 5, 5);
             string start = (string)tow["start"]["options"][i]["Results"][0]["arguments"][1];
             Assert.AreEqual("open" + i, start);
-            Assert.AreEqual("round" + i, (string)tow[start]["nextEntryLabel"]);
-            ActionTo(tow[(string)tow["round" + i]["nextEntryLabel"]], commands[i], 9, "completed");
+            string pick = "start_s1_pick" + i;
+            Assert.AreEqual(pick, (string)tow[start]["nextEntryLabel"]);
+            ActionTo(tow[pick], commands[i], 9, "round" + i);
+            Assert.IsTrue((bool)tow[pick]["options"][0]["apSilent"]);
+            Assert.AreEqual("flush_" + pick, (string)tow["round" + i]["nextEntryLabel"]);
+            Assert.AreEqual("completed", (string)tow["flush_" + pick]["nextEntryLabel"]);
         }
         var box = Nodes("39912:infect");
         Assert.AreEqual(20, box["beg"]["options"].Count());
@@ -3892,20 +4275,31 @@ public class EraEventChecks
             string ap = "start_s2_pick" + i;
             Assert.AreEqual(6, box[p]["options"].Count());
             Assert.AreEqual(5 + i, box[p + "r"]["options"].Count());
-            Assert.AreEqual(ap, (string)box[p + "voice"]["nextEntryLabel"]);
-            ActionTo(box[ap], 4 + i, 3, p + "loop1");
-            ActionTo(box[ap + "_s1"], 4 + i, 3, p + "loop2");
+            ActionTo(box[ap], 4 + i, 3, p);
+            Assert.IsTrue((bool)box[ap]["options"][0]["apSilent"]);
+            Assert.AreEqual("flush_pick" + i, (string)box[p + "voice"]["nextEntryLabel"]);
+            Assert.AreEqual(ap + "_s1", (string)box["flush_pick" + i]["nextEntryLabel"]);
+            ActionTo(box[ap + "_s1"], 4 + i, 3, p + "loop1");
+            Assert.IsTrue((bool)box[ap + "_s1"]["options"][0]["apSilent"]);
         }
         Pools("39912_infect_vt", 10);
         Pools("39912_infect_voice", 20);
-        Assert.AreEqual("end", (string)box["vloop2"]["nextEntryLabel"]);
+        Assert.AreEqual("flush_pick0_s1", (string)box["vloop2"]["nextEntryLabel"]);
+        Assert.AreEqual("end", (string)box["flush_pick0_s1"]["nextEntryLabel"]);
         for (int i = 0; i < 10; i++)
-            Assert.AreEqual("end", (string)box["at2" + i]["nextEntryLabel"]);
+            Assert.AreEqual("flush_pick1_s1", (string)box["at2" + i]["nextEntryLabel"]);
+        Assert.AreEqual("end", (string)box["flush_pick1_s1"]["nextEntryLabel"]);
         var cycle = Nodes("39912:cycle");
         Pools("39912_cycle_voice", 20);
         Pools("39912_cycle_box", 10, 10);
-        ActionTo(cycle["start_s1"], 10, 6, "box");
-        ActionTo(cycle["start_s2"], 10, 3, "end");
+        ActionTo(cycle["start_s1"], 10, 6, "voice");
+        Assert.IsTrue((bool)cycle["start_s1"]["options"][0]["apSilent"]);
+        Assert.AreEqual("flush_start_s1", (string)cycle["voice"]["nextEntryLabel"]);
+        Assert.AreEqual("start_s2", (string)cycle["flush_start_s1"]["nextEntryLabel"]);
+        ActionTo(cycle["start_s2"], 10, 3, "box");
+        Assert.IsTrue((bool)cycle["start_s2"]["options"][0]["apSilent"]);
+        Assert.AreEqual("flush_start_s2", (string)cycle["box"]["nextEntryLabel"]);
+        Assert.AreEqual("end", (string)cycle["flush_start_s2"]["nextEntryLabel"]);
         var host = Nodes("39912:host_end");
         foreach (string route in new[] { "39907:host_end", "39912:host_end" })
         {
@@ -3917,7 +4311,13 @@ public class EraEventChecks
         }
         ActionTo(host["start_s1_pick0"], 1, 9, "report0");
         for (int i = 1; i <= 2; i++)
-            Assert.AreEqual("start_s1_pick" + i, (string)host["report" + i]["nextEntryLabel"]);
+        {
+            string pick = "start_s1_pick" + i;
+            Assert.IsTrue((bool)host[pick]["options"][0]["apSilent"]);
+            Assert.AreEqual("report" + i, (string)host[pick]["options"][0]["apSuccessLabel"]);
+            Assert.AreEqual("flush_" + pick, (string)host["report" + i]["nextEntryLabel"]);
+            Assert.AreEqual("completed", (string)host["flush_" + pick]["nextEntryLabel"]);
+        }
         ActionTo(Nodes("39913:avatar")["start_s1"], 12, 1, "completed");
         var attack = Nodes("79893:attack");
         for (int i = 0; i < 3; i++) Assert.AreEqual(10, attack["draw" + i]["options"].Count());
@@ -4237,8 +4637,12 @@ public class EraEventChecks
         CollectionAssert.AreEqual(new[] { "appendStringEquals", "mmLaserPrimera", "1" },
             laserNodes["start_s1"]["options"][0]["self_chara_conditions"][0]["parameters"].Values<string>());
         Assert.AreEqual("ed_39904_laser_L195", (string)laserNodes["primera"]["line"]);
-        foreach (var (label, count, next) in new[] { ("voice", 20, "start_s1_pick0"), ("laserA", 30, "laserB"),
-            ("laserB", 10, "laserC"), ("laserC", 10, "start_s1_pick1") })
+        Assert.IsTrue((bool)laserNodes["start_s1_pick0"]["options"][0]["apSilent"]);
+        Assert.AreEqual("primera", (string)laserNodes["start_s1_pick0"]["options"][0]["apSuccessLabel"]);
+        Assert.IsTrue((bool)laserNodes["start_s1_pick1"]["options"][0]["apSilent"]);
+        Assert.AreEqual("laserRoll", (string)laserNodes["start_s1_pick1"]["options"][0]["apSuccessLabel"]);
+        foreach (var (label, count, next) in new[] { ("voice", 20, "flush_pick0"), ("laserA", 30, "laserB"),
+            ("laserB", 10, "laserC"), ("laserC", 10, "flush_pick1") })
         {
             Assert.AreEqual(count, laserNodes[label]["options"].Count());
             for (int i = 0; i < count; i++)
@@ -4474,8 +4878,9 @@ public class EraEventChecks
             AssertDuelNotifyMatchesComPolarity($"duel:{pair.Key}:{trigger}", pair.Key, 59556, _ => 1);
             foreach (var op in ev.SelectTokens("$.events[*].options[*]").Where(o => o["apPreviews"] != null))
             {
-                Assert.AreEqual(3, (int)op["apPreviews"][0]["repeat"], id);
-                Assert.AreEqual(pair.Key == 199551 ? 5 : 4, op["apSegmentLines"].Count(), id);
+                int expectedSegments = pair.Key == 199551 ? 5 : 4;
+                Assert.AreEqual(expectedSegments * 3, (int)op["apPreviews"][0]["repeat"], id);
+                Assert.AreEqual(expectedSegments, op["apSegmentLines"].Count(), id);
                 foreach (string line in op["apSegmentLines"].Values<string>().Where(s => !string.IsNullOrEmpty(s)))
                 foreach (string language in new[] { "en-us", "zh-cn" })
                     Assert.IsNotEmpty((string)loc[language][line], line);
@@ -4581,13 +4986,26 @@ public class EraEventChecks
             Assert.IsTrue((bool)entries["finish"]["isLast"], id);
             if (!boss)
             {
-                Assert.AreEqual("finish", (string)entries["ap_0"]["options"][0]["apFailureLabel"], id);
-                Assert.AreEqual("finish", (string)entries["ap_0"]["options"][1]["Results"][0]["arguments"][1], id);
+                var startOpts = entries["start"]["options"];
+                Assert.IsTrue((bool)startOpts[0]["apSilent"], id);
+                Assert.AreEqual("desc", (string)startOpts[0]["apSuccessLabel"], id);
+                Assert.AreEqual("desc_fail", (string)startOpts[0]["apFailureLabel"], id);
+                Assert.AreEqual("desc_fail", (string)startOpts[1]["Results"][0]["arguments"][1], id);
+                Assert.AreEqual("start", (string)entries["desc"]["UISpec"]["portraitFromAP"], id);
+                Assert.AreEqual("completed", (string)entries["desc"]["nextEntryLabel"], id);
+                Assert.AreEqual("finish", (string)entries["desc_fail"]["nextEntryLabel"], id);
                 continue;
             }
             var options = entries["ap_capture"]["options"];
             foreach (var actionOption in options.Where(o => o["apPreviews"] != null))
-                Assert.AreEqual("capture_failed", (string)actionOption["apFailureLabel"], id);
+            {
+                Assert.IsTrue((bool)actionOption["apSilent"], id);
+                Assert.AreEqual("opening", (string)actionOption["apSuccessLabel"], id);
+                Assert.AreEqual("opening_failed", (string)actionOption["apFailureLabel"], id);
+            }
+            Assert.AreEqual("ap_capture", (string)entries["opening"]["UISpec"]["portraitFromAP"], id);
+            Assert.AreEqual("ap_poison", (string)entries["opening"]["nextEntryLabel"], id);
+            Assert.AreEqual("capture_failed", (string)entries["opening_failed"]["nextEntryLabel"], id);
             var failed = entries["capture_failed"]["options"];
             Assert.AreEqual("finish", (string)failed[0]["Results"][0]["arguments"][1], id);
             Assert.AreEqual("mist", (string)failed[1]["Results"][0]["arguments"][1], id);
@@ -5172,7 +5590,7 @@ public class EraEventChecks
                 // Narration-only events (99693_tempt, SFW material dialogues) and utility-effect events (59530_reset, 59535_heal) have no sex AP.
                 if (id == "EraDuel_99693_tempt" || id.StartsWith("EraMat_Sfw_")
                     || id is "EraDuel_79642_discard" or "EraDuel_79643_negate" or "EraDuel_79644_negate_attack" || id == "EraDuel_59530_reset" || id == "EraDuel_59535_heal"
-                    || id is "EraDuel_88005_shield" or "EraDuel_88005_awaken" or "EraDuel_188009_generate"
+                    || id is "EraDuel_88005_shield" or "EraDuel_88005_awaken" or "EraDuel_88009_generate" or "EraDuel_188005_banish_other" or "EraDuel_188005_shield" or "EraDuel_188009_generate"
                     or "EraDuel_59865_converted" or "EraDuel_59869_converted" or "EraDuel_79875_converted"
                     or "EraDuel_99720_converted" or "EraDuel_59866_search" or "EraDuel_59866_suppress"
                     or "EraDuel_59867_destroy" or "EraDuel_59868_recover" or "EraDuel_59868_negate"
@@ -5339,8 +5757,8 @@ public class EraEventChecks
     }
 
     [TestCase(79841, "bust121,bust121,dance,bust123,bust125,bustSound,bust129", "dance")]
-    [TestCase(79843, "bust119,bust121,bust123,bust125,bust127,bust129,bust131", "resolve")]
-    [TestCase(79857, "bust119,bust119,bust129,bust121,bust123,bustSound,bust127", "resolve")]
+    [TestCase(79843, "bust119,bust121,bust123,bust125,bust127,bust129,bust131", "flush_main")]
+    [TestCase(79857, "bust119,bust119,bust129,bust121,bust123,bustSound,bust127", "flush_main")]
     public void MindControlSizeDialogueRejoinsTheCommand(int card, string expected, string resume)
     {
         var nodes = LoadEventsByTriggerKey()[card + ":control"].Single()["events"].ToDictionary(n => (string)n["label"]);
@@ -5362,10 +5780,14 @@ public class EraEventChecks
                 var line = label == "bustSound" ? Pick(label, "mcBustSound", sound) : label;
                 if (label == "bustSound") StringAssert.EndsWith("v" + sound, line);
                 Assert.AreEqual(resume, (string)nodes[line]["nextEntryLabel"]);
+                Assert.AreEqual("resolve_main", (string)nodes[line]["UISpec"]["portraitFromAP"]);
                 foreach (string language in new[] { "zh-cn", "en-us" })
                     Assert.IsNotEmpty((string)entries[language][(string)nodes[line]["line"]]);
             }
         }
+        if (resume == "flush_main")
+            Assert.IsTrue(nodes["flush_main"]["Results"].Any(r =>
+                (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve_main"));
         Assert.AreEqual(card == 79843 ? "entry" : labels[2], Pick("bust", "mcBust", null));
     }
 
@@ -5530,7 +5952,13 @@ public class EraEventChecks
             Check("99730:" + branch, monster, self);
         Check("79884:squat", other);
         Check("79884:room", other);
-        Check("99631:convert", monster, self);
+        var convertEv = events["99631:convert"].Single();
+        var convertRefs = MapEventRefScopes(convertEv);
+        var convertCalls = EnumerateEventSexCalls(convertEv).ToArray();
+        Assert.AreEqual((self, monster, "com_sex_P_missionary"),
+            (convertRefs[convertCalls[0].doerRef], convertRefs[convertCalls[0].recvRef], convertCalls[0].comId));
+        Assert.AreEqual((monster, self, "com_sex_P_cowgirl"),
+            (convertRefs[convertCalls[1].doerRef], convertRefs[convertCalls[1].recvRef], convertCalls[1].comId));
         Check("99631:convert_solo", monster);
         Check("179813:pulse", monster);
         foreach (string stage in new[] { "endPhase", "battle", "direct", "directRide" })
@@ -5586,17 +6014,22 @@ public class EraEventChecks
         var range = typeof(EraDuelEvents).GetMethod("SetActionRange", BindingFlags.NonPublic | BindingFlags.Static);
         Assert.IsNotNull(range);
         var ev = LoadEventsByTriggerKey()["79840:control"].Single();
-        var option = ev.SelectTokens("$.events[*].options[*]").Single(o => (string)o["apSegmentCountKey"] == "mcMain")
-            .ToObject<global::Event.EventEntry.Options>();
+        var options = ev.SelectTokens("$.events[*].options[*]")
+            .Where(o => (string)o["apSegmentCountKey"] == "mcMain")
+            .Select(o => o.ToObject<global::Event.EventEntry.Options>()).ToArray();
+        Assert.AreEqual(2, options.Length, "Expected both silent resolve_main and resolve mcMain options.");
         var owner = new TestEvent((string)ev["ID"], EventTrigger.OnDuelEffect);
         range.Invoke(null, new object[] { owner.AppendStrings, "mcMain", intensity });
-        Assert.AreEqual("mcMainRepeat", option.apPreviews.Single().repeatKey);
         Assert.AreEqual((expected * 3).ToString(), owner.AppendStrings["mcMainRepeat"].Single());
         var read = typeof(global::Event.EventEntry.Options).GetMethod("SegmentRange", BindingFlags.NonPublic | BindingFlags.Instance);
         Assert.IsNotNull(read);
-        var actual = ((int start, int count))read.Invoke(option, new object[] { owner });
-        Assert.AreEqual(0, actual.start);
-        Assert.AreEqual(expected, actual.count, "An empty range silently skips the entire MC action.");
+        foreach (var option in options)
+        {
+            Assert.AreEqual("mcMainRepeat", option.apPreviews.Single().repeatKey);
+            var actual = ((int start, int count))read.Invoke(option, new object[] { owner });
+            Assert.AreEqual(0, actual.start);
+            Assert.AreEqual(expected, actual.count, "An empty range silently skips the entire MC action.");
+        }
     }
 
     [TestCase(79854, 2, false, null), TestCase(79854, 3, false, "1")]

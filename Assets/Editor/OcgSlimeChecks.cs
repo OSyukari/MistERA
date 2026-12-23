@@ -319,6 +319,95 @@ assert(c and c:IsCode(39755) and Era.OriginCode(c)==39755)");
             "g(39750) g(39751) d(39752) d(39751,1)",59753,checkRecharge:true);
         Assert.AreEqual(1,b[0].Grave.Count(c => c.Code==39750 || c.Code==39751));
     }
+    [Test] public static void GoddessRevivalNotifiesSacrificedSeedbed()
+    {
+        Play("m(59753) m(39757,1) m(39758,0,1) m(39759,1,1) st(39757) g(39750)",59753,
+            notice:"duel:59753:slime_birth",target:39757,intensity:500);
+    }
+    [Test] public static void SlimeEventStructureAndLocalizationParity()
+    {
+        string mod = Init();
+        string dir = Path.Combine(mod, "Events", "Sex", "EraDuel_nsfw");
+        var evDoc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraSlime_Events.json")));
+        var locEntries = JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraSlime_Events_loc.json")))["Dictionary"]["Entries"];
+        var zh = locEntries["zh-cn"].ToObject<Dictionary<string, string>>();
+        var en = locEntries["en-us"].ToObject<Dictionary<string, string>>();
+        CollectionAssert.AreEquivalent(zh.Keys, en.Keys, "zh-cn and en-us keys must match");
+
+        var events = evDoc["Events"]["list"].ToDictionary(e => (string)e["ID"]);
+        Assert.AreEqual(22, events.Count, "All 22 Slime events must be present");
+
+        var referencedKeys = new HashSet<string>();
+        foreach (var kv in events)
+        {
+            string id = kv.Key;
+            var ev = kv.Value;
+            Assert.IsNotEmpty((string)ev["_comment"], id + " missing _comment");
+            Assert.IsNotEmpty((string)ev["_comment_eraocg"], id + " missing _comment_eraocg");
+            Assert.IsEmpty(ev.SelectTokens("$..Results[?(@.Type=='ExecuteAPOnSingleChara')]"), id + " must use apPreviews");
+
+            foreach (var node in ev["events"])
+            {
+                string lineKey = (string)node["line"];
+                if (!string.IsNullOrEmpty(lineKey))
+                {
+                    referencedKeys.Add(lineKey);
+                    Assert.IsTrue(zh.ContainsKey(lineKey) && !string.IsNullOrEmpty(zh[lineKey]), id + " missing zh " + lineKey);
+                    Assert.IsTrue(en.ContainsKey(lineKey) && !string.IsNullOrEmpty(en[lineKey]), id + " missing en " + lineKey);
+                    Assert.IsFalse(System.Text.RegularExpressions.Regex.IsMatch(zh[lineKey], @"[\u3041-\u3096\u30a1-\u30fa]"), id + " kana in " + lineKey);
+                }
+                foreach (var preview in node.SelectTokens("$.options[*].apPreviews[*]"))
+                {
+                    string com = (string)preview["com"];
+                    Assert.AreNotEqual("com_eraduel_simulated_birth", com, id + " must use pseudo_contraction/pseudo_birth");
+                    string obj = (string)preview["objectName"];
+                    if (!string.IsNullOrEmpty(obj))
+                    {
+                        referencedKeys.Add(obj);
+                        Assert.IsTrue(zh.ContainsKey(obj) && en.ContainsKey(obj), id + " missing objectName " + obj);
+                    }
+                }
+            }
+        }
+
+        // Verify exact birth segment budgets and volumes.
+        foreach (var (id, segs, vol, obj, silent) in new[] {
+            ("EraDuel_39750_slime_birth", 2, 1300, "ed_birth_obj_slime_egg", false),
+            ("EraDuel_39753_slime_birth", 4, 2000, "ed_birth_obj_tentacle_slime", false),
+            ("EraDuel_39757_slime_birth", 2, 2000, "ed_birth_obj_slime", true),
+            ("EraDuel_39758_slime_birth", 2, 2000, "ed_birth_obj_slime", true),
+            ("EraDuel_39759_slime_birth", 2, 2000, "ed_birth_obj_slime", true),
+            ("EraDuel_59753_slime_birth", 5, 2000, "ed_birth_obj_slime", false)
+        })
+        {
+            var nodes = events[id]["events"].ToDictionary(n => (string)n["label"]);
+            Assert.AreEqual(silent, string.IsNullOrEmpty((string)nodes["start"]["line"]), id + " silence parity");
+            var cOpt = nodes["resolve"]["options"][0];
+            Assert.AreEqual("com_sex_eraduel_pseudo_contraction", (string)cOpt["apPreviews"][0]["com"], id);
+            Assert.AreEqual(segs, cOpt["apSegmentLines"].Count(), id);
+            Assert.AreEqual(segs * 3, (int)cOpt["apPreviews"][0]["repeat"], id);
+            var dOpt = nodes["deliver"]["options"][0];
+            Assert.AreEqual("com_sex_eraduel_pseudo_birth", (string)dOpt["apPreviews"][0]["com"], id);
+            Assert.AreEqual(1, (int)dOpt["apPreviews"][0]["repeat"], id);
+            Assert.AreEqual(vol, (int)dOpt["apPreviews"][0]["volume"], id);
+            Assert.AreEqual(obj, (string)dOpt["apPreviews"][0]["objectName"], id);
+            var fOpt = nodes["resolve_fallback"]["options"][0];
+            Assert.AreEqual("com_sex_eraduel_full_caress", (string)fOpt["apPreviews"][0]["com"], id);
+            Assert.AreEqual(segs, fOpt["apSegmentLines"].Count(), id);
+            Assert.AreEqual(segs * 3, (int)fOpt["apPreviews"][0]["repeat"], id);
+        }
+
+        // Verify 39755 intensity branching (300 -> 4/12 vs 100 -> 2/6) and 39753 two-line preservation.
+        var n39755 = events["EraDuel_39755_slime_seedbed"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.IsEmpty((string)n39755["start"]["line"]);
+        Assert.AreEqual(4, n39755["resolve_300"]["options"][1]["apSegmentLines"].Count());
+        Assert.AreEqual(12, (int)n39755["resolve_300"]["options"][1]["apPreviews"][0]["repeat"]);
+        Assert.AreEqual(2, n39755["resolve_100"]["options"][1]["apSegmentLines"].Count());
+        Assert.AreEqual(6, (int)n39755["resolve_100"]["options"][1]["apPreviews"][0]["repeat"]);
+        StringAssert.Contains("\n", zh["ed_39753_slime_seedbed_L207"]);
+        StringAssert.Contains("\n", en["ed_39753_slime_seedbed_L207"]);
+        CollectionAssert.AreEquivalent(referencedKeys, zh.Keys, "No unreferenced Slime loc keys");
+    }
     [Test] public static void PresetPlayout()
     {
         string mod = Init();

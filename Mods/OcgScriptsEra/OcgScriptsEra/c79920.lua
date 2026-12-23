@@ -58,8 +58,8 @@ function s.equip(e,tp)
 	if s.affinity(tc) then
 		Era.Trigger(c,"suit_display",tc,grave and 100 or 50)
 	else
-		Era.Trigger(c,"suit_caress",tc,50)
-		Era.Trigger(c,"suit_display",tc,150)
+		-- JP 79920 L184-192 (hand/SZone) & L286-294 (GY): unify sequential 全身愛撫(50) -> 晒しもの(150) into one trigger per distinct opening.
+		Era.Trigger(c,grave and "suit_equip_grave" or "suit_equip",tc,150)
 	end
 end
 function s.adjust(e,tp)

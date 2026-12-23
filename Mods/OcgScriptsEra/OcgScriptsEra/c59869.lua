@@ -53,8 +53,14 @@ function s.stride(e,tp)
 	local g=Duel.SelectMatchingCard(tp,s.material,tp,LOCATION_MZONE,0,1,1,nil,tp,c)
 	local tc=g:GetFirst()
 	if not tc or tc:IsImmuneToEffect(e) then return end
-	for host in aux.Next(Duel.GetMatchingGroup(R.bound,tp,LOCATION_SZONE,0,nil)) do
-		Era.Trigger(c,"stride",host)
+	local bound=Duel.GetMatchingGroup(R.bound,tp,LOCATION_SZONE,0,nil)
+	local total=#bound
+	local idx=0
+	-- Fan-out stride trigger: 0 = single (open+close), 1 = first (open only), 2 = middle (AP only), 3 = last (close only).
+	for host in aux.Next(bound) do
+		idx=idx+1
+		local flag=total<=1 and 0 or (idx==1 and 1 or (idx==total and 3 or 2))
+		Era.Trigger(c,"stride",host,flag)
 	end
 	local mats=tc:GetOverlayGroup()
 	if #mats>0 then Duel.Overlay(c,mats) end

@@ -615,22 +615,39 @@ Debug.SetPlayerInfo(1,8000,0,0)
         Assert.AreEqual("ed_99737_expose_L339", (string)mcEvents["EraDuel_99737_expose"]["events"].Single(n => (string)n["label"] == "start")["line"]);
 
         var contNodes = mcEvents["EraDuel_79885_contaminate"]["events"].ToDictionary(n => (string)n["label"]);
-        Assert.AreEqual("closing", (string)contNodes["resolve"]["options"][0]["apSuccessLabel"]);
-        Assert.AreEqual("closing", (string)contNodes["resolve"]["options"][0]["apFailureLabel"]);
-        Assert.AreEqual("closing", (string)contNodes["resolve"]["options"][1]["Results"][0]["arguments"][1]);
+        Assert.IsTrue((bool?)contNodes["resolve"]["options"][0]["apSilent"] == true);
+        Assert.AreEqual("desc", (string)contNodes["resolve"]["options"][0]["apSuccessLabel"]);
+        Assert.AreEqual("desc", (string)contNodes["resolve"]["options"][0]["apFailureLabel"]);
+        Assert.AreEqual("desc", (string)contNodes["resolve"]["options"][1]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("resolve", (string)contNodes["desc"]["UISpec"]?["portraitFromAP"]);
+        Assert.AreEqual("flush", (string)contNodes["desc"]["nextEntryLabel"]);
+        Assert.IsTrue(contNodes["flush"]["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve"));
+        Assert.AreEqual("closing", (string)contNodes["flush"]["nextEntryLabel"]);
         Assert.AreEqual("ed_79885_contaminate_L350", (string)contNodes["closing"]["line"]);
 
         foreach (string takeId in new[] { "EraDuel_99730_take_oral", "EraDuel_99730_take_breast", "EraDuel_99730_take_ride" })
         {
             var nodes = mcEvents[takeId]["events"].ToDictionary(n => (string)n["label"]);
-            Assert.AreEqual("resolve", (string)nodes["L146"]["nextEntryLabel"]);
-            Assert.IsFalse(nodes.ContainsKey("L148"));
-            Assert.AreEqual("completed", (string)nodes["resolve"]["options"][0]["apFailureLabel"]);
-            Assert.AreEqual("completed", (string)nodes["resolve"]["options"][1]["Results"][0]["arguments"][1]);
+            string afterResolve = takeId == "EraDuel_99730_take_breast" ? "bust" : "L146";
+            Assert.IsTrue((bool?)nodes["resolve"]["options"][0]["apSilent"] == true, takeId);
+            Assert.AreEqual(afterResolve, (string)nodes["resolve"]["options"][0]["apSuccessLabel"], takeId);
+            Assert.AreEqual(afterResolve, (string)nodes["resolve"]["options"][0]["apFailureLabel"], takeId);
+            Assert.AreEqual(afterResolve, (string)nodes["resolve"]["options"][1]["Results"][0]["arguments"][1], takeId);
+            Assert.AreEqual("resolve", (string)nodes["L146"]["UISpec"]?["portraitFromAP"], takeId);
+            Assert.AreEqual("flush", (string)nodes["L146"]["nextEntryLabel"], takeId);
+            Assert.IsFalse(nodes.ContainsKey("L148"), takeId);
+            Assert.IsTrue(nodes["flush"]["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve"), takeId);
+            Assert.AreEqual("completed", (string)nodes["flush"]["nextEntryLabel"], takeId);
         }
         var flipNodes = mcEvents["EraDuel_99730_flip"]["events"].ToDictionary(n => (string)n["label"]);
-        Assert.AreEqual("completed", (string)flipNodes["resolve"]["options"][0]["apFailureLabel"]);
-        Assert.AreEqual("completed", (string)flipNodes["resolve"]["options"][1]["Results"][0]["arguments"][1]);
+        Assert.IsTrue((bool?)flipNodes["resolve"]["options"][0]["apSilent"] == true);
+        Assert.AreEqual("desc", (string)flipNodes["resolve"]["options"][0]["apSuccessLabel"]);
+        Assert.AreEqual("desc", (string)flipNodes["resolve"]["options"][0]["apFailureLabel"]);
+        Assert.AreEqual("desc", (string)flipNodes["resolve"]["options"][1]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("resolve", (string)flipNodes["desc"]["UISpec"]?["portraitFromAP"]);
+        Assert.AreEqual("flush", (string)flipNodes["desc"]["nextEntryLabel"]);
+        Assert.IsTrue(flipNodes["flush"]["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve"));
+        Assert.AreEqual("completed", (string)flipNodes["flush"]["nextEntryLabel"]);
 
         foreach (string key in new[]
         {
@@ -700,13 +717,23 @@ Debug.SetPlayerInfo(1,8000,0,0)
         {
             var nodes = supEvents[id]["events"].ToDictionary(n => (string)n["label"]);
             Assert.AreEqual("ed_79884_L147", (string)nodes["start"]["line"]);
+            Assert.AreEqual("resolve", (string)nodes["start"]["nextEntryLabel"]);
+            Assert.IsTrue((bool?)nodes["resolve"]["options"][0]["apSilent"] == true, id);
+            Assert.AreEqual("resolve_ok", (string)nodes["resolve"]["options"][0]["apSuccessLabel"], id);
+            Assert.AreEqual("L148", (string)nodes["resolve"]["options"][0]["apFailureLabel"], id);
+            Assert.AreEqual("L148", (string)nodes["resolve"]["options"][1]["Results"][0]["arguments"][1], id);
+            Assert.AreEqual("L148", (string)nodes["resolve_ok"]["nextEntryLabel"], id);
+            Assert.AreEqual("resolve", (string)nodes["L148"]["UISpec"]?["portraitFromAP"], id);
             Assert.IsTrue(nodes.ContainsKey("body"));
             Assert.IsTrue(nodes.ContainsKey("bust_futa"));
             Assert.IsTrue(nodes.ContainsKey("bust_female"));
+            Assert.IsTrue(nodes["flush"]["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve"), id);
+            Assert.AreEqual("check_payout", (string)nodes["flush"]["nextEntryLabel"], id);
+            Assert.AreEqual("payout", (string)nodes["check_payout"]["options"][0]["Results"][0]["arguments"][1], id);
+            Assert.AreEqual("damage", (string)nodes["check_payout"]["options"][1]["Results"][0]["arguments"][1], id);
             Assert.AreEqual("ed_79884_channel", (string)nodes["broadcast"]["line"]);
             Assert.AreEqual("ed_mc_support_payout", (string)nodes["pending"]["line"]);
             Assert.AreEqual("ed_79884_L197", (string)nodes["damage"]["line"]);
-            Assert.AreEqual("damage", (string)nodes["resolve"]["options"][0]["apFailureLabel"]);
         }
 
         // #5: 99631_convert & 99631_convert_solo have skipOpening, single/multi opening, 2-stage AP
@@ -741,7 +768,12 @@ Debug.SetPlayerInfo(1,8000,0,0)
         var tbNodes = mcEvents["EraDuel_99730_take_breast"]["events"].ToDictionary(n => (string)n["label"]);
         Assert.AreEqual(8, tbNodes["bust"]["options"].Count());
         foreach (string lbl in new[] { "bust_m2", "bust_m1", "bust_0", "bust_1", "bust_2", "bust_3", "bust_4", "L146" })
-            Assert.AreEqual("resolve", (string)tbNodes[lbl]["nextEntryLabel"]);
+        {
+            Assert.AreEqual("resolve", (string)tbNodes[lbl]["UISpec"]?["portraitFromAP"], lbl);
+            Assert.AreEqual("flush", (string)tbNodes[lbl]["nextEntryLabel"], lbl);
+        }
+        Assert.IsTrue(tbNodes["flush"]["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve"));
+        Assert.AreEqual("completed", (string)tbNodes["flush"]["nextEntryLabel"]);
 
         // Polish 7b: 79847_control has optional climax broadcast title suffix
         var c79847 = mcEvents["EraDuel_79847_control"]["events"].Single(n => (string)n["label"] == "resolve");

@@ -475,6 +475,10 @@ public class EventAPPreview
     public bool ignoreRequireExisting = false;
     /// <summary>When true, each iteration in ExecuteAPOnSingleChara randomly chooses between the base COM and any valid COM.upgrades (treating the base COM as existing).</summary>
     public bool allowUpgrade = false;
+    /// <summary>Extra context tags injected onto the AP's doer/receiver/COM EPs (e.g. "raped", "rape", "forced", "hypnotised", "timestop").</summary>
+    public List<string> doerTags;
+    public List<string> receiverTags;
+    public List<string> comTags;
 }
 
 /// <summary>
@@ -957,6 +961,9 @@ public class Event : I_SerializationCallbackReceiver
             [JsonIgnore] internal bool stopAtFirstClimax;
             [JsonIgnore] internal float birthVolume;
             [JsonIgnore] internal string birthObjectName;
+            [JsonIgnore] internal List<string> injectedDoerTags;
+            [JsonIgnore] internal List<string> injectedReceiverTags;
+            [JsonIgnore] internal List<string> injectedCOMTags;
             public List<Condition> conditions = new List<Condition>();
             public ExecutionType Type = ExecutionType.None;
             public List<string> arguments = new List<string>();

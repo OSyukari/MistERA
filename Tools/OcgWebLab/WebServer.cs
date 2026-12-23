@@ -361,6 +361,33 @@ namespace OcgWebLab
                     return session.SerializeState(lang);
                 }
 
+                if (method == "POST" && sub == "rematch")
+                {
+                    var body = await ReadJsonAsync(req);
+                    sessions.Rematch(id, body);
+                    return session.SerializeState(lang);
+                }
+
+                if (method == "POST" && sub == "autoplay")
+                {
+                    var body = await ReadJsonAsync(req);
+                    int promptSeat = session.Host.HasPrompt ? session.Host.PromptSeat : 0;
+                    var goals = body["goals"] != null ? OcgGoal.ParseGoals(body["goals"]) : session.GetSeatGoalsCopy(promptSeat);
+                    var opts = ParseComboOptions(body, goals);
+                    var (executed, route, stopReason) = await Task.Run(() => session.AutoplayToEndboard(opts, lang));
+                    var state = session.SerializeState(lang);
+                    state["autoplay"] = new JObject
+                    {
+                        ["executed"] = executed,
+                        ["totalSteps"] = route?.Steps.Count ?? 0,
+                        ["goalName"] = route?.Goal?.GoalName ?? "",
+                        ["goalMatched"] = route?.Goal?.MatchedCount ?? 0,
+                        ["goalTotal"] = route?.Goal?.TotalCount ?? 0,
+                        ["stopReason"] = stopReason
+                    };
+                    return state;
+                }
+
                 if (method == "POST" && sub == "debug")
                 {
                     var body = await ReadJsonAsync(req);
@@ -420,6 +447,8 @@ namespace OcgWebLab
             NodeBudget = body["nodeBudget"]?.Type == JTokenType.Integer ? Math.Clamp((int)body["nodeBudget"], 50, 20000) : 2500,
             TimeLimitMs = body["timeLimitMs"]?.Type == JTokenType.Integer ? Math.Clamp((long)body["timeLimitMs"], 200, 30000) : 4000,
             MaskHidden = body["maskHidden"]?.Type != JTokenType.Boolean || (bool)body["maskHidden"],
+            UseDisruptionProbe = body["useDisruptionProbe"]?.Type != JTokenType.Boolean || (bool)body["useDisruptionProbe"],
+            ProbeShortlist = body["probeShortlist"]?.Type == JTokenType.Integer ? Math.Clamp((int)body["probeShortlist"], 0, 20) : 10,
             Turn = body["turn"]?.Type == JTokenType.Integer ? Math.Clamp((int)body["turn"], 1, 2) : 1,
             Seed = body["seed"]?.Type == JTokenType.Integer ? (uint)(long)body["seed"] : 137u,
             Goals = goals
@@ -447,6 +476,24 @@ namespace OcgWebLab
                         ["complete"] = rt.Goal.Complete,
                         ["bonus"] = rt.Goal.BonusScore,
                         ["unmet"] = new JArray(rt.Goal.Unmet)
+                    },
+                    ["disruption"] = rt.Disruption == null ? null : new JObject
+                    {
+                        ["effective"] = Math.Round(rt.Disruption.EffectiveDisruption, 2),
+                        ["sources"] = rt.Disruption.DistinctSources,
+                        ["negates"] = rt.Disruption.Negates,
+                        ["removals"] = rt.Disruption.Removals,
+                        ["incomingDamage"] = rt.Disruption.IncomingDamage,
+                        ["scoreBonus"] = Math.Round(rt.Disruption.ScoreBonus, 2),
+                        ["events"] = new JArray(rt.Disruption.Events.Select(ev => new JObject
+                        {
+                            ["cardCode"] = ev.CardCode,
+                            ["cardName"] = catalog.CardName(ev.CardCode, lang),
+                            ["location"] = DuelSession.LocationName(ev.Location),
+                            ["negated"] = ev.Negated,
+                            ["removed"] = ev.RemovedOpponentCard,
+                            ["weight"] = Math.Round(ev.Weight, 2)
+                        }))
                     },
                     ["steps"] = steps,
                     ["endBoard"] = SerializeBoardSummary(rt.EndBoard, lang)
@@ -520,6 +567,9 @@ namespace OcgWebLab
             ["ownGrave"] = Math.Round(b.OwnGrave, 2),
             ["goalBonus"] = Math.Round(b.GoalBonus, 2),
             ["hintBonus"] = Math.Round(b.HintBonus, 2),
+            ["disruptionBonus"] = Math.Round(b.DisruptionBonus, 2),
+            ["effectiveDisruption"] = Math.Round(b.EffectiveDisruption, 2),
+            ["disruptionSources"] = b.DisruptionSources,
             ["goalName"] = b.GoalName ?? "",
             ["goalComplete"] = b.GoalComplete,
             ["goalMatched"] = b.GoalMatched,

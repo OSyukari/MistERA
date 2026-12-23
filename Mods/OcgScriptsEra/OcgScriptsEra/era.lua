@@ -4908,8 +4908,10 @@ function Era.Holstein(c,id)
 			local function animal(t) return cow(t) and t:IsFaceup() and t:IsAbleToGraveAsCost() end
 			if chk==0 then return has(p,D+H,0,spell) and has(p,M,0,animal) end
 			local t=pick(p,D+H,0,spell)
+			local senior=pick(p,M,0,animal)
 			e:SetLabel(t:GetOriginalCode()+100000)
-			Duel.SendtoGrave(Group.FromCards(t,pick(p,M,0,animal)),REASON_COST)
+			e:SetLabelObject(senior)
+			Duel.SendtoGrave(Group.FromCards(t,senior),REASON_COST)
 		end
 		eff(c,T,nil,free,id<99555 and 1 or nil,usable,function(e,p)
 			if id==99553 then
@@ -4917,7 +4919,7 @@ function Era.Holstein(c,id)
 				if t and Duel.SendtoHand(t,nil,REASON_EFFECT)>0 then add(p,function(x) return x:IsSetCard(SET_HOLSTEIN) end) end
 			elseif id==99554 then
 				local t=summon(e,p,cow,H+G)
-				if t then heat(t,c,true) grant(t) end
+				if t then heat(t,c,true) grant(t) Era.Trigger(c,"drip",t) end
 			elseif id==99555 then
 				local t=pick(p,M,M,female)
 				if not t then return end
@@ -4934,7 +4936,10 @@ function Era.Holstein(c,id)
 				local t=pick(p,A,A,noncow,c)
 				if not t then return end
 				if female(t) then
-					if t:IsControler(p) or Duel.GetControl(t,p)>0 then rewrite(p,t,e:GetLabel(),false) end
+					if t:IsControler(p) or Duel.GetControl(t,p)>0 then
+						rewrite(p,t,e:GetLabel(),false)
+						Era.Trigger(c,"impression",t,0,e:GetLabelObject())
+					end
 				else Duel.SendtoGrave(t,REASON_EFFECT) end
 			end
 		end,id==99556 and pressure or nil)
@@ -5035,6 +5040,7 @@ local function boss(c,id)
 	if synch then
 		local b=eff(c,one+C,nil,EVENT_BATTLE_START,nil,nil,function()
 			if Era.IsEraCard(c:GetBattleTarget()) then single(c,EFFECT_UPDATE_ATTACK,1000,std+RESET_PHASE+PHASE_DAMAGE) end
+			Era.Trigger(c,"battle",c)
 		end)
 		eff(c,I,M,nil,nil,function(e,p) return has(p,0,A,Era.IsEraCard) end,function(e,p)
 			local t=pick(p,0,A,Era.IsEraCard)
@@ -5053,6 +5059,7 @@ local function boss(c,id)
 			b:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
 			b:SetRange(M)
 		end
+		eff(c,one+C,nil,EVENT_BATTLE_START,nil,nil,function() Era.Trigger(c,"battle",c) end)
 		eff(c,I,M,nil,2,function(e,p) return c:GetAttackAnnouncedCount()==0 and room(p) and has(p,G,0,male) end,function(e,p)
 			local t=summon(e,p,male,G)
 			if t then
@@ -5081,7 +5088,7 @@ local function boss(c,id)
 			local gender=t and Era.Gender(t)
 			if t and Duel.Destroy(t,REASON_EFFECT)>0 then
 				if gender==ERA_GENDER_MALE then Era.Trigger(c,"mount",t,0,c)
-				elseif gender~=ERA_GENDER_NONE then Era.Trigger(c,"conquer",t,0,c) end
+				elseif gender~=ERA_GENDER_NONE then Era.Trigger(c,"conquer",t,maiden(t) and 1 or 0,c) end
 				if Era.Gender(t)~=ERA_GENDER_NONE and c:IsRelateToEffect(e) then c:AddCounter(mark,2) end
 				if maiden(t) then seed(c,t,p,c) end
 			end

@@ -500,6 +500,7 @@ public partial class EvaluationPackage : I_ResultStorage
 
         UtilityEX.GetInteractionTagsFrom(Doer, Receiver, targetCOM, VariantID, ref extraDoerTags, ref extraCOMTags, ref extraReceiverTags);
         UtilityEX.GetJobInteractionTagsFrom(Doer, Receiver, targetCOM, this.job, ref extraDoerTags, ref extraCOMTags, ref extraReceiverTags);
+        ApplyPackageInjectedTags();
         InvalidateTagCache();
         doerHasPermission = true;
         receiverHasPermission = true;
@@ -518,11 +519,41 @@ public partial class EvaluationPackage : I_ResultStorage
     bool receiverHasPermission = true;
     public int RecentRefusalPenalty = 0;
 
-    static bool IsAlteredMindstate(Character_Trainable actor, COM com)
+    void ApplyPackageInjectedTags()
+    {
+        if (p == null) return;
+        static void Merge(List<string> src, List<string> dst)
+        {
+            if (src == null) return;
+            for (int i = 0; i < src.Count; i++)
+            {
+                var tag = src[i];
+                if (!string.IsNullOrEmpty(tag) && !dst.Contains(tag)) dst.Add(tag);
+            }
+        }
+        Merge(p.EventInjectedDoerTags, extraDoerTags);
+        Merge(p.EventInjectedReceiverTags, extraReceiverTags);
+        Merge(p.EventInjectedCOMTags, extraCOMTags);
+        if (p.CorruptedDuelActorRefs != null)
+        {
+            if (Doer != null && p.CorruptedDuelActorRefs.Contains(Doer.RefID) && !extraDoerTags.Contains("corrupted"))
+                extraDoerTags.Add("corrupted");
+            if (Receiver != null && p.CorruptedDuelActorRefs.Contains(Receiver.RefID) && !extraReceiverTags.Contains("corrupted"))
+                extraReceiverTags.Add("corrupted");
+        }
+    }
+
+    bool IsAlteredMindstate(Character_Trainable actor, bool isDoer)
     {
         if (actor?.Stats == null) return false;
-        return actor.Stats.isConsciousnessUnconscious || actor.isTimeStopped
-            || (com != null && com.comTags.Contains("hypnotised"));
+        if (actor.Stats.isConsciousnessUnconscious || actor.isTimeStopped) return true;
+        static bool HasAltered(List<string> tags) => tags != null
+            && (tags.Contains("hypnotised") || tags.Contains("timestop") || tags.Contains("unconscious"));
+        if (targetCOM != null && HasAltered(targetCOM.comTags)) return true;
+        if (HasAltered(extraCOMTags) || HasAltered(injectedCOMTags)) return true;
+        return isDoer
+            ? HasAltered(extraDoerTags) || HasAltered(injectedDoerTags)
+            : HasAltered(extraReceiverTags) || HasAltered(injectedReceiverTags);
     }
 
     // Event-forced sex (ForceAccept without SkipPermissions): if a conscious, un-hypnotized
@@ -534,14 +565,14 @@ public partial class EvaluationPackage : I_ResultStorage
         if (targetCOM == null || !(p is ActionPackage_Sex || targetCOM.comTags.Contains("sex")) || Doer == null || Receiver == null || Doer == Receiver) return;
 
         bool changed = false;
-        if (!receiverHasPermission && !IsAlteredMindstate(Receiver, targetCOM))
+        if (!receiverHasPermission && !IsAlteredMindstate(Receiver, false))
         {
             if (!extraReceiverTags.Contains("raped")) extraReceiverTags.Add("raped");
             if (!extraDoerTags.Contains("rapist")) extraDoerTags.Add("rapist");
             if (!extraCOMTags.Contains("rape")) extraCOMTags.Add("rape");
             changed = true;
         }
-        if (!doerHasPermission && !IsAlteredMindstate(Doer, targetCOM))
+        if (!doerHasPermission && !IsAlteredMindstate(Doer, true))
         {
             if (!extraDoerTags.Contains("raped")) extraDoerTags.Add("raped");
             if (!extraReceiverTags.Contains("rapist")) extraReceiverTags.Add("rapist");
@@ -1004,7 +1035,9 @@ public partial class EvaluationPackage : I_ResultStorage
         extraReceiverTags = new List<string>();
         UtilityEX.GetInteractionTagsFrom(Doer, Receiver, targetCOM, VariantID, ref extraDoerTags, ref extraCOMTags, ref extraReceiverTags);
         UtilityEX.GetJobInteractionTagsFrom(Doer, Receiver, targetCOM, this.job, ref extraDoerTags, ref extraCOMTags, ref extraReceiverTags);
+        ApplyPackageInjectedTags();
         InvalidateTagCache();
+        ApplyForcedPermissionRapeTags();
 
         // this pair's own DC, now that its parts and tags are set
         if (pairDC && response >= Memory_Response.Accept)
@@ -2288,7 +2321,16 @@ public partial class EvaluationPackage : I_ResultStorage
 
     void AddCoercionExperienceTags()
     {
-        if (Doer == null || Receiver == null || Doer == Receiver || targetCOM == null) return;
+        if (Doer == null || targetCOM == null) return;
+        if (Receiver == null || Doer == Receiver)
+        {
+            if (DoerSelfTag.Contains("raped") && !DoerSelfTag.Contains("experience_raped_penile") && !DoerSelfTag.Contains("experience_raped_nonpenile"))
+            {
+                extraDoerTags.Add("experience_raped_nonpenile");
+                InvalidateTagCache();
+            }
+            return;
+        }
 
         // Classify the executed act, not the COM positions: either side can be coerced or be the perpetrator.
         bool penileInsertion = (targetCOM.comTags.Contains("penetration")
@@ -2300,7 +2342,8 @@ public partial class EvaluationPackage : I_ResultStorage
             string role = selfTags.Contains("raped") ? "raped" : selfTags.Contains("rape") ? "rape" : null;
             if (role == null) continue;
             var tags = isDoer ? extraDoerTags : extraReceiverTags;
-            tags.Add($"experience_{role}_{(penileInsertion ? "penile" : "nonpenile")}");
+            string expTag = $"experience_{role}_{(penileInsertion ? "penile" : "nonpenile")}";
+            if (!tags.Contains(expTag)) tags.Add(expTag);
         }
         InvalidateTagCache();
     }

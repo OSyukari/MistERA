@@ -6,8 +6,10 @@ function s.initial_effect(c)
 		local tc=Duel.GetFirstTarget()
 		if not tc or not tc:IsRelateToEffect(e) then return end
 		Duel.NegateAttack()
-		X.scene(c,"intercept",tc)
-		if tc:IsType(TYPE_EFFECT) then X.attach(tp,tc,X.pick(tp,X.face,LOCATION_MZONE,0,HINTMSG_EQUIP,88005),true) end
+		-- JP 88011 L189: pass 1 when chosen Restrict host is Mimic Princess (188005) for SEXTEXT_88011_1_2.
+		local host=X.pick(tp,X.face,LOCATION_MZONE,0,HINTMSG_EQUIP,88005)
+		X.scene(c,"intercept",tc,host and host:GetOriginalCode()==188005 and 1 or 0)
+		if tc:IsType(TYPE_EFFECT) and host then X.attach(tp,tc,host,true) end
 	end,function(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 		local a=Duel.GetAttacker()
 		if chkc then return chkc==a end

@@ -16,6 +16,9 @@ namespace MistEra.Duels.Ocg
         public double OwnGrave;
         public double GoalBonus;
         public double HintBonus;
+        public double DisruptionBonus;
+        public double EffectiveDisruption;
+        public int DisruptionSources;
         public string GoalName;
         public bool GoalComplete;
         public int GoalMatched;
@@ -31,6 +34,8 @@ namespace MistEra.Duels.Ocg
         public int MaxPromptsPerStep = 300;
         public long TimeLimitMs = 4000;
         public bool MaskHidden = true;
+        public bool UseDisruptionProbe = true;
+        public int ProbeShortlist = 10;
         public int Turn = 1;
         public uint Seed = 137;
         public IReadOnlyList<OcgGoal> Goals;
@@ -126,6 +131,7 @@ namespace MistEra.Duels.Ocg
         public readonly List<OcgComboStep> Steps = new List<OcgComboStep>();
         public OcgBoardSummary EndBoard;
         public OcgGoalEvaluation Goal;
+        public OcgDisruptionReport Disruption;
     }
 
     public sealed class OcgRootCandidate
@@ -167,6 +173,9 @@ namespace MistEra.Duels.Ocg
             public double Score;
             public OcgScoreBreakdown Breakdown;
             public OcgGoalEvaluation Goal;
+            public OcgDisruptionReport Disruption;
+            public OcgBoardSummary EndBoard;
+            public byte[] EndSnapshot;
             public ulong BoardFp;
             public bool Terminal;
         }
@@ -176,6 +185,7 @@ namespace MistEra.Duels.Ocg
             public double Score;
             public OcgScoreBreakdown Breakdown;
             public OcgGoalEvaluation Goal;
+            public OcgBoardSummary EndBoard;
             public ulong BoardFp;
             public bool Terminal, Dead;
             public ulong Key;
@@ -231,7 +241,7 @@ namespace MistEra.Duels.Ocg
 
                 for (int depth = 0; depth < options.MaxDepth && frontier.Count > 0; depth++)
                 {
-                    var children = new List<(Node parent, OcgReply reply, int rootIdx, double hintAcc, Outcome outcome)>();
+                    var children = new List<(Node parent, OcgReply reply, int rootIdx, double hintAcc, double rankScore, Outcome outcome)>();
                     bool outOfBudget = false;
                     for (int fi = 0; fi < frontier.Count; fi++)
                     {
@@ -252,7 +262,8 @@ namespace MistEra.Duels.Ocg
                             }
                             nodes++;
                             double hintAdd = OcgGoalEvaluator.ActionHintBonus(prompt, optList[i], options.Goals);
-                            double hintAcc = node.HintAccum + hintAdd;
+                            double hintAcc = hintAdd < 0 ? node.HintAccum + hintAdd : Math.Min(220.0, node.HintAccum + hintAdd);
+                            double expandBias = (depth < 3 ? OcgPlanner.SearchExpansionBias(prompt, optList[i]) : 0.0) + (hintAdd < 0 ? hintAdd : hintAdd * 0.4);
                             int rootIdx = depth == 0 ? i : node.RootOptionIndex;
 
                             duel.LoadSnapshot(node.Snapshot);
@@ -271,17 +282,17 @@ namespace MistEra.Duels.Ocg
                             }
                             if (r.Dead || !seen.Add(r.Key)) continue;
 
-                            children.Add((node, optList[i], rootIdx, hintAcc, r));
+                            children.Add((node, optList[i], rootIdx, hintAcc, r.Score + expandBias, r));
                         }
                         if (outOfBudget) break;
                     }
                     if (children.Count == 0) break;
 
-                    children.Sort((a, b) => b.outcome.Score.CompareTo(a.outcome.Score));
+                    children.Sort((a, b) => b.rankScore.CompareTo(a.rankScore));
                     var next = new List<Node>();
                     for (int i = 0; i < children.Count; i++)
                     {
-                        var (parent, reply, rootIdx, hintAcc, outcome) = children[i];
+                        var (parent, reply, rootIdx, hintAcc, _, outcome) = children[i];
                         if (parent.Snapshot == null) continue;
 
                         bool keepFrontier = !outcome.Terminal && next.Count < options.Width;
@@ -296,6 +307,7 @@ namespace MistEra.Duels.Ocg
                         var childNode = new Node
                         {
                             Snapshot = keepFrontier ? duel.SaveSnapshot() : null,
+                            EndSnapshot = (keepEndboard && options.UseDisruptionProbe) ? duel.SaveSnapshot() : null,
                             Prompt = replayed.Prompt,
                             Parent = parent,
                             RootOptionIndex = rootIdx,
@@ -304,6 +316,7 @@ namespace MistEra.Duels.Ocg
                             Score = replayed.Score,
                             Breakdown = replayed.Breakdown,
                             Goal = replayed.Goal,
+                            EndBoard = replayed.EndBoard,
                             BoardFp = replayed.BoardFp,
                             Terminal = replayed.Terminal
                         };
@@ -322,9 +335,37 @@ namespace MistEra.Duels.Ocg
                     if (outOfBudget) break;
                 }
 
-                // Rank distinct endboards
+                // Rank distinct endboards (shortlist top candidates for opponent-turn disruption probe!)
                 var ranked = new List<Node>(bestByBoard.Values);
                 ranked.Sort((a, b) => b.Score.CompareTo(a.Score));
+
+                if (options.UseDisruptionProbe && options.ProbeShortlist > 0)
+                {
+                    int probeCount = Math.Min(ranked.Count, options.ProbeShortlist);
+                    for (int i = 0; i < probeCount; i++)
+                    {
+                        var leaf = ranked[i];
+                        if (leaf.EndSnapshot == null || Math.Abs(leaf.Score) >= 1e6) continue;
+                        duel.LoadSnapshot(leaf.EndSnapshot);
+                        var probe = OcgDisruptionProbe.Evaluate(duel, me, leaf.Prompt, announceCodes);
+                        leaf.Disruption = probe;
+                        leaf.Score += probe.ScoreBonus;
+                        if (leaf.Breakdown != null)
+                        {
+                            leaf.Breakdown.DisruptionBonus = probe.ScoreBonus;
+                            leaf.Breakdown.EffectiveDisruption = probe.EffectiveDisruption;
+                            leaf.Breakdown.DisruptionSources = probe.DistinctSources;
+                            leaf.Breakdown.Total = leaf.Score;
+                        }
+                        if (leaf.RootOptionIndex >= 0 && leaf.RootOptionIndex < rootCandidates.Count && leaf.Score > rootCandidates[leaf.RootOptionIndex].BestLineScore)
+                        {
+                            rootCandidates[leaf.RootOptionIndex].BestLineScore = leaf.Score;
+                            rootCandidates[leaf.RootOptionIndex].BestBreakdown = leaf.Breakdown;
+                        }
+                    }
+                    ranked.Sort((a, b) => b.Score.CompareTo(a.Score));
+                }
+
                 int maxRoutes = Math.Max(1, options.MaxRoutes);
                 for (int i = 0; i < ranked.Count && i < maxRoutes; i++)
                 {
@@ -400,10 +441,11 @@ namespace MistEra.Duels.Ocg
                 Breakdown = leaf.Breakdown,
                 Terminal = leaf.Terminal,
                 Fingerprint = leaf.BoardFp,
-                Goal = leaf.Goal
+                Goal = leaf.Goal,
+                Disruption = leaf.Disruption,
+                EndBoard = leaf.EndBoard
             };
 
-            duel.LoadSnapshot(rootSnap);
             var stepPrompt = new OcgPrompt();
             for (int l = 0; l < legs.Count; l++)
             {
@@ -413,13 +455,8 @@ namespace MistEra.Duels.Ocg
                     var (pBytes, reply, turn, phase) = steps[s];
                     stepPrompt.Parse(pBytes, 0);
                     route.Steps.Add(DescribeStep(stepPrompt, reply, turn, phase));
-                    duel.Respond(reply);
-                    // Advance until next prompt to reach final board state
-                    AdvanceSilent(duel, me);
                 }
             }
-            board.Read(duel);
-            route.EndBoard = OcgBoardSummary.Capture(board, me);
             return route;
         }
 
@@ -496,7 +533,7 @@ namespace MistEra.Duels.Ocg
                 {
                     var opts = OcgPlanner.Options(preview, 0);
                     if (opts.Count >= 2 && retries == 0) return Stop(duel, me, last, false, options.Goals, hintAcc);
-                    r = opts.Count == 1 && retries == 0 ? opts[0] : OcgSimpleBot.Choose(preview, retries, 0, announceCodes);
+                    r = opts.Count == 1 && retries == 0 ? opts[0] : OcgPlanner.ChooseSmartFallback(preview, retries, 0, announceCodes, options.Goals);
                     steps?.Add((last, r, duel.Turn, duel.Phase));
                 }
                 else if (preview.Kind == OcgPromptKind.StageAsk) r = preview.Choose(preview.BotDefault);
@@ -517,6 +554,7 @@ namespace MistEra.Duels.Ocg
                 Score = bd.Total,
                 Breakdown = bd,
                 Goal = goalEval,
+                EndBoard = OcgBoardSummary.Capture(board, me),
                 BoardFp = fp,
                 Terminal = terminal,
                 Key = key,

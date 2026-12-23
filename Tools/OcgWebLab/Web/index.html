@@ -22,6 +22,7 @@
         Session
         <select id="sessionSelect"><option value="">(None)</option></select>
       </label>
+      <button id="spectateLatestBtn" class="btn small primary">👁 Spectate Live</button>
       <button id="refreshSessionsBtn" class="btn small">↻</button>
       <select id="langSelect" aria-label="Language">
         <option value="zh-cn">中文</option>
@@ -79,6 +80,7 @@
         <button id="pauseBtn" class="btn warn">⏸ Pause</button>
         <button id="stepBtn" class="btn">⏭ Step AI</button>
         <button id="rewindBtn" class="btn">↶ Undo</button>
+        <button id="rematchBtn" class="btn">↻ Rematch</button>
         <label class="inline-field">Delay
           <select id="stepDelaySelect">
             <option value="0">0ms (Instant)</option>
@@ -88,7 +90,8 @@
         </label>
       </div>
       <div class="toolbar-right">
-        <button id="inMatchCalcBtn" class="btn primary">⚡ Calculate Steps / Bot Compare</button>
+        <button id="autoplayBtn" class="btn primary">▶ Autoplay to Endboard</button>
+        <button id="inMatchCalcBtn" class="btn">⚡ Calculate Steps / Bot Compare</button>
       </div>
     </section>
 
@@ -341,6 +344,7 @@
           </select>
           <input id="hintTargetInput" type="number" value="0" placeholder="Target Card ID" style="width:120px">
           <input id="hintDescInput" type="number" value="0" placeholder="Desc ID (opt)" style="width:110px">
+          <label class="chk"><input id="hintAvoidChk" type="checkbox"> Avoid</label>
           <button id="addHintBtn" class="btn">+ Add Hint</button>
         </div>
         <div id="hintList" class="item-list"></div>

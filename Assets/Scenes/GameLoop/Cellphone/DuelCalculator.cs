@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using MistEra.Duels;
+using MistEra.Duels.Ocg;
 using UnityEngine;
 using Card = CardsDB.CardInfo;
 using Hint = MistEra.Duels.EraDuelHost.ComboHint;
@@ -109,10 +111,14 @@ public abstract partial class scr_Menu_DuelCanvas
         List<Hint> hints = null;
         try
         {
-            hints = await EraDuelHost.CalculatePhasedEndboardsOpeningAsync(DuelCatalog.Current, draft,
-                sampleHand.Select(card => card.id).ToArray(), goals, request.Token, ReportProgress,
-                LearningIdentity, value => coverage = value, UnsavedLearningDeck,
-                calculatorPreset, calculatorOpeningTurn);
+            hints = await TryCalculateOcgOpeningAsync(draft, sampleHand, goals, calculatorOpeningTurn, request.Token, ReportProgress);
+            if (hints == null)
+            {
+                hints = await EraDuelHost.CalculatePhasedEndboardsOpeningAsync(DuelCatalog.Current, draft,
+                    sampleHand.Select(card => card.id).ToArray(), goals, request.Token, ReportProgress,
+                    LearningIdentity, value => coverage = value, UnsavedLearningDeck,
+                    calculatorPreset, calculatorOpeningTurn);
+            }
         }
         catch (OperationCanceledException) when (request.IsCancellationRequested) { return; }
         catch (Exception ex)
@@ -126,6 +132,106 @@ public abstract partial class scr_Menu_DuelCanvas
         if (coverage != null) deckCoverage = coverage;
         DrawCalculation(hints, hints == null ? "failed" : hints.Count == 0 ? "none" : "assumptions");
         RefreshDeckCoverage();
+    }
+
+    private async Task<List<Hint>> TryCalculateOcgOpeningAsync(DuelDecks.Draft deck, List<Card> hand,
+        List<DuelDecks.Goal> goals, int turn, CancellationToken token, Action<int> progress)
+    {
+        if (deck == null || !EnsureOcgLibrary()) return null;
+        var main = new List<uint>();
+        var extra = new List<uint>();
+        foreach (var card in deck.DeckCards)
+        {
+            int copies = deck.Count(card.id);
+            if (copies <= 0) continue;
+            if (card.id <= 0 || !OcgDuelHost.Supports((uint)card.id)) return null;
+            var target = card.recipe == null ? main : extra;
+            for (int i = 0; i < copies; i++) target.Add((uint)card.id);
+        }
+        if (main.Count == 0) return null;
+
+        var openingHand = hand != null
+            ? hand.Where(c => c != null && c.id > 0).Select(c => (uint)c.id).ToArray()
+            : Array.Empty<uint>();
+        var ocgGoals = goals != null && goals.Count > 0
+            ? OcgGoal.ParseGoals(DuelDecks.WriteGoals(goals))
+            : null;
+        var opts = new OcgComboOptions
+        {
+            MaxRoutes = 10,
+            Width = 10,
+            MaxDepth = 40,
+            NodeBudget = 1600,
+            TimeLimitMs = 3500,
+            Turn = turn,
+            Seed = 137,
+            Goals = ocgGoals,
+            UseDisruptionProbe = true,
+            ProbeShortlist = 6
+        };
+
+        progress?.Invoke(15);
+        var result = await Task.Run(() => new OcgComboCalculator().CalculateOpening(main.ToArray(), extra.ToArray(), openingHand, opts), token);
+        token.ThrowIfCancellationRequested();
+        progress?.Invoke(100);
+        if (result == null || !string.IsNullOrEmpty(result.Error)) return new List<Hint>();
+
+        var cardMap = new Dictionary<int, Card>();
+        foreach (var c in DuelCatalog.Current.AllCards)
+            if (!cardMap.ContainsKey(c.id)) cardMap[c.id] = c;
+
+        var mapped = new List<Hint>(result.Routes.Count);
+        var matchedGoalSlots = new HashSet<int>();
+        foreach (var route in result.Routes)
+        {
+            var hint = new Hint
+            {
+                actions = route.Steps.Count,
+                disruptions = route.Disruption != null ? (int)Math.Round(route.Disruption.EffectiveDisruption) : 0
+            };
+            if (route.EndBoard != null)
+            {
+                hint.monsters = route.EndBoard.Monsters[0].Count;
+                hint.hand = route.EndBoard.Hand[0].Count;
+                hint.grave = route.EndBoard.Grave[0].Count;
+                foreach (var m in route.EndBoard.Monsters[0])
+                {
+                    hint.power += Math.Max(0, m.Attack);
+                    if (cardMap.TryGetValue((int)m.Code, out var mc)) hint.field.Add(mc);
+                }
+                foreach (var st in route.EndBoard.BackRow[0])
+                    if (cardMap.TryGetValue((int)st.Code, out var sc)) hint.field.Add(sc);
+            }
+            if (route.Goal != null && route.Goal.Complete && goals != null)
+            {
+                int gi = goals.FindIndex(g => string.Equals(g.Name, route.Goal.GoalName, StringComparison.Ordinal));
+                if (gi >= 0 && matchedGoalSlots.Add(gi))
+                {
+                    hint.goal = goals[gi];
+                    hint.endboardIndex = gi;
+                }
+            }
+            foreach (var st in route.Steps)
+            {
+                if (st.ActionKind == "Pass" || st.ActionKind == "Position" || st.ActionKind == "Place") continue;
+                var cs = new EraDuelHost.ComboStep
+                {
+                    action = st.ActionKind switch
+                    {
+                        "Summon" => "Normal summon",
+                        "SpSummon" => "Special summon",
+                        "SetMonster" or "SetSpellTrap" => "Set",
+                        "Chain" => "Activate",
+                        _ => st.ActionKind
+                    }
+                };
+                if (st.CardCode != 0 && cardMap.TryGetValue((int)st.CardCode, out var sc)) cs.card = sc;
+                hint.steps.Add(cs);
+                if (st.ActionKind == "Summon" || st.ActionKind == "SpSummon") hint.summons++;
+            }
+            mapped.Add(hint);
+        }
+        return mapped;
     }
 
     private static string CalculationLabel(int percent) => $"{percent}% {CalcText("cancel")}";

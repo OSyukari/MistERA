@@ -1,6 +1,10 @@
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using MistEra.Duels.Ocg;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using UnityEngine;
 
 public sealed class OcgKaikanjuChecks : OcgConvertedCardFixture
 {
@@ -106,5 +110,38 @@ public sealed class OcgKaikanjuChecks : OcgConvertedCardFixture
         Assert.AreEqual(Female, p.SZone.Single(tc => tc != null).Code);
         Assert.IsTrue(p.MZone.All(tc => tc == null));
         Assert.IsTrue(events.Any(ev => ev.id == "duel:99616:capture" && ev.actor == 39891 && ev.recipient == Female));
+    }
+
+    [Test]
+    public void KaikanjuEventsUseStandardizedApPreviewsAndRetainedStubs()
+    {
+        var path = Path.Combine(Application.dataPath, "..", "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw", "EraKaikanju_Events.json");
+        var list = (JArray)JObject.Parse(File.ReadAllText(path))["Events"]["list"];
+        Assert.AreEqual(25, list.Count);
+        var stubs = new HashSet<string>();
+        var upgraded = new HashSet<string> { "com_sex_finger_caress_B_force", "com_sex_oral_kiss_tongue", "com_sex_P_missionary_force" };
+        foreach (var ev in list)
+        {
+            var id = (string)ev["ID"];
+            Assert.IsNotEmpty((string)ev["_comment"], id);
+            Assert.IsNotEmpty((string)ev["_comment_eraocg"], id);
+            Assert.IsEmpty(ev.SelectTokens("$..Results[?(@.Type=='ExecuteAPOnSingleChara')]"), $"{id} legacy ExecuteAPOnSingleChara");
+            foreach (var opt in ev.SelectTokens("$.events[*].options[*]"))
+            {
+                var previews = opt["apPreviews"] as JArray;
+                if (previews == null) continue;
+                var segs = (JArray)opt["apSegmentLines"];
+                foreach (var p in previews)
+                {
+                    var com = (string)p["com"];
+                    Assert.AreEqual(segs.Count * 3, (int)p["repeat"], $"{id} {com}");
+                    if (upgraded.Contains(com))
+                        Assert.IsTrue((bool?)p["ignoreRequireExisting"] == true, $"{id} {com} missing ignoreRequireExisting");
+                    if (com.StartsWith("com_eraduel_"))
+                        stubs.Add(com);
+                }
+            }
+        }
+        CollectionAssert.AreEquivalent(new[] { "com_eraduel_vore_sacrifice", "com_eraduel_semen_shower" }, stubs);
     }
 }

@@ -532,7 +532,7 @@ Debug.AddCard(97434754,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
             ("EraDuel_42502_light", 5, 6),
             ("EraDuel_42502_serve", 2, 3),
             ("EraDuel_42503_light", 5, 7),
-            ("EraDuel_42503_serve", 4, 3),
+            ("EraDuel_42503_serve", 3, 4),
             ("EraDuel_42505_light", 5, 6),
             ("EraDuel_42506_light", 5, 6),
             ("EraDuel_42506_serve", 3, 3),
@@ -546,14 +546,24 @@ Debug.AddCard(97434754,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
             var nodes = byId[id]["events"].ToArray();
             int actionIdx = Array.FindIndex(nodes, n => n["options"] != null);
             Assert.AreEqual(pre, actionIdx, id + " pre-action line count");
-            var postLines = nodes.Skip(actionIdx + 1).Where(n => !string.IsNullOrEmpty((string)n["line"])).ToArray();
+            var postNodes = nodes.Skip(actionIdx + 1).ToArray();
+            var postLines = postNodes.Where(n => !string.IsNullOrEmpty((string)n["line"])).ToArray();
             Assert.AreEqual(post, postLines.Length, id + " post-action line count");
 
-            // Unconditional post-action narration: both AP failure and continue must reach completed.
+            // Unconditional post-action narration via silent AP + portraitFromAP + FlushAPReport.
             var opts = nodes[actionIdx]["options"];
-            Assert.AreEqual("completed", (string)opts[0]["apSuccessLabel"], id + " apSuccessLabel");
-            Assert.AreEqual("completed", (string)opts[0]["apFailureLabel"], id + " apFailureLabel");
-            Assert.AreEqual("completed", (string)opts[1]["Results"][0]["arguments"][1], id + " continue target");
+            string expectedAfterAction = id == "EraDuel_42503_serve" ? "L250" : "completed";
+            Assert.IsTrue((bool?)opts[0]["apSilent"] == true, id + " apSilent");
+            Assert.AreEqual(expectedAfterAction, (string)opts[0]["apSuccessLabel"], id + " apSuccessLabel");
+            Assert.AreEqual(expectedAfterAction, (string)opts[0]["apFailureLabel"], id + " apFailureLabel");
+            Assert.AreEqual(expectedAfterAction, (string)opts[1]["Results"][0]["arguments"][1], id + " continue target");
+            if (id == "EraDuel_42503_serve")
+            {
+                var l250 = postNodes.Single(n => (string)n["label"] == "L250");
+                Assert.AreEqual("completed", (string)l250["nextEntryLabel"], id + " L250 -> completed");
+            }
+            Assert.IsTrue(postNodes.Any(n => (string)n["UISpec"]?["portraitFromAP"] == "resolve"), id + " portraitFromAP");
+            Assert.IsTrue(postNodes.Any(n => n["Results"] != null && n["Results"].Any(r => (string)r["Type"] == "FlushAPReport" && (string)r["arguments"][0] == "resolve")), id + " FlushAPReport");
 
             foreach (var n in nodes)
             {

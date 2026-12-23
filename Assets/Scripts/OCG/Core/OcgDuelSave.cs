@@ -77,5 +77,6 @@ namespace MistEra.Duels.Ocg
         public string opponentName;
         public string firstModule, secondModule;
         public Dictionary<int, string> art;
+        public string[] seatGoalsJson;      // optional serialized OcgGoal[] JSON per seat
     }
 }

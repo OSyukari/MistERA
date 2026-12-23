@@ -11,6 +11,29 @@ function s.initial_effect(c)
 	e:SetTarget(s.replace)
 	e:SetOperation(function(e,tp) e:GetHandler():RemoveOverlayCard(tp,1,1,REASON_EFFECT+REASON_REPLACE) end)
 	c:RegisterEffect(e)
+	-- JP 59701 L416-470: End Phase recurring swarm torment on all Seedbed Monster Cards in both S&T zones.
+	local ep=Effect.CreateEffect(c)
+	ep:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	ep:SetCode(EVENT_PHASE+PHASE_END)
+	ep:SetRange(LOCATION_MZONE)
+	ep:SetCountLimit(1)
+	ep:SetOperation(s.endPhase)
+	c:RegisterEffect(ep)
+end
+function s.tier(c)
+	local n=c:GetOverlayCount()
+	if n>=20 then return 4 elseif n>=15 then return 3 elseif n>=10 then return 2 elseif n>=5 then return 1 else return 0 end
+end
+function s.szSeedbed(tc) return Era.IsSeedbed(tc) and tc:GetOriginalType()&TYPE_MONSTER~=0 end
+function s.endPhase(e,tp)
+	local c=e:GetHandler()
+	local tier=s.tier(c)
+	for _,side in ipairs({{LOCATION_SZONE,0},{0,LOCATION_SZONE}}) do
+		local g=Duel.GetMatchingGroup(s.szSeedbed,tp,side[1],side[2],nil)
+		for tc in aux.Next(g) do
+			Era.Trigger(c,"swarm_endPhase",tc,tier)
+		end
+	end
 end
 function s.cost(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
@@ -35,7 +58,7 @@ function s.equip(e,tp)
 	local tc=c:GetBattleTarget()
 	if tc and tc:IsLocation(LOCATION_GRAVE) and c:IsRelateToEffect(e) and T.equip(c,tp,tc,c) then
 		Era.MarkSeedbed(tc)
-		Era.Trigger(c,"swarm_bind",tc,15*c:GetOverlayCount())
+		Era.Trigger(c,"swarm_bind",tc,s.tier(c))
 	end
 end
 function s.mat(tc) return Era.IsSeedbed(tc) and tc:GetOriginalType()&TYPE_MONSTER~=0 and tc:IsAbleToGraveAsCost() end

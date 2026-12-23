@@ -29,7 +29,7 @@ source:RegisterEffect(e)
 ";
 
     static OcgPlayerBoard[] Play(string setup, uint[] actions, string notices = "", string verify = null,
-        int sensitivity = 0, bool attack = false, bool synchro = false, uint blocked = 0)
+        int sensitivity = 0, bool attack = false, bool synchro = false, uint blocked = 0, int? expectedFrame = null)
     {
         string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
         OcgLibrary.InitializeDefault(Path.Combine(root, "Data"));
@@ -72,6 +72,8 @@ source:RegisterEffect(e)
                             Assert.AreEqual(1, args[2]);
                             Assert.AreEqual(args[0], args[4]);
                             Assert.AreEqual(key.EndsWith("seedbed_copy") ? 1 : 0, args[3]);
+                            if (expectedFrame.HasValue)
+                                Assert.AreEqual(expectedFrame.Value, args.Count > 5 ? args[5] : 0, key + " frame");
                         }
                     }
                     else if (OcgPrompt.IsPrompt(duel.Buffer[i]))
@@ -129,20 +131,20 @@ source:RegisterEffect(e)
     [Test] public static void TailEquipsAndLocksMaterials()
     {
         Play("m(46986414) h(39550)", new uint[] {39550}, "duel:39550:tail_fit",
-            "assert(not Duel.GetFieldCard(0,LOCATION_MZONE,0):IsCanBeFusionMaterial())");
+            "assert(not Duel.GetFieldCard(0,LOCATION_MZONE,0):IsCanBeFusionMaterial())", expectedFrame:0);
     }
 
     [Test] public static void TailLocksBelowSensitivityThree()
     {
         Play("m(46986414) h(39550)", new uint[] {39550}, "duel:39550:tail_fit",
-            "assert(not Duel.GetFieldCard(0,LOCATION_MZONE,0):IsCanBeFusionMaterial())", sensitivity:2);
+            "assert(not Duel.GetFieldCard(0,LOCATION_MZONE,0):IsCanBeFusionMaterial())", sensitivity:2, expectedFrame:0);
     }
 
     [Test] public static void TailExemptsSensitivityThreeOrHigher()
     {
         foreach (int level in new[] { 3, 4 })
         Play("m(46986414) h(39550)", new uint[] {39550}, "duel:39550:tail_fit",
-            "assert(Duel.GetFieldCard(0,LOCATION_MZONE,0):IsCanBeFusionMaterial())", sensitivity:level);
+            "assert(Duel.GetFieldCard(0,LOCATION_MZONE,0):IsCanBeFusionMaterial())", sensitivity:level, expectedFrame:2);
     }
 
     [Test] public static void TailExemptsGusto()
@@ -153,7 +155,7 @@ e:SetType(EFFECT_TYPE_SINGLE)
 e:SetCode(EFFECT_ADD_SETCODE)
 e:SetValue(SET_GUSTO)
 tc:RegisterEffect(e)", new uint[] {39550}, "duel:39550:tail_fit",
-            "assert(Duel.GetFieldCard(0,LOCATION_MZONE,0):IsCanBeFusionMaterial())");
+            "assert(Duel.GetFieldCard(0,LOCATION_MZONE,0):IsCanBeFusionMaterial())", expectedFrame:2);
     }
 
     [Test] public static void TailRevivesThenReleasesAndCopiesLevel()

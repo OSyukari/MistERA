@@ -1148,7 +1148,7 @@ public abstract partial class scr_Menu_DuelCanvas
     private void PersistDeck(System.Action operation)
     {
         try { operation(); }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
+        catch (Exception ex) when (PlayerFileName.IsFileError(ex))
         {
             Debug.LogWarning("Deck preset write failed: " + ex.Message);
             if (CopyNameOpen) SetBuilderLabel(BuilderCanvas.infoSection.nameNoticeLabel, BuilderText("failed"), null);

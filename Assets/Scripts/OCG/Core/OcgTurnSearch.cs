@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 
@@ -25,6 +26,8 @@ namespace MistEra.Duels.Ocg
         public int MaxDepth = 60;
         public int NodeBudget = 3000;
         public int MaxPromptsPerStep = 300;
+        public bool UseDisruptionProbe = true;
+        public int ProbeShortlist = 6;
         public IReadOnlyList<OcgGoal> Goals;
 
         sealed class Node
@@ -39,6 +42,7 @@ namespace MistEra.Duels.Ocg
         struct Outcome
         {
             public double Score;
+            public ulong BoardFp;
             public bool Terminal, Dead;
             public ulong Key;
             public byte[] Prompt;
@@ -69,11 +73,13 @@ namespace MistEra.Duels.Ocg
                 OcgReply bestReply = default;
                 int nodes = 0;
                 double bestScore = double.MinValue;
+                var candidates = new List<(Node parent, byte[] parentSnap, OcgReply reply, double score, double hintAcc, ulong boardFp)>();
+                var seenBoards = new Dictionary<ulong, int>();
                 var options = new List<OcgReply>();
 
                 for (int depth = 0; depth < MaxDepth && frontier.Count > 0; depth++)
                 {
-                    var children = new List<(Node parent, OcgReply reply, double score, double hintAcc)>();
+                    var children = new List<(Node parent, OcgReply reply, double score, double rankScore, double hintAcc)>();
                     bool outOfBudget = false;
                     foreach (var node in frontier)
                     {
@@ -86,7 +92,9 @@ namespace MistEra.Duels.Ocg
                         {
                             if (nodes >= NodeBudget || clock.ElapsedMilliseconds > timeLimitMs) { outOfBudget = true; break; }
                             nodes++;
-                            double hintAcc = node.HintAccum + OcgGoalEvaluator.ActionHintBonus(prompt, options[i], Goals);
+                            double hintAdd = OcgGoalEvaluator.ActionHintBonus(prompt, options[i], Goals);
+                            double hintAcc = hintAdd < 0 ? node.HintAccum + hintAdd : Math.Min(220.0, node.HintAccum + hintAdd);
+                            double expandBias = (depth < 3 ? OcgPlanner.SearchExpansionBias(prompt, options[i]) : 0.0) + (hintAdd < 0 ? hintAdd : hintAdd * 0.4);
                             duel.LoadSnapshot(node.Snapshot);
                             var r = Advance(duel, options[i], me, turn, announceCodes, null, hintAcc);
                             if (r.Dead || !seen.Add(r.Key)) continue;
@@ -97,16 +105,28 @@ namespace MistEra.Duels.Ocg
                                 bestSnapshot = node.Snapshot;
                                 bestReply = options[i];
                             }
-                            if (!r.Terminal) children.Add((node, options[i], r.Score, hintAcc));
+                            if (UseDisruptionProbe && Math.Abs(r.Score) < 1e6)
+                            {
+                                if (!seenBoards.TryGetValue(r.BoardFp, out int idx))
+                                {
+                                    seenBoards[r.BoardFp] = candidates.Count;
+                                    candidates.Add((node, node.Snapshot, options[i], r.Score, hintAcc, r.BoardFp));
+                                }
+                                else if (r.Score > candidates[idx].score)
+                                {
+                                    candidates[idx] = (node, node.Snapshot, options[i], r.Score, hintAcc, r.BoardFp);
+                                }
+                            }
+                            if (!r.Terminal) children.Add((node, options[i], r.Score, r.Score + expandBias, hintAcc));
                         }
                         if (outOfBudget) break;
                     }
                     if (outOfBudget || children.Count == 0) break;
-                    children.Sort((a, b) => b.score.CompareTo(a.score));
+                    children.Sort((a, b) => b.rankScore.CompareTo(a.rankScore));
                     var next = new List<Node>();
                     for (int i = 0; i < children.Count && next.Count < Width; i++)
                     {
-                        var (parent, reply, _, hintAcc) = children[i];
+                        var (parent, reply, _, _, hintAcc) = children[i];
                         if (parent.Snapshot == null) continue;
                         duel.LoadSnapshot(parent.Snapshot);
                         var steps = new List<(byte[], OcgReply)> { (parent.Prompt, reply) };
@@ -119,6 +139,35 @@ namespace MistEra.Duels.Ocg
                     frontier = next;
                 }
                 if (bestParent == null) return null;
+
+                // Phase 2: Re-rank top distinct candidate endboards using real opponent-turn disruption probe.
+                // Only probe when planning from Main Phase IdleCommand (never on mid-chain / Battle / SelectCard replans).
+                prompt.Parse(root.Prompt, 0);
+                bool isMainIdle = prompt.Kind == OcgPromptKind.IdleCommand;
+                if (UseDisruptionProbe && isMainIdle && ProbeShortlist > 0 && candidates.Count > 1 && Math.Abs(bestScore) < 1e6 && clock.ElapsedMilliseconds < timeLimitMs)
+                {
+                    candidates.Sort((a, b) => b.score.CompareTo(a.score));
+                    int limit = Math.Min(candidates.Count, ProbeShortlist);
+                    double probedBest = double.MinValue;
+                    for (int i = 0; i < limit; i++)
+                    {
+                        if (clock.ElapsedMilliseconds > timeLimitMs) break;
+                        var c = candidates[i];
+                        duel.LoadSnapshot(c.parentSnap);
+                        var rep = Advance(duel, c.reply, me, turn, announceCodes, null, c.hintAcc);
+                        if (rep.Dead) continue;
+                        var probe = OcgDisruptionProbe.Evaluate(duel, me, rep.Prompt, announceCodes, 120);
+                        double total = rep.Score + probe.ScoreBonus;
+                        if (total > probedBest)
+                        {
+                            probedBest = total;
+                            bestScore = total;
+                            bestParent = c.parent;
+                            bestSnapshot = c.parentSnap;
+                            bestReply = c.reply;
+                        }
+                    }
+                }
 
                 // Path: every leg from the root to bestParent, then the best option's leg (replayed to collect its steps).
                 var legs = new List<Node>();
@@ -180,7 +229,7 @@ namespace MistEra.Duels.Ocg
                 {
                     var options = OcgPlanner.Options(preview, 0);
                     if (options.Count >= 2 && retries == 0) return Stop(duel, me, last, false, hintAcc);
-                    r = options.Count == 1 && retries == 0 ? options[0] : OcgSimpleBot.Choose(preview, retries, 0, announceCodes);
+                    r = options.Count == 1 && retries == 0 ? options[0] : OcgPlanner.ChooseSmartFallback(preview, retries, 0, announceCodes, Goals);
                     steps?.Add((last, r));
                 }
                 else if (preview.Kind == OcgPromptKind.StageAsk) r = preview.Choose(preview.BotDefault);
@@ -194,8 +243,9 @@ namespace MistEra.Duels.Ocg
         Outcome Stop(OcgDuel duel, int me, byte[] stopPrompt, bool terminal, double hintAcc)
         {
             double score = OcgPlanner.EvaluateBoard(duel, me, board, Goals, hintAcc, out _).Total;
-            ulong key = board.Fingerprint() ^ (stopPrompt != null ? Hash(stopPrompt) : 0x9e3779b97f4a7c15UL);
-            return new Outcome { Score = score, Terminal = terminal, Key = key, Prompt = stopPrompt };
+            ulong fp = board.Fingerprint();
+            ulong key = fp ^ (stopPrompt != null ? Hash(stopPrompt) : 0x9e3779b97f4a7c15UL);
+            return new Outcome { Score = score, BoardFp = fp, Terminal = terminal, Key = key, Prompt = stopPrompt };
         }
 
         static bool AnyForced(OcgPrompt p)

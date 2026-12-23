@@ -648,49 +648,73 @@ public class scr_System_Serializer : MonoBehaviour
 
     //Dictionary<string, object> ID_Library;
 
-    public void SavePresetJSON(Character_Trainable obj)
+    public bool SavePresetJSON(Character_Trainable obj)
     {
-        string serialized_chara = JsonConvert.SerializeObject(obj, UtilityEX.SerializerSettings);
-        FileInfo filepath = new System.IO.FileInfo($"{PresetPath}/{obj.FirstName}_{(obj.MiddleName.Length < 1 ? "" : $"{obj.MiddleName}_")}{obj.LastName}.json");
-
+        string json = JsonConvert.SerializeObject(obj, UtilityEX.SerializerSettings);
+        Character_SerializableBase preset;
         if (scr_System_CentralControl.current.isSafeMode)
         {
-            var chara = JsonConvert.DeserializeObject<Character_SerializableSafe>(serialized_chara, UtilityEX.SerializerSettings);
-            chara.Template = obj.Template as CharaSafeTemplate;
-            chara.playable = true;
-            chara.baseID = filepath.Name;
-            serialized_chara = JsonConvert.SerializeObject(chara, UtilityEX.SerializerSettings);
-
-            MasterList.Character_Bases.SetChara(chara);
-
-           // var template2 = new CharaSafeTemplate();
-            //var template = new CharaSerializableTemplate_Safe();
-            //template.baseID = filepath.Name;
-            //template.Template = obj.Template as CharaSafeTemplate;
-            MasterList.Character_Bases.SetTemplateSafe(filepath.Name, obj.Template as CharaSafeTemplate);
+            var safe = JsonConvert.DeserializeObject<Character_SerializableSafe>(json, UtilityEX.SerializerSettings);
+            safe.Template = obj.Template as CharaSafeTemplate;
+            preset = safe;
         }
         else
         {
-            var chara = JsonConvert.DeserializeObject<Character_SerializableTrainable>(serialized_chara, UtilityEX.SerializerSettings);
-            chara.Template = obj.Template as CharaTrainableTemplate;
-            chara.playable = true;
-            chara.baseID = filepath.Name;
-            serialized_chara = JsonConvert.SerializeObject(chara, UtilityEX.SerializerSettings);
-
-            scr_System_Serializer.current.MasterList.Character_Bases.SetChara(chara);
-
-            //var template = new chara
-            //var template = new CharaSerializableTemplate_Trainable();
-            //template.baseID = filepath.Name;
-            //template.Template = obj.Template as CharaTrainableTemplate;
-            //scr_System_Serializer.current.MasterList.Character_Bases.SetTemplate(template);
-            MasterList.Character_Bases.SetTemplate(filepath.Name, obj.Template as CharaTrainableTemplate);
+            var trainable = JsonConvert.DeserializeObject<Character_SerializableTrainable>(json, UtilityEX.SerializerSettings);
+            trainable.Template = obj.Template as CharaTrainableTemplate;
+            preset = trainable;
         }
 
+        if (!TryWritePreset(PresetPath, preset, obj.FirstName, obj.MiddleName, obj.LastName)) return false;
 
-        filepath.Directory.Create();
-        File.WriteAllText(filepath.FullName, serialized_chara);
+        var index = MasterList.Character_Bases;
+        index.SetChara(preset);
+        if (preset is Character_SerializableSafe savedSafe)
+            index.SetTemplateSafe(preset.baseID, savedSafe.Template);
+        else
+            index.SetTemplate(preset.baseID, ((Character_SerializableTrainable)preset).Template);
+        return true;
+    }
 
+    static string PresetFileName(string directory, string first, string middle, string last)
+    {
+        string stem = first + "_" + (string.IsNullOrEmpty(middle) ? "" : middle + "_") + last;
+        if (PlayerFileName.ValidJsonStem(stem) && stem.Length <= PlayerFileName.MaxStemLength(directory)) return stem + ".json";
+
+        // Legacy stems always contain an underscore. Keep generated IDs in a separate namespace.
+        string names = JsonConvert.SerializeObject(new[] { first, middle, last });
+        using (var hash = System.Security.Cryptography.SHA256.Create())
+            return "Preset-" + BitConverter.ToString(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(names))).Replace("-", "") + ".json";
+    }
+
+    static bool TryWritePreset(string directory, Character_SerializableBase preset, string first, string middle, string last)
+    {
+        preset.playable = true;
+        preset.baseID = PresetFileName(directory, first, middle, last);
+        string json = JsonConvert.SerializeObject(preset, UtilityEX.SerializerSettings);
+        try
+        {
+            if (preset.baseID.Length - 5 > PlayerFileName.MaxStemLength(directory)) throw new PathTooLongException();
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, preset.baseID);
+            string temp = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".tmp");
+            try
+            {
+                File.WriteAllText(temp, json);
+                if (File.Exists(path)) File.Replace(temp, path, null);
+                else File.Move(temp, path);
+                return true;
+            }
+            finally
+            {
+                if (File.Exists(temp)) File.Delete(temp);
+            }
+        }
+        catch (Exception ex) when (PlayerFileName.IsFileError(ex))
+        {
+            Debug.LogWarning($"Could not save character preset: {ex.Message}");
+            return false;
+        }
     }
 
     protected void LoadCharactersFoldersJSON()
