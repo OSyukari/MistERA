@@ -41,6 +41,14 @@ function c59655.initial_effect(c)
 	e2:SetTarget(c59655.eptg)
 	e2:SetOperation(c59655.epop)
 	c:RegisterEffect(e2)
+	--G1: End Phase reaction (JP L297-307 / BAD_ASS_EROTEXT 2)
+	local e3=Effect.CreateEffect(c)
+	e3:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e3:SetCode(EVENT_PHASE+PHASE_END)
+	e3:SetRange(LOCATION_MZONE)
+	e3:SetCountLimit(1)
+	e3:SetOperation(c59655.reactop)
+	c:RegisterEffect(e3)
 end
 function c59655.ovfilter(c,tp,sc)
 	return c:IsFaceup() and c:IsSetCard(SET_DIABELL) and not Era.IsGoblin(c)
@@ -65,6 +73,8 @@ function c59655.spop(e,tp,eg,ep,ev,re,r,rp)
 		c:CompleteProcedure()
 		Era.AddXyzMaterial(c,tp,1)
 		Era.SetStoredCharacter(c,c,fcode,fowner)
+		--G1: alt-Xyz summon (JP L195 / BAD_ASS_EROTEXT 0)
+		Era.Trigger(c,"summon",c)
 	end
 end
 function c59655.tgcon(e,tp,eg,ep,ev,re,r,rp)
@@ -86,7 +96,7 @@ function c59655.tgop(e,tp,eg,ep,ev,re,r,rp)
 	local tc=Duel.GetFirstTarget()
 	if tc and tc:IsRelateToEffect(e) and Duel.SendtoGrave(tc,REASON_EFFECT)>0 and c:IsRelateToEffect(e) and c:IsFaceup() then
 		Era.AddXyzMaterial(c,tp,1)
-		Era.Trigger(c,"attach",c,0,Era.GoblinDoer(tp,c))
+		--G1: JP ERB Effect 1 (L199-206) has no EROTIC_MOVE; non-ERB trigger trimmed.
 	end
 end
 function c59655.ssfilter(c)
@@ -104,4 +114,8 @@ function c59655.epop(e,tp,eg,ep,ev,re,r,rp)
 		Era.AddXyzMaterial(c,tp,1)
 		Era.Trigger(c,"attach",c,1,Era.GoblinDoer(tp,c))
 	end
+end
+function c59655.reactop(e,tp,eg,ep,ev,re,r,rp)
+	local c=e:GetHandler()
+	Era.Trigger(c,"reaction",c)
 end

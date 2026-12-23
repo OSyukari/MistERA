@@ -426,8 +426,11 @@ public class EraEventChecks
         }
     }
 
-    [TestCase("66676:levelTwo", "pride", "L157,L158", "L155", "resolve")]
+    [TestCase("66676:summon", "pride", "L157,L158", "L155", "resolve")]
+    [TestCase("66676:synchro", "pride", "L183,L184", "L181", "resolve")]
     [TestCase("79653:rope", "reins", "L182", "L180", "start_185")]
+    [TestCase("79653:shield", "pride", "L216", "L214", "start_218")]
+    [TestCase("79653:reaction", "pride", "L282", "L280", "start_284")]
     public void GoblinPrideBranchesRejoinBeforeTheSameAction(string key, string branch,
         string alternate, string original, string resume)
     {
@@ -967,6 +970,9 @@ public class EraEventChecks
     [TestCase(APKojoMode.Always, true, "last failure", 2)]
     [TestCase(APKojoMode.None, true, "last failure", -1)]
     public void APBlockPairsOneCheckWithItsOwnDialogue(APKojoMode mode, bool pass, string expected, int speaker)
+        => WithAPReportingFixture((_, _) => CheckAPBlock(mode, pass, expected, speaker));
+
+    static void WithAPReportingFixture(Action<GameObject, Character_Trainable> check)
     {
         var host = new GameObject("AP reporting fixture");
         host.SetActive(false);
@@ -987,7 +993,7 @@ public class EraEventChecks
             typeof(Character_Trainable).GetField("referenceID", InstanceFields).SetValue(player, 0);
             typeof(scr_System_CampaignManager).GetField("Index_referenceID", InstanceFields)
                 .SetValue(scr_System_CampaignManager.current, new Dictionary<int, Character_Trainable> { [0] = player });
-            CheckAPBlock(mode, pass, expected, speaker);
+            check(host, player);
         }
         finally
         {
@@ -998,6 +1004,131 @@ public class EraEventChecks
             UnityEngine.Object.DestroyImmediate(player);
             UnityEngine.Object.DestroyImmediate(host);
         }
+    }
+
+    [Test]
+    public void APSilentKeepsQueuedPortraitAndFlushesOnlyTheCurrentReportOnce()
+    {
+        WithAPReportingFixture((host, player) =>
+        {
+            var priorTime = scr_System_Time.current;
+            var priorSerializer = scr_System_Serializer.current;
+            var other = ScriptableObject.CreateInstance<Character_Trainable>();
+            try
+            {
+                scr_System_Time.current = host.AddComponent<scr_System_Time>();
+                scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+                scr_System_Serializer.current.MasterList = new MasterList();
+                var races = scr_System_Serializer.current.MasterList.humanoid_Races;
+                ((List<Humanoid_Race>)typeof(Humanoid_Race_Index).GetField("list", InstanceFields).GetValue(races))
+                    .Add(new Humanoid_Race { ID = "humanRace_human" });
+                races.RegisterAllID(new List<string>());
+                typeof(Character_Trainable).GetField("referenceID", InstanceFields).SetValue(other, 42);
+                foreach (var actor in new[] { player, other })
+                {
+                    actor.SetDuelPresentation(0, null);
+                    actor.Body = new Character_Body();
+                    typeof(Character_Body).GetField("owner", InstanceFields).SetValue(actor.Body, actor);
+                    var part = new BodyPart_Instance();
+                    typeof(BodyPart_Instance).GetField("basePointer", InstanceFields).SetValue(part, new BodyPart_Base());
+                    typeof(Character_Body).GetField("body", InstanceFields).SetValue(actor.Body,
+                        new List<BodyPart_Instance> { part });
+                    typeof(Character_Trainable).GetField("_actorKeywords", InstanceFields)
+                        .SetValue(actor, new List<string> { "actor_" + actor.RefID });
+                }
+                CheckSilentAP(player, other);
+            }
+            finally
+            {
+                scr_System_Time.current = priorTime;
+                scr_System_Serializer.current = priorSerializer;
+                UnityEngine.Object.DestroyImmediate(other);
+            }
+        });
+    }
+
+    static void CheckSilentAP(Character_Trainable player, Character_Trainable other)
+    {
+        var ev = new EventInstance(player, "", "", immediateInit: false)
+            { silent = true, SilentSink = new ExpeditionSilentRunner.Sink() };
+        ev.Targets["speaker"] = new List<Character_Trainable> { other };
+        var option = JObject.Parse(@"{'apSilent':true,'apKojoMode':'SuccessOnly'}")
+            .ToObject<global::Event.EventEntry.Options>();
+        Assert.IsTrue(option.apSilent);
+        Assert.IsFalse(new global::Event.EventEntry.Options().apSilent);
+        var authored = JObject.Parse(@"{'portraitRefKey':'speaker','portraitFromAP':'executeA','selfTags':['smile']}")
+            .ToObject<UISpec>();
+        var flush = JObject.Parse(@"{'Type':'FlushAPReport','arguments':['executeA']}")
+            .ToObject<global::Event.EventEntry.Executor>();
+        var original = ev.message;
+        var type = typeof(EventInstance);
+        void Run(string pose, bool swap, bool interrupted = false)
+        {
+            type.GetMethod("BeginSilentAP", InstanceFields).Invoke(ev, new object[] { "executeA", 0 });
+            option.apLogOncePerBlock = true;
+            type.GetMethod("BeginAPReport", InstanceFields).Invoke(ev, new object[] { option, interrupted ? 2 : 0 });
+            var command = new COM_Sex { comTags = { "sex" }, portraitTags = { pose } };
+            var ap = new ActionPackage_Sex { requestAccepted = true, executeSuccessful = true };
+            typeof(ActionPackage).GetField("targetCOMCache", InstanceFields).SetValue(ap, command);
+            var ep = new EvaluationPackage(swap ? other : player, swap ? player : other, command, ap);
+            typeof(EvaluationPackage).GetField("response", InstanceFields).SetValue(ep, Memory_Response.Success);
+            ap.ListEP.Add(ep);
+            ((List<KojoCollector>)typeof(ActionPackage).GetField("ResultKojo", InstanceFields).GetValue(ap))
+                .Add(new KojoCollector { collect = new MessageCollect_KojoEntry { message = pose } });
+            type.GetMethod("CaptureAPPortraits", InstanceFields).Invoke(ev, new object[] { ap });
+            var report = type.GetField("apReport", InstanceFields).GetValue(ev);
+            report.GetType().GetMethod("Record", InstanceFields).Invoke(report, new object[] { ap, new List<int>() });
+            ev.message.exp.AddExperience(0, "experience_sex_C_climax", 3);
+            if (interrupted) type.GetMethod("FlushAPSegment", InstanceFields).Invoke(ev, null);
+            else type.GetMethod("FinishAPReport", InstanceFields).Invoke(ev, new object[] { false });
+            type.GetMethod("EndSilentAP", InstanceFields).Invoke(ev, null);
+            Assert.AreSame(original, ev.message);
+            Assert.AreEqual(0, original.MessageCount);
+            Assert.IsEmpty(ev.SilentSink.Tooltips);
+        }
+        UISpec QueueLine()
+        {
+            var spec = ev.CurrentUISpec.Overwrite(authored).Clone();
+            EventLineSnapshot.Take(ev, "", "", spec);
+            return spec;
+        }
+
+        CollectionAssert.AreEqual(new[] { "smile" }, QueueLine().SelfTags);
+        Run("poseA", false);
+        var first = QueueLine();
+        Run("poseB", true);
+        var second = QueueLine();
+        CollectionAssert.IsSubsetOf(new[] { "sex", "receiver", "poseA", "smile" }, first.SelfTags);
+        CollectionAssert.IsSubsetOf(new[] { "actor_0", "doer", "poseA" }, first.TargetTags);
+        CollectionAssert.IsSubsetOf(new[] { "actor_0", "doer", "poseA" }, first.TargetTags);
+        CollectionAssert.DoesNotContain(first.SelfTags, "poseB");
+        CollectionAssert.IsSubsetOf(new[] { "sex", "doer", "poseB", "smile" }, second.SelfTags);
+        CollectionAssert.DoesNotContain(second.SelfTags, "poseA");
+        CollectionAssert.AreEqual(new[] { "smile" }, authored.SelfTags);
+        Assert.IsTrue(EventUtility.Execute(ev, flush));
+        Assert.IsTrue(EventUtility.Execute(ev, flush));
+        typeof(ExpeditionSilentRunner.Sink).GetMethod("FlushExperience", InstanceFields).Invoke(ev.SilentSink, null);
+        Assert.AreEqual(2, ev.SilentSink.Tooltips.Count);
+        CollectionAssert.Contains(ev.SilentSink.Tooltips, "poseB");
+        Assert.IsTrue(ev.SilentSink.Tooltips.Any(line => line.Contains("+3")));
+        CollectionAssert.Contains(QueueLine().SelfTags, "poseB");
+
+        ev.SilentSink.Tooltips.Clear();
+        Run("first segment", false, interrupted: true);
+        type.GetMethod("InterruptAPReport", InstanceFields).Invoke(ev, null);
+        Assert.IsEmpty(ev.SilentSink.Tooltips);
+        Assert.IsTrue(EventUtility.Execute(ev, flush));
+        CollectionAssert.Contains(ev.SilentSink.Tooltips, "first segment");
+
+        // Re-enter the same branch with no valid preview. The real option path must
+        // replace the prior record even when it never obtains an executable AP.
+        type.GetField("currentEvent", InstanceFields).SetValue(ev, new global::Event());
+        type.GetField("currentEntry", InstanceFields).SetValue(ev,
+            new global::Event.EventEntry.EventEntry_Branch { label = "executeA" });
+        option.apSuccessLabel = "unused";
+        Assert.IsFalse(EventUtility.Execute(ev, option));
+        CollectionAssert.AreEqual(new[] { "smile" }, QueueLine().SelfTags);
+        CollectionAssert.Contains(first.SelfTags, "poseA");
     }
 
     static void CheckAPBlock(APKojoMode mode, bool pass, string expected, int speaker)
@@ -5051,7 +5182,7 @@ public class EraEventChecks
                     or "EraDuel_59771_intercept" or "EraDuel_99550_wind"
                     or "EraDuel_79680_sugar_control" or "EraDuel_79682_sugar_defense"
                     or "EraDuel_99680_sugar_nomaterial" or "EraDuel_99682_sugar_noattack"
-                    or "EraDuel_79530_pulsate")
+                    or "EraDuel_79530_pulsate" or "EraDuel_59650_summon")
                     Assert.AreEqual(0, apCalls, id);
                 else Assert.GreaterOrEqual(apCalls, 1, $"{id} missing ExecuteAPOnSingleChara");
             }

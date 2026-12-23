@@ -295,3 +295,57 @@ public partial class EvaluationPackage
         }
     }
 }
+
+/// <summary>
+/// Composite sex COM that executes a sequence of real underlying COMs (e.g. V, A, and forced oral penetration)
+/// in one event package so each penetration uses actual organ interactions, anatomy checks, and climax handling.
+/// </summary>
+[Serializable]
+public sealed class COM_SexPackage : COM_Sex
+{
+    public List<string> subCommands = new List<string>();
+    public int minRepeatPerSubCommand = 30;
+    public bool requireDoerClimax = true;
+    public bool clearClimaxDebuffBetweenSteps = true;
+
+    public static void ClearPostClimaxDebuff(Character_Trainable actor)
+    {
+        var stats = actor?.Stats;
+        if (stats == null) return;
+        stats.Climaxing?.SeveritySet(0f);
+        stats.FindStatusByExactID("chara_status_sexual_climax_after")?.SeveritySet(0f);
+    }
+
+    public bool HasAnyValidSubCommand(List<string> tooltip, List<Character_Trainable> doers,
+        List<Character_Trainable> receivers, out bool hardlock, int actorCountMult = 1,
+        I_IsJobGiver jobFaction = null, ActionPackage p = null)
+    {
+        hardlock = true;
+        if (subCommands == null || subCommands.Count == 0) return false;
+        var ser = scr_System_Serializer.current;
+        if (ser == null) return false;
+        for (int i = 0; i < subCommands.Count; i++)
+        {
+            var sub = ser.GetByNameOrID_COM(subCommands[i]);
+            if (sub?.requirements?.requirement == null) continue;
+            var tip = tooltip;
+            if (sub.requirements.requirement.Validate(ref tip, doers, receivers, out bool subHardlock, null, actorCountMult, jobFaction, p))
+            {
+                hardlock = subHardlock;
+                return true;
+            }
+            if (!subHardlock) hardlock = false;
+        }
+        return false;
+    }
+
+    protected override bool ValidateCondition(List<string> tooltip, List<Character_Trainable> doers,
+        List<Character_Trainable> receivers, COM com, out bool hardlock, COM_Variant variant = null,
+        int actorCountMult = 1, I_IsJobGiver jobFaction = null, ActionPackage p = null)
+    {
+        hardlock = true;
+        return doers?.Count == 1 && receivers?.Count == 1
+            && HasAnyValidSubCommand(tooltip, doers, receivers, out hardlock, actorCountMult, jobFaction, p)
+            && base.ValidateCondition(tooltip, doers, receivers, com, out hardlock, variant, actorCountMult, jobFaction, p);
+    }
+}

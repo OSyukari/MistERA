@@ -90,9 +90,13 @@ function c39651.recop(e,tp,eg,ep,ev,re,r,rp)
 	if #fg>0 then
 		Duel.Recover(tp,#fg*400,REASON_EFFECT)
 		local gobCount=Duel.GetMatchingGroupCount(function(c) return c:IsFaceup() and Era.IsGoblin(c) end,tp,LOCATION_MZONE,0,nil)
+		-- G1: L223-224 opening prints once per heal activation; skipOpening frame bit (1) suppresses repeats on heal_master and subsequent targets.
+		local first=true
 		for tc in aux.Next(fg) do
-			Era.Trigger(e:GetHandler(),"heal",tc,gobCount)
-			Era.Trigger(e:GetHandler(),"heal_master",tc,300)
+			local frame=first and 0 or 1
+			Era.Trigger(e:GetHandler(),"heal",tc,gobCount,nil,tp,frame)
+			Era.Trigger(e:GetHandler(),"heal_master",tc,300,nil,tp,1)
+			first=false
 		end
 	end
 end

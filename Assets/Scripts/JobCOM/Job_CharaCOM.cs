@@ -34,6 +34,19 @@ public class Job_CharaCOM : Job
     /// Used for serializer. DO NOT CALL THIS MANUALLY!!!!
     /// </summary>
     public Job_CharaCOM():base() { }
+
+    // Injection registers the current AP before its opening description is evaluated.
+    public bool HasPreviousCommandForDescription(ActionPackage current, string id, int doer, int receiver)
+    {
+        foreach (var previous in packages_previous)
+        {
+            if (previous == current || !previous.Ticked || !previous.executeSuccessful) continue;
+            if (previous.targetCOM?.ID == id && previous.DoerRefs.Contains(doer) && previous.ReceiverRefs.Contains(receiver))
+                return true;
+        }
+        return false;
+    }
+
     public Job_CharaCOM(int charaRefID) : base()
     {
         this.charaRefID = charaRefID;

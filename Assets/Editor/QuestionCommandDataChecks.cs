@@ -83,19 +83,35 @@ public class QuestionCommandDataChecks
                     Assert.AreEqual(file == Night, option.apPreviews.Single().forceAccept);
                 }
             }
-            string token = "$" + q.storeKey + "_alias$";
-            var lines = entries.Values.OfType<Line>().Where(l => l.line.Contains(token)).ToList();
-            Assert.IsNotEmpty(lines);
-            foreach (string alias in q.commandAliases.Values.Append("generic"))
+            var bind = typeof(QuestionCommandResolver).GetMethod("Bind",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            foreach (var group in q.commandGroups.Where(g => !string.IsNullOrEmpty(g.commandRoute)))
+            foreach (var com in QuestionCommandResolver.Candidates(group, commands))
             {
-                Assert.IsTrue(q.commandPortraitTags.ContainsKey(alias));
-                foreach (var line in lines)
+                var option = (Event.EventEntry.Options)bind.Invoke(null,
+                    new object[] { q, group, com, group.doer, group.receiver, false });
+                Assert.AreEqual(com.ID, option.apPreviews.Single().com);
+                var root = com.IsUpgrade ? com.upgradeFrom : com.ID;
+                if (!q.commandAliases.TryGetValue(root, out var alias)) alias = "generic";
+                Assert.AreEqual(alias, QuestionCommandResolver.NarrationAlias(q, com));
+                if (!group.template.RunsAP)
                 {
-                    var key = line.line.Split('|').Last().Replace(token, alias);
-                    Assert.IsNotNull(zh[key], key);
-                    Assert.IsNotNull(localization["en-us"][key], key);
+                    Assert.AreEqual("lube_gate", option.apSuccessLabel);
+                    var route = typeof(Event.EventEntry.Options).GetField("commandRoute",
+                        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                    Assert.AreEqual(alias + "_go", route.GetValue(option), com.ID);
+                    var go = (Branch)entries[alias + "_go"];
+                    Assert.AreEqual((alias == "generic" ? "act" : alias) + "_s1", go.options[0].apSuccessLabel);
                 }
+                else if (alias != "generic")
+                    Assert.AreEqual(q == main ? alias + "_s1" : alias, option.apSuccessLabel, com.ID);
             }
+        }
+        foreach (var line in entries.Values.OfType<Line>().Where(l => !string.IsNullOrEmpty(l.line)))
+        {
+            var key = line.line.Split('|').Last();
+            Assert.IsNotNull(zh[key], key);
+            Assert.IsNotNull(localization["en-us"][key], key);
         }
     }
 
@@ -105,14 +121,22 @@ public class QuestionCommandDataChecks
     {
         var entries = Entries(file);
         EventAPPreview Stage(string label) => ((Branch)entries[label]).options.First().apPreviews.Single();
-        var stages = new[] { Stage("act_s2_ap"), Stage("act_s3_ap"), Stage("act_climax_ap") };
-        CollectionAssert.AreEqual(new[] { 2, 3, 60 }, stages.Select(p => p.repeat));
-        Assert.IsTrue(stages.All(p => p.forceAccept && p.autoUndress && p.comKey == key && string.IsNullOrEmpty(p.com)));
-        Assert.AreEqual(finish, stages.Last().requiredClimax);
-        Assert.IsTrue(stages.Last().allowUpgrade);
-
         var index = Commands();
         var main = (Question)entries["act_select"];
+        foreach (var stem in main.commandAliases.Values.Append("act"))
+        {
+            var stages = new[] { Stage(stem + "_s2_ap"), Stage(stem + "_s3_ap"), Stage(stem + "_climax_ap") };
+            CollectionAssert.AreEqual(new[] { 2, 3, 60 }, stages.Select(p => p.repeat));
+            Assert.IsTrue(stages.All(p => p.forceAccept && p.autoUndress && p.comKey == key && string.IsNullOrEmpty(p.com)));
+            Assert.AreEqual(finish, stages.Last().requiredClimax);
+            Assert.IsTrue(stages.Last().allowUpgrade);
+            foreach (var suffix in new[] { "_s1", "_s2", "_s3", "_climax" })
+            {
+                var line = (Line)entries[stem + suffix];
+                if (stem == "act") Assert.IsEmpty(line.line);
+                else StringAssert.EndsWith("_" + stem + suffix, line.line);
+            }
+        }
         QuestionCommandGroup For(string id) => main.commandGroups.Single(g =>
             QuestionCommandResolver.Candidates(g, index).Any(com => com.ID == id));
         if (file == Shared)
@@ -133,7 +157,7 @@ public class QuestionCommandDataChecks
         {
             Assert.AreEqual("lube_gate", main.onSelected);
             Assert.AreNotEqual(main.storeKey, ((Question)entries["lube_q"]).storeKey);
-            Assert.AreEqual(key, Stage("act_go").comKey);
+            Assert.AreEqual(key, Stage("generic_go").comKey);
             string Kind(string id) => For(id).template.Results.Single(r => r.arguments[0] == "assault_lube_kind").arguments[1];
             Assert.AreEqual("own_V", Kind("com_sex_P_cowgirl"));
             Assert.AreEqual("own_A", Kind("com_sex_P_cowgirl_A"));

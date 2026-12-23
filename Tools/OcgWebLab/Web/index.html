@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MistEra · OCG Web Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">OCG CORE</span>
+      <h1>MistEra OCG Web Lab</h1>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="duel">Duel &amp; Live Bot</button>
+      <button class="tab" data-tab="deck">Deck Editor &amp; Opening Calc</button>
+      <button class="tab" data-tab="goals">Endboard Editor</button>
+    </nav>
+    <div class="top-actions">
+      <label class="inline-field">
+        Session
+        <select id="sessionSelect"><option value="">(None)</option></select>
+      </label>
+      <button id="refreshSessionsBtn" class="btn small">↻</button>
+      <select id="langSelect" aria-label="Language">
+        <option value="zh-cn">中文</option>
+        <option value="en-us">English</option>
+      </select>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- ==================== TAB 1: DUEL & LIVE BOT ==================== -->
+  <main id="tab-duel" class="tab-panel active">
+    <section class="setup-bar card-panel">
+      <div class="setup-row">
+        <label>Seat 1 Deck <select id="setupDeck0"></select></label>
+        <label>Seat 1 Role
+          <select id="setupMode0">
+            <option value="human">Player (Human)</option>
+            <option value="agent">Agent (API)</option>
+            <option value="bot:medium">AI (Medium)</option>
+            <option value="bot:easy">AI (Easy)</option>
+            <option value="bot:simple">AI (Simple)</option>
+            <option value="bot:passive">AI (Passive)</option>
+          </select>
+        </label>
+        <label>Seat 2 Deck <select id="setupDeck1"></select></label>
+        <label>Seat 2 Role
+          <select id="setupMode1">
+            <option value="bot:medium" selected>AI (Medium)</option>
+            <option value="bot:easy">AI (Easy)</option>
+            <option value="bot:simple">AI (Simple)</option>
+            <option value="bot:passive">AI (Passive)</option>
+            <option value="human">Player (Human)</option>
+            <option value="agent">Agent (API)</option>
+          </select>
+        </label>
+        <label>First
+          <select id="setupFirst">
+            <option value="0">Seat 1</option>
+            <option value="1">Seat 2</option>
+            <option value="-1">Random</option>
+          </select>
+        </label>
+        <label>Seed <input id="setupSeed" type="number" placeholder="Random" style="width:90px"></label>
+        <label class="chk"><input id="setupPaused" type="checkbox"> Start Paused</label>
+        <label class="chk"><input id="setupDark" type="checkbox"> Dark</label>
+        <button id="startDuelBtn" class="btn primary">Start Match</button>
+      </div>
+    </section>
+
+    <section class="duel-toolbar card-panel" id="duelToolbar" hidden>
+      <div class="toolbar-left">
+        <span id="duelTurnBadge" class="pill">Turn 1 · Main 1</span>
+        <span id="duelStatusBadge" class="pill muted">Ready</span>
+        <button id="pauseBtn" class="btn warn">⏸ Pause</button>
+        <button id="stepBtn" class="btn">⏭ Step AI</button>
+        <button id="rewindBtn" class="btn">↶ Undo</button>
+        <label class="inline-field">Delay
+          <select id="stepDelaySelect">
+            <option value="0">0ms (Instant)</option>
+            <option value="200" selected>200ms</option>
+            <option value="500">500ms</option>
+          </select>
+        </label>
+      </div>
+      <div class="toolbar-right">
+        <button id="inMatchCalcBtn" class="btn primary">⚡ Calculate Steps / Bot Compare</button>
+      </div>
+    </section>
+
+    <div class="duel-grid canvas-duel-layout">
+      <!-- Left Column: Card Info / Inspector (matches Canvas_Duel left cardInfo column) -->
+      <aside class="left-col card-panel">
+        <div class="section-head">
+          <strong>Card Inspector</strong>
+          <span id="inspectorCode" class="muted"></span>
+        </div>
+        <div id="inspectorPreview" class="inspector-preview"></div>
+        <div id="cardInspector" class="inspector-body muted">Hover or click any card on the field, hand, or piles to inspect its stats and effect text.</div>
+      </aside>
+
+      <!-- Center Column: Canvas_Duel 7x5 Master Rule Field -->
+      <section class="board-col">
+        <!-- Top Plate (Seat 2 / Opponent) -->
+        <div class="duel-plate" id="seatBar1">
+          <div class="plate-main">
+            <div class="plate-top">
+              <span id="turnDot1" class="turn-dot" hidden>● TURN</span>
+              <strong id="seat1Name">Seat 2</strong>
+              <span id="seat1Counts" class="muted"></span>
+            </div>
+            <div class="lp-track">
+              <div id="seat1LpFill" class="lp-fill" style="width:100%"></div>
+              <span id="seat1Lp" class="lp-text">LP 8000</span>
+            </div>
+          </div>
+          <div class="seat-controls">
+            <label>Role
+              <select id="hotswap1" class="hotswap-select">
+                <option value="human">Player (Human)</option>
+                <option value="agent">Agent (API)</option>
+                <option value="bot:medium">AI (Medium)</option>
+                <option value="bot:easy">AI (Easy)</option>
+                <option value="bot:simple">AI (Simple)</option>
+                <option value="bot:passive">AI (Passive)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Opponent Hand -->
+        <div id="hand1" class="hand-strip opp-hand"></div>
+
+        <!-- 7-Column x 5-Row Yu-Gi-Oh! Master Rule Mat (exact Canvas_Duel geometry) -->
+        <div class="field-mat">
+          <!-- Row 1: Opp Deck | Opp S/T 5..1 | Opp Extra -->
+          <div class="mat-row" id="rowOppBack"></div>
+          <!-- Row 2: Opp GY | Opp M 5..1 | Opp Field -->
+          <div class="mat-row" id="rowOppFront"></div>
+          <!-- Row 3: Opp Banish | (blank) | EMZ L | Chain/Phase | EMZ R | (blank) | Player Banish -->
+          <div class="mat-row shared-row" id="rowShared"></div>
+          <!-- Row 4: Player Field | Player M 1..5 | Player GY -->
+          <div class="mat-row" id="rowPlayerFront"></div>
+          <!-- Row 5: Player Extra | Player S/T 1..5 | Player Deck -->
+          <div class="mat-row" id="rowPlayerBack"></div>
+        </div>
+
+        <!-- Player Hand -->
+        <div id="hand0" class="hand-strip player-hand"></div>
+
+        <!-- Bottom Plate (Seat 1 / Player) -->
+        <div class="duel-plate" id="seatBar0">
+          <div class="plate-main">
+            <div class="plate-top">
+              <span id="turnDot0" class="turn-dot" hidden>● TURN</span>
+              <strong id="seat0Name">Seat 1</strong>
+              <span id="seat0Counts" class="muted"></span>
+            </div>
+            <div class="lp-track">
+              <div id="seat0LpFill" class="lp-fill" style="width:100%"></div>
+              <span id="seat0Lp" class="lp-text">LP 8000</span>
+            </div>
+          </div>
+          <div class="seat-controls">
+            <label>Role
+              <select id="hotswap0" class="hotswap-select">
+                <option value="human">Player (Human)</option>
+                <option value="agent">Agent (API)</option>
+                <option value="bot:medium">AI (Medium)</option>
+                <option value="bot:easy">AI (Easy)</option>
+                <option value="bot:simple">AI (Simple)</option>
+                <option value="bot:passive">AI (Passive)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Prompt Action Bar -->
+        <section id="promptBox" class="prompt-box card-panel">
+          <div class="prompt-header">
+            <strong id="promptTitle">Start a match or select an active session</strong>
+            <span id="promptMeta" class="muted"></span>
+          </div>
+          <div id="promptActions" class="prompt-actions"></div>
+        </section>
+      </section>
+
+      <!-- Right Column: Duel Log + Bot Calc (matches Canvas_Duel historyColumn) -->
+      <aside class="side-col">
+        <div class="side-tabs">
+          <button class="stab active" data-stab="log">Duel Log</button>
+          <button class="stab" data-stab="calc">Bot Calc</button>
+        </div>
+        <div id="stab-log" class="stab-panel active">
+          <div id="duelLog" class="log-list"></div>
+        </div>
+        <div id="stab-calc" class="stab-panel">
+          <div id="inMatchCalcOut" class="calc-out muted">Click "Calculate Steps / Bot Compare" to inspect the bot's top choices and endboard routes from the current board state.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 2: DECK EDITOR & OPENING CALC ==================== -->
+  <main id="tab-deck" class="tab-panel">
+    <section class="card-panel setup-row">
+      <label>Deck <select id="editDeckSelect"></select></label>
+      <label>Name <input id="editDeckName" type="text" style="width:180px"></label>
+      <label>Ruleset
+        <select id="editDeckRuleset">
+          <option value="MasterRule">MasterRule (OCG)</option>
+          <option value="NoRules">NoRules (ERAOCG)</option>
+        </select>
+      </label>
+      <button id="saveDeckCustomBtn" class="btn primary">Save to Custom</button>
+      <button id="saveDeckPresetBtn" class="btn warn">Save to Preset</button>
+      <button id="importYdkBtn" class="btn">Import YDK</button>
+      <button id="exportYdkBtn" class="btn">Export YDK</button>
+    </section>
+
+    <div class="deck-grid">
+      <!-- Card Pool -->
+      <section class="card-panel deck-col">
+        <h3>Card Pool (OCG + ERAOCG)</h3>
+        <div class="search-row">
+          <input id="poolSearch" type="search" placeholder="Search name, ID, tag, text...">
+          <select id="poolType">
+            <option value="">All</option>
+            <option value="monster">Monster</option>
+            <option value="spell">Spell</option>
+            <option value="trap">Trap</option>
+            <option value="extra">Extra</option>
+          </select>
+          <select id="poolEra">
+            <option value="">OCG + ERA</option>
+            <option value="false">OCG Only</option>
+            <option value="true">E.R.A Only</option>
+          </select>
+        </div>
+        <div id="poolResults" class="card-list"></div>
+      </section>
+
+      <!-- Current Deck Lists -->
+      <section class="card-panel deck-col">
+        <h3>Main Deck (<span id="mainCountLbl">0</span>) <span class="muted">· Click card to add to Test Hand</span></h3>
+        <div id="deckMainList" class="card-list compact"></div>
+        <h3>Extra Deck (<span id="extraCountLbl">0</span>)</h3>
+        <div id="deckExtraList" class="card-list compact"></div>
+        <h3>Side Deck (<span id="sideCountLbl">0</span>)</h3>
+        <div id="deckSideList" class="card-list compact"></div>
+      </section>
+
+      <!-- Test Hand & Opening Calculator -->
+      <section class="card-panel deck-col">
+        <h3>Test Hand &amp; Opening Combo Calculator</h3>
+        <div class="setup-row">
+          <button id="drawHandBtn" class="btn">Draw 5</button>
+          <button id="clearHandBtn" class="btn">Clear</button>
+          <label>Turn
+            <select id="calcTurnSelect">
+              <option value="1">Turn 1</option>
+              <option value="2">Turn 2</option>
+            </select>
+          </label>
+          <label>Budget <input id="calcBudgetInput" type="number" value="1500" style="width:75px"></label>
+        </div>
+        <div id="testHandChips" class="chip-list"></div>
+        <div class="setup-row">
+          <button id="calcOpeningBtn" class="btn primary">⚡ Calculate Opening Combos</button>
+          <button id="playTestHandBtn" class="btn">▶ Play Hand in Duel</button>
+        </div>
+        <div id="openingCalcOut" class="calc-out muted">Select a deck and hand, then click Calculate.</div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 3: ENDBOARD EDITOR ==================== -->
+  <main id="tab-goals" class="tab-panel">
+    <section class="card-panel setup-row">
+      <label>Deck <select id="goalDeckSelect"></select></label>
+      <button id="newGoalBtn" class="btn primary">+ New Endboard Goal</button>
+      <button id="saveGoalsCustomBtn" class="btn primary">Save Deck to Custom</button>
+      <button id="saveGoalsPresetBtn" class="btn warn">Save Deck to Preset</button>
+    </section>
+
+    <div class="goals-grid">
+      <section class="card-panel">
+        <h3>Saved Endboard Goals</h3>
+        <div id="goalsList" class="goal-list"></div>
+      </section>
+
+      <section class="card-panel" id="goalEditorPane">
+        <h3>Goal Details</h3>
+        <div class="setup-row">
+          <label>Name <input id="goalNameInput" type="text" style="width:200px"></label>
+          <label class="chk"><input id="goalActiveChk" type="checkbox" checked> Active</label>
+          <label class="chk"><input id="goalMirrorChk" type="checkbox" checked> Mirror EMZ</label>
+          <label>Max Summons <input id="goalMaxSummons" type="number" placeholder="Any" style="width:80px"></label>
+          <button id="deleteGoalBtn" class="btn danger">Delete Goal</button>
+        </div>
+
+        <h4>Board Requirements (Target Endboard)</h4>
+        <div class="setup-row">
+          <select id="reqCardSelect"></select>
+          <select id="reqZoneSelect">
+            <option value="Monster">Monster</option>
+            <option value="BackRow">BackRow</option>
+            <option value="Hand">Hand</option>
+            <option value="Graveyard">Graveyard</option>
+            <option value="Banished">Banished</option>
+            <option value="Attached">Attached (Overlay/Equip)</option>
+          </select>
+          <input id="reqColInput" type="number" value="-1" min="-1" max="6" title="Column (-1=Any, 0-4=Main, 5-6=EMZ/Field)" style="width:65px">
+          <select id="reqPosSelect">
+            <option value="Any">Any Pos</option>
+            <option value="FaceUp">Face-Up</option>
+            <option value="FaceDown">Face-Down</option>
+            <option value="Attack">Attack</option>
+            <option value="Defense">Defense</option>
+          </select>
+          <input id="reqCountInput" type="number" value="1" min="1" max="3" style="width:55px">
+          <input id="reqHostInput" type="number" value="0" placeholder="Host ID" title="Host Card ID for Attached" style="width:95px">
+          <label class="chk"><input id="reqOppChk" type="checkbox"> Opp</label>
+          <button id="addReqBtn" class="btn">+ Add Req</button>
+        </div>
+        <div id="reqList" class="item-list"></div>
+
+        <h4>Action Hints (Step Guidance for Bot Search)</h4>
+        <div class="setup-row">
+          <select id="hintCardSelect"></select>
+          <select id="hintKindSelect">
+            <option value="Activate">Activate</option>
+            <option value="SpSummon">SpSummon</option>
+            <option value="Summon">Summon</option>
+            <option value="Set">Set</option>
+            <option value="Select">Select Target</option>
+          </select>
+          <input id="hintTargetInput" type="number" value="0" placeholder="Target Card ID" style="width:120px">
+          <input id="hintDescInput" type="number" value="0" placeholder="Desc ID (opt)" style="width:110px">
+          <button id="addHintBtn" class="btn">+ Add Hint</button>
+        </div>
+        <div id="hintList" class="item-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pile Modal -->
+  <dialog id="pileDialog">
+    <div class="dialog-header">
+      <strong id="pileDialogTitle">Pile</strong>
+      <button id="pileDialogClose" class="btn small">×</button>
+    </div>
+    <div id="pileDialogBody" class="pile-grid"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

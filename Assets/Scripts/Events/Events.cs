@@ -841,7 +841,7 @@ public class Event : I_SerializationCallbackReceiver
             [JsonIgnore] public bool isCommand, commandReverse, commandPreparation, commandSelectionOnly;
             [JsonIgnore] public string commandFolder, commandName, commandStoreKey, commandDoer, commandReceiver;
             [JsonIgnore] public COM selectedCOM;
-            [JsonIgnore] internal string commandAlias;
+            [JsonIgnore] internal string commandAlias, commandRoute;
             [JsonIgnore] internal List<string> commandTags;
             public string option = "";
             /// <summary>
@@ -902,6 +902,8 @@ public class Event : I_SerializationCallbackReceiver
             public string[] apSegmentLines;
             // Null inherits the trigger's defaults. Each selected option is one reporting block.
             public bool? apLogOncePerBlock;
+            /// <summary>Retain this option's AP output and participant portraits under the entry label.</summary>
+            public bool apSilent;
             public APKojoMode? apKojoMode;
             internal bool LogOnce(EventTrigger trigger) => apLogOncePerBlock ?? (trigger == EventTrigger.OnDuelEffect);
             internal APKojoMode KojoMode(EventTrigger trigger) => apKojoMode ??
@@ -2058,7 +2060,10 @@ public class Event : I_SerializationCallbackReceiver
             /// [string targetKey, ...] <br/>
             /// Calls PermissionService.FullRecoverStaminaAndEnergy for every resolved character across all argument keys.
             /// </summary>
-            RecoverStaminaAndEnergy
+            RecoverStaminaAndEnergy,
+
+            /// <summary>[entry label] Publish a silent AP's output once, keeping its portrait context.</summary>
+            FlushAPReport
 
         }
     }

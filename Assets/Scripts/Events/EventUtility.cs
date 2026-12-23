@@ -14,6 +14,18 @@ public class EventLineSnapshot
     /// <summary>copy of Targets[UISpec.PortraitRefKey]; null when the key was missing</summary>
     public List<Character_Trainable> portraitTargets;
 
+    public static EventLineSnapshot Take(EventInstance owner, string rawLine, string rawTooltip, UISpec spec)
+    {
+        var snap = Take(owner, rawLine, rawTooltip, spec.PortraitRefKey);
+        if (!string.IsNullOrEmpty(spec.PortraitFromAP))
+        {
+            var actor = spec.PortraitRefKey == "self" ? owner.Self :
+                snap.portraitTargets?.Count == 1 ? snap.portraitTargets[0] : null;
+            owner.ApplyAPPortrait(spec, actor);
+        }
+        return snap;
+    }
+
     public static EventLineSnapshot Take(EventInstance owner, string rawLine, string rawTooltip, string portraitRefKey)
     {
         var snap = new EventLineSnapshot();
@@ -1640,7 +1652,7 @@ public static class EventUtility
 
         foreach(var i in block.Results) Execute(owner, i);
 
-        if (snap != null) parsed = EventLineSnapshot.Take(owner, block.line, block.tooltip, snap.PortraitRefKey);
+        if (snap != null) parsed = EventLineSnapshot.Take(owner, block.line, block.tooltip, snap);
         if (parsed != null)
         {
             EraDuelTiming.LineReady(owner);
@@ -1675,9 +1687,7 @@ public static class EventUtility
         var options = QuestionCommandResolver.Resolve(owner, query);
         foreach (var op in options)
         {
-            if (!query.commandAliases.TryGetValue(op.selectedCOM.ID, out op.commandAlias))
-                op.commandAlias = "generic";
-            else if (string.IsNullOrEmpty(op.option) && !string.IsNullOrEmpty(query.commandLabelPrefix))
+            if (query.commandAliases.ContainsKey(op.selectedCOM.ID) && string.IsNullOrEmpty(op.option) && !string.IsNullOrEmpty(query.commandLabelPrefix))
             {
                 string label = query.commandLabelPrefix + op.commandAlias;
                 if (LocalizeDictionary.HasKey(label)) op.option = label;
@@ -1708,6 +1718,8 @@ public static class EventUtility
         values[key + "_doer"] = new List<string> { op.commandDoer };
         values[key + "_receiver"] = new List<string> { op.commandReceiver ?? "" };
         values[key + "_alias"] = new List<string> { op.commandAlias };
+        if (op.commandSelectionOnly && !string.IsNullOrEmpty(op.commandRoute))
+            values[key + "_label"] = new List<string> { op.commandRoute };
         values[key + "_name"] = new List<string> { op.commandName };
         values[key + "_tags"] = op.commandTags == null ? new List<string>() : new List<string>(op.commandTags);
     }
@@ -1860,9 +1872,18 @@ public static class EventUtility
             var isvalid = CanSelectOption(owner, p, optionalStatCost: true);
             if (!isvalid && p.RunsAP && isValid(p, owner))
             {
+                // An earlier blocked alternative must not replace the running option's record.
+                if (p.apSilent && owner.repeatingOption != null && owner.repeatingOption != p) continue;
+                int interruptedSegment = owner.repeatingOption == p ? owner.nextSegment : 0;
                 if (owner.repeatingOption == p) owner.InterruptAPReport();
                 string blockReason = PreviewBlockReason(owner, p, optionalStatCost: true);
-                LogBranchAPFailure(owner, p, blockReason);
+                if (p.apSilent && !owner.EntryResultsSilentActive)
+                {
+                    owner.BeginSilentAP(owner.CurrentEntryLabel ?? "", interruptedSegment);
+                    try { LogBranchAPFailure(owner, p, blockReason); }
+                    finally { owner.EndSilentAP(); }
+                }
+                else LogBranchAPFailure(owner, p, blockReason);
             }
             var executedd = isvalid && Execute(owner, p, sendNotify: false, optionalStatCost: true);
             if (executedd)
@@ -2677,6 +2698,7 @@ public static class EventUtility
         var desc = new DescriptionCollector(dimLine, owner.RelevantActors);
         desc.message_excludeRelated = dimLine;
         owner.message.AddMessage_After(desc, owner.Self?.CurrentRoom);
+        if (owner.CapturingAP) return;
         if (owner.silent)
         {
             owner.SilentSink?.Capture(owner.message);
@@ -2744,23 +2766,29 @@ public static class EventUtility
         {
             if (segments > 0 && !owner.EntryResultsSilentActive && owner.silent && !string.IsNullOrEmpty(line))
                 owner.SilentSink?.AddLine(UtilityEX.ParseEventEntry(owner, line));
-            owner.BeginAPReport(ops, segments);
+            bool retain = ops.apSilent && !owner.EntryResultsSilentActive;
+            if (retain) owner.BeginSilentAP(owner.CurrentEntryLabel ?? "", segment);
             bool performed;
             string failureReason;
             try
             {
+                owner.BeginAPReport(ops, segments);
                 performed = ExecuteOptionAP(owner, ops, optionalStatCost, out failureReason);
+                if (owner.apReport?.Batch == true && performed && segment + 1 < segments)
+                    owner.FlushAPSegment(); // Milestones stay at the segment that earned them.
+                else
+                    owner.FinishAPReport(segments > 0);
+                if (!performed && optionalStatCost) LogBranchAPFailure(owner, ops, failureReason);
             }
             catch
             {
                 owner.InterruptAPReport();
                 throw;
             }
-            if (owner.apReport?.Batch == true && performed && segment + 1 < segments)
-                owner.FlushAPSegment(); // Milestones stay at the segment that earned them.
-            else
-                owner.FinishAPReport(segments > 0);
-            if (!performed && optionalStatCost) LogBranchAPFailure(owner, ops, failureReason);
+            finally
+            {
+                if (retain) owner.EndSilentAP();
+            }
             var label = performed ? ops.apSuccessLabel : ops.apFailureLabel;
             if (performed && segment + 1 < segments)
             {
@@ -2772,7 +2800,7 @@ public static class EventUtility
             else owner.LoadNext(label: label);
         }
 
-        if (snap != null) parsed = EventLineSnapshot.Take(owner, line, ops.tooltip, snap.PortraitRefKey);
+        if (snap != null) parsed = EventLineSnapshot.Take(owner, line, ops.tooltip, snap);
 
         if (segments == 0 && !owner.EntryResultsSilentActive && owner.silent && ops.line != "") owner.SilentSink?.AddLine(UtilityEX.ParseEventEntry(owner, ops.line));
         if (continue_notify && owner.canRun)
@@ -2809,11 +2837,60 @@ public static class EventUtility
             string resolvedObjName = string.IsNullOrEmpty(config.objectName)
                 ? ""
                 : LocalizeDictionary.QueryThenParse(UtilityEX.ParseEventEntry(owner, config.objectName));
+            string resolvedComId = ResolveCommandID(owner, config);
+            if (scr_System_Serializer.current?.GetByNameOrID_COM(resolvedComId) is COM_SexPackage pkg
+                && pkg.subCommands != null && pkg.subCommands.Count > 0)
+            {
+                bool anyOk = false;
+                List<string> subFailures = null;
+                int subRepeat = Math.Max(repeat, pkg.minRepeatPerSubCommand);
+                string subReqClimax = untilClimax ? config.requiredClimax : (pkg.requireDoerClimax ? config.doer : null);
+                bool subUntilClimax = !string.IsNullOrEmpty(subReqClimax);
+                int segmentCount = option.apSegmentLines?.Length ?? 0;
+                for (int s = 0; s < pkg.subCommands.Count; s++)
+                {
+                    string subId = pkg.subCommands[s];
+                    if (string.IsNullOrEmpty(subId)) continue;
+                    if (s > 0)
+                    {
+                        owner.FinishAPReport(segmentCount > 0);
+                        owner.BeginAPReport(option, segmentCount);
+                        if (pkg.clearClimaxDebuffBetweenSteps)
+                        {
+                            if (TryResolveExecTargets(owner, config.doer, out var dList) && dList != null)
+                                for (int di = 0; di < dList.Count; di++) COM_SexPackage.ClearPostClimaxDebuff(dList[di]);
+                            if (!string.IsNullOrEmpty(config.receiver) && config.receiver != "none"
+                                && TryResolveExecTargets(owner, config.receiver, out var rList) && rList != null)
+                                for (int ri = 0; ri < rList.Count; ri++) COM_SexPackage.ClearPostClimaxDebuff(rList[ri]);
+                        }
+                    }
+                    var subExec = new Event.EventEntry.Executor
+                    {
+                        Type = subUntilClimax ? Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax
+                            : Event.EventEntry.ExecutionType.ExecuteAPOnSingleChara,
+                        arguments = new List<string> { config.doer, config.receiver, subId, subRepeat.ToString() },
+                        stopAtFirstClimax = !subUntilClimax,
+                        birthVolume = config.volume,
+                        birthObjectName = resolvedObjName
+                    };
+                    if (subUntilClimax) subExec.arguments.Add(subReqClimax);
+                    subExec.arguments.Add(config.ignoreStatCost.ToString());
+                    subExec.arguments.Add(config.forceAccept.ToString());
+                    subExec.arguments.Add(OptionAPPermissions(option, config));
+                    string subCaptured = "";
+                    bool subOk = ExecuteAPOnSingleChara(owner, subExec, resolveInEvent: true, requesterRefOverride: PreviewRequesterRef(owner, option, config), optionalStatCost: optionalStatCost, onFailure: r => subCaptured = r, autoUndress: config.autoUndress, ignoreRequireExisting: ap.IgnoreRequireExisting, allowUpgrade: config.allowUpgrade);
+                    if (subOk) anyOk = true;
+                    else if (!string.IsNullOrEmpty(subCaptured))
+                        (subFailures ??= new List<string>()).Add(subId + ": " + subCaptured);
+                }
+                failureReason = anyOk || subFailures == null ? "" : string.Join("; ", subFailures);
+                return anyOk;
+            }
             var exec = new Event.EventEntry.Executor
             {
                 Type = untilClimax ? Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax
                     : Event.EventEntry.ExecutionType.ExecuteAPOnSingleChara,
-                arguments = new List<string> { config.doer, config.receiver, ResolveCommandID(owner, config), repeat.ToString() },
+                arguments = new List<string> { config.doer, config.receiver, resolvedComId, repeat.ToString() },
                 stopAtFirstClimax = option.apSegmentLines != null,
                 birthVolume = config.volume,
                 birthObjectName = resolvedObjName
@@ -2977,6 +3054,19 @@ public static class EventUtility
 
     /// <summary>ExecuteAPOnSingleChara / EventAPPreview permission modes (default "none": normal permission rules).</summary>
     public const string PermissionModeGrant = "grant", PermissionModeSkip = "skip", PermissionModeRequest = "request";
+    static bool UsesCommandNarration(string eventID) =>
+        eventID == "simplified_sex" || eventID == SleepSexUtility.EventID_NightAssaultSex;
+
+    internal static void LogCommandBegin(string eventID, ActionPackage ap, MessageCollect output)
+    {
+        if (ap.requestAccepted && UsesCommandNarration(eventID)) ap.LogMessage_Begin(output);
+    }
+
+    internal static void LogCommandEnd(ActionPackage ap, MessageCollect output, bool finalRound, bool climaxed)
+    {
+        if (ap.executeSuccessful && (finalRound || climaxed)) ap.LogMessage_After(output);
+    }
+
     /// <summary> ExecuteAPOnSingleChara output: kojo + EXP (default) / kojo only (EXP still granted, not shown) / kojo + EXP + the DC result line </summary>
     public const string OutputModeFull = "full", OutputModeKojoOnly = "kojoOnly", OutputModeWithCheck = "withCheck";
 
@@ -3154,7 +3244,7 @@ public static class EventUtility
                     ? $"[Unimplemented Duel AP] {comArg} ({actors}) [{ctx}]"
                     : $"[Duel AP Fallback] {comArg} ({actors}) failed: {reason} [{ctx}]";
                 notice = FormatAPFailureLine(notice);
-                owner.duelLine?.Invoke(notice);
+                owner.ReportAPNotice(notice);
                 if (!owner.EntryResultsSilentActive && owner.message != null)
                 {
                     var desc = new DescriptionCollector(notice, owner.RelevantActors);
@@ -3249,7 +3339,7 @@ public static class EventUtility
         var collector = owner.EntryResultsSilentActive ? owner.message
             : new MessageCollect(true) { accumulateExperience = true, PlayerDuel = owner.playerDuel };
         // kojoOnly: this call's EXP is granted but neither shown nor fed to a batch / the event's EXP summary
-        if (!owner.EntryResultsSilentActive) collector.exp.numericSink = showExp ? owner.APExperienceBatch : null;
+        if (!owner.EntryResultsSilentActive) collector.exp.numericSink = showExp && !owner.CapturingAP ? owner.APExperienceBatch : null;
         if (showExp || owner.EntryResultsSilentActive) owner.TrackExperience(collector.exp);
         var participantRefs = participants.Select(c => c.RefID).ToList();
         var doerRefs = doers.Select(c => c.RefID).ToList();
@@ -3261,6 +3351,7 @@ public static class EventUtility
         // the result kojo of the last package run (repeats / until-climax iterations replace it): added to the collector
         // before the single selective flush in finally, which prints checks -> before -> kojo -> exp -> kojo_after -> after
         var report = resolveInEvent ? owner.apReport : null;
+        bool narrateCommand = resolveInEvent && !owner.EntryResultsSilentActive && UsesCommandNarration(owner.CurrentEventID);
         List<KojoCollector> lastKojo = null;
         DescriptionCollector lastCheck = null;
         bool succeeded = false;
@@ -3417,7 +3508,7 @@ public static class EventUtility
                     }
                     injected++;
                     bool injectedOk = job.InjectPackageAndExecute(ap, roundCollector);
-                    // the event path never runs PackageBegin: a fit act writes its begin narration here
+                    // Fit narration describes the equipment after injection.
                     if (injectedOk && isFitEvent) ap.LogMessage_Begin(roundCollector);
                     if (!owner.EntryResultsSilentActive)
                     {
@@ -3427,6 +3518,7 @@ public static class EventUtility
                         collector.MergeSections(roundCollector, mergeMask, clear: true);
                     }
                     if (!injectedOk) { onFailure?.Invoke("package injection failed"); return false; }
+                    if (owner.CapturingAP) owner.CaptureAPPortraits(ap);
                     // the result kojo and optional DC check of the latest accepted round are attached before the single selective flush
                     if (report != null) report.Record(ap, participantRefs);
                     else lastKojo = new List<KojoCollector>(ap.ResultKojo);
@@ -3446,6 +3538,15 @@ public static class EventUtility
                     // return value of a second check (which also reports lingering blockage as true).
                     using (EraDuelTiming.Measure(EraDuelTiming.Phase.Climax))
                         foreach (var actor in participants) actor.Body.CheckClimax(collector);
+                    // Accumulated EXP skips the usual closing description. Its conditions rely on
+                    // this round's flags, which disposing the event act below will clear.
+                    if (narrateCommand)
+                    {
+                        bool climaxed = false;
+                        foreach (var actor in participants)
+                            if (actor.Body.ClimaxOccurrenceCount != occurrences[actor]) { climaxed = true; break; }
+                        LogCommandEnd(ap, collector, iteration + 1 == maxIteration, climaxed);
+                    }
                 }
                 finally
                 {
@@ -3503,11 +3604,10 @@ public static class EventUtility
                 if (report != null) collector.FilterAPKojo(report.Mode == APKojoMode.None);
                 // Option APs register all collected sections onto owner.message without auto-flushing;
                 // the following event entry decides which sections to flush (e.g. DC on success, AC on failure).
-                if (succeeded)
-                {
-                    if (lastCheck != null) collector.AddMessage_Results(lastCheck);
-                    if (lastKojo != null) foreach (var kol in lastKojo) collector.AddKojo(kol);
-                }
+                if (succeeded && lastCheck != null) collector.AddMessage_Results(lastCheck);
+                // An accepted command can finish rounds without meeting the event's climax requirement.
+                if (lastKojo != null && (succeeded || (narrateCommand && completedIterations > 0)))
+                    foreach (var kol in lastKojo) collector.AddKojo(kol);
                 if (!owner.EntryResultsSilentActive)
                     owner.message.MergeSections(collector, MessageCollectSections.All, clear: true);
             }
@@ -3592,6 +3692,10 @@ public static class EventUtility
             case Event.EventEntry.ExecutionType.BeginAPExperienceBatch:
                 if (exec.arguments.Count != 0) return false;
                 owner.BeginAPExperienceBatch();
+                return true;
+            case Event.EventEntry.ExecutionType.FlushAPReport:
+                if (exec.arguments.Count != 1 || string.IsNullOrEmpty(exec.arguments[0])) return false;
+                owner.FlushAPReport(exec.arguments[0]);
                 return true;
             case Event.EventEntry.ExecutionType.EndAPExperienceBatch:
                 return exec.arguments.Count == 0 && owner.EndAPExperienceBatch();

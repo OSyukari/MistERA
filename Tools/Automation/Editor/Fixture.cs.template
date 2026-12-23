@@ -12,7 +12,7 @@ namespace MistEraAutomation
 {
     public static class Fixture
     {
-        const string Root = @"E:\UnityProjects\MistEra_workspace";
+        const string Root = Entry.Root;
         static bool loading;
         static bool loadedStart, statCase;
 
@@ -193,13 +193,14 @@ namespace MistEraAutomation
 
         static string Source(string id)
         {
-            if (!Application.isPlaying || !Application.isBatchMode ||
-                !string.Equals(Path.GetFullPath(Application.dataPath), Root + @"\Project\Assets", StringComparison.OrdinalIgnoreCase) ||
-                Application.companyName != "MistEraAutomation" || Application.productName != "Phase2")
+            Entry.RequireWorker();
+            if (!Application.isPlaying)
                 throw new InvalidOperationException("Expected isolated Play Mode");
             if (!Regex.IsMatch(id ?? "", @"\A[a-zA-Z0-9_-]{1,64}\z"))
                 throw new ArgumentException("Use a short alphanumeric fixture identifier");
             Plain(Root);
+            Plain(Entry.Worker);
+            Plain(Entry.Project);
             Plain(Root + @"\Fixtures");
             return Root + @"\Fixtures\Scenario-" + id + ".json";
         }
@@ -234,8 +235,7 @@ namespace MistEraAutomation
             string dir = run;
             if (browser)
             {
-                Plain(Root + @"\Project");
-                dir = Root + @"\Project\Save";
+                dir = Path.Combine(Entry.Project, "Save");
                 Directory.CreateDirectory(dir);
                 Plain(dir);
             }
@@ -272,10 +272,9 @@ namespace MistEraAutomation
             if (!Guid.TryParseExact(runId, "N", out _)) throw new InvalidDataException("Invalid run");
             var name = $"Validation_{parts[1]}_{runId.Substring(0, 10)}.json";
             Plain(Root + @"\Validation");
-            Plain(Root + @"\Project");
-            Plain(Root + @"\Project\Save");
+            Plain(Path.Combine(Entry.Project, "Save"));
             var export = Path.Combine(Root, "Validation", name);
-            var browser = Path.Combine(Root, "Project", "Save", name);
+            var browser = Path.Combine(Entry.Project, "Save", name);
             var hash = Digest(source);
             var header = UtilityEX.ReadSaveHolder(new FileInfo(source));
             if (header.Version != Application.version || header.Language != LocalizeDictionary.Instance.Index.cachedLang ||

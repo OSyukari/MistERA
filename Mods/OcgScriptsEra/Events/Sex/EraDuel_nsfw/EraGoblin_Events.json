@@ -19,7 +19,7 @@
       },
       {
         "ID": "EraDuel_39650_regroup",
-        "_comment": "N1/G1. 39650 L153–164. Source regroups from GY only (L153). Goblin-count loop (レイプ回数) is deferred under G1.",
+        "_comment": "N1/G1 resolved. 39650 L153–164. Source regroups from GY only (L153). Goblin-count loop (レイプ回数) scales both vaginal and anal segments (1–5) from duelCounters via goblinRegroupSegments / goblinRegroupSegmentsRepeat.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -27,8 +27,8 @@
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39650_regroup_L153","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_doggy","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"resolve_1","apFailureLabel":"resolve_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","resolve_1"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_1","options":[{"option":"execute com_sex_P_doggy_A","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_doggy","apSegmentLines":["","","","",""],"apSegmentCountKey":"goblinRegroupSegments","apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy","repeat":15,"repeatKey":"goblinRegroupSegmentsRepeat","forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"resolve_1","apFailureLabel":"resolve_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","resolve_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_1","options":[{"option":"execute com_sex_P_doggy_A","apSegmentLines":["","","","",""],"apSegmentCountKey":"goblinRegroupSegments","apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":15,"repeatKey":"goblinRegroupSegmentsRepeat","forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
@@ -51,14 +51,16 @@
       },
       {
         "ID": "EraDuel_39651_heal",
-        "_comment": "G1. The two heal notifications share one story opening. Preserve the current cast pending the group review.",
+        "_comment": "G1 resolved. 39651 L223–230. Share one opening (L223–224) per heal activation via skipOpening frame bit on subsequent targets and heal_master.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39651"]},{"parameters":["appendStringEquals","duelTrigger","heal"]}]},
         "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39651_heal_L223","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_224"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"frame"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"skip opening","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]},{"option":"opening","Results":[{"Type":"JumpToLabel","arguments":["","start_223"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_223","line":"ed_39651_heal_L223","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_224"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_224","line":"ed_39651_heal_L224","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_doggy","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"resolve_1","apFailureLabel":"resolve_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","resolve_1"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_1","options":[{"option":"execute com_sex_P_doggy_A","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
@@ -67,14 +69,17 @@
       },
       {
         "ID": "EraDuel_39651_heal_master",
-        "_comment": "G1. The two heal notifications share one story opening. Preserve the current cast pending the group review.",
+        "_comment": "G1 resolved. 39651 L223–230. Share one opening (L223–224) via skipOpening frame bit (c39651.lua sets frame=1 on heal_master).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39651"]},{"parameters":["appendStringEquals","duelTrigger","heal_master"]}]},
         "TargetValidators": [{"refKeys":["master"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelOwner"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"frame"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"skip opening","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]},{"option":"opening","Results":[{"Type":"JumpToLabel","arguments":["","start_223"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_223","line":"ed_39651_heal_L223","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_224"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_224","line":"ed_39651_heal_L224","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":["","","",""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_P_missionary","repeat":12,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
@@ -90,6 +95,20 @@
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39652_train_L215","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_39652_reaction",
+        "_comment": "G1 resolved. 39652 L177–194. End Phase reaction while on field (Monster or Equip Spell): 拘束晒し (default 100 -> 2 segments com_sex_eraduel_restraint_expose).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","39652"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39652_reaction_L190","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
@@ -134,8 +153,21 @@
         ]
       },
       {
+        "ID": "EraDuel_59650_summon",
+        "_comment": "G1 resolved. 59650 L207. Narration-only summon equip notice (no EROTIC_MOVE in JP ERB), separated from End Phase equip reaction.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59650"]},{"parameters":["appendStringEquals","duelTrigger","summon"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59650_summon_L207","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
         "ID": "EraDuel_59650_equip",
-        "_comment": "59650 L231–232. End Phase captive reaction (前穴凌辱 150 -> 2 segments). Separating the L207 summon notice is deferred under G1.",
+        "_comment": "G1 resolved. 59650 L231–232. End Phase captive reaction (前穴凌辱 150 -> 2 segments); L207 summon notice is now EraDuel_59650_summon.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -164,7 +196,7 @@
       },
       {
         "ID": "EraDuel_59650_stench",
-        "_comment": "G1 deferred. Preview the unimplemented stench stun first, then use restrained display. The fallback is not an implementation of the stench effect.",
+        "_comment": "G1 resolved. 59650 L243–244. Direct solo com_sex_eraduel_stench_stun (悪臭汚染 default 100 -> 2 segments / repeat 6) on receiver.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -172,14 +204,13 @@
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59650_stench_L243","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_eraduel_stench_stun","apPreviews":[{"doer":"receiver","receiver":"none","com":"com_eraduel_stench_stun","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":["",""],"apSuccessLabel":"completed","apFailureLabel":"fallback"},{"option":"command unavailable or refused","Results":[{"Type":"JumpToLabel","arguments":["","fallback"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"fallback","options":[{"option":"fallback com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_stench_stun","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_stench_stun","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59651_equip",
-        "_comment": "59651 L203–204. 全身凌辱 (300 -> 2 doggy + 2 missionary_A segments). Recurring End Phase reaction for all equipped captives is deferred under G1.",
+        "_comment": "G1 resolved. 59651 L192–207. 全身凌辱 (300 -> 2 doggy + 2 missionary_A segments). c59651.lua fires on capture and recurs each End Phase for all equipped captives without double-firing on the turn of capture.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -189,6 +220,21 @@
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59651_equip_L203","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_doggy","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy","repeat":6,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"resolve_1","apFailureLabel":"resolve_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","resolve_1"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_1","options":[{"option":"execute com_sex_P_missionary_A","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary_A","repeat":6,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59652_summon",
+        "_comment": "G1 resolved. 59652 L217–218. Alt-Xyz summon notice and 全身凌辱 (800 -> 3 missionary + 2 doggy_A segments) with the tributed Lv4 Male Goblin as doer.",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59652"]},{"parameters":["appendStringEquals","duelTrigger","summon"]}]},
+        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_59652_summon_L217","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_missionary","repeat":9,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"resolve_1","apFailureLabel":"resolve_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","resolve_1"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_1","options":[{"option":"execute com_sex_P_doggy_A","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":6,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
@@ -238,39 +284,106 @@
         ]
       },
       {
+        "ID": "EraDuel_59655_summon",
+        "_comment": "G1 resolved. 59655 L195 / BAD_ASS_EROTEXT 0 (L254–285). Alt-Xyz summon with 1920/1921/1934 RAND:2 dialogue (CASE 2 unreachable under ERB RAND:2) + solo 拘束晒し (200 -> 3 segments / repeat 9).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59655"]},{"parameters":["appendStringEquals","duelTrigger","summon"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"identity"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"identity","options":[{"option":"branch era_duel_1920","Results":[{"Type":"JumpToLabel","arguments":["","L259"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","riderIdentity","era_duel_1920"]}]},{"option":"branch era_duel_1921","Results":[{"Type":"JumpToLabel","arguments":["","L268"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","riderIdentity","era_duel_1921"]}]},{"option":"branch era_duel_1934","Results":[{"Type":"JumpToLabel","arguments":["","L277"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","riderIdentity","era_duel_1934"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L259","line":"ed_59655_summon_L259","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L268","line":"ed_59655_summon_L268","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L277","line":"ed_59655_summon_L277","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
         "ID": "EraDuel_59655_attach",
-        "_comment": "N1. Only the End Phase attach carries counter 1 and uses the 1920/1921/1934 dialogue. Keep the other attach silent at this point.",
+        "_comment": "G1 resolved. 59655 L286–296 / BAD_ASS_EROTEXT 1. Non-ERB Effect 1 trigger trimmed; End Phase uses 1920/1921/1934 dialogue + solo com_sex_eraduel_anal_assault (Ａ単発 200 -> 3 segments / repeat 9).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59655"]},{"parameters":["appendStringEquals","duelTrigger","attach"]}]},
-        "TargetValidators": [{"refKeys":["doer"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelSource"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true},{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"stage"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"stage","options":[{"option":"branch 1","Results":[{"Type":"JumpToLabel","arguments":["","identity"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","duelCounters","1"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"identity"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"identity","options":[{"option":"branch era_duel_1920","Results":[{"Type":"JumpToLabel","arguments":["","L289"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","riderIdentity","era_duel_1920"]}]},{"option":"branch era_duel_1921","Results":[{"Type":"JumpToLabel","arguments":["","L291"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","riderIdentity","era_duel_1921"]}]},{"option":"branch era_duel_1934","Results":[{"Type":"JumpToLabel","arguments":["","L293"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","riderIdentity","era_duel_1934"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L289","line":"ed_59655_attach_L289","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L291","line":"ed_59655_attach_L291","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L293","line":"ed_59655_attach_L293","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_doggy_A","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":9,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_anal_assault","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_anal_assault","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_59655_reaction",
+        "_comment": "G1 resolved. 59655 L297–307 / BAD_ASS_EROTEXT 2. End Phase reaction with 1920/1921/1934 dialogue + solo com_sex_eraduel_restraint_expose (拘束晒し 50 -> 1 segment / repeat 3).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","59655"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"identity"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"identity","options":[{"option":"branch era_duel_1920","Results":[{"Type":"JumpToLabel","arguments":["","L301"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","riderIdentity","era_duel_1920"]}]},{"option":"branch era_duel_1921","Results":[{"Type":"JumpToLabel","arguments":["","L303"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","riderIdentity","era_duel_1921"]}]},{"option":"branch era_duel_1934","Results":[{"Type":"JumpToLabel","arguments":["","L305"]}],"self_chara_conditions":[{"parameters":["appendStringEquals","riderIdentity","era_duel_1934"]}]},{"option":"branch default","Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L301","line":"ed_59655_reaction_L301","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L303","line":"ed_59655_reaction_L303","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L305","line":"ed_59655_reaction_L305","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_66676_summon",
+        "_comment": "G2/66676 split. 66676 L154–161. Effect 1 Summon: Low or None pride selects L157–158 instead of L155, then solo com_sex_eraduel_vaginal_assault (前穴凌辱 100 -> 2 segments / repeat 6).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","66676"]},{"parameters":["appendStringEquals","duelTrigger","summon"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"pride"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pride","options":[{"option":"low pride","self_chara_conditions":[{"parameters":["appendStringEquals","goblinLowPride","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","L157"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","L155"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L155","line":"ed_66676_summon_L155","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L157","line":"ed_66676_summon_L157","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L158"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L158","line":"ed_66676_summon_L158","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_66676_levelTwo",
-        "_comment": "G2. Receiver identity at Low or None pride selects L157–158 instead of L155. This approved submission proxy changes dialogue only.",
+        "_comment": "66676 split. 66676 L163–173. Effect 2 Level 2: L170 + solo com_sex_eraduel_vaginal_assault (前穴凌辱 100 -> 2 segments / repeat 6).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","66676"]},{"parameters":["appendStringEquals","duelTrigger","levelTwo"]}]},
         "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"pride"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pride","options":[{"option":"low pride","self_chara_conditions":[{"parameters":["appendStringEquals","goblinLowPride","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","L157"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","L155"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L155","line":"ed_66676_levelTwo_L155","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L157","line":"ed_66676_levelTwo_L157","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L158"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L158","line":"ed_66676_levelTwo_L158","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_66676_levelTwo_L170","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_vaginal_assault","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_vaginal_assault","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_66676_synchro",
+        "_comment": "G2/66676 split. 66676 L174–188. Effect 3 Synchro Material: Low or None pride selects L183–184 instead of L181, then solo com_sex_eraduel_full_assault (全身凌辱 100 -> 2 segments / repeat 6).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","66676"]},{"parameters":["appendStringEquals","duelTrigger","synchro"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"pride"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pride","options":[{"option":"low pride","self_chara_conditions":[{"parameters":["appendStringEquals","goblinLowPride","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","L183"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","L181"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L181","line":"ed_66676_synchro_L181","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L183","line":"ed_66676_synchro_L183","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L184"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L184","line":"ed_66676_synchro_L184","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_assault","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_assault","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
@@ -305,7 +418,7 @@
       },
       {
         "ID": "EraDuel_79653_rope",
-        "_comment": "G2. After the rider dialogue, Low or None pride on the represented receiver selects L182 over L180. The name rope denotes a bridle. L186/219 call restrained display, not rope binding. G1 still covers compressed later actions.",
+        "_comment": "G2/G1 resolved. Effect 1 (L176–187): after rider dialogue, Low or None pride selects L182 over L180. The name rope denotes a bridle. L186/219/285 call restrained display, not rope binding; Effects 2, 3 and End Phase reaction are separate events.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -322,6 +435,56 @@
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L182","line":"ed_79653_rope_L182","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_185"},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_185","line":"ed_79653_rope_L185","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79653_shield",
+        "_comment": "G1 resolved. 79653 L214–219. Effect 2 destruction replacement shield: Low or None pride selects L216 over L214, then L218 + solo com_sex_eraduel_restraint_expose (拘束晒し 200 -> 3 segments / repeat 9).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79653"]},{"parameters":["appendStringEquals","duelTrigger","shield"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"pride"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pride","options":[{"option":"low pride","self_chara_conditions":[{"parameters":["appendStringEquals","goblinLowPride","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","L216"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","L214"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L214","line":"ed_79653_shield_L214","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_218"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L216","line":"ed_79653_shield_L216","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_218"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_218","line":"ed_79653_shield_L218","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79653_recover",
+        "_comment": "G1 resolved. 79653 L259–260. Effect 3 GY recovery (BAD_ASS_EROTEXT 4 is a no-op in JP ERB): L259 + solo com_sex_eraduel_full_caress (全身愛撫 100 -> 2 segments / repeat 6).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79653"]},{"parameters":["appendStringEquals","duelTrigger","recover"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_79653_recover_L259","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+        ]
+      },
+      {
+        "ID": "EraDuel_79653_reaction",
+        "_comment": "G1 resolved. 79653 L280–285. End Phase reaction: Low or None pride selects L282 over L280, then L284 + solo com_sex_eraduel_restraint_expose (拘束晒し 50 -> 1 segment / repeat 3).",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {"chara_conditions":[{"parameters":["appendStringEquals","duelCardId","79653"]},{"parameters":["appendStringEquals","duelTrigger","reaction"]}]},
+        "TargetValidators": [{"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}],
+        "events": [
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"pride"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"pride","options":[{"option":"low pride","self_chara_conditions":[{"parameters":["appendStringEquals","goblinLowPride","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","L282"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","L280"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L280","line":"ed_79653_reaction_L280","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_284"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L282","line":"ed_79653_reaction_L282","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"start_284"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start_284","line":"ed_79653_reaction_L284","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       }

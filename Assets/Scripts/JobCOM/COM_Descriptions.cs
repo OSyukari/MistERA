@@ -124,9 +124,10 @@ public class COM_Descriptions
                 public string existsPreviousCOM = "";
                 public bool Validate(ref EvaluationPackage evp)
                 {
-                    bool returnVal = true;
-                    if (existsPreviousCOM != "") returnVal = returnVal && evp.job.HasExistingCOMwithID(existsPreviousCOM, new List<int>() { evp.DoerRef }, new List<int>() { evp.ReceiverRef }, true, true);
-                    return returnVal;
+                    if (existsPreviousCOM == "") return true;
+                    if (evp.job is Job_CharaCOM interaction)
+                        return interaction.HasPreviousCommandForDescription(evp.Package, existsPreviousCOM, evp.DoerRef, evp.ReceiverRef);
+                    return evp.job.HasExistingCOMwithID(existsPreviousCOM, new List<int>() { evp.DoerRef }, new List<int>() { evp.ReceiverRef }, true, true);
                 }
             }
 

@@ -25,12 +25,14 @@ namespace MistEra.Duels.Ocg
         public int MaxDepth = 60;
         public int NodeBudget = 3000;
         public int MaxPromptsPerStep = 300;
+        public IReadOnlyList<OcgGoal> Goals;
 
         sealed class Node
         {
             public byte[] Snapshot;            // only while the node is in the frontier
             public byte[] Prompt;
             public Node Parent;
+            public double HintAccum;
             public List<(byte[] prompt, OcgReply reply)> Steps;   // bot replies from Parent's prompt to this one
         }
 
@@ -71,7 +73,7 @@ namespace MistEra.Duels.Ocg
 
                 for (int depth = 0; depth < MaxDepth && frontier.Count > 0; depth++)
                 {
-                    var children = new List<(Node parent, OcgReply reply, double score)>();
+                    var children = new List<(Node parent, OcgReply reply, double score, double hintAcc)>();
                     bool outOfBudget = false;
                     foreach (var node in frontier)
                     {
@@ -84,8 +86,9 @@ namespace MistEra.Duels.Ocg
                         {
                             if (nodes >= NodeBudget || clock.ElapsedMilliseconds > timeLimitMs) { outOfBudget = true; break; }
                             nodes++;
+                            double hintAcc = node.HintAccum + OcgGoalEvaluator.ActionHintBonus(prompt, options[i], Goals);
                             duel.LoadSnapshot(node.Snapshot);
-                            var r = Advance(duel, options[i], me, turn, announceCodes, null);
+                            var r = Advance(duel, options[i], me, turn, announceCodes, null, hintAcc);
                             if (r.Dead || !seen.Add(r.Key)) continue;
                             if (r.Score > bestScore)
                             {
@@ -94,7 +97,7 @@ namespace MistEra.Duels.Ocg
                                 bestSnapshot = node.Snapshot;
                                 bestReply = options[i];
                             }
-                            if (!r.Terminal) children.Add((node, options[i], r.Score));
+                            if (!r.Terminal) children.Add((node, options[i], r.Score, hintAcc));
                         }
                         if (outOfBudget) break;
                     }
@@ -103,13 +106,13 @@ namespace MistEra.Duels.Ocg
                     var next = new List<Node>();
                     for (int i = 0; i < children.Count && next.Count < Width; i++)
                     {
-                        var (parent, reply, _) = children[i];
+                        var (parent, reply, _, hintAcc) = children[i];
                         if (parent.Snapshot == null) continue;
                         duel.LoadSnapshot(parent.Snapshot);
                         var steps = new List<(byte[], OcgReply)> { (parent.Prompt, reply) };
-                        var r = Advance(duel, reply, me, turn, announceCodes, steps);
+                        var r = Advance(duel, reply, me, turn, announceCodes, steps, hintAcc);
                         if (r.Dead || r.Terminal) continue;
-                        next.Add(new Node { Snapshot = duel.SaveSnapshot(), Prompt = r.Prompt, Parent = parent, Steps = steps });
+                        next.Add(new Node { Snapshot = duel.SaveSnapshot(), Prompt = r.Prompt, Parent = parent, HintAccum = hintAcc, Steps = steps });
                     }
                     // Old frontier states are no longer needed (paths stay reachable through Parent).
                     foreach (var node in frontier) node.Snapshot = null;
@@ -126,7 +129,7 @@ namespace MistEra.Duels.Ocg
                     foreach (var (p, r) in leg.Steps) { plan.Prompts.Add(p); plan.Replies.Add(r); }
                 duel.LoadSnapshot(bestSnapshot);
                 var last = new List<(byte[], OcgReply)> { (bestParent.Prompt, bestReply) };
-                Advance(duel, bestReply, me, turn, announceCodes, last);
+                Advance(duel, bestReply, me, turn, announceCodes, last, bestParent.HintAccum);
                 foreach (var (p, r) in last) { plan.Prompts.Add(p); plan.Replies.Add(r); }
                 plan.Milliseconds = clock.ElapsedMilliseconds;
                 return plan.Replies.Count > 0 ? plan : null;
@@ -136,7 +139,7 @@ namespace MistEra.Duels.Ocg
         // Applies the reply and plays on until the bot faces a decision with two or more options (a node), the turn
         // changes, or the duel ends. Trivial bot prompts are answered with the simple order and appended to `steps`.
         Outcome Advance(OcgDuel duel, OcgReply reply, int me, int turn, IList<uint> announceCodes,
-            List<(byte[], OcgReply)> steps)
+            List<(byte[], OcgReply)> steps, double hintAcc = 0.0)
         {
             duel.Respond(reply);
             byte[] last = null;
@@ -167,16 +170,16 @@ namespace MistEra.Duels.Ocg
                     }
                     o += len;
                 }
-                if (duel.Ended) return Stop(duel, me, null, true);
+                if (duel.Ended) return Stop(duel, me, null, true, hintAcc);
                 if (!hasPrompt || last == null) continue;
                 if (retries > 50) return new Outcome { Dead = true };
-                if (duel.Turn != turn) return Stop(duel, me, null, true);
+                if (duel.Turn != turn) return Stop(duel, me, null, true, hintAcc);
                 preview.Parse(last, 0);
                 OcgReply r;
                 if (preview.Player == me)
                 {
                     var options = OcgPlanner.Options(preview, 0);
-                    if (options.Count >= 2 && retries == 0) return Stop(duel, me, last, false);
+                    if (options.Count >= 2 && retries == 0) return Stop(duel, me, last, false, hintAcc);
                     r = options.Count == 1 && retries == 0 ? options[0] : OcgSimpleBot.Choose(preview, retries, 0, announceCodes);
                     steps?.Add((last, r));
                 }
@@ -188,9 +191,9 @@ namespace MistEra.Duels.Ocg
             return new Outcome { Dead = true };
         }
 
-        Outcome Stop(OcgDuel duel, int me, byte[] stopPrompt, bool terminal)
+        Outcome Stop(OcgDuel duel, int me, byte[] stopPrompt, bool terminal, double hintAcc)
         {
-            double score = OcgPlanner.Score(duel, me, board);
+            double score = OcgPlanner.EvaluateBoard(duel, me, board, Goals, hintAcc, out _).Total;
             ulong key = board.Fingerprint() ^ (stopPrompt != null ? Hash(stopPrompt) : 0x9e3779b97f4a7c15UL);
             return new Outcome { Score = score, Terminal = terminal, Key = key, Prompt = stopPrompt };
         }

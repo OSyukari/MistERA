@@ -70,7 +70,8 @@ public class RelationshipManager
     public bool ReduceHighPrideToMedium()
     {
         if (CurrentPride != PrideLevel.High) return false;
-        double max = Personality != null && Personality.maxPrideValue > 0 ? Personality.maxPrideValue : 100.0;
+        double max = scr_System_Serializer.current != null && Personality != null && Personality.maxPrideValue > 0
+            ? Personality.maxPrideValue : 100.0;
         pride = Math.Min(pride, max * 0.74);
         CurrentPride = PrideLevel.Medium;
         return true;

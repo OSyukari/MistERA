@@ -960,5 +960,22 @@ Debug.ReloadFieldEnd()
         Assert.AreEqual("report", (string)resolveNode["options"][0]["apSuccessLabel"]);
         Assert.AreEqual("report", (string)resolveNode["options"][0]["apFailureLabel"]);
         Assert.AreEqual("report", (string)resolveNode["options"][1]["Results"][0]["arguments"][1]);
+
+        // D1: 99770_negate routes paired oral/vaginal and solo oral/vaginal, all advancing to post-AP L148.
+        Newtonsoft.Json.Linq.JToken negateEv = null;
+        foreach (var ev in evRoot["Events"]["list"])
+            if ((string)ev["ID"] == "EraDuel_99770_negate") { negateEv = ev; break; }
+        Assert.IsNotNull(negateEv, "EraDuel_99770_negate missing");
+        var negNodes = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+        foreach (var n in negateEv["events"]) negNodes[(string)n["label"]] = n;
+        Assert.AreEqual("ed_99770_negate_L148", (string)negNodes["L148"]["line"]);
+        Assert.AreEqual("completed", (string)negNodes["L148"]["nextEntryLabel"]);
+        foreach (string branch in new[] { "oral", "vaginal", "solo_oral", "solo_vaginal" })
+        {
+            Assert.IsTrue(negNodes.ContainsKey(branch), "Missing 99770 branch " + branch);
+            Assert.AreEqual("L148", (string)negNodes[branch]["options"][0]["apSuccessLabel"], branch);
+            Assert.AreEqual("L148", (string)negNodes[branch]["options"][0]["apFailureLabel"], branch);
+            Assert.AreEqual("L148", (string)negNodes[branch]["options"][1]["Results"][0]["arguments"][1], branch);
+        }
     }
 }

@@ -1,0 +1,276 @@
+:root {
+  --bg: #0f131a;
+  --panel: #171d27;
+  --panel2: #1e2634;
+  --border: #2c374b;
+  --text: #e6ecf5;
+  --muted: #8c9bb3;
+  --accent: #4c8dff;
+  --warn: #d99b26;
+  --danger: #d94c4c;
+  --ok: #38b87c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg); color: var(--text); font-size: 13px;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border); gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand h1 { margin: 0; font-size: 16px; }
+.badge { background: var(--accent); color: #fff; font-weight: 700; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+.tabs { display: flex; gap: 6px; }
+.tab {
+  background: transparent; color: var(--muted); border: 1px solid transparent;
+  padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;
+}
+.tab.active { background: var(--panel2); color: var(--text); border-color: var(--border); }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+
+.tab-panel { display: none; padding: 10px 14px; }
+.tab-panel.active { display: block; }
+.card-panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px;
+}
+.setup-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.inline-field { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+label.chk { color: var(--text); cursor: pointer; }
+input, select {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 4px; padding: 4px 6px; font-size: 12px;
+}
+.btn {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 5px; padding: 5px 10px; cursor: pointer; font-weight: 600; font-size: 12px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.warn { background: #4a3712; border-color: var(--warn); color: #ffd98a; }
+.btn.danger { background: #4a1818; border-color: var(--danger); color: #ffb3b3; }
+.btn.small { padding: 3px 7px; font-size: 11px; }
+.pill { background: var(--panel2); border: 1px solid var(--border); border-radius: 99px; padding: 3px 9px; font-size: 12px; font-weight: 600; }
+.muted { color: var(--muted); }
+
+.toast {
+  position: fixed; bottom: 16px; right: 16px; z-index: 999;
+  background: #232c3d; border: 1px solid var(--accent); padding: 8px 14px; border-radius: 6px;
+}
+
+.duel-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Canvas_Duel 3-column layout: Left CardInfo | Center 7x5 Field | Right History/Calc */
+.duel-grid.canvas-duel-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(640px, 1fr) 340px;
+  gap: 10px;
+  align-items: start;
+}
+.left-col {
+  height: calc(100vh - 150px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.section-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.inspector-preview {
+  display: flex; justify-content: center; margin-bottom: 8px; min-height: 112px;
+}
+.inspector-preview .card-tile {
+  width: 96px; min-width: 96px; height: 132px; font-size: 11px;
+}
+.inspector-body {
+  overflow-y: auto; flex: 1; white-space: pre-wrap; line-height: 1.45; font-size: 12px;
+}
+
+/* Duelist Plate (nameplate, turn indicator, LP bar fill, hotswap) */
+.duel-plate {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 7px;
+  padding: 6px 10px; margin: 4px 0;
+}
+.duel-plate.active-turn {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(76, 141, 255, 0.35);
+}
+.plate-main { flex: 1; min-width: 0; }
+.plate-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.turn-dot {
+  font-size: 10px; font-weight: 800; color: #0b1a12; background: var(--ok);
+  padding: 1px 6px; border-radius: 99px;
+}
+.lp-track {
+  position: relative; height: 18px; background: #0c1018; border: 1px solid var(--border);
+  border-radius: 4px; overflow: hidden;
+}
+.lp-fill {
+  height: 100%; background: linear-gradient(90deg, #257a55, #38b87c);
+  transition: width 0.15s ease-out;
+}
+.lp-fill.low { background: linear-gradient(90deg, #8c2626, #d94c4c); }
+.lp-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 11px; text-shadow: 0 1px 2px #000;
+}
+.seat-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* Hands */
+.hand-strip {
+  display: flex; justify-content: center; gap: 6px; overflow-x: auto;
+  min-height: 98px; padding: 5px 8px;
+  background: #121721; border: 1px dashed var(--border); border-radius: 6px;
+}
+.hand-strip.opp-hand { min-height: 76px; }
+.hand-strip.opp-hand .card-tile { width: 58px; min-width: 58px; height: 76px; font-size: 9px; }
+
+/* 7-Column x 5-Row Yu-Gi-Oh! Master Rule Field Mat */
+.field-mat {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(76, 141, 255, 0.08), transparent 62%),
+    linear-gradient(180deg, #131926 0%, #0e1420 50%, #131926 100%);
+  border: 1px solid #30415c;
+  border-radius: 10px;
+  padding: 8px;
+  margin: 5px 0;
+}
+.mat-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 4px 0;
+  align-items: center;
+}
+.mat-row.shared-row {
+  margin: 7px 0;
+  padding: 4px 0;
+  border-top: 1px solid rgba(76, 141, 255, 0.18);
+  border-bottom: 1px solid rgba(76, 141, 255, 0.18);
+}
+
+.slot {
+  height: 96px;
+  background: rgba(10, 14, 22, 0.85);
+  border: 1px solid #26344b;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; padding: 3px;
+}
+.slot.monster-slot { border-color: #4f3a26; background: rgba(34, 24, 16, 0.55); }
+.slot.st-slot { border-color: #1f4d43; background: rgba(14, 34, 30, 0.55); }
+.slot.field-slot { border-color: #2c6642; background: rgba(16, 40, 26, 0.65); }
+.slot.emz-slot { border-color: #4a6ea8; background: rgba(20, 36, 66, 0.65); border-width: 1.5px; }
+.slot.pile-slot { border-color: #414c61; background: rgba(20, 25, 36, 0.85); cursor: pointer; }
+.slot.pile-slot:hover { border-color: var(--accent); }
+.slot.blank-slot { background: transparent; border: none; pointer-events: none; }
+.slot.center-slot {
+  background: rgba(20, 26, 38, 0.9);
+  border: 1px solid #354663;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  text-align: center;
+}
+.slot-lbl {
+  position: absolute; font-size: 10px; font-weight: 600; color: #546582;
+  pointer-events: none; text-align: center; line-height: 1.1;
+}
+.pile-badge {
+  position: absolute; bottom: 3px; right: 4px; z-index: 3;
+  background: rgba(0, 0, 0, 0.82); color: #fff; border: 1px solid #566785;
+  border-radius: 99px; padding: 0 5px; font-size: 10px; font-weight: 700;
+}
+.center-phase { font-size: 11px; font-weight: 700; color: var(--text); }
+.center-chain { font-size: 10px; color: var(--warn); font-weight: 600; }
+
+/* Portrait Yu-Gi-Oh! Card Tile (59:86 ratio, art if available, else clean color-coded text frame) */
+.card-tile {
+  width: 66px; min-width: 66px; height: 90px; border-radius: 4px; padding: 3px 4px;
+  border: 2px solid #556; background: #262e3d; color: #fff; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+  position: relative; font-size: 10px; line-height: 1.12;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+}
+.card-tile.defense { transform: rotate(-90deg); width: 64px; height: 86px; }
+.card-tile.opp-card { border-top-width: 3px; }
+.card-tile.playable {
+  box-shadow: 0 0 0 2px #f5c542, 0 0 10px rgba(245, 197, 66, 0.65);
+}
+.card-tile.playable-summon {
+  box-shadow: 0 0 0 2px #4c8dff, 0 0 10px rgba(76, 141, 255, 0.65);
+}
+.card-tile.playable-attack {
+  box-shadow: 0 0 0 2px #ff5c5c, 0 0 10px rgba(255, 92, 92, 0.65);
+}
+.card-tile.facedown { background: #3b2820; border-color: #7c523c; color: #c7a593; align-items: center; justify-content: center; font-weight: 700; }
+.card-tile.type-effect { background: #5a381d; border-color: #c77b30; }
+.card-tile.type-normal { background: #5e4f21; border-color: #d6b64c; }
+.card-tile.type-fusion { background: #3d2257; border-color: #9b59d6; }
+.card-tile.type-synchro { background: #4a505c; border-color: #dce3f0; }
+.card-tile.type-xyz { background: #1c1f26; border-color: #8f9bb0; }
+.card-tile.type-link { background: #16315e; border-color: #4c8dff; }
+.card-tile.type-ritual { background: #1e3b5c; border-color: #63a4e6; }
+.card-tile.type-spell { background: #134a3f; border-color: #2eb89b; }
+.card-tile.type-trap { background: #541c3c; border-color: #c94b8c; }
+.card-tile.type-token { background: #333840; border-color: #7a8394; }
+.card-tile .art-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; pointer-events: none; }
+.card-tile .cname { position: relative; z-index: 1; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 2px #000; }
+.card-tile .cstats { position: relative; z-index: 1; font-size: 9px; display: flex; justify-content: space-between; background: rgba(0,0,0,0.62); padding: 1px 3px; border-radius: 2px; }
+.card-tile .era-tag { position: absolute; top: 1px; right: 2px; z-index: 2; font-size: 8px; background: #c93b76; color: #fff; padding: 0 3px; border-radius: 2px; }
+.card-tile .ovl-tag { position: absolute; bottom: 16px; right: 2px; z-index: 2; font-size: 8px; background: #111; border: 1px solid #888; padding: 0 3px; border-radius: 2px; }
+
+.prompt-box { margin-top: 6px; }
+.prompt-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.prompt-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.prompt-actions .btn.selected { background: var(--ok); border-color: var(--ok); color: #081a10; }
+
+.side-col { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px; height: calc(100vh - 150px); display: flex; flex-direction: column; }
+.side-tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+.stab { flex: 1; background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 5px; border-radius: 5px; cursor: pointer; font-weight: 600; }
+.stab.active { background: var(--panel2); color: var(--text); border-color: var(--accent); }
+.stab-panel { display: none; overflow-y: auto; flex: 1; }
+.stab-panel.active { display: block; }
+.inspector-body { white-space: pre-wrap; line-height: 1.45; }
+.log-list { display: flex; flex-direction: column; gap: 4px; }
+.log-entry { padding: 4px 6px; border-radius: 4px; background: var(--bg); border-left: 3px solid var(--border); font-size: 12px; }
+.log-entry.agent-note { border-left-color: var(--ok); background: #11241c; }
+
+.calc-out { display: flex; flex-direction: column; gap: 8px; }
+.route-card { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+.route-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 4px; }
+.score-grid { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: var(--muted); margin: 4px 0; }
+.step-list { margin: 4px 0 0 16px; padding: 0; font-size: 11px; }
+
+.deck-grid { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 10px; }
+.deck-col { height: calc(100vh - 150px); display: flex; flex-direction: column; overflow: hidden; }
+.deck-col h3 { margin: 4px 0 6px; font-size: 13px; }
+.search-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.search-row input { flex: 1; }
+.card-list { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.card-list.compact { max-height: 28%; }
+.card-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  padding: 4px 6px; background: var(--bg); border: 1px solid #222b3b; border-radius: 4px; cursor: pointer;
+}
+.card-row:hover { border-color: var(--accent); }
+.chip-list { display: flex; flex-wrap: wrap; gap: 5px; min-height: 36px; padding: 6px; background: var(--bg); border-radius: 5px; margin: 6px 0; }
+.chip { background: var(--panel2); border: 1px solid var(--border); border-radius: 99px; padding: 3px 8px; font-size: 11px; cursor: pointer; }
+
+.goals-grid { display: grid; grid-template-columns: 280px 1fr; gap: 10px; }
+.goal-list, .item-list { display: flex; flex-direction: column; gap: 5px; margin: 6px 0; }
+.goal-item, .row-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; cursor: pointer;
+}
+.goal-item.active { border-color: var(--accent); background: var(--panel2); }
+
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; max-width: 720px; width: 90%; }
+.dialog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.pile-grid { display: flex; flex-wrap: wrap; gap: 6px; max-height: 60vh; overflow-y: auto; }

@@ -573,6 +573,109 @@ public class EventInstance
 
     [JsonIgnore] internal EventAPReport apReport;
 
+    // Each labeled execution owns its pending output. Segment re-entry continues the same
+    // execution, but a new visit to the label replaces it even if no option qualifies.
+    sealed class SilentAP
+    {
+        internal MessageCollect output;
+        internal EventAPReport report;
+        internal List<string> notices;
+        internal readonly Dictionary<int, (List<string> self, List<string> target)> portraits = new();
+
+        internal void Capture(Character_Trainable actor, List<string> self, Character_Trainable partner, List<string> partnerTags)
+        {
+            var target = new List<string>();
+            if (partnerTags != null)
+            {
+                UtilityEX.GetActorTag(ref target, partner);
+                UtilityEX.AddPortraitTargetID(target, partner);
+                target.AddRange(partnerTags);
+                Utility.DistinctInPlace(target);
+            }
+            portraits[actor.RefID] = (self, target);
+        }
+    }
+
+    [JsonIgnore] Dictionary<string, SilentAP> silentAPs;
+    [JsonIgnore] SilentAP activeSilentAP;
+    [JsonIgnore] MessageCollect previousAPMessage;
+    [JsonIgnore] internal bool CapturingAP => activeSilentAP != null;
+
+    internal void BeginSilentAP(string label, int segment)
+    {
+        silentAPs ??= new Dictionary<string, SilentAP>();
+        if (segment == 0 || !silentAPs.TryGetValue(label, out activeSilentAP) || activeSilentAP.output == null)
+            silentAPs[label] = activeSilentAP = new SilentAP
+            {
+                output = new MessageCollect(true) { accumulateExperience = true, PlayerDuel = playerDuel }
+            };
+        previousAPMessage = message;
+        message = activeSilentAP.output;
+        apReport = activeSilentAP.report;
+    }
+
+    internal void EndSilentAP()
+    {
+        activeSilentAP.report = apReport;
+        apReport = null;
+        message = previousAPMessage;
+        previousAPMessage = null;
+        activeSilentAP = null;
+    }
+
+    internal void CaptureAPPortraits(ActionPackage ap)
+    {
+        if (!CapturingAP || !ap.requestAccepted || !ap.executeSuccessful) return;
+        foreach (var ep in ap.ListEP)
+            if (ep.Response is Memory_Response.Failure or Memory_Response.CriticalFailure) return;
+        activeSilentAP.portraits.Clear();
+        foreach (var ep in ap.ListEP)
+        {
+            var doer = ep.Doer;
+            var receiver = ep.Receiver;
+            if (doer == null) continue;
+            var self = UtilityEX.GetEPPortraitActionTags(ep, doer);
+            var other = receiver == null || receiver == doer ? null : UtilityEX.GetEPPortraitActionTags(ep, receiver);
+            activeSilentAP.Capture(doer, self, receiver, other);
+            if (other != null) activeSilentAP.Capture(receiver, other, doer, self);
+        }
+    }
+
+    internal void ApplyAPPortrait(UISpec spec, Character_Trainable actor)
+    {
+        if (actor == null || silentAPs == null || !silentAPs.TryGetValue(spec.PortraitFromAP, out var record)
+            || !record.portraits.TryGetValue(actor.RefID, out var tags)) return;
+        // The queued line owns its lists, including any authored tags.
+        spec.SelfTags.AddRange(tags.self);
+        spec.TargetTags.AddRange(tags.target);
+        Utility.DistinctInPlace(spec.SelfTags);
+        Utility.DistinctInPlace(spec.TargetTags);
+    }
+
+    internal void ReportAPNotice(string notice)
+    {
+        if (duelLine == null) return;
+        if (CapturingAP) (activeSilentAP.notices ??= new List<string>()).Add(notice);
+        else duelLine(notice);
+    }
+
+    internal void FlushAPReport(string label)
+    {
+        if (silentAPs == null || !silentAPs.TryGetValue(label, out var record) || record.output == null) return;
+        var output = record.output;
+        record.output = null;
+        // A later segment may have become ineligible before FinishAPReport ran.
+        record.report?.Publish(output);
+        record.report = null;
+        if (record.notices != null)
+        {
+            foreach (var notice in record.notices) duelLine?.Invoke(notice);
+            record.notices = null;
+        }
+        if (silent) SilentSink?.Capture(output);
+        else FlushCollectLogsWithExperience(output, Self, CurrentUISpec.Clone());
+    }
+
     internal void BeginAPReport(Event.EventEntry.Options option, int segments)
     {
         if (EntryResultsSilentActive || apReport != null) return;
@@ -580,7 +683,7 @@ public class EventInstance
         bool batch = segments > 1 && option.LogOnce(CurrentEventTrigger);
         if (!batch && mode == APKojoMode.Always) return;
         apReport = new EventAPReport(mode, batch);
-        if (batch) BeginAPExperienceBatch();
+        if (batch && !CapturingAP) BeginAPExperienceBatch();
     }
 
     internal void FinishAPReport(bool segmented)
@@ -588,6 +691,7 @@ public class EventInstance
         var report = apReport;
         apReport = null;
         report?.Publish(message);
+        if (CapturingAP) return;
         try
         {
             if (segmented) FlushAPSegment();
@@ -609,7 +713,7 @@ public class EventInstance
     // Only the numeric report is deferred, never the grants themselves.
     internal void FlushAPSegment()
     {
-        if (EntryResultsSilentActive) return;
+        if (EntryResultsSilentActive || CapturingAP) return;
         var numeric = APExperienceBatch ?? new ExperienceLog();
         message.exp.TransferNumericTo(numeric);
         if (silent) SilentSink?.Capture(message);
@@ -869,6 +973,9 @@ public class EventInstance
         else
         {
             currentEntry = nextEntry;
+            if (currentEvent != nextEvent) silentAPs = null;
+            else if (repeatingOption == null && !string.IsNullOrEmpty(currentEntry.label))
+                silentAPs?.Remove(currentEntry.label);
             currentEvent = nextEvent;
             BeginEntryChoices();
             nextEntry = null;
@@ -898,6 +1005,7 @@ public class EventInstance
 
     protected void Clear(string errorMsg = "")
     {
+        silentAPs = null;
         InterruptAPReport();
         EndEntryResultsSilent(true);
         EndAPExperienceBatch(true);

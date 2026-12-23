@@ -110,7 +110,8 @@ function c59650.spop(e,tp,eg,ep,ev,re,r,rp)
 				e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 				e1:SetValue(c59650.eqlimit)
 				fc:RegisterEffect(e1)
-				Era.Trigger(c,"equip",fc)
+				--G1: separate narration-only summon notice (JP L207) from End Phase equip reaction (JP L231-232).
+				Era.Trigger(c,"summon",fc)
 			end
 		end
 	end

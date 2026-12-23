@@ -117,15 +117,16 @@ public static class OcgShaddollChecks
                     if (b[o] == OcgMsg.StageNotify)
                     {
                         string text = OcgStage.ReadNotify(b, o, out int player, vals);
+                        int tc = vals.Count > 2 ? vals[2] : 0;
                         hits.Add(new TriggerHit
                         {
                             Id = text,
                             Seat = player,
                             Doer = vals.Count > 0 ? vals[0] : 0,
                             Counters = vals.Count > 1 ? vals[1] : 0,
-                            TargetCount = vals.Count > 2 ? vals[2] : 0,
+                            TargetCount = tc,
                             FirstTarget = vals.Count > 4 ? vals[4] : 0,
-                            Frame = vals.Count == 6 ? vals[5] : 0,
+                            Frame = vals.Count == 4 + tc * 2 ? vals[3 + tc * 2] : 0,
                         });
                     }
                     else if (OcgPrompt.IsPrompt(b[o]))
@@ -663,7 +664,9 @@ Debug.AddCard(95401059,1,1,LOCATION_DECK,0,POS_FACEDOWN)
         Assert.AreEqual(1, reactYes.Counters, "Meshachrer must add 1 counter when Era.Get returns 1");
         Assert.AreEqual(2, reactYes.Frame, "Meshachrer gain frame must set bit 1 (2)");
 
-        // slave_torment passes frame bit 0 when the enslaved attacker was originally owned by the opponent.
+        // Activate 79530 ③ (5 counters -> remove 3, leaving 2 -> +600 ATK) to steal 14558127 from opp GY,
+        // then attack directly so slave_torment fires with frame bit 0 (stolen attacker).
+        bool activated = false;
         bool attacked = false;
         var (_, hitsStolen) = RunScenario(@"
 Debug.AddCard(79530,0,0,LOCATION_SZONE,5,POS_FACEUP)
@@ -675,6 +678,11 @@ Debug.AddCard(95401059,1,1,LOCATION_DECK,0,POS_FACEDOWN)
             if (p.Player != 0) return null;
             if (p.Kind == OcgPromptKind.IdleCommand)
             {
+                if (!activated)
+                {
+                    int act = FindAct(p, 79530);
+                    if (act >= 0) { activated = true; return p.Activate(act); }
+                }
                 if (!attacked && p.CanBattlePhase) return p.BattlePhase();
                 return null;
             }
@@ -683,8 +691,10 @@ Debug.AddCard(95401059,1,1,LOCATION_DECK,0,POS_FACEDOWN)
                 if (p.Attackers.Count > 0) { attacked = true; return p.Attack(0); }
                 return p.Main2();
             }
+            if (p.Kind == OcgPromptKind.YesNo) return p.Yes();
             return DefaultSelect(p);
-        }, postReloadLua: "Duel.GetFieldCard(0,LOCATION_FZONE,0):AddCounter(COUNTER_MAGIC_STONE,2); local tc=Duel.GetFieldGroup(1,LOCATION_GRAVE,0):GetFirst(); Duel.SpecialSummon(tc,0,0,0,true,false,POS_FACEUP_ATTACK)");
+        }, postReloadLua: "Duel.GetFieldCard(0,LOCATION_FZONE,0):AddCounter(COUNTER_MAGIC_STONE,5)");
+        Assert.IsTrue(hitsStolen.Any(h => h.Id == "duel:79530:pulsate"), "79530 ③ should emit pulsate on stolen summon");
         var torment = hitsStolen.Single(h => h.Id == "duel:79530:slave_torment");
         Assert.AreEqual(1, torment.Frame, "Stolen attacker must set frame bit 0");
     }
@@ -703,6 +713,7 @@ Debug.AddCard(95401059,1,1,LOCATION_DECK,0,POS_FACEDOWN)
             var instFlags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
             typeof(Character_Trainable).GetField("_template", instFlags).SetValue(target, new CharaTrainableTemplate { Appearance = Humanoid_GenderAppearance.Female });
             target.Appearance = Humanoid_GenderAppearance.Female;
+            target.Body = null;
             target.Relationships = new RelationshipManager();
             target.Relationships.CurrentPride = PrideLevel.High;
             _ = target.Stats;

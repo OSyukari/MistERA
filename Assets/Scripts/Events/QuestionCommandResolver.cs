@@ -10,6 +10,8 @@ public class QuestionCommandGroup
 {
     public string doer = "doer", receiver = "partner";
     public bool allowReverse, allowUpgrades, directUpgrades, preparation;
+    // Optional original event destination, e.g. "$alias$_s1". Deferred choices store it for later.
+    public string commandRoute = "";
     public List<COMTagMatcher> matchByTag = new List<COMTagMatcher>();
     public List<string> includeCOMs = new List<string>(), excludeCOMs = new List<string>();
     public Dictionary<string, string> folders = new Dictionary<string, string>();
@@ -87,6 +89,13 @@ public static class QuestionCommandResolver
         return "";
     }
 
+    public static string NarrationAlias(Question query, COM com)
+    {
+        if (query.commandAliases.TryGetValue(com.ID, out var alias)) return alias;
+        if (com.IsUpgrade && query.commandAliases.TryGetValue(com.upgradeFrom, out alias)) return alias;
+        return "generic";
+    }
+
     static Option Bind(Question query, QuestionCommandGroup group, COM com, string doer, string receiver, bool reverse)
     {
         var op = group.template.CloneForTarget(null);
@@ -106,12 +115,18 @@ public static class QuestionCommandResolver
         op.commandStoreKey = query.storeKey;
         op.commandSelectionOnly = string.IsNullOrEmpty(op.apSuccessLabel);
         if (op.commandSelectionOnly) op.apSuccessLabel = query.onSelected;
+        op.commandAlias = NarrationAlias(query, com);
+        if (!string.IsNullOrEmpty(group.commandRoute))
+        {
+            op.commandRoute = group.commandRoute.Replace("$alias$", op.commandAlias);
+            if (!op.commandSelectionOnly && op.commandAlias != "generic") op.apSuccessLabel = op.commandRoute;
+        }
         return op;
     }
 
     // Compare execution settings only on overlapping groups. Conditions were checked on the way in.
     static bool Conflicts(Option a, Option b) =>
-        a.commandSelectionOnly != b.commandSelectionOnly || a.apSuccessLabel != b.apSuccessLabel
+        a.commandSelectionOnly != b.commandSelectionOnly || a.apSuccessLabel != b.apSuccessLabel || a.commandRoute != b.commandRoute
         || a.apFailureLabel != b.apFailureLabel || a.isDefaultAccept != b.isDefaultAccept
         || !JToken.DeepEquals(JToken.FromObject(a.apPreviews), JToken.FromObject(b.apPreviews))
         || !JToken.DeepEquals(JToken.FromObject(a.Results), JToken.FromObject(b.Results));

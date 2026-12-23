@@ -34,10 +34,14 @@ function s.direct(e,tp)
 	if not c:IsRelateToEffect(e) then return end
 	Duel.NegateAttack()
 	-- Keep the executable LIFE_CHANGE order, independent of who declared the attack.
+	-- Option A (99631 ERB L515-527, L731-753): pass attacker side on direct (bit 0 = opponent 1-tp attacking)
+	-- and post-damage outcome flags on directRide/directSolo (bit 0 = tp LP<=0, bit 1 = other<1500, bit 2 = 1-tp LP<=0).
 	local other=EraDuelistShapeDamage and EraDuelistShapeDamage[1-tp] or 0
 	local own=math.max(500,(EraDuelistTechnique and EraDuelistTechnique[tp] or 0)*500)
-	Era.Trigger(c,"direct",nil,other)
+	local atkFrame=Duel.GetTurnPlayer()==1-tp and 1 or 0
+	Era.Trigger(c,"direct",nil,other,nil,tp,atkFrame)
 	Duel.Damage(1-tp,other,REASON_EFFECT)
 	Duel.Damage(tp,own,REASON_EFFECT)
-	Era.Trigger(c,Duel.GetRandomNumber(0,1)==0 and "directRide" or "directSolo",nil,500)
+	local endFrame=(Duel.GetLP(tp)<=0 and 1 or 0)+(other<1500 and 2 or 0)+(Duel.GetLP(1-tp)<=0 and 4 or 0)
+	Era.Trigger(c,Duel.GetRandomNumber(0,1)==0 and "directRide" or "directSolo",nil,500,nil,tp,endFrame)
 end

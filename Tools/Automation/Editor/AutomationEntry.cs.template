@@ -9,6 +9,9 @@ namespace MistEraAutomation
 {
     public static class Entry
     {
+        internal const string Root = @"E:\UnityProjects\MistEra_workspace";
+        internal static string Worker => Path.Combine(Root, Application.productName);
+        internal static string Project => Path.Combine(Worker, "Project");
         static string expectedLog;
 
         public static void Compile() => Run(nameof(Compile), () => "");
@@ -104,15 +107,23 @@ namespace MistEraAutomation
                 throw new InvalidOperationException($"Unexpected path {actual}, expected {expected}");
         }
 
-        internal static void Begin()
+        internal static void RequireWorker()
         {
             if (!Application.isBatchMode || Application.companyName != "MistEraAutomation" ||
-                Application.productName != "Phase2")
-                throw new InvalidOperationException("Expected Phase 2 batch Editor identity");
-            string project = Environment.GetEnvironmentVariable("MISTERA_PROJECT");
-            RequirePath(Directory.GetCurrentDirectory(), project);
-            RequirePath(Application.dataPath, Path.Combine(project, "Assets"));
-            RequirePath(Application.persistentDataPath, Environment.GetEnvironmentVariable("MISTERA_PROFILE"));
+                !System.Text.RegularExpressions.Regex.IsMatch(Application.productName, @"\AWorker0[1-3]\z"))
+                throw new InvalidOperationException("Expected isolated worker identity");
+            RequirePath(Environment.GetEnvironmentVariable("MISTERA_PROJECT"), Project);
+            RequirePath(Directory.GetCurrentDirectory(), Project);
+            RequirePath(Application.dataPath, Path.Combine(Project, "Assets"));
+            var profile = Path.Combine(Environment.GetEnvironmentVariable("USERPROFILE"),
+                "AppData", "LocalLow", "MistEraAutomation", Application.productName);
+            RequirePath(Environment.GetEnvironmentVariable("MISTERA_PROFILE"), profile);
+            RequirePath(Application.persistentDataPath, profile);
+        }
+
+        internal static void Begin()
+        {
+            RequireWorker();
             Debug.Log("MISTERA_ISOLATED");
             menuCompleted = loggedError = false;
             Application.logMessageReceived += Observe;

@@ -10,6 +10,31 @@
   "COMs": {
     "list": [
       {
+        "$type":"COM_SexPackage, Assembly-CSharp","ID":"com_sex_eraduel_paired_full_assault",
+        "subCommands":["com_sex_P_missionary","com_sex_P_doggy_A","com_sex_oral_P_Force"],"minRepeatPerSubCommand":30,"requireDoerClimax":true,"clearClimaxDebuffBetweenSteps":true,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_paired_full_assault_name","hidden":true,"injectOnly":true,"kojoParticipants":"PairDistinct","timeScale":1,
+        "comTags": ["sex","eraduel","norepeat","no_masturbation","penetration","forced"],
+        "requirements": {"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"BodyTags":["penis"],"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
+        "variants": [{"displayName":"com_sex_eraduel_paired_full_assault_name","requirements":{"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"BodyTags":["penis"],"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
+        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+      },
+      {
+        "$type":"COM_EraDuelPair, Assembly-CSharp","ID":"com_sex_eraduel_paired_hypnosis_massage","channels":"CVABM","strength":2.5,"pain":0,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_paired_hypnosis_massage_name","hidden":true,"injectOnly":true,"kojoParticipants":"PairDistinct","kojoSourceID":"com_sex_eraduel_paired_caress","timeScale":1,
+        "comTags": ["sex","eraduel","norepeat","no_masturbation","service","hypnotised"],
+        "requirements": {"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
+        "variants": [{"displayName":"com_sex_eraduel_paired_hypnosis_massage_name","requirements":{"requirement":{"doerCount":1,"receiverCount":1,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
+        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+      },
+      {
+        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_hypnosis_massage","action":0,"channels":"CVABM","toy":"","insertions":"","strength":2.5,"pain":0,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_hypnosis_massage_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_full_caress","timeScale":1,
+        "comTags": ["sex","eraduel","norepeat","no_masturbation","hypnotised"],
+        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
+        "variants": [{"displayName":"com_sex_eraduel_hypnosis_massage_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
+        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+      },
+      {
         "$type":"COM_EraDuelPair, Assembly-CSharp","ID":"com_sex_eraduel_paired_caress","channels":"CVABM","strength":2.5,"pain":0,
         "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_paired_caress_name","hidden":true,"injectOnly":true,"kojoParticipants":"PairDistinct","timeScale":1,
         "comTags": ["sex","eraduel","norepeat","no_masturbation","service"],
@@ -202,6 +227,14 @@
         "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
       },
       {
+        "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_stench_stun","action":19,"channels":"M","toy":"","insertions":"","strength":2.0,"pain":2,
+        "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_stench_stun_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","kojoSourceID":"com_sex_eraduel_restraint_expose","timeScale":1,
+        "comTags": ["sex","eraduel","norepeat","no_masturbation","forced"],
+        "requirements": {"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false,"cost_ST":1,"cost_EN":1},"req_Receivers":{"requireAction":false,"requireConscious":false}}},
+        "variants": [{"displayName":"com_sex_eraduel_stench_stun_name","requirements":{"requirement":{"doerCount":1,"receiverCount":0,"req_Doers":{"requireAction":false,"requireConscious":false},"req_Receivers":{"requireAction":false,"requireConscious":false}}}}],
+        "AcceptanceCheck": {"baseAcceptanceValue":0}, "DifficultyCheck": {"baseD20Check":0}
+      },
+      {
         "$type":"COM_MadMachine, Assembly-CSharp","ID":"com_sex_eraduel_aphrodisiac_mist","action":0,"channels":"CB","toy":"","insertions":"","strength":2.5,"pain":0,
         "ActionPackageClass":"ActionPackage_Sex","displayName":"com_sex_eraduel_aphrodisiac_mist_name","hidden":true,"injectOnly":true,"kojoParticipants":"SoloOnly","timeScale":1,
         "comTags": ["sex","eraduel","norepeat","no_masturbation"],
@@ -262,6 +295,9 @@
         "com_sex_eraduel_full_assault_name": "全身凌辱",
         "com_sex_eraduel_lust_mark_pulse_name": "淫纹搏动",
         "com_sex_eraduel_full_caress_name": "全身爱抚",
+        "com_sex_eraduel_paired_full_assault_name": "双人全身凌辱",
+        "com_sex_eraduel_paired_hypnosis_massage_name": "双人催眠按摩",
+        "com_sex_eraduel_hypnosis_massage_name": "催眠按摩",
         "com_sex_eraduel_paired_caress_name": "双人全身爱抚",
         "com_sex_eraduel_paired_living_part_name": "触手缠缚",
         "com_sex_eraduel_living_part_name": "生体部件化",
@@ -279,6 +315,7 @@
         "com_sex_eraduel_clit_self_name": "阴蒂自慰",
         "com_sex_eraduel_ingest_name": "催眠吞精",
         "com_sex_eraduel_vaginal_self_name": "阴道自慰",
+        "com_sex_eraduel_stench_stun_name": "恶臭污染",
         "com_sex_eraduel_aphrodisiac_mist_name": "媚毒污染",
         "com_sex_eraduel_pseudo_contraction_name": "模拟宫缩",
         "com_sex_eraduel_pseudo_birth_name": "模拟分娩",
@@ -300,6 +337,9 @@
         "com_sex_eraduel_full_assault_name": "Full-body assault",
         "com_sex_eraduel_lust_mark_pulse_name": "Lust crest pulse",
         "com_sex_eraduel_full_caress_name": "Full-body caress",
+        "com_sex_eraduel_paired_full_assault_name": "Paired full-body assault",
+        "com_sex_eraduel_paired_hypnosis_massage_name": "Paired hypnosis massage",
+        "com_sex_eraduel_hypnosis_massage_name": "Hypnosis massage",
         "com_sex_eraduel_paired_caress_name": "Whole-body caress",
         "com_sex_eraduel_paired_living_part_name": "Tentacle restraint",
         "com_sex_eraduel_living_part_name": "Living-part conversion",
@@ -317,6 +357,7 @@
         "com_sex_eraduel_clit_self_name": "Clitoral self-stimulation",
         "com_sex_eraduel_ingest_name": "Swallowing under hypnosis",
         "com_sex_eraduel_vaginal_self_name": "Vaginal self-stimulation",
+        "com_sex_eraduel_stench_stun_name": "Stench contamination",
         "com_sex_eraduel_aphrodisiac_mist_name": "Aphrodisiac contamination",
         "com_sex_eraduel_pseudo_contraction_name": "Simulated contraction",
         "com_sex_eraduel_pseudo_birth_name": "Simulated birth",

@@ -159,18 +159,39 @@ namespace MistEra.Duels.Ocg
         double Score(OcgDuel duel, int me) => Score(duel, me, board);
 
         // Board score from `me`'s side: LP difference, field presence (ATK-weighted), backrow, hand, Extra Deck plays.
-        internal static double Score(OcgDuel duel, int me, OcgBoard board)
+        internal static double Score(OcgDuel duel, int me, OcgBoard board) =>
+            EvaluateBoard(duel, me, board, null, 0.0, out _).Total;
+
+        public static OcgScoreBreakdown EvaluateBoard(OcgDuel duel, int me, OcgBoard board,
+            IReadOnlyList<OcgGoal> goals, double hintBonus, out OcgGoalEvaluation goalEval)
         {
+            goalEval = null;
             board.Read(duel);
             var a = board.Players[me];
             var b = board.Players[1 - me];
-            if (a.LP <= 0 && b.LP > 0) return -1e7;
-            if (b.LP <= 0 && a.LP > 0) return 1e7;
-            double s = (a.LP - b.LP) * 0.05;
-            s += Field(a) - Field(b) * 1.1;
-            s += a.HandCount * 12 - b.HandCount * 4;
-            s += a.GraveCount * 1.0;
-            return s;
+            var bd = new OcgScoreBreakdown { HintBonus = hintBonus };
+            if (a.LP <= 0 && b.LP > 0) { bd.WinLoss = -1e7; bd.Total = -1e7; return bd; }
+            if (b.LP <= 0 && a.LP > 0) { bd.WinLoss = 1e7; bd.Total = 1e7; return bd; }
+            bd.LpDiff = (a.LP - b.LP) * 0.05;
+            bd.OwnField = Field(a);
+            bd.OppField = -Field(b) * 1.1;
+            bd.OwnHand = a.HandCount * 12;
+            bd.OppHand = -b.HandCount * 4;
+            bd.OwnGrave = a.GraveCount * 1.0;
+            if (goals != null && goals.Count > 0)
+            {
+                goalEval = OcgGoalEvaluator.Evaluate(board, me, goals);
+                if (goalEval != null)
+                {
+                    bd.GoalBonus = goalEval.BonusScore;
+                    bd.GoalName = goalEval.GoalName;
+                    bd.GoalComplete = goalEval.Complete;
+                    bd.GoalMatched = goalEval.MatchedCount;
+                    bd.GoalTotal = goalEval.TotalCount;
+                }
+            }
+            bd.Total = bd.LpDiff + bd.OwnField + bd.OppField + bd.OwnHand + bd.OppHand + bd.OwnGrave + bd.GoalBonus + bd.HintBonus;
+            return bd;
         }
 
         static double Field(OcgPlayerBoard p)

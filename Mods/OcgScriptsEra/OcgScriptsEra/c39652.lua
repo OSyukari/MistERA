@@ -34,6 +34,14 @@ function c39652.initial_effect(c)
 	e3:SetTarget(c39652.trtg)
 	e3:SetOperation(c39652.trop)
 	c:RegisterEffect(e3)
+	--G1: End Phase reaction (JP L177-194) while on field (Monster or Equip Spell)
+	local e4=Effect.CreateEffect(c)
+	e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e4:SetCode(EVENT_PHASE+PHASE_END)
+	e4:SetRange(LOCATION_MZONE+LOCATION_SZONE)
+	e4:SetCountLimit(1)
+	e4:SetOperation(c39652.reactop)
+	c:RegisterEffect(e4)
 end
 function c39652.gobatk(tp)
 	local g=Duel.GetMatchingGroup(function(c) return c:IsFaceup() and Era.IsGoblin(c) end,tp,LOCATION_MZONE,0,nil)
@@ -109,5 +117,12 @@ function c39652.trop(e,tp,eg,ep,ev,re,r,rp)
 	if #g>0 then
 		Duel.SendtoHand(g,nil,REASON_EFFECT)
 		Duel.ConfirmCards(1-tp,g)
+	end
+end
+function c39652.reactop(e,tp,eg,ep,ev,re,r,rp)
+	local c=e:GetHandler()
+	local g=Duel.GetMatchingGroup(Era.FemaleFilter,tp,LOCATION_MZONE,0,nil)
+	for tc in aux.Next(g) do
+		Era.Trigger(c,"reaction",tc)
 	end
 end

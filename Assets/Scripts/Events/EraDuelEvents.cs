@@ -514,9 +514,12 @@ public static class EraDuelEvents
                 return Pair("duelTargets", "duelSource") && HasPenis("duelSource");
             if (card == 79651 && trigger == "den")
                 return Pair("duelSource", "duelOpponent") && HasPenis("duelSource");
-            if ((card == 39652 && trigger == "train") || (card == 59650 && trigger == "stench")
-                || (card == 59652 && trigger == "birth") || (card == 66676 && trigger == "levelTwo")
-                || (card == 79653 && trigger == "rope"))
+            if ((card == 39652 && trigger is "train" or "reaction")
+                || (card == 59650 && trigger is "summon" or "stench")
+                || (card == 59652 && trigger == "birth")
+                || (card == 59655 && trigger is "summon" or "attach" or "reaction")
+                || (card == 66676 && trigger is "summon" or "levelTwo" or "synchro")
+                || (card == 79653 && trigger is "rope" or "shield" or "recover" or "reaction"))
                 return Defined("duelTargets");
             if (card == 39653 && trigger == "stop")
                 return Defined("duelTargets");
@@ -579,7 +582,7 @@ public static class EraDuelEvents
             return trigger is "light" or "serve" && Pair("duelOwner", "duelTargets") && HasPenis("duelOwner")
                 && (trigger == "serve" && card is 42501 or 42502 or 42506
                     ? Has("duelTargets", "mouth")
-                    : Has("duelTargets", "vagina") || card == 42505 && trigger == "serve" && Has("duelTargets", "anus"));
+                    : Has("duelTargets", "vagina") || card == 42505 && trigger == "serve" && (Has("duelTargets", "anus") || Has("duelTargets", "mouth")));
         if (card is 59530 or 59532 or 59535 or 79530)
         {
             if (card == 59535 && trigger == "heal")
@@ -604,17 +607,17 @@ public static class EraDuelEvents
         >= 500 => 5, >= 300 => 4, >= 200 => 3, >= 100 => 2, > 0 => 1, _ => 0
     };
 
-    static string MindControlSkill(int card) => card switch
+    static int MindControlRank(int card, Character_Trainable actor, Character_Trainable partner) => card switch
     {
-        79840 => "skill_sexSkill_exposure",
-        79841 => "skill_addiction_sex",
-        79842 => "skill_addiction_masturbation",
-        79843 => "skill_sensitivity_B",
-        79844 => "skill_sensitivity_C",
-        79845 => "skill_sensitivity_V",
-        79846 => "skill_sensitivity_A",
-        79847 => "skill_addiction_cum",
-        _ => "skill_sexSkill_service"
+        79840 => actor.GetEraABL(Character_Trainable.EraABL.Exposure, partner),
+        79841 => actor.GetEraABL(Character_Trainable.EraABL.Desire, partner),
+        79842 => actor.GetEraABL(Character_Trainable.EraABL.Masturbation, partner),
+        79843 => actor.GetSkillLevel("skill_sensitivity_B"),
+        79844 => actor.GetSkillLevel("skill_sensitivity_C"),
+        79845 => actor.GetSkillLevel("skill_sensitivity_V"),
+        79846 => actor.GetSkillLevel("skill_sensitivity_A"),
+        79847 => actor.GetEraABL(Character_Trainable.EraABL.CumAddiction, partner),
+        _ => actor.GetEraABL(Character_Trainable.EraABL.Obedience, partner)
     };
 
     // Reverse the ERA import bands using the acting body at command start.
@@ -756,7 +759,13 @@ public static class EraDuelEvents
     internal static bool ApplyShadowTraitLoss(int card, Character_Trainable recipient, bool apply)
     {
         var identity = recipient?.SocialIdentity;
-        if (identity == null || MistEra.Duels.EraDuelRoster.ExactGender(recipient) != "Female") return false;
+        if (identity == null) return false;
+        bool female = scr_System_CentralControl.current != null && scr_System_Serializer.current != null
+            ? (card == 59532
+                ? MistEra.Duels.EraDuelRoster.ExactGender(recipient) is "Female" or "Futanari"
+                : MistEra.Duels.EraDuelRoster.ExactGender(recipient) == "Female")
+            : recipient.Appearance == Humanoid_GenderAppearance.Female;
+        if (!female) return false;
         switch (card)
         {
             case 59530:
@@ -1143,7 +1152,8 @@ public static class EraDuelEvents
             bool paired = scopes.TryGetValue("duelSource", out var src) && src?.Count == 1
                 && scopes.TryGetValue("duelTargets", out var tgt) && tgt?.Count == 1
                 && src[0].SocialIdentity != tgt[0].SocialIdentity && HasPenis("duelSource");
-            pick = !paired ? "solo" : UnityEngine.Random.Range(0, 2) == 0 ? "oral" : "vaginal";
+            bool oral = UnityEngine.Random.Range(0, 2) == 0;
+            pick = paired ? (oral ? "oral" : "vaginal") : (oral ? "solo_oral" : "solo_vaginal");
         }
         if (card == 99771 && trigger == "inspect" && values.TryGetValue("duelCounters", out var counts)
             && counts.Count == 1 && int.TryParse(counts[0], out int copies))
@@ -2452,6 +2462,13 @@ public static class EraDuelEvents
                     int amount = count & 0xffff;
                     if (broadcast) PendingBroadcast(appendStrings, amount);
                     SetActionRange(appendStrings, "mcMain", broadcast && triggers[0] == "room" ? amount / 20 : amount);
+                    if (duelScopes.TryGetValue("duelOpponent", out var sqTargets) && sqTargets.Count == 1)
+                    {
+                        string g = MistEra.Duels.EraDuelRoster.ExactGender(sqTargets[0]);
+                        if (g == "Male") appendStrings["mcBody"] = new List<string> { "male" };
+                        else if (g == "Futanari") appendStrings["mcBody"] = new List<string> { "futa" };
+                        MindControlBust(card, sqTargets[0].Body, appendStrings);
+                    }
                 }
                 else if (card == 199631) SetActionRange(appendStrings, "mcMain", count / 5);
                 else if (card == 79885)
@@ -2475,7 +2492,8 @@ public static class EraDuelEvents
                 {
                     commandId = card;
                     commandUser = duelScopes["duelOwner"][0];
-                    commandRank = commandUser.GetSkillLevel(MindControlSkill(card));
+                    var mcPartner = duelScopes.TryGetValue("duelOpponent", out var mcOpps) && mcOpps.Count == 1 ? mcOpps[0] : null;
+                    commandRank = MindControlRank(card, commandUser, mcPartner);
                     CommandNarration(card, commandUser, commandRank, appendStrings);
                     channel = (count & 0x10000) != 0;
                     copies = count & 0xffff;
@@ -2484,6 +2502,31 @@ public static class EraDuelEvents
                     SetActionRange(appendStrings, "mcMain", commandIntensity);
                 }
             }
+            if (card == 79850 && triggers[0] == "overload"
+                && duelScopes.TryGetValue("duelOpponent", out var ovTargets) && ovTargets.Count == 1
+                && duelScopes.TryGetValue("duelOwner", out var ovOwners) && ovOwners.Count == 1)
+            {
+                var victim = ovTargets[0];
+                var master = ovOwners[0];
+                RollText(appendStrings, "mcPos", 3);
+                if (master.SocialIdentity?.Stats?.HasTrait("trait_Singular_Sadist") == true)
+                {
+                    appendStrings["mcSadist"] = new List<string> { "1" };
+                    RollText(appendStrings, "mcSadistVar", 2);
+                }
+                if (victim.Body?.HasBodyTrait("trait_BodyType_petite") == true)
+                    appendStrings["mcSmall"] = new List<string> { "1" };
+                MindControlBust(card, victim.Body, appendStrings);
+            }
+            if (card == 99631 && triggers[0] is "convert" or "convert_solo")
+            {
+                int total = appendStrings.TryGetValue("duelCounters", out var cv) && cv.Count == 1 && int.TryParse(cv[0], out int n) ? n : 1;
+                if (total > 1) appendStrings["mcConvertMulti"] = new List<string> { "1" };
+                if (triggers[0] == "convert") RollText(appendStrings, "mcConvertStage1", 2);
+            }
+            if (card == 99730 && triggers[0] == "take_breast"
+                && duelScopes.TryGetValue("duelTargets", out var tbTargets) && tbTargets.Count == 1)
+                MindControlBust(card, tbTargets[0].Body, appendStrings);
             if (card is 199551 or 99550)
             {
                 if (appendStrings.TryGetValue("duelCounters", out var counts) && counts?.Count == 1)
@@ -2529,13 +2572,21 @@ public static class EraDuelEvents
             }
             if (card is 39774 or 39775 or 39776 or 59774 or 59775 or 99770 or 99771)
                 DogmarraBranch(card, triggers[0], duelScopes, appendStrings);
-            if ((card, triggers[0]) is (66676, "levelTwo") or (79653, "rope"))
+            if (card == 39650 && triggers[0] == "regroup")
+            {
+                int gobCount = appendStrings.TryGetValue("duelCounters", out var gc) && gc?.Count == 1
+                    && int.TryParse(gc[0], out int parsed) ? Math.Clamp(parsed, 1, 5) : 1;
+                appendStrings["goblinRegroupSegments"] = new List<string> { gobCount.ToString(System.Globalization.CultureInfo.InvariantCulture), "0" };
+                appendStrings["goblinRegroupSegmentsRepeat"] = new List<string> { (gobCount * 3).ToString(System.Globalization.CultureInfo.InvariantCulture) };
+            }
+            if ((card, triggers[0]) is (66676, "summon") or (66676, "synchro")
+                or (79653, "rope") or (79653, "shield") or (79653, "reaction"))
             {
                 if (GoblinLowPride(duelScopes["duelTargets"][0]))
                     appendStrings["goblinLowPride"] = new List<string> { "1" };
                 else appendStrings.Remove("goblinLowPride");
             }
-            if ((card, triggers[0]) is (59655, "attach") or (79653, "rope"))
+            if ((card, triggers[0]) is (59655, "summon") or (59655, "attach") or (59655, "reaction") or (79653, "rope"))
             {
                 var rider = duelScopes["duelTargets"][0];
                 string identity = rider.baseTemplateID ?? rider.BaseID;
@@ -2857,7 +2908,7 @@ public static class EraDuelEvents
                 bool paired = partner != null && partner.SocialIdentity != commandUser.SocialIdentity &&
                     partner.Body?.HasBodyTag("penis") == true;
                 string action = MindControlContinuation(commandId, commandRank, climaxed,
-                    commandUser.GetSkillLevel("skill_addiction_sex") >= 3);
+                    commandUser.GetEraABL(Character_Trainable.EraABL.Lust, partner) >= 3);
                 bool allowed = action switch
                 {
                     "mcSelf" or "mcAgain" => solo,
@@ -2901,6 +2952,7 @@ public static class EraDuelEvents
                         else
                         {
                             channel = false;
+                            if (commandId == 79847 && climaxed) next["mcClimaxed"] = new List<string> { "1" };
                             SetActionRange(next, "mcChannel", 100 * (commandId == 79842 ? multiplier + 1 : 1));
                             PendingBroadcast(next, MindControlPayout(commandId, commandIntensity, commandRank));
                         }

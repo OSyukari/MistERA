@@ -1566,6 +1566,9 @@ public class Job : IDisposable, I_Disposable
         // Combination of AP.RemakePackages EP.Evaluate EP.Request
         if (!ap.ForceExecute1(currentTime, m)) return false;
         if (ap.ResolveInEvent) AddPackage_Previous(ap);
+        // Evaluate opening dialogue against the accepted command before effects and result Kojo.
+        if (ap.ResolveInEvent && ap.SourceEvent != null && !ap.SourceEvent.EntryResultsSilentActive)
+            EventUtility.LogCommandBegin(ap.SourceEvent.CurrentEventID, ap, m);
         // P tick
         // p collectLogs
         CollectLogs(ap, m);

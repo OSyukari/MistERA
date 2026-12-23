@@ -3139,6 +3139,58 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         GetEraMark(EraMark.Pleasure, targetRel) + GetEraMark(EraMark.Pain, targetRel)
         + GetEraMark(EraMark.Submission, targetRel) - GetEraMark(EraMark.Resistance, targetRel);
 
+    public enum EraABL
+    {
+        Desire,
+        Obedience,
+        Lust,
+        Masochism,
+        Sadism,
+        Technique,
+        Service,
+        Exposure,
+        Masturbation,
+        CumAddiction,
+        SexAddiction
+    }
+
+    /// <summary>
+    /// Centralized eraOCG2 ABL lookup mapped to MistERA skills/permissions so card events never hardcode ad-hoc substitutions.
+    /// </summary>
+    public int GetEraABL(EraABL type, Character_Trainable partner = null)
+    {
+        var id = SocialIdentity ?? this;
+        int Skill(string skillId) => scr_System_Serializer.current != null ? id.GetSkillLevel(skillId) : 0;
+        switch (type)
+        {
+            case EraABL.Desire:
+            case EraABL.Lust:
+            case EraABL.SexAddiction:
+                return Skill("skill_addiction_sex");
+            case EraABL.Obedience:
+                int svc = Skill("skill_sexSkill_service");
+                int perms = partner != null
+                    ? PermissionService.CountGrantedPermissions(id, partner.SocialIdentity ?? partner) / 3
+                    : 0;
+                return Math.Max(svc, perms);
+            case EraABL.Masochism:
+                return Skill("skill_sexSkill_maso");
+            case EraABL.Sadism:
+                return Skill("skill_sexSkill_sado");
+            case EraABL.Technique:
+            case EraABL.Service:
+                return Skill("skill_sexSkill_service");
+            case EraABL.Exposure:
+                return Skill("skill_sexSkill_exposure");
+            case EraABL.Masturbation:
+                return Skill("skill_addiction_masturbation");
+            case EraABL.CumAddiction:
+                return Skill("skill_addiction_cum");
+            default:
+                throw new ArgumentOutOfRangeException(nameof(type));
+        }
+    }
+
     /// <summary>
     /// Placeholder for the future abnormal-experience system; call sites record the source ID and description.
     /// </summary>

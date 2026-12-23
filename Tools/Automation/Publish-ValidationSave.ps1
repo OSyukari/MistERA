@@ -26,12 +26,27 @@ function Get-ExistingMetadata {
         if ($file.Name -ne $name) { "$($file.Name)|$($file.Length)|$($file.LastWriteTimeUtc.Ticks)" }
     }
 }
-foreach ($dir in 'E:\UnityProjects',$source,$save,$root,"$root\Validation","$root\Fixtures","$root\Project",
-    "$root\Project\Save","$root\Reports","$root\Runs",$run,"$root\.runner.lock") { Assert-PlainItem $dir }
+foreach ($dir in 'E:\UnityProjects',$source,$save,$root,"$root\Validation","$root\Fixtures",
+    "$root\Reports","$root\Runs",$run,"$root\.runner.lock") { Assert-PlainItem $dir }
 $lock = [IO.File]::Open("$root\.runner.lock",'Open','ReadWrite','None')
 try {
+    . "$PSScriptRoot\WorkerPool.ps1"
+    if (Get-EditorInventory | Where-Object PoolProject) { throw 'Automation Editor still running' }
     $report = Read-Evidence "$root\Reports\$RunId.json"
     $session = Read-Evidence "$run\Session.json"
+    # Reports predating the pool used the original shared Project directory.
+    $project = "$root\Project"
+    if ($report.Contains('worker')) {
+        $ready = Read-Evidence "$run\ready.json"
+        if ($report.worker -isnot [string] -or $report.worker -cnotmatch '\AWorker0[1-3]\z' -or
+            $report.worker -cne $ready.worker -or !$session.pid -or $session.pid -ne $ready.pid) {
+            throw 'Worker identity does not match the isolated session'
+        }
+        Assert-PlainItem "$root\$($report.worker)"
+        $project = "$root\$($report.worker)\Project"
+    }
+    Assert-PlainItem $project
+    Assert-PlainItem "$project\Save"
     if ($report.run -ne $run -or $report.action -ne 'Session' -or $report.status -ne 'Passed' -or
         $report.changedRoots.Count -or $report.exitedEditors.Count -or
         $session.status -ne 'Passed' -or $session.exitCode -ne 0 -or !$session.Contains('exitCode')) {
@@ -57,7 +72,7 @@ try {
     $later = @($steps | Where-Object { $_.traceIds.Count -and [int]$_.traceIds[0] -gt [int]$load.clicks[0] })
     if (!@($later | Where-Object { $_.step.op -eq 'state' -and $_.state.ready -and $_.state.scenes -contains 'Menu_Game' }).Count -or
         !@($later | Where-Object { $_.step.op -eq 'click' -and $_.clicks.Count }).Count) { throw 'Missing post-load gameplay evidence' }
-    $inputs = @("$root\Fixtures\Scenario-$($candidate.fixture).json","$root\Project\Save\$name","$root\Validation\$name")
+    $inputs = @("$root\Fixtures\Scenario-$($candidate.fixture).json","$project\Save\$name","$root\Validation\$name")
     foreach ($path in $inputs) {
         Assert-PlainItem $path
         if ((Get-FileHash -LiteralPath $path).Hash -ne $ExpectedHash) { throw 'Fixture or candidate changed' }

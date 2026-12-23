@@ -17,13 +17,20 @@ function Get-Digest([string[]]$Values) {
 }
 function Get-Protocol {
     $paths = @($PSCommandPath,$scenario,$plan,$send,"$PSScriptRoot\Test-Narration.ps1",
-        "$PSScriptRoot\Invoke-MistEra.ps1","$PSScriptRoot\Sync-MistEra.ps1")
+        "$PSScriptRoot\Invoke-MistEra.ps1","$PSScriptRoot\Sync-MistEra.ps1","$PSScriptRoot\WorkerPool.ps1")
     $paths += (Get-ChildItem "$PSScriptRoot\Editor\*.template" | Sort-Object Name).FullName
     Get-Digest (Get-FileHash -LiteralPath $paths).Hash
 }
 try {
     $protocol = Get-Protocol
-    $inputs = Get-Content "$root\.sync-sha256.json" -Raw | ConvertFrom-Json -AsHashtable
+    $worker = (Get-Content "$dir\ready.json" -Raw | ConvertFrom-Json).worker
+    $sync = Get-Content "$dir\Sync.json" -Raw | ConvertFrom-Json
+    if ($worker -cnotmatch '\AWorker0[1-3]\z' -or $sync.Project -cne "$root\$worker\Project") {
+        throw 'Benchmark worker mismatch'
+    }
+    $manifest = "$root\$worker\.sync-sha256.json"
+    if ((Get-FileHash $manifest).Hash -cne $sync.Snapshot) { throw 'Benchmark inputs changed' }
+    $inputs = Get-Content $manifest -Raw | ConvertFrom-Json -AsHashtable
     $identity = Get-Digest @($inputs.Keys | Sort-Object | ForEach-Object { "$_=$($inputs[$_])" })
     $start = [datetime]'1980-08-01T07:00:00'
     $fixture = (Get-FileHash "$root\Fixtures\Scenario-$FixtureId.json").Hash

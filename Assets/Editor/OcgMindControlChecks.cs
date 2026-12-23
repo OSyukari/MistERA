@@ -596,7 +596,9 @@ Debug.SetPlayerInfo(1,8000,0,0)
         foreach (int cid in cmdIds)
         {
             var resolve = mcEvents[$"EraDuel_{cid}_control"]["events"].Single(n => (string)n["label"] == "resolve");
-            var channelOpt = resolve["options"].Single(o => (string)o["apSegmentCountKey"] == "mcChannel");
+            var channelOpts = resolve["options"].Where(o => (string)o["apSegmentCountKey"] == "mcChannel").ToArray();
+            Assert.AreEqual(cid == 79847 ? 2 : 1, channelOpts.Length, $"card {cid} mcChannel options");
+            var channelOpt = channelOpts.Last();
             string key = $"ed_{cid}_channel";
             Assert.AreEqual(key, (string)channelOpt["apSegmentLines"][0]);
             foreach (string lang in new[] { "zh-cn", "en-us" })
@@ -646,6 +648,112 @@ Debug.SetPlayerInfo(1,8000,0,0)
                 StringAssert.DoesNotContain("{", first);
                 StringAssert.DoesNotContain("}", last);
             }
+        }
+    }
+
+    [Test]
+    public void MindControlOptionABlockedItemsAndPolishMatchApprovedStructure()
+    {
+        var evDir = Path.Combine(Mod, "Events", "Sex", "EraDuel_nsfw");
+        var mcEvents = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControl_Events.json")))["Events"]["list"]
+            .ToDictionary(e => (string)e["ID"]);
+        var mcLoc = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControl_Events_loc.json")))["Dictionary"]["Entries"];
+        var supEvents = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControlSupport_Events.json")))["Events"]["list"]
+            .ToDictionary(e => (string)e["ID"]);
+        var supLoc = JObject.Parse(File.ReadAllText(Path.Combine(evDir, "EraMindControlSupport_Events_loc.json")))["Dictionary"]["Entries"];
+
+        // #1: 179813_pulse uses real com_sex_eraduel_lust_mark_pulse (2 segs / repeat 6, solo)
+        var pulseNodes = supEvents["EraDuel_179813_pulse"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.IsFalse(pulseNodes.ContainsKey("resolve_fallback"));
+        var pulseAp = pulseNodes["resolve"]["options"][0]["apPreviews"][0];
+        Assert.AreEqual("com_sex_eraduel_lust_mark_pulse", (string)pulseAp["com"]);
+        Assert.AreEqual(6, (int)pulseAp["repeat"]);
+        Assert.AreEqual("none", (string)pulseAp["receiver"]);
+        Assert.AreEqual(2, pulseNodes["resolve"]["options"][0]["apSegmentLines"].Count());
+
+        // #2: 79885_massage uses paired hypnotised caress + card-specific broadcast title
+        var msgNodes = mcEvents["EraDuel_79885_massage"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.IsFalse(msgNodes.ContainsKey("resolve_fallback"));
+        Assert.AreEqual("com_sex_eraduel_paired_hypnosis_massage", (string)msgNodes["resolve"]["options"][0]["apPreviews"][0]["com"]);
+        Assert.AreEqual("ed_79885_channel", (string)msgNodes["broadcast"]["options"][0]["apSegmentLines"][0]);
+        foreach (string lang in new[] { "zh-cn", "en-us" })
+        {
+            string expanded = LocalizeDictionary.ExpandChoices((string)mcLoc[lang]["ed_79885_channel"], _ => 0);
+            StringAssert.Contains("●AliVe♡Twin", expanded);
+            StringAssert.DoesNotContain("{", expanded);
+        }
+
+        // #3: 79850_overload has 2 opening waits, kneeling/begging, RAND:3 pos, sadist, small, 6 bust bands
+        var ovNodes = mcEvents["EraDuel_79850_overload"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.AreEqual("ed_79850_overload_L114", (string)ovNodes["start"]["line"]);
+        Assert.AreEqual("ed_79850_overload_L115", (string)ovNodes["L115"]["line"]);
+        Assert.AreEqual("ed_79850_overload_L117", (string)ovNodes["L117"]["line"]);
+        Assert.AreEqual("ed_79850_overload_L119", (string)ovNodes["L119"]["line"]);
+        Assert.IsTrue(ovNodes.ContainsKey("pos_doggy"));
+        Assert.IsTrue(ovNodes.ContainsKey("sadist"));
+        Assert.IsTrue(ovNodes.ContainsKey("pos_cowgirl"));
+        Assert.IsTrue(ovNodes.ContainsKey("pos_miss"));
+        Assert.AreEqual(8, ovNodes["miss_bust"]["options"].Count());
+
+        // #4: 79884_squat & 79884_room restore gender/bust/broadcast/L197 damage closing
+        foreach (string id in new[] { "EraDuel_79884_squat", "EraDuel_79884_room" })
+        {
+            var nodes = supEvents[id]["events"].ToDictionary(n => (string)n["label"]);
+            Assert.AreEqual("ed_79884_L147", (string)nodes["start"]["line"]);
+            Assert.IsTrue(nodes.ContainsKey("body"));
+            Assert.IsTrue(nodes.ContainsKey("bust_futa"));
+            Assert.IsTrue(nodes.ContainsKey("bust_female"));
+            Assert.AreEqual("ed_79884_channel", (string)nodes["broadcast"]["line"]);
+            Assert.AreEqual("ed_mc_support_payout", (string)nodes["pending"]["line"]);
+            Assert.AreEqual("ed_79884_L197", (string)nodes["damage"]["line"]);
+            Assert.AreEqual("damage", (string)nodes["resolve"]["options"][0]["apFailureLabel"]);
+        }
+
+        // #5: 99631_convert & 99631_convert_solo have skipOpening, single/multi opening, 2-stage AP
+        foreach (string id in new[] { "EraDuel_99631_convert", "EraDuel_99631_convert_solo" })
+        {
+            var nodes = supEvents[id]["events"].ToDictionary(n => (string)n["label"]);
+            Assert.AreEqual("skipOpening", (string)nodes["start"]["options"][0]["option"]);
+            Assert.AreEqual("multi", (string)nodes["start"]["options"][1]["option"]);
+            Assert.IsTrue(nodes.ContainsKey("m311"));
+            Assert.IsTrue(nodes.ContainsKey("s320"));
+            Assert.IsTrue(nodes.ContainsKey("stage1"));
+            Assert.IsTrue(nodes.ContainsKey("stage2"));
+        }
+
+        // #6: 199631_direct, directRide, directSolo restore attacker-side & post-damage closing
+        var dirNodes = supEvents["EraDuel_199631_direct"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.AreEqual("ed_199631_direct_L517", (string)dirNodes["start"]["line"]);
+        Assert.IsTrue(dirNodes.ContainsKey("side"));
+        Assert.IsTrue(dirNodes.ContainsKey("owner_524"));
+        Assert.IsTrue(dirNodes.ContainsKey("target_527"));
+        foreach (string id in new[] { "EraDuel_199631_directRide", "EraDuel_199631_directSolo" })
+        {
+            var nodes = supEvents[id]["events"].ToDictionary(n => (string)n["label"]);
+            Assert.IsTrue(nodes.ContainsKey("outcome"));
+            Assert.IsTrue(nodes.ContainsKey("defeat_736"));
+            Assert.IsTrue(nodes.ContainsKey("low_743"));
+            Assert.IsTrue(nodes.ContainsKey("hold_746"));
+            Assert.IsTrue(nodes.ContainsKey("master_751"));
+        }
+
+        // Polish 7a: 99730_take_breast has 7 bust bands + fallback L146
+        var tbNodes = mcEvents["EraDuel_99730_take_breast"]["events"].ToDictionary(n => (string)n["label"]);
+        Assert.AreEqual(8, tbNodes["bust"]["options"].Count());
+        foreach (string lbl in new[] { "bust_m2", "bust_m1", "bust_0", "bust_1", "bust_2", "bust_3", "bust_4", "L146" })
+            Assert.AreEqual("resolve", (string)tbNodes[lbl]["nextEntryLabel"]);
+
+        // Polish 7b: 79847_control has optional climax broadcast title suffix
+        var c79847 = mcEvents["EraDuel_79847_control"]["events"].Single(n => (string)n["label"] == "resolve");
+        var climaxOpt = c79847["options"].Single(o => (string)o["option"] == "execute com_sex_eraduel_expose climax");
+        Assert.AreEqual("ed_79847_channel_climax", (string)climaxOpt["apSegmentLines"][0]);
+        foreach (string lang in new[] { "zh-cn", "en-us" })
+        {
+            string first = LocalizeDictionary.ExpandChoices((string)mcLoc[lang]["ed_79847_channel_climax"], _ => 0);
+            string last = LocalizeDictionary.ExpandChoices((string)mcLoc[lang]["ed_79847_channel_climax"], n => n - 1);
+            Assert.AreNotEqual(first, last);
+            StringAssert.DoesNotContain("{", first);
+            StringAssert.DoesNotContain("}", last);
         }
     }
 }

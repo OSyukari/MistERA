@@ -26,6 +26,7 @@ public enum InfoTabDisplayMode
 public class UISpec
 {
     [JsonProperty("portraitRefKey")] public string PortraitRefKey = "";
+    [JsonProperty("portraitFromAP")] public string PortraitFromAP = "";
     [JsonProperty("selfTags")] public List<string> SelfTags = new List<string>();
     [JsonProperty("targetTags")] public List<string> TargetTags = new List<string>();
 
@@ -37,6 +38,7 @@ public class UISpec
         return new UISpec
         {
             PortraitRefKey = PortraitRefKey,
+            PortraitFromAP = PortraitFromAP,
             SelfTags = new List<string>(SelfTags),
             TargetTags = new List<string>(TargetTags),
             BGImagePath = BGImagePath,
@@ -73,6 +75,7 @@ public class UISpec
         var result = Clone();
         if (overrides == null) return result;
         if (overrides.PortraitRefKey != "") result.PortraitRefKey = overrides.PortraitRefKey;
+        if (overrides.PortraitFromAP != "") result.PortraitFromAP = overrides.PortraitFromAP;
         if (overrides.SelfTags.Count > 0) result.SelfTags = new List<string>(overrides.SelfTags);
         if (overrides.TargetTags.Count > 0) result.TargetTags = new List<string>(overrides.TargetTags);
         if (overrides.BGImagePath != "") result.BGImagePath = overrides.BGImagePath;
@@ -88,6 +91,7 @@ public class UISpec
     public void LoadDataFrom(UISpec spec)
     {
         PortraitRefKey = spec.PortraitRefKey;
+        PortraitFromAP = spec.PortraitFromAP;
         SelfTags = spec.SelfTags;
         TargetTags = spec.TargetTags;
         BGImagePath = spec.BGImagePath;

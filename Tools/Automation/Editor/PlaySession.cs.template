@@ -45,7 +45,9 @@ namespace MistEraAutomation
             Entry.Begin();
             if (string.IsNullOrEmpty(Run) || !Directory.Exists(Run) ||
                 !Guid.TryParseExact(Path.GetFileName(Run),"N",out _) ||
-                !string.Equals(Path.GetDirectoryName(Run),Path.GetFullPath(@"..\Runs"),StringComparison.OrdinalIgnoreCase))
+                !string.Equals(Path.GetDirectoryName(Run),Path.Combine(Entry.Root,"Runs"),StringComparison.OrdinalIgnoreCase) ||
+                (File.GetAttributes(Path.GetDirectoryName(Run)) & FileAttributes.ReparsePoint) != 0 ||
+                (File.GetAttributes(Run) & FileAttributes.ReparsePoint) != 0)
                 throw new InvalidOperationException("Invalid session directory");
             EditorSceneManager.OpenScene("Assets/System.unity");
             EditorApplication.EnterPlaymode();
@@ -114,7 +116,8 @@ namespace MistEraAutomation
             if (!started)
             {
                 started = true;
-                Write("ready.json",new JObject { ["pid"] = System.Diagnostics.Process.GetCurrentProcess().Id });
+                Write("ready.json",new JObject { ["pid"] = System.Diagnostics.Process.GetCurrentProcess().Id,
+                    ["worker"] = Application.productName });
             }
             string key = next.ToString("D5");
             string file = Path.Combine(Run,key+".request.json");

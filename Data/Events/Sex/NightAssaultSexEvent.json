@@ -10,14 +10,11 @@
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "start",
             "options": [
-              {
-                "option": "init",
-                "Results": [
-                  {"Type": "SetAppendString", "arguments": ["sex_completed", "false"]},
-                  {"Type": "SetAppendString", "arguments": ["simplifiedForeplayCount", "0"]},
-                  {"Type": "JumpToLabel", "arguments": ["", "foreplay_gate"]}
-                ]
-              }
+              { "option": "init", "Results": [
+                { "Type": "SetAppendString", "arguments": ["sex_completed", "false"] },
+                { "Type": "SetAppendString", "arguments": ["simplifiedForeplayCount", "0"] },
+                { "Type": "SetAppendString", "arguments": ["assault_event", "night_assault_sex"] },
+                { "Type": "JumpToLabel", "arguments": ["", "foreplay_gate"] } ] }
             ]
           },
           {
@@ -60,6 +57,7 @@
                     "comTagsNot": ["penetration"]
                   }
                 ],
+                "commandRoute": "$alias$",
                 "template": {
                   "apPreviews": [{"autoUndress": true, "forceAccept": true}],
                   "Results": [{"Type": "ModAppendNumber", "arguments": ["simplifiedForeplayCount", "1"]}],
@@ -80,6 +78,7 @@
                     "comTagsNot": ["position_face"]
                   }
                 ],
+                "commandRoute": "$alias$",
                 "template": {
                   "option": "question_commands_self",
                   "apPreviews": [{"autoUndress": true, "forceAccept": true}],
@@ -137,14 +136,26 @@
               { "option": "$sex_loc_prefix$_fp_opt_finish|night_assault_fp_opt_finish", "isDefaultCancel": true, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "cancel_line"] } ] }
             ]
           },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "fp_selected",
-            "line": "$sex_loc_prefix$_$fp_alias$|night_assault_$fp_alias$",
-            "UISpec": {"portraitRefKey": "doer", "selfTags": ["$fp_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
-            "nextEntryLabel": "foreplay_gate"
-          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_touch_C", "line": "$sex_loc_prefix$_fp_touch_C|night_assault_fp_touch_C", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "blush"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_touch_V", "line": "$sex_loc_prefix$_fp_touch_V|night_assault_fp_touch_V", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "blush"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_touch_B", "line": "$sex_loc_prefix$_fp_touch_B|night_assault_fp_touch_B", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "blush"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_touch_P", "line": "$sex_loc_prefix$_fp_touch_P|night_assault_fp_touch_P", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "blush"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_lick_V", "line": "$sex_loc_prefix$_fp_lick_V|night_assault_fp_lick_V", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_lick_A", "line": "$sex_loc_prefix$_fp_lick_A|night_assault_fp_lick_A", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_blowjob", "line": "$sex_loc_prefix$_fp_blowjob|night_assault_fp_blowjob", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_sumata_P", "line": "$sex_loc_prefix$_fp_sumata_P|night_assault_fp_sumata_P", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "blush"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_sumata_V", "line": "$sex_loc_prefix$_fp_sumata_V|night_assault_fp_sumata_V", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "blush"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_tribadism", "line": "$sex_loc_prefix$_fp_tribadism|night_assault_fp_tribadism", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "blush"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "fp_failed", "line": "$sex_loc_prefix$_fp_failed|night_assault_fp_failed", "UISpec": { "portraitRefKey": "doer" },
             "Results": [ { "Type": "FlushMessageAll", "arguments": ["ac", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "foreplay_gate" },
           {
@@ -170,6 +181,7 @@
                     "receiverBodyTagsAny": ["penis"]
                   }
                 ],
+                "commandRoute": "$alias$_go",
                 "template": {
                   "apPreviews": [{"minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true}],
                   "Results": [{"Type": "SetAppendString", "arguments": ["assault_lube_kind", "own_V"]}]
@@ -187,6 +199,7 @@
                     "receiverBodyTagsAny": ["penis"]
                   }
                 ],
+                "commandRoute": "$alias$_go",
                 "template": {
                   "apPreviews": [{"minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true}],
                   "Results": [{"Type": "SetAppendString", "arguments": ["assault_lube_kind", "own_A"]}]
@@ -204,6 +217,7 @@
                     "receiverBodyTagsAny": ["vagina"]
                   }
                 ],
+                "commandRoute": "$alias$_go",
                 "template": {
                   "apPreviews": [{"minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true}],
                   "Results": [{"Type": "SetAppendString", "arguments": ["assault_lube_kind", "their_V"]}]
@@ -221,6 +235,7 @@
                     "receiverBodyTagsAny": ["anus"]
                   }
                 ],
+                "commandRoute": "$alias$_go",
                 "template": {
                   "apPreviews": [{"minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true}],
                   "Results": [{"Type": "SetAppendString", "arguments": ["assault_lube_kind", "their_A"]}]
@@ -245,6 +260,7 @@
                     "comTagsNot": ["penetration"]
                   }
                 ],
+                "commandRoute": "$alias$_s1",
                 "template": {
                   "apPreviews": [{"minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true}],
                   "apSuccessLabel": "act_s1",
@@ -285,14 +301,10 @@
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "lube_gate",
             "options": [
-              {
-                "option": "not wet enough",
-                "Results": [
-                  {"Type": "SleepSexAction", "arguments": ["needs_lube_for_act"]},
-                  {"Type": "JumpToLabel", "arguments": ["", "lube_not_ready"]}
-                ]
-              },
-              {"option": "wet enough", "Results": [{"Type": "JumpToLabel", "arguments": ["", "act_go"]}]}
+              { "option": "not wet enough", "Results": [
+                { "Type": "SleepSexAction", "arguments": ["needs_lube_for_act"] },
+                { "Type": "JumpToLabel", "arguments": ["", "lube_not_ready"] } ] },
+              { "option": "wet enough", "Results": [ { "Type": "JumpToAppendEvent", "arguments": ["assault_event", "$assault_act_label$"] } ] }
             ]
           },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lube_not_ready", "line": "$sex_loc_prefix$_lube_not_ready|night_assault_lube_not_ready", "UISpec": { "portraitRefKey": "doer" }, "nextEntryLabel": "lube_q" },
@@ -309,6 +321,7 @@
                 "doer": "doer",
                 "receiver": "partner",
                 "includeCOMs": ["com_sex_oral_P"],
+                "commandRoute": "$alias$",
                 "template": {
                   "hideIfInvalid": false,
                   "apPreviews": [{"forceAccept": true, "autoUndress": true}],
@@ -320,6 +333,7 @@
                 "doer": "doer",
                 "receiver": "partner",
                 "includeCOMs": ["com_sex_oral_V"],
+                "commandRoute": "$alias$",
                 "template": {
                   "hideIfInvalid": true,
                   "self_chara_conditions": [{"parameters": ["appendStringEquals", "assault_lube_kind", "their_V"]}],
@@ -332,6 +346,7 @@
                 "doer": "doer",
                 "receiver": "partner",
                 "includeCOMs": ["com_sex_oral_A"],
+                "commandRoute": "$alias$",
                 "template": {
                   "hideIfInvalid": true,
                   "self_chara_conditions": [{"parameters": ["appendStringEquals", "assault_lube_kind", "their_A"]}],
@@ -344,6 +359,7 @@
                 "doer": "doer",
                 "receiver": "none",
                 "includeCOMs": ["com_sex_finger_caress_C", "com_sex_finger_insert_V"],
+                "commandRoute": "$alias$",
                 "template": {
                   "option": "question_commands_self",
                   "hideIfInvalid": true,
@@ -355,18 +371,18 @@
               }
             ],
             "commandAliases": {
-              "com_sex_finger_caress_C": "fp_touch_C",
-              "com_sex_finger_insert_V": "fp_touch_V",
-              "com_sex_oral_P": "fp_blowjob",
-              "com_sex_oral_V": "fp_lick_V",
-              "com_sex_oral_A": "fp_lick_A"
+              "com_sex_finger_caress_C": "lube_touch_C",
+              "com_sex_finger_insert_V": "lube_touch_V",
+              "com_sex_oral_P": "lube_blowjob",
+              "com_sex_oral_V": "lube_lick_V",
+              "com_sex_oral_A": "lube_lick_A"
             },
             "commandPortraitTags": {
-              "fp_touch_C": ["sex", "blush"],
-              "fp_touch_V": ["sex", "blush"],
-              "fp_blowjob": ["sex"],
-              "fp_lick_V": ["sex"],
-              "fp_lick_A": ["sex"],
+              "lube_touch_C": ["sex", "blush"],
+              "lube_touch_V": ["sex", "blush"],
+              "lube_blowjob": ["sex"],
+              "lube_lick_V": ["sex"],
+              "lube_lick_A": ["sex"],
               "generic": ["sex"]
             },
             "options": [
@@ -400,7 +416,7 @@
               },
               {
                 "option": "$sex_loc_prefix$_lube_opt_anyway|night_assault_lube_opt_anyway",
-                "Results": [{"Type": "JumpToLabel", "arguments": ["", "act_go"]}]
+                "Results": [{"Type": "JumpToAppendEvent", "arguments": ["assault_event", "$assault_act_label$"]}]
               },
               {
                 "option": "$sex_loc_prefix$_lube_opt_back|night_assault_lube_opt_back",
@@ -409,14 +425,16 @@
               }
             ]
           },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "lube_selected",
-            "line": "$sex_loc_prefix$_$lube_alias$|night_assault_$lube_alias$",
-            "UISpec": {"portraitRefKey": "doer", "selfTags": ["$lube_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
-            "nextEntryLabel": "lube_gate"
-          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lube_touch_C", "line": "$sex_loc_prefix$_fp_touch_C|night_assault_fp_touch_C", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "blush"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "lube_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lube_touch_V", "line": "$sex_loc_prefix$_fp_touch_V|night_assault_fp_touch_V", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "blush"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "lube_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lube_blowjob", "line": "$sex_loc_prefix$_fp_blowjob|night_assault_fp_blowjob", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "lube_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lube_lick_V", "line": "$sex_loc_prefix$_fp_lick_V|night_assault_fp_lick_V", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "lube_gate" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lube_lick_A", "line": "$sex_loc_prefix$_fp_lick_A|night_assault_fp_lick_A", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "lube_gate" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lube_failed", "line": "$sex_loc_prefix$_fp_failed|night_assault_fp_failed", "UISpec": { "portraitRefKey": "doer" },
             "Results": [ { "Type": "FlushMessageAll", "arguments": ["ac", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "lube_q" },
           {
@@ -454,9 +472,227 @@
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lube_item_done", "line": "$sex_loc_prefix$_lube_item_done|night_assault_lube_item_done", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
             "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "lube_gate" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lube_item_failed", "line": "$sex_loc_prefix$_lube_item_failed|night_assault_lube_item_failed", "UISpec": { "portraitRefKey": "doer" }, "nextEntryLabel": "lube_q" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "ride_V_go", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "ride_V_s1", "apFailureLabel": "act_failed" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "act_failed"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_V_s1", "line": "$sex_loc_prefix$_ride_V_s1|night_assault_ride_V_s1", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "ride_V_s2_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "ride_V_s2_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 2, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "ride_V_s2", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_V_s2", "line": "$sex_loc_prefix$_ride_V_s2|night_assault_ride_V_s2", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "ride_V_s3_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "ride_V_s3_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 3, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "ride_V_s3", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_V_s3", "line": "$sex_loc_prefix$_ride_V_s3|night_assault_ride_V_s3", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "ride_V_climax_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "ride_V_climax_ap", "options": [
+              { "option": "run till climax", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 60, "requiredClimax": "doer", "forceAccept": true, "autoUndress": true, "allowUpgrade": true } ], "apSuccessLabel": "ride_V_climax", "apFailureLabel": "ride_V_no_climax" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "ride_V_no_climax"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_V_climax", "line": "$sex_loc_prefix$_ride_V_climax|night_assault_ride_V_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration", "cum"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }, { "Type": "SetAppendString", "arguments": ["sex_completed", "true"] } ], "nextEntryLabel": "after_climax" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_V_no_climax", "line": "$sex_loc_prefix$_ride_V_no_climax|night_assault_ride_V_no_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "unsatisfied" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "ride_A_go", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "ride_A_s1", "apFailureLabel": "act_failed" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "act_failed"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_A_s1", "line": "$sex_loc_prefix$_ride_A_s1|night_assault_ride_A_s1", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "ride_A_s2_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "ride_A_s2_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 2, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "ride_A_s2", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_A_s2", "line": "$sex_loc_prefix$_ride_A_s2|night_assault_ride_A_s2", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "ride_A_s3_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "ride_A_s3_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 3, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "ride_A_s3", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_A_s3", "line": "$sex_loc_prefix$_ride_A_s3|night_assault_ride_A_s3", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "ride_A_climax_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "ride_A_climax_ap", "options": [
+              { "option": "run till climax", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 60, "requiredClimax": "doer", "forceAccept": true, "autoUndress": true, "allowUpgrade": true } ], "apSuccessLabel": "ride_A_climax", "apFailureLabel": "ride_A_no_climax" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "ride_A_no_climax"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_A_climax", "line": "$sex_loc_prefix$_ride_A_climax|night_assault_ride_A_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration", "cum"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }, { "Type": "SetAppendString", "arguments": ["sex_completed", "true"] } ], "nextEntryLabel": "after_climax" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "ride_A_no_climax", "line": "$sex_loc_prefix$_ride_A_no_climax|night_assault_ride_A_no_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "unsatisfied" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "missionary_go", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "missionary_s1", "apFailureLabel": "act_failed" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "act_failed"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "missionary_s1", "line": "$sex_loc_prefix$_missionary_s1|night_assault_missionary_s1", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "missionary_s2_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "missionary_s2_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 2, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "missionary_s2", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "missionary_s2", "line": "$sex_loc_prefix$_missionary_s2|night_assault_missionary_s2", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "missionary_s3_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "missionary_s3_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 3, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "missionary_s3", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "missionary_s3", "line": "$sex_loc_prefix$_missionary_s3|night_assault_missionary_s3", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "missionary_climax_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "missionary_climax_ap", "options": [
+              { "option": "run till climax", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 60, "requiredClimax": "doer", "forceAccept": true, "autoUndress": true, "allowUpgrade": true } ], "apSuccessLabel": "missionary_climax", "apFailureLabel": "missionary_no_climax" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "missionary_no_climax"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "missionary_climax", "line": "$sex_loc_prefix$_missionary_climax|night_assault_missionary_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration", "cum"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }, { "Type": "SetAppendString", "arguments": ["sex_completed", "true"] } ], "nextEntryLabel": "after_climax" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "missionary_no_climax", "line": "$sex_loc_prefix$_missionary_no_climax|night_assault_missionary_no_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "unsatisfied" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "doggy_go", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "doggy_s1", "apFailureLabel": "act_failed" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "act_failed"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_s1", "line": "$sex_loc_prefix$_doggy_s1|night_assault_doggy_s1", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "doggy_s2_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "doggy_s2_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 2, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "doggy_s2", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_s2", "line": "$sex_loc_prefix$_doggy_s2|night_assault_doggy_s2", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "doggy_s3_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "doggy_s3_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 3, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "doggy_s3", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_s3", "line": "$sex_loc_prefix$_doggy_s3|night_assault_doggy_s3", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "doggy_climax_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "doggy_climax_ap", "options": [
+              { "option": "run till climax", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 60, "requiredClimax": "doer", "forceAccept": true, "autoUndress": true, "allowUpgrade": true } ], "apSuccessLabel": "doggy_climax", "apFailureLabel": "doggy_no_climax" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "doggy_no_climax"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_climax", "line": "$sex_loc_prefix$_doggy_climax|night_assault_doggy_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration", "cum"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }, { "Type": "SetAppendString", "arguments": ["sex_completed", "true"] } ], "nextEntryLabel": "after_climax" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_no_climax", "line": "$sex_loc_prefix$_doggy_no_climax|night_assault_doggy_no_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "unsatisfied" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "doggy_A_go", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "minDoerStaminaPercent": 0.5, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "doggy_A_s1", "apFailureLabel": "act_failed" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "act_failed"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_A_s1", "line": "$sex_loc_prefix$_doggy_A_s1|night_assault_doggy_A_s1", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "doggy_A_s2_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "doggy_A_s2_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 2, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "doggy_A_s2", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_A_s2", "line": "$sex_loc_prefix$_doggy_A_s2|night_assault_doggy_A_s2", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "doggy_A_s3_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "doggy_A_s3_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 3, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "doggy_A_s3", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_A_s3", "line": "$sex_loc_prefix$_doggy_A_s3|night_assault_doggy_A_s3", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "doggy_A_climax_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "doggy_A_climax_ap", "options": [
+              { "option": "run till climax", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 60, "requiredClimax": "doer", "forceAccept": true, "autoUndress": true, "allowUpgrade": true } ], "apSuccessLabel": "doggy_A_climax", "apFailureLabel": "doggy_A_no_climax" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "doggy_A_no_climax"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_A_climax", "line": "$sex_loc_prefix$_doggy_A_climax|night_assault_doggy_A_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "penetration", "cum"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }, { "Type": "SetAppendString", "arguments": ["sex_completed", "true"] } ], "nextEntryLabel": "after_climax" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "doggy_A_no_climax", "line": "$sex_loc_prefix$_doggy_A_no_climax|night_assault_doggy_A_no_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "unsatisfied" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_P_s1", "line": "$sex_loc_prefix$_sumata_P_s1|night_assault_sumata_P_s1", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "sumata_P_s2_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "sumata_P_s2_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 2, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "sumata_P_s2", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_P_s2", "line": "$sex_loc_prefix$_sumata_P_s2|night_assault_sumata_P_s2", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "sumata_P_s3_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "sumata_P_s3_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 3, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "sumata_P_s3", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_P_s3", "line": "$sex_loc_prefix$_sumata_P_s3|night_assault_sumata_P_s3", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "sumata_P_climax_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "sumata_P_climax_ap", "options": [
+              { "option": "run till climax", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 60, "requiredClimax": "doer", "forceAccept": true, "autoUndress": true, "allowUpgrade": true } ], "apSuccessLabel": "sumata_P_climax", "apFailureLabel": "sumata_P_no_climax" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "sumata_P_no_climax"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_P_climax", "line": "$sex_loc_prefix$_sumata_P_climax|night_assault_sumata_P_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "cum"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }, { "Type": "SetAppendString", "arguments": ["sex_completed", "true"] } ], "nextEntryLabel": "after_climax" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_P_no_climax", "line": "$sex_loc_prefix$_sumata_P_no_climax|night_assault_sumata_P_no_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "unsatisfied" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_V_s1", "line": "$sex_loc_prefix$_sumata_V_s1|night_assault_sumata_V_s1", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "sumata_V_s2_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "sumata_V_s2_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 2, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "sumata_V_s2", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_V_s2", "line": "$sex_loc_prefix$_sumata_V_s2|night_assault_sumata_V_s2", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "sumata_V_s3_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "sumata_V_s3_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 3, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "sumata_V_s3", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_V_s3", "line": "$sex_loc_prefix$_sumata_V_s3|night_assault_sumata_V_s3", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "sumata_V_climax_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "sumata_V_climax_ap", "options": [
+              { "option": "run till climax", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 60, "requiredClimax": "doer", "forceAccept": true, "autoUndress": true, "allowUpgrade": true } ], "apSuccessLabel": "sumata_V_climax", "apFailureLabel": "sumata_V_no_climax" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "sumata_V_no_climax"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_V_climax", "line": "$sex_loc_prefix$_sumata_V_climax|night_assault_sumata_V_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "cum"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }, { "Type": "SetAppendString", "arguments": ["sex_completed", "true"] } ], "nextEntryLabel": "after_climax" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sumata_V_no_climax", "line": "$sex_loc_prefix$_sumata_V_no_climax|night_assault_sumata_V_no_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "unsatisfied" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "tribadism_s1", "line": "$sex_loc_prefix$_tribadism_s1|night_assault_tribadism_s1", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "tribadism_s2_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "tribadism_s2_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 2, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "tribadism_s2", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "tribadism_s2", "line": "$sex_loc_prefix$_tribadism_s2|night_assault_tribadism_s2", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "tribadism_s3_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "tribadism_s3_ap", "options": [
+              { "option": "run ap", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 3, "forceAccept": true, "autoUndress": true } ], "apSuccessLabel": "tribadism_s3", "apFailureLabel": "unsatisfied" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "tribadism_s3", "line": "$sex_loc_prefix$_tribadism_s3|night_assault_tribadism_s3", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "tribadism_climax_ap" },
+          { "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "tribadism_climax_ap", "options": [
+              { "option": "run till climax", "apPreviews": [ { "doer": "doer", "receiver": "partner", "comKey": "assault_act_com", "repeat": 60, "requiredClimax": "doer", "forceAccept": true, "autoUndress": true, "allowUpgrade": true } ], "apSuccessLabel": "tribadism_climax", "apFailureLabel": "tribadism_no_climax" },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "tribadism_no_climax"] } ] } ] },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "tribadism_climax", "line": "$sex_loc_prefix$_tribadism_climax|night_assault_tribadism_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex", "cum"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }, { "Type": "SetAppendString", "arguments": ["sex_completed", "true"] } ], "nextEntryLabel": "after_climax" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "tribadism_no_climax", "line": "$sex_loc_prefix$_tribadism_no_climax|night_assault_tribadism_no_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["sex"] },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "unsatisfied" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after_climax", "line": "$sex_loc_prefix$_after_climax|night_assault_after_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["relaxed"] }, "nextEntryLabel": "return_to_caller" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "unsatisfied", "line": "$sex_loc_prefix$_unsatisfied|night_assault_unsatisfied", "UISpec": { "portraitRefKey": "doer" }, "nextEntryLabel": "return_to_caller" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "act_failed", "line": "$sex_loc_prefix$_act_failed|night_assault_act_failed", "UISpec": { "portraitRefKey": "doer" },
+            "Results": [ { "Type": "FlushMessageAll", "arguments": ["ac", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "return_to_caller" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cancel_line", "line": "$sex_loc_prefix$_cancel_line|night_assault_cancel_line", "UISpec": { "portraitRefKey": "doer" }, "nextEntryLabel": "return_to_caller" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "act_go",
+            "label": "return_to_caller",
+            "options": [
+              { "option": "jump back to caller", "Results": [ { "Type": "JumpToAppendEvent", "arguments": ["sex_return_event", "$sex_return_label$"] } ] },
+              { "option": "no caller", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "done"] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_selected",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "foreplay_gate"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "lube_selected",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "lube_gate"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "generic_go",
             "options": [
               {
                 "option": "run ap",
@@ -479,9 +715,20 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "act_s1",
-            "line": "$sex_loc_prefix$_$assault_act_alias$_s1|night_assault_$assault_act_alias$_s1",
-            "UISpec": {"portraitRefKey": "doer", "selfTags": ["$assault_act_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "nextEntryLabel": "act_s2_ap"
           },
           {
@@ -500,9 +747,20 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "act_s2",
-            "line": "$sex_loc_prefix$_$assault_act_alias$_s2|night_assault_$assault_act_alias$_s2",
-            "UISpec": {"portraitRefKey": "doer", "selfTags": ["$assault_act_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "nextEntryLabel": "act_s3_ap"
           },
           {
@@ -521,9 +779,20 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "act_s3",
-            "line": "$sex_loc_prefix$_$assault_act_alias$_s3|night_assault_$assault_act_alias$_s3",
-            "UISpec": {"portraitRefKey": "doer", "selfTags": ["$assault_act_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "nextEntryLabel": "act_climax_ap"
           },
           {
@@ -553,34 +822,47 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "act_climax",
-            "line": "$sex_loc_prefix$_$assault_act_alias$_climax|night_assault_$assault_act_alias$_climax",
-            "UISpec": {"portraitRefKey": "doer", "selfTags": ["$assault_act_tags$", "cum"]},
+            "line": "",
             "Results": [
-              {"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]},
-              {"Type": "SetAppendString", "arguments": ["sex_completed", "true"]}
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              },
+              {
+                "Type": "SetAppendString",
+                "arguments": [
+                  "sex_completed",
+                  "true"
+                ]
+              }
             ],
             "nextEntryLabel": "after_climax"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "act_no_climax",
-            "line": "$sex_loc_prefix$_$assault_act_alias$_no_climax|night_assault_$assault_act_alias$_no_climax",
-            "UISpec": {"portraitRefKey": "doer", "selfTags": ["sex"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "nextEntryLabel": "unsatisfied"
-          },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after_climax", "line": "$sex_loc_prefix$_after_climax|night_assault_after_climax", "UISpec": { "portraitRefKey": "doer", "selfTags": ["relaxed"] }, "nextEntryLabel": "return_to_caller" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "unsatisfied", "line": "$sex_loc_prefix$_unsatisfied|night_assault_unsatisfied", "UISpec": { "portraitRefKey": "doer" }, "nextEntryLabel": "return_to_caller" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "act_failed", "line": "$sex_loc_prefix$_act_failed|night_assault_act_failed", "UISpec": { "portraitRefKey": "doer" },
-            "Results": [ { "Type": "FlushMessageAll", "arguments": ["ac", "before", "kojo", "exp", "kojo_after", "after"] } ], "nextEntryLabel": "return_to_caller" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cancel_line", "line": "$sex_loc_prefix$_cancel_line|night_assault_cancel_line", "UISpec": { "portraitRefKey": "doer" }, "nextEntryLabel": "return_to_caller" },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "return_to_caller",
-            "options": [
-              { "option": "jump back to caller", "Results": [ { "Type": "JumpToAppendEvent", "arguments": ["sex_return_event", "$sex_return_label$"] } ] },
-              { "option": "no caller", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "done"] } ] }
-            ]
           },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "done", "line": "", "isLast": true }
         ]
@@ -590,12 +872,6 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
-        "night_assault_generic": "$doer.firstname$又靠近了一些。",
-        "night_assault_generic_s1": "$doer.firstname$开始了$assault_act_name$。",
-        "night_assault_generic_s2": "$doer.firstname$的动作渐渐有了节奏。",
-        "night_assault_generic_s3": "$doer.firstname$加快了动作。",
-        "night_assault_generic_climax": "$doer.firstname$浑身一颤，停了片刻。",
-        "night_assault_generic_no_climax": "$doer.firstname$意犹未尽地停了下来。",
         "night_assault_foreplay_question": "$doer.name$压在你身上，呼吸越来越急——要先做些什么？",
         "night_assault_sleep_foreplay_question": "你仍在熟睡，$doer.name$已经爬上了床，跨在你身上喘着粗气——要先做些什么？",
         "night_assault_awake_foreplay_question": "$doer.name$把你按在床上，根本不在乎你的意愿——要先做些什么？",

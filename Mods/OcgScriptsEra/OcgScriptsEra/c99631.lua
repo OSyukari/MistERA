@@ -101,5 +101,10 @@ function s.resolve(e,tp)
 	end
 	local gender=EraGenderTable and EraGenderTable[Era.DuelistCode(tp)]
 	local paired=gender==ERA_GENDER_MALE or gender==ERA_GENDER_FUTANARI
-	for _,tc in ipairs(converted) do Era.Trigger(e:GetHandler(),paired and "convert" or "convert_solo",tc) end
+	-- Option A (99631 ERB L301-336): pass total converted count in counters for single vs multi opening,
+	-- and frame bit 0 (skipOpening) on targets 2..N so the group opening prints once.
+	for i,tc in ipairs(converted) do
+		local frame=i>1 and 1 or 0
+		Era.Trigger(e:GetHandler(),paired and "convert" or "convert_solo",tc,#converted,nil,tp,frame)
+	end
 end

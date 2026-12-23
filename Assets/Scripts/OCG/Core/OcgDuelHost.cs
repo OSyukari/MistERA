@@ -496,6 +496,7 @@ namespace MistEra.Duels.Ocg
         // Bot strength per seat. Simple: play what it can (dark duels). Easy: one-ply lookahead (OcgPlanner).
         // Medium: turn search (falls back to Easy until it is built).
         public readonly OcgBotLevel[] Level = { OcgBotLevel.Easy, OcgBotLevel.Easy };
+        public readonly List<OcgGoal>[] SeatGoals = { new List<OcgGoal>(), new List<OcgGoal>() };
         public readonly OcgPlanner Planner = new OcgPlanner();
 
         OcgReply BotReply()
@@ -542,7 +543,8 @@ namespace MistEra.Duels.Ocg
             var save = CreateSave();
             var codes = new List<uint>(announceCodes);
             long limit = PlanTimeMs;
-            var search = new OcgTurnSearch { Width = TurnSearch.Width, NodeBudget = TurnSearch.NodeBudget, MaxDepth = TurnSearch.MaxDepth };
+            var goals = SeatGoals[PromptSeat].Count > 0 ? new List<OcgGoal>(SeatGoals[PromptSeat]) : null;
+            var search = new OcgTurnSearch { Width = TurnSearch.Width, NodeBudget = TurnSearch.NodeBudget, MaxDepth = TurnSearch.MaxDepth, Goals = goals };
             planTask = System.Threading.Tasks.Task.Run(() => search.Search(save, codes, limit));
         }
 
@@ -569,6 +571,7 @@ namespace MistEra.Duels.Ocg
                 planPos++;
                 return true;
             }
+            TurnSearch.Goals = SeatGoals[PromptSeat].Count > 0 ? SeatGoals[PromptSeat] : null;
             plan = TurnSearch.Search(CreateSave(), announceCodes, ReplanTimeMs);
             planPos = 0;
             if (plan != null) PlansMade++;

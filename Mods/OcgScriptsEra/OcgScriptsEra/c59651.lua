@@ -34,6 +34,14 @@ function c59651.initial_effect(c)
 	e3:SetTarget(c59651.eqtg)
 	e3:SetOperation(c59651.eqop)
 	c:RegisterEffect(e3)
+	--G1: recurring End Phase reaction (JP L192-207) for all equipped captives
+	local e4=Effect.CreateEffect(c)
+	e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e4:SetCode(EVENT_PHASE+PHASE_END)
+	e4:SetRange(LOCATION_MZONE)
+	e4:SetCountLimit(1)
+	e4:SetOperation(c59651.reactop)
+	c:RegisterEffect(e4)
 end
 function c59651.lcheck(g,lc)
 	return g:IsExists(Card.IsLinkCode,1,nil,59650)
@@ -95,7 +103,16 @@ function c59651.eqop(e,tp,eg,ep,ev,re,r,rp)
 		e3:SetValue(c59651.repval)
 		e3:SetReset(RESET_EVENT+RESETS_STANDARD)
 		tc:RegisterEffect(e3)
+		tc:RegisterFlagEffect(59651,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
 		Era.Trigger(c,"equip",tc)
+	end
+end
+function c59651.reactop(e,tp,eg,ep,ev,re,r,rp)
+	local c=e:GetHandler()
+	for fc in aux.Next(c:GetEquipGroup()) do
+		if (fc:GetOriginalType()&TYPE_MONSTER)~=0 and Era.FemaleFilter(fc) and fc:GetFlagEffect(59651)==0 then
+			Era.Trigger(c,"equip",fc)
+		end
 	end
 end
 function c59651.eqlimit(e,c)

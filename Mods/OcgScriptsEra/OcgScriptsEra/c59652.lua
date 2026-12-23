@@ -80,6 +80,8 @@ function c59652.spop(e,tp,eg,ep,ev,re,r,rp)
 			c:CompleteProcedure()
 			Era.AddXyzMaterial(c,tp,1)
 			Era.SetStoredCharacter(c,c,fcode,fowner)
+			--G1: alt-Xyz summon notice + 全身凌辱 (JP L217-218).
+			Era.Trigger(c,"summon",c,0,gc)
 		end
 	end
 end

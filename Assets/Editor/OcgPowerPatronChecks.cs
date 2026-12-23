@@ -629,4 +629,34 @@ Debug.AddCard(97434754,1,1,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
             }, maxSteps: 60, seed: 7777);
         }
     }
+
+    [Test]
+    public static void Card42505_ServeUsesUnifiedPairedFullAssaultPackage()
+    {
+        string root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+        var evJson = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root,
+            "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw", "EraSexPatron_Events.json")));
+        var ev = evJson["Events"]["list"].Single(e => (string)e["ID"] == "EraDuel_42505_serve");
+        var nodes = ev["events"].ToDictionary(n => (string)n["label"]);
+        Assert.IsFalse(nodes.ContainsKey("resolve_1"), "42505_serve must use one unified package instead of two split branches");
+        var opt0 = nodes["resolve"]["options"][0];
+        var ap = opt0["apPreviews"].Single();
+        Assert.AreEqual("com_sex_eraduel_paired_full_assault", (string)ap["com"]);
+        Assert.AreEqual("master", (string)ap["doer"]);
+        Assert.AreEqual("receiver", (string)ap["receiver"]);
+        Assert.AreEqual("master", (string)ap["requiredClimax"]);
+        Assert.AreEqual("completed", (string)opt0["apSuccessLabel"]);
+        Assert.AreEqual("completed", (string)opt0["apFailureLabel"]);
+        Assert.AreEqual("completed", (string)nodes["resolve"]["options"][1]["Results"][0]["arguments"][1]);
+
+        var comJson = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(root,
+            "Data", "COM_Defs", "COM_sex", "COM_EraDuel_nsfw.json")));
+        var pkg = comJson["COMs"]["list"].Single(c => (string)c["ID"] == "com_sex_eraduel_paired_full_assault");
+        Assert.AreEqual("COM_SexPackage, Assembly-CSharp", (string)pkg["$type"]);
+        Assert.IsTrue((bool)pkg["requireDoerClimax"]);
+        Assert.IsTrue((bool)pkg["clearClimaxDebuffBetweenSteps"]);
+        CollectionAssert.AreEqual(
+            new[] { "com_sex_P_missionary", "com_sex_P_doggy_A", "com_sex_oral_P_Force" },
+            pkg["subCommands"].Select(t => (string)t).ToArray());
+    }
 }

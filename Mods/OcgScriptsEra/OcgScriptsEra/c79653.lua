@@ -35,6 +35,14 @@ function c79653.initial_effect(c)
 	e3:SetTarget(c79653.thtg)
 	e3:SetOperation(c79653.thop)
 	c:RegisterEffect(e3)
+	--G1: End Phase reaction (JP L280-285)
+	local e4=Effect.CreateEffect(c)
+	e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e4:SetCode(EVENT_PHASE+PHASE_END)
+	e4:SetRange(LOCATION_SZONE)
+	e4:SetCountLimit(1)
+	e4:SetOperation(c79653.reactop)
+	c:RegisterEffect(e4)
 end
 function c79653.eqlimit(e,c)
 	return c:IsType(TYPE_XYZ) and Era.IsFemale(c)
@@ -78,9 +86,11 @@ function c79653.repval(e,c)
 	return c79653.repfilter(c,e:GetHandlerPlayer())
 end
 function c79653.repop(e,tp,eg,ep,ev,re,r,rp)
-	local ec=e:GetHandler():GetEquipTarget()
+	local c=e:GetHandler()
+	local ec=c:GetEquipTarget()
 	if ec then
 		ec:RemoveOverlayCard(tp,1,1,REASON_EFFECT)
+		Era.Trigger(c,"shield",ec)
 	end
 end
 function c79653.rmfilter(c,tp)
@@ -90,7 +100,9 @@ function c79653.thcost(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.IsExistingMatchingCard(c79653.rmfilter,tp,LOCATION_MZONE,LOCATION_MZONE,1,nil,tp) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DEATTACHFROM)
 	local g=Duel.SelectMatchingCard(tp,c79653.rmfilter,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,nil,tp)
-	g:GetFirst():RemoveOverlayCard(tp,1,1,REASON_COST)
+	local tc=g:GetFirst()
+	e:SetLabelObject(tc)
+	tc:RemoveOverlayCard(tp,1,1,REASON_COST)
 end
 function c79653.thtg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return e:GetHandler():IsAbleToHand() end
@@ -98,8 +110,17 @@ function c79653.thtg(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function c79653.thop(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
+	local tc=e:GetLabelObject()
 	if c:IsRelateToEffect(e) then
 		Duel.SendtoHand(c,nil,REASON_EFFECT)
 		Duel.ConfirmCards(1-tp,c)
+		if tc then Era.Trigger(c,"recover",tc) end
+	end
+end
+function c79653.reactop(e,tp,eg,ep,ev,re,r,rp)
+	local c=e:GetHandler()
+	local ec=c:GetEquipTarget()
+	if ec then
+		Era.Trigger(c,"reaction",ec)
 	end
 end

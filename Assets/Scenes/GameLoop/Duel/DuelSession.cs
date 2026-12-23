@@ -648,8 +648,20 @@ public sealed class DuelSession
         // Pulsate slave_torment (ERB L505): bit 0 marks a female monster originally owned by the opponent.
         if (cardId == 79530 && trigger == "slave_torment" && targetCount == 0 && values.Length == 4 && (values[3] & 1) != 0)
             append["pulsateStolen"] = new List<string> { "1" };
+        // 199631 direct (ERB L515-527): bit 0 = opponent (1-tp, MASTER/receiver) is attacking player.
+        if (cardId == 199631 && trigger == "direct" && targetCount == 0 && values.Length == 4 && (values[3] & 1) != 0)
+            append["mcAttackerSide"] = new List<string> { "owner" };
+        // 199631 directRide/directSolo (ERB L731-753): bit 0 = affected duelist LP<=0, bit 1 = other<1500, bit 2 = opponent LP<=0.
+        if (cardId == 199631 && trigger is "directRide" or "directSolo" && targetCount == 0 && values.Length == 4)
+        {
+            if ((values[3] & 1) != 0) append["mcTargetDefeated"] = new List<string> { "1" };
+            if ((values[3] & 2) != 0) append["mcLowDamage"] = new List<string> { "1" };
+            if ((values[3] & 4) != 0) append["mcMasterDefeated"] = new List<string> { "1" };
+        }
         // A multi-recipient scene carries framing bits after its one owner/code pair.
-        if (targetCount == 1 && values.Length == 6 && trigger == "living_part")
+        if (targetCount == 1 && values.Length == 6 && (trigger == "living_part"
+            || (cardId == 39651 && trigger is "heal" or "heal_master")
+            || (cardId == 99631 && trigger is "convert" or "convert_solo")))
         {
             if ((values[5] & 1) != 0) append["skipOpening"] = new List<string> { "1" };
             if ((values[5] & 2) != 0) append["skipClosing"] = new List<string> { "1" };

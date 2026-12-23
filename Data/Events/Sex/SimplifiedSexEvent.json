@@ -117,6 +117,7 @@
                 "doer": "doer",
                 "receiver": "partner",
                 "includeCOMs": ["com_touch_hair", "com_touch_back"],
+                "commandRoute": "$alias$",
                 "template": {
                   "apPreviews": [{}],
                   "Results": [{"Type": "ModAppendNumber", "arguments": ["simplifiedForeplayCount", "1"]}],
@@ -136,6 +137,7 @@
                     "comTagsNot": ["position_face"]
                   }
                 ],
+                "commandRoute": "$alias$",
                 "template": {
                   "apPreviews": [{"autoUndress": true}],
                   "Results": [{"Type": "ModAppendNumber", "arguments": ["simplifiedForeplayCount", "1"]}],
@@ -217,6 +219,7 @@
                     "receiverBodyTagsAny": ["breast", "clit", "vagina", "anus", "penis"]
                   }
                 ],
+                "commandRoute": "$alias$",
                 "template": {
                   "apPreviews": [{"autoUndress": true}],
                   "Results": [{"Type": "ModAppendNumber", "arguments": ["simplifiedForeplayCount", "1"]}],
@@ -325,10 +328,127 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "shower_selected",
-            "line": "$sex_loc_prefix$_$shower_alias$|simplified_sex_$shower_alias$",
-            "UISpec": {"portraitRefKey": "partner", "selfTags": ["$shower_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
+            "label": "fp_head",
+            "line": "$sex_loc_prefix$_fp_head|simplified_sex_fp_head",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "relaxed"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_back",
+            "line": "$sex_loc_prefix$_fp_back|simplified_sex_fp_back",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "relaxed"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_breast",
+            "line": "$sex_loc_prefix$_fp_breast|simplified_sex_fp_breast",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_thigh",
+            "line": "$sex_loc_prefix$_fp_thigh|simplified_sex_fp_thigh",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "relaxed"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_crotch",
+            "line": "$sex_loc_prefix$_fp_crotch|simplified_sex_fp_crotch",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "nextEntryLabel": "fp_arousal_step"
           },
           {
@@ -358,10 +478,254 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "fp_selected",
-            "line": "$sex_loc_prefix$_$fp_alias$|simplified_sex_$fp_alias$",
-            "UISpec": {"portraitRefKey": "partner", "selfTags": ["$fp_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
+            "label": "fp_caress_B",
+            "line": "$sex_loc_prefix$_fp_caress_B|simplified_sex_fp_caress_B",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_caress_C",
+            "line": "$sex_loc_prefix$_fp_caress_C|simplified_sex_fp_caress_C",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_caress_A",
+            "line": "$sex_loc_prefix$_fp_caress_A|simplified_sex_fp_caress_A",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_finger_V",
+            "line": "$sex_loc_prefix$_fp_finger_V|simplified_sex_fp_finger_V",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_finger_A",
+            "line": "$sex_loc_prefix$_fp_finger_A|simplified_sex_fp_finger_A",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_handjob",
+            "line": "$sex_loc_prefix$_fp_handjob|simplified_sex_fp_handjob",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex",
+                "handjob"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_oral_B",
+            "line": "$sex_loc_prefix$_fp_oral_B|simplified_sex_fp_oral_B",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_oral_V",
+            "line": "$sex_loc_prefix$_fp_oral_V|simplified_sex_fp_oral_V",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_oral_P",
+            "line": "$sex_loc_prefix$_fp_oral_P|simplified_sex_fp_oral_P",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex",
+                "blowjob"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_oral_A",
+            "line": "$sex_loc_prefix$_fp_oral_A|simplified_sex_fp_oral_A",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "nextEntryLabel": "fp_arousal_step"
           },
           {
@@ -535,6 +899,7 @@
                 "allowUpgrades": true,
                 "directUpgrades": true,
                 "matchByTag": [{"comTagsAll": ["sex", "penetration", "position_face", "position_equal"]}],
+                "commandRoute": "$alias$_s1",
                 "template": {
                   "hideIfInvalid": true,
                   "apPreviews": [{"autoUndress": true, "minDoerStaminaPercent": 0.5}],
@@ -554,6 +919,7 @@
                   {"comTagsAll": ["sex", "penetration", "position_reverse"]},
                   {"comTagsAll": ["sex", "service"], "receiverBodyTagsAny": ["penis"]}
                 ],
+                "commandRoute": "$alias$_s1",
                 "template": {
                   "hideIfInvalid": true,
                   "apPreviews": [{"autoUndress": true, "minDoerStaminaPercent": 0.5}],
@@ -646,57 +1012,151 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "act_s1",
-            "line": "$sex_loc_prefix$_$sex_alias$_s1|simplified_sex_$sex_alias$_s1",
-            "UISpec": {"portraitRefKey": "sex_receiver", "selfTags": ["$sex_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
-            "nextEntryLabel": "act_s2_ap"
+            "label": "missionary_s1",
+            "line": "$sex_loc_prefix$_missionary_s1|simplified_sex_missionary_s1",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "missionary_s2_ap"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "act_s2_ap",
+            "label": "missionary_s2_ap",
             "options": [
               {
                 "option": "run ap",
-                "apPreviews": [{"doer": "sex_doer", "receiver": "sex_receiver", "repeat": 2, "forceAccept": true, "autoUndress": true, "comKey": "sex_com"}],
-                "apSuccessLabel": "act_s2",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "missionary_s2",
                 "apFailureLabel": "after_sex_outcome"
               },
-              {"option": "fallback", "Results": [{"Type": "JumpToLabel", "arguments": ["", "after_sex_outcome"]}]}
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "act_s2",
-            "line": "$sex_loc_prefix$_$sex_alias$_s2|simplified_sex_$sex_alias$_s2",
-            "UISpec": {"portraitRefKey": "sex_receiver", "selfTags": ["$sex_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
-            "nextEntryLabel": "act_s3_ap"
+            "label": "missionary_s2",
+            "line": "$sex_loc_prefix$_missionary_s2|simplified_sex_missionary_s2",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "missionary_s3_ap"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "act_s3_ap",
+            "label": "missionary_s3_ap",
             "options": [
               {
                 "option": "run ap",
-                "apPreviews": [{"doer": "sex_doer", "receiver": "sex_receiver", "repeat": 3, "forceAccept": true, "autoUndress": true, "comKey": "sex_com"}],
-                "apSuccessLabel": "act_s3",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "missionary_s3",
                 "apFailureLabel": "after_sex_outcome"
               },
-              {"option": "fallback", "Results": [{"Type": "JumpToLabel", "arguments": ["", "after_sex_outcome"]}]}
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "act_s3",
-            "line": "$sex_loc_prefix$_$sex_alias$_s3|simplified_sex_$sex_alias$_s3",
-            "UISpec": {"portraitRefKey": "sex_receiver", "selfTags": ["$sex_tags$"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
-            "nextEntryLabel": "act_climax_ap"
+            "label": "missionary_s3",
+            "line": "$sex_loc_prefix$_missionary_s3|simplified_sex_missionary_s3",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "missionary_climax_ap"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "act_climax_ap",
+            "label": "missionary_climax_ap",
             "options": [
               {
                 "option": "run till climax",
@@ -704,43 +1164,100 @@
                   {
                     "doer": "sex_doer",
                     "receiver": "sex_receiver",
+                    "comKey": "sex_com",
                     "repeat": 60,
                     "requiredClimax": "sex_receiver",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "comKey": "sex_com"
+                    "allowUpgrade": true
                   }
                 ],
-                "apSuccessLabel": "act_climax",
-                "apFailureLabel": "act_no_enjoy_gate"
+                "apSuccessLabel": "missionary_climax",
+                "apFailureLabel": "missionary_no_enjoy_gate"
               },
-              {"option": "fallback", "Results": [{"Type": "JumpToLabel", "arguments": ["", "act_no_enjoy_gate"]}]}
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "missionary_no_enjoy_gate"
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "act_climax",
-            "line": "$sex_loc_prefix$_$sex_alias$_climax|simplified_sex_$sex_alias$_climax",
-            "UISpec": {"portraitRefKey": "sex_receiver", "selfTags": ["$sex_tags$", "cum"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
+            "label": "missionary_climax",
+            "line": "$sex_loc_prefix$_missionary_climax|simplified_sex_missionary_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "nextEntryLabel": "after_sex_outcome"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "act_no_enjoy_gate",
+            "label": "missionary_no_enjoy_gate",
             "options": [
               {
                 "option": "doer already climaxed",
-                "self_chara_conditions": [{"parameters": ["appendStringEquals", "sex_doer_climaxed", "true"]}],
-                "Results": [{"Type": "JumpToLabel", "arguments": ["", "after_sex_outcome"]}]
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_doer_climaxed",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
               },
-              {"option": "ask whether to continue for doer", "Results": [{"Type": "JumpToLabel", "arguments": ["", "act_no_enjoy_q"]}]}
+              {
+                "option": "ask whether to continue for doer",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "missionary_no_enjoy_q"
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
-            "label": "act_no_enjoy_q",
+            "label": "missionary_no_enjoy_q",
             "question": "$sex_loc_prefix$_no_enjoy_question|simplified_sex_no_enjoy_question",
             "npcDecides": true,
             "options": [
@@ -750,31 +1267,1929 @@
                   {
                     "doer": "sex_doer",
                     "receiver": "sex_receiver",
+                    "comKey": "sex_com",
                     "repeat": 60,
                     "requiredClimax": "sex_doer",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "comKey": "sex_com"
+                    "allowUpgrade": true
                   }
                 ],
-                "apSuccessLabel": "act_doer_climax",
+                "apSuccessLabel": "missionary_doer_climax",
                 "apFailureLabel": "after_sex_outcome"
               },
               {
                 "option": "$sex_loc_prefix$_no_enjoy_opt_stop|simplified_sex_no_enjoy_opt_stop",
                 "isDefaultAccept": true,
                 "isDefaultCancel": true,
-                "Results": [{"Type": "JumpToLabel", "arguments": ["", "after_sex_outcome"]}]
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
               }
             ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "act_doer_climax",
-            "line": "$sex_loc_prefix$_$sex_alias$_climax|simplified_sex_$sex_alias$_climax",
-            "UISpec": {"portraitRefKey": "sex_doer", "selfTags": ["$sex_tags$", "cum"]},
-            "Results": [{"Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"]}],
+            "label": "missionary_doer_climax",
+            "line": "$sex_loc_prefix$_missionary_climax|simplified_sex_missionary_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_doer",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_s1",
+            "line": "$sex_loc_prefix$_doggy_s1|simplified_sex_doggy_s1",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "doggy_s2_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "doggy_s2_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "doggy_s2",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_s2",
+            "line": "$sex_loc_prefix$_doggy_s2|simplified_sex_doggy_s2",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "doggy_s3_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "doggy_s3_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "doggy_s3",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_s3",
+            "line": "$sex_loc_prefix$_doggy_s3|simplified_sex_doggy_s3",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "doggy_climax_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "doggy_climax_ap",
+            "options": [
+              {
+                "option": "run till climax",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_receiver",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "doggy_climax",
+                "apFailureLabel": "doggy_no_enjoy_gate"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "doggy_no_enjoy_gate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_climax",
+            "line": "$sex_loc_prefix$_doggy_climax|simplified_sex_doggy_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "doggy_no_enjoy_gate",
+            "options": [
+              {
+                "option": "doer already climaxed",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_doer_climaxed",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "ask whether to continue for doer",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "doggy_no_enjoy_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "doggy_no_enjoy_q",
+            "question": "$sex_loc_prefix$_no_enjoy_question|simplified_sex_no_enjoy_question",
+            "npcDecides": true,
+            "options": [
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_continue|simplified_sex_no_enjoy_opt_continue",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_doer",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "doggy_doer_climax",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_stop|simplified_sex_no_enjoy_opt_stop",
+                "isDefaultAccept": true,
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_doer_climax",
+            "line": "$sex_loc_prefix$_doggy_climax|simplified_sex_doggy_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_doer",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "cowgirl_s1",
+            "line": "$sex_loc_prefix$_cowgirl_s1|simplified_sex_cowgirl_s1",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "cowgirl_s2_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "cowgirl_s2_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "cowgirl_s2",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "cowgirl_s2",
+            "line": "$sex_loc_prefix$_cowgirl_s2|simplified_sex_cowgirl_s2",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "cowgirl_s3_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "cowgirl_s3_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "cowgirl_s3",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "cowgirl_s3",
+            "line": "$sex_loc_prefix$_cowgirl_s3|simplified_sex_cowgirl_s3",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "cowgirl_climax_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "cowgirl_climax_ap",
+            "options": [
+              {
+                "option": "run till climax",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_receiver",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "cowgirl_climax",
+                "apFailureLabel": "cowgirl_no_enjoy_gate"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "cowgirl_no_enjoy_gate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "cowgirl_climax",
+            "line": "$sex_loc_prefix$_cowgirl_climax|simplified_sex_cowgirl_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "cowgirl_no_enjoy_gate",
+            "options": [
+              {
+                "option": "doer already climaxed",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_doer_climaxed",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "ask whether to continue for doer",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "cowgirl_no_enjoy_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "cowgirl_no_enjoy_q",
+            "question": "$sex_loc_prefix$_no_enjoy_question|simplified_sex_no_enjoy_question",
+            "npcDecides": true,
+            "options": [
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_continue|simplified_sex_no_enjoy_opt_continue",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_doer",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "cowgirl_doer_climax",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_stop|simplified_sex_no_enjoy_opt_stop",
+                "isDefaultAccept": true,
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "cowgirl_doer_climax",
+            "line": "$sex_loc_prefix$_cowgirl_climax|simplified_sex_cowgirl_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_doer",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_anal_s1",
+            "line": "$sex_loc_prefix$_doggy_anal_s1|simplified_sex_doggy_anal_s1",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "anal"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "doggy_anal_s2_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "doggy_anal_s2_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "doggy_anal_s2",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_anal_s2",
+            "line": "$sex_loc_prefix$_doggy_anal_s2|simplified_sex_doggy_anal_s2",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "anal"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "doggy_anal_s3_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "doggy_anal_s3_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "doggy_anal_s3",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_anal_s3",
+            "line": "$sex_loc_prefix$_doggy_anal_s3|simplified_sex_doggy_anal_s3",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "anal"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "doggy_anal_climax_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "doggy_anal_climax_ap",
+            "options": [
+              {
+                "option": "run till climax",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_receiver",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "doggy_anal_climax",
+                "apFailureLabel": "doggy_anal_no_enjoy_gate"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "doggy_anal_no_enjoy_gate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_anal_climax",
+            "line": "$sex_loc_prefix$_doggy_anal_climax|simplified_sex_doggy_anal_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "anal",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "doggy_anal_no_enjoy_gate",
+            "options": [
+              {
+                "option": "doer already climaxed",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_doer_climaxed",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "ask whether to continue for doer",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "doggy_anal_no_enjoy_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "doggy_anal_no_enjoy_q",
+            "question": "$sex_loc_prefix$_no_enjoy_question|simplified_sex_no_enjoy_question",
+            "npcDecides": true,
+            "options": [
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_continue|simplified_sex_no_enjoy_opt_continue",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_doer",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "doggy_anal_doer_climax",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_stop|simplified_sex_no_enjoy_opt_stop",
+                "isDefaultAccept": true,
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "doggy_anal_doer_climax",
+            "line": "$sex_loc_prefix$_doggy_anal_climax|simplified_sex_doggy_anal_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_doer",
+              "selfTags": [
+                "sex",
+                "penetration",
+                "anal",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "handjob_s1",
+            "line": "$sex_loc_prefix$_handjob_s1|simplified_sex_handjob_s1",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "handjob"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "handjob_s2_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "handjob_s2_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "handjob_s2",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "handjob_s2",
+            "line": "$sex_loc_prefix$_handjob_s2|simplified_sex_handjob_s2",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "handjob"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "handjob_s3_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "handjob_s3_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "handjob_s3",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "handjob_s3",
+            "line": "$sex_loc_prefix$_handjob_s3|simplified_sex_handjob_s3",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "handjob"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "handjob_climax_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "handjob_climax_ap",
+            "options": [
+              {
+                "option": "run till climax",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_receiver",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "handjob_climax",
+                "apFailureLabel": "handjob_no_enjoy_gate"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "handjob_no_enjoy_gate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "handjob_climax",
+            "line": "$sex_loc_prefix$_handjob_climax|simplified_sex_handjob_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "handjob",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "handjob_no_enjoy_gate",
+            "options": [
+              {
+                "option": "doer already climaxed",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_doer_climaxed",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "ask whether to continue for doer",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "handjob_no_enjoy_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "handjob_no_enjoy_q",
+            "question": "$sex_loc_prefix$_no_enjoy_question|simplified_sex_no_enjoy_question",
+            "npcDecides": true,
+            "options": [
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_continue|simplified_sex_no_enjoy_opt_continue",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_doer",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "handjob_doer_climax",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_stop|simplified_sex_no_enjoy_opt_stop",
+                "isDefaultAccept": true,
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "handjob_doer_climax",
+            "line": "$sex_loc_prefix$_handjob_climax|simplified_sex_handjob_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_doer",
+              "selfTags": [
+                "sex",
+                "handjob",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "blowjob_s1",
+            "line": "$sex_loc_prefix$_blowjob_s1|simplified_sex_blowjob_s1",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "blowjob"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "blowjob_s2_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "blowjob_s2_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "blowjob_s2",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "blowjob_s2",
+            "line": "$sex_loc_prefix$_blowjob_s2|simplified_sex_blowjob_s2",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "blowjob"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "blowjob_s3_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "blowjob_s3_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "blowjob_s3",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "blowjob_s3",
+            "line": "$sex_loc_prefix$_blowjob_s3|simplified_sex_blowjob_s3",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "blowjob"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "blowjob_climax_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "blowjob_climax_ap",
+            "options": [
+              {
+                "option": "run till climax",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_receiver",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "blowjob_climax",
+                "apFailureLabel": "blowjob_no_enjoy_gate"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "blowjob_no_enjoy_gate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "blowjob_climax",
+            "line": "$sex_loc_prefix$_blowjob_climax|simplified_sex_blowjob_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "blowjob",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "blowjob_no_enjoy_gate",
+            "options": [
+              {
+                "option": "doer already climaxed",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_doer_climaxed",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "ask whether to continue for doer",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "blowjob_no_enjoy_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "blowjob_no_enjoy_q",
+            "question": "$sex_loc_prefix$_no_enjoy_question|simplified_sex_no_enjoy_question",
+            "npcDecides": true,
+            "options": [
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_continue|simplified_sex_no_enjoy_opt_continue",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_doer",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "blowjob_doer_climax",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_stop|simplified_sex_no_enjoy_opt_stop",
+                "isDefaultAccept": true,
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "blowjob_doer_climax",
+            "line": "$sex_loc_prefix$_blowjob_climax|simplified_sex_blowjob_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_doer",
+              "selfTags": [
+                "sex",
+                "blowjob",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_s1",
+            "line": "$sex_loc_prefix$_paizuri_s1|simplified_sex_paizuri_s1",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "paizuri"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "paizuri_s2_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "paizuri_s2_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 2,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "paizuri_s2",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_s2",
+            "line": "$sex_loc_prefix$_paizuri_s2|simplified_sex_paizuri_s2",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "paizuri"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "paizuri_s3_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "paizuri_s3_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 3,
+                    "forceAccept": true,
+                    "autoUndress": true
+                  }
+                ],
+                "apSuccessLabel": "paizuri_s3",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_s3",
+            "line": "$sex_loc_prefix$_paizuri_s3|simplified_sex_paizuri_s3",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "paizuri"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "paizuri_climax_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "paizuri_climax_ap",
+            "options": [
+              {
+                "option": "run till climax",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_receiver",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "paizuri_climax",
+                "apFailureLabel": "paizuri_no_enjoy_gate"
+              },
+              {
+                "option": "fallback",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_no_enjoy_gate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_climax",
+            "line": "$sex_loc_prefix$_paizuri_climax|simplified_sex_paizuri_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_receiver",
+              "selfTags": [
+                "sex",
+                "paizuri",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "paizuri_no_enjoy_gate",
+            "options": [
+              {
+                "option": "doer already climaxed",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_doer_climaxed",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "ask whether to continue for doer",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_no_enjoy_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "paizuri_no_enjoy_q",
+            "question": "$sex_loc_prefix$_no_enjoy_question|simplified_sex_no_enjoy_question",
+            "npcDecides": true,
+            "options": [
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_continue|simplified_sex_no_enjoy_opt_continue",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "comKey": "sex_com",
+                    "repeat": 60,
+                    "requiredClimax": "sex_doer",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true
+                  }
+                ],
+                "apSuccessLabel": "paizuri_doer_climax",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_stop|simplified_sex_no_enjoy_opt_stop",
+                "isDefaultAccept": true,
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "after_sex_outcome"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_doer_climax",
+            "line": "$sex_loc_prefix$_paizuri_climax|simplified_sex_paizuri_climax",
+            "UISpec": {
+              "portraitRefKey": "sex_doer",
+              "selfTags": [
+                "sex",
+                "paizuri",
+                "cum"
+              ]
+            },
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
             "nextEntryLabel": "after_sex_outcome"
           },
           {
@@ -968,6 +3383,232 @@
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "shower_selected",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fp_selected",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "fp_arousal_step"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "act_s1",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "act_s2_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "act_s2_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [{"doer": "sex_doer", "receiver": "sex_receiver", "repeat": 2, "forceAccept": true, "autoUndress": true, "comKey": "sex_com"}],
+                "apSuccessLabel": "act_s2",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {"option": "fallback", "Results": [{"Type": "JumpToLabel", "arguments": ["", "after_sex_outcome"]}]}
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "act_s2",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "act_s3_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "act_s3_ap",
+            "options": [
+              {
+                "option": "run ap",
+                "apPreviews": [{"doer": "sex_doer", "receiver": "sex_receiver", "repeat": 3, "forceAccept": true, "autoUndress": true, "comKey": "sex_com"}],
+                "apSuccessLabel": "act_s3",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {"option": "fallback", "Results": [{"Type": "JumpToLabel", "arguments": ["", "after_sex_outcome"]}]}
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "act_s3",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "act_climax_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "act_climax_ap",
+            "options": [
+              {
+                "option": "run till climax",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "repeat": 60,
+                    "requiredClimax": "sex_receiver",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "comKey": "sex_com"
+                  }
+                ],
+                "apSuccessLabel": "act_climax",
+                "apFailureLabel": "act_no_enjoy_gate"
+              },
+              {"option": "fallback", "Results": [{"Type": "JumpToLabel", "arguments": ["", "act_no_enjoy_gate"]}]}
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "act_climax",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "act_no_enjoy_gate",
+            "options": [
+              {
+                "option": "doer already climaxed",
+                "self_chara_conditions": [{"parameters": ["appendStringEquals", "sex_doer_climaxed", "true"]}],
+                "Results": [{"Type": "JumpToLabel", "arguments": ["", "after_sex_outcome"]}]
+              },
+              {"option": "ask whether to continue for doer", "Results": [{"Type": "JumpToLabel", "arguments": ["", "act_no_enjoy_q"]}]}
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "act_no_enjoy_q",
+            "question": "$sex_loc_prefix$_no_enjoy_question|simplified_sex_no_enjoy_question",
+            "npcDecides": true,
+            "options": [
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_continue|simplified_sex_no_enjoy_opt_continue",
+                "apPreviews": [
+                  {
+                    "doer": "sex_doer",
+                    "receiver": "sex_receiver",
+                    "repeat": 60,
+                    "requiredClimax": "sex_doer",
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "comKey": "sex_com"
+                  }
+                ],
+                "apSuccessLabel": "act_doer_climax",
+                "apFailureLabel": "after_sex_outcome"
+              },
+              {
+                "option": "$sex_loc_prefix$_no_enjoy_opt_stop|simplified_sex_no_enjoy_opt_stop",
+                "isDefaultAccept": true,
+                "isDefaultCancel": true,
+                "Results": [{"Type": "JumpToLabel", "arguments": ["", "after_sex_outcome"]}]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "act_doer_climax",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "after_sex_outcome"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",

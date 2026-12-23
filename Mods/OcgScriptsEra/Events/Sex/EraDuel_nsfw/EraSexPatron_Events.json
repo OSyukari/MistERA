@@ -157,7 +157,7 @@
       },
       {
         "ID": "EraDuel_42505_serve",
-        "_comment": "P1. The current adaptation uses two components for one source action. Keep the scripted closing separate from measured results pending a decision on a paired full-body AP.",
+        "_comment": "P1 closed (42505 ERB L241-249): uses unified COM_SexPackage com_sex_eraduel_paired_full_assault (V missionary -> A doggy -> forced oral, each running to first climax or cap with per-subcommand failure handling) and routes apFailureLabel/continue to completed so L247/L249 always print.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -167,8 +167,7 @@
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_42505_serve_L241","nextEntryLabel":"L242","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L242","line":"ed_42505_serve_L242","nextEntryLabel":"L244","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L244","line":"ed_42505_serve_L244","nextEntryLabel":"resolve","UISpec":{"portraitRefKey":"receiver"}},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_P_missionary","apSegmentLines":[""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_P_missionary","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true}],"apSuccessLabel":"resolve_1","apFailureLabel":"resolve_1"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","resolve_1"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_1","options":[{"option":"execute com_sex_P_doggy_A","apSegmentLines":[""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_P_doggy_A","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"finish"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","finish"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_paired_full_assault","apSegmentLines":[""],"apPreviews":[{"doer":"master","receiver":"receiver","com":"com_sex_eraduel_paired_full_assault","repeat":30,"requiredClimax":"master","forceAccept":true,"permissions":"skip","autoUndress":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"ed_42505_serve_L247","nextEntryLabel":"L249","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L249","line":"ed_42505_serve_L249","nextEntryLabel":"finish","UISpec":{"portraitRefKey":"receiver"}},
           {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"finish","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}

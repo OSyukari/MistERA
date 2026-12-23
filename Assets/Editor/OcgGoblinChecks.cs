@@ -20,6 +20,7 @@ public static class OcgGoblinChecks
         public int Counters;
         public int TargetCount;
         public int FirstTarget;
+        public int Frame;
     }
 
     static readonly List<string> scriptErrors = new List<string>();
@@ -74,7 +75,8 @@ public static class OcgGoblinChecks
                             Doer = vals.Count > 0 ? vals[0] : 0,
                             Counters = vals.Count > 1 ? vals[1] : 0,
                             TargetCount = vals.Count > 2 ? vals[2] : 0,
-                            FirstTarget = vals.Count > 4 ? vals[4] : 0
+                            FirstTarget = vals.Count > 4 ? vals[4] : 0,
+                            Frame = vals.Count > 5 ? vals[5] : 0
                         });
                     }
                     else if (OcgPrompt.IsPrompt(b[o]))
@@ -402,14 +404,20 @@ Debug.ReloadFieldEnd()";
             ["EraDuel_39650_weaken"] = new[] { "ed_39650_weaken_L219", "ed_39650_weaken_L220", "ed_39650_weaken_L221" },
             ["EraDuel_39651_capture"] = new[] { "ed_39651_capture_L182", "ed_39651_capture_L183", "ed_39651_capture_L184", "ed_39651_capture_L186" },
             ["EraDuel_39652_train"] = new[] { "ed_39652_train_L215" },
+            ["EraDuel_39652_reaction"] = new[] { "ed_39652_reaction_L190" },
             ["EraDuel_39652_transform"] = new[] { "ed_39652_transform_L227", "ed_39652_transform_L228", "ed_39652_transform_L229", "ed_39652_transform_L230", "ed_39652_transform_L231" },
+            ["EraDuel_59650_summon"] = new[] { "ed_59650_summon_L207" },
             ["EraDuel_59650_attack"] = new[] { "ed_59650_attack_L265", "ed_59650_attack_L266" },
+            ["EraDuel_59650_stench"] = new[] { "ed_59650_stench_L243" },
             ["EraDuel_59651_equip"] = new[] { "ed_59651_equip_L203" },
+            ["EraDuel_59652_summon"] = new[] { "ed_59652_summon_L217" },
             ["EraDuel_59652_birth"] = new[] { "ed_59652_birth_L238" },
             ["EraDuel_59652_attach"] = new[] { "ed_59652_attach_L255" },
             ["EraDuel_59652_boost"] = new[] { "ed_59652_boost_L276", "ed_59652_boost_L277" },
+            ["EraDuel_66676_levelTwo"] = new[] { "ed_66676_levelTwo_L170" },
             ["EraDuel_79651_den"] = new[] { "ed_79651_den_L140" },
             ["EraDuel_79652_crown"] = new[] { "ed_79652_crown_L127" },
+            ["EraDuel_79653_recover"] = new[] { "ed_79653_recover_L259" },
         };
 
         var kana = new System.Text.RegularExpressions.Regex(@"[\u3040-\u309F\u30A0-\u30FF]");
@@ -421,7 +429,7 @@ Debug.ReloadFieldEnd()";
             foreach (var n in ev["events"]) nodes[(string)n["label"]] = n;
             string cur = "start";
             var actual = new List<string>();
-            while (cur != "resolve")
+            while (cur != "resolve" && cur != "completed")
             {
                 var line = (string)nodes[cur]["line"];
                 if (!string.IsNullOrEmpty(line)) actual.Add(line);
@@ -494,7 +502,13 @@ Debug.ReloadFieldEnd()";
                 ["duelTargets"] = new List<Character_Trainable> { tempFemale },
                 ["duelOpponent"] = new List<Character_Trainable> { tempFemale }
             };
-            foreach (var (card, trig) in new[] { (39650, "weaken"), (39651, "capture"), (39652, "train"), (39652, "transform"), (39653, "stop"), (59650, "attack"), (59651, "equip"), (59652, "birth"), (59652, "attach"), (59652, "boost"), (79651, "den"), (79652, "crown") })
+            foreach (var (card, trig) in new[] {
+                (39650, "weaken"), (39651, "capture"), (39652, "train"), (39652, "reaction"), (39652, "transform"),
+                (39653, "stop"), (59650, "summon"), (59650, "attack"), (59650, "stench"), (59651, "equip"),
+                (59652, "summon"), (59652, "birth"), (59652, "attach"), (59652, "boost"),
+                (59655, "summon"), (59655, "attach"), (59655, "reaction"),
+                (66676, "summon"), (66676, "levelTwo"), (66676, "synchro"),
+                (79651, "den"), (79652, "crown"), (79653, "shield"), (79653, "recover"), (79653, "reaction") })
             {
                 Assert.IsTrue((bool)gate.Invoke(null, new object[] { card, trig, pairOk, roster }), $"eligible {card}:{trig}");
                 Assert.IsFalse((bool)gate.Invoke(null, new object[] { card, trig, pairTemp, roster }), $"ineligible temp {card}:{trig}");
@@ -550,7 +564,7 @@ Debug.ReloadFieldEnd()";
         Assert.IsTrue(ended);
         Assert.AreEqual(4, reactions.Count, string.Join(", ", reactions.ConvertAll(h => h.Id + "/" + h.FirstTarget)));
         Assert.IsTrue(reactions.TrueForAll(h => h.Doer == 59650 && h.TargetCount == 1));
-        Assert.AreEqual("duel:59650:equip", reactions[0].Id);
+        Assert.AreEqual("duel:59650:summon", reactions[0].Id);
         Assert.AreEqual(14558127, reactions[0].FirstTarget);
         Assert.AreEqual("duel:59650:equip", reactions[1].Id);
         Assert.AreEqual(14558127, reactions[1].FirstTarget);
@@ -592,7 +606,7 @@ Debug.ReloadFieldEnd()";
             return DefaultSelect(p);
         });
         Assert.IsNotNull(FindMZone(board.Players[0], 59650), "59650 summoned to MZone");
-        Assert.IsTrue(HasHit(hits, "duel:59650:equip", out var eq) && eq.Doer == 59650 && eq.FirstTarget == 14558127, "59650 equip event");
+        Assert.IsTrue(HasHit(hits, "duel:59650:summon", out var eq) && eq.Doer == 59650 && eq.FirstTarget == 14558127, "59650 summon notice event");
         Assert.Less(board.Players[1].LP, 8000, "59650 ② inflicted battle damage on DEF attack");
         Assert.IsTrue(HasHit(hits, "duel:59650:attack", out _), "59650 ② attack event");
     }
@@ -676,6 +690,7 @@ Debug.ReloadFieldEnd()";
         Assert.AreEqual(2, pr.Overlay.Count, "1 detached (vanished), +1 from BP attach, +1 from EP boost = 2");
         Assert.IsNull(FindInList(board.Players[0].Grave, 100050), "detached 100050 vanished, not in GY");
         Assert.AreEqual(2400, pr.Attack, "59652 gained +300 ATK at End Phase");
+        Assert.IsTrue(HasHit(hits, "duel:59652:summon", out var sm) && sm.FirstTarget == 14558127, "59652 alt-Xyz summon event");
         Assert.IsTrue(HasHit(hits, "duel:59652:birth", out _), "birth event");
         Assert.IsTrue(HasHit(hits, "duel:59652:attach", out var att) && att.Doer == 39653 && att.FirstTarget == 14558127, "attach event: opp Male -> stored female");
         Assert.IsTrue(HasHit(hits, "duel:59652:boost", out var bst) && bst.Doer == 39651 && bst.FirstTarget == 14558127, "boost event: Male Goblin -> stored female");
@@ -716,8 +731,10 @@ Debug.ReloadFieldEnd()";
         Assert.AreEqual(72270339u, riders.CurrentCode, "59655 stored Diabellstar");
         Assert.AreEqual(2, riders.Overlay.Count, "1 from alt-summon + 1 from EP Sinful Spoils send");
         Assert.IsNotNull(FindInList(board.Players[0].Grave, 79653), "79653 sent from Deck to GY");
+        Assert.IsTrue(HasHit(hits, "duel:59655:summon", out var sm) && sm.FirstTarget == 72270339, "59655 alt-Xyz summon event");
         Assert.IsTrue(HasHit(hits, "duel:59655:attach", out var att) && att.Doer == 39650 && att.FirstTarget == 72270339, "59655 attach event: Male Goblin -> Diabellstar");
         Assert.AreEqual(1, att.Counters, "End Phase uses the stored rider dialogue");
+        Assert.IsTrue(HasHit(hits, "duel:59655:reaction", out var rx) && rx.FirstTarget == 72270339, "59655 End Phase reaction event");
     }
 
     [Test]
@@ -817,6 +834,10 @@ Debug.ReloadFieldEnd()";
                 int i = FindAct(p, 66676);
                 return i >= 0 ? p.Chain(i) : p.Pass();
             }
+            if (p.Kind == OcgPromptKind.EffectYesNo)
+                return p.Card.Code == 66676 ? p.Yes() : p.No();
+            if (p.Kind == OcgPromptKind.SelectSum)
+                return OcgSimpleBot.Choose(p, 0, 0, null);
             return DefaultSelect(p);
         });
         var ast = FindMZone(board.Players[0], 66676);
@@ -824,6 +845,7 @@ Debug.ReloadFieldEnd()";
         Assert.AreEqual(2u, ast.Level, "66676 became Level 2");
         Assert.IsNotNull(FindInList(board.Players[0].Hand, 39650), "66676 ① searched 39650");
         Assert.IsNotNull(FindInList(board.Players[0].Grave, 72270339), "66676 ② sent Spellcaster to GY");
+        Assert.IsTrue(HasHit(hits, "duel:66676:summon", out _), "summon event fired");
         Assert.IsTrue(HasHit(hits, "duel:66676:levelTwo", out _), "levelTwo event fired");
     }
 
@@ -933,7 +955,7 @@ Debug.ReloadFieldEnd()";
             var events = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(path), UtilityEX.SerializerSettings).Events;
             events.OnAfterDeserialize();
             events.RegisterAllID(new List<string>());
-            Assert.AreEqual(20, events.GetByTrigger(EventTrigger.OnDuelEffect).Count);
+            Assert.AreEqual(30, events.GetByTrigger(EventTrigger.OnDuelEffect).Count);
             foreach (var def in events.GetByTrigger(EventTrigger.OnDuelEffect))
             {
                 if (def.ID != "EraDuel_79651_den") continue;
@@ -1082,6 +1104,252 @@ Duel.RegisterEffect(e,0)";
         Assert.AreEqual(0, pr.Overlay.Count, "1 detached for ② protection, 1 detached for ③ GY recovery");
         Assert.IsNotNull(FindInList(board.Players[0].Hand, 79653), "79653 ③ returned to hand from GY");
         Assert.IsTrue(HasHit(hits, "duel:79653:rope", out var rp) && rp.FirstTarget == 59652, "rope event");
+        Assert.IsTrue(HasHit(hits, "duel:79653:shield", out var sh) && sh.FirstTarget == 59652, "shield event");
+        Assert.IsTrue(HasHit(hits, "duel:79653:recover", out var rc) && rc.FirstTarget == 59652, "recover event");
+    }
+
+    [Test]
+    public static void Goblin_39651_HealOpeningFrameBit()
+    {
+        // Standby Phase heal with 2 females: only the first heal omits skipOpening (Frame==0);
+        // heal_master and all subsequent targets pass Frame==1 so L223-224 prints once per activation.
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39651,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(14558127,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(72270339,0,0,LOCATION_MZONE,2,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool ended = false;
+        bool activated = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!ended) { ended = true; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 39651);
+                if (i >= 0 && !activated) { activated = true; return p.Chain(i); }
+                return p.Pass();
+            }
+            if (p.Kind == OcgPromptKind.EffectYesNo)
+            {
+                if (p.Card.Code == 39651 && !activated) { activated = true; return p.Yes(); }
+                return p.No();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.AreEqual(8800, board.Players[0].LP, "39651 ③ gained 400 x 2 LP");
+        var heals = hits.FindAll(h => h.Id == "duel:39651:heal" || h.Id == "duel:39651:heal_master");
+        Assert.AreEqual(4, heals.Count, "2 females x (heal + heal_master)");
+        Assert.AreEqual("duel:39651:heal", heals[0].Id);
+        Assert.AreEqual(0, heals[0].Frame, "first heal prints opening");
+        Assert.AreEqual("duel:39651:heal_master", heals[1].Id);
+        Assert.AreEqual(1, heals[1].Frame, "first heal_master sets skipOpening");
+        Assert.AreEqual("duel:39651:heal", heals[2].Id);
+        Assert.AreEqual(1, heals[2].Frame, "second heal sets skipOpening");
+        Assert.AreEqual("duel:39651:heal_master", heals[3].Id);
+        Assert.AreEqual(1, heals[3].Frame, "second heal_master sets skipOpening");
+    }
+
+    [Test]
+    public static void Goblin_39652_EndPhaseReaction()
+    {
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(39652,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(14558127,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool ended = false;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!ended) { ended = true; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(HasHit(hits, "duel:39652:reaction", out var rx) && rx.FirstTarget == 14558127, "39652 End Phase reaction fired");
+    }
+
+    [Test]
+    public static void Goblin_59651_RecurringEndPhaseCaptiveReaction()
+    {
+        // Turn 1 EP equips 72270339 (1 equip hit, no double-fire); Turn 2 EP (no new equip) recurs equip hit for 72270339.
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(59651,0,0,LOCATION_MZONE,5,POS_FACEUP_ATTACK)
+Debug.AddCard(72270339,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(39651,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        int ends = 0;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (ends < 2) { ends++; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 59651);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        var equips = hits.FindAll(h => h.Id == "duel:59651:equip");
+        Assert.AreEqual(2, equips.Count, "1 on capture turn EP + 1 recurring on next EP");
+        Assert.IsTrue(equips.TrueForAll(h => h.FirstTarget == 72270339));
+    }
+
+    [Test]
+    public static void Goblin_59655_Effect1Trimmed()
+    {
+        // Effect ① triggers on opp female monster effect -> sends opp monster & attaches token, NO attach sex event.
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(59655,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(66676,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+Debug.AddCard(72270339,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(14558127,1,1,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool lv2 = false, chained = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!lv2) { int i = FindAct(p, 66676); Assert.GreaterOrEqual(i, 0); lv2 = true; return p.Activate(i); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 59655);
+                if (i >= 0 && !chained) { chained = true; return p.Chain(i); }
+                return p.Pass();
+            }
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(chained, "59655 ① chained to female effect");
+        var riders = FindMZone(board.Players[0], 59655);
+        Assert.AreEqual(1, riders.Overlay.Count, "59655 ① attached 1 Xyz Material Token");
+        Assert.IsFalse(HasHit(hits, "duel:59655:attach", out _), "59655 ① has no EROTIC_MOVE in JP ERB");
+    }
+
+    [Test]
+    public static void Goblin_66676_SynchroMaterialTrigger()
+    {
+        // 66676 (Lv3) + Lv4 Tuner -> Synchro Summon Lv7 Synchro -> 66676 ③ searches Sinful Spoils & emits duel:66676:synchro.
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(66676,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(73580471,0,0,LOCATION_EXTRA,0,POS_FACEDOWN) -- Black Rose Dragon (Lv7 generic Synchro)
+Debug.AddCard(72270339,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(79653,0,0,LOCATION_DECK,0,POS_FACEDOWN) -- Sinful Spoils card
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+local t=Debug.AddCard(39650,0,0,LOCATION_MZONE,1,POS_FACEUP_ATTACK)
+local et=Effect.CreateEffect(t)
+et:SetType(EFFECT_TYPE_SINGLE)
+et:SetCode(EFFECT_ADD_TYPE)
+et:SetValue(TYPE_TUNER)
+t:RegisterEffect(et)
+Debug.ReloadFieldEnd()";
+        bool synched = false;
+        var (board, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!synched) { int i = FindSp(p, 73580471); Assert.GreaterOrEqual(i, 0, "Synchro Summon offered"); synched = true; return p.SpSummon(i); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain)
+            {
+                int i = FindAct(p, 66676);
+                return i >= 0 ? p.Chain(i) : p.Pass();
+            }
+            if (p.Kind == OcgPromptKind.EffectYesNo)
+                return p.Card.Code == 66676 ? p.Yes() : p.No();
+            if (p.Kind == OcgPromptKind.SelectSum)
+                return OcgSimpleBot.Choose(p, 0, 0, null);
+            return DefaultSelect(p);
+        });
+        Assert.IsNotNull(FindInList(board.Players[0].Hand, 79653), "66676 ③ searched Sinful Spoils 79653");
+        Assert.IsTrue(HasHit(hits, "duel:66676:synchro", out var sy) && sy.FirstTarget == 66676, "66676 ③ synchro event fired");
+    }
+
+    [Test]
+    public static void Goblin_79653_EndPhaseReaction()
+    {
+        string lua = GenderHeader + @"
+Debug.ReloadFieldBegin(DUEL_ATTACK_FIRST_TURN+DUEL_SIMPLE_AI,5)
+Debug.SetPlayerInfo(0,8000,0,0)
+Debug.SetPlayerInfo(1,8000,0,0)
+Debug.AddCard(79653,0,0,LOCATION_HAND,0,POS_FACEDOWN)
+Debug.AddCard(59652,0,0,LOCATION_MZONE,0,POS_FACEUP_ATTACK)
+Debug.AddCard(39650,0,0,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.AddCard(39650,1,1,LOCATION_DECK,0,POS_FACEDOWN)
+Debug.ReloadFieldEnd()";
+        bool equipped = false, ended = false;
+        var (_, hits) = RunScenario(lua, (p, _) =>
+        {
+            if (p.Kind == OcgPromptKind.IdleCommand)
+            {
+                if (!equipped) { int i = FindAct(p, 79653); equipped = true; return p.Activate(i); }
+                if (!ended) { ended = true; return p.EndPhase(); }
+                return null;
+            }
+            if (p.Kind == OcgPromptKind.SelectChain) return p.Pass();
+            return DefaultSelect(p);
+        });
+        Assert.IsTrue(HasHit(hits, "duel:79653:reaction", out var rx) && rx.FirstTarget == 59652, "79653 End Phase reaction fired");
+    }
+
+    [Test]
+    public static void Goblin_59650_StenchDirectComAnd39650RegroupScaling()
+    {
+        var dir = Path.Combine(UnityEngine.Application.dataPath, "..", "Mods", "OcgScriptsEra", "Events", "Sex", "EraDuel_nsfw");
+        var evs = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(dir, "EraGoblin_Events.json")))["Events"]["list"];
+        var byId = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+        foreach (var e in evs) byId[(string)e["ID"]] = e;
+
+        // 59650_stench calls com_sex_eraduel_stench_stun directly (no stub/fallback node).
+        var stenchNodes = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+        foreach (var n in byId["EraDuel_59650_stench"]["events"]) stenchNodes[(string)n["label"]] = n;
+        Assert.IsFalse(stenchNodes.ContainsKey("fallback"), "59650_stench has no fallback node");
+        var stenchOpt = stenchNodes["resolve"]["options"][0];
+        Assert.AreEqual("com_sex_eraduel_stench_stun", (string)stenchOpt["apPreviews"][0]["com"]);
+        Assert.AreEqual(2, ((Newtonsoft.Json.Linq.JArray)stenchOpt["apSegmentLines"]).Count);
+        Assert.AreEqual(6, (int)stenchOpt["apPreviews"][0]["repeat"]);
+
+        // 39650_regroup scales both doggy and doggy_A via goblinRegroupSegments / goblinRegroupSegmentsRepeat.
+        var regNodes = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+        foreach (var n in byId["EraDuel_39650_regroup"]["events"]) regNodes[(string)n["label"]] = n;
+        foreach (var lbl in new[] { "resolve", "resolve_1" })
+        {
+            var opt = regNodes[lbl]["options"][0];
+            Assert.AreEqual("goblinRegroupSegments", (string)opt["apSegmentCountKey"], lbl);
+            Assert.AreEqual("goblinRegroupSegmentsRepeat", (string)opt["apPreviews"][0]["repeatKey"], lbl);
+            Assert.AreEqual(5, ((Newtonsoft.Json.Linq.JArray)opt["apSegmentLines"]).Count, lbl);
+        }
     }
 
     [Test]

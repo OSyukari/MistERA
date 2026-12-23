@@ -14,6 +14,13 @@ using UnityEngine.EventSystems;
 
 public class CardDefinitionTests
 {
+    private static bool IsAutomationWorker =>
+        Application.isBatchMode && Application.companyName == "MistEraAutomation" &&
+        Application.productName is "Worker01" or "Worker02" or "Worker03" &&
+        string.Equals(Path.GetFullPath(Application.dataPath),
+            $@"E:\UnityProjects\MistEra_workspace\{Application.productName}\Project\Assets",
+            System.StringComparison.OrdinalIgnoreCase);
+
     // Pure catalog and rules checks. No deck library, saved presets or planner cache.
     [Test]
     public void OcgTextAndEffects()
@@ -613,8 +620,7 @@ public class CardDefinitionTests
                 Assert.AreEqual(info, inf.infoPaneRoot.gameObject.activeInHierarchy);
                 Assert.AreEqual("Original", draft.Name);
             }
-            if (Application.isBatchMode && Application.companyName == "MistEraAutomation" &&
-                Application.productName == "Phase2") CheckCopyPersistence("New");
+            if (IsAutomationWorker) CheckCopyPersistence("New");
         }
         finally
         {
@@ -770,8 +776,7 @@ public class CardDefinitionTests
             foreach (char c in "New")
                 field.ProcessEvent(new UnityEngine.Event { type = EventType.KeyDown, character = c });
             Assert.AreEqual("New", changed);
-            if (Application.isBatchMode && Application.companyName == "MistEraAutomation" &&
-                Application.productName == "Phase2")
+            if (IsAutomationWorker)
                 CheckCopyPersistence(changed);
 
             Prefill("ABC");
@@ -788,8 +793,7 @@ public class CardDefinitionTests
     [Test]
     public void DeckPresetPersistence()
     {
-        if (!Application.isBatchMode || Application.companyName != "MistEraAutomation" ||
-            Application.productName != "Phase2") Assert.Ignore("Requires isolated preset storage.");
+        if (!IsAutomationWorker) Assert.Ignore("Requires isolated preset storage.");
         string project = System.Environment.GetEnvironmentVariable("MISTERA_PROJECT");
         Assert.AreEqual(Path.GetFullPath(Path.Combine(project, "Presets", "Decks")),
             Path.GetFullPath(DuelCatalog.PresetRoot));

@@ -47,6 +47,7 @@ function c66676.thop(e,tp,eg,ep,ev,re,r,rp)
 	if #g>0 then
 		Duel.SendtoHand(g,nil,REASON_EFFECT)
 		Duel.ConfirmCards(1-tp,g)
+		Era.Trigger(e:GetHandler(),"summon",e:GetHandler())
 	end
 end
 function c66676.scfilter(c)
@@ -71,7 +72,7 @@ function c66676.lvop(e,tp,eg,ep,ev,re,r,rp)
 	end
 end
 function c66676.syncon(e,tp,eg,ep,ev,re,r,rp)
-	return e:GetHandler():IsLocation(LOCATION_GRAVE) and r==REASON_SYNCHRO
+	return e:GetHandler():IsLocation(LOCATION_GRAVE) and (r&REASON_SYNCHRO)~=0
 end
 function c66676.ssfilter(c)
 	return c:IsSetCard(SET_SINFUL_SPOILS) and c:IsAbleToHand()
@@ -86,5 +87,6 @@ function c66676.synop(e,tp,eg,ep,ev,re,r,rp)
 	if #g>0 then
 		Duel.SendtoHand(g,nil,REASON_EFFECT)
 		Duel.ConfirmCards(1-tp,g)
+		Era.Trigger(e:GetHandler(),"synchro",e:GetHandler())
 	end
 end
