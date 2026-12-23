@@ -42,19 +42,21 @@ function s.op(e,tp,eg,ep,ev,re,r,rp)
 	e1:SetTarget(function(e,sc) return not sc:IsSetCard(SET_LIVE_TWIN) end)
 	e1:SetReset(RESET_PHASE+PHASE_END)
 	Duel.RegisterEffect(e1,tp)
+	-- JP 79696 L110-112: narration-only malware gift cue before destroy.
+	Era.Trigger(c,"price",nil,0)
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
 	local g=Duel.SelectMatchingCard(tp,aux.TRUE,tp,0,LOCATION_ONFIELD,1,1,nil)
 	if #g>0 and Duel.Destroy(g,REASON_EFFECT)>0 then
 		if e:GetLabel()==1 and Duel.IsPlayerCanDraw(tp,1) then
 			Duel.Draw(tp,1,REASON_EFFECT)
 		end
-		Era.Trigger(c,"price",g:GetFirst(),0)
 	end
 end
 function s.feecon(e,tp,eg,ep,ev,re,r,rp)
 	return Duel.GetAttacker():IsControler(1-tp) and Duel.GetAttackTarget()==nil
 end
 function s.feeop(e,tp,eg,ep,ev,re,r,rp)
+	Stage.Notify("duel:79695:fee",tp,79695,0,0)
 	Duel.SetLP(1-tp,math.max(0,Duel.GetLP(1-tp)-200))
 	Duel.Recover(tp,200,REASON_EFFECT)
 end

@@ -20,8 +20,28 @@
                     }
                 }
             ]
+        },
+        {
+            "id":"firearm_rifle",
+            "displayName":"firearm_rifle",
+            "Tags":["firearm","ranged","rifle"],
+            "itemComps_Template":[
+                {
+                    "compType":"ItemComponent_Weapon",
+                    "comp_Weapon":
+                    {
+                        "Mass":8,
+                        "Balance":-4,
+                        "DamageTypes":
+                        {
+                            "Gunshot":   {"targetDamageTypes":["Pierce"],"convertRatio":1}
+                        },
+                        "ExecutionMove":"firearm_execution_headshot"
+                    }
+                }
+            ]
         }
-        
+
     ]
     },
     "CombatActions":{
@@ -71,6 +91,8 @@
             {
 "firearm_handgun":"手枪",
 "firearm_handgun_tooltip":"暂未实装弹药和装填系统",
+"firearm_rifle":"步枪",
+"firearm_rifle_tooltip":"暂未实装弹药和装填系统",
 "firearm_execution_headshot":"爆头",
 "firearm_attack_standardbullet":"射击（通常弹）"
             },
@@ -79,6 +101,8 @@
 
 "firearm_handgun":"Handgun",
 "firearm_handgun_tooltip":"Ammo and reload system is not yet implemented.",
+"firearm_rifle":"Rifle",
+"firearm_rifle_tooltip":"Ammo and reload system is not yet implemented.",
 "firearm_execution_headshot":"Headshot",
 "firearm_attack_standardbullet":"Fire (standard ammo)"
 

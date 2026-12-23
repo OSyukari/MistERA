@@ -97,7 +97,9 @@ function s.negop(e,tp,eg,ep,ev,re,r,rp)
 	local rc=re:GetHandler()
 	if Duel.NegateActivation(ev) then
 		Duel.Recover(tp,1000,REASON_EFFECT)
-		Era.Trigger(c,"trigger",rc,0,c)
+		-- JP 嬪鎮_口上関数.ERB L53: キョンシーフラグ distinguishes 59725/59726/59727 voice wording in EraDuel_99635_trigger
+		local isJiangshi=(rc and rc:IsCode(59725,59726,59727)) and 1 or 0
+		Era.Trigger(c,"trigger",rc,isJiangshi,c)
 	end
 end
 

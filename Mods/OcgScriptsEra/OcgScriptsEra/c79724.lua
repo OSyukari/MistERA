@@ -36,7 +36,8 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	if tc and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
 		Era.NotifyCards(tp,nil,{tc})
 		Stage.Notify("duel:79724:encore",tp,0,0,1,Era.OriginOwner(tc),Era.OriginCode(tc))
-		Era.EcM.RecordHistory(tp,tc)
+		-- 79724_EcMワンモア・ショット.ERB L117: calls ENCOMATE_EX_EROTICS (records history + triggers 79720:ex_sex) after encore.
+		Era.EcM.TriggerExSex(tp,tc)
 		Era.EcM.AddExtraAttack(tp,tc:GetOriginalCode(),e:GetHandler())
 		Era.EcM.Powerup(tp,tc:GetOriginalCode(),e:GetHandler())
 	end

@@ -78,7 +78,7 @@ function s.stop(e,tp,eg,ep,ev,re,r,rp)
 			Duel.SendtoHand(g,nil,REASON_EFFECT)
 			Duel.ConfirmCards(1-tp,g)
 		end
-		Era.Trigger(c,"place",nil,0)
+		-- JP 59645 L190-200: no narration or EROTIC_MOVE on S/T placement (trimmed non-ERB "place" trigger).
 	end
 end
 function s.drcon(e,tp,eg,ep,ev,re,r,rp)
@@ -89,9 +89,8 @@ function s.drtg(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,1)
 end
 function s.drop(e,tp,eg,ep,ev,re,r,rp)
-	if Duel.Draw(tp,1,REASON_EFFECT)>0 then
-		Era.Trigger(e:GetHandler(),"tip",nil,0)
-	end
+	-- JP 59645 L214-219: no narration or EROTIC_MOVE on direct-attack draw.
+	Duel.Draw(tp,1,REASON_EFFECT)
 end
 function s.lpcon(e,tp,eg,ep,ev,re,r,rp)
 	return e:GetHandler():IsFaceup() and Duel.GetTurnPlayer()==1-tp
@@ -102,6 +101,8 @@ function s.lptg(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.SetOperationInfo(0,CATEGORY_RECOVER,nil,0,tp,1000)
 end
 function s.lpop(e,tp,eg,ep,ev,re,r,rp)
+	-- JP 59645 L220-234 (バトル開始時): narration-only forced tip collection before LP gain.
+	Era.Trigger(e:GetHandler(),"tip",nil,0)
 	Duel.Recover(tp,1000,REASON_EFFECT)
 end
 function s.descon(e,tp,eg,ep,ev,re,r,rp)

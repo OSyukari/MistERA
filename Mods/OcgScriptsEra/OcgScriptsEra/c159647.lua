@@ -6,10 +6,10 @@ function s.initial_effect(c)
 	e1:SetType(EFFECT_TYPE_SINGLE)
 	e1:SetCode(EFFECT_DIRECT_ATTACK)
 	c:RegisterEffect(e1)
-	--Direct attack sex event (phantom caress on opponent duelist)
+	--Direct attack sex event (JP 159647 L387-397 攻撃後強制誘発: phantom full-body caress on opponent duelist)
 	local e1b=Effect.CreateEffect(c)
 	e1b:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
-	e1b:SetCode(EVENT_ATTACK_ANNOUNCE)
+	e1b:SetCode(EVENT_BATTLED)
 	e1b:SetCondition(s.evcon)
 	e1b:SetOperation(s.evop)
 	c:RegisterEffect(e1b)
@@ -34,11 +34,11 @@ function s.initial_effect(c)
 	c:RegisterEffect(e3)
 end
 function s.evcon(e,tp,eg,ep,ev,re,r,rp)
-	return Duel.GetAttackTarget()==nil
+	return Duel.GetAttacker()==e:GetHandler() and Duel.GetAttackTarget()==nil
 end
 function s.evop(e,tp,eg,ep,ev,re,r,rp)
 	Era.NotifyCards(tp,e:GetHandler(),nil,59647)
-	Stage.Notify("duel:59647:phantom",tp,59647,0,0)
+	Stage.Notify("duel:59647:phantom",tp,59647,400,0)
 end
 function s.bdtg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return true end
@@ -58,6 +58,8 @@ function s.milltg(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.SetOperationInfo(0,CATEGORY_DECKDES,nil,0,tp,5)
 end
 function s.millop(e,tp,eg,ep,ev,re,r,rp)
+	Era.NotifyCards(tp,e:GetHandler(),nil,59647)
+	Stage.Notify("duel:59647:destroy_open",tp,59647,0,0)
 	if Duel.DiscardDeck(tp,5,REASON_EFFECT)>0 then
 		local g=Duel.GetMatchingGroup(aux.NecroValleyFilter(s.thfilter),tp,LOCATION_GRAVE,0,nil)
 		if #g>0 then
@@ -68,4 +70,5 @@ function s.millop(e,tp,eg,ep,ev,re,r,rp)
 			Duel.ConfirmCards(1-tp,sg)
 		end
 	end
+	Stage.Notify("duel:59647:destroy_close",tp,59647,0,0)
 end

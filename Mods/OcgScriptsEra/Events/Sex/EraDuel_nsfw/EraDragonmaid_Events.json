@@ -3,7 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39785_summon_self",
-        "_comment": "Audit pending for 39785–39791 summon_self. Verify a personal transformation without treating the same character as two participants.",
+        "_comment": "ERB 39785_ルードラゴンメイド『ハスキー』.ERB EXデッキ起動 (own material, 対面カード使用==0): solo 露出単発 (partner=-1, intensity 召喚素材レベル*100 -> 4 segments default). Fixed self-pair (maid->none) and replaced placeholder com_eraduel_dragonmaid_exposure with com_sex_eraduel_expose. Consensual self-exposure (permissions: skip); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -41,44 +41,41 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39785_summon_self_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_dragonmaid_exposure",
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
-                    "receiver": "maid",
-                    "com": "com_eraduel_dragonmaid_exposure",
-                    "repeat": 1,
+                    "receiver": "none",
+                    "requester": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
                     "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39785_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39785_ルードラゴンメイド『ハスキー』.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -87,9 +84,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39785_summon_self_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -108,6 +121,7 @@
       },
       {
         "ID": "EraDuel_39785_summon_other",
+        "_comment": "ERB 39785_ルードラゴンメイド『ハスキー』.ERB EXデッキ起動 (other/opponent Dragon material): forced 全身凌辱 (owner->maid, FOR 0..召喚素材レベル). Uses COM_SexPackage com_sex_eraduel_paired_full_assault (repeat 30, requiredClimax owner) with non-penis owner fallback com_sex_eraduel_paired_caress (4 segs/repeat 12); forced tags (comTags forced, doerTags rape, receiverTags raped, omit permissions). Pre-AP pinning line precedes AP; post-AP ellipsis and submission line use portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -163,15 +177,6 @@
             "UISpec": {
               "portraitRefKey": "maid"
             },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_39785_summon_other_1",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -179,31 +184,74 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_insert_A",
+                "option": "execute com_sex_eraduel_paired_full_assault",
+                "apSegmentLines": [
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "maid",
-                    "com": "com_sex_finger_insert_A",
-                    "repeat": 2,
+                    "com": "com_sex_eraduel_paired_full_assault",
+                    "repeat": 30,
+                    "requiredClimax": "owner",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39785_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true,
+                "_comment_eraocg": "39785_ルードラゴンメイド『ハスキー』.ERB | FOR カウンタ,0,召喚素材レベル -> CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "maid",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "after_pause"
                     ]
                   }
                 ]
@@ -212,9 +260,35 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_pause",
+            "line": "ed_39785_summon_other_1",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "after_submit"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_submit",
+            "line": "ed_39785_summon_other_2",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -233,6 +307,7 @@
       },
       {
         "ID": "EraDuel_39785_feed",
+        "_comment": "ERB 39785_ルードラゴンメイド『ハスキー』.ERB ② effect: consensual フェラチオ (maid->owner, intensity 100 -> 2 segments / repeat 6). Uses $maid$/$owner$ so both the maid herself and any stored stolen character display accurately. permissions: skip; apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -282,44 +357,40 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39785_feed_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 1,
+                    "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39785_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39785_ルードラゴンメイド『ハスキー』.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -328,9 +399,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39785_feed_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -349,6 +436,7 @@
       },
       {
         "ID": "EraDuel_39786_summon_self",
+        "_comment": "ERB 39786_ルードラゴンメイド『ティルル』.ERB EXデッキ起動 (own material, 対面カード使用==0): solo 露出単発 (partner=-1, intensity 召喚素材レベル*100 -> 4 segments default). Fixed self-pair (maid->none) and replaced placeholder com_eraduel_dragonmaid_exposure with com_sex_eraduel_expose. Consensual self-exposure (permissions: skip); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -386,44 +474,41 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39786_summon_self_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_dragonmaid_exposure",
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
-                    "receiver": "maid",
-                    "com": "com_eraduel_dragonmaid_exposure",
-                    "repeat": 1,
+                    "receiver": "none",
+                    "requester": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
                     "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39786_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39786_ルードラゴンメイド『ティルル』.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -432,9 +517,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39786_summon_self_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -453,6 +554,7 @@
       },
       {
         "ID": "EraDuel_39786_summon_other",
+        "_comment": "ERB 39786_ルードラゴンメイド『ティルル』.ERB EXデッキ起動 (other/opponent Dragon material): forced 全身凌辱 (owner->maid, FOR 0..召喚素材レベル). Uses COM_SexPackage com_sex_eraduel_paired_full_assault (repeat 30, requiredClimax owner) with non-penis owner fallback com_sex_eraduel_paired_caress (4 segs/repeat 12); forced tags (comTags forced, doerTags rape, receiverTags raped, omit permissions). Pre-AP pinning line precedes AP; post-AP ellipsis and submission line use portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -508,15 +610,6 @@
             "UISpec": {
               "portraitRefKey": "maid"
             },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_39786_summon_other_1",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -524,31 +617,74 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_insert_A",
+                "option": "execute com_sex_eraduel_paired_full_assault",
+                "apSegmentLines": [
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "maid",
-                    "com": "com_sex_finger_insert_A",
-                    "repeat": 2,
+                    "com": "com_sex_eraduel_paired_full_assault",
+                    "repeat": 30,
+                    "requiredClimax": "owner",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39786_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true,
+                "_comment_eraocg": "39786_ルードラゴンメイド『ティルル』.ERB | FOR カウンタ,0,召喚素材レベル -> CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "maid",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "after_pause"
                     ]
                   }
                 ]
@@ -557,9 +693,35 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_pause",
+            "line": "ed_39786_summon_other_1",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "after_submit"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_submit",
+            "line": "ed_39786_summon_other_2",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -578,6 +740,7 @@
       },
       {
         "ID": "EraDuel_39786_feed",
+        "_comment": "ERB 39786_ルードラゴンメイド『ティルル』.ERB ② effect: consensual フェラチオ (maid->owner, intensity 100 -> 2 segments / repeat 6). Uses $maid$/$owner$ so both the maid herself and any stored stolen character display accurately. permissions: skip; apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -627,44 +790,40 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39786_feed_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 1,
+                    "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39786_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39786_ルードラゴンメイド『ティルル』.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -673,9 +832,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39786_feed_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -694,6 +869,7 @@
       },
       {
         "ID": "EraDuel_39787_summon_self",
+        "_comment": "ERB 39787_ルードラゴンメイド『パルラ』.ERB EXデッキ起動 (own material, 対面カード使用==0): solo 露出単発 (partner=-1, intensity 召喚素材レベル*100 -> 4 segments default). Fixed self-pair (maid->none) and replaced placeholder com_eraduel_dragonmaid_exposure with com_sex_eraduel_expose. Consensual self-exposure (permissions: skip); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -731,44 +907,41 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39787_summon_self_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_dragonmaid_exposure",
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
-                    "receiver": "maid",
-                    "com": "com_eraduel_dragonmaid_exposure",
-                    "repeat": 1,
+                    "receiver": "none",
+                    "requester": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
                     "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39787_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39787_ルードラゴンメイド『パルラ』.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -777,9 +950,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39787_summon_self_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -798,6 +987,7 @@
       },
       {
         "ID": "EraDuel_39787_summon_other",
+        "_comment": "ERB 39787_ルードラゴンメイド『パルラ』.ERB EXデッキ起動 (other/opponent Dragon material): forced 全身凌辱 (owner->maid, FOR 0..召喚素材レベル). Uses COM_SexPackage com_sex_eraduel_paired_full_assault (repeat 30, requiredClimax owner) with non-penis owner fallback com_sex_eraduel_paired_caress (4 segs/repeat 12); forced tags (comTags forced, doerTags rape, receiverTags raped, omit permissions). Pre-AP pinning line precedes AP; post-AP ellipsis and submission line use portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -853,15 +1043,6 @@
             "UISpec": {
               "portraitRefKey": "maid"
             },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_39787_summon_other_1",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -869,31 +1050,74 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_insert_A",
+                "option": "execute com_sex_eraduel_paired_full_assault",
+                "apSegmentLines": [
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "maid",
-                    "com": "com_sex_finger_insert_A",
-                    "repeat": 2,
+                    "com": "com_sex_eraduel_paired_full_assault",
+                    "repeat": 30,
+                    "requiredClimax": "owner",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39787_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true,
+                "_comment_eraocg": "39787_ルードラゴンメイド『パルラ』.ERB | FOR カウンタ,0,召喚素材レベル -> CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "maid",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "after_pause"
                     ]
                   }
                 ]
@@ -902,9 +1126,35 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_pause",
+            "line": "ed_39787_summon_other_1",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "after_submit"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_submit",
+            "line": "ed_39787_summon_other_2",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -923,6 +1173,7 @@
       },
       {
         "ID": "EraDuel_39787_feed",
+        "_comment": "ERB 39787_ルードラゴンメイド『パルラ』.ERB ② effect: consensual フェラチオ (maid->owner, intensity 100 -> 2 segments / repeat 6). Uses $maid$/$owner$ so both the maid herself and any stored stolen character display accurately. permissions: skip; apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -972,44 +1223,40 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39787_feed_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 1,
+                    "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39787_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39787_ルードラゴンメイド『パルラ』.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -1018,9 +1265,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39787_feed_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1039,6 +1302,7 @@
       },
       {
         "ID": "EraDuel_39788_summon_self",
+        "_comment": "ERB 39788_ルードラゴンメイド『チェイム』.ERB EXデッキ起動 (own material, 対面カード使用==0): solo 露出単発 (partner=-1, intensity 召喚素材レベル*100 -> 4 segments default). Fixed self-pair (maid->none) and replaced placeholder com_eraduel_dragonmaid_exposure with com_sex_eraduel_expose. Consensual self-exposure (permissions: skip); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1076,44 +1340,41 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39788_summon_self_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_dragonmaid_exposure",
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
-                    "receiver": "maid",
-                    "com": "com_eraduel_dragonmaid_exposure",
-                    "repeat": 1,
+                    "receiver": "none",
+                    "requester": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
                     "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39788_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39788_ルードラゴンメイド『チェイム』.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -1122,9 +1383,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39788_summon_self_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1143,6 +1420,7 @@
       },
       {
         "ID": "EraDuel_39788_summon_other",
+        "_comment": "ERB 39788_ルードラゴンメイド『チェイム』.ERB EXデッキ起動 (other/opponent Dragon material): forced 全身凌辱 (owner->maid, FOR 0..召喚素材レベル). Uses COM_SexPackage com_sex_eraduel_paired_full_assault (repeat 30, requiredClimax owner) with non-penis owner fallback com_sex_eraduel_paired_caress (4 segs/repeat 12); forced tags (comTags forced, doerTags rape, receiverTags raped, omit permissions). Pre-AP pinning line precedes AP; post-AP ellipsis and submission line use portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1198,15 +1476,6 @@
             "UISpec": {
               "portraitRefKey": "maid"
             },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_39788_summon_other_1",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -1214,31 +1483,74 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_insert_A",
+                "option": "execute com_sex_eraduel_paired_full_assault",
+                "apSegmentLines": [
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "maid",
-                    "com": "com_sex_finger_insert_A",
-                    "repeat": 2,
+                    "com": "com_sex_eraduel_paired_full_assault",
+                    "repeat": 30,
+                    "requiredClimax": "owner",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39788_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true,
+                "_comment_eraocg": "39788_ルードラゴンメイド『チェイム』.ERB | FOR カウンタ,0,召喚素材レベル -> CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "maid",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "after_pause"
                     ]
                   }
                 ]
@@ -1247,9 +1559,35 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_pause",
+            "line": "ed_39788_summon_other_1",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "after_submit"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_submit",
+            "line": "ed_39788_summon_other_2",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1268,6 +1606,7 @@
       },
       {
         "ID": "EraDuel_39788_feed",
+        "_comment": "ERB 39788_ルードラゴンメイド『チェイム』.ERB ② effect: consensual フェラチオ (maid->owner, intensity 100 -> 2 segments / repeat 6). Uses $maid$/$owner$ so both the maid herself and any stored stolen character display accurately. permissions: skip; apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1317,44 +1656,40 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39788_feed_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 1,
+                    "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39788_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39788_ルードラゴンメイド『チェイム』.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -1363,9 +1698,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39788_feed_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1384,6 +1735,7 @@
       },
       {
         "ID": "EraDuel_39789_summon_self",
+        "_comment": "ERB 39789_ルードラゴンメイド『ナサリー』.ERB EXデッキ起動 (own material, 対面カード使用==0): solo 露出単発 (partner=-1, intensity 召喚素材レベル*100 -> 4 segments default). Fixed self-pair (maid->none) and replaced placeholder com_eraduel_dragonmaid_exposure with com_sex_eraduel_expose. Consensual self-exposure (permissions: skip); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1421,44 +1773,41 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39789_summon_self_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_dragonmaid_exposure",
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
-                    "receiver": "maid",
-                    "com": "com_eraduel_dragonmaid_exposure",
-                    "repeat": 1,
+                    "receiver": "none",
+                    "requester": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
                     "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39789_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39789_ルードラゴンメイド『ナサリー』.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -1467,9 +1816,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39789_summon_self_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1488,6 +1853,7 @@
       },
       {
         "ID": "EraDuel_39789_summon_other",
+        "_comment": "ERB 39789_ルードラゴンメイド『ナサリー』.ERB EXデッキ起動 (other/opponent Dragon material): forced 全身凌辱 (owner->maid, FOR 0..召喚素材レベル). Uses COM_SexPackage com_sex_eraduel_paired_full_assault (repeat 30, requiredClimax owner) with non-penis owner fallback com_sex_eraduel_paired_caress (4 segs/repeat 12); forced tags (comTags forced, doerTags rape, receiverTags raped, omit permissions). Pre-AP pinning line precedes AP; post-AP ellipsis and submission line use portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1543,15 +1909,6 @@
             "UISpec": {
               "portraitRefKey": "maid"
             },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_39789_summon_other_1",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -1559,31 +1916,74 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_insert_A",
+                "option": "execute com_sex_eraduel_paired_full_assault",
+                "apSegmentLines": [
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "maid",
-                    "com": "com_sex_finger_insert_A",
-                    "repeat": 2,
+                    "com": "com_sex_eraduel_paired_full_assault",
+                    "repeat": 30,
+                    "requiredClimax": "owner",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39789_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true,
+                "_comment_eraocg": "39789_ルードラゴンメイド『ナサリー』.ERB | FOR カウンタ,0,召喚素材レベル -> CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "maid",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "after_pause"
                     ]
                   }
                 ]
@@ -1592,9 +1992,35 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_pause",
+            "line": "ed_39789_summon_other_1",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "after_submit"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_submit",
+            "line": "ed_39789_summon_other_2",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1613,6 +2039,7 @@
       },
       {
         "ID": "EraDuel_39789_feed",
+        "_comment": "ERB 39789_ルードラゴンメイド『ナサリー』.ERB ② effect: consensual フェラチオ (maid->owner, intensity 100 -> 2 segments / repeat 6). Uses $maid$/$owner$ so both the maid herself and any stored stolen character display accurately. permissions: skip; apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1662,44 +2089,40 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39789_feed_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 1,
+                    "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39789_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39789_ルードラゴンメイド『ナサリー』.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -1708,9 +2131,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39789_feed_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1729,6 +2168,7 @@
       },
       {
         "ID": "EraDuel_39790_summon_self",
+        "_comment": "ERB 39790_ルードラゴンメイド『ラドリー』.ERB EXデッキ起動 (own material, 対面カード使用==0): solo 露出単発 (partner=-1, intensity 召喚素材レベル*100 -> 4 segments default). Fixed self-pair (maid->none) and replaced placeholder com_eraduel_dragonmaid_exposure with com_sex_eraduel_expose. Consensual self-exposure (permissions: skip); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1766,44 +2206,41 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39790_summon_self_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_dragonmaid_exposure",
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
-                    "receiver": "maid",
-                    "com": "com_eraduel_dragonmaid_exposure",
-                    "repeat": 1,
+                    "receiver": "none",
+                    "requester": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
                     "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39790_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39790_ルードラゴンメイド『ラドリー』.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -1812,9 +2249,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39790_summon_self_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1833,6 +2286,7 @@
       },
       {
         "ID": "EraDuel_39790_summon_other",
+        "_comment": "ERB 39790_ルードラゴンメイド『ラドリー』.ERB EXデッキ起動 (other/opponent Dragon material): forced 全身凌辱 (owner->maid, FOR 0..召喚素材レベル). Uses COM_SexPackage com_sex_eraduel_paired_full_assault (repeat 30, requiredClimax owner) with non-penis owner fallback com_sex_eraduel_paired_caress (4 segs/repeat 12); forced tags (comTags forced, doerTags rape, receiverTags raped, omit permissions). Pre-AP pinning line precedes AP; post-AP ellipsis and submission line use portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -1888,15 +2342,6 @@
             "UISpec": {
               "portraitRefKey": "maid"
             },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_39790_summon_other_1",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -1904,31 +2349,74 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_insert_A",
+                "option": "execute com_sex_eraduel_paired_full_assault",
+                "apSegmentLines": [
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "maid",
-                    "com": "com_sex_finger_insert_A",
-                    "repeat": 2,
+                    "com": "com_sex_eraduel_paired_full_assault",
+                    "repeat": 30,
+                    "requiredClimax": "owner",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39790_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true,
+                "_comment_eraocg": "39790_ルードラゴンメイド『ラドリー』.ERB | FOR カウンタ,0,召喚素材レベル -> CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "maid",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "after_pause"
                     ]
                   }
                 ]
@@ -1937,9 +2425,35 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_pause",
+            "line": "ed_39790_summon_other_1",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "after_submit"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_submit",
+            "line": "ed_39790_summon_other_2",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1958,6 +2472,7 @@
       },
       {
         "ID": "EraDuel_39790_feed",
+        "_comment": "ERB 39790_ルードラゴンメイド『ラドリー』.ERB ② effect: consensual フェラチオ (maid->owner, intensity 100 -> 2 segments / repeat 6). Uses $maid$/$owner$ so both the maid herself and any stored stolen character display accurately. permissions: skip; apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2007,44 +2522,40 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39790_feed_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 1,
+                    "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39790_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39790_ルードラゴンメイド『ラドリー』.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -2053,9 +2564,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39790_feed_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -2074,6 +2601,7 @@
       },
       {
         "ID": "EraDuel_39791_summon_self",
+        "_comment": "ERB 39791_ルードラゴンメイド『ラティス』.ERB EXデッキ起動 (own material, 対面カード使用==0): solo 露出単発 (partner=-1, intensity 召喚素材レベル*100 -> 4 segments default). Fixed self-pair (maid->none) and replaced placeholder com_eraduel_dragonmaid_exposure with com_sex_eraduel_expose. Consensual self-exposure (permissions: skip); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2111,44 +2639,41 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39791_summon_self_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_dragonmaid_exposure",
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
-                    "receiver": "maid",
-                    "com": "com_eraduel_dragonmaid_exposure",
-                    "repeat": 1,
+                    "receiver": "none",
+                    "requester": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 12,
                     "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39791_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39791_ルードラゴンメイド『ラティス』.ERB | CALL EROTIC_MOVE(\"露出単発\", RESULT, -1, 召喚素材レベル*100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -2157,9 +2682,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39791_summon_self_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -2178,6 +2719,7 @@
       },
       {
         "ID": "EraDuel_39791_summon_other",
+        "_comment": "ERB 39791_ルードラゴンメイド『ラティス』.ERB EXデッキ起動 (other/opponent Dragon material): forced 全身凌辱 (owner->maid, FOR 0..召喚素材レベル). Uses COM_SexPackage com_sex_eraduel_paired_full_assault (repeat 30, requiredClimax owner) with non-penis owner fallback com_sex_eraduel_paired_caress (4 segs/repeat 12); forced tags (comTags forced, doerTags rape, receiverTags raped, omit permissions). Pre-AP pinning line precedes AP; post-AP ellipsis and submission line use portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2233,15 +2775,6 @@
             "UISpec": {
               "portraitRefKey": "maid"
             },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_39791_summon_other_1",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
             "nextEntryLabel": "resolve"
           },
           {
@@ -2249,31 +2782,74 @@
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_sex_finger_insert_A",
+                "option": "execute com_sex_eraduel_paired_full_assault",
+                "apSegmentLines": [
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "maid",
-                    "com": "com_sex_finger_insert_A",
-                    "repeat": 2,
+                    "com": "com_sex_eraduel_paired_full_assault",
+                    "repeat": 30,
+                    "requiredClimax": "owner",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39791_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true,
+                "_comment_eraocg": "39791_ルードラゴンメイド『ラティス』.ERB | FOR カウンタ,0,召喚素材レベル -> CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "maid",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "after_pause",
+                "apFailureLabel": "after_pause",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "after_pause"
                     ]
                   }
                 ]
@@ -2282,9 +2858,35 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_pause",
+            "line": "ed_39791_summon_other_1",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "after_submit"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_submit",
+            "line": "ed_39791_summon_other_2",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -2303,6 +2905,7 @@
       },
       {
         "ID": "EraDuel_39791_feed",
+        "_comment": "ERB 39791_ルードラゴンメイド『ラティス』.ERB ② effect: consensual フェラチオ (maid->owner, intensity 100 -> 2 segments / repeat 6). Uses $maid$/$owner$ so both the maid herself and any stored stolen character display accurately. permissions: skip; apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2352,44 +2955,40 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39791_feed_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 1,
+                    "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "39791_ルードラゴンメイド.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
+                "_comment_eraocg": "39791_ルードラゴンメイド『ラティス』.ERB | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -2398,9 +2997,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39791_feed_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -2419,6 +3034,7 @@
       },
       {
         "ID": "EraDuel_39785_recruit",
+        "_comment": "ERB 39785_ルードラゴンメイド『ハスキー』.ERB L266-276: forced 全身凌辱 (owner->recruited female monster, intensity 400). Uses COM_SexPackage com_sex_eraduel_paired_full_assault (repeat 30, requiredClimax owner) with non-penis owner fallback com_sex_eraduel_paired_caress (4 segs/repeat 12); forced tags (omit permissions); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2468,44 +3084,78 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_39785_recruit_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_sex_P_missionary",
+                "option": "execute com_sex_eraduel_paired_full_assault",
+                "apSegmentLines": [
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "maid",
-                    "com": "com_sex_P_missionary",
-                    "repeat": 2,
+                    "com": "com_sex_eraduel_paired_full_assault",
+                    "repeat": 30,
+                    "requiredClimax": "owner",
                     "forceAccept": true,
                     "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
                 "_comment_eraocg": "39785_ルードラゴンメイド『ハスキー』.ERB | CALL EROTIC_MOVE(\"全身凌辱\", 調教対象, MASTER, 400)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "maid",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -2514,9 +3164,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_39785_recruit_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -2535,6 +3201,7 @@
       },
       {
         "ID": "EraDuel_79690_service",
+        "_comment": "ERB 79690_ドラゴンメイドの夜のお勤め.ERB L131-152: per-maid consensual 騎乗位 (maid->owner, intensity 300 -> 4 segments / repeat 12). Uses $maid$/$owner$ for both own maids and stored characters; permissions: skip; apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2584,44 +3251,42 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_79690_service_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_P_cowgirl",
-                    "repeat": 2,
+                    "repeat": 12,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
                 "_comment_eraocg": "79690_ドラゴンメイドの夜のお勤め.ERB | CALL EROTIC_MOVE(\"騎乗位\", 調教対象, MASTER, 300)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -2630,9 +3295,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_79690_service_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -2651,6 +3332,7 @@
       },
       {
         "ID": "EraDuel_79691_reward",
+        "_comment": "ERB 79691_ドラゴンメイドの夜のご褒美.ERB L117-139: consensual 精飲 (maid->owner, intensity 素材数*100). Scales segments directly from duelCounters (1->2, 2->3, 3-4->4, 5+->5; repeat=segments*3); permissions: skip; apSilent -> portraitFromAP -> FlushAPReport on every branch.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2700,44 +3382,142 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79691_reward_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
+            "options": [
+              {
+                "option": "1 material (100 -> 2 segments)",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "1"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resolve_1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "2 materials (200 -> 3 segments)",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "2"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resolve_2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "3 materials (300 -> 4 segments)",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "3"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resolve_3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "4 materials (400 -> 4 segments)",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "4"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resolve_3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "5+ materials (500+ -> 5 segments)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "resolve_5"
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "resolve_1",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 2,
+                    "repeat": 6,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
+                "apSuccessLabel": "narrate_1",
+                "apFailureLabel": "narrate_1",
+                "apSilent": true,
                 "_comment_eraocg": "79691_ドラゴンメイドの夜のご褒美.ERB | CALL EROTIC_MOVE(\"精飲\", 調教対象, MASTER, 素材数*100)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate_1"
                     ]
                   }
                 ]
@@ -2746,9 +3526,259 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
+            "label": "narrate_1",
+            "line": "ed_79691_reward_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve_1"
+            },
+            "nextEntryLabel": "completed_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed_1",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve_1"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_2",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "maid",
+                    "receiver": "owner",
+                    "com": "com_sex_oral_P",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "narrate_2",
+                "apFailureLabel": "narrate_2",
+                "apSilent": true,
+                "_comment_eraocg": "79691_ドラゴンメイドの夜のご褒美.ERB | CALL EROTIC_MOVE(\"精飲\", 調教対象, MASTER, 素材数*100)"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "narrate_2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate_2",
+            "line": "ed_79691_reward_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve_2"
+            },
+            "nextEntryLabel": "completed_2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed_2",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve_2"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_3",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "maid",
+                    "receiver": "owner",
+                    "com": "com_sex_oral_P",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "narrate_3",
+                "apFailureLabel": "narrate_3",
+                "apSilent": true,
+                "_comment_eraocg": "79691_ドラゴンメイドの夜のご褒美.ERB | CALL EROTIC_MOVE(\"精飲\", 調教対象, MASTER, 素材数*100)"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "narrate_3"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate_3",
+            "line": "ed_79691_reward_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve_3"
+            },
+            "nextEntryLabel": "completed_3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed_3",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve_3"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_5",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "maid",
+                    "receiver": "owner",
+                    "com": "com_sex_oral_P",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "narrate_5",
+                "apFailureLabel": "narrate_5",
+                "apSilent": true,
+                "_comment_eraocg": "79691_ドラゴンメイドの夜のご褒美.ERB | CALL EROTIC_MOVE(\"精飲\", 調教対象, MASTER, 素材数*100)"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "narrate_5"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate_5",
+            "line": "ed_79691_reward_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "resolve_5"
+            },
+            "nextEntryLabel": "completed_5"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed_5",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve_5"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -2767,7 +3797,7 @@
       },
       {
         "ID": "EraDuel_99690_punish",
-        "_comment": "Group audit pending. Check each recovered maid and the stored identity before applying a single-target limit.",
+        "_comment": "ERB 99690_ドラゴンメイドの夜のお仕置き.ERB L128-143: forced 前穴凌辱 (owner->maid, intensity 300 -> 4 segments / repeat 12). Paired with c99690.lua fix emitting one trigger per recovered Dragonmaid Xyz in Duel.GetOperatedGroup(). Option 0 com_sex_P_missionary + Option 1 non-penis fallback com_sex_eraduel_paired_caress; forced tags (omit permissions); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2817,44 +3847,81 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_99690_punish_0",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "owner",
                     "receiver": "maid",
                     "com": "com_sex_P_missionary",
-                    "repeat": 2,
+                    "repeat": 12,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true,
                 "_comment_eraocg": "99690_ドラゴンメイドの夜のお仕置き.ERB | CALL EROTIC_MOVE(\"前穴凌辱\", 調教対象, MASTER, 300)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "fallback com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "maid",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "narrate",
+                "apFailureLabel": "narrate",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "narrate"
                     ]
                   }
                 ]
@@ -2863,9 +3930,25 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "narrate",
+            "line": "ed_99690_punish_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -2884,6 +3967,7 @@
       },
       {
         "ID": "EraDuel_99691_greeting",
+        "_comment": "ERB 99691_ドラゴンメイドの朝のご挨拶.ERB L246-300: wake-up line (L247), 50/50 Stage 1 via dmGreetingBranch ('0' oral com_sex_oral_P 400/4 segs vs '1' paizuri com_sex_breast_P 400/4 segs with all 7 BUST_SIZE bands via mcBust), 3 pause entries (L285-287), and Stage 2 精飲 (com_sex_oral_P 100/2 segs) + closing narration (L294-299). Consensual (permissions: skip); apSilent -> portraitFromAP -> FlushAPReport per stage.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -2935,61 +4019,88 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_99691_greeting_0",
+            "line": "ed_99691_greeting_open",
             "UISpec": {
               "portraitRefKey": "maid"
             },
-            "nextEntryLabel": "line_1"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_99691_greeting_1",
-            "UISpec": {
-              "portraitRefKey": "maid"
-            },
-            "nextEntryLabel": "resolve"
+            "nextEntryLabel": "route_stage1"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "route_stage1",
+            "options": [
+              {
+                "option": "paizuri branch",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "dmGreetingBranch",
+                      "1"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_ap"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "oral branch",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "oral_ap"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "oral_ap",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
                 "apPreviews": [
                   {
                     "doer": "maid",
                     "receiver": "owner",
                     "com": "com_sex_oral_P",
-                    "repeat": 2,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
-                  },
-                  {
-                    "doer": "maid",
-                    "receiver": "owner",
-                    "com": "com_sex_breast_P",
-                    "repeat": 1,
+                    "repeat": 12,
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "99691_ドラゴンメイドの朝のご挨拶.ERB | CALL EROTIC_MOVE(\"フェラチオ\"/\"パイズリ\", 400) + CALL EROTIC_MOVE(\"精飲\", 100)"
+                "apSuccessLabel": "oral_line",
+                "apFailureLabel": "oral_line",
+                "apSilent": true,
+                "_comment_eraocg": "99691_ドラゴンメイドの朝のご挨拶.ERB L255 | CALL EROTIC_MOVE(\"フェラチオ\", 調教対象, MASTER, 400)"
               },
               {
-                "option": "command unavailable or refused",
+                "option": "continue",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "oral_line"
                     ]
                   }
                 ]
@@ -2998,9 +4109,409 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "oral_line",
+            "line": "ed_99691_greeting_oral",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "oral_ap"
+            },
+            "nextEntryLabel": "oral_flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "oral_flush",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "oral_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "pause_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "paizuri_ap",
+            "options": [
+              {
+                "option": "execute com_sex_breast_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "maid",
+                    "receiver": "owner",
+                    "com": "com_sex_breast_P",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "paizuri_bust",
+                "apFailureLabel": "paizuri_bust",
+                "apSilent": true,
+                "_comment_eraocg": "99691_ドラゴンメイドの朝のご挨拶.ERB L281 | CALL EROTIC_MOVE(\"パイズリ\", 調教対象, MASTER, 400)"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_bust"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "paizuri_bust",
+            "options": [
+              {
+                "option": "bust <= -2",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBust",
+                      "-2"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_b_m2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "bust -1",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBust",
+                      "-1"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_b_m1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "bust 1",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBust",
+                      "1"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_b_1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "bust 2",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBust",
+                      "2"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_b_2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "bust 3",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBust",
+                      "3"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_b_3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "bust 4",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBust",
+                      "4"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_b_3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "bust >= 5",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "mcBust",
+                      "5"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_b_5"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "bust 0 (default)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "paizuri_b_0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_b_m2",
+            "line": "ed_99691_greeting_paizuri_m2",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "paizuri_ap"
+            },
+            "nextEntryLabel": "paizuri_flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_b_m1",
+            "line": "ed_99691_greeting_paizuri_m1",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "paizuri_ap"
+            },
+            "nextEntryLabel": "paizuri_flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_b_0",
+            "line": "ed_99691_greeting_paizuri_0",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "paizuri_ap"
+            },
+            "nextEntryLabel": "paizuri_flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_b_1",
+            "line": "ed_99691_greeting_paizuri_1",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "paizuri_ap"
+            },
+            "nextEntryLabel": "paizuri_flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_b_2",
+            "line": "ed_99691_greeting_paizuri_2",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "paizuri_ap"
+            },
+            "nextEntryLabel": "paizuri_flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_b_3",
+            "line": "ed_99691_greeting_paizuri_3",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "paizuri_ap"
+            },
+            "nextEntryLabel": "paizuri_flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_b_5",
+            "line": "ed_99691_greeting_paizuri_5",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "paizuri_ap"
+            },
+            "nextEntryLabel": "paizuri_flush"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "paizuri_flush",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "paizuri_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "pause_1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pause_1",
+            "line": "ed_99691_greeting_pause_1",
+            "UISpec": {
+              "portraitRefKey": "maid"
+            },
+            "nextEntryLabel": "pause_2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pause_2",
+            "line": "ed_99691_greeting_pause_2",
+            "UISpec": {
+              "portraitRefKey": "maid"
+            },
+            "nextEntryLabel": "pause_3"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pause_3",
+            "line": "ed_99691_greeting_pause_3",
+            "UISpec": {
+              "portraitRefKey": "maid"
+            },
+            "nextEntryLabel": "drink_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "drink_ap",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "maid",
+                    "receiver": "owner",
+                    "com": "com_sex_oral_P",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip"
+                  }
+                ],
+                "apSuccessLabel": "closing",
+                "apFailureLabel": "closing",
+                "apSilent": true,
+                "_comment_eraocg": "99691_ドラゴンメイドの朝のご挨拶.ERB L299 | CALL EROTIC_MOVE(\"精飲\", 調教対象, MASTER, 100)"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "closing"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "closing",
+            "line": "ed_99691_greeting_closing",
+            "UISpec": {
+              "portraitRefKey": "maid",
+              "portraitFromAP": "drink_ap"
+            },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "drink_ap"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [

@@ -555,7 +555,7 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "pen_start"
+            "nextEntryLabel": "ap_0"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -564,7 +564,7 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "pen_start"
+            "nextEntryLabel": "ap_0"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -573,14 +573,65 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "pen_start"
+            "nextEntryLabel": "ap_0"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_0",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary_force",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "host",
+                    "com": "com_sex_P_missionary_force",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "ignoreRequireExisting": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "pen_start",
+                "apFailureLabel": "pen_start",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "pen_start"
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "pen_start",
             "line": "ed_rogue_capture_pen_start",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_mid"
           },
@@ -656,7 +707,8 @@
             "label": "pen_fallen_opp",
             "line": "ed_rogue_capture_pen_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_ejac"
           },
@@ -665,7 +717,8 @@
             "label": "pen_fallen",
             "line": "ed_rogue_capture_pen_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_ejac"
           },
@@ -674,7 +727,8 @@
             "label": "pen_ejac",
             "line": "ed_rogue_capture_pen_ejac",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_dye"
           },
@@ -683,7 +737,8 @@
             "label": "pen_resist",
             "line": "ed_rogue_capture_pen_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_dye"
           },
@@ -692,47 +747,15 @@
             "label": "pen_dye",
             "line": "ed_rogue_capture_pen_dye",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
-            "options": [
+            "nextEntryLabel": "post_ap",
+            "Results": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "owner",
-                    "receiver": "host",
-                    "com": "com_sex_P_missionary_force",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip",
-                    "ignoreRequireExisting": true
-                  }
-                ],
-                "apSuccessLabel": "post_ap",
-                "apFailureLabel": "post_ap"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "post_ap"
-                    ]
-                  }
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -975,7 +998,7 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "car_start"
+            "nextEntryLabel": "ap_0"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -984,7 +1007,7 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "car_start"
+            "nextEntryLabel": "ap_0"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -993,14 +1016,64 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "car_start"
+            "nextEntryLabel": "ap_0"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_0",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "host",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "car_start",
+                "apFailureLabel": "car_start",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "car_start"
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "car_start",
             "line": "ed_rogue_capture_car_start",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_mid"
           },
@@ -1076,7 +1149,8 @@
             "label": "car_fallen_opp",
             "line": "ed_rogue_capture_car_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_inject"
           },
@@ -1085,7 +1159,8 @@
             "label": "car_fallen",
             "line": "ed_rogue_capture_car_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_inject"
           },
@@ -1094,7 +1169,8 @@
             "label": "car_inject",
             "line": "ed_rogue_capture_car_inject",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_dye"
           },
@@ -1103,7 +1179,8 @@
             "label": "car_resist",
             "line": "ed_rogue_capture_car_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_dye"
           },
@@ -1112,46 +1189,15 @@
             "label": "car_dye",
             "line": "ed_rogue_capture_car_dye",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
-            "options": [
+            "nextEntryLabel": "post_ap",
+            "Results": [
               {
-                "option": "execute com_sex_eraduel_paired_caress",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "owner",
-                    "receiver": "host",
-                    "com": "com_sex_eraduel_paired_caress",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "post_ap",
-                "apFailureLabel": "post_ap"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "post_ap"
-                    ]
-                  }
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -1394,7 +1440,7 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "pen_start"
+            "nextEntryLabel": "ap_0"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1403,7 +1449,7 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "pen_start"
+            "nextEntryLabel": "ap_0"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1412,14 +1458,65 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "pen_start"
+            "nextEntryLabel": "ap_0"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_0",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary_force",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "host",
+                    "com": "com_sex_P_missionary_force",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "ignoreRequireExisting": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "pen_start",
+                "apFailureLabel": "pen_start",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "pen_start"
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "pen_start",
             "line": "ed_rogue_capture_pen_start",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_mid"
           },
@@ -1495,7 +1592,8 @@
             "label": "pen_fallen_opp",
             "line": "ed_rogue_capture_pen_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_ejac"
           },
@@ -1504,7 +1602,8 @@
             "label": "pen_fallen",
             "line": "ed_rogue_capture_pen_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_ejac"
           },
@@ -1513,7 +1612,8 @@
             "label": "pen_ejac",
             "line": "ed_rogue_capture_pen_ejac",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_dye"
           },
@@ -1522,7 +1622,8 @@
             "label": "pen_resist",
             "line": "ed_rogue_capture_pen_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "pen_dye"
           },
@@ -1531,47 +1632,15 @@
             "label": "pen_dye",
             "line": "ed_rogue_capture_pen_dye",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
-            "options": [
+            "nextEntryLabel": "post_ap",
+            "Results": [
               {
-                "option": "execute com_sex_P_missionary_force",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "owner",
-                    "receiver": "host",
-                    "com": "com_sex_P_missionary_force",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip",
-                    "ignoreRequireExisting": true
-                  }
-                ],
-                "apSuccessLabel": "post_ap",
-                "apFailureLabel": "post_ap"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "post_ap"
-                    ]
-                  }
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -1814,7 +1883,7 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "car_start"
+            "nextEntryLabel": "ap_0"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1823,7 +1892,7 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "car_start"
+            "nextEntryLabel": "ap_0"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1832,14 +1901,64 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "car_start"
+            "nextEntryLabel": "ap_0"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_0",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "owner",
+                    "receiver": "host",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "car_start",
+                "apFailureLabel": "car_start",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "car_start"
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "car_start",
             "line": "ed_rogue_capture_car_start",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_mid"
           },
@@ -1915,7 +2034,8 @@
             "label": "car_fallen_opp",
             "line": "ed_rogue_capture_car_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_inject"
           },
@@ -1924,7 +2044,8 @@
             "label": "car_fallen",
             "line": "ed_rogue_capture_car_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_inject"
           },
@@ -1933,7 +2054,8 @@
             "label": "car_inject",
             "line": "ed_rogue_capture_car_inject",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_dye"
           },
@@ -1942,7 +2064,8 @@
             "label": "car_resist",
             "line": "ed_rogue_capture_car_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
             "nextEntryLabel": "car_dye"
           },
@@ -1951,46 +2074,15 @@
             "label": "car_dye",
             "line": "ed_rogue_capture_car_dye",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
-            "options": [
+            "nextEntryLabel": "post_ap",
+            "Results": [
               {
-                "option": "execute com_sex_eraduel_paired_caress",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "owner",
-                    "receiver": "host",
-                    "com": "com_sex_eraduel_paired_caress",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "post_ap",
-                "apFailureLabel": "post_ap"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "post_ap"
-                    ]
-                  }
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -2151,17 +2243,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_milk",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B_force",
@@ -2178,12 +2261,21 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip",
-                    "ignoreRequireExisting": true
+                    "ignoreRequireExisting": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "stage_1",
-                "apFailureLabel": "stage_1"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -2192,9 +2284,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "stage_1"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_milk",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "stage_1",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -2218,7 +2328,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
                 "apSuccessLabel": "closing",
@@ -2310,7 +2428,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2319,7 +2438,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2328,7 +2448,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2401,17 +2522,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_mark",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_lust_mark_pulse",
@@ -2428,11 +2540,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -2441,9 +2559,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_mark",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -2520,7 +2656,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2529,7 +2666,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2538,7 +2676,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2623,17 +2762,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_insert",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_insert_V",
@@ -2650,11 +2780,20 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -2663,9 +2802,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_insert",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -2742,7 +2899,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2751,7 +2909,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2760,7 +2919,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2833,17 +2993,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_shock",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -2860,11 +3011,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -2873,9 +3030,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_shock",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -2952,7 +3127,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2961,7 +3137,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -2970,7 +3147,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3043,26 +3221,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_beam_1",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "beam_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "beam_2",
-            "line": "ed_rogue_lock_beam_2",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -3079,11 +3239,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "beam_1",
+                "apFailureLabel": "beam_1",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -3092,9 +3258,37 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "beam_1"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_1",
+            "line": "ed_rogue_lock_beam_1",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "beam_2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_2",
+            "line": "ed_rogue_lock_beam_2",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -3171,7 +3365,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3180,7 +3375,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3189,7 +3385,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3274,17 +3471,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_milk",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B_force",
@@ -3301,12 +3489,21 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip",
-                    "ignoreRequireExisting": true
+                    "ignoreRequireExisting": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "stage_1",
-                "apFailureLabel": "stage_1"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -3315,9 +3512,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "stage_1"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_milk",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "stage_1",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -3341,7 +3556,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
                 "apSuccessLabel": "closing",
@@ -3433,7 +3656,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3442,7 +3666,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3451,7 +3676,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3524,17 +3750,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_mark",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_lust_mark_pulse",
@@ -3551,11 +3768,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -3564,9 +3787,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_mark",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -3643,7 +3884,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3652,7 +3894,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3661,7 +3904,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3746,17 +3990,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_insert",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_insert_V",
@@ -3773,11 +4008,20 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -3786,9 +4030,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_insert",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -3865,7 +4127,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3874,7 +4137,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3883,7 +4147,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -3956,17 +4221,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_shock",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -3983,11 +4239,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -3996,9 +4258,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_shock",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -4075,7 +4355,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4084,7 +4365,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4093,7 +4375,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4166,26 +4449,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_beam_1",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "beam_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "beam_2",
-            "line": "ed_rogue_lock_beam_2",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -4202,11 +4467,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "beam_1",
+                "apFailureLabel": "beam_1",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -4215,9 +4486,37 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "beam_1"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_1",
+            "line": "ed_rogue_lock_beam_1",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "beam_2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_2",
+            "line": "ed_rogue_lock_beam_2",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -4294,7 +4593,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4303,7 +4603,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4312,7 +4613,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4397,17 +4699,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_milk",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B_force",
@@ -4424,12 +4717,21 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip",
-                    "ignoreRequireExisting": true
+                    "ignoreRequireExisting": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "stage_1",
-                "apFailureLabel": "stage_1"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -4438,9 +4740,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "stage_1"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_milk",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "stage_1",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -4464,7 +4784,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
                 "apSuccessLabel": "closing",
@@ -4556,7 +4884,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4565,7 +4894,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4574,7 +4904,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4647,17 +4978,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_mark",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_lust_mark_pulse",
@@ -4674,11 +4996,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -4687,9 +5015,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_mark",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -4766,7 +5112,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4775,7 +5122,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4784,7 +5132,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4869,17 +5218,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_insert",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_insert_V",
@@ -4896,11 +5236,20 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -4909,9 +5258,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_insert",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -4988,7 +5355,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -4997,7 +5365,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5006,7 +5375,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5079,17 +5449,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_shock",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -5106,11 +5467,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -5119,9 +5486,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_shock",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -5198,7 +5583,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5207,7 +5593,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5216,7 +5603,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5289,26 +5677,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_beam_1",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "beam_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "beam_2",
-            "line": "ed_rogue_lock_beam_2",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -5325,11 +5695,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "beam_1",
+                "apFailureLabel": "beam_1",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -5338,9 +5714,37 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "beam_1"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_1",
+            "line": "ed_rogue_lock_beam_1",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "beam_2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_2",
+            "line": "ed_rogue_lock_beam_2",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -5417,7 +5821,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5426,7 +5831,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5435,7 +5841,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5520,17 +5927,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_milk",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B_force",
@@ -5547,12 +5945,21 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip",
-                    "ignoreRequireExisting": true
+                    "ignoreRequireExisting": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "stage_1",
-                "apFailureLabel": "stage_1"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -5561,9 +5968,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "stage_1"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_milk",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "stage_1",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -5587,7 +6012,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
                 "apSuccessLabel": "closing",
@@ -5679,7 +6112,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5688,7 +6122,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5697,7 +6132,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5770,17 +6206,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_mark",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_lust_mark_pulse",
@@ -5797,11 +6224,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -5810,9 +6243,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_mark",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -5889,7 +6340,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5898,7 +6350,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5907,7 +6360,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -5992,17 +6446,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_insert",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_insert_V",
@@ -6019,11 +6464,20 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -6032,9 +6486,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_insert",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -6111,7 +6583,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6120,7 +6593,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6129,7 +6603,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6202,17 +6677,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_shock",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -6229,11 +6695,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -6242,9 +6714,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_shock",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -6321,7 +6811,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6330,7 +6821,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6339,7 +6831,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6412,26 +6905,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_beam_1",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "beam_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "beam_2",
-            "line": "ed_rogue_lock_beam_2",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -6448,11 +6923,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "beam_1",
+                "apFailureLabel": "beam_1",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -6461,9 +6942,37 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "beam_1"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_1",
+            "line": "ed_rogue_lock_beam_1",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "beam_2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_2",
+            "line": "ed_rogue_lock_beam_2",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -6540,7 +7049,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6549,7 +7059,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6558,7 +7069,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6643,17 +7155,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_milk",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B_force",
@@ -6670,12 +7173,21 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip",
-                    "ignoreRequireExisting": true
+                    "ignoreRequireExisting": true,
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "stage_1",
-                "apFailureLabel": "stage_1"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -6684,9 +7196,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "stage_1"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_milk",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "stage_1",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -6710,7 +7240,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
                 "apSuccessLabel": "closing",
@@ -6802,7 +7340,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6811,7 +7350,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6820,7 +7360,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -6893,17 +7434,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_mark",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_lust_mark_pulse",
@@ -6920,11 +7452,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -6933,9 +7471,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_mark",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -7012,7 +7568,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7021,7 +7578,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7030,7 +7588,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7115,17 +7674,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_insert",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_insert_V",
@@ -7142,11 +7692,20 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -7155,9 +7714,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_insert",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -7234,7 +7811,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7243,7 +7821,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7252,7 +7831,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7325,17 +7905,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_shock",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -7352,11 +7923,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -7365,9 +7942,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_lock_shock",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -7444,7 +8039,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7453,7 +8049,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7462,7 +8059,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7535,26 +8133,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_lock_beam_1",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "beam_2"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "beam_2",
-            "line": "ed_rogue_lock_beam_2",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -7571,11 +8151,17 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "beam_1",
+                "apFailureLabel": "beam_1",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -7584,9 +8170,37 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "beam_1"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_1",
+            "line": "ed_rogue_lock_beam_1",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "beam_2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "beam_2",
+            "line": "ed_rogue_lock_beam_2",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "closing",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -7663,7 +8277,8 @@
             "label": "close_fallen_opp",
             "line": "ed_rogue_lock_close_fallen_opp",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7672,7 +8287,8 @@
             "label": "close_fallen",
             "line": "ed_rogue_lock_close_fallen",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -7681,7 +8297,8 @@
             "label": "close_resist",
             "line": "ed_rogue_lock_close_resist",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -8397,7 +9014,12 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
                 "apSuccessLabel": "after_ap",
@@ -8602,24 +9224,6 @@
             "UISpec": {
               "portraitRefKey": "partner"
             },
-            "nextEntryLabel": "chain_3"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "chain_3",
-            "line": "ed_rogue_chain_3",
-            "UISpec": {
-              "portraitRefKey": "partner"
-            },
-            "nextEntryLabel": "chain_4"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "chain_4",
-            "line": "ed_rogue_chain_4",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
             "nextEntryLabel": "ap_0"
           },
           {
@@ -8642,11 +9246,20 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "rape"
+                    ],
+                    "receiverTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "chain_5",
-                "apFailureLabel": "chain_5"
+                "apSuccessLabel": "chain_3",
+                "apFailureLabel": "chain_3",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -8655,9 +9268,37 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "chain_5"
+                      "chain_3"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "chain_3",
+            "line": "ed_rogue_chain_3",
+            "UISpec": {
+              "portraitRefKey": "partner",
+              "portraitFromAP": "ap_0"
+            },
+            "nextEntryLabel": "chain_4"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "chain_4",
+            "line": "ed_rogue_chain_4",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
+            },
+            "nextEntryLabel": "chain_5",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -8789,7 +9430,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "action"
+                      "ap_0"
                     ]
                   }
                 ]
@@ -8803,7 +9444,51 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "action"
+            "nextEntryLabel": "ap_0"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_0",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "host",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "action",
+                "apFailureLabel": "action",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "action"
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
@@ -8849,55 +9534,33 @@
             "label": "act_absent",
             "line": "ed_rogue_feast_self_absent",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
+            "nextEntryLabel": "after_ap",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "act_present",
             "line": "ed_rogue_feast_self",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
-            "options": [
+            "nextEntryLabel": "after_ap",
+            "Results": [
               {
-                "option": "execute com_sex_eraduel_masturbate",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "host",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_masturbate",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "after_ap",
-                "apFailureLabel": "after_ap"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "after_ap"
-                    ]
-                  }
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -9050,7 +9713,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "action"
+                      "ap_0"
                     ]
                   }
                 ]
@@ -9064,7 +9727,50 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "action"
+            "nextEntryLabel": "ap_0"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_0",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "host",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "action",
+                "apFailureLabel": "action",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "action"
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
@@ -9110,54 +9816,33 @@
             "label": "act_absent",
             "line": "ed_rogue_feast_paired_absent",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
+            "nextEntryLabel": "after_ap",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "act_present",
             "line": "ed_rogue_feast_paired",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
-            "options": [
+            "nextEntryLabel": "after_ap",
+            "Results": [
               {
-                "option": "execute com_sex_eraduel_full_caress",
-                "apSegmentLines": [
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "host",
-                    "receiver": "none",
-                    "com": "com_sex_eraduel_full_caress",
-                    "repeat": 6,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": false,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "after_ap",
-                "apFailureLabel": "after_ap"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "after_ap"
-                    ]
-                  }
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -9310,7 +9995,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "action"
+                      "ap_0"
                     ]
                   }
                 ]
@@ -9321,15 +10006,6 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "feast_open",
             "line": "ed_rogue_feast_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "action"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "action",
-            "line": "ed_rogue_feast_tendril",
             "UISpec": {
               "portraitRefKey": "host"
             },
@@ -9354,11 +10030,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "after_ap",
-                "apFailureLabel": "after_ap"
+                "apSuccessLabel": "action",
+                "apFailureLabel": "action",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -9367,9 +10047,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "after_ap"
+                      "action"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "action",
+            "line": "ed_rogue_feast_tendril",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
+            },
+            "nextEntryLabel": "after_ap",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -9522,7 +10220,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "action"
+                      "ap_0"
                     ]
                   }
                 ]
@@ -9533,15 +10231,6 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "feast_open",
             "line": "ed_rogue_feast_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "action"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "action",
-            "line": "ed_rogue_feast_caress",
             "UISpec": {
               "portraitRefKey": "host"
             },
@@ -9566,11 +10255,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "after_ap",
-                "apFailureLabel": "after_ap"
+                "apSuccessLabel": "action",
+                "apFailureLabel": "action",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -9579,9 +10272,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "after_ap"
+                      "action"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "action",
+            "line": "ed_rogue_feast_caress",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
+            },
+            "nextEntryLabel": "after_ap",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -9746,7 +10457,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "action"
+                      "ap_0"
                     ]
                   }
                 ]
@@ -9757,15 +10468,6 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "feast_open",
             "line": "ed_rogue_feast_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "action"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "action",
-            "line": "ed_rogue_feast_kiss",
             "UISpec": {
               "portraitRefKey": "host"
             },
@@ -9792,11 +10494,15 @@
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip",
-                    "ignoreRequireExisting": true
+                    "ignoreRequireExisting": true,
+                    "receiverTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "after_ap",
-                "apFailureLabel": "after_ap"
+                "apSuccessLabel": "action",
+                "apFailureLabel": "action",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -9805,9 +10511,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "after_ap"
+                      "action"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "action",
+            "line": "ed_rogue_feast_kiss",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
+            },
+            "nextEntryLabel": "after_ap",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -9972,7 +10696,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "action"
+                      "ap_0"
                     ]
                   }
                 ]
@@ -9983,15 +10707,6 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "feast_open",
             "line": "ed_rogue_feast_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "action"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "action",
-            "line": "ed_rogue_feast_oral",
             "UISpec": {
               "portraitRefKey": "host"
             },
@@ -10017,11 +10732,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "after_ap",
-                "apFailureLabel": "after_ap"
+                "apSuccessLabel": "action",
+                "apFailureLabel": "action",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -10030,9 +10749,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "after_ap"
+                      "action"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "action",
+            "line": "ed_rogue_feast_oral",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
+            },
+            "nextEntryLabel": "after_ap",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -10197,7 +10934,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "action"
+                      "ap_0"
                     ]
                   }
                 ]
@@ -10208,15 +10945,6 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "feast_open",
             "line": "ed_rogue_feast_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "action"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "action",
-            "line": "ed_rogue_feast_lick",
             "UISpec": {
               "portraitRefKey": "host"
             },
@@ -10242,11 +10970,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "after_ap",
-                "apFailureLabel": "after_ap"
+                "apSuccessLabel": "action",
+                "apFailureLabel": "action",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -10255,9 +10987,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "after_ap"
+                      "action"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "action",
+            "line": "ed_rogue_feast_lick",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
+            },
+            "nextEntryLabel": "after_ap",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -10422,7 +11172,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "action"
+                      "ap_0"
                     ]
                   }
                 ]
@@ -10436,7 +11186,51 @@
             "UISpec": {
               "portraitRefKey": "host"
             },
-            "nextEntryLabel": "action"
+            "nextEntryLabel": "ap_0"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_0",
+            "options": [
+              {
+                "option": "execute com_sex_breast_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "host",
+                    "receiver": "owner",
+                    "com": "com_sex_breast_P",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "action",
+                "apFailureLabel": "action",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "action"
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
@@ -10503,64 +11297,51 @@
             "label": "act_large",
             "line": "ed_rogue_feast_breast_large",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
+            "nextEntryLabel": "after_ap",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "act_small",
             "line": "ed_rogue_feast_breast_small",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
+            "nextEntryLabel": "after_ap",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "act_mid",
             "line": "ed_rogue_feast_breast_mid",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "ap_0"
             },
-            "nextEntryLabel": "ap_0"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
-            "options": [
+            "nextEntryLabel": "after_ap",
+            "Results": [
               {
-                "option": "execute com_sex_breast_P",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "host",
-                    "receiver": "owner",
-                    "com": "com_sex_breast_P",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "after_ap",
-                "apFailureLabel": "after_ap"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "after_ap"
-                    ]
-                  }
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "ap_0"
                 ]
               }
             ]
@@ -10694,17 +11475,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_edict_master_milk_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B_force",
@@ -10723,11 +11495,15 @@
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip",
-                    "ignoreRequireExisting": true
+                    "ignoreRequireExisting": true,
+                    "receiverTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "stage_1",
-                "apFailureLabel": "stage_1"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -10736,9 +11512,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "stage_1"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_edict_master_milk_open",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "stage_1",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -10763,7 +11557,10 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "receiverTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
                 "apSuccessLabel": "close",
@@ -10873,17 +11670,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_edict_master_kiss_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_kiss_tongue",
@@ -10903,11 +11691,15 @@
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip",
-                    "ignoreRequireExisting": true
+                    "ignoreRequireExisting": true,
+                    "receiverTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "close",
-                "apFailureLabel": "close"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -10916,9 +11708,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "close"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_edict_master_kiss_open",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "close",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -11013,17 +11823,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_edict_master_oral_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
@@ -11041,11 +11842,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "stage_1",
-                "apFailureLabel": "stage_1"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -11054,9 +11859,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "stage_1"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_edict_master_oral_open",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "stage_1",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -11081,7 +11904,10 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
                 "apSuccessLabel": "close",
@@ -11191,17 +12017,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_edict_master_lick_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_V",
@@ -11219,11 +12036,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "stage_1",
-                "apFailureLabel": "stage_1"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -11232,9 +12053,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "stage_1"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_edict_master_lick_open",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "stage_1",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -11259,7 +12098,10 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
                 "apSuccessLabel": "close",
@@ -11373,6 +12215,50 @@
             "label": "start",
             "options": [
               {
+                "option": "execute com_sex_breast_P",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "host",
+                    "receiver": "owner",
+                    "com": "com_sex_breast_P",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "bust_branch",
+                "apFailureLabel": "bust_branch",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bust_branch"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "bust_branch",
+            "options": [
+              {
                 "option": "large bust",
                 "self_chara_conditions": [
                   {
@@ -11433,64 +12319,51 @@
             "label": "open_large",
             "line": "ed_rogue_edict_master_breast_large",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
-            "nextEntryLabel": "ap_0"
+            "nextEntryLabel": "close",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "open_small",
             "line": "ed_rogue_edict_master_breast_small",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
-            "nextEntryLabel": "ap_0"
+            "nextEntryLabel": "close",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "open_mid",
             "line": "ed_rogue_edict_master_breast_mid",
             "UISpec": {
-              "portraitRefKey": "host"
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
             },
-            "nextEntryLabel": "ap_0"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
-            "options": [
+            "nextEntryLabel": "close",
+            "Results": [
               {
-                "option": "execute com_sex_breast_P",
-                "apSegmentLines": [
-                  "",
-                  "",
-                  ""
-                ],
-                "apPreviews": [
-                  {
-                    "doer": "host",
-                    "receiver": "owner",
-                    "com": "com_sex_breast_P",
-                    "repeat": 9,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "close",
-                "apFailureLabel": "close"
-              },
-              {
-                "option": "continue",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "close"
-                    ]
-                  }
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -11573,17 +12446,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_edict_unit_beam_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_climax_ray",
@@ -11601,11 +12465,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": false,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "close",
-                "apFailureLabel": "close"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -11614,9 +12482,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "close"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_edict_unit_beam_open",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "close",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -11711,17 +12597,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_edict_unit_kiss_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_kiss_tongue",
@@ -11741,11 +12618,15 @@
                     "autoUndress": true,
                     "allowUpgrade": true,
                     "permissions": "skip",
-                    "ignoreRequireExisting": true
+                    "ignoreRequireExisting": true,
+                    "receiverTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "close",
-                "apFailureLabel": "close"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -11754,9 +12635,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "close"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_edict_unit_kiss_open",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "close",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -11851,17 +12750,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_edict_unit_oral_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
@@ -11879,11 +12769,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "close",
-                "apFailureLabel": "close"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -11892,9 +12786,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "close"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_edict_unit_oral_open",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "close",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -11989,17 +12901,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_edict_unit_lick_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_oral_V",
@@ -12017,11 +12920,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "close",
-                "apFailureLabel": "close"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -12030,9 +12937,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "close"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_edict_unit_lick_open",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "close",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]
@@ -12127,17 +13052,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_rogue_edict_unit_ride_open",
-            "UISpec": {
-              "portraitRefKey": "host"
-            },
-            "nextEntryLabel": "ap_0"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "ap_0",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_P_cowgirl",
@@ -12155,11 +13071,15 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "doerTags": [
+                      "hypnotised"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "close",
-                "apFailureLabel": "close"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
                 "option": "continue",
@@ -12168,9 +13088,27 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "close"
+                      "desc"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_rogue_edict_unit_ride_open",
+            "UISpec": {
+              "portraitRefKey": "host",
+              "portraitFromAP": "start"
+            },
+            "nextEntryLabel": "close",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
                 ]
               }
             ]

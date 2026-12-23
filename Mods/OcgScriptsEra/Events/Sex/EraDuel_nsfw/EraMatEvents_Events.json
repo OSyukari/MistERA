@@ -261,7 +261,7 @@
       },
       {
         "ID": "EraMat_aluber_ecclesia_slave_0",
-        "_comment": "指定素材イベント.ERB L228–240 (CASE 0 前穴凌辱, intensity 500 -> 5 segments, repeat 15). Aluber (era_duel_1885) + E.R.A Ecclesia (era_duel_1880). Post-AP closing prints after com_sex_P_missionary.",
+        "_comment": "指定素材イベント.ERB L228–240 (CASE 0 前穴凌辱, intensity 500 -> 5 segments, repeat 15). Aluber (era_duel_1885) + E.R.A Ecclesia (era_duel_1880). AP pass: willing corrupted slave-saint invitation (keep permissions skip); apSilent on resolve -> portraitFromAP + FlushAPReport on line_1 -> post-AP fusion closing line_end; MilestonesOnly for authored Ecclesia dialogue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -277,8 +277,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_slave_intro", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "line_1" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_slave_0", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_slave_intro", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -289,19 +288,22 @@
                 "apPreviews": [
                   { "doer": "doer", "receiver": "receiver", "com": "com_sex_P_missionary", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "line_end",
-                "apFailureLabel": "line_end"
+                "apSuccessLabel": "line_1",
+                "apFailureLabel": "line_1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "line_end"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "line_1"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_slave_0", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "line_end" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_end", "line": "emat_aluber_slave_0_end", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_aluber_ecclesia_slave_1",
-        "_comment": "指定素材イベント.ERB L228–234, L241–245 (CASE 1 騎乗位, intensity 500 -> 5 segments, repeat 15). Aluber (era_duel_1885) + E.R.A Ecclesia (era_duel_1880). Post-AP closing prints after com_sex_P_cowgirl.",
+        "_comment": "指定素材イベント.ERB L228–234, L241–245 (CASE 1 騎乗位, intensity 500 -> 5 segments, repeat 15). Aluber (era_duel_1885) + E.R.A Ecclesia (era_duel_1880). AP pass: willing corrupted slave-saint invitation (keep permissions skip); apSilent on resolve -> portraitFromAP + FlushAPReport on line_1 -> post-AP fusion closing line_end; MilestonesOnly for authored Ecclesia dialogue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -317,8 +319,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_slave_intro", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "line_1" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_slave_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_slave_intro", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -329,19 +330,22 @@
                 "apPreviews": [
                   { "doer": "receiver", "receiver": "doer", "com": "com_sex_P_cowgirl", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "line_end",
-                "apFailureLabel": "line_end"
+                "apSuccessLabel": "line_1",
+                "apFailureLabel": "line_1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "line_end"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "line_1"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_slave_1", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "line_end" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_end", "line": "emat_aluber_slave_1_end", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_aluber_ecclesia_slave_2",
-        "_comment": "指定素材イベント.ERB L228–234, L246–250 (CASE 2 フェラチオ, intensity 500 -> 5 segments, repeat 15). Aluber (era_duel_1885) + E.R.A Ecclesia (era_duel_1880). Post-AP closing prints after com_sex_oral_P.",
+        "_comment": "指定素材イベント.ERB L228–234, L246–250 (CASE 2 フェラチオ, intensity 500 -> 5 segments, repeat 15). Aluber (era_duel_1885) + E.R.A Ecclesia (era_duel_1880). AP pass: willing corrupted slave-saint invitation (keep permissions skip); apSilent on resolve -> portraitFromAP + FlushAPReport on line_1 -> post-AP fusion closing line_end; MilestonesOnly for authored Ecclesia dialogue.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -357,8 +361,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_slave_intro", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "line_1" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_slave_2", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_aluber_slave_intro", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -369,19 +372,22 @@
                 "apPreviews": [
                   { "doer": "receiver", "receiver": "doer", "com": "com_sex_oral_P", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "line_end",
-                "apFailureLabel": "line_end"
+                "apSuccessLabel": "line_1",
+                "apFailureLabel": "line_1",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "line_end"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "line_1"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_1", "line": "emat_aluber_slave_2", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "line_end" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_end", "line": "emat_aluber_slave_2_end", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_catharsister_elistella",
-        "_comment": "指定素材イベント.ERB L254–272 (エリステラ召喚). Evil Spirit of Asmodeus runs solo 全身凌辱 (partner=-1, intensity 500 -> 5 segments, repeat 15) on Elis (2100) then Stella (2101) sequentially via com_sex_eraduel_full_assault between opening and closing.",
+        "_comment": "指定素材イベント.ERB L254–272 (エリステラ召喚). Evil Spirit of Asmodeus runs solo 全身凌辱 (partner=-1, intensity 500 -> 5 segments, repeat 15) on Elis (2100) then Stella (2101) sequentially via com_sex_eraduel_full_assault between opening and closing. AP pass: coerced solo assault (remove permissions skip, comTags forced, doerTags raped); opening/closing are summon framing/aftermath so no portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -405,7 +411,7 @@
                 "option": "execute com_sex_eraduel_full_assault (elis)",
                 "apSegmentLines": ["", "", "", "", ""],
                 "apPreviews": [
-                  { "doer": "doer", "receiver": "none", "com": "com_sex_eraduel_full_assault", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip", "requester": "none" }
+                  { "doer": "doer", "receiver": "none", "com": "com_sex_eraduel_full_assault", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": ["forced"], "doerTags": ["raped"] }
                 ],
                 "apSuccessLabel": "resolve_1",
                 "apFailureLabel": "resolve_1"
@@ -421,7 +427,7 @@
                 "option": "execute com_sex_eraduel_full_assault (stella)",
                 "apSegmentLines": ["", "", "", "", ""],
                 "apPreviews": [
-                  { "doer": "receiver", "receiver": "none", "com": "com_sex_eraduel_full_assault", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip", "requester": "none" }
+                  { "doer": "receiver", "receiver": "none", "com": "com_sex_eraduel_full_assault", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": ["forced"], "doerTags": ["raped"] }
                 ],
                 "apSuccessLabel": "line_end",
                 "apFailureLabel": "line_end"
@@ -435,7 +441,7 @@
       },
       {
         "ID": "EraMat_catharsister_sophirene",
-        "_comment": "指定素材イベント.ERB L274–292 (ソフィレーヌ召喚). Evil Spirit of Marchosias runs solo 全身凌辱 (partner=-1, intensity 500 -> 5 segments, repeat 15) on Sophia (2102) then Irene (2103) sequentially via com_sex_eraduel_full_assault between opening and closing.",
+        "_comment": "指定素材イベント.ERB L274–292 (ソフィレーヌ召喚). Evil Spirit of Marchosias runs solo 全身凌辱 (partner=-1, intensity 500 -> 5 segments, repeat 15) on Sophia (2102) then Irene (2103) sequentially via com_sex_eraduel_full_assault between opening and closing. AP pass: coerced solo assault (remove permissions skip, comTags forced, doerTags raped); opening/closing are summon framing/aftermath so no portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -459,7 +465,7 @@
                 "option": "execute com_sex_eraduel_full_assault (sophia)",
                 "apSegmentLines": ["", "", "", "", ""],
                 "apPreviews": [
-                  { "doer": "doer", "receiver": "none", "com": "com_sex_eraduel_full_assault", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip", "requester": "none" }
+                  { "doer": "doer", "receiver": "none", "com": "com_sex_eraduel_full_assault", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": ["forced"], "doerTags": ["raped"] }
                 ],
                 "apSuccessLabel": "resolve_1",
                 "apFailureLabel": "resolve_1"
@@ -475,7 +481,7 @@
                 "option": "execute com_sex_eraduel_full_assault (irene)",
                 "apSegmentLines": ["", "", "", "", ""],
                 "apPreviews": [
-                  { "doer": "receiver", "receiver": "none", "com": "com_sex_eraduel_full_assault", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip", "requester": "none" }
+                  { "doer": "receiver", "receiver": "none", "com": "com_sex_eraduel_full_assault", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": ["forced"], "doerTags": ["raped"] }
                 ],
                 "apSuccessLabel": "line_end",
                 "apFailureLabel": "line_end"
@@ -489,7 +495,7 @@
       },
       {
         "ID": "EraMat_catharsister_marfas",
-        "_comment": "指定素材イベント.ERB L295–304 (マルファス召喚). Crysister Martha (2104, doer) performs 全身愛撫 (intensity 500 -> 5 segments, repeat 15) on all four constituent sisters (2100 Elis -> 2101 Stella -> 2102 Sophia -> 2103 Irene) sequentially via com_sex_eraduel_paired_caress.",
+        "_comment": "指定素材イベント.ERB L295–304 (マルファス召喚). Crysister Martha (2104, doer) performs 全身愛撫 (intensity 500 -> 5 segments, repeat 15) on all four constituent sisters (2100 Elis -> 2101 Stella -> 2102 Sophia -> 2103 Irene) sequentially via com_sex_eraduel_paired_caress. AP pass: coerced paired caress sweeping sisters in (remove permissions skip, comTags forced, doerTags rape, receiverTags raped); start is pre-action transformation framing so no portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -517,7 +523,7 @@
                 "self_chara_conditions": [{ "parameters": ["appendStringEquals", "matSister0Ready", "1"] }],
                 "apSegmentLines": ["", "", "", "", ""],
                 "apPreviews": [
-                  { "doer": "doer", "receiver": "sister0", "com": "com_sex_eraduel_paired_caress", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
+                  { "doer": "doer", "receiver": "sister0", "com": "com_sex_eraduel_paired_caress", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "comTags": ["forced"], "doerTags": ["rape"], "receiverTags": ["raped"] }
                 ],
                 "apSuccessLabel": "resolve_1",
                 "apFailureLabel": "resolve_1"
@@ -534,7 +540,7 @@
                 "self_chara_conditions": [{ "parameters": ["appendStringEquals", "matSister1Ready", "1"] }],
                 "apSegmentLines": ["", "", "", "", ""],
                 "apPreviews": [
-                  { "doer": "doer", "receiver": "sister1", "com": "com_sex_eraduel_paired_caress", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
+                  { "doer": "doer", "receiver": "sister1", "com": "com_sex_eraduel_paired_caress", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "comTags": ["forced"], "doerTags": ["rape"], "receiverTags": ["raped"] }
                 ],
                 "apSuccessLabel": "resolve_2",
                 "apFailureLabel": "resolve_2"
@@ -551,7 +557,7 @@
                 "self_chara_conditions": [{ "parameters": ["appendStringEquals", "matSister2Ready", "1"] }],
                 "apSegmentLines": ["", "", "", "", ""],
                 "apPreviews": [
-                  { "doer": "doer", "receiver": "sister2", "com": "com_sex_eraduel_paired_caress", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
+                  { "doer": "doer", "receiver": "sister2", "com": "com_sex_eraduel_paired_caress", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "comTags": ["forced"], "doerTags": ["rape"], "receiverTags": ["raped"] }
                 ],
                 "apSuccessLabel": "resolve_3",
                 "apFailureLabel": "resolve_3"
@@ -568,7 +574,7 @@
                 "self_chara_conditions": [{ "parameters": ["appendStringEquals", "matSister3Ready", "1"] }],
                 "apSegmentLines": ["", "", "", "", ""],
                 "apPreviews": [
-                  { "doer": "doer", "receiver": "sister3", "com": "com_sex_eraduel_paired_caress", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
+                  { "doer": "doer", "receiver": "sister3", "com": "com_sex_eraduel_paired_caress", "repeat": 15, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "comTags": ["forced"], "doerTags": ["rape"], "receiverTags": ["raped"] }
                 ],
                 "apSuccessLabel": "completed",
                 "apFailureLabel": "completed"
@@ -581,7 +587,7 @@
       },
       {
         "ID": "EraMat_generic_mf_0",
-        "_comment": "MistERA-original generic ERA NSFW material fallback (M+F arm 0). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly.",
+        "_comment": "MistERA-original generic ERA NSFW material fallback (M+F arm 0). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly. AP pass: apSilent -> portraitFromAP + FlushAPReport on desc.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -597,7 +603,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mf_0", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -608,18 +614,20 @@
                 "apPreviews": [
                   { "doer": "doer", "receiver": "receiver", "com": "com_sex_P_missionary", "repeat": 1, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "desc"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "desc", "line": "emat_generic_mf_0", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_generic_mf_1",
-        "_comment": "MistERA-original generic ERA NSFW material fallback (M+F arm 1). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly.",
+        "_comment": "MistERA-original generic ERA NSFW material fallback (M+F arm 1). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly. AP pass: apSilent -> portraitFromAP + FlushAPReport on desc.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -635,7 +643,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mf_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -646,18 +654,20 @@
                 "apPreviews": [
                   { "doer": "receiver", "receiver": "doer", "com": "com_sex_P_cowgirl", "repeat": 1, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "desc"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "desc", "line": "emat_generic_mf_1", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_generic_mf_2",
-        "_comment": "MistERA-original generic ERA NSFW material fallback (M+F arm 2). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly.",
+        "_comment": "MistERA-original generic ERA NSFW material fallback (M+F arm 2). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly. AP pass: apSilent -> portraitFromAP + FlushAPReport on desc.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -673,7 +683,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mf_2", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -684,18 +694,20 @@
                 "apPreviews": [
                   { "doer": "receiver", "receiver": "doer", "com": "com_sex_oral_P", "repeat": 1, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "desc"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "desc", "line": "emat_generic_mf_2", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_generic_ff_0",
-        "_comment": "MistERA-original generic ERA NSFW material fallback (F+F arm 0). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly.",
+        "_comment": "MistERA-original generic ERA NSFW material fallback (F+F arm 0). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly. AP pass: apSilent -> portraitFromAP + FlushAPReport on desc.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -711,7 +723,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_ff_0", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -722,18 +734,20 @@
                 "apPreviews": [
                   { "doer": "doer", "receiver": "receiver", "com": "com_sex_tribadism", "repeat": 1, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "desc"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "desc", "line": "emat_generic_ff_0", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_generic_ff_1",
-        "_comment": "MistERA-original generic ERA NSFW material fallback (F+F arm 1). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly.",
+        "_comment": "MistERA-original generic ERA NSFW material fallback (F+F arm 1). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly. AP pass: apSilent -> portraitFromAP + FlushAPReport on desc.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -749,7 +763,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_ff_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -760,18 +774,20 @@
                 "apPreviews": [
                   { "doer": "doer", "receiver": "receiver", "com": "com_sex_oral_V", "repeat": 1, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "desc"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "desc", "line": "emat_generic_ff_1", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_generic_ff_2",
-        "_comment": "MistERA-original generic ERA NSFW material fallback (F+F arm 2). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly.",
+        "_comment": "MistERA-original generic ERA NSFW material fallback (F+F arm 2). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly. AP pass: apSilent -> portraitFromAP + FlushAPReport on desc.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -787,7 +803,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_ff_2", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -798,18 +814,20 @@
                 "apPreviews": [
                   { "doer": "doer", "receiver": "receiver", "com": "com_sex_finger_caress_B", "repeat": 1, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "desc"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "desc", "line": "emat_generic_ff_2", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_generic_mm_0",
-        "_comment": "MistERA-original generic ERA NSFW material fallback (M+M arm 0). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly.",
+        "_comment": "MistERA-original generic ERA NSFW material fallback (M+M arm 0). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly. AP pass: apSilent -> portraitFromAP + FlushAPReport on desc.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -825,7 +843,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mm_0", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -836,18 +854,20 @@
                 "apPreviews": [
                   { "doer": "receiver", "receiver": "doer", "com": "com_sex_oral_P", "repeat": 1, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "desc"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "desc", "line": "emat_generic_mm_0", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       },
       {
         "ID": "EraMat_generic_mm_1",
-        "_comment": "MistERA-original generic ERA NSFW material fallback (M+M arm 1). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly.",
+        "_comment": "MistERA-original generic ERA NSFW material fallback (M+M arm 1). Uses apPreviews so OnDuelEffect inherits APKojoMode.SuccessOnly. AP pass: apSilent -> portraitFromAP + FlushAPReport on desc.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -863,7 +883,7 @@
           { "refKeys": ["receiver"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["duelTargets"], "minTargetCount": 1, "maxTargetCount": 1 }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "emat_generic_mm_1", "UISpec": { "portraitRefKey": "receiver" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
@@ -874,12 +894,14 @@
                 "apPreviews": [
                   { "doer": "doer", "receiver": "receiver", "com": "com_sex_P_doggy_A", "repeat": 1, "stopAtFirstClimax": true, "forceAccept": true, "autoUndress": true, "permissions": "skip" }
                 ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
-              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "completed"] }] }
+              { "option": "continue", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "desc"] }] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "desc", "line": "emat_generic_mm_1", "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "resolve" }, "Results": [{ "Type": "FlushAPReport", "arguments": ["resolve"] }], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }], "isLast": true }
         ]
       }

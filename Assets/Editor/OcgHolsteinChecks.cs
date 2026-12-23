@@ -307,6 +307,35 @@ public sealed class OcgHolsteinChecks : OcgConvertedCardFixture
         CollectionAssert.AreEquivalent(new[] { 9, 12, 15 }, sizeOpts.Select(o => (int)o["apPreviews"][0]["repeat"]).ToArray());
         Assert.IsTrue(sizeOpts.All(o => (string)o["apPreviews"][0]["com"] == "com_sex_eraduel_breast_self"));
 
+        // Verify AP pass (directives 7-9): context tags, silent-AP portraits + FlushAPReport, MilestonesOnly
+        var dripPreview = list["EraDuel_99554_drip"]["events"].SelectMany(n => n.SelectTokens("$.options[*].apPreviews[*]")).Single();
+        Assert.IsNull(dripPreview["permissions"], "99554_drip forced scene must omit permissions:skip");
+        CollectionAssert.Contains(dripPreview["comTags"].Values<string>().ToArray(), "forced");
+        CollectionAssert.Contains(dripPreview["doerTags"].Values<string>().ToArray(), "raped");
+
+        var impressionPreview = list["EraDuel_99556_impression"]["events"].SelectMany(n => n.SelectTokens("$.options[*].apPreviews[*]")).Single();
+        CollectionAssert.Contains(impressionPreview["receiverTags"].Values<string>().ToArray(), "unconscious");
+
+        foreach (var kv in list)
+        {
+            var nodes = kv.Value["events"].ToDictionary(n => (string)n["label"]);
+            var silentLabels = new HashSet<string>();
+            foreach (var node in kv.Value["events"])
+            {
+                foreach (var opt in node.SelectTokens("$.options[*]").Where(o => o["apPreviews"] != null))
+                {
+                    Assert.IsTrue((bool?)opt["apSilent"] == true, $"{kv.Key} expected apSilent");
+                    Assert.AreEqual("MilestonesOnly", (string)opt["apKojoMode"], $"{kv.Key} expected MilestonesOnly");
+                    silentLabels.Add((string)node["label"]);
+                }
+            }
+            var portraitRefs = kv.Value["events"].Select(n => (string)n["UISpec"]?["portraitFromAP"]).Where(s => !string.IsNullOrEmpty(s)).ToHashSet();
+            var flushedLabels = kv.Value["events"].SelectMany(n => n.SelectTokens("$.Results[*]"))
+                .Where(r => (string)r["Type"] == "FlushAPReport").Select(r => (string)r["arguments"][0]).ToHashSet();
+            CollectionAssert.AreEquivalent(silentLabels, portraitRefs, $"{kv.Key} portraitFromAP mismatch");
+            CollectionAssert.AreEquivalent(silentLabels, flushedLabels, $"{kv.Key} FlushAPReport mismatch");
+        }
+
         // Verify exact key parity between events and both dictionaries
         CollectionAssert.AreEquivalent(usedKeys, zh.Properties().Select(p => p.Name).ToArray());
         CollectionAssert.AreEquivalent(usedKeys, en.Properties().Select(p => p.Name).ToArray());

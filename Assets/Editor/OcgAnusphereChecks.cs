@@ -58,19 +58,19 @@ public static class OcgAnusphereChecks
                 Assert.AreNotEqual("ExecuteAPOnSingleChara", (string)r["Type"], pair.Key);
         }
         // Stubs on 59554 stages 1, 2, 9 must use apPreviews + Option 1 fallback COM.
-        foreach (var (trigger, stub, fallback) in new[] {
-            ("stage1", "com_eraduel_panty_expose", "com_sex_eraduel_expose"),
-            ("stage1_opponent", "com_eraduel_panty_expose", "com_sex_eraduel_expose"),
-            ("stage2", "com_eraduel_spank", "com_sex_eraduel_restraint_expose"),
-            ("stage2_opponent", "com_eraduel_spank", "com_sex_eraduel_restraint_expose"),
-            ("stage9", "com_eraduel_anal_plug", "com_sex_eraduel_anal_loosen"),
-            ("stage9_opponent", "com_eraduel_anal_plug", "com_sex_eraduel_anal_loosen")
+        foreach (var (trigger, stub, fallback, nextLabel) in new[] {
+            ("stage1", "com_eraduel_panty_expose", "com_sex_eraduel_expose", "react"),
+            ("stage1_opponent", "com_eraduel_panty_expose", "com_sex_eraduel_expose", "react"),
+            ("stage2", "com_eraduel_spank", "com_sex_eraduel_restraint_expose", "react"),
+            ("stage2_opponent", "com_eraduel_spank", "com_sex_eraduel_restraint_expose", "react"),
+            ("stage9", "com_eraduel_anal_plug", "com_sex_eraduel_anal_loosen", "react_0"),
+            ("stage9_opponent", "com_eraduel_anal_plug", "com_sex_eraduel_anal_loosen", "react_0")
         })
         {
             var opts = events["EraDuel_59554_" + trigger]["events"].Single(n => (string)n["label"] == "resolve")["options"];
             Assert.AreEqual(3, opts.Count(), trigger);
             Assert.AreEqual(stub, (string)opts[0]["apPreviews"][0]["com"], trigger);
-            Assert.AreEqual("completed", (string)opts[0]["apSuccessLabel"], trigger);
+            Assert.AreEqual(nextLabel, (string)opts[0]["apSuccessLabel"], trigger);
             Assert.AreEqual(fallback, (string)opts[1]["apPreviews"][0]["com"], trigger);
             Assert.AreEqual(12, (int)opts[1]["apPreviews"][0]["repeat"], trigger);
         }
@@ -82,8 +82,8 @@ public static class OcgAnusphereChecks
                 roll[0]["self_chara_conditions"][0]["parameters"].Values<string>().ToArray(), id);
         }
         // 199551 expand and attack_expand branch on duelCounters and use anusphereSegmentsRepeat.
-        Assert.AreEqual("copy_1", (string)events["EraDuel_199551_expand"]["events"][0]["options"][0]["Results"][0]["arguments"][1]);
-        Assert.AreEqual("one_0", (string)events["EraDuel_199551_attack_expand"]["events"][0]["options"][0]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("copy_1", (string)events["EraDuel_199551_expand"]["events"].Single(n => (string)n["label"] == "branch_copy")["options"][0]["Results"][0]["arguments"][1]);
+        Assert.AreEqual("one_0", (string)events["EraDuel_199551_attack_expand"]["events"].Single(n => (string)n["label"] == "branch_copy")["options"][0]["Results"][0]["arguments"][1]);
         foreach (string trig in new[] { "expand", "burst", "attack_expand", "attack_burst" })
         {
             var ap = events["EraDuel_199551_" + trig]["events"].Single(n => (string)n["label"] == "resolve")["options"][0]["apPreviews"][0];

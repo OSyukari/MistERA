@@ -480,7 +480,7 @@ public static class EraDuelEvents
         if (card == 0 && trigger == "mat_catharsister_marfas")
             return Defined("duelSource") || Defined("matSister0") || Defined("matSister1")
                 || Defined("matSister2") || Defined("matSister3");
-        if (card == 0 && (trigger == "arousal_set" || trigger == "aphrodisiac_counter"))
+        if (card == 0 && trigger is "arousal_set" or "aphrodisiac_counter" or "obtain_card")
             return Defined("duelTargets");
         if (card == 39913 && trigger == "avatar")
             return Defined("duelSource") && Defined("duelOpponent");
@@ -605,10 +605,163 @@ public static class EraDuelEvents
         if (card is >= 51961 and <= 51965)
             return trigger == "equip" && Pair("duelOwner", "duelTargets") && HasPenis("duelOwner")
                 && Has("duelTargets", card switch { 51961 => "mouth", 51964 => "feet", 51965 => "vagina", _ => "arm" });
+        if (card == 99674)
+            return trigger is "bonus_heads" or "bonus_tails" && Pair("duelOwner", "duelTargets");
+        if (card is 59596 or 79545 or 79546 && trigger == "train")
+            return Pair("duelOwner", "duelTargets");
+        if (card is >= 79720 and <= 79727)
+        {
+            if ((card == 79720 && trigger == "ex_sex") || card is 79721 or 79724)
+                return Pair("duelOwner", "duelTargets") && Has("duelTargets", "vagina")
+                    && (HasPenis("duelOwner") || Has("duelOwner", "arm"));
+            if (card == 79725 && trigger == "male_sex")
+                return Pair("duelSource", "duelTargets") && HasPenis("duelSource")
+                    && (Has("duelTargets", "vagina") || Has("duelTargets", "mouth")
+                        || (Has("duelTargets", "breast") && Has("duelTargets", "arm")));
+            if ((card == 79723 && trigger == "drink") || (card == 79726 && trigger == "fansite"))
+                return Defined("duelOwner");
+            if (card == 79720 && trigger == "intro")
+                return Defined("duelTargets") || Defined("duelSource");
+            return Defined("duelTargets");
+        }
+        if (card == 59647 && trigger == "phantom")
+            return Defined("duelOpponent");
+        if ((card == 79695 && trigger is "channel_kisikil" or "channel_lilla" or "channel_captive")
+            || (card == 79697 && trigger is "abduct" or "dump")
+            || (card == 99697 && trigger == "tempt"))
+            return Defined("duelTargets");
+        if (card is 39726 or 39727 or 39728 or 59725 or 59726 or 59727 or 79746 or 79747 or 79748 or 99635 or 99636 or 99637)
+        {
+            if (card == 99636 && trigger == "negate") return Defined("duelOwner");
+            if ((card == 39726 && trigger == "summon") || card is 39727 or 39728 or 79747 or 99635)
+                return Defined("duelTargets");
+            if ((card is 39726 or 79748) && trigger == "activate")
+                return Defined("duelTargets")
+                    || (Pair("duelOwner", "duelTargets") && HasPenis("duelOwner") && Has("duelTargets", "vagina"));
+            if ((card == 59725 && trigger == "activate") || (card == 59726 && trigger == "negate")
+                || (card == 59727 && trigger == "activate"))
+                return Pair("duelSource", "duelTargets");
+            if ((card == 59726 && trigger == "activate") || (card == 59727 && trigger == "turnend"))
+                return Pair("duelOwner", "duelTargets") && HasPenis("duelOwner")
+                    && (Has("duelTargets", "vagina") || Has("duelTargets", "mouth"));
+            return Pair("duelOwner", "duelTargets") && HasPenis("duelOwner") && Has("duelTargets", "vagina");
+        }
+        if (card is >= 39785 and <= 39791 or 79690 or 79691 or 99690 or 99691)
+        {
+            if (card is >= 39785 and <= 39791 && trigger == "summon_self")
+                return Defined("duelTargets");
+            if ((card is >= 39785 and <= 39791 && trigger == "summon_other")
+                || (card == 39785 && trigger == "recruit"))
+                return Pair("duelOwner", "duelTargets")
+                    && ((HasPenis("duelOwner") && (Has("duelTargets", "vagina") || Has("duelTargets", "anus") || Has("duelTargets", "mouth")))
+                        || COM_EraDuelPair.CanReceive(Single("duelTargets")));
+            if ((card is >= 39785 and <= 39791 && trigger == "feed")
+                || (card == 79691 && trigger == "reward"))
+                return Pair("duelTargets", "duelOwner") && Has("duelTargets", "mouth") && HasPenis("duelOwner");
+            if (card == 79690 && trigger == "service")
+                return Pair("duelTargets", "duelOwner") && Has("duelTargets", "vagina") && HasPenis("duelOwner");
+            if (card == 99690 && trigger == "punish")
+                return Pair("duelOwner", "duelTargets")
+                    && ((HasPenis("duelOwner") && Has("duelTargets", "vagina"))
+                        || COM_EraDuelPair.CanReceive(Single("duelTargets")));
+            if (card == 99691 && trigger == "greeting")
+                return Pair("duelTargets", "duelOwner") && HasPenis("duelOwner")
+                    && (Has("duelTargets", "mouth") || (Has("duelTargets", "breast") && Has("duelTargets", "arm")));
+            return false;
+        }
+        if (card is 39222 or 39614 or 79606 or 79608 or 99605 or 99607 or 99610)
+            return Defined("duelOpponent");
+        if (card is 139614 or 79490 or 79613)
+            return Defined("duelOwner");
+        if (card is 39600 or 39613 or 79549 or 79600 or 79603 or 79604 or 79605 or 79607 or 79611 or 79612
+            or 79614 or 79616 or 79618 or 79630 or 79631 or 79650 or 79655 or 199602 or 99604 or 99620 or 99650)
+            return card == 39613 && trigger == "reveal" ? true : Defined("duelTargets");
+        if (card == 99655)
+            return trigger == "place_hole" ? Defined("duelTargets")
+                : Pair("duelSource", "duelTargets") && HasPenis("duelSource") && Has("duelTargets", "vagina");
+        if (card is 79601 or 79620)
+            return Pair("duelSource", "duelTargets") && HasPenis("duelSource") && Has("duelTargets", "vagina");
+        if (card == 79602)
+            return Pair("duelSource", "duelTargets") && Has("duelSource", "mouth") && Has("duelTargets", "mouth");
+        if (card == 99608)
+            return Pair("duelSource", "duelTargets");
+        if (card is 79491 or 79520 or 79621)
+            return Pair("duelOwner", "duelOpponent");
+        if (card is 79609 or 79610 or 79672)
+            return Pair("duelOwner", "duelTargets") && HasPenis("duelOwner") && Has("duelTargets", "vagina");
+        if (card is 179671 or 279671 or 379671)
+            return Pair("duelOwner", "duelTargets") && HasPenis("duelOwner");
+        if (card == 79673)
+            return Pair("duelOwner", "duelTargets") && HasPenis("duelTargets");
         if (card == 39903 && trigger == "legatia") return Pair("duelTargets", "duelTrudea");
         if (card is >= 39901 and <= 39913 or >= 79891 and <= 79894 or 99665 or 99666)
             return Defined("duelTargets");
         return true;
+    }
+
+    static readonly string[] RelMarriage = { "relationship_marriage" };
+    static readonly string[] RelCouple = { "relationship_couple" };
+    static readonly string[] RelSlave = { "relationship_slave" };
+
+    static void PrepareArgostarsTrain(Dictionary<string, List<Character_Trainable>> scopes,
+        Dictionary<string, List<string>> values)
+    {
+        var owner = scopes.TryGetValue("duelOwner", out var os) && os?.Count == 1 ? os[0] : null;
+        var athlete = scopes.TryGetValue("duelTargets", out var ts) && ts?.Count == 1 ? ts[0] : null;
+        if (owner == null || athlete == null) return;
+
+        var rel = athlete.Relationships?.PeekRelationshipWith(owner);
+        float goodwill = rel?.Friendliness_Raw ?? 0f;
+        int subMark = athlete.GetEraMark(EraMark.Submission, rel);
+        int painMark = athlete.GetEraMark(EraMark.Pain, rel);
+        int desire = athlete.GetEraABL(Character_Trainable.EraABL.Desire, owner);
+        int service = athlete.GetEraABL(Character_Trainable.EraABL.Service, owner);
+        int exposure = athlete.GetEraABL(Character_Trainable.EraABL.Exposure, owner);
+        int mastAddict = athlete.GetEraABL(Character_Trainable.EraABL.Masturbation, owner);
+        int masochism = athlete.GetEraABL(Character_Trainable.EraABL.Masochism, owner);
+        int mSens = athlete.GetSkillLevel("skill_sensitivity_M");
+        int aSens = athlete.GetSkillLevel("skill_sensitivity_A");
+        int vSens = athlete.GetSkillLevel("skill_sensitivity_V");
+
+        bool ownerPenis = owner.Body?.HasBodyTag("penis") == true;
+        bool hasV = athlete.Body?.HasBodyTag("vagina") == true;
+        bool hasA = athlete.Body?.HasBodyTag("anus") == true;
+        bool vVirgin = hasV && EventUtility.IsVirginAt(athlete, "vagina");
+        bool canV = hasV && !vVirgin;
+        bool canA = hasA && aSens >= 4;
+        bool affection = rel?.HasRelationshipType(RelMarriage) == true
+            || (rel?.HasRelationshipType(RelCouple) == true && goodwill >= 3000f);
+        bool love = affection || rel?.HasRelationshipType(RelCouple) == true;
+        bool submitted = rel?.HasRelationshipType(RelSlave) == true || (subMark >= 3 && rel?.HasPermission_Intimacy_High() == true);
+        bool pureLove = love || (!submitted && goodwill > 1500f && painMark == 0);
+        bool consensual = subMark >= 2 || pureLove || submitted;
+
+        void Set(string k, string v) => values[k] = new List<string> { v };
+        Set("argoOwnerPenis", ownerPenis ? "1" : "0");
+        Set("argoPureLove", pureLove ? "1" : "0");
+        Set("argoConsensual", consensual ? "1" : "0");
+        Set("argoPenisInsert", ownerPenis && (submitted || pureLove) ? "1" : "0");
+        Set("argoCanDual", canV && canA && submitted && ownerPenis ? "1" : "0");
+        Set("argoCanKiss", !pureLove && mSens >= 1 && service >= 1 ? "1" : "0");
+        Set("argoMastAddict", mastAddict >= 1 ? "1" : "0");
+
+        string opening = affection ? "affection"
+            : love ? "love"
+            : submitted && goodwill >= 10000f ? "submitted_high"
+            : submitted ? "submitted"
+            : subMark >= 3 ? "sub3"
+            : subMark == 2 ? "sub2"
+            : subMark == 1 ? "sub1" : "none";
+        Set("argoOpening", opening);
+        Set("argoPreMenu", pureLove && affection ? "affection" : pureLove ? "pure" : "default");
+
+        Set("argoM0Beg", subMark >= 3 && desire >= 3 ? "1" : "0");
+        Set("argoM0Hole", !canV && !canA ? "breast" : aSens > vSens ? "anal" : "vaginal");
+        Set("argoM10Branch", pureLove ? "pure" : submitted && service >= 4 ? "sub_high" : submitted ? "submitted" : service >= 1 || mSens >= 1 ? "used" : "none");
+        Set("argoM11Branch", affection ? "affection" : pureLove ? "pure" : submitted ? "submitted" : service >= 2 || mSens >= 2 ? "used" : "none");
+        Set("argoM20Branch", submitted && exposure >= 4 ? "sub_exp" : submitted ? "submitted" : "none");
+        Set("argoM21Branch", submitted && masochism >= 5 ? "masochist5" : submitted && masochism >= 4 ? "masochist4" : submitted ? "submitted" : "none");
+        Set("argoM30Branch", affection ? "affection" : love && goodwill >= 3000f ? "love_high" : love ? "love" : "pure");
     }
 
     static bool IsMindControlCommand(int card) => card is >= 79840 and <= 79848 or 79853 or 79854 or 79855 or 79857;
@@ -2394,9 +2547,14 @@ public static class EraDuelEvents
             bool sharedGroupOpening = (card == 59740 && triggers[0] == "reaction")
                  || (card == 39633 && triggers[0] == "place")
                  || (card == 39634 && triggers[0] == "seed")
-                 || (card == 59500 && triggers[0] is "zero_torture" or "zero_battle");
+                 || (card == 59500 && triggers[0] is "zero_torture" or "zero_battle")
+                 || (card == 99674 && triggers[0] is "bonus_heads" or "bonus_tails")
+                 || (card == 79746 && triggers[0] == "turnend");
             bool perTargetGroup = (card == 39711 && triggers[0] == "expose")
                  || (card == 39716 && triggers[0] == "living_parts");
+            if (card == 79746 && triggers[0] == "turnend" && !appendStrings.ContainsKey("pinzhenMulti")
+                && duelScopes.TryGetValue("duelTargets", out var pzGroup) && pzGroup != null && pzGroup.Count > 1)
+                appendStrings["pinzhenMulti"] = new List<string> { "1" };
             if ((sharedGroupOpening || perTargetGroup) &&
                 duelScopes.TryGetValue("duelTargets", out var groupTargets) && groupTargets.Count > 1)
             {
@@ -2433,6 +2591,67 @@ public static class EraDuelEvents
             if (card is 59781 or 59782 && triggers[0] is "capture" or "service" or "endPhase" or "attack"
                 && !ExpandCompositeTargets(card, duelScopes, appendStrings, roster)) return false;
             if (!ResolveEligibility(card, triggers[0], duelScopes, roster, out string swarmStages)) return false;
+            if (card is 59596 or 79545 or 79546 && triggers[0] == "train")
+                PrepareArgostarsTrain(duelScopes, appendStrings);
+            if (card == 79723 && triggers[0] == "condom"
+                && duelScopes.TryGetValue("duelTargets", out var ecmTargets) && ecmTargets?.Count == 1 && ecmTargets[0] != null)
+            {
+                int exp = ecmTargets[0].GetEraABL(Character_Trainable.EraABL.Exposure);
+                appendStrings["ecmExposureHigh"] = new List<string> { exp >= 2 ? "1" : "0" };
+            }
+            if (card == 79725 && triggers[0] == "male_sex"
+                && duelScopes.TryGetValue("duelTargets", out var ecmGirls) && ecmGirls?.Count == 1 && ecmGirls[0] != null)
+            {
+                var g = ecmGirls[0];
+                var acts = new List<string>(4);
+                if (g.Body?.HasBodyTag("vagina") == true) { acts.Add("missionary"); acts.Add("cowgirl"); }
+                if (g.Body?.HasBodyTag("breast") == true && g.Body?.HasBodyTag("arm") == true) acts.Add("paizuri");
+                if (g.Body?.HasBodyTag("mouth") == true) acts.Add("blowjob");
+                if (acts.Count > 0)
+                    appendStrings["ecmMaleAct"] = new List<string> { acts[UnityEngine.Random.Range(0, acts.Count)] };
+            }
+            if ((card is 39726 or 79748) && triggers[0] == "activate")
+            {
+                bool s1 = duelScopes.TryGetValue("duelTargets", out var pt) && pt?.Count == 1
+                    && (roster != null ? roster.HasDefinedActor(pt[0]) : pt[0]?.SocialIdentity?.isTemporaryActor == false);
+                var po = duelScopes.TryGetValue("duelOwner", out var owners) && owners?.Count == 1 ? owners[0] : null;
+                var pj = pt?.Count == 1 ? pt[0] : null;
+                bool poDef = po != null && (roster != null ? roster.HasDefinedActor(po) : po.SocialIdentity?.isTemporaryActor == false);
+                bool s2 = po != null && pj != null && po.SocialIdentity != pj.SocialIdentity && (s1 || poDef)
+                    && po.Body?.HasBodyTag("penis") == true && pj.Body?.HasBodyTag("vagina") == true;
+                appendStrings["pinzhenStage1"] = new List<string> { s1 ? "1" : "0" };
+                appendStrings["pinzhenOwnerPair"] = new List<string> { s2 ? "1" : "0" };
+            }
+            if ((card == 59725 && triggers[0] == "activate") || (card == 59726 && triggers[0] == "negate")
+                || (card == 59727 && triggers[0] == "activate"))
+                RollText(appendStrings, "pinzhenAct", 4);
+            if ((card == 59726 && triggers[0] == "activate") || (card == 59727 && triggers[0] == "turnend"))
+                RollText(appendStrings, "pinzhenAct", 2);
+            if (card == 59726 && triggers[0] == "summon")
+            {
+                int a = UnityEngine.Random.Range(0, 3), b = UnityEngine.Random.Range(0, 3);
+                string rite = (a == 0 && b == 0) ? "ww_kiss"
+                    : (a == 1 && b == 1) ? "ww_breast"
+                    : (a == 2 && b == 2) ? "ww_master"
+                    : (a == 0 || b == 0) ? ((a == 1 || b == 1) ? "kiss_breast" : "kiss_master")
+                    : "breast_master";
+                appendStrings["pinzhenRite"] = new List<string> { rite };
+            }
+            if (card == 99637 && triggers[0] == "graveactivate")
+                RollText(appendStrings, "pinzhenRite", 3);
+            if (card == 99691 && triggers[0] == "greeting"
+                && duelScopes.TryGetValue("duelTargets", out var dmTargets) && dmTargets?.Count == 1 && dmTargets[0] != null)
+            {
+                bool canPaizuri = dmTargets[0].Body?.HasBodyTag("breast") == true && dmTargets[0].Body?.HasBodyTag("arm") == true;
+                bool canOral = dmTargets[0].Body?.HasBodyTag("mouth") == true;
+                if (canPaizuri && canOral)
+                    RollText(appendStrings, "dmGreetingBranch", 2);
+                else if (canPaizuri)
+                    appendStrings["dmGreetingBranch"] = new List<string> { "1" };
+                else
+                    appendStrings["dmGreetingBranch"] = new List<string> { "0" };
+                MindControlBust(card, dmTargets[0].Body, appendStrings);
+            }
             if (card == 39714 && triggers[0] == "roze_birth")
             {
                 bool donorHasPenis = duelScopes.TryGetValue("duelTargets", out var donors) && donors?.Count == 1

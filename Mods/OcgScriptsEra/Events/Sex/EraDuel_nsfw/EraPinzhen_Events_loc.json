@@ -2,50 +2,184 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
-        "ed_39726_summon_0": "全身贴满诡异魔符的蜈蚣钻进卡组深处，一口咬住$victim.firstname$的肌肤，将剧烈的媚毒顺着毒牙注入体内……！",
-        "ed_39726_activate_0": "贴满魔符的三只咒毒蛊虫在墓地中互相吞噬，最终存活的蛊虫扑向$jiangshi.firstname$，将浓缩了三份威力的媚毒尽数灌入体内！$jiangshi.firstname$在剧烈的高潮中喷洒淫潮、生机散尽……$owner.firstname$趁她毫无反抗之力按倒在地，将肉棒粗暴插进仍在痉挛流水的湿热蜜穴中！",
-        "ed_39727_summon_0": "全身贴满诡异魔符的毒蛇窜出，狠狠咬住$victim.firstname$，将炽热的媚毒顺着毒牙注入体内……！",
-        "ed_39728_summon_0": "全身贴满诡异魔符的蟾蜍朝对方卡组吐出粘腻长舌，把$victim.firstname$舔得浑身沾满媚毒后硬生生拖了出来……！",
-        "ed_59725_summon_0": "$owner.firstname$将如同空壳般的$jiangshi.firstname$按倒在地，趁着她全无反抗之力，将肉棒狠狠插进唯有那里仍像活物般滴垂淫液的湿滑秘处！在媚毒催动下自行蠕动绞紧的蜜壶中粗暴抽插，最终将滚烫精液尽数射入最深处！",
-        "ed_59725_summon_1": "媚毒与$owner.firstname$的精气取代了原本的生机流遍全身，妖异发光的魔符贴上额头后，$jiangshi.firstname$彻底沦为了只听命于$owner.firstname$的空壳媚毒僵尸……",
-        "ed_59725_activate_0": "$self.firstname$猛然扑向$victim.firstname$，以浸透媚毒的唇舌与秘处贪婪地蹂躏着她的身体！原本挣扎的$victim.firstname$在媚毒侵蚀下渐渐发出甜腻娇喘，最终伴随着剧烈高潮被榨干了全部生机……！",
-        "ed_59726_summon_0": "$owner.firstname$一声令下，三具僵尸摆开召龙之仪——$talong.firstname$仰面躺倒、双腿被高高架起，彻底敞开滴落媚毒的湿热秘处！$owner.firstname$挺身刺入，在另外两具僵尸的亲吻舔舐与浓缩媚毒的夹击下，伴随$talong.firstname$的高潮将滚烫精液尽数灌入最深处！",
-        "ed_59726_summon_1": "其余僵尸如断线木偶般瘫软不动，而融合了三份媚毒与术士精气的$talong.firstname$迸发出前所未有的妖力缓缓站起……！",
-        "ed_59726_activate_0": "在$owner.firstname$的命令下，$talong.firstname$顺从地跪伏在股间，先隔着衣物细细亲吻昂扬的肉棒，随即将其含入口中卖力侍奉，将滚烫射精一滴不漏地吞咽入腹……",
-        "ed_59727_summon_0": "为了令媚毒炽盛的$hanba.firstname$进一步升格，$owner.firstname$将滚烫阳具深深刺入她抽搐流蜜的肉壶，与主动伸舌索吻的她上下交缠，在浓烈媚毒的催动下激烈抽插并释放出更加浓稠的精液……！",
-        "ed_59727_summon_1": "$hanba.firstname$的手臂与双腿死死缠住$owner.firstname$的脖颈与腰身，宛如活物般剧烈蠕动的蜜壶将精气从灵魂深处吸榨殆尽！待$owner.firstname$脱力后，$hanba.firstname$散发着令人晕眩的妖香，迸发骇人妖力重新起身……！",
-        "ed_59727_turnend_0": "不知何时出现在眼前的$hanba.firstname$发出娇媚低吟，一把将$owner.firstname$扑倒在地！她径直将肉棒吞入泛滥爱液的蜜壶中，一边贪婪深吻一边凶猛摆腰，在$owner.firstname$抵达极限时狠狠坐下，将精液一滴不剩地吞干榨净……",
-        "ed_79746_turnend_0": "$owner.firstname$命令僵尸转过身去翘起丰臀，顺势挺腰插进湿滑紧致的蜜壶，在尽情品味媚毒绞吸的同时将滚烫精液深埋其中……",
-        "ed_79747_luling_0": "半空中骤然浮现出数张魔符，下一刻四肢被魔符死死捆缚、双眼与双唇都被封住的$victim.firstname$被直接抛到了场上！",
-        "ed_79748_activate_0": "骤然出现的魔符将$jiangshi.firstname$的眼、口与四肢牢牢缠缚，更多魔符贴上胸口与私处并闪烁妖光！她在接连高潮中失力倒地，随即被$owner.firstname$按在身下狠狠贯穿并灌入精气……！",
-        "ed_99635_activate_0": "诡异的妖烟自嫔镇壶中袅袅升起，将墓地中的$victim.firstname$笼罩……她的身躯骤然喷出淫潮猛地一颤，随后双目无神、动作僵硬地缓缓站了起来……！",
-        "ed_99635_trigger_0": "试图发动效果的$victim.firstname$瞬间被骤现的魔符捆住手脚与眼口，胸口与私处也被贴满妖光闪烁的魔符！她在娇喘抽搐中剧烈高潮，被魔符抽干的精气顺着术士腕间的符文源源不断回流至$owner.firstname$体内……",
-        "ed_99635_gaineffect_0": "遭嫔镇壶毒侵蚀的$victim.firstname$剧烈高潮，连同潮吹喷出的精气一起被封入壶中！她在痉挛余韵中双目失神、僵硬地重新起身……",
-        "ed_99636_negate_0": "震慑全场的尸吼压制了敌方怪兽的行动，逸散的精气随之回流至$owner.firstname$体内，令体力与精力为之一振……！",
-        "ed_99637_graveactivate_0": "$owner.firstname$令两具僵尸结成龙和之仪——$talong.firstname$仰卧敞开滴垂媚毒的秘处，在同伴托举与唇舌助兴下迎入$owner.firstname$的肉棒，伴随剧烈高潮将双倍媚毒与精液融为一体……！"
+        "ed_39726_summon_L115": "全身贴满诡异魔符的蜈蚣钻进卡组之中，\n一口咬住$victim.firstname$，从毒牙中注入了剧烈的媚毒……！",
+
+        "ed_39726_activate_L138": "全身覆满魔符的咒毒生物们，竟在墓地里互相啃噬吞食起来……！",
+        "ed_39726_activate_L140": "最终唯一存活下来的咒毒生物{一口咬住$jiangshi.firstname$，将浓缩了三只份量的媚毒注入体内|一口咬住$jiangshi.firstname$，将浓缩了三只份量的媚毒注入体内|朝$jiangshi.firstname$伸出长舌，将浓缩了三只份量的媚毒尽数涂抹进体内}……",
+        "ed_39726_activate_L141": "遭蛊毒炼成、威力无匹的媚毒彻底侵蚀的$jiangshi.firstname$接连高潮，伴随喷涌的淫潮将全身生机一滴不剩地喷泄殆尽……！",
+
+        "ed_39727_summon_L175": "全身贴满诡异魔符的毒蛇一口咬住$victim.firstname$，从毒牙中注入了剧烈的媚毒……！",
+
+        "ed_39728_summon_L198": "全身贴满诡异魔符的蟾蜍朝对方卡组伸出长舌，\n把$victim.firstname$舔得浑身沾满媚毒后，用舌头硬生生拖了出来……！",
+
+        "ed_59725_summon_L239": "$owner.firstname$将如同空壳般的$jiangshi.firstname$按倒在地，趁着她毫无反抗之力，\n将肉棒插进唯有那里仍仿佛保有生机般滴垂淫液、湿漉漉的秘处……！",
+        "ed_59725_summon_L241": "$owner.firstname$一边尽情品味着在媚毒催动下宛如活物般自行蠕动的蜜壶，一边像是对待物品般粗暴抽插，最终在最深处射出了滚烫精液……！",
+        "ed_59725_summon_L242": "媚毒与源自$owner.firstname$的精气取代原本的生机流遍全身，妖异发光的魔符贴上$jiangshi.firstname$的脸庞后，\n$jiangshi.firstname$便彻底沦为了只听命于$owner.firstname$的空壳媚毒僵尸……",
+
+        "ed_59725_activate_kiss_1": "$self.firstname$猛然扑向$victim.firstname$，\n强行用双唇堵住她的嘴，伸出舌头贪婪地蹂躏起她的口腔……！",
+        "ed_59725_activate_kiss_2": "原本挣扎抵抗的$victim.firstname$，每当浸透媚毒的舌头缠上自己的舌尖，\n便从被堵住的唇缝间渐渐漏出甜腻娇喘与吐息，\n最终伴随剧烈高潮，被$self.firstname$夺走了全部生机……！",
+        "ed_59725_activate_cunni_1": "$self.firstname$猛然扑向$victim.firstname$，\n一口吸住她的秘唇，伸出舌头贪婪地蹂躏起她的阴道深处……！",
+        "ed_59725_activate_cunni_2": "原本挣扎抵抗的$victim.firstname$，每当浸透媚毒的舌头搅动自己的蜜壶，\n便渐渐漏出甜腻娇喘与吐息，\n最终伴随剧烈高潮，被$self.firstname$夺走了全部生机……！",
+        "ed_59725_activate_trib_1": "$self.firstname$猛然扑向$victim.firstname$，\n抬起她的双腿固定腰身与自己的下体紧密嵌合，将两处秘肉贪婪地彼此摩擦起来……！",
+        "ed_59725_activate_trib_2": "原本挣扎抵抗的$victim.firstname$，每当浸透媚毒的秘唇来回摩挲自己的阴唇，\n便渐渐漏出甜腻娇喘与吐息，\n最终伴随剧烈高潮，被$self.firstname$夺走了全部生机……！",
+        "ed_59725_activate_face_1": "$self.firstname$猛然扑向$victim.firstname$，\n径直跨骑在她的头上，将湿润的秘处贪婪地朝她嘴边摩擦上去……！",
+        "ed_59725_activate_face_2": "原本挣扎抵抗的$victim.firstname$，每当浸透媚毒的秘唇紧紧压上自己的双唇，\n便从被压住的唇缝间渐渐漏出甜腻娇喘与吐息，\n最终伴随剧烈高潮，被$self.firstname$夺走了全部生机……！",
+
+        "ed_59726_summon_L393": "$owner.firstname$向$talong.firstname$等三具僵尸下达命令后，\n$talong.firstname$仰面躺倒，\n另外两具僵尸一左一右各自架起她的一条腿，牢牢固定住了她的姿势。",
+        "ed_59726_summon_L396": "随后，$owner.firstname$将肉棒插进捧到眼前的、滴落媚毒的$talong.firstname$的秘处，开始了召龙之仪……",
+        "ed_59726_summon_ww_kiss": "趁着$talong.firstname$发出{甜腻的低吟|悦乐的兽声}甘受$owner.firstname$抽插之际，\n一具僵尸不断与她粘腻深吻，另一具僵尸也助兴般来回舔舐着她的耳朵……",
+        "ed_59726_summon_kiss_breast": "趁着$talong.firstname$发出{甜腻的低吟|悦乐的兽声}甘受$owner.firstname$抽插之际，\n一具僵尸不断与她粘腻深吻，\n另一具僵尸更张口含住$talong.firstname$的乳房肆意吮吸挑逗……",
+        "ed_59726_summon_kiss_master": "趁着$talong.firstname$发出{甜腻的低吟|悦乐的兽声}甘受$owner.firstname$抽插之际，\n一具僵尸不断与她粘腻深吻，\n另一具僵尸则与正享受$talong.firstname$肉壶的$owner.firstname$交融唾液般热烈拥吻……",
+        "ed_59726_summon_ww_breast": "趁着$talong.firstname$发出{甜腻的低吟|悦乐的兽声}甘受$owner.firstname$抽插之际，\n另外两具僵尸各自含住她左右两侧的乳房肆意吮吸挑逗……",
+        "ed_59726_summon_breast_master": "趁着$talong.firstname$发出{甜腻的低吟|悦乐的兽声}甘受$owner.firstname$抽插之际，\n一具僵尸张口含住$talong.firstname$的乳房肆意吮吸挑逗，\n另一具僵尸则与正享受$talong.firstname$肉壶的$owner.firstname$交融唾液般热烈拥吻……",
+        "ed_59726_summon_ww_master": "$talong.firstname$发出{甜腻的低吟|悦乐的兽声}甘受着$owner.firstname$的抽插，\n另外两具僵尸则交替与正享受$talong.firstname$肉壶的$owner.firstname$反复拥吻……",
+        "ed_59726_summon_buildup_2": "在两具僵尸的夹击挑逗下浓缩了三份媚毒的$talong.firstname$的蜜壶，\n宛如独立的活物般贪婪啃咬绞紧$owner.firstname$的肉茎，\n伴随$talong.firstname$的高潮，滚烫精液终于咕嘟咕嘟灌入最深处，三份媚毒与术士之精融为了一体……！",
+        "ed_59726_summon_buildup_1": "在同伴挑逗下浓缩媚毒的$talong.firstname$的蜜壶，与经另一具僵尸的媚毒强化的$owner.firstname$的肉茎，\n在交合中彼此贪婪吞噬着阴阳精气，\n伴随$talong.firstname$的高潮，滚烫精液终于咕嘟咕嘟灌入最深处，三份媚毒与术士之精融为了一体……！",
+        "ed_59726_summon_buildup_0": "经两具僵尸的媚毒层层强化的$owner.firstname$的肉茎将$talong.firstname$的蜜壶里里外外搅弄殆尽，\n伴随$talong.firstname$的高潮，滚烫精液终于咕嘟咕嘟灌入最深处，三份媚毒与术士之精融为了一体……！",
+        "ed_59726_summon_L440": "紧接着另外两具僵尸如断线木偶般瘫倒在地、再无动静，\n而$talong.firstname$却迸发出与此前截然不同的骇人妖力，缓缓站起身来……！",
+
+        "ed_59726_activate_press_1": "$owner.firstname$一声令下，$talong.firstname$便仰面抱住双腿，主动摆出了门户大开的屈曲体位。",
+        "ed_59726_activate_press_2": "随即她温顺地承接了$owner.firstname$的插入与亲吻，用上下两张蜜壶竭力侍奉着$owner.firstname$……",
+        "ed_59726_activate_press_3": "不久，她在最深处将$owner.firstname$的射精一滴不漏地全数接纳……",
+        "ed_59726_activate_oral_1": "$owner.firstname$一声令下，$talong.firstname$便屈身将脸凑到$owner.firstname$股间，隔着衣物细细亲吻起那根肉棒。",
+        "ed_59726_activate_oral_2": "待这番谄媚挑逗令肉棒彻底怒张，她便恭敬地将其取出，用唇舌仔细侍奉起来……",
+        "ed_59726_activate_oral_3": "不久，她将$owner.firstname$的射精一滴不漏地尽数吞咽入腹……",
+
+        "ed_59727_summon_L542": "为了令媚毒已然炽盛的$hanba.firstname$化作更强大的存在，\n$owner.firstname$将阳具深深插进了渴望着自己、正抽搐流蜜的秘壶之中……！",
+        "ed_59727_summon_L544": "随后$owner.firstname$与主动伸舌索吻的$hanba.firstname$贪婪吮吻，\n在上下两张嘴渗入的媚毒催动下激烈挺腰撞击，\n于灼热迷离之中将因$hanba.firstname$的媚毒而愈发浓稠的精液尽数释放……！",
+        "ed_59727_summon_L555": "不知何时缠上脖颈的双臂与盘紧腰身的双腿将$owner.firstname$死死锁住，\n宛如活物般剧烈脉动、紧缠肉棒的肉壶仿佛要从灵魂深处将精气彻底吸榨出来，",
+        "ed_59727_summon_L557": "直榨到仿佛一滴都挤不出来后$owner.firstname$才终于获释，\n而散发着令人晕眩妖香的$hanba.firstname$则迸发出远超以往的骇人妖力，缓缓站起了身……！",
+
+        "ed_59727_turnend_L597": "不知何时$hanba.firstname$已悄然出现在$owner.firstname$眼前，\n发出撒娇般的低吟，一把将$owner.firstname$扑倒在地！",
+        "ed_59727_turnend_cowgirl_1": "$hanba.firstname$径直将肉棒吞入爱液泛滥成灾的蜜壶，\n一边贪婪深吻，一边凶猛地甩动腰肢撞击起来……！",
+        "ed_59727_turnend_cowgirl_2": "当被媚毒吞噬、无力反抗的$owner.firstname$终于逼近极限之时，",
+        "ed_59727_turnend_cowgirl_3": "她格外猛烈地沉下臀部，在最深处将射出的精液一滴不漏地吞干榨净……",
+        "ed_59727_turnend_oral_1": "$hanba.firstname$径直将自己的股间压上$owner.firstname$的脸庞，\n一边如同标记般来回摩擦，一边张口含住肉棒舔舐吮吸起来……！",
+        "ed_59727_turnend_oral_2": "当被媚毒吞噬、无力反抗的$owner.firstname$终于逼近极限之时，",
+        "ed_59727_turnend_oral_3": "她格外用力地压下丰臀，同时仿佛要将射出的精液一滴不剩地榨干般狠狠吸吮上去……",
+
+        "ed_79746_turnend_multi": "$owner.firstname$命令僵尸们转过身去将丰臀排成一列，\n依次插进她们的蜜壶，在尽情品味媚毒的同时将精液一一灌注其中……",
+        "ed_79746_turnend_single": "$owner.firstname$命令僵尸转过身去翘起丰臀，\n插进她的蜜壶，在尽情品味媚毒的同时将精液灌注其中……",
+
+        "ed_79747_luling_L726": "半空中骤然浮现出数张魔符，下一刻四肢被魔符捆缚、双眼与双唇皆被封住的$victim.firstname$便被直接抛到了场上！",
+
+        "ed_79748_activate_L754": "骤然出现的魔符将$jiangshi.firstname$的眼、口、双臂与双腿牢牢缠缚拘束！\n随后，更多魔符贴上了{扭动身躯试图挣脱|因事出突然而惊愕}的$jiangshi.firstname$的胸口与私处……！",
+        "ed_79748_activate_L756": "当魔符上的纹样泛起妖异光芒，突然间$jiangshi.firstname$发出{甜蜜的娇声|妖媚的喘息}，开始剧烈颤抖弹跳起来！",
+        "ed_79748_activate_L766": "在一阵接连高潮之后，$jiangshi.firstname$如断线木偶般瘫倒在地……",
+
+        "ed_99635_activate_L17": "妖异的烟雾自壶中袅袅升起，将墓地里的$victim.firstname$层层包裹……\n刹那间$victim.firstname$的身躯一边喷出淫潮一边猛然弹起，随后缓缓坐起了身……！",
+        "ed_99635_activate_L19": "然而她的双目毫无生机，动作也无比僵硬……",
+
+        "ed_99635_trigger_L56": "试图发动效果的$victim.firstname$瞬间被骤现的魔符缠住眼、口、双臂与双腿牢牢拘束！\n更多魔符接连贴上了{扭动身躯试图挣脱|因事出突然而惊愕}的$victim.firstname$的胸口与私处……！",
+        "ed_99635_trigger_L58_jiangshi": "当魔符上的纹样泛起妖异光芒，突然间$victim.firstname$发出{甜蜜的娇声|妖媚的喘息}，开始剧烈颤抖弹跳起来！",
+        "ed_99635_trigger_L58_other": "当魔符上的纹样泛起妖异光芒，突然间$victim.firstname$发出{甜腻的低吟|悦乐的兽声}，开始剧烈颤抖弹跳起来！",
+        "ed_99635_trigger_L66": "片刻后魔符消散，浑身抽搐着瘫倒在地的$victim.firstname$一旁，\n浮现在$owner.firstname$手臂上的魔符将从$victim.firstname$体内吸榨出的精气源源不断地回流还原……",
+
+        "ed_99635_gaineffect_L95": "遭嫔镇壶毒侵蚀的$victim.firstname$剧烈高潮，连同潮吹喷涌而出的精气一同被封入了嫔镇壶中……！",
+        "ed_99635_gaineffect_L96": "$victim.firstname$如断线木偶般瘫倒在地，良久一动不动，",
+        "ed_99635_gaineffect_L97": "随后却像高潮余韵般猛然抽搐弹起，",
+        "ed_99635_gaineffect_L98": "带着毫无生机的双瞳与无力僵硬的动作缓缓站了起来……",
+
+        "ed_99636_negate_0": "震慑全场的尸吼压制了敌方怪兽的行动，逸散的精气回流至$owner.firstname$体内，令体力与气力为之一振……！",
+
+        "ed_99637_graveactivate_L811": "$owner.firstname$向$talong.firstname$等两具僵尸下达命令后，\n$talong.firstname$仰面躺倒，\n另一具僵尸托举住她的双腿，牢牢固定住了她的姿势。",
+        "ed_99637_graveactivate_L814": "随后，$owner.firstname$将肉棒插进捧到眼前的、滴落媚毒的$talong.firstname$的秘处，开始了召龙之仪……",
+        "ed_99637_graveactivate_kiss": "趁着$talong.firstname$发出{甜腻的低吟|悦乐的兽声}甘受$owner.firstname$抽插之际，\n另一具僵尸不断与她粘腻深吻……",
+        "ed_99637_graveactivate_breast": "趁着$talong.firstname$发出{甜腻的低吟|悦乐的兽声}甘受$owner.firstname$抽插之际，\n另一具僵尸张口含住她的乳头肆意吮吸挑逗……",
+        "ed_99637_graveactivate_master": "$talong.firstname$发出{甜腻的低吟|悦乐的兽声}甘受着$owner.firstname$的抽插，\n另一具僵尸则与正享受$talong.firstname$肉壶的$owner.firstname$反复拥吻……",
+        "ed_99637_graveactivate_buildup_partner": "在同伴挑逗下浓缩了双份媚毒的$talong.firstname$的蜜壶，\n宛如独立的活物般贪婪啃咬绞紧$owner.firstname$的肉茎，\n伴随$talong.firstname$的高潮，滚烫精液终于咕嘟咕嘟灌入最深处，双份媚毒与术士之精融为了一体……！",
+        "ed_99637_graveactivate_buildup_master": "经另一具僵尸的媚毒强化的$owner.firstname$的肉茎将$talong.firstname$的蜜壶里里外外搅弄殆尽，\n伴随$talong.firstname$的高潮，滚烫精液终于咕嘟咕嘟灌入最深处，双份媚毒与术士之精融为了一体……！",
+        "ed_99637_graveactivate_L841": "紧接着另一具僵尸如断线木偶般瘫倒在地、再无动静，\n而$talong.firstname$却迸发出与此前截然不同的骇人妖力，缓缓站起身来……！"
       },
       "en-us": {
-        "ed_39726_summon_0": "A centipede plastered with ominous talismans burrows into the Deck and sinks its fangs into $victim.firstname$, injecting potent aphrodisiac venom straight into her body...!",
-        "ed_39726_activate_0": "The three cursed Gu devour one another in the GY, and the lone survivor lunges at $jiangshi.firstname$, pumping tripled aphrodisiac venom into her until she climaxes dry in a spray of fluids! $owner.firstname$ pins the limp $jiangshi.firstname$ down and thrusts roughly into her twitching, dripping pussy!",
-        "ed_39727_summon_0": "A talisman-wrapped viper strikes $victim.firstname$, sinking its fangs deep and pumping scorching aphrodisiac venom into her veins...!",
-        "ed_39728_summon_0": "A talisman-covered toad flicks its sticky tongue into the opponent's Deck, coating $victim.firstname$ in aphrodisiac slime and dragging her out onto the field...!",
-        "ed_59725_summon_0": "$owner.firstname$ pins the hollow, unresisting $jiangshi.firstname$ down and plunges into her drenched, drooling slit—the only part of her still pulsing with life. Thrusting relentlessly into her venom-twitching pussy, $owner.firstname$ empties a hot load deep inside!",
-        "ed_59725_summon_1": "With aphrodisiac venom and $owner.firstname$'s essence coursing in place of her life force, a glowing talisman seals her brow—turning $jiangshi.firstname$ into an obedient hollow jiangshi...",
-        "ed_59725_activate_0": "$self.firstname$ pounces on $victim.firstname$, ravaging her body with venom-slicked lips and thighs! $victim.firstname$'s resistance melts into sweet moans until she climaxes hard, her vitality drained dry by $self.firstname$...!",
-        "ed_59726_summon_0": "At $owner.firstname$'s command, the three jiangshi begin the Dragon-Summoning Rite—$talong.firstname$ lies back with her legs lifted wide by her sisters, offering her venom-dripping slit as $owner.firstname$ thrusts deep inside and floods her womb at the peak of her climax!",
-        "ed_59726_summon_1": "The other two jiangshi collapse like puppets with cut strings, while $talong.firstname$ rises anew, radiating overwhelming demonic power forged from tripled venom and essence...!",
-        "ed_59726_activate_0": "Obeying $owner.firstname$'s order, $talong.firstname$ kneels between $owner.firstname$'s thighs, kissing the hardened shaft before taking it deep into her mouth and swallowing every single drop of cum...",
-        "ed_59727_summon_0": "To elevate the venom-saturated $hanba.firstname$, $owner.firstname$ buries deep inside her twitching honey-pot, tangling tongues as she begs for kisses and unleashing a thick, feverish load deep inside her...!",
-        "ed_59727_summon_1": "$hanba.firstname$ locks her arms and legs tightly around $owner.firstname$, her living, pulsating pussy milking every last drop of essence from the depths of $owner.firstname$'s soul before she rises wrapped in dizzying demonic fragrance...!",
-        "ed_59727_turnend_0": "Appearing in front of $owner.firstname$ without warning, $hanba.firstname$ lets out a needy moan and pushes $owner.firstname$ down! She swallows the cock into her flooded pussy, riding furiously while devouring $owner.firstname$'s lips until she drains every drop inside...",
-        "ed_79746_turnend_0": "$owner.firstname$ orders the jiangshi to turn around and present her rear, sliding deep into her slick, venom-laced pussy and pouring hot semen straight into her womb...",
-        "ed_79747_luling_0": "Glowing talismans materialize in midair—and the next instant, $victim.firstname$ is tossed onto the field with her limbs bound and her eyes and mouth sealed shut!",
-        "ed_79748_activate_0": "Talismans erupt around $jiangshi.firstname$, binding her limbs and sealing her breasts and sex until glowing runes force her into repeated climaxes—then $owner.firstname$ pins her limp body down and floods her womb with essence...!",
-        "ed_99635_activate_0": "Eerie smoke curls out of the Pinzhen Pot and envelops $victim.firstname$ in the GY... Her body suddenly spasms in a gush of fluids before she stiffly rises with empty, lifeless eyes...!",
-        "ed_99635_trigger_0": "The moment $victim.firstname$ tries to act, talismans snap across her eyes, mouth, limbs, breasts, and sex! As she convulses in forced climax, the runes siphon her vitality straight back into $owner.firstname$'s body...",
-        "ed_99635_gaineffect_0": "Overwhelmed by the Pinzhen Pot's venom, $victim.firstname$ climaxes hard as her sprayed essence is sealed into the pot! Moments later, she twitches back upright with hollow eyes and jerky movements...",
-        "ed_99636_negate_0": "A thunderous jiangshi roar crushes the opposing monster's effect, channeling its dispersed essence back into $owner.firstname$ to restore stamina and energy...!",
-        "ed_99637_graveactivate_0": "$owner.firstname$ commands the two jiangshi into the Dragon-Harmony Rite—$talong.firstname$ lies back with her legs propped open by her partner as $owner.firstname$ thrusts deep inside, fusing doubled venom and semen at climax...!"
+        "ed_39726_summon_L115": "A centipede plastered all over with ominous talismans burrows into the Deck,\nbites into $victim.firstname$, and injects potent aphrodisiac venom through its fangs...!",
+
+        "ed_39726_activate_L138": "The cursed creatures wrapped head to toe in talismans begin devouring one another right inside the Graveyard...!",
+        "ed_39726_activate_L140": "The lone surviving creature {bites into $jiangshi.firstname$, injecting three creatures' worth of concentrated aphrodisiac venom|bites into $jiangshi.firstname$, injecting three creatures' worth of concentrated aphrodisiac venom|flicks its tongue out at $jiangshi.firstname$, smearing three creatures' worth of concentrated aphrodisiac venom all over her}...",
+        "ed_39726_activate_L141": "Overwhelmed by the unmatched aphrodisiac venom born of the Gu rite, $jiangshi.firstname$ climaxes again and again, squirting out every last drop of her vitality along with her fluids...!",
+
+        "ed_39727_summon_L175": "A viper plastered all over with ominous talismans bites into $victim.firstname$, injecting potent aphrodisiac venom through its fangs...!",
+
+        "ed_39728_summon_L198": "A toad plastered all over with ominous talismans flicks its tongue into the opponent's Deck,\ncoats $victim.firstname$ in aphrodisiac venom, and drags her straight out with its tongue...!",
+
+        "ed_59725_summon_L239": "$owner.firstname$ pins the hollow, shell-like $jiangshi.firstname$ down and, taking advantage of her complete lack of resistance,\nthrusts into her dripping, drenched slit—the only part of her still drooling as if alive...!",
+        "ed_59725_summon_L241": "Savoring the honey-pot writhing like a living creature of its own from the aphrodisiac venom, $owner.firstname$ pounds her roughly like an object before ejaculating deep into her womb...!",
+        "ed_59725_summon_L242": "With aphrodisiac venom and $owner.firstname$'s essence coursing through her in place of her lost vitality, an eerily glowing talisman is slapped onto $jiangshi.firstname$'s face,\nreducing $jiangshi.firstname$ into an obedient, hollow aphrodisiac jiangshi...",
+
+        "ed_59725_activate_kiss_1": "$self.firstname$ lunges onto $victim.firstname$,\nforcibly sealing her mouth with her own and ravaging the inside of her mouth greedily with her tongue...!",
+        "ed_59725_activate_kiss_2": "Even the struggling $victim.firstname$, every time the venom-slick tongue coils around hers,\nbegins leaking sweeter moans and gasps through the narrow gaps of her sealed lips,\nuntil at last she climaxes and has her vitality stolen away by $self.firstname$...!",
+        "ed_59725_activate_cunni_1": "$self.firstname$ lunges onto $victim.firstname$,\nsucking onto her pussy lips and ravaging the inside of her vagina greedily with her tongue...!",
+        "ed_59725_activate_cunni_2": "Even the struggling $victim.firstname$, every time the venom-slick tongue stirs up her honey-pot,\nbegins leaking sweeter moans and gasps,\nuntil at last she climaxes and has her vitality stolen away by $self.firstname$...!",
+        "ed_59725_activate_trib_1": "$self.firstname$ lunges onto $victim.firstname$,\nhoisting her legs to lock their hips together and greedily grinding their drenched slits against each other...!",
+        "ed_59725_activate_trib_2": "Even the struggling $victim.firstname$, every time those venom-slick pussy lips rub over her own,\nbegins leaking sweeter moans and gasps,\nuntil at last she climaxes and has her vitality stolen away by $self.firstname$...!",
+        "ed_59725_activate_face_1": "$self.firstname$ lunges onto $victim.firstname$,\nstraddling her head and greedily grinding her drenched pussy against $victim.firstname$'s mouth...!",
+        "ed_59725_activate_face_2": "Even the struggling $victim.firstname$, every time those venom-slick pussy lips press against her mouth,\nbegins leaking sweeter moans and gasps through the narrow gaps of her smothered lips,\nuntil at last she climaxes and has her vitality stolen away by $self.firstname$...!",
+
+        "ed_59726_summon_L393": "At $owner.firstname$'s command to $talong.firstname$ and the other two jiangshi,\n$talong.firstname$ lies flat on her back,\nwhile the other two jiangshi each lift one of her legs from either side to hold her spread wide.",
+        "ed_59726_summon_L396": "Then $owner.firstname$ thrusts into $talong.firstname$'s venom-dripping slit offered right before them, beginning the Dragon-Summoning Rite...",
+        "ed_59726_summon_ww_kiss": "As $talong.firstname$ accepts $owner.firstname$'s thrusts while letting out {sweet groans|beastly moans of pleasure},\none jiangshi keeps planting sticky deep kisses on her while the other joins in, licking all over her ears...",
+        "ed_59726_summon_kiss_breast": "As $talong.firstname$ accepts $owner.firstname$'s thrusts while letting out {sweet groans|beastly moans of pleasure},\none jiangshi keeps planting sticky deep kisses on her,\nwhile the other latches onto $talong.firstname$'s breasts and sucks on them relentlessly...",
+        "ed_59726_summon_kiss_master": "As $talong.firstname$ accepts $owner.firstname$'s thrusts while letting out {sweet groans|beastly moans of pleasure},\none jiangshi keeps planting sticky deep kisses on her,\nwhile the other exchanges saliva-drenched kisses with $owner.firstname$ as $owner.firstname$ enjoys $talong.firstname$'s meat-pot...",
+        "ed_59726_summon_ww_breast": "As $talong.firstname$ accepts $owner.firstname$'s thrusts while letting out {sweet groans|beastly moans of pleasure},\nthe other two jiangshi each take one of her breasts into their mouths and suck relentlessly...",
+        "ed_59726_summon_breast_master": "As $talong.firstname$ accepts $owner.firstname$'s thrusts while letting out {sweet groans|beastly moans of pleasure},\none jiangshi latches onto $talong.firstname$'s breasts and sucks relentlessly,\nwhile the other exchanges saliva-drenched kisses with $owner.firstname$ as $owner.firstname$ enjoys $talong.firstname$'s meat-pot...",
+        "ed_59726_summon_ww_master": "$talong.firstname$ accepts $owner.firstname$'s thrusts while letting out {sweet groans|beastly moans of pleasure},\nwhile the other two jiangshi take turns kissing $owner.firstname$ as $owner.firstname$ enjoys $talong.firstname$'s meat-pot...",
+        "ed_59726_summon_buildup_2": "Teased by both companions until three shares of aphrodisiac venom concentrate within, $talong.firstname$'s honey-pot\nclamps onto $owner.firstname$'s shaft like a living creature of its own,\nand as $talong.firstname$ climaxes, thick semen pulses deep inside her womb—fusing three venoms and the caster's essence into one...!",
+        "ed_59726_summon_buildup_1": "$talong.firstname$'s honey-pot, concentrated with venom by her companion's teasing, and $owner.firstname$'s shaft, empowered by the other jiangshi's venom,\ngreedily devour each other's yin and yang in union,\nand as $talong.firstname$ climaxes, thick semen pulses deep inside her womb—fusing three venoms and the caster's essence into one...!",
+        "ed_59726_summon_buildup_0": "$owner.firstname$'s shaft, empowered by both jiangshi's venom, churns every inch of $talong.firstname$'s honey-pot,\nand as $talong.firstname$ climaxes, thick semen pulses deep inside her womb—fusing three venoms and the caster's essence into one...!",
+        "ed_59726_summon_L440": "Then the other two jiangshi collapse limp like puppets with cut strings and move no more,\nwhile $talong.firstname$ rises with an incomparably greater surge of demonic power...!",
+
+        "ed_59726_activate_press_1": "At $owner.firstname$'s command, $talong.firstname$ lies on her back hugging both legs, offering herself in a wide-open mating press.",
+        "ed_59726_activate_press_2": "She then accepts $owner.firstname$'s thrusting and kisses, serving $owner.firstname$ with both her upper and lower honey-pots...",
+        "ed_59726_activate_press_3": "Before long, she takes $owner.firstname$'s ejaculation deep inside without spilling a single drop...",
+        "ed_59726_activate_oral_1": "At $owner.firstname$'s command, $talong.firstname$ crouches before $owner.firstname$'s crotch and thoroughly kisses the cock through the clothing.",
+        "ed_59726_activate_oral_2": "Carefully drawing out the shaft now rock-hard from her fawning teasing, she devotes her mouth to servicing it...",
+        "ed_59726_activate_oral_3": "Before long, she swallows every last drop of $owner.firstname$'s ejaculation without spilling a bit...",
+
+        "ed_59727_summon_L542": "To elevate the venom-saturated $hanba.firstname$ into an even more formidable being,\n$owner.firstname$ buries their cock deep into her twitching, nectar-dripping slit craving them...!",
+        "ed_59727_summon_L544": "Locking lips greedily with $hanba.firstname$ as she sticks her tongue out begging for kisses,\n$owner.firstname$ slams their hips relentlessly, spurred on by the venom seeping in from both her mouths,\nand in a feverish haze unleashes semen made even thicker by $hanba.firstname$'s venom...!",
+        "ed_59727_summon_L555": "Before $owner.firstname$ knows it, arms wrapped tight around their neck and legs locked around their waist pin them completely in place,\nas her meat-pot pulses like a living creature coiling around the cock, sucking essence straight out from the depths of their soul,",
+        "ed_59727_summon_L557": "and only after milking $owner.firstname$ dry until not a single drop seems left does $hanba.firstname$ finally let go—\nrising with a dizzying demonic fragrance and an incomparably greater surge of demonic power...!",
+
+        "ed_59727_turnend_L597": "Before $owner.firstname$ realizes it, $hanba.firstname$ has appeared right in front of them,\nletting out a needy groan as she pushes $owner.firstname$ down!",
+        "ed_59727_turnend_cowgirl_1": "$hanba.firstname$ immediately swallows the cock into her pussy flooded with love juices,\nlocking into a greedy deep kiss while slamming her hips down wildly...!",
+        "ed_59727_turnend_cowgirl_2": "When $owner.firstname$, swallowed by aphrodisiac venom and unable to resist, finally nears their limit,",
+        "ed_59727_turnend_cowgirl_3": "she slams her hips down harder than ever and drinks every last drop of cum deep inside without spilling a bit...",
+        "ed_59727_turnend_oral_1": "$hanba.firstname$ immediately presses her crotch onto $owner.firstname$'s face,\ngrinding against it as if marking territory while taking the cock into her mouth to lick and suck...!",
+        "ed_59727_turnend_oral_2": "When $owner.firstname$, swallowed by aphrodisiac venom and unable to resist, finally nears their limit,",
+        "ed_59727_turnend_oral_3": "she presses her ass down even harder while sucking out every single drop of cum as if wringing them dry...",
+
+        "ed_79746_turnend_multi": "$owner.firstname$ orders the jiangshi to turn around and line up their asses,\nthrusting into their honey-pots one by one and pouring semen inside while savoring the aphrodisiac venom...",
+        "ed_79746_turnend_single": "$owner.firstname$ orders the jiangshi to turn around and present her ass,\nthrusting into her honey-pot and pouring semen inside while savoring the aphrodisiac venom...",
+
+        "ed_79747_luling_L726": "Talismans suddenly materialize in midair—and the next instant, $victim.firstname$ is tossed onto the field with her limbs bound and her eyes and mouth sealed shut!",
+
+        "ed_79748_activate_L754": "Talismans suddenly appear, wrapping around $jiangshi.firstname$'s eyes, mouth, arms, and legs to bind her tight!\nEven more talismans are slapped onto the chest and sex of $jiangshi.firstname$ as she {writhes trying to escape|reels in sudden shock}...!",
+        "ed_79748_activate_L756": "When the patterns on the talismans glow ominously, $jiangshi.firstname$ suddenly begins bucking her body while letting out {sweet cries|sultry moans}!",
+        "ed_79748_activate_L766": "After climaxing over and over, $jiangshi.firstname$ collapses limp like a puppet with cut strings...",
+
+        "ed_99635_activate_L17": "Eerie smoke curls up from the pot and envelops $victim.firstname$ in the Graveyard...\nSuddenly $victim.firstname$'s body jolts up while squirting fluids, and then she slowly rises...!",
+        "ed_99635_activate_L19": "Yet no life remains in her eyes, and her movements are stiff and clumsy...",
+
+        "ed_99635_trigger_L56": "The moment $victim.firstname$ tries to activate her effect, talismans suddenly appear and wrap around her eyes, mouth, arms, and legs to bind her tight!\nEven more talismans are slapped onto the chest and sex of $victim.firstname$ as she {writhes trying to escape|reels in sudden shock}...!",
+        "ed_99635_trigger_L58_jiangshi": "When the patterns on the talismans glow ominously, $victim.firstname$ suddenly begins bucking her body while letting out {sweet cries|sultry moans}!",
+        "ed_99635_trigger_L58_other": "When the patterns on the talismans glow ominously, $victim.firstname$ suddenly begins bucking her body while letting out {sweet groans|beastly moans of pleasure}!",
+        "ed_99635_trigger_L66": "Even after the talismans fade, $victim.firstname$ lies twitching on the ground while,\non $owner.firstname$'s arm, an emerging talisman channels the vitality siphoned from $victim.firstname$ right back...",
+
+        "ed_99635_gaineffect_L95": "Overcome by the Pinzhen Pot's venom, $victim.firstname$ climaxes hard, and the vitality sprayed out with her squirt is sealed inside the Pinzhen Pot...!",
+        "ed_99635_gaineffect_L96": "$victim.firstname$ collapses like a puppet with cut strings and lies motionless for a time,",
+        "ed_99635_gaineffect_L97": "before suddenly jolting upright as if in the aftershocks of climax,",
+        "ed_99635_gaineffect_L98": "and rising stiffly with lifeless eyes and weak, clumsy movements...",
+
+        "ed_99636_negate_0": "A thunderous jiangshi roar suppresses the opposing monster's effect, channeling its dispersed vitality back into $owner.firstname$ to restore stamina and energy...!",
+
+        "ed_99637_graveactivate_L811": "At $owner.firstname$'s command to $talong.firstname$ and the other jiangshi,\n$talong.firstname$ lies flat on her back,\nwhile the other jiangshi props up her legs to hold her spread wide.",
+        "ed_99637_graveactivate_L814": "Then $owner.firstname$ thrusts into $talong.firstname$'s venom-dripping slit offered right before them, beginning the Dragon-Summoning Rite...",
+        "ed_99637_graveactivate_kiss": "As $talong.firstname$ accepts $owner.firstname$'s thrusts while letting out {sweet groans|beastly moans of pleasure},\nthe other jiangshi keeps planting sticky deep kisses on her...",
+        "ed_99637_graveactivate_breast": "As $talong.firstname$ accepts $owner.firstname$'s thrusts while letting out {sweet groans|beastly moans of pleasure},\nthe other jiangshi takes her nipples into her mouth and sucks relentlessly...",
+        "ed_99637_graveactivate_master": "$talong.firstname$ accepts $owner.firstname$'s thrusts while letting out {sweet groans|beastly moans of pleasure},\nwhile the other jiangshi keeps kissing $owner.firstname$ as $owner.firstname$ enjoys $talong.firstname$'s meat-pot...",
+        "ed_99637_graveactivate_buildup_partner": "Teased by her companion until two shares of aphrodisiac venom concentrate within, $talong.firstname$'s honey-pot\nclamps onto $owner.firstname$'s shaft like a living creature of its own,\nand as $talong.firstname$ climaxes, thick semen pulses deep inside her womb—fusing two venoms and the caster's essence into one...!",
+        "ed_99637_graveactivate_buildup_master": "$owner.firstname$'s shaft, empowered by the other jiangshi's venom, churns every inch of $talong.firstname$'s honey-pot,\nand as $talong.firstname$ climaxes, thick semen pulses deep inside her womb—fusing two venoms and the caster's essence into one...!",
+        "ed_99637_graveactivate_L841": "Then the other jiangshi collapses limp like a puppet with cut strings and moves no more,\nwhile $talong.firstname$ rises with an incomparably greater surge of demonic power...!"
       }
     }
   }

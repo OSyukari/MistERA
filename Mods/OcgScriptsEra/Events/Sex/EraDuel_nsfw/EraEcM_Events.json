@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_79720_ex_sex",
+        "_comment": "79720_エンコーメイト.ERB L598-945 (@ENCOMATE_EX_EROTICS MASTER branch). Opening covers all 15 non-LP-mutating payment/flirting variants (L626-780; Case 15 L781-832 interactive BINPUT+LIFE_CHANGE boob-lottery cashback is omitted because OnDuelEffect cannot mutate duel LP) + 3-way bed invitation (L837-860). EROTIC_MOVE(自発セックス, 調教対象, MASTER, 500) -> 5 segments / repeat 15, consensual (permissions: skip), paired owner->girl (fallback com_sex_finger_insert_V). Post-AP covers all 31 non-LP-mutating pink pillow-talk/climax lines (L872-943; Cases 28-31/33 LP cashback + extra rolls omitted). apSilent -> portraitFromAP -> FlushAPReport on all exits; apKojoMode: MilestonesOnly because girl has direct quoted speech. Requires EraDuelEvents.cs Pair(duelOwner, duelTargets) eligibility to block self-pairs.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -17,17 +18,21 @@
           { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79720_ex_sex_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79720_ex_sex_open", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "invite" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "invite", "line": "ed_79720_ex_sex_invite", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSegmentLines": [ "", "", "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 15, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
                 "apSuccessLabel": "after",
                 "apFailureLabel": "fallback_finger",
-                "_comment_eraocg": "79720_エンコーメイト.ERB | @ENCOMATE_EX_EROTICS -> EROTIC_MOVE(\"自発セックス\", 調教対象, MASTER, 500)"
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly",
+                "_comment_eraocg": "79720_エンコーメイト.ERB L869 | @ENCOMATE_EX_EROTICS -> EROTIC_MOVE(\"自発セックス\", 調教対象, MASTER, 500)"
               },
               { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_finger" ] } ] }
             ]
@@ -38,19 +43,46 @@
             "options": [
               {
                 "option": "execute com_sex_finger_insert_V",
-                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_finger_insert_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed"
+                "apSegmentLines": [ "", "", "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_finger_insert_V", "repeat": 15, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after_fb",
+                "apFailureLabel": "after_none",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "after_none" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_79720_ex_sex_1", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after",
+            "line": "ed_79720_ex_sex_after",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_fb",
+            "line": "ed_79720_ex_sex_after",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "fallback_finger" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushAPReport", "arguments": [ "fallback_finger" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_none",
+            "line": "ed_79720_ex_sex_after",
+            "UISpec": { "portraitRefKey": "girl" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushAPReport", "arguments": [ "fallback_finger" ] } ],
+            "nextEntryLabel": "completed"
+          },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79720_intro",
+        "_comment": "79720_エンコーメイト.ERB L143-204. Pure narration (no EROTIC_MOVE in JP ERB): removed invented self-pair placeholder com_eraduel_ecm_intro. Preserves all 3 intro narration variants (L161-167), all 14 guide speech lines (L170-198), and the closing line (L200) binding owner (duelOwner), guide (duelSource), and girl (duelTargets).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -61,28 +93,20 @@
           ]
         },
         "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "guide" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelSource" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
           { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79720_intro_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_ecm_intro",
-                "apPreviews": [ { "doer": "girl", "receiver": "girl", "com": "com_eraduel_ecm_intro", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
-            ]
-          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79720_intro_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "speech" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "speech", "line": "ed_79720_intro_1", "UISpec": { "portraitRefKey": "guide" }, "nextEntryLabel": "closing" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "closing", "line": "ed_79720_intro_2", "UISpec": { "portraitRefKey": "guide" }, "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79721_negotiate",
+        "_comment": "79721_EcMネゴシエーション.ERB L103-191. Refers to opponent generically (matching JP fallback 相手プレイヤー) so Practice Mode (duelOpponent == null) still works cleanly. Preserves L118 trade line, L124-132 reluctant hotel-entry line, L136-149 2-way undressing + caress + penetration line, EROTIC_MOVE(自発セックス, 選択キャラ, MASTER, 300, 2) -> 5 segments / repeat 15 (total intensity 600 >= 500), L153-171 4-way post-sex pillow-talk/contact-exchange line, and L173-187 5-way conversion closing. apSilent -> portraitFromAP -> FlushAPReport before standing closing. No direct quoted speech from girl -> default apKojoMode (SuccessOnly). Requires EraDuelEvents.cs Pair(duelOwner, duelTargets) eligibility.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -97,17 +121,21 @@
           { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79721_negotiate_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79721_negotiate_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "persuade" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "persuade", "line": "ed_79721_negotiate_1", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "undress" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "undress", "line": "ed_79721_negotiate_2", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSegmentLines": [ "", "", "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 15, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
                 "apSuccessLabel": "after",
                 "apFailureLabel": "fallback_finger",
-                "_comment_eraocg": "79721_EcMネゴシエーション.ERB | EROTIC_MOVE(\"自発セックス\", 選択キャラ, MASTER, 300, 2)"
+                "apSilent": true,
+                "_comment_eraocg": "79721_EcMネゴシエーション.ERB L151 | EROTIC_MOVE(\"自発セックス\", 選択キャラ, MASTER, 300, 2)"
               },
               { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_finger" ] } ] }
             ]
@@ -118,20 +146,46 @@
             "options": [
               {
                 "option": "execute com_sex_finger_insert_V",
-                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_finger_insert_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed"
+                "apSegmentLines": [ "", "", "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_finger_insert_V", "repeat": 15, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after_fb",
+                "apFailureLabel": "after_none",
+                "apSilent": true
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "after_none" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_79721_negotiate_1", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after",
+            "line": "ed_79721_negotiate_3",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ],
+            "nextEntryLabel": "closing"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_fb",
+            "line": "ed_79721_negotiate_3",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "fallback_finger" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushAPReport", "arguments": [ "fallback_finger" ] } ],
+            "nextEntryLabel": "closing"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_none",
+            "line": "ed_79721_negotiate_3",
+            "UISpec": { "portraitRefKey": "girl" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushAPReport", "arguments": [ "fallback_finger" ] } ],
+            "nextEntryLabel": "closing"
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "closing", "line": "ed_79721_negotiate_4", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79723_drink",
-        "_comment": "Recovery audit pending. Check the actual consumer before changing stats. A recruiter or historical reference alone does not establish a partner.",
+        "_comment": "79723_EcMプリパレーション.ERB L159-166. No EROTIC_MOVE in JP ERB: removed invented self-pair placeholder com_eraduel_ecm_drink. Recovers stamina and energy of the actual consumer (owner = duelOwner / MASTER) and prints the single JP line. Requires EraDuelEvents.cs Defined(duelOwner) eligibility gate so temporary/generated actors do not recover stats.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -145,25 +199,13 @@
           { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79723_drink_0", "UISpec": { "portraitRefKey": "owner" }, "Results": [ { "Type": "RecoverStaminaAndEnergy", "arguments": [ "owner" ] } ], "nextEntryLabel": "resolve" },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_ecm_drink",
-                "apPreviews": [ { "doer": "owner", "receiver": "owner", "com": "com_eraduel_ecm_drink", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
-            ]
-          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79723_drink_0", "UISpec": { "portraitRefKey": "owner" }, "Results": [ { "Type": "RecoverStaminaAndEnergy", "arguments": [ "owner" ] } ], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79723_condom",
+        "_comment": "79723_EcMプリパレーション.ERB L169-196. Replaced self-pair placeholder com_eraduel_ecm_condom_exposure with solo com_sex_eraduel_expose (doer: girl, receiver: none, 2 segments / repeat 6 for intensity 100, autoUndress: false, permissions: skip) matching EROTIC_MOVE(晒しもの, 調教対象, -1, 100). Branches on appendString ecmExposureHigh == 1 (ABL:露出癖 >= 2 via GetEraABL in EraDuelEvents.cs) with low-exposure fallback. Pre-AP convenience-store checkout narration stays standing (no portraitFromAP). Eligibility: Defined(duelTargets).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -174,22 +216,40 @@
           ]
         },
         "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
           { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79723_condom_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "high_exposure",
+                "SelfValidator": { "chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmExposureHigh", "1" ] } ] },
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "line_high" ] } ]
+              },
+              {
+                "option": "low_exposure",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "line_low" ] } ]
+              }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_high", "line": "ed_79723_condom_high", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "line_low", "line": "ed_79723_condom_low", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_ecm_condom_exposure",
-                "apPreviews": [ { "doer": "girl", "receiver": "girl", "com": "com_eraduel_ecm_condom_exposure", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [ { "doer": "girl", "receiver": "none", "com": "com_sex_eraduel_expose", "repeat": 6, "forceAccept": true, "autoUndress": false, "permissions": "skip" } ],
                 "apSuccessLabel": "completed",
                 "apFailureLabel": "completed",
-                "_comment_eraocg": "79723_EcMプリパレーション.ERB | EROTIC_MOVE(\"晒しもの\", 調教対象, -1, 100)"
+                "_comment_eraocg": "79723_EcMプリパレーション.ERB L192 | EROTIC_MOVE(\"晒しもの\", 調教対象, -1, 100)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
             ]
           },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
@@ -197,6 +257,7 @@
       },
       {
         "ID": "EraDuel_79724_encore",
+        "_comment": "79724_EcMワンモア・ショット.ERB L103-122. Preserves both RAND:2 encore narration lines (L109-113) and EROTIC_MOVE(自発セックス, 調教対象, MASTER, 300) -> 4 segments / repeat 12 (consensual, permissions: skip; fallback com_sex_finger_insert_V). Because the narration directly depicts the sex act in bed, runs AP with apSilent: true -> portraitFromAP -> FlushAPReport on all exits. c79724.lua also calls Era.EcM.TriggerExSex(tp, tc) after encore per ERB L117. Requires EraDuelEvents.cs Pair(duelOwner, duelTargets) eligibility.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -211,17 +272,18 @@
           { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79724_encore_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
+                "apSegmentLines": [ "", "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 12, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after",
                 "apFailureLabel": "fallback_finger",
-                "_comment_eraocg": "79724_EcMワンモア・ショット.ERB | EROTIC_MOVE(\"自発セックス\", 調教対象, MASTER, 300)"
+                "apSilent": true,
+                "_comment_eraocg": "79724_EcMワンモア・ショット.ERB L115 | EROTIC_MOVE(\"自発セックス\", 調教対象, MASTER, 300)"
               },
               { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_finger" ] } ] }
             ]
@@ -232,18 +294,45 @@
             "options": [
               {
                 "option": "execute com_sex_finger_insert_V",
-                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_finger_insert_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSegmentLines": [ "", "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "girl", "com": "com_sex_finger_insert_V", "repeat": 12, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after_fb",
+                "apFailureLabel": "after_none",
+                "apSilent": true
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "after_none" ] } ] }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after",
+            "line": "ed_79724_encore_0",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "start" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "start" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_fb",
+            "line": "ed_79724_encore_0",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "fallback_finger" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "start" ] }, { "Type": "FlushAPReport", "arguments": [ "fallback_finger" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_none",
+            "line": "ed_79724_encore_0",
+            "UISpec": { "portraitRefKey": "girl" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "start" ] }, { "Type": "FlushAPReport", "arguments": [ "fallback_finger" ] } ],
+            "nextEntryLabel": "completed"
           },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79725_male_sex",
+        "_comment": "79720_エンコーメイト.ERB L951-1135 (@ENCOMATE_EX_EROTICS non-MASTER male branch, called by 79725_EcMマッチング.ERB L198). Preserves all 6 seduction variants (L960-979), hotel transition (L981), and all 4 sex acts at intensity 100 (2 segments / repeat 6) dispatched via appendString ecmMaleAct (missionary / cowgirl / paizuri / blowjob, defaulting to missionary): com_sex_P_missionary (male->girl, 2 narrations + 15 mocking lines), com_sex_P_cowgirl (girl->male, narration + 12 mocking lines), com_sex_breast_P (girl->male, narration + 11 mocking lines), com_sex_oral_P (girl->male, narration + 13 mocking lines). Condom usage is conveyed in narration as MistERA has no separate condom-sex COM. apSilent -> portraitFromAP -> FlushAPReport on all exits; apKojoMode: MilestonesOnly for girl's quoted mocking dialogue. Requires EraDuelEvents.cs Pair(duelSource, duelTargets) + HasPenis(duelSource) eligibility.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -258,27 +347,199 @@
           { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79725_male_sex_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79725_male_sex_seduce", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "hotel" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "hotel", "line": "ed_79725_male_sex_hotel", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "pick_act" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "pick_act",
+            "options": [
+              {
+                "option": "cowgirl",
+                "SelfValidator": { "chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmMaleAct", "cowgirl" ] } ] },
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "resolve_cowgirl" ] } ]
+              },
+              {
+                "option": "paizuri",
+                "SelfValidator": { "chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmMaleAct", "paizuri" ] } ] },
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "resolve_paizuri" ] } ]
+              },
+              {
+                "option": "blowjob",
+                "SelfValidator": { "chara_conditions": [ { "parameters": [ "appendStringEquals", "ecmMaleAct", "blowjob" ] } ] },
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "resolve_blowjob" ] } ]
+              },
+              {
+                "option": "missionary",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "resolve_missionary" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_missionary",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "male", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "79725_EcMマッチング.ERB | @ENCOMATE_EX_EROTICS(決闘者, EcM, 雄性) -> ゴムありセックス/フェラ/パイズリ"
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [ { "doer": "male", "receiver": "girl", "com": "com_sex_P_missionary", "repeat": 6, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after_missionary",
+                "apFailureLabel": "after_missionary_fail",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly",
+                "_comment_eraocg": "79720_エンコーメイト.ERB L990 | EROTIC_MOVE(\"ゴムありセックス\", 調教対象, エンコー相手ID, 100)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "after_missionary_fail" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_79725_male_sex_1", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_missionary",
+            "line": "ed_79725_male_sex_miss_narr",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve_missionary" },
+            "nextEntryLabel": "after_missionary_talk"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_missionary_talk",
+            "line": "ed_79725_male_sex_miss_talk",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve_missionary" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve_missionary" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_missionary_fail",
+            "line": "ed_79725_male_sex_miss_narr",
+            "UISpec": { "portraitRefKey": "girl" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve_missionary" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_cowgirl",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [ { "doer": "girl", "receiver": "male", "com": "com_sex_P_cowgirl", "repeat": 6, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after_cowgirl",
+                "apFailureLabel": "after_cowgirl_fail",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly",
+                "_comment_eraocg": "79720_エンコーメイト.ERB L1041 | EROTIC_MOVE(\"ゴムありセックス\", 調教対象, エンコー相手ID, 100) [女主导骑乘位]"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "after_cowgirl_fail" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_cowgirl",
+            "line": "ed_79725_male_sex_cow_narr",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve_cowgirl" },
+            "nextEntryLabel": "after_cowgirl_talk"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_cowgirl_talk",
+            "line": "ed_79725_male_sex_cow_talk",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve_cowgirl" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve_cowgirl" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_cowgirl_fail",
+            "line": "ed_79725_male_sex_cow_narr",
+            "UISpec": { "portraitRefKey": "girl" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve_cowgirl" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_paizuri",
+            "options": [
+              {
+                "option": "execute com_sex_breast_P",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [ { "doer": "girl", "receiver": "male", "com": "com_sex_breast_P", "repeat": 6, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after_paizuri",
+                "apFailureLabel": "after_paizuri_fail",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly",
+                "_comment_eraocg": "79720_エンコーメイト.ERB L1073 | EROTIC_MOVE(\"自発パイズリ\", 調教対象, エンコー相手ID, 100)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "after_paizuri_fail" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_paizuri",
+            "line": "ed_79725_male_sex_pai_narr",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve_paizuri" },
+            "nextEntryLabel": "after_paizuri_talk"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_paizuri_talk",
+            "line": "ed_79725_male_sex_pai_talk",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve_paizuri" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve_paizuri" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_paizuri_fail",
+            "line": "ed_79725_male_sex_pai_narr",
+            "UISpec": { "portraitRefKey": "girl" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve_paizuri" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve_blowjob",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [ { "doer": "girl", "receiver": "male", "com": "com_sex_oral_P", "repeat": 6, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
+                "apSuccessLabel": "after_blowjob",
+                "apFailureLabel": "after_blowjob_fail",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly",
+                "_comment_eraocg": "79720_エンコーメイト.ERB L1101 | EROTIC_MOVE(\"自発フェラ\", 調教対象, エンコー相手ID, 100)"
+              },
+              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "after_blowjob_fail" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_blowjob",
+            "line": "ed_79725_male_sex_oral_narr",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve_blowjob" },
+            "nextEntryLabel": "after_blowjob_talk"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_blowjob_talk",
+            "line": "ed_79725_male_sex_oral_talk",
+            "UISpec": { "portraitRefKey": "girl", "portraitFromAP": "resolve_blowjob" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve_blowjob" ] } ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "after_blowjob_fail",
+            "line": "ed_79725_male_sex_oral_narr",
+            "UISpec": { "portraitRefKey": "girl" },
+            "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve_blowjob" ] } ],
+            "nextEntryLabel": "completed"
+          },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79726_fansite",
+        "_comment": "79726_EcMネットワーク.ERB L214-1187. No EROTIC_MOVE in JP ERB: removed invented self-pair placeholder com_eraduel_ecm_fansite_sale. Binds owner (duelOwner / MASTER) and girl (duelTargets, most recent EcM history entry). Summarizes the 100+ character-ID-specific doujin AV titles (L236-1170) using the ERB's shared generic EcM doujin subtitle pool, then prints the L1180-1184 celebratory outing and recovers owner's stamina and energy via RecoverStaminaAndEnergy. c79726.lua resets Era.EcM._history[tp] per ERB L1186. Eligibility: Defined(duelOwner).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -289,28 +550,19 @@
           ]
         },
         "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
           { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79726_fansite_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_ecm_fansite_sale",
-                "apPreviews": [ { "doer": "girl", "receiver": "girl", "com": "com_eraduel_ecm_fansite_sale", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
-            ]
-          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79726_fansite_0", "UISpec": { "portraitRefKey": "owner" }, "nextEntryLabel": "sales" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "sales", "line": "ed_79726_fansite_1", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "treat" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "treat", "line": "ed_79726_fansite_2", "UISpec": { "portraitRefKey": "owner" }, "Results": [ { "Type": "RecoverStaminaAndEnergy", "arguments": [ "owner" ] } ], "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79727_call",
+        "_comment": "79727_EcMコール.ERB L265-275. Pure narration (no EROTIC_MOVE in JP ERB): removed invented self-pair placeholder com_eraduel_ecm_call. Preserves both JP summon lines (PRINTFORML + PRINTFORMW) binding owner (duelOwner / MASTER) and girl (duelTargets). Eligibility: Defined(duelTargets).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -321,23 +573,11 @@
           ]
         },
         "TargetValidators": [
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
           { "refKeys": [ "girl" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79727_call_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "resolve" },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_ecm_call",
-                "apPreviews": [ { "doer": "girl", "receiver": "girl", "com": "com_eraduel_ecm_call", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
-              },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
-            ]
-          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79727_call_0", "UISpec": { "portraitRefKey": "girl" }, "nextEntryLabel": "completed" },
           { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       }

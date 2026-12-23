@@ -108,6 +108,8 @@ function s.tdop(e,tp,eg,ep,ev,re,r,rp)
 		if h and #h>0 then
 			Era.NotifyCards(tp,nil,{h[1].card})
 			Stage.Notify("duel:79726:fansite",tp,0,ct,1,h[1].owner,h[1].code)
+			-- 79726_EcMネットワーク.ERB L1186: VARSET EcM履歴_カードID resets history after fansite sale.
+			Era.EcM._history[tp]={}
 		end
 	end
 end

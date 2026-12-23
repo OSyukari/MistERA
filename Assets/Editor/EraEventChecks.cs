@@ -5666,7 +5666,21 @@ public class EraEventChecks
                     or "EraDuel_59771_intercept" or "EraDuel_99550_wind"
                     or "EraDuel_79680_sugar_control" or "EraDuel_79682_sugar_defense"
                     or "EraDuel_99680_sugar_nomaterial" or "EraDuel_99682_sugar_noattack"
-                    or "EraDuel_79530_pulsate" or "EraDuel_59650_summon")
+                    or "EraDuel_79530_pulsate" or "EraDuel_59650_summon"
+                    or "EraDuel_79720_intro" or "EraDuel_79723_drink" or "EraDuel_79726_fansite" or "EraDuel_79727_call"
+                    or "EraDuel_59645_tip" or "EraDuel_59646_tip" or "EraDuel_59647_summon"
+                    or "EraDuel_59647_destroy_open" or "EraDuel_59647_destroy_close"
+                    or "EraDuel_79695_fee" or "EraDuel_79696_price" or "EraDuel_99696_trojan"
+                    or "EraDuel_99636_negate"
+                    or "EraDuel_39610_hypnotize" or "EraDuel_39611_charm" or "EraDuel_39612_summon_duelist" or "EraDuel_39612_transform"
+                    or "EraDuel_39613_reveal" or "EraDuel_39660_seduce" or "EraDuel_39670_revive_male"
+                    or "EraDuel_59539_ransom" or "EraDuel_59539_end_phase" or "EraDuel_59880_place_room"
+                    or "EraDuel_59890_steal" or "EraDuel_59891_revive" or "EraDuel_59892_capture" or "EraDuel_59920_brainwash"
+                    or "EraDuel_79615_swap" or "EraDuel_79622_market" or "EraDuel_79623_hostage" or "EraDuel_79624_slot"
+                    or "EraDuel_79637_honey_trap" or "EraDuel_79667_sell" or "EraDuel_79668_prep" or "EraDuel_79669_rule_event"
+                    or "EraDuel_79671_generate" or "EraDuel_99586_violate" or "EraDuel_99600_strip" or "EraDuel_99601_hypno_force"
+                    or "EraDuel_99602_timestop" or "EraDuel_99603_surgery" or "EraDuel_99606_karma"
+                    or "EraDuel_0_obtain_card" or "EraDuel_0_arousal_set" or "EraDuel_0_aphrodisiac_counter")
                     Assert.AreEqual(0, apCalls, id);
                 else Assert.GreaterOrEqual(apCalls, 1, $"{id} missing ExecuteAPOnSingleChara");
             }

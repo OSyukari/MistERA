@@ -3,6 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39726_summon",
+        "_comment": "JP 嬪鎮_口上関数.ERB L101-120 (@KOJO_PINZHEN_WUGONGGU_SUMMON). Two PRINTFORML lines (L115-116) followed by solo EROTIC_MOVE('淫紋の疼き', キャラID, , 200) -> com_sex_eraduel_lust_mark_pulse (3 segments, repeat 9) on victim (fixes legacy self-pair & placeholder). AP pass: forced venom injection (comTags forced, doerTags raped); apSilent -> portraitFromAP on L115 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -16,26 +17,30 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_39726_summon_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_pinzhen_gu_poison",
-                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_gu_poison", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "none", "com": "com_sex_eraduel_lust_mark_pulse", "repeat": 9, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": [ "forced" ], "doerTags": [ "raped" ] } ],
+                "apSuccessLabel": "L115",
+                "apFailureLabel": "L115",
+                "apSilent": true,
                 "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_WUGONGGU_SUMMON -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L115" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L115", "line": "ed_39726_summon_L115", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "resolve" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_39726_activate",
+        "_comment": "JP 嬪鎮_口上関数.ERB L123-153 (@KOJO_PINZHEN_WUGONGGU_ACTIVATE) chaining into L207-252 (@KOJO_PINZHEN_JIANGSHI_SUMMON). Stage 1: L138 setup + L140 (RAND:3 2:1 bite/tongue via TEXTR) + L141 + solo com_sex_eraduel_lust_mark_pulse (intensity 500 -> 5 segments, repeat 15) on jiangshi (runs even if owner lacks penis/is absent; gated by pinzhenStage1). Stage 2: gated by pinzhenOwnerPair & owner HasPenis (L226), paired com_sex_P_missionary (owner -> jiangshi, intensity 200 -> 3 segments, repeat 9), L239 + L241 with portraitFromAP, FlushAPReport, then L242 aftermath. AP pass: both stages forced (comTags forced, raped/rape); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -46,31 +51,71 @@
           ]
         },
         "TargetValidators": [
-          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 0, "maxTargetCount": 1, "pickAmongValidTargets": true },
           { "refKeys": [ "jiangshi" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_39726_activate_0", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "s1_gate" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "s1_gate",
+            "options": [
+              { "option": "skip stage 1 when target is generated", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenStage1", "0" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "stage2_gate" ] } ] },
+              { "option": "run stage 1", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "s1_L138" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s1_L138", "line": "ed_39726_activate_L138", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "s1_ap" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "s1_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": [ "", "", "", "", "" ],
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "none", "com": "com_sex_eraduel_lust_mark_pulse", "repeat": 15, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": [ "forced" ], "doerTags": [ "raped" ] } ],
+                "apSuccessLabel": "s1_L140",
+                "apFailureLabel": "s1_L140",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_WUGONGGU_ACTIVATE -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 500)"
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "s1_L140" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s1_L140", "line": "ed_39726_activate_L140", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "s1_ap" }, "nextEntryLabel": "s1_L141" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s1_L141", "line": "ed_39726_activate_L141", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "s1_ap" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "s1_ap" ] } ], "nextEntryLabel": "stage2_gate" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage2_gate",
+            "options": [
+              { "option": "skip stage 2 when owner pair ineligible", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenOwnerPair", "0" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] },
+              { "option": "run stage 2", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "stage2_ap" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage2_ap",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_WUGONGGU_ACTIVATE -> 蠱毒絶頂 + KOJO_PINZHEN_JIANGSHI_SUMMON"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_missionary", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "rape" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "s2_L239",
+                "apFailureLabel": "s2_L239",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_SUMMON -> EROTIC_MOVE(\"自発騎乗位\", キャラID, 術師ID, 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "skip stage 2 when owner lacks penis or is absent", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59725_summon_1", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "completed" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s2_L239", "line": "ed_59725_summon_L239", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "stage2_ap" }, "nextEntryLabel": "s2_L241" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s2_L241", "line": "ed_59725_summon_L241", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "stage2_ap" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "stage2_ap" ] } ], "nextEntryLabel": "s2_L242" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s2_L242", "line": "ed_59725_summon_L242", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "s1_ap" ] }, { "Type": "FlushAPReport", "arguments": [ "stage2_ap" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_39727_summon",
+        "_comment": "JP 嬪鎮_口上関数.ERB L155-180 (@KOJO_PINZHEN_SHEGU_SUMMON). One PRINTFORMW line (L175) followed by solo EROTIC_MOVE('淫紋の疼き', キャラID, , 200) -> com_sex_eraduel_lust_mark_pulse (3 segments, repeat 9) on victim (fixes legacy self-pair & placeholder). AP pass: forced viper venom injection (comTags forced, doerTags raped); apSilent -> portraitFromAP on L175 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -84,26 +129,30 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_39727_summon_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_pinzhen_gu_poison",
-                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_gu_poison", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "none", "com": "com_sex_eraduel_lust_mark_pulse", "repeat": 9, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": [ "forced" ], "doerTags": [ "raped" ] } ],
+                "apSuccessLabel": "L175",
+                "apFailureLabel": "L175",
+                "apSilent": true,
                 "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_SHEGU_SUMMON -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L175" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L175", "line": "ed_39727_summon_L175", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "resolve" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_39728_summon",
+        "_comment": "JP 嬪鎮_口上関数.ERB L182-204 (@KOJO_PINZHEN_XIAMAGU_SUMMON). Two PRINTFORML lines (L198-199) followed by solo EROTIC_MOVE('淫紋の疼き', キャラID, , 200) -> com_sex_eraduel_lust_mark_pulse (3 segments, repeat 9) on victim (fixes legacy self-pair & placeholder). AP pass: forced toad venom coating (comTags forced, doerTags raped); apSilent -> portraitFromAP on L198 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -117,26 +166,30 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_39728_summon_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_pinzhen_gu_poison",
-                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_gu_poison", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "none", "com": "com_sex_eraduel_lust_mark_pulse", "repeat": 9, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": [ "forced" ], "doerTags": [ "raped" ] } ],
+                "apSuccessLabel": "L198",
+                "apFailureLabel": "L198",
+                "apSilent": true,
                 "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_XIAMAGU_SUMMON -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L198" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L198", "line": "ed_39728_summon_L198", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "resolve" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_59725_summon",
+        "_comment": "JP 嬪鎮_口上関数.ERB L207-252 (@KOJO_PINZHEN_JIANGSHI_SUMMON). Requires owner HasPenis (L226) and distinct partner. Three PRINTFORMW boundaries (L239-240, L241, L242-243) + paired com_sex_P_missionary (owner -> jiangshi, intensity 200 -> 3 segments, repeat 9). AP pass: forced rough penetration of hollow vessel (comTags forced, doerTags rape, receiverTags raped); apSilent -> portraitFromAP on L239 & L241 -> FlushAPReport -> L242 aftermath without portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -151,27 +204,32 @@
           { "refKeys": [ "jiangshi" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59725_summon_0", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_missionary", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "rape" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "L239",
+                "apFailureLabel": "L239",
+                "apSilent": true,
                 "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_SUMMON -> EROTIC_MOVE(\"自発騎乗位\", キャラID, 術師ID, 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L239" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59725_summon_1", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "completed" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L239", "line": "ed_59725_summon_L239", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "resolve" }, "nextEntryLabel": "L241" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L241", "line": "ed_59725_summon_L241", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L242" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L242", "line": "ed_59725_summon_L242", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_59725_activate",
+        "_comment": "JP 嬪鎮_口上関数.ERB L255-357 (@KOJO_PINZHEN_JIANGSHI_ACTIVATE). 4-way RAND:4 via pinzhenAct (0=kiss com_sex_oral_kiss_tongue with ignoreRequireExisting, 1=cunnilingus com_sex_oral_V, 2=tribadism com_sex_tribadism, 3=facesitting reversed com_sex_oral_V; default=1), intensity 200 -> 3 segments, repeat 9. Non-kiss acts fall back to com_sex_oral_kiss_tongue (ignoreRequireExisting) in Option 1. AP pass: forced jiangshi assault (comTags forced, jiangshi rape+hypnotised, victim raped); apSilent -> portraitFromAP on both PRINTFORMW lines -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -186,40 +244,119 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59725_activate_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "route" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "route",
             "options": [
-              {
-                "option": "execute com_sex_oral_V",
-                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_oral_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "fallback_kiss",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_ACTIVATE -> キス/クンニ/貝合わせ/顔面騎乗"
-              },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_kiss" ] } ] }
+              { "option": "kiss", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "0" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_kiss" ] } ] },
+              { "option": "tribadism", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "2" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_trib" ] } ] },
+              { "option": "facesitting", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "3" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_face" ] } ] },
+              { "option": "cunnilingus (default)", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_cunni" ] } ] }
             ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "fallback_kiss",
+            "label": "ap_kiss",
             "options": [
               {
                 "option": "execute com_sex_oral_kiss_tongue",
-                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "kiss_1",
+                "apFailureLabel": "kiss_1",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 0 (キス) -> ディープキス"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "kiss_1" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "kiss_1", "line": "ed_59725_activate_kiss_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_kiss" }, "nextEntryLabel": "kiss_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "kiss_2", "line": "ed_59725_activate_kiss_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_kiss" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_cunni",
+            "options": [
+              {
+                "option": "execute com_sex_oral_V",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_oral_V", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "cunni_1",
+                "apFailureLabel": "cunni_1",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 1 (クンニ)"
+              },
+              {
+                "option": "fallback com_sex_oral_kiss_tongue",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "cunni_1",
+                "apFailureLabel": "cunni_1",
+                "apSilent": true
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "cunni_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cunni_1", "line": "ed_59725_activate_cunni_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_cunni" }, "nextEntryLabel": "cunni_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cunni_2", "line": "ed_59725_activate_cunni_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_cunni" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_trib",
+            "options": [
+              {
+                "option": "execute com_sex_tribadism",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_tribadism", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "trib_1",
+                "apFailureLabel": "trib_1",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 2 (貝合わせ)"
+              },
+              {
+                "option": "fallback com_sex_oral_kiss_tongue",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "trib_1",
+                "apFailureLabel": "trib_1",
+                "apSilent": true
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "trib_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "trib_1", "line": "ed_59725_activate_trib_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_trib" }, "nextEntryLabel": "trib_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "trib_2", "line": "ed_59725_activate_trib_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_trib" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_face",
+            "options": [
+              {
+                "option": "execute com_sex_oral_V (facesitting)",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "jiangshi", "com": "com_sex_oral_V", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "raped" ], "receiverTags": [ "rape", "hypnotised" ] } ],
+                "apSuccessLabel": "face_1",
+                "apFailureLabel": "face_1",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 3 (顔面騎乗)"
+              },
+              {
+                "option": "fallback com_sex_oral_kiss_tongue",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "face_1",
+                "apFailureLabel": "face_1",
+                "apSilent": true
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "face_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "face_1", "line": "ed_59725_activate_face_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_face" }, "nextEntryLabel": "face_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "face_2", "line": "ed_59725_activate_face_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_face" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "ap_kiss" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_cunni" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_trib" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_face" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_59726_summon",
-        "_comment": "Check the primary-only interaction before expanding this scene to a group.",
+        "_comment": "JP 嬪鎮_口上関数.ERB L359-448 (@KOJO_PINZHEN_TALONG_SUMMON). Mechanically primary-only AP on キャラID:0 (talong) per JP ERB L437 EROTIC_MOVE('自発騎乗位', キャラID, 術師ID, 200) -> com_sex_P_missionary (3 segments, repeat 9); other 2 materials appear in narration as companion jiangshi. 6 rite combinations via pinzhenRite (ww_kiss, kiss_breast, kiss_master, ww_breast, breast_master, ww_master; default kiss_breast) coupled to 3 buildup variants. AP pass: hypnotised jiangshi obeying caster (receiverTags hypnotised); L393 setup before AP, apSilent -> portraitFromAP on L396 + helper + buildup -> FlushAPReport -> L440 aftermath without portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -234,28 +371,52 @@
           { "refKeys": [ "talong" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59726_summon_0", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59726_summon_L393", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "owner", "receiver": "talong", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_TALONG_SUMMON -> 3体キョンシー召龍の儀"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "talong", "com": "com_sex_P_missionary", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "receiverTags": [ "hypnotised" ] } ],
+                "apSuccessLabel": "L396",
+                "apFailureLabel": "L396",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_TALONG_SUMMON -> EROTIC_MOVE(\"自発騎乗位\", キャラID, 術師ID, 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L396" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59726_summon_1", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "completed" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L396", "line": "ed_59726_summon_L396", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "rite_branch" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "rite_branch",
+            "options": [
+              { "option": "ww_kiss", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenRite", "ww_kiss" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "rite_ww_kiss" ] } ] },
+              { "option": "kiss_master", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenRite", "kiss_master" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "rite_kiss_master" ] } ] },
+              { "option": "ww_breast", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenRite", "ww_breast" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "rite_ww_breast" ] } ] },
+              { "option": "breast_master", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenRite", "breast_master" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "rite_breast_master" ] } ] },
+              { "option": "ww_master", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenRite", "ww_master" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "rite_ww_master" ] } ] },
+              { "option": "kiss_breast (default)", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "rite_kiss_breast" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rite_ww_kiss", "line": "ed_59726_summon_ww_kiss", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "buildup_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rite_kiss_breast", "line": "ed_59726_summon_kiss_breast", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "buildup_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rite_ww_breast", "line": "ed_59726_summon_ww_breast", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "buildup_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rite_kiss_master", "line": "ed_59726_summon_kiss_master", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "buildup_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rite_breast_master", "line": "ed_59726_summon_breast_master", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "buildup_1" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rite_ww_master", "line": "ed_59726_summon_ww_master", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "buildup_0" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "buildup_2", "line": "ed_59726_summon_buildup_2", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L440" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "buildup_1", "line": "ed_59726_summon_buildup_1", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L440" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "buildup_0", "line": "ed_59726_summon_buildup_0", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L440" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L440", "line": "ed_59726_summon_L440", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_59726_negate",
-        "_comment": "Check the primary-only interaction before expanding this scene to a group.",
+        "_comment": "JP 59726_ピン・ツェン・ターロン.ERB L221-229 -> @KOJO_PINZHEN_JIANGSHI_ACTIVATE (primary Talong vs negated female; not a group). 4-way RAND:4 via pinzhenAct (0=kiss com_sex_oral_kiss_tongue with ignoreRequireExisting, 1=cunnilingus com_sex_oral_V, 2=tribadism com_sex_tribadism, 3=facesitting reversed com_sex_oral_V; default=2), intensity 200 -> 3 segments, repeat 9. AP pass: forced assault (comTags forced, talong rape+hypnotised, victim raped); apSilent -> portraitFromAP -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -270,40 +431,119 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59725_activate_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "route" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "route",
             "options": [
-              {
-                "option": "execute com_sex_tribadism",
-                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_tribadism", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "fallback_kiss",
-                "_comment_eraocg": "59726_ピン・ツェン・ターロン.ERB ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE"
-              },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_kiss" ] } ] }
+              { "option": "kiss", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "0" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_kiss" ] } ] },
+              { "option": "cunnilingus", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "1" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_cunni" ] } ] },
+              { "option": "facesitting", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "3" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_face" ] } ] },
+              { "option": "tribadism (default)", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_trib" ] } ] }
             ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "fallback_kiss",
+            "label": "ap_kiss",
             "options": [
               {
                 "option": "execute com_sex_oral_kiss_tongue",
-                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "kiss_1",
+                "apFailureLabel": "kiss_1",
+                "apSilent": true,
+                "_comment_eraocg": "59726 ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 0 (キス)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "kiss_1" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "kiss_1", "line": "ed_59725_activate_kiss_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_kiss" }, "nextEntryLabel": "kiss_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "kiss_2", "line": "ed_59725_activate_kiss_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_kiss" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_cunni",
+            "options": [
+              {
+                "option": "execute com_sex_oral_V",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_oral_V", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "cunni_1",
+                "apFailureLabel": "cunni_1",
+                "apSilent": true,
+                "_comment_eraocg": "59726 ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 1 (クンニ)"
+              },
+              {
+                "option": "fallback com_sex_oral_kiss_tongue",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "cunni_1",
+                "apFailureLabel": "cunni_1",
+                "apSilent": true
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "cunni_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cunni_1", "line": "ed_59725_activate_cunni_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_cunni" }, "nextEntryLabel": "cunni_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cunni_2", "line": "ed_59725_activate_cunni_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_cunni" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_trib",
+            "options": [
+              {
+                "option": "execute com_sex_tribadism",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_tribadism", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "trib_1",
+                "apFailureLabel": "trib_1",
+                "apSilent": true,
+                "_comment_eraocg": "59726 ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 2 (貝合わせ)"
+              },
+              {
+                "option": "fallback com_sex_oral_kiss_tongue",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "trib_1",
+                "apFailureLabel": "trib_1",
+                "apSilent": true
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "trib_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "trib_1", "line": "ed_59725_activate_trib_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_trib" }, "nextEntryLabel": "trib_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "trib_2", "line": "ed_59725_activate_trib_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_trib" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_face",
+            "options": [
+              {
+                "option": "execute com_sex_oral_V (facesitting)",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "talong", "com": "com_sex_oral_V", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "raped" ], "receiverTags": [ "rape", "hypnotised" ] } ],
+                "apSuccessLabel": "face_1",
+                "apFailureLabel": "face_1",
+                "apSilent": true,
+                "_comment_eraocg": "59726 ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 3 (顔面騎乗)"
+              },
+              {
+                "option": "fallback com_sex_oral_kiss_tongue",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "talong", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "face_1",
+                "apFailureLabel": "face_1",
+                "apSilent": true
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "face_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "face_1", "line": "ed_59725_activate_face_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_face" }, "nextEntryLabel": "face_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "face_2", "line": "ed_59725_activate_face_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_face" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "ap_kiss" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_cunni" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_trib" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_face" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_59726_activate",
-        "_comment": "Check the primary-only interaction before expanding this scene to a group.",
+        "_comment": "JP 嬪鎮_口上関数.ERB L450-504 (@KOJO_PINZHEN_TALONG_ACTIVATE; primary Talong only, not a group). 2-way RAND:2 via pinzhenAct (0=mating press com_sex_P_missionary owner->talong, 1=blowjob com_sex_oral_P talong->owner; default=1), intensity 200 -> 3 segments, repeat 9. AP pass: hypnotised obedience to caster (hypnotised on talong); apSilent -> portraitFromAP on all 3 lines -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -318,26 +558,59 @@
           { "refKeys": [ "talong" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59726_activate_0", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "route" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "route",
+            "options": [
+              { "option": "mating press", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "0" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_press" ] } ] },
+              { "option": "blowjob (default)", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_oral" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_press",
+            "options": [
+              {
+                "option": "execute com_sex_P_missionary",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "talong", "com": "com_sex_P_missionary", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "receiverTags": [ "hypnotised" ] } ],
+                "apSuccessLabel": "press_1",
+                "apFailureLabel": "press_1",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_TALONG_ACTIVATE CASE 0 (屈曲位)"
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "press_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "press_1", "line": "ed_59726_activate_press_1", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "ap_press" }, "nextEntryLabel": "press_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "press_2", "line": "ed_59726_activate_press_2", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "ap_press" }, "nextEntryLabel": "press_3" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "press_3", "line": "ed_59726_activate_press_3", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "ap_press" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_oral",
             "options": [
               {
                 "option": "execute com_sex_oral_P",
-                "apPreviews": [ { "doer": "talong", "receiver": "owner", "com": "com_sex_oral_P", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_TALONG_ACTIVATE -> 屈曲位/自発フェラ"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "talong", "receiver": "owner", "com": "com_sex_oral_P", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "doerTags": [ "hypnotised" ] } ],
+                "apSuccessLabel": "oral_1",
+                "apFailureLabel": "oral_1",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_TALONG_ACTIVATE CASE 1 (フェラ)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "oral_1" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "oral_1", "line": "ed_59726_activate_oral_1", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "ap_oral" }, "nextEntryLabel": "oral_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "oral_2", "line": "ed_59726_activate_oral_2", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "ap_oral" }, "nextEntryLabel": "oral_3" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "oral_3", "line": "ed_59726_activate_oral_3", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "ap_oral" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "ap_press" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_oral" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_59727_summon",
+        "_comment": "JP 嬪鎮_口上関数.ERB L506-559 (@KOJO_PINZHEN_HANBA_SUMMON). Requires owner HasPenis (L528) and distinct partner. Four PRINTFORMW blocks (L542-543, L544-546, L555-556 milking, L557-558 rising) + paired com_sex_P_missionary (owner -> hanba, intensity 200 -> 3 segments, repeat 9). AP pass: hypnotised venom-driven Hanba craving caster (receiverTags hypnotised); apSilent -> portraitFromAP on L542, L544, L555 -> FlushAPReport -> L557 rising aftermath without portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -352,27 +625,33 @@
           { "refKeys": [ "hanba" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59727_summon_0", "UISpec": { "portraitRefKey": "hanba" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "hanba" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "owner", "receiver": "hanba", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HANBA_SUMMON -> 濃密榨精昇格"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "hanba", "com": "com_sex_P_missionary", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "receiverTags": [ "hypnotised" ] } ],
+                "apSuccessLabel": "L542",
+                "apFailureLabel": "L542",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HANBA_SUMMON -> EROTIC_MOVE(\"自発騎乗位\", キャラID, 術師ID, 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L542" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59727_summon_1", "UISpec": { "portraitRefKey": "hanba" }, "nextEntryLabel": "completed" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L542", "line": "ed_59727_summon_L542", "UISpec": { "portraitRefKey": "hanba", "portraitFromAP": "resolve" }, "nextEntryLabel": "L544" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L544", "line": "ed_59727_summon_L544", "UISpec": { "portraitRefKey": "hanba", "portraitFromAP": "resolve" }, "nextEntryLabel": "L555" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L555", "line": "ed_59727_summon_L555", "UISpec": { "portraitRefKey": "hanba", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L557" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L557", "line": "ed_59727_summon_L557", "UISpec": { "portraitRefKey": "hanba" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_59727_activate",
+        "_comment": "JP 59727_ピン・ツェン・ハンバー.ERB L213-222 -> @KOJO_PINZHEN_JIANGSHI_ACTIVATE. 4-way RAND:4 via pinzhenAct (0=kiss com_sex_oral_kiss_tongue with ignoreRequireExisting, 1=cunnilingus com_sex_oral_V, 2=tribadism com_sex_tribadism, 3=facesitting reversed com_sex_oral_V; default=1), intensity 200 -> 3 segments, repeat 9. AP pass: forced assault (comTags forced, hanba rape+hypnotised, victim raped); apSilent -> portraitFromAP -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -387,39 +666,119 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59725_activate_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "route" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "route",
             "options": [
-              {
-                "option": "execute com_sex_oral_V",
-                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_oral_V", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "fallback_kiss",
-                "_comment_eraocg": "59727_ピン・ツェン・ハンバー.ERB ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE"
-              },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "fallback_kiss" ] } ] }
+              { "option": "kiss", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "0" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_kiss" ] } ] },
+              { "option": "tribadism", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "2" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_trib" ] } ] },
+              { "option": "facesitting", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "3" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_face" ] } ] },
+              { "option": "cunnilingus (default)", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_cunni" ] } ] }
             ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "fallback_kiss",
+            "label": "ap_kiss",
             "options": [
               {
                 "option": "execute com_sex_oral_kiss_tongue",
-                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "kiss_1",
+                "apFailureLabel": "kiss_1",
+                "apSilent": true,
+                "_comment_eraocg": "59727 ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 0 (キス)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "kiss_1" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "kiss_1", "line": "ed_59725_activate_kiss_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_kiss" }, "nextEntryLabel": "kiss_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "kiss_2", "line": "ed_59725_activate_kiss_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_kiss" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_cunni",
+            "options": [
+              {
+                "option": "execute com_sex_oral_V",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_oral_V", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "cunni_1",
+                "apFailureLabel": "cunni_1",
+                "apSilent": true,
+                "_comment_eraocg": "59727 ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 1 (クンニ)"
+              },
+              {
+                "option": "fallback com_sex_oral_kiss_tongue",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "cunni_1",
+                "apFailureLabel": "cunni_1",
+                "apSilent": true
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "cunni_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cunni_1", "line": "ed_59725_activate_cunni_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_cunni" }, "nextEntryLabel": "cunni_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cunni_2", "line": "ed_59725_activate_cunni_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_cunni" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_trib",
+            "options": [
+              {
+                "option": "execute com_sex_tribadism",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_tribadism", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "trib_1",
+                "apFailureLabel": "trib_1",
+                "apSilent": true,
+                "_comment_eraocg": "59727 ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 2 (貝合わせ)"
+              },
+              {
+                "option": "fallback com_sex_oral_kiss_tongue",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "trib_1",
+                "apFailureLabel": "trib_1",
+                "apSilent": true
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "trib_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "trib_1", "line": "ed_59725_activate_trib_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_trib" }, "nextEntryLabel": "trib_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "trib_2", "line": "ed_59725_activate_trib_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_trib" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_face",
+            "options": [
+              {
+                "option": "execute com_sex_oral_V (facesitting)",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "hanba", "com": "com_sex_oral_V", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "raped" ], "receiverTags": [ "rape", "hypnotised" ] } ],
+                "apSuccessLabel": "face_1",
+                "apFailureLabel": "face_1",
+                "apSilent": true,
+                "_comment_eraocg": "59727 ② | @KOJO_PINZHEN_JIANGSHI_ACTIVATE CASE 3 (顔面騎乗)"
+              },
+              {
+                "option": "fallback com_sex_oral_kiss_tongue",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "hanba", "receiver": "victim", "com": "com_sex_oral_kiss_tongue", "repeat": 9, "forceAccept": true, "autoUndress": true, "ignoreRequireExisting": true, "comTags": [ "forced" ], "doerTags": [ "rape", "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "face_1",
+                "apFailureLabel": "face_1",
+                "apSilent": true
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "face_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "face_1", "line": "ed_59725_activate_face_1", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_face" }, "nextEntryLabel": "face_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "face_2", "line": "ed_59725_activate_face_2", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "ap_face" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "ap_kiss" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_cunni" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_trib" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_face" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_59727_turnend",
+        "_comment": "JP 嬪鎮_口上関数.ERB L560-628 (@KOJO_PINZHEN_HANBA_TURNEND). Requires owner HasPenis (L583) and distinct partner. Opening L597-598 (Hanba pushes owner down) then 2-way RAND:2 via pinzhenAct (0=cowgirl com_sex_P_cowgirl hanba->owner, 1=69/oral com_sex_oral_P hanba->owner; default=0), intensity 200 -> 3 segments, repeat 9. AP pass: venom-overwhelmed owner cannot resist (comTags forced, doerTags hypnotised, receiverTags raped); L597 setup before AP, apSilent -> portraitFromAP on 3 action lines -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -434,27 +793,59 @@
           { "refKeys": [ "hanba" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59727_turnend_0", "UISpec": { "portraitRefKey": "hanba" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_59727_turnend_L597", "UISpec": { "portraitRefKey": "hanba" }, "nextEntryLabel": "route" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "route",
+            "options": [
+              { "option": "69 oral", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenAct", "1" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_oral" ] } ] },
+              { "option": "cowgirl (default)", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "ap_cowgirl" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_cowgirl",
             "options": [
               {
                 "option": "execute com_sex_P_cowgirl",
-                "apPreviews": [ { "doer": "hanba", "receiver": "owner", "com": "com_sex_P_cowgirl", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HANBA_TURNEND -> 自発騎乗位/69"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "hanba", "receiver": "owner", "com": "com_sex_P_cowgirl", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "cowgirl_1",
+                "apFailureLabel": "cowgirl_1",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HANBA_TURNEND CASE 0 (騎乗位)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "cowgirl_1" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cowgirl_1", "line": "ed_59727_turnend_cowgirl_1", "UISpec": { "portraitRefKey": "hanba", "portraitFromAP": "ap_cowgirl" }, "nextEntryLabel": "cowgirl_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cowgirl_2", "line": "ed_59727_turnend_cowgirl_2", "UISpec": { "portraitRefKey": "hanba", "portraitFromAP": "ap_cowgirl" }, "nextEntryLabel": "cowgirl_3" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "cowgirl_3", "line": "ed_59727_turnend_cowgirl_3", "UISpec": { "portraitRefKey": "hanba", "portraitFromAP": "ap_cowgirl" }, "nextEntryLabel": "completed" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "ap_oral",
+            "options": [
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "hanba", "receiver": "owner", "com": "com_sex_oral_P", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "hypnotised" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "oral_1",
+                "apFailureLabel": "oral_1",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HANBA_TURNEND CASE 1 (69)"
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "oral_1" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "oral_1", "line": "ed_59727_turnend_oral_1", "UISpec": { "portraitRefKey": "hanba", "portraitFromAP": "ap_oral" }, "nextEntryLabel": "oral_2" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "oral_2", "line": "ed_59727_turnend_oral_2", "UISpec": { "portraitRefKey": "hanba", "portraitFromAP": "ap_oral" }, "nextEntryLabel": "oral_3" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "oral_3", "line": "ed_59727_turnend_oral_3", "UISpec": { "portraitRefKey": "hanba", "portraitFromAP": "ap_oral" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "ap_cowgirl" ] }, { "Type": "FlushAPReport", "arguments": [ "ap_oral" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79746_turnend",
-        "_comment": "Group audit pending. Preserve each source visit. The primary-only rule for 59726 belongs to a different effect.",
+        "_comment": "JP 嬪鎮_口上関数.ERB L630-713 (@KOJO_PINZHEN_GEJU_TURNEND). Requires owner HasPenis (L673). Fans out across every female Pinzhen Xyz in duelTargets via sharedGroupOpening in EraDuelEvents.cs; shared opening prints once (skipOpening) branching on pinzhenMulti (plural L686-687 vs singular L689-690), while each eligible jiangshi executes paired com_sex_P_doggy (owner -> jiangshi, intensity 200 -> 3 segments, repeat 9). AP pass: hypnotised jiangshi obeying caster (receiverTags hypnotised); apSilent -> frame -> portraitFromAP on intro -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -469,26 +860,40 @@
           { "refKeys": [ "jiangshi" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79746_turnend_0", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
                 "option": "execute com_sex_P_doggy",
-                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_doggy", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_GEJU_TURNEND -> キョンシー尻並べ後背位注入"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_doggy", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "receiverTags": [ "hypnotised" ] } ],
+                "apSuccessLabel": "frame",
+                "apFailureLabel": "frame",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_GEJU_TURNEND -> FOR each Pinzhen Xyz EROTIC_MOVE(\"自発騎乗位\", キャラID, 術師ID, 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "frame" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "frame",
+            "options": [
+              { "option": "skip opening on subsequent group targets", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "skipOpening", "1" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] },
+              { "option": "multiple jiangshi", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenMulti", "1" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "intro_multi" ] } ] },
+              { "option": "single jiangshi", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "intro_single" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "intro_multi", "line": "ed_79746_turnend_multi", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "resolve" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "intro_single", "line": "ed_79746_turnend_single", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "resolve" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79747_luling",
+        "_comment": "JP 嬪鎮_口上関数.ERB L715-732 (@KOJO_PINZHEN_LULING_3). One PRINTFORML line (L726) followed by solo EROTIC_MOVE('晒しもの', キャラID, , 200) -> com_sex_eraduel_restraint_expose (3 segments, repeat 9) on victim (fixes legacy self-pair & placeholder). AP pass: forced talisman binding & exposure (comTags forced, doerTags raped); apSilent -> portraitFromAP on L726 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -502,26 +907,30 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79747_luling_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_pinzhen_talisman_bind",
-                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_talisman_bind", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "none", "com": "com_sex_eraduel_restraint_expose", "repeat": 9, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": [ "forced" ], "doerTags": [ "raped" ] } ],
+                "apSuccessLabel": "L726",
+                "apFailureLabel": "L726",
+                "apSilent": true,
                 "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_LULING_3 -> EROTIC_MOVE(\"晒しもの\", キャラID, , 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L726" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L726", "line": "ed_79747_luling_L726", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "resolve" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_79748_activate",
+        "_comment": "JP 嬪鎮_口上関数.ERB L734-770 (@KOJO_PINZHEN_GANSHI_ACTIVATE) chaining into L207-252 (@KOJO_PINZHEN_JIANGSHI_SUMMON). Stage 1: L754-755 + L756-757 (both with TEXTR) + solo com_sex_eraduel_lust_mark_pulse (intensity 200 -> 3 segments, repeat 9) + L766 collapse aftermath (runs even if owner lacks penis/is absent; gated by pinzhenStage1). Stage 2: gated by pinzhenOwnerPair & owner HasPenis (L226), paired com_sex_P_missionary (owner -> jiangshi, intensity 200 -> 3 segments, repeat 9), L239 + L241 with portraitFromAP, FlushAPReport, then L242 aftermath. AP pass: both stages forced (comTags forced, raped/rape); apSilent -> portraitFromAP -> FlushAPReport.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -532,31 +941,71 @@
           ]
         },
         "TargetValidators": [
-          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true },
+          { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 0, "maxTargetCount": 1, "pickAmongValidTargets": true },
           { "refKeys": [ "jiangshi" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_79748_activate_0", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "s1_gate" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "s1_gate",
+            "options": [
+              { "option": "skip stage 1 when target is generated", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenStage1", "0" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "stage2_gate" ] } ] },
+              { "option": "run stage 1", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "s1_ap" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "s1_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "jiangshi", "receiver": "none", "com": "com_sex_eraduel_lust_mark_pulse", "repeat": 9, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": [ "forced" ], "doerTags": [ "raped" ] } ],
+                "apSuccessLabel": "s1_L754",
+                "apFailureLabel": "s1_L754",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_GANSHI_ACTIVATE -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
+              },
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "s1_L754" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s1_L754", "line": "ed_79748_activate_L754", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "s1_ap" }, "nextEntryLabel": "s1_L756" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s1_L756", "line": "ed_79748_activate_L756", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "s1_ap" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "s1_ap" ] } ], "nextEntryLabel": "s1_L766" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s1_L766", "line": "ed_79748_activate_L766", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "stage2_gate" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage2_gate",
+            "options": [
+              { "option": "skip stage 2 when owner pair ineligible", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenOwnerPair", "0" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] },
+              { "option": "run stage 2", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "stage2_ap" ] } ] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage2_ap",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_GANSHI_ACTIVATE -> 魔符絶頂 + KOJO_PINZHEN_JIANGSHI_SUMMON"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "jiangshi", "com": "com_sex_P_missionary", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "comTags": [ "forced" ], "doerTags": [ "rape" ], "receiverTags": [ "raped" ] } ],
+                "apSuccessLabel": "s2_L239",
+                "apFailureLabel": "s2_L239",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_JIANGSHI_SUMMON -> EROTIC_MOVE(\"自発騎乗位\", キャラID, 術師ID, 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "skip stage 2 when owner lacks penis or is absent", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59725_summon_1", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "completed" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s2_L239", "line": "ed_59725_summon_L239", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "stage2_ap" }, "nextEntryLabel": "s2_L241" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s2_L241", "line": "ed_59725_summon_L241", "UISpec": { "portraitRefKey": "jiangshi", "portraitFromAP": "stage2_ap" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "stage2_ap" ] } ], "nextEntryLabel": "s2_L242" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "s2_L242", "line": "ed_59725_summon_L242", "UISpec": { "portraitRefKey": "jiangshi" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "s1_ap" ] }, { "Type": "FlushAPReport", "arguments": [ "stage2_ap" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_99635_activate",
+        "_comment": "JP 嬪鎮_口上関数.ERB L1-26 (@KOJO_PINZHEN_HU_ACTIVATE). Two PRINTFORMW blocks (L17-18 smoke & squirt, L19 lifeless eyes aftermath) + solo EROTIC_MOVE('淫紋の疼き', キャラID, , 200) -> com_sex_eraduel_lust_mark_pulse (3 segments, repeat 9) on victim (fixes legacy self-pair & placeholder). AP pass: forced pot-smoke climax (comTags forced, doerTags raped); apSilent -> portraitFromAP on L17 -> FlushAPReport -> L19 aftermath without portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -570,26 +1019,31 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99635_activate_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_pinzhen_pot_smoke",
-                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_pot_smoke", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "none", "com": "com_sex_eraduel_lust_mark_pulse", "repeat": 9, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": [ "forced" ], "doerTags": [ "raped" ] } ],
+                "apSuccessLabel": "L17",
+                "apFailureLabel": "L17",
+                "apSilent": true,
                 "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HU_ACTIVATE -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L17" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L17", "line": "ed_99635_activate_L17", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L19" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L19", "line": "ed_99635_activate_L19", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_99635_trigger",
+        "_comment": "JP 嬪鎮_口上関数.ERB L28-78 (@KOJO_PINZHEN_HU_TRIGGER) + 99635 ② RECOVER_PERMIL(術師, 1000). Branches L58 voice wording on duelCounters==1 (キョンシーフラグ 59725/59726/59727 from c99635.lua). Solo com_sex_eraduel_lust_mark_pulse (intensity 200 -> 3 segments, repeat 9) on victim (fixes legacy self-pair & placeholder) + RecoverStaminaAndEnergy on owner. AP pass: forced talisman drain (comTags forced, doerTags raped); apSilent -> portraitFromAP on L56 & L58 -> FlushAPReport -> L66 aftermath without portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -604,26 +1058,41 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99635_trigger_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_pinzhen_talisman_drain",
-                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_talisman_drain", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HU_TRIGGER -> EROTIC_MOVE(\"淫紋の疼き\") + RECOVER_PERMIL(術師, 1000)"
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "none", "com": "com_sex_eraduel_lust_mark_pulse", "repeat": 9, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": [ "forced" ], "doerTags": [ "raped" ] } ],
+                "apSuccessLabel": "L56",
+                "apFailureLabel": "L56",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HU_TRIGGER -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L56" ] } ] }
             ]
           },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L56", "line": "ed_99635_trigger_L56", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "resolve" }, "nextEntryLabel": "voice_branch" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "voice_branch",
+            "options": [
+              { "option": "jiangshi voice", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "duelCounters", "1" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L58_jiangshi" ] } ] },
+              { "option": "other voice", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L58_other" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L58_jiangshi", "line": "ed_99635_trigger_L58_jiangshi", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L66" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L58_other", "line": "ed_99635_trigger_L58_other", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L66" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L66", "line": "ed_99635_trigger_L66", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "completed" },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "resolve" ] },
               { "Type": "RecoverStaminaAndEnergy", "arguments": [ "owner" ], "_comment_eraocg": "99635_ピン・ツェン・フー.ERB ② | RECOVER_PERMIL(MASTER/OPPOSER, 1000, 体力/気力)" },
               { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
@@ -633,6 +1102,7 @@
       },
       {
         "ID": "EraDuel_99635_gaineffect",
+        "_comment": "JP 嬪鎮_口上関数.ERB L80-100 (@KOJO_PINZHEN_HU_GAINEFFECT). Four PRINTFORMW lines (L95 pot climax, L96 collapse, L97 aftershock jolt, L98 stiff rise) + solo EROTIC_MOVE('淫紋の疼き', キャラID, , 500) -> com_sex_eraduel_lust_mark_pulse (5 segments, repeat 15) on victim (fixes legacy self-pair & placeholder). AP pass: forced pot-poison climax (comTags forced, doerTags raped); apSilent -> portraitFromAP on L95 -> FlushAPReport -> L96-L98 aftermath without portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -646,26 +1116,33 @@
           { "refKeys": [ "victim" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99635_gaineffect_0", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
-                "option": "execute com_eraduel_pinzhen_pot_seal",
-                "apPreviews": [ { "doer": "victim", "receiver": "victim", "com": "com_eraduel_pinzhen_pot_seal", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HU_GAINEFFECT -> 壺毒絶頂＋精気封印"
+                "option": "execute com_sex_eraduel_lust_mark_pulse",
+                "apSegmentLines": [ "", "", "", "", "" ],
+                "apPreviews": [ { "doer": "victim", "receiver": "none", "com": "com_sex_eraduel_lust_mark_pulse", "repeat": 15, "forceAccept": true, "autoUndress": true, "requester": "none", "comTags": [ "forced" ], "doerTags": [ "raped" ] } ],
+                "apSuccessLabel": "L95",
+                "apFailureLabel": "L95",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_HU_GAINEFFECT -> EROTIC_MOVE(\"淫紋の疼き\", キャラID, , 500)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L95" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L95", "line": "ed_99635_gaineffect_L95", "UISpec": { "portraitRefKey": "victim", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L96" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L96", "line": "ed_99635_gaineffect_L96", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "L97" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L97", "line": "ed_99635_gaineffect_L97", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "L98" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L98", "line": "ed_99635_gaineffect_L98", "UISpec": { "portraitRefKey": "victim" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       },
       {
         "ID": "EraDuel_99636_negate",
+        "_comment": "JP 99636_ピン・ツェン・ホゥリャオ.ERB L142-150: NO EROTIC_MOVE, only RECOVER_PERMIL(MASTER/OPPOSER, 1000, 体力/気力). Removed legacy self-pair placeholder com_eraduel_pinzhen_roar_recover; cue narration + RecoverStaminaAndEnergy on owner only.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -679,21 +1156,7 @@
           { "refKeys": [ "owner" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelOwner" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99636_negate_0", "nextEntryLabel": "resolve" },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_pinzhen_roar_recover",
-                "apPreviews": [ { "doer": "owner", "receiver": "owner", "com": "com_eraduel_pinzhen_roar_recover", "repeat": 1, "forceAccept": true, "autoUndress": false, "allowUpgrade": false, "permissions": "skip" } ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "99636_ピン・ツェン・ホゥリャオ.ERB ① | RECOVER_PERMIL(MASTER/OPPOSER, 1000, 体力/気力)"
-              },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
-            ]
-          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99636_negate_0", "nextEntryLabel": "completed" },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
@@ -708,6 +1171,7 @@
       },
       {
         "ID": "EraDuel_99637_graveactivate",
+        "_comment": "JP 嬪鎮_口上関数.ERB L773-843 (@KOJO_PINZHEN_LONGHE_GRAVEACTIVATE). Mechanically primary-only AP on キャラID:0 (talong) per JP ERB L838 EROTIC_MOVE('自発騎乗位', キャラID, 術師ID, 200) -> com_sex_P_missionary (3 segments, repeat 9); 2nd material appears in narration as companion jiangshi. 3-way RAND:3 via pinzhenRite (0=kiss primary, 1=breast-suck primary, 2=kiss master; default=0) coupled to 2 buildup variants. AP pass: hypnotised jiangshi obeying caster (receiverTags hypnotised); L811 setup before AP, apSilent -> portraitFromAP on L814 + helper + buildup -> FlushAPReport -> L841 aftermath without portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -722,23 +1186,40 @@
           { "refKeys": [ "talong" ], "baseScope": "ScopeWithinRef", "extraScopeArguments": [ "duelTargets" ], "minTargetCount": 1, "maxTargetCount": 1, "pickAmongValidTargets": true }
         ],
         "events": [
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99637_graveactivate_0", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "resolve" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "start", "line": "ed_99637_graveactivate_L811", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "resolve" },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "resolve",
             "options": [
               {
                 "option": "execute com_sex_P_missionary",
-                "apPreviews": [ { "doer": "owner", "receiver": "talong", "com": "com_sex_P_missionary", "repeat": 1, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "permissions": "skip" } ],
-                "apSuccessLabel": "after",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_LONGHE_GRAVEACTIVATE -> 2体キョンシー召龍の儀"
+                "apSegmentLines": [ "", "", "" ],
+                "apPreviews": [ { "doer": "owner", "receiver": "talong", "com": "com_sex_P_missionary", "repeat": 9, "forceAccept": true, "autoUndress": true, "allowUpgrade": true, "receiverTags": [ "hypnotised" ] } ],
+                "apSuccessLabel": "L814",
+                "apFailureLabel": "L814",
+                "apSilent": true,
+                "_comment_eraocg": "嬪鎮_口上関数.ERB | @KOJO_PINZHEN_LONGHE_GRAVEACTIVATE -> EROTIC_MOVE(\"自発騎乗位\", キャラID, 術師ID, 200)"
               },
-              { "option": "fallback", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "completed" ] } ] }
+              { "option": "continue", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "L814" ] } ] }
             ]
           },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "after", "line": "ed_59726_summon_1", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "completed" },
-          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L814", "line": "ed_99637_graveactivate_L814", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "rite_branch" },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "rite_branch",
+            "options": [
+              { "option": "breast", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenRite", "1" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "rite_breast" ] } ] },
+              { "option": "master", "self_chara_conditions": [ { "parameters": [ "appendStringEquals", "pinzhenRite", "2" ] } ], "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "rite_master" ] } ] },
+              { "option": "kiss (default)", "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "rite_kiss" ] } ] }
+            ]
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rite_kiss", "line": "ed_99637_graveactivate_kiss", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "buildup_partner" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rite_breast", "line": "ed_99637_graveactivate_breast", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "buildup_partner" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rite_master", "line": "ed_99637_graveactivate_master", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "nextEntryLabel": "buildup_master" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "buildup_partner", "line": "ed_99637_graveactivate_buildup_partner", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L841" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "buildup_master", "line": "ed_99637_graveactivate_buildup_master", "UISpec": { "portraitRefKey": "talong", "portraitFromAP": "resolve" }, "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] } ], "nextEntryLabel": "L841" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "L841", "line": "ed_99637_graveactivate_L841", "UISpec": { "portraitRefKey": "talong" }, "nextEntryLabel": "completed" },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "completed", "line": "", "Results": [ { "Type": "FlushAPReport", "arguments": [ "resolve" ] }, { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] } ], "isLast": true }
         ]
       }
     ]

@@ -108,7 +108,10 @@ function s.bpop(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
 		c:RegisterEffect(e1)
 	end
-	Era.Trigger(c,"battle_boost",g,boost,c)
+	-- Generic rewrite (JP 39613 L152-197): fan out per affected face-up monster so each eligible recipient runs independently.
+	for tc in aux.Next(g) do
+		Era.Trigger(c,"battle_boost",tc,boost,c)
+	end
 end
 
 function s.bdop(e,tp,eg,ep,ev,re,r,rp)

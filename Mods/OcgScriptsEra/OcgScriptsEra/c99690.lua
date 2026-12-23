@@ -47,10 +47,13 @@ function c99690.epop(e,tp,eg,ep,ev,re,r,rp)
 	if not c:IsRelateToEffect(e) then return end
 	local g=Duel.GetMatchingGroup(aux.NecroValleyFilter(c99690.xyzfilter),tp,LOCATION_GRAVE,0,nil)
 	if #g==0 then return end
-	local first=g:GetFirst()
 	local ct=Duel.SendtoDeck(g,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
 	if ct<=0 then return end
-	Era.Trigger(c,"punish",first,ct,first)
+	-- ERB 99690 L128-143: punish every recovered Dragonmaid Xyz individually (preserving stored identity).
+	local og=Duel.GetOperatedGroup()
+	for tc in aux.Next(og) do
+		Era.Trigger(c,"punish",tc,ct,tc)
+	end
 	--● 1+: recover 600 LP per returned Xyz
 	if ct>=1 then
 		Duel.Recover(tp,ct*600,REASON_EFFECT)

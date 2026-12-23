@@ -2,173 +2,23 @@
   "Events": {
     "list": [
       {
-        "ID": "EraDuel_59645_place",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59645"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "place"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
-        "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59645_place_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_livestream_tease",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_livestream_tease",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59645_AliVe♡Twin キスキル.ERB | (narration / card effect only, no EROTIC_MOVE)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
-            ],
-            "isLast": true
-          }
-        ]
-      },
-      {
         "ID": "EraDuel_59645_tip",
+        "_comment": "Alive rewrite (JP 59645 L220-234 バトル開始時). Narration-only forced tip collection cue; 59645 L190-200 (place) and L214-219 (direct-attack draw) have no narration or EROTIC_MOVE and were trimmed.",
+        "_comment_eraocg": "59645_AliVe♡Twin キスキル.ERB L220-234",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59645"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "tip"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "59645" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "tip" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
+            "extraScopeArguments": [ "duelSource" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -179,195 +29,15 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_59645_tip_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_livestream_tease",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_livestream_tease",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59645_AliVe♡Twin キスキル.ERB | (narration / card effect only, no EROTIC_MOVE)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
-            ],
-            "isLast": true
-          }
-        ]
-      },
-      {
-        "ID": "EraDuel_59646_place",
-        "trigger": "OnDuelEffect",
-        "allowDuplicate": true,
-        "cooldownTime": 0,
-        "SelfValidator": {
-          "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59646"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "place"
-              ]
-            }
-          ]
-        },
-        "TargetValidators": [
-          {
-            "refKeys": [
-              "doer"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          }
-        ],
-        "events": [
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59646_place_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_livestream_tease",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_livestream_tease",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59646_AliVe♡Twin リィラ.ERB | (narration / card effect only, no EROTIC_MOVE)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "completed",
-            "line": "",
-            "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }
@@ -375,48 +45,22 @@
       },
       {
         "ID": "EraDuel_59646_tip",
+        "_comment": "Alive rewrite (JP 59646 L221-235 バトル開始時). Narration-only forced tip collection cue; 59646 L190-200 (place) and L214-220 (direct-attack destroy) have no narration or EROTIC_MOVE and were trimmed.",
+        "_comment_eraocg": "59646_AliVe♡Twin リィラ.ERB L221-235",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59646"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "tip"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "59646" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "tip" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
+            "extraScopeArguments": [ "duelSource" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -427,71 +71,141 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_59646_tip_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_livestream_tease",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_livestream_tease",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59646_AliVe♡Twin リィラ.ERB | (narration / card effect only, no EROTIC_MOVE)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59647_summon",
+        "_comment": "Alive rewrite (JP 59647 L220 EXデッキ起動). Narration-only cue when the 159647 phantom token appears; no EROTIC_MOVE.",
+        "_comment_eraocg": "59647_AliVe♡Twins キスキル・リィラ.ERB L220",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59647" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "summon" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59647_summon_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59647_destroy_open",
+        "_comment": "Alive rewrite (JP 159647 L375 破壊→墓地). Narration-only pre-mill cue; no EROTIC_MOVE.",
+        "_comment_eraocg": "59647_AliVe♡Twins キスキル・リィラ.ERB L375",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59647" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "destroy_open" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelSource" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59647_destroy_open_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_59647_destroy_close",
+        "_comment": "Alive rewrite (JP 159647 L384 破壊→墓地). Narration-only post-recovery cue; no EROTIC_MOVE.",
+        "_comment_eraocg": "59647_AliVe♡Twins キスキル・リィラ.ERB L384",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "59647" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "destroy_close" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelSource" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "ed_59647_destroy_close_0",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }
@@ -499,48 +213,22 @@
       },
       {
         "ID": "EraDuel_59647_phantom",
+        "_comment": "Alive rewrite (JP 159647 L387-397 攻撃後強制誘発). Holographic phantom full-body caress on opponent duelist (全身愛撫, partner -1, intensity 400 -> 4 segs / repeat 12) via solo com_sex_eraduel_full_caress. Forced context (comTags forced, doerTags raped, permissions request), silent AP portrait, FlushAPReport on exit. Requires Defined(duelOpponent) in EraDuelEvents.cs.",
+        "_comment_eraocg": "59647_AliVe♡Twins キスキル・リィラ.ERB L387-397 | CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,400)",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "59647"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "phantom"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "59647" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "phantom" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
+            "extraScopeArguments": [ "duelOpponent" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -548,124 +236,72 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_59647_phantom_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_livestream_tease",
-                "Results": [
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "", "", "" ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_livestream_tease",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "59647_AliVe♡Twins キスキル・リィラ.ERB | CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,400)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
                   }
-                ]
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "desc" ] } ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_59647_phantom_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+              { "Type": "FlushAPReport", "arguments": [ "start" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }
         ]
       },
       {
-        "ID": "EraDuel_79695_channel",
-        "_comment": "Audit pending. Identify the actual performers and keep fees separate from partner selection.",
+        "ID": "EraDuel_79695_fee",
+        "_comment": "Alive rewrite (JP 79695 L113, 79696 L133, 79697 L190, 99696 L137, 99697 L135 攻撃時強制誘発). Shared narration-only viewing fee cue when direct-attack 200 LP fee triggers; no EROTIC_MOVE.",
+        "_comment_eraocg": "79695_AliVe♡Twin チャンネル.ERB L111-122",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79695"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "channel"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "79695" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "fee" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
+            "extraScopeArguments": [ "duelOwner" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -675,72 +311,234 @@
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79695_channel_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_livestream_tease",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_livestream_tease",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79695_AliVe♡Twin チャンネル.ERB | CALL EROTIC_MOVE(\"催眠自発自慰\",NO_TO_CHARANUM(2077),-1,100) ; CALL EROTIC_MOVE(\"催眠自発自慰\",NO_TO_CHARANUM(2078),-1,100) ; CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,100)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
+            "line": "ed_79695_fee_0",
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79695_channel_kisikil",
+        "_comment": "Alive rewrite (JP 79695 L127-133 リアクション効果). Ki-sikil (59645/36326160/9205573) in controller's S/T Zone performs hypnotised solo masturbation (催眠自発自慰, NO_TO_CHARANUM(2077), -1, 100 -> 2 segs / repeat 6) via com_sex_eraduel_masturbate. Hypnotised context (doerTags hypnotised, permissions skip), silent AP portrait, FlushAPReport on exit. Requires Defined(duelTargets) in EraDuelEvents.cs.",
+        "_comment_eraocg": "79695_AliVe♡Twin チャンネル.ERB L127-133 | CALL EROTIC_MOVE(\"催眠自発自慰\",NO_TO_CHARANUM(2077),-1,100)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79695" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "channel_kisikil" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
               {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "doerTags": [ "hypnotised" ]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "desc" ] } ]
               }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_79695_channel_kisikil_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "start" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79695_channel_lilla",
+        "_comment": "Alive rewrite (JP 79695 L134-140 リアクション効果). Lil-la (59646/73810864/36609518) in controller's S/T Zone performs hypnotised solo masturbation (催眠自発自慰, NO_TO_CHARANUM(2078), -1, 100 -> 2 segs / repeat 6) via com_sex_eraduel_masturbate. Hypnotised context (doerTags hypnotised, permissions skip), silent AP portrait, FlushAPReport on exit. Requires Defined(duelTargets) in EraDuelEvents.cs.",
+        "_comment_eraocg": "79695_AliVe♡Twin チャンネル.ERB L134-140 | CALL EROTIC_MOVE(\"催眠自発自慰\",NO_TO_CHARANUM(2078),-1,100)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79695" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "channel_lilla" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "doerTags": [ "hypnotised" ]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "desc" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_79695_channel_lilla_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "start" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
+            ],
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "EraDuel_79695_channel_captive",
+        "_comment": "Alive rewrite (JP 79695 L141-153 リアクション効果). Any other face-up female monster in controller's S/T Zone (e.g. abducted by 79697) receives autonomous screen full-body caress (全身愛撫, partner -1, intensity 100 -> 2 segs / repeat 6) via solo com_sex_eraduel_full_caress. Never passes Field Spell 79695 as human doer. Forced context (comTags forced, doerTags raped, permissions request), silent AP portrait, FlushAPReport on exit. Requires Defined(duelTargets) in EraDuelEvents.cs.",
+        "_comment_eraocg": "79695_AliVe♡Twin チャンネル.ERB L141-153 | CALL EROTIC_MOVE(\"全身愛撫\",調教対象,-1,100)",
+        "trigger": "OnDuelEffect",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "SelfValidator": {
+          "chara_conditions": [
+            { "parameters": [ "appendStringEquals", "duelCardId", "79695" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "channel_captive" ] }
+          ]
+        },
+        "TargetValidators": [
+          {
+            "refKeys": [ "receiver" ],
+            "baseScope": "ScopeWithinRef",
+            "extraScopeArguments": [ "duelTargets" ],
+            "minTargetCount": 1,
+            "maxTargetCount": 1,
+            "pickAmongValidTargets": true
+          }
+        ],
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_full_caress",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "desc" ] } ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_79695_channel_captive_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [
+              { "Type": "FlushAPReport", "arguments": [ "start" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }
@@ -748,48 +546,22 @@
       },
       {
         "ID": "EraDuel_79696_price",
+        "_comment": "Alive rewrite (JP 79696 L110-112). Narration-only two-line malware gift cue (two PRINTFORMW pauses); no EROTIC_MOVE in source (trimmed invented com_eraduel_livestream_tease).",
+        "_comment_eraocg": "79696_Live♥Do プライス.ERB L108-115",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79696"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "price"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "79696" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "price" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
+            "extraScopeArguments": [ "duelOwner" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -800,71 +572,20 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_79696_price_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
+            "nextEntryLabel": "line_1"
           },
           {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_livestream_tease",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_livestream_tease",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79696_Live♥Do プライス.ERB | (narration / card effect only, no EROTIC_MOVE)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "line_1",
+            "line": "ed_79696_price_1",
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }
@@ -872,49 +593,22 @@
       },
       {
         "ID": "EraDuel_79697_abduct",
-        "_comment": "Audit pending. Verify the affected performer. A screen or virus is not a character partner.",
+        "_comment": "Alive rewrite (JP 79697 L144-149). Replaced Spell-as-doer paired commands with solo com_sex_eraduel_restraint_expose (拘束晒し, partner -1, intensity 100 -> 2 segs / repeat 6) on duelTargets. Trimmed invented 2nd line. Forced context (comTags forced, doerTags raped, permissions request), silent AP portrait, FlushAPReport on exit. Requires Defined(duelTargets) in EraDuelEvents.cs.",
+        "_comment_eraocg": "79697_Live♥Do アブダクション.ERB L144-149 | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100)",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79697"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "abduct"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "79697" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "abduct" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": [ "duelTargets" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -922,111 +616,49 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "start",
-            "line": "ed_79697_abduct_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "line_1"
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_restraint_expose",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_restraint_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
+                  }
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
+              },
+              {
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "desc" ] } ]
+              }
+            ]
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "line_1",
-            "line": "ed_79697_abduct_1",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_sex_finger_caress_B",
-                "apPreviews": [
-                  {
-                    "doer": "doer",
-                    "receiver": "receiver",
-                    "com": "com_sex_finger_caress_B",
-                    "repeat": 3,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "resolve_1",
-                "apFailureLabel": "resolve_1",
-                "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "resolve_1"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve_1",
-            "options": [
-              {
-                "option": "execute com_sex_oral_V",
-                "apPreviews": [
-                  {
-                    "doer": "doer",
-                    "receiver": "receiver",
-                    "com": "com_sex_oral_V",
-                    "repeat": 3,
-                    "forceAccept": true,
-                    "autoUndress": true,
-                    "allowUpgrade": true,
-                    "permissions": "skip"
-                  }
-                ],
-                "apSuccessLabel": "completed",
-                "apFailureLabel": "completed",
-                "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
+            "label": "desc",
+            "line": "ed_79697_abduct_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+              { "Type": "FlushAPReport", "arguments": [ "start" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }
@@ -1034,48 +666,22 @@
       },
       {
         "ID": "EraDuel_79697_dump",
+        "_comment": "Alive rewrite (JP 79697 L176-184 ターン終了時). Replaced Spell-as-doer legacy ExecuteAPOnSingleChara with solo com_sex_eraduel_full_assault (全身凌辱, partner -1, intensity DEF -> 5 segs / repeat 15; c79697.lua also passes DEF in duelCounters). Forced context (comTags forced, doerTags raped, permissions request), silent AP portrait, FlushAPReport on exit. Requires Defined(duelTargets) in EraDuelEvents.cs.",
+        "_comment_eraocg": "79697_Live♥Do アブダクション.ERB L176-184 | CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "79697"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "dump"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "79697" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "dump" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": [ "duelTargets" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -1083,74 +689,49 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_79697_dump_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_C",
-                "Results": [
+                "option": "execute com_sex_eraduel_full_assault",
+                "apSegmentLines": [ "", "", "", "", "" ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_C",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "79697_Live♥Do アブダクション.ERB | CALL EROTIC_MOVE(\"拘束晒し\",調教対象,-1,100) ; CALL EROTIC_MOVE(\"全身凌辱\",調教対象,-1,回復量)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_full_assault",
+                    "repeat": 15,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
                   }
-                ]
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "desc" ] } ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_79697_dump_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+              { "Type": "FlushAPReport", "arguments": [ "start" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }
@@ -1158,48 +739,22 @@
       },
       {
         "ID": "EraDuel_99696_trojan",
+        "_comment": "Alive rewrite (JP 99696 L122-124 効果後誘発). Narration-only three-line malware/hacking cue (two PRINTFORML + one PRINTFORMW combined with newlines); no EROTIC_MOVE in source (trimmed invented com_eraduel_livestream_expose).",
+        "_comment_eraocg": "99696_Live♥Do デス★トロイ.ERB L122-124",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "99696"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "trojan"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "99696" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "trojan" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelOpponent"
-            ],
+            "extraScopeArguments": [ "duelOwner" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -1210,71 +765,14 @@
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "start",
             "line": "ed_99696_trojan_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
-            "options": [
-              {
-                "option": "execute com_eraduel_livestream_expose",
-                "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "receiver",
-                      "none",
-                      "com_eraduel_livestream_expose",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99696_Live♥Do デス★トロイ.ERB | (narration / card effect only, no EROTIC_MOVE)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              },
-              {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
-              }
-            ]
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }
@@ -1282,49 +780,22 @@
       },
       {
         "ID": "EraDuel_99697_tempt",
-        "_comment": "Audit pending. Verify the affected performer. A screen or virus is not a character partner.",
+        "_comment": "Alive rewrite (JP 99697 L125-129). Replaced Trap-as-doer legacy ExecuteAPOnSingleChara with solo com_sex_eraduel_expose (晒しもの, partner -1, intensity 100 -> 2 segs / repeat 6) on duelTargets. Forced context (comTags forced, doerTags raped, permissions request), silent AP portrait, FlushAPReport on exit. Requires Defined(duelTargets) in EraDuelEvents.cs.",
+        "_comment_eraocg": "99697_Live♥Do テンプテーション.ERB L125-129 | CALL EROTIC_MOVE(\"晒しもの\",調教対象,-1,100)",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
         "SelfValidator": {
           "chara_conditions": [
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelCardId",
-                "99697"
-              ]
-            },
-            {
-              "parameters": [
-                "appendStringEquals",
-                "duelTrigger",
-                "tempt"
-              ]
-            }
+            { "parameters": [ "appendStringEquals", "duelCardId", "99697" ] },
+            { "parameters": [ "appendStringEquals", "duelTrigger", "tempt" ] }
           ]
         },
         "TargetValidators": [
           {
-            "refKeys": [
-              "doer"
-            ],
+            "refKeys": [ "receiver" ],
             "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelSource"
-            ],
-            "minTargetCount": 1,
-            "maxTargetCount": 1,
-            "pickAmongValidTargets": true
-          },
-          {
-            "refKeys": [
-              "receiver"
-            ],
-            "baseScope": "ScopeWithinRef",
-            "extraScopeArguments": [
-              "duelTargets"
-            ],
+            "extraScopeArguments": [ "duelTargets" ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
             "pickAmongValidTargets": true
@@ -1332,74 +803,49 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_99697_tempt_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_sex_finger_caress_C",
-                "Results": [
+                "option": "execute com_sex_eraduel_expose",
+                "apSegmentLines": [ "", "" ],
+                "apPreviews": [
                   {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_sex_finger_caress_C",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99697_Live♥Do テンプテーション.ERB | CALL EROTIC_MOVE(\"晒しもの\",調教対象,-1,100)"
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_expose",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "autoUndress": true,
+                    "allowUpgrade": false,
+                    "comTags": [ "forced" ],
+                    "doerTags": [ "raped" ]
                   }
-                ]
+                ],
+                "apSuccessLabel": "desc",
+                "apFailureLabel": "desc",
+                "apSilent": true
               },
               {
-                "option": "command unavailable or refused",
-                "Results": [
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "completed"
-                    ]
-                  }
-                ]
+                "option": "continue",
+                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "desc" ] } ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "desc",
+            "line": "ed_99697_tempt_0",
+            "UISpec": { "portraitRefKey": "receiver", "portraitFromAP": "start" },
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "completed",
             "line": "",
             "Results": [
-              {
-                "Type": "FlushMessageAll",
-                "arguments": [
-                  "dc",
-                  "before",
-                  "kojo",
-                  "exp",
-                  "kojo_after",
-                  "after"
-                ]
-              }
+              { "Type": "FlushAPReport", "arguments": [ "start" ] },
+              { "Type": "FlushMessageAll", "arguments": [ "dc", "before", "kojo", "exp", "kojo_after", "after" ] }
             ],
             "isLast": true
           }

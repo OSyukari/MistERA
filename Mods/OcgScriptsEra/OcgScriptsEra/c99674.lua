@@ -53,6 +53,8 @@ function s.op(e,tp,eg,ep,ev,re,r,rp)
 	if drained then
 		Duel.Damage(tp,1000,REASON_EFFECT)
 	end
+	-- EraLiveWin_Events.json: tg holds 1 or 2 selected twins (fanned out per target via EraDuelEvents sharedGroupOpening);
+	-- die (1-6) arrives as duelCounters to drive dice reaction and Overtime vs Free Pass aftermath.
 	local tg=Group.CreateGroup()
 	if choseKi and kiCard then tg:AddCard(kiCard) end
 	if choseLil and lilCard then tg:AddCard(lilCard) end

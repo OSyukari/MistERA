@@ -42,7 +42,25 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 			e1:SetOperation(s.retop)
 			e1:SetReset(RESET_PHASE+PHASE_END)
 			Duel.RegisterEffect(e1,tp)
-			Era.Trigger(c,"cramped",og,0,c)
+			-- Generic rewrite (JP 99608 L169-187): pass the two banished monsters as explicit distinct pair (doer=penis/first, target=female/second) with counters=1 (penetration) or 2 (F/F caress); skip genderless or M/M pairs.
+			if #og>=2 then
+				local tc1=og:GetFirst()
+				local tc2=og:GetNext()
+				local g1,g2=Era.Gender(tc1),Era.Gender(tc2)
+				if g1~=ERA_GENDER_NONE and g2~=ERA_GENDER_NONE and not (g1==ERA_GENDER_MALE and g2==ERA_GENDER_MALE) then
+					local p1=(g1==ERA_GENDER_MALE or g1==ERA_GENDER_FUTANARI)
+					local p2=(g2==ERA_GENDER_MALE or g2==ERA_GENDER_FUTANARI)
+					local f1=(g1==ERA_GENDER_FEMALE or g1==ERA_GENDER_FUTANARI)
+					local f2=(g2==ERA_GENDER_FEMALE or g2==ERA_GENDER_FUTANARI)
+					if p1 and f2 then
+						Era.Trigger(c,"cramped",tc2,1,tc1)
+					elseif p2 and f1 then
+						Era.Trigger(c,"cramped",tc1,1,tc2)
+					elseif f1 and f2 then
+						Era.Trigger(c,"cramped",tc2,2,tc1)
+					end
+				end
+			end
 		end
 	end
 end

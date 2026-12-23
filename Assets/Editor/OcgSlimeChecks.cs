@@ -358,6 +358,10 @@ assert(c and c:IsCode(39755) and Era.OriginCode(c)==39755)");
                 }
                 foreach (var preview in node.SelectTokens("$.options[*].apPreviews[*]"))
                 {
+                    Assert.IsNull(preview["permissions"], id + " forced preview must not skip permissions");
+                    Assert.IsTrue((bool)preview["forceAccept"], id + " missing forceAccept");
+                    CollectionAssert.Contains(preview["comTags"].Values<string>().ToArray(), "forced", id + " missing forced comTag");
+                    CollectionAssert.Contains(preview["doerTags"].Values<string>().ToArray(), "raped", id + " missing raped doerTag");
                     string com = (string)preview["com"];
                     Assert.AreNotEqual("com_eraduel_simulated_birth", com, id + " must use pseudo_contraction/pseudo_birth");
                     string obj = (string)preview["objectName"];
@@ -370,7 +374,7 @@ assert(c and c:IsCode(39755) and Era.OriginCode(c)==39755)");
             }
         }
 
-        // Verify exact birth segment budgets and volumes.
+        // Verify exact birth segment budgets, volumes, and silent-AP portrait wiring.
         foreach (var (id, segs, vol, obj, silent) in new[] {
             ("EraDuel_39750_slime_birth", 2, 1300, "ed_birth_obj_slime_egg", false),
             ("EraDuel_39753_slime_birth", 4, 2000, "ed_birth_obj_tentacle_slime", false),
@@ -381,7 +385,7 @@ assert(c and c:IsCode(39755) and Era.OriginCode(c)==39755)");
         })
         {
             var nodes = events[id]["events"].ToDictionary(n => (string)n["label"]);
-            Assert.AreEqual(silent, string.IsNullOrEmpty((string)nodes["start"]["line"]), id + " silence parity");
+            Assert.AreEqual(silent, nodes.Values.All(n => string.IsNullOrEmpty((string)n["line"])), id + " silence parity");
             var cOpt = nodes["resolve"]["options"][0];
             Assert.AreEqual("com_sex_eraduel_pseudo_contraction", (string)cOpt["apPreviews"][0]["com"], id);
             Assert.AreEqual(segs, cOpt["apSegmentLines"].Count(), id);
@@ -395,6 +399,16 @@ assert(c and c:IsCode(39755) and Era.OriginCode(c)==39755)");
             Assert.AreEqual("com_sex_eraduel_full_caress", (string)fOpt["apPreviews"][0]["com"], id);
             Assert.AreEqual(segs, fOpt["apSegmentLines"].Count(), id);
             Assert.AreEqual(segs * 3, (int)fOpt["apPreviews"][0]["repeat"], id);
+            if (!silent)
+            {
+                Assert.IsTrue((bool)cOpt["apSilent"], id + " resolve apSilent");
+                Assert.IsTrue((bool)dOpt["apSilent"], id + " deliver apSilent");
+                Assert.IsTrue((bool)fOpt["apSilent"], id + " fallback apSilent");
+                var flushes = nodes["completed"]["Results"]
+                    .Where(r => (string)r["Type"] == "FlushAPReport")
+                    .Select(r => (string)r["arguments"][0]).ToArray();
+                CollectionAssert.AreEquivalent(new[] { "resolve", "deliver", "resolve_fallback" }, flushes, id + " FlushAPReport");
+            }
         }
 
         // Verify 39755 intensity branching (300 -> 4/12 vs 100 -> 2/6) and 39753 two-line preservation.

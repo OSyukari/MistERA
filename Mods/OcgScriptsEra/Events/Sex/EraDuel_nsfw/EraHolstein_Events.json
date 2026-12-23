@@ -42,17 +42,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_99554_drip_L161",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_breast_toy",
@@ -70,12 +61,19 @@
                     "com": "com_sex_eraduel_breast_toy",
                     "repeat": 15,
                     "forceAccept": true,
-                    "permissions": "skip",
-                    "requester": "none"
+                    "requester": "none",
+                    "comTags": [
+                      "forced"
+                    ],
+                    "doerTags": [
+                      "raped"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -84,12 +82,30 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "body"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_99554_drip_L161",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "closing"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -105,6 +121,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -381,8 +403,10 @@
                     "requester": "none"
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "closing_3",
+                "apFailureLabel": "closing_3",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -391,7 +415,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "closing_3"
                     ]
                   }
                 ]
@@ -421,8 +445,10 @@
                     "requester": "none"
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "closing_4",
+                "apFailureLabel": "closing_4",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -431,7 +457,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "closing_4"
                     ]
                   }
                 ]
@@ -462,8 +488,10 @@
                     "requester": "none"
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "closing_5",
+                "apFailureLabel": "closing_5",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -472,7 +500,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "closing_5"
                     ]
                   }
                 ]
@@ -481,11 +509,56 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "closing",
+            "label": "closing_3",
             "line": "ed_99555_size_L438",
             "UISpec": {
-              "portraitRefKey": "receiver"
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve_3"
             },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve_3"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "closing_4",
+            "line": "ed_99555_size_L438",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve_4"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve_4"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "closing_5",
+            "line": "ed_99555_size_L438",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "resolve_5"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "resolve_5"
+                ]
+              }
+            ],
             "nextEntryLabel": "completed"
           },
           {
@@ -562,17 +635,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_99556_impression_L337",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B",
@@ -591,11 +655,16 @@
                     "forceAccept": true,
                     "autoUndress": true,
                     "allowUpgrade": true,
-                    "permissions": "skip"
+                    "permissions": "skip",
+                    "receiverTags": [
+                      "unconscious"
+                    ]
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -604,7 +673,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "body"
                     ]
                   }
                 ]
@@ -613,10 +682,29 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_99556_impression_L337",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "closing"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
             "label": "closing",
             "line": "ed_99556_impression_L401",
             "UISpec": {
-              "portraitRefKey": "receiver"
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
             },
             "nextEntryLabel": "completed"
           },
@@ -625,6 +713,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -694,17 +788,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_179556_milk_L1577",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B",
@@ -726,8 +811,10 @@
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -736,12 +823,30 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "body"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_179556_milk_L1577",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "closing"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -757,6 +862,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -814,17 +925,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_179556_interrupt_L1364",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_breast_self",
@@ -846,8 +948,10 @@
                     "requester": "none"
                   }
                 ],
-                "apSuccessLabel": "climax_after",
-                "apFailureLabel": "climax_after"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -856,12 +960,30 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "climax_after"
+                      "body"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_179556_interrupt_L1364",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "climax_after"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -886,6 +1008,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -955,17 +1083,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_179557_milk_L1548",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B",
@@ -987,8 +1106,10 @@
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -997,12 +1118,30 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "body"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_179557_milk_L1548",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "closing"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1018,6 +1157,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1075,17 +1220,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_179557_interrupt_L1364",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_breast_self",
@@ -1107,8 +1243,10 @@
                     "requester": "none"
                   }
                 ],
-                "apSuccessLabel": "climax_after",
-                "apFailureLabel": "climax_after"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -1117,12 +1255,30 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "climax_after"
+                      "body"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_179557_interrupt_L1364",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "climax_after"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1147,6 +1303,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1216,17 +1378,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_179558_milk_L1603",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B",
@@ -1248,8 +1401,10 @@
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -1258,12 +1413,30 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "body"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_179558_milk_L1603",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "closing"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1279,6 +1452,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1336,17 +1515,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_179558_interrupt_L1364",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_breast_self",
@@ -1368,8 +1538,10 @@
                     "requester": "none"
                   }
                 ],
-                "apSuccessLabel": "climax_after",
-                "apFailureLabel": "climax_after"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -1378,12 +1550,30 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "climax_after"
+                      "body"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_179558_interrupt_L1364",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "climax_after"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1408,6 +1598,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1477,17 +1673,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_179559_milk_L1602",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_finger_caress_B",
@@ -1509,8 +1696,10 @@
                     "permissions": "skip"
                   }
                 ],
-                "apSuccessLabel": "closing",
-                "apFailureLabel": "closing"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -1519,12 +1708,30 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "closing"
+                      "body"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_179559_milk_L1602",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "closing"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1540,6 +1747,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [
@@ -1597,17 +1810,8 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_179559_interrupt_L1364",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
                 "option": "execute com_sex_eraduel_breast_self",
@@ -1629,8 +1833,10 @@
                     "requester": "none"
                   }
                 ],
-                "apSuccessLabel": "climax_after",
-                "apFailureLabel": "climax_after"
+                "apSuccessLabel": "body",
+                "apFailureLabel": "body",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
               },
               {
                 "option": "continue",
@@ -1639,12 +1845,30 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "climax_after"
+                      "body"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "body",
+            "line": "ed_179559_interrupt_L1364",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "start"
+            },
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              }
+            ],
+            "nextEntryLabel": "climax_after"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -1669,6 +1893,12 @@
             "label": "completed",
             "line": "",
             "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "start"
+                ]
+              },
               {
                 "Type": "FlushMessageAll",
                 "arguments": [

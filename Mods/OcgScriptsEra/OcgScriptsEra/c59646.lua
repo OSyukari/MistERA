@@ -78,7 +78,7 @@ function s.stop(e,tp,eg,ep,ev,re,r,rp)
 			Duel.SendtoHand(g,nil,REASON_EFFECT)
 			Duel.ConfirmCards(1-tp,g)
 		end
-		Era.Trigger(c,"place",nil,0)
+		-- JP 59646 L190-200: no narration or EROTIC_MOVE on S/T placement (trimmed non-ERB "place" trigger).
 	end
 end
 function s.atkcon(e,tp,eg,ep,ev,re,r,rp)
@@ -90,9 +90,10 @@ function s.atktg(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,a,1,0,0)
 end
 function s.atkop(e,tp,eg,ep,ev,re,r,rp)
+	-- JP 59646 L214-220: no narration or EROTIC_MOVE on direct-attack destroy.
 	local a=Duel.GetAttacker()
-	if a and a:IsRelateToBattle() and Duel.Destroy(a,REASON_EFFECT)>0 then
-		Era.Trigger(e:GetHandler(),"tip",a,0)
+	if a and a:IsRelateToBattle() then
+		Duel.Destroy(a,REASON_EFFECT)
 	end
 end
 function s.dmgcon(e,tp,eg,ep,ev,re,r,rp)
@@ -104,6 +105,8 @@ function s.dmgtg(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,1-tp,1000)
 end
 function s.dmgop(e,tp,eg,ep,ev,re,r,rp)
+	-- JP 59646 L221-235 (バトル開始時): narration-only forced tip collection before 1000 burn.
+	Era.Trigger(e:GetHandler(),"tip",nil,0)
 	Duel.Damage(1-tp,1000,REASON_EFFECT)
 end
 function s.descon(e,tp,eg,ep,ev,re,r,rp)

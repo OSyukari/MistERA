@@ -89,7 +89,8 @@ function s.epop(e,tp,eg,ep,ev,re,r,rp)
 		local def=math.max(0,tc:GetTextDefense())
 		if Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)>0 then
 			if def>0 then Duel.Recover(tp,def,REASON_EFFECT) end
-			Era.Trigger(e:GetHandler(),"dump",tc,0)
+			-- JP 79697 L176-184: pass DEF (回復量) as counters for full-body assault intensity.
+			Era.Trigger(e:GetHandler(),"dump",tc,def)
 		end
 	end
 end
@@ -97,6 +98,7 @@ function s.feecon(e,tp,eg,ep,ev,re,r,rp)
 	return Duel.GetAttacker():IsControler(1-tp) and Duel.GetAttackTarget()==nil
 end
 function s.feeop(e,tp,eg,ep,ev,re,r,rp)
+	Stage.Notify("duel:79695:fee",tp,79695,0,0)
 	Duel.SetLP(1-tp,math.max(0,Duel.GetLP(1-tp)-200))
 	Duel.Recover(tp,200,REASON_EFFECT)
 end

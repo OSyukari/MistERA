@@ -61,7 +61,8 @@ function s.bdop(e,tp,eg,ep,ev,re,r,rp)
 	e1:SetValue(-700)
 	e1:SetReset(RESET_EVENT+RESETS_STANDARD)
 	ec:RegisterEffect(e1)
-	Era.Trigger(c,"beads",ec,0,c)
+	-- Generic rewrite (JP 79600 L135-154): pass counters=1 when ATK drops to <=0 so the event branches to the 500-intensity pull-out climax.
+	Era.Trigger(c,"beads",ec,ec:GetAttack()<=0 and 1 or 0,c)
 	if ec:GetAttack()<=0 then
 		local dam=math.max(0,ec:GetBaseAttack())
 		local ctrl=ec:GetControler()

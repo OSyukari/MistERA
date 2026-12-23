@@ -41,8 +41,9 @@ function s.posfilter(e,c)
 end
 function s.actop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.GetMatchingGroup(Era.FemaleFilter,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
-	if #g>0 then
-		Era.Trigger(e:GetHandler(),"no_panties",g,0,e:GetHandler())
+	-- Generic rewrite (JP 79630 L118-136): fan out per affected female monster so each eligible recipient runs solo パンツ晒し independently.
+	for tc in aux.Next(g) do
+		Era.Trigger(e:GetHandler(),"no_panties",tc,0,e:GetHandler())
 	end
 end
 

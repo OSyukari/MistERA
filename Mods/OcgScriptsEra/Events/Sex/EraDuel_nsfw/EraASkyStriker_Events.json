@@ -3,7 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_39710_breast_grope",
-        "_comment": "JP 39710_A閃刀姫－アザレア.ERB L159-164. Three PRINTFORMW lines (L160-L162) followed by paired com_sex_finger_caress_B (doer=Azalea 39710, receiver=target Female, intensity 200 -> 3 segments, repeat 9).",
+        "_comment": "JP 39710_A閃刀姫－アザレア.ERB L159-164. Three PRINTFORMW lines (L160-L162) followed by paired com_sex_finger_caress_B (doer=Azalea 39710, receiver=target Female, intensity 200 -> 3 segments, repeat 9). AP pass: forced enemy breast grope (comTags forced, doerTags rape, receiverTags raped); apSilent -> portraitFromAP on L160-L162 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -13,16 +13,17 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39710_breast_grope_L160","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L161"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L161","line":"ed_39710_breast_grope_L161","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L162"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L162","line":"ed_39710_breast_grope_L162","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_caress_B","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B","repeat":9,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_finger_caress_B","apSegmentLines":["","",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_finger_caress_B","repeat":9,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L160","apFailureLabel":"L160","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L160"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L160","line":"ed_39710_breast_grope_L160","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L161"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L161","line":"ed_39710_breast_grope_L161","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L162"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L162","line":"ed_39710_breast_grope_L162","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39711_expose",
-        "_comment": "JP 39711_A閃刀空域－ショーエリア.ERB L117-142 (End Phase reaction). Own non-A-Sky Striker Ace Females then opp Females fan out in EraDuelEvents; each defined recipient prints L127 and L128 and runs solo com_sex_eraduel_expose (intensity 100 -> 2 segments, repeat 6).",
+        "_comment": "JP 39711_A閃刀空域－ショーエリア.ERB L117-142 (End Phase reaction). Own non-A-Sky Striker Ace Females then opp Females fan out in EraDuelEvents; each defined recipient prints L127 and L128 and runs solo com_sex_eraduel_expose (intensity 100 -> 2 segments, repeat 6). AP pass: forced public exposure (comTags forced, doerTags raped); L127 setup stays before AP, apSilent -> portraitFromAP on L128 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -31,15 +32,15 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39711_expose_L127","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L128"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L128","line":"ed_39711_expose_L128","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39711_expose_L127","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L128","apFailureLabel":"L128","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L128"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L128","line":"ed_39711_expose_L128","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39712_caress",
-        "_comment": "JP 39712_A閃刀姫－カメリア.ERB L139-145. Two PRINTFORMW lines (L141-L142) followed by paired com_sex_eraduel_paired_caress (全身愛撫, doer=Camellia 39712, receiver=opp Female, intensity 150 -> 2 segments, repeat 6).",
+        "_comment": "JP 39712_A閃刀姫－カメリア.ERB L139-145. Two PRINTFORMW lines (L141-L142) followed by paired com_sex_eraduel_paired_caress (全身愛撫, doer=Camellia 39712, receiver=opp Female, intensity 150 -> 2 segments, repeat 6). AP pass: forced enemy caress (comTags forced, doerTags rape, receiverTags raped); apSilent -> portraitFromAP on L141 with FlushAPReport -> aftermath L142 without portraitFromAP.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -49,15 +50,16 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39712_caress_L141","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L142"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L142","line":"ed_39712_caress_L142","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":6,"forceAccept":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":["",""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":6,"forceAccept":true,"comTags":["forced"],"doerTags":["rape"],"receiverTags":["raped"]}],"apSuccessLabel":"L141","apFailureLabel":"L141","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L141"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L141","line":"ed_39712_caress_L141","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"Results":[{"Type":"FlushAPReport","arguments":["resolve"]}],"nextEntryLabel":"L142"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L142","line":"ed_39712_caress_L142","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39713_raye_service_f",
-        "_comment": "JP 39713_A閃刀隷姫－レイ.ERB L146-150 & L157-162 (Female/other target). Combined PRINTFORML+PRINTFORML+PRINTFORMW block followed by paired com_sex_eraduel_paired_caress (全身愛撫, doer=Raye 39713, receiver=opp target, intensity 50 -> 1 segment, repeat 3).",
+        "_comment": "JP 39713_A閃刀隷姫－レイ.ERB L146-150 & L157-162 (Female/other target). Combined PRINTFORML+PRINTFORML+PRINTFORMW block followed by paired com_sex_eraduel_paired_caress (全身愛撫, doer=Raye 39713, receiver=opp target, intensity 50 -> 1 segment, repeat 3). AP pass: both slave Raye (forced by orders despite hating it) and opp target are coerced (comTags forced, doerTags raped, receiverTags raped); apSilent -> portraitFromAP on L147 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -67,14 +69,15 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39713_raye_service_f_L147","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":3,"forceAccept":true,"permissions":"skip"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_paired_caress","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_eraduel_paired_caress","repeat":3,"forceAccept":true,"comTags":["forced"],"doerTags":["raped"],"receiverTags":["raped"]}],"apSuccessLabel":"L147","apFailureLabel":"L147","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L147"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L147","line":"ed_39713_raye_service_f_L147","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39713_raye_service_p",
-        "_comment": "JP 39713_A閃刀隷姫－レイ.ERB L151-156 (HasPenis target). Combined 3xPRINTFORML+PRINTFORMW block followed by paired com_sex_oral_P (フェラチオ, doer=Raye 39713, receiver=opp HasPenis target, intensity 50 -> 1 segment, repeat 3).",
+        "_comment": "JP 39713_A閃刀隷姫－レイ.ERB L151-156 (HasPenis target). Combined 3xPRINTFORML+PRINTFORMW block followed by paired com_sex_oral_P (フェラチオ, doer=Raye 39713, receiver=opp HasPenis target, intensity 50 -> 1 segment, repeat 3). AP pass: both slave Raye (forced by orders despite hating it) and opp target are coerced (comTags forced, doerTags raped, receiverTags raped); apSilent -> portraitFromAP on L152 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -84,14 +87,15 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39713_raye_service_p_L152","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_oral_P","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_P","repeat":3,"forceAccept":true,"permissions":"skip","autoUndress":true,"allowUpgrade":true}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_oral_P","apSegmentLines":[""],"apPreviews":[{"doer":"doer","receiver":"receiver","com":"com_sex_oral_P","repeat":3,"forceAccept":true,"autoUndress":true,"allowUpgrade":true,"comTags":["forced"],"doerTags":["raped"],"receiverTags":["raped"]}],"apSuccessLabel":"L152","apFailureLabel":"L152","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L152"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L152","line":"ed_39713_raye_service_p_L152","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39713_raye_shield",
-        "_comment": "JP 39713_A閃刀隷姫－レイ.ERB L174-175. Solo EROTIC_MOVE(なぶり殺し, Raye, -1, 50) -> com_sex_eraduel_restraint_expose (BC+pain, no penetration, 1 segment, repeat 3) on Raye without inventing duelOpponent.",
+        "_comment": "JP 39713_A閃刀隷姫－レイ.ERB L174-175. Solo EROTIC_MOVE(なぶり殺し, Raye, -1, 50) -> com_sex_eraduel_restraint_expose (BC+pain, no penetration, 1 segment, repeat 3) on Raye without inventing duelOpponent. AP pass: forced meat-shield abuse under slave orders (comTags forced, doerTags raped); apSilent -> portraitFromAP on L174 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -100,14 +104,15 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39713_raye_shield_L174","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":3,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":[""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":3,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L174","apFailureLabel":"L174","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L174"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L174","line":"ed_39713_raye_shield_L174","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39714_roze_birth",
-        "_comment": "JP 39714_A閃刀隷姫－ロゼ.ERB L159-171. Separate affected birthing character (roze=duelSource, NO 2001) from energy donor (donor=duelTargets). Branch L162 (vagina/other) vs L166 (penis) via rozeDonor. Run com_sex_eraduel_pseudo_contraction (intensity 200 -> 3 segments, repeat 9) then single delivery com_sex_eraduel_pseudo_birth (repeat 1) on roze; fallback to com_sex_eraduel_full_caress if V is unavailable.",
+        "_comment": "JP 39714_A閃刀隷姫－ロゼ.ERB L159-171. Separate affected birthing character (roze=duelSource, NO 2001) from energy donor (donor=duelTargets). Branch L162 (vagina/other) vs L166 (penis) via rozeDonor. Run com_sex_eraduel_pseudo_contraction (intensity 200 -> 3 segments, repeat 9) then single delivery com_sex_eraduel_pseudo_birth (repeat 1) on roze; fallback to com_sex_eraduel_full_caress if V is unavailable. AP pass: keep permissions skip on physiological pseudo-birth (matching EraBranded birth events); L161 setup stays before AP, apSilent on resolve/deliver/resolve_fallback -> portraitFromAP on L162/L166 (or _fb) -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -117,19 +122,22 @@
           {"refKeys":["donor"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39714_roze_birth_L161","UISpec":{"portraitRefKey":"roze"},"nextEntryLabel":"donor_branch"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39714_roze_birth_L161","UISpec":{"portraitRefKey":"roze"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apPreviews":[{"doer":"roze","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":["","",""],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback","apSilent":true},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apPreviews":[{"doer":"roze","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":3300,"objectName":"ed_birth_obj_roze_clone","forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":[""],"apSuccessLabel":"donor_branch","apFailureLabel":"donor_branch","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","donor_branch"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","",""],"apPreviews":[{"doer":"roze","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"donor_branch_fb","apFailureLabel":"donor_branch_fb","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","donor_branch_fb"]}]}]},
           {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"donor_branch","options":[{"option":"penis donor","self_chara_conditions":[{"parameters":["appendStringEquals","rozeDonor","penis"]}],"Results":[{"Type":"JumpToLabel","arguments":["","L166"]}]},{"option":"vagina or other donor","Results":[{"Type":"JumpToLabel","arguments":["","L162"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L162","line":"ed_39714_roze_birth_L162","UISpec":{"portraitRefKey":"roze"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L166","line":"ed_39714_roze_birth_L166","UISpec":{"portraitRefKey":"roze"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_pseudo_contraction","apPreviews":[{"doer":"roze","receiver":"none","com":"com_sex_eraduel_pseudo_contraction","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":["","",""],"apSuccessLabel":"deliver","apFailureLabel":"resolve_fallback"},{"option":"fallback com_sex_eraduel_full_caress","Results":[{"Type":"JumpToLabel","arguments":["","resolve_fallback"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"deliver","options":[{"option":"execute com_sex_eraduel_pseudo_birth","apPreviews":[{"doer":"roze","receiver":"none","com":"com_sex_eraduel_pseudo_birth","repeat":1,"volume":3300,"objectName":"ed_birth_obj_roze_clone","forceAccept":true,"permissions":"skip","requester":"none"}],"apSegmentLines":[""],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve_fallback","options":[{"option":"execute com_sex_eraduel_full_caress","apSegmentLines":["","",""],"apPreviews":[{"doer":"roze","receiver":"none","com":"com_sex_eraduel_full_caress","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L162","line":"ed_39714_roze_birth_L162","UISpec":{"portraitRefKey":"roze","portraitFromAP":"deliver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L166","line":"ed_39714_roze_birth_L166","UISpec":{"portraitRefKey":"roze","portraitFromAP":"deliver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"donor_branch_fb","options":[{"option":"penis donor","self_chara_conditions":[{"parameters":["appendStringEquals","rozeDonor","penis"]}],"Results":[{"Type":"JumpToLabel","arguments":["","L166_fb"]}]},{"option":"vagina or other donor","Results":[{"Type":"JumpToLabel","arguments":["","L162_fb"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L162_fb","line":"ed_39714_roze_birth_L162","UISpec":{"portraitRefKey":"roze","portraitFromAP":"resolve_fallback"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L166_fb","line":"ed_39714_roze_birth_L166","UISpec":{"portraitRefKey":"roze","portraitFromAP":"resolve_fallback"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushAPReport","arguments":["deliver"]},{"Type":"FlushAPReport","arguments":["resolve_fallback"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39715_azalea_torture",
-        "_comment": "JP 39715_A閃刀姫－アザレア・インダルジェンス.ERB L185-191. Battle trigger while equipped: L188 followed by solo com_sex_eraduel_restraint_expose (なぶり殺し: BC+pain, no penetration, intensity 100 -> 2 segments, repeat 6) on opposing Female target.",
+        "_comment": "JP 39715_A閃刀姫－アザレア・インダルジェンス.ERB L185-191. Battle trigger while equipped: L188 followed by solo com_sex_eraduel_restraint_expose (なぶり殺し: BC+pain, no penetration, intensity 100 -> 2 segments, repeat 6) on opposing Female target. AP pass: forced battle torment (comTags forced, doerTags raped); apSilent -> portraitFromAP on L188 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -138,14 +146,15 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39715_azalea_torture_L188","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L188","apFailureLabel":"L188","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L188"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L188","line":"ed_39715_azalea_torture_L188","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39716_living_parts",
-        "_comment": "JP 39716_A強制合体閃術－ゼロ・エンゲージS.P.E.C.T.R.A.ERB L192-205 (End Phase reaction). Equipped Females fan out in EraDuelEvents; each defined recipient prints L201 and runs solo com_sex_eraduel_living_part (intensity 200 -> 3 segments, repeat 9).",
+        "_comment": "JP 39716_A強制合体閃術－ゼロ・エンゲージS.P.E.C.T.R.A.ERB L192-205 (End Phase reaction). Equipped Females fan out in EraDuelEvents; each defined recipient prints L201 and runs solo com_sex_eraduel_living_part (intensity 200 -> 3 segments, repeat 9). AP pass: forced living-parts energy drain (comTags forced, doerTags raped); apSilent -> portraitFromAP on L201 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -154,14 +163,15 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39716_living_parts_L201","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_living_part","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":9,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_living_part","apSegmentLines":["","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_living_part","repeat":9,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L201","apFailureLabel":"L201","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L201"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L201","line":"ed_39716_living_parts_L201","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_39823_zin_expose",
-        "_comment": "JP 39823_SSA-Raye.ERB L146-151. Two PRINTFORMW lines (L148-L149) followed by solo com_sex_eraduel_expose (晒しもの, intensity 100 -> 2 segments, repeat 6) on Raye. L170 DOT_ZIN_ACT belongs to the unimported 18.ドットZin archetype.",
+        "_comment": "JP 39823_SSA-Raye.ERB L146-151. Two PRINTFORMW lines (L148-L149) followed by solo com_sex_eraduel_expose (晒しもの, intensity 100 -> 2 segments, repeat 6) on Raye. L170 DOT_ZIN_ACT belongs to the unimported 18.ドットZin archetype. AP pass: voluntary/embarrassed exhibition for donations (keep permissions skip, no forced/raped); apSilent -> portraitFromAP on L148-L149 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -170,15 +180,16 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_39823_zin_expose_L148","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L149"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L149","line":"ed_39823_zin_expose_L149","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_expose","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_expose","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"L148","apFailureLabel":"L148","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L148"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L148","line":"ed_39823_zin_expose_L148","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L149"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L149","line":"ed_39823_zin_expose_L149","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59500_zero_battle",
-        "_comment": "JP 59500_閃刀隷＝ゼロ.ERB L189-193 (battle damage while 0 ATK). Shared opening L191 prints once via skipOpening while Raye (2000) and Roze (2001) fan out in EraDuelEvents; each runs solo com_sex_eraduel_restraint_expose (なぶり殺し) scaled by battle damage via zeroSegments.",
+        "_comment": "JP 59500_閃刀隷＝ゼロ.ERB L189-193 (battle damage while 0 ATK). Shared opening L191 prints once via skipOpening while Raye (2000) and Roze (2001) fan out in EraDuelEvents; each runs solo com_sex_eraduel_restraint_expose (なぶり殺し) scaled by battle damage via zeroSegments. AP pass: forced battle torment (comTags forced, doerTags raped); apSilent -> frame -> portraitFromAP on intro -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -187,16 +198,16 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"frame"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"skip opening","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","intro"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"intro","line":"ed_59500_zero_battle_L191","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentCountKey":"zeroSegments","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":15,"repeatKey":"zeroSegmentsRepeat","forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentCountKey":"zeroSegments","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":15,"repeatKey":"zeroSegmentsRepeat","forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"frame","apFailureLabel":"frame","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","frame"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"skip opening","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","intro"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"intro","line":"ed_59500_zero_battle_L191","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_59500_zero_torture",
-        "_comment": "JP 59500_閃刀隷＝ゼロ.ERB L194-205 (destroy replacement). Shared opening L198 prints once via skipOpening while Raye (2000) and Roze (2001) fan out in EraDuelEvents; each runs solo com_sex_eraduel_restraint_expose (なぶり殺し, intensity 500 -> 5 segments, repeat 15).",
+        "_comment": "JP 59500_閃刀隷＝ゼロ.ERB L194-205 (destroy replacement). Shared opening L198 prints once via skipOpening while Raye (2000) and Roze (2001) fan out in EraDuelEvents; each runs solo com_sex_eraduel_restraint_expose (なぶり殺し, intensity 500 -> 5 segments, repeat 15). AP pass: forced destruction torment (comTags forced, doerTags raped); apSilent -> frame -> portraitFromAP on intro -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -205,16 +216,16 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"frame"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"skip opening","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","resolve"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","intro"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"intro","line":"ed_59500_zero_torture_L198","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":15,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_restraint_expose","apSegmentLines":["","","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_restraint_expose","repeat":15,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"frame","apFailureLabel":"frame","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","frame"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"frame","options":[{"option":"skip opening","self_chara_conditions":[{"parameters":["appendStringEquals","skipOpening","1"]}],"Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]},{"option":"default","Results":[{"Type":"JumpToLabel","arguments":["","intro"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"intro","line":"ed_59500_zero_torture_L198","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_99811_orgasm_laser",
-        "_comment": "JP 99811_A閃刀術式－エクスタシーブラスト.ERB L114-122. Three PRINTFORMW lines (L117-L119) followed by solo com_sex_eraduel_climax_ray (絶頂光線, intensity 300 -> 4 segments, repeat 12).",
+        "_comment": "JP 99811_A閃刀術式－エクスタシーブラスト.ERB L114-122. Three PRINTFORMW lines (L117-L119) followed by solo com_sex_eraduel_climax_ray (絶頂光線, intensity 300 -> 4 segments, repeat 12). AP pass: forced climax beam assault (comTags forced, doerTags raped); apSilent -> portraitFromAP on L117-L118 -> L119 aftermath (no portraitFromAP, keeping split sentence L118+L119 uninterrupted) -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -223,16 +234,17 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99811_orgasm_laser_L117","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L118"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L118","line":"ed_99811_orgasm_laser_L118","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L119"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L119","line":"ed_99811_orgasm_laser_L119","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":12,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_climax_ray","apSegmentLines":["","","",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_climax_ray","repeat":12,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L117","apFailureLabel":"L117","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L117"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L117","line":"ed_99811_orgasm_laser_L117","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L118"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L118","line":"ed_99811_orgasm_laser_L118","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L119"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L119","line":"ed_99811_orgasm_laser_L119","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       },
       {
         "ID": "EraDuel_99813_shibari",
-        "_comment": "JP 99813_A閃刀機－イーグルトーチャ－.ERB L138-146 (End Phase reaction). Two PRINTFORMW lines (L142-L143) followed by solo com_sex_eraduel_rope_bind (亀甲縛り, intensity 100 -> 2 segments, repeat 6).",
+        "_comment": "JP 99813_A閃刀機－イーグルトーチャ－.ERB L138-146 (End Phase reaction). Two PRINTFORMW lines (L142-L143) followed by solo com_sex_eraduel_rope_bind (亀甲縛り, intensity 100 -> 2 segments, repeat 6). AP pass: forced wire bondage (comTags forced, doerTags raped); apSilent -> portraitFromAP on L142-L143 -> FlushAPReport in completed.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -241,10 +253,11 @@
           {"refKeys":["receiver"],"baseScope":"ScopeWithinRef","extraScopeArguments":["duelTargets"],"minTargetCount":1,"maxTargetCount":1,"pickAmongValidTargets":true}
         ],
         "events": [
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"ed_99813_shibari_L142","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"L143"},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L143","line":"ed_99813_shibari_L143","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
-          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":6,"forceAccept":true,"permissions":"skip","requester":"none"}],"apSuccessLabel":"completed","apFailureLabel":"completed"},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","completed"]}]}]},
-          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"start","line":"","UISpec":{"portraitRefKey":"receiver"},"nextEntryLabel":"resolve"},
+          {"$type":"Event+EventEntry+EventEntry_Branch, Assembly-CSharp","label":"resolve","options":[{"option":"execute com_sex_eraduel_rope_bind","apSegmentLines":["",""],"apPreviews":[{"doer":"receiver","receiver":"none","com":"com_sex_eraduel_rope_bind","repeat":6,"forceAccept":true,"requester":"none","comTags":["forced"],"doerTags":["raped"]}],"apSuccessLabel":"L142","apFailureLabel":"L142","apSilent":true},{"option":"continue","Results":[{"Type":"JumpToLabel","arguments":["","L142"]}]}]},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L142","line":"ed_99813_shibari_L142","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"L143"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"L143","line":"ed_99813_shibari_L143","UISpec":{"portraitRefKey":"receiver","portraitFromAP":"resolve"},"nextEntryLabel":"completed"},
+          {"$type":"Event+EventEntry+EventEntry_Line, Assembly-CSharp","label":"completed","line":"","Results":[{"Type":"FlushAPReport","arguments":["resolve"]},{"Type":"FlushMessageAll","arguments":["dc","before","kojo","exp","kojo_after","after"]}],"isLast":true}
         ]
       }
     ]

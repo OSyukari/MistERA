@@ -120,28 +120,78 @@ public sealed class OcgKaikanjuChecks : OcgConvertedCardFixture
         Assert.AreEqual(25, list.Count);
         var stubs = new HashSet<string>();
         var upgraded = new HashSet<string> { "com_sex_finger_caress_B_force", "com_sex_oral_kiss_tongue", "com_sex_P_missionary_force" };
+        int forcedCount = 0, hypnotisedCount = 0, silentBranches = 0, milestonesOnlyOpts = 0;
         foreach (var ev in list)
         {
             var id = (string)ev["ID"];
             Assert.IsNotEmpty((string)ev["_comment"], id);
             Assert.IsNotEmpty((string)ev["_comment_eraocg"], id);
             Assert.IsEmpty(ev.SelectTokens("$..Results[?(@.Type=='ExecuteAPOnSingleChara')]"), $"{id} legacy ExecuteAPOnSingleChara");
-            foreach (var opt in ev.SelectTokens("$.events[*].options[*]"))
+            var silentLabels = new HashSet<string>();
+            var flushedLabels = new HashSet<string>();
+            var portraitFromApLabels = new HashSet<string>();
+            foreach (var node in ev["events"])
             {
-                var previews = opt["apPreviews"] as JArray;
-                if (previews == null) continue;
-                var segs = (JArray)opt["apSegmentLines"];
-                foreach (var p in previews)
+                var lbl = (string)node["label"];
+                var portraitFromAp = (string)node["UISpec"]?["portraitFromAP"];
+                if (!string.IsNullOrEmpty(portraitFromAp))
                 {
-                    var com = (string)p["com"];
-                    Assert.AreEqual(segs.Count * 3, (int)p["repeat"], $"{id} {com}");
-                    if (upgraded.Contains(com))
-                        Assert.IsTrue((bool?)p["ignoreRequireExisting"] == true, $"{id} {com} missing ignoreRequireExisting");
-                    if (com.StartsWith("com_eraduel_"))
-                        stubs.Add(com);
+                    portraitFromApLabels.Add(portraitFromAp);
+                    Assert.IsNotEmpty((string)node["UISpec"]?["portraitRefKey"], $"{id}.{lbl} portraitFromAP missing portraitRefKey");
+                }
+                foreach (var res in node.SelectTokens("$.Results[*]"))
+                    if ((string)res["Type"] == "FlushAPReport")
+                        flushedLabels.Add((string)res["arguments"][0]);
+                bool nodeSilent = false;
+                foreach (var opt in node.SelectTokens("$.options[*]"))
+                {
+                    if ((bool?)opt["apSilent"] == true) nodeSilent = true;
+                    if ((string)opt["apKojoMode"] == "MilestonesOnly") milestonesOnlyOpts++;
+                    var previews = opt["apPreviews"] as JArray;
+                    if (previews == null) continue;
+                    var segs = (JArray)opt["apSegmentLines"];
+                    foreach (var p in previews)
+                    {
+                        var com = (string)p["com"];
+                        Assert.AreEqual(segs.Count * 3, (int)p["repeat"], $"{id} {com}");
+                        if (upgraded.Contains(com))
+                            Assert.IsTrue((bool?)p["ignoreRequireExisting"] == true, $"{id} {com} missing ignoreRequireExisting");
+                        if (com.StartsWith("com_eraduel_"))
+                            stubs.Add(com);
+                        var ctags = p["comTags"]?.Values<string>().ToArray() ?? System.Array.Empty<string>();
+                        var dtags = p["doerTags"]?.Values<string>().ToArray() ?? System.Array.Empty<string>();
+                        var rtags = p["receiverTags"]?.Values<string>().ToArray() ?? System.Array.Empty<string>();
+                        if (ctags.Contains("forced"))
+                        {
+                            forcedCount++;
+                            Assert.AreNotEqual("skip", (string)p["permissions"], $"{id}.{lbl} forced AP must not skip permissions");
+                            if ((string)p["receiver"] == "none")
+                                CollectionAssert.Contains(dtags, "raped", $"{id}.{lbl} forced solo AP");
+                            else
+                                Assert.IsTrue((dtags.Contains("rape") && rtags.Contains("raped")) || (dtags.Contains("raped") && rtags.Contains("rape")), $"{id}.{lbl} forced paired AP");
+                        }
+                        if (dtags.Contains("hypnotised") || rtags.Contains("hypnotised"))
+                        {
+                            hypnotisedCount++;
+                            Assert.IsFalse(ctags.Contains("forced"), $"{id}.{lbl} hypnotised AP must not also be forced");
+                        }
+                    }
+                }
+                if (nodeSilent)
+                {
+                    silentLabels.Add(lbl);
+                    silentBranches++;
                 }
             }
+            foreach (var s in silentLabels)
+                Assert.IsTrue(flushedLabels.Contains(s), $"{id} silent branch {s} missing FlushAPReport");
+            foreach (var pf in portraitFromApLabels)
+                Assert.IsTrue(silentLabels.Contains(pf), $"{id} portraitFromAP {pf} not apSilent");
         }
         CollectionAssert.AreEquivalent(new[] { "com_eraduel_vore_sacrifice", "com_eraduel_semen_shower" }, stubs);
+        Assert.AreEqual(139, forcedCount);
+        Assert.AreEqual(18, hypnotisedCount);
+        Assert.AreEqual(119, silentBranches);
+        Assert.AreEqual(95, milestonesOnlyOpts);
     }
 }

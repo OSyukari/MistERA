@@ -3,7 +3,7 @@
     "list": [
       {
         "ID": "EraDuel_99674_bonus_heads",
-        "_comment": "Audit pending. Verify MASTER versus controller and each selected twin. Confirm the duelPlayer scope exists before relying on it.",
+        "_comment": "LiveWin rewrite (JP 99674_ダブルアップ★チャレンジ.ERB L158-264 & LiveWin_口上関数.ERB L1987-2710). Fixed broken player scope -> duelOwner (controller-relative MASTER); receiver binds duelTargets (requires EraDuelEvents.cs sharedGroupOpening fan-out for both-twins selection and Pair(duelOwner, duelTargets) eligibility). Replaced legacy bonus stub with real COMs: Stage 1 com_sex_eraduel_paired_caress (intensity 200 -> 3 segs / repeat 9), Stage 2 com_sex_P_cowgirl (male/futa duelOwner, intensity 300 -> 4 segs / repeat 12) with com_sex_eraduel_paired_caress fallback (female duelOwner mutual touch L188-196), Stage 3 aftermath branched on duelCounters (die 1-2: Time Up + Overtime com_sex_eraduel_masturbate intensity 150 -> 3 segs / repeat 9; die 3-4: Satisfied + Free Pass return service com_sex_breast_P / com_sex_oral_P / com_sex_eraduel_paired_caress intensity 100 -> 2 segs / repeat 6; die 5-6: Satisfied + Drained -1000 LP + Free Pass return service). Consensual casino VIP game (no forced/rape/hypnotised tags; permissions: skip). All AP stages use apSilent -> portraitFromAP -> FlushAPReport and apKojoMode: MilestonesOnly (event authors quoted character speech).",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -32,7 +32,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelPlayer"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -53,57 +53,704 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_99674_bonus_heads_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_livewin_bonus",
+                "option": "second twin switch-in",
                 "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_eraduel_livewin_bonus",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99674_ダブルアップ★チャレンジ.ERB | Heads: 全身愛撫 200 -> 自発セックス/自発騎乗位 300 x die"
-                  },
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "switch_in"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "skipOpening",
+                      "1"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "first twin opening",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "open_start"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "switch_in",
+            "line": "ed_99674_switch_in",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "stage1_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "open_start",
+            "line": "ed_99674_start",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "dice_branch"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "dice_branch",
+            "options": [
+              {
+                "option": "die 1",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_low"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 2",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_low"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 3",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_mid"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 4",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_mid"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 5-6",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_high"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "dice_low",
+            "line": "ed_99674_dice_low",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "coin_heads"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "dice_mid",
+            "line": "ed_99674_dice_mid",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "coin_heads"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "dice_high",
+            "line": "ed_99674_dice_high",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "coin_heads"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "coin_heads",
+            "line": "ed_99674_coin_heads",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "stage1_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage1_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "_comment_eraocg": "99674 L178/182/205/209: 全身愛撫 200 x die"
+                  }
+                ],
+                "apSuccessLabel": "stage1_desc",
+                "apFailureLabel": "stage1_desc",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "stage1_desc"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "stage1_desc",
+            "line": "ed_99674_heads_play1",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "stage1_ap"
+            },
+            "nextEntryLabel": "flush_stage1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_stage1",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "stage1_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "stage2_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage2_ap",
+            "options": [
+              {
+                "option": "execute com_sex_P_cowgirl",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "doer",
+                    "com": "com_sex_P_cowgirl",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "_comment_eraocg": "99674 L215/223: 自発セックス/自発騎乗位 300 x die (male/futa MASTER)"
+                  }
+                ],
+                "apSuccessLabel": "stage2_desc_pen",
+                "apFailureLabel": "stage2_desc_pen",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "execute com_sex_eraduel_paired_caress (female MASTER)",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "doer",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 12,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "_comment_eraocg": "99674 L190/194: 全身愛撫(MASTER, twin, 300, die) when MASTER has no penis"
+                  }
+                ],
+                "apSuccessLabel": "stage2_desc_fem",
+                "apFailureLabel": "stage2_desc_fem",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "stage2_desc_fem"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "stage2_desc_pen",
+            "line": "ed_99674_heads_play2_pen",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "stage2_ap"
+            },
+            "nextEntryLabel": "flush_stage2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "stage2_desc_fem",
+            "line": "ed_99674_heads_play2_fem",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "stage2_ap"
+            },
+            "nextEntryLabel": "flush_stage2"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_stage2",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "stage2_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "result_branch"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "result_branch",
+            "options": [
+              {
+                "option": "die 1 (timeout -> overtime)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "overtime_pre"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 2 (timeout -> overtime)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "overtime_pre"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 3 (satisfied -> free pass)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "result_win"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 4 (satisfied -> free pass)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "result_win"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 5-6 (satisfied + drained -> free pass)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "result_both"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "overtime_pre",
+            "line": "ed_99674_overtime_pre",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "overtime_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "overtime_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "_comment_eraocg": "LiveWin_口上関数.ERB L2500/2521/2541/2566: 延長戦 自発自慰 150 x 3"
+                  }
+                ],
+                "apSuccessLabel": "overtime_desc",
+                "apFailureLabel": "overtime_desc",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "overtime_desc"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "overtime_desc",
+            "line": "ed_99674_overtime_desc",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "overtime_ap"
+            },
+            "nextEntryLabel": "flush_overtime"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_overtime",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "overtime_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "result_win",
+            "line": "ed_99674_result_win",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "freepass_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "result_both",
+            "line": "ed_99674_result_both",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "freepass_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "freepass_ap",
+            "options": [
+              {
+                "option": "execute com_sex_breast_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "doer",
+                    "com": "com_sex_breast_P",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "_comment_eraocg": "LiveWin_口上関数.ERB L2610/2642: フリーパスお返し 自発パイズリ 100"
+                  }
+                ],
+                "apSuccessLabel": "freepass_desc_pen",
+                "apFailureLabel": "freepass_desc_pen",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "doer",
+                    "com": "com_sex_oral_P",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "_comment_eraocg": "LiveWin_口上関数.ERB L2686: フリーパスお返し 自発フェラ 100"
+                  }
+                ],
+                "apSuccessLabel": "freepass_desc_oral",
+                "apFailureLabel": "freepass_desc_oral",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "execute com_sex_eraduel_paired_caress (female MASTER)",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "doer",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "_comment_eraocg": "LiveWin_口上関数.ERB L2598/2632/2678: フリーパスお返し 全身愛撫 100 (female MASTER)"
+                  }
+                ],
+                "apSuccessLabel": "freepass_desc_fem",
+                "apFailureLabel": "freepass_desc_fem",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "freepass_whisper"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "freepass_desc_pen",
+            "line": "ed_99674_freepass_pen",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "freepass_ap"
+            },
+            "nextEntryLabel": "flush_freepass"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "freepass_desc_oral",
+            "line": "ed_99674_freepass_oral",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "freepass_ap"
+            },
+            "nextEntryLabel": "flush_freepass"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "freepass_desc_fem",
+            "line": "ed_99674_freepass_fem",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "freepass_ap"
+            },
+            "nextEntryLabel": "flush_freepass"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_freepass",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "freepass_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "freepass_whisper"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "freepass_whisper",
+            "line": "ed_99674_freepass_whisper",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
@@ -128,7 +775,7 @@
       },
       {
         "ID": "EraDuel_99674_bonus_tails",
-        "_comment": "Audit pending. Verify MASTER versus controller and each selected twin. Confirm the duelPlayer scope exists before relying on it.",
+        "_comment": "LiveWin rewrite (JP 99674_ダブルアップ★チャレンジ.ERB L229-264 & LiveWin_口上関数.ERB L1987-2710). Fixed broken player scope -> duelOwner; receiver binds duelTargets (requires EraDuelEvents.cs sharedGroupOpening fan-out for both-twins selection and Pair(duelOwner, duelTargets) eligibility). Replaced legacy bonus stub with real COMs: Stage 1 com_sex_eraduel_paired_caress (fingers & mouth only, intensity 200 -> 3 segs / repeat 9), Stage 2 aftermath branched on duelCounters (die 1-4: Time Up + Overtime com_sex_eraduel_masturbate intensity 150 -> 3 segs / repeat 9; die 5-6: Satisfied + Free Pass return service com_sex_breast_P / com_sex_oral_P / com_sex_eraduel_paired_caress intensity 100 -> 2 segs / repeat 6). Consensual casino VIP game (no forced/rape/hypnotised tags; permissions: skip). All AP stages use apSilent -> portraitFromAP -> FlushAPReport and apKojoMode: MilestonesOnly.",
         "trigger": "OnDuelEffect",
         "allowDuplicate": true,
         "cooldownTime": 0,
@@ -157,7 +804,7 @@
             ],
             "baseScope": "ScopeWithinRef",
             "extraScopeArguments": [
-              "duelPlayer"
+              "duelOwner"
             ],
             "minTargetCount": 1,
             "maxTargetCount": 1,
@@ -178,57 +825,550 @@
         ],
         "events": [
           {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "start",
-            "line": "ed_99674_bonus_tails_0",
-            "UISpec": {
-              "portraitRefKey": "receiver"
-            },
-            "nextEntryLabel": "resolve"
-          },
-          {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "resolve",
+            "label": "start",
             "options": [
               {
-                "option": "execute com_eraduel_livewin_bonus",
+                "option": "second twin switch-in",
                 "Results": [
-                  {
-                    "Type": "ExecuteAPOnSingleChara",
-                    "arguments": [
-                      "doer",
-                      "receiver",
-                      "com_eraduel_livewin_bonus",
-                      "1",
-                      "false",
-                      "false",
-                      "skip",
-                      "full"
-                    ],
-                    "_comment_eraocg": "99674_ダブルアップ★チャレンジ.ERB | Tails: 全身愛撫 200 x die"
-                  },
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "switch_in"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "skipOpening",
+                      "1"
                     ]
                   }
                 ]
               },
               {
-                "option": "command unavailable or refused",
+                "option": "first twin opening",
                 "Results": [
                   {
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "completed"
+                      "open_start"
                     ]
                   }
                 ]
               }
             ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "switch_in",
+            "line": "ed_99674_switch_in",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "stage1_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "open_start",
+            "line": "ed_99674_start",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "dice_branch"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "dice_branch",
+            "options": [
+              {
+                "option": "die 1",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_low"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 2",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_low"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 3",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_mid"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 4",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_mid"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 5-6",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dice_high"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "dice_low",
+            "line": "ed_99674_dice_low",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "coin_tails"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "dice_mid",
+            "line": "ed_99674_dice_mid",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "coin_tails"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "dice_high",
+            "line": "ed_99674_dice_high",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "coin_tails"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "coin_tails",
+            "line": "ed_99674_coin_tails",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "stage1_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "stage1_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_paired_caress",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "receiver",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "_comment_eraocg": "99674 L233/237: Tails 全身愛撫 200 x die"
+                  }
+                ],
+                "apSuccessLabel": "stage1_desc",
+                "apFailureLabel": "stage1_desc",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "stage1_desc"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "stage1_desc",
+            "line": "ed_99674_tails_play",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "stage1_ap"
+            },
+            "nextEntryLabel": "flush_stage1"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_stage1",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "stage1_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "result_branch"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "result_branch",
+            "options": [
+              {
+                "option": "die 5 (satisfied -> free pass)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "result_win"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "5"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 6 (satisfied -> free pass)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "result_win"
+                    ]
+                  }
+                ],
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "duelCounters",
+                      "6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "die 1-4 (timeout -> overtime)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "overtime_pre"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "overtime_pre",
+            "line": "ed_99674_overtime_pre",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "overtime_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "overtime_ap",
+            "options": [
+              {
+                "option": "execute com_sex_eraduel_masturbate",
+                "apSegmentLines": [
+                  "",
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "none",
+                    "com": "com_sex_eraduel_masturbate",
+                    "repeat": 9,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "_comment_eraocg": "LiveWin_口上関数.ERB L2500/2521/2541/2566: 延長戦 自発自慰 150 x 3"
+                  }
+                ],
+                "apSuccessLabel": "overtime_desc",
+                "apFailureLabel": "overtime_desc",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "overtime_desc"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "overtime_desc",
+            "line": "ed_99674_overtime_desc",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "overtime_ap"
+            },
+            "nextEntryLabel": "flush_overtime"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_overtime",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "overtime_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "completed"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "result_win",
+            "line": "ed_99674_result_win",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "freepass_ap"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "freepass_ap",
+            "options": [
+              {
+                "option": "execute com_sex_breast_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "doer",
+                    "com": "com_sex_breast_P",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "_comment_eraocg": "LiveWin_口上関数.ERB L2610/2642: フリーパスお返し 自発パイズリ 100"
+                  }
+                ],
+                "apSuccessLabel": "freepass_desc_pen",
+                "apFailureLabel": "freepass_desc_pen",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "execute com_sex_oral_P",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "doer",
+                    "com": "com_sex_oral_P",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "allowUpgrade": true,
+                    "_comment_eraocg": "LiveWin_口上関数.ERB L2686: フリーパスお返し 自発フェラ 100"
+                  }
+                ],
+                "apSuccessLabel": "freepass_desc_oral",
+                "apFailureLabel": "freepass_desc_oral",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "execute com_sex_eraduel_paired_caress (female MASTER)",
+                "apSegmentLines": [
+                  "",
+                  ""
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "receiver",
+                    "receiver": "doer",
+                    "com": "com_sex_eraduel_paired_caress",
+                    "repeat": 6,
+                    "forceAccept": true,
+                    "permissions": "skip",
+                    "autoUndress": true,
+                    "_comment_eraocg": "LiveWin_口上関数.ERB L2598/2632/2678: フリーパスお返し 全身愛撫 100 (female MASTER)"
+                  }
+                ],
+                "apSuccessLabel": "freepass_desc_fem",
+                "apFailureLabel": "freepass_desc_fem",
+                "apSilent": true,
+                "apKojoMode": "MilestonesOnly"
+              },
+              {
+                "option": "continue",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "freepass_whisper"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "freepass_desc_pen",
+            "line": "ed_99674_freepass_pen",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "freepass_ap"
+            },
+            "nextEntryLabel": "flush_freepass"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "freepass_desc_oral",
+            "line": "ed_99674_freepass_oral",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "freepass_ap"
+            },
+            "nextEntryLabel": "flush_freepass"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "freepass_desc_fem",
+            "line": "ed_99674_freepass_fem",
+            "UISpec": {
+              "portraitRefKey": "receiver",
+              "portraitFromAP": "freepass_ap"
+            },
+            "nextEntryLabel": "flush_freepass"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "flush_freepass",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushAPReport",
+                "arguments": [
+                  "freepass_ap"
+                ]
+              }
+            ],
+            "nextEntryLabel": "freepass_whisper"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "freepass_whisper",
+            "line": "ed_99674_freepass_whisper",
+            "UISpec": {
+              "portraitRefKey": "receiver"
+            },
+            "nextEntryLabel": "completed"
           },
           {
             "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
